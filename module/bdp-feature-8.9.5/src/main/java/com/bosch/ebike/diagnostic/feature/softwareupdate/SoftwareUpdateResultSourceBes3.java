@@ -138,8 +138,8 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       SoftwareUpdateGeneralInfo generalInfo;
       List components;
       BduApplications applications;
-      Integer var21;
-      IbdVersionInfoBes3 var10001;
+      Integer configVersion;
+      IbdVersionInfoBes3 applicationVersionInfo;
       label34: {
          Intrinsics.checkNotNullParameter(updateSet, "updateSet");
          Intrinsics.checkNotNullParameter(resultInfo, "resultInfo");
@@ -147,8 +147,8 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
          UUID systemBikeId = updateSet.getBikeInformation().getBikeId();
          String oemBikeId = updateSet.getBikeInformation().getOemBikeId();
          String brandName = updateSet.getBikeInformation().getOemBrandIdentifier();
-         BikeCategoryEnum var10000 = updateSet.getBikeInformation().getBikeCategory();
-         String bikeCategory = var10000 != null ? var10000.name() : null;
+         BikeCategoryEnum bikeCategoryEnum = updateSet.getBikeInformation().getBikeCategory();
+         String bikeCategory = bikeCategoryEnum != null ? bikeCategoryEnum.name() : null;
          SoftwareUpdateSource componentsx = SoftwareUpdateSource.BDP;
          UUID applicationsx = updateSet.getReleaseSet().getId();
          String gearShiftApp = updateSet.getReleaseSet().getName();
@@ -157,49 +157,49 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
          generalInfo = new SoftwareUpdateGeneralInfo(applicationsx, gearShiftApp, componentsx, productApp, speedRegionApp);
          components = this.getComponentSoftwareUpdateDetails(updateSet.getBikeInformation(), updateSet.getReleaseSet(), updateSet.getProductNames());
          applications = updateSet.getBikeInformation().getApplications();
-         var10001 = updateSet.getReleaseSet().getDuGearshift();
+         applicationVersionInfo = updateSet.getReleaseSet().getDuGearshift();
          if (applications != null) {
-            BduApplication var10002 = applications.getGearshift();
-            if (var10002 != null) {
-               var21 = var10002.getConfigVersion();
+            BduApplication gearshiftApplication = applications.getGearshift();
+            if (gearshiftApplication != null) {
+               configVersion = gearshiftApplication.getConfigVersion();
                break label34;
             }
          }
 
-         var21 = null;
+         configVersion = null;
       }
 
       ApplicationUpdateDetails gearShiftApp;
       label29: {
-         gearShiftApp = this.getAppDetail(var10001, var21);
-         var10001 = updateSet.getReleaseSet().getDuProduct();
+         gearShiftApp = this.getAppDetail(applicationVersionInfo, configVersion);
+         applicationVersionInfo = updateSet.getReleaseSet().getDuProduct();
          if (applications != null) {
-            BduApplication var22 = applications.getProduct();
-            if (var22 != null) {
-               var21 = var22.getConfigVersion();
+            BduApplication productApplication = applications.getProduct();
+            if (productApplication != null) {
+               configVersion = productApplication.getConfigVersion();
                break label29;
             }
          }
 
-         var21 = null;
+         configVersion = null;
       }
 
       ApplicationUpdateDetails productApp;
       label24: {
-         productApp = this.getAppDetail(var10001, var21);
-         var10001 = updateSet.getReleaseSet().getDuSpeedRegion();
+         productApp = this.getAppDetail(applicationVersionInfo, configVersion);
+         applicationVersionInfo = updateSet.getReleaseSet().getDuSpeedRegion();
          if (applications != null) {
-            BduApplication var24 = applications.getSpeedRegion();
-            if (var24 != null) {
-               var21 = var24.getConfigVersion();
+            BduApplication speedRegionApplication = applications.getSpeedRegion();
+            if (speedRegionApplication != null) {
+               configVersion = speedRegionApplication.getConfigVersion();
                break label24;
             }
          }
 
-         var21 = null;
+         configVersion = null;
       }
 
-      ApplicationUpdateDetails speedRegionApp = this.getAppDetail(var10001, var21);
+      ApplicationUpdateDetails speedRegionApp = this.getAppDetail(applicationVersionInfo, configVersion);
       List assistModes = this.getAssistModesAndApplications(updateSet);
       return new SoftwareUpdateResult(generalInfo, assistModes, components, gearShiftApp, productApp, speedRegionApp);
    }
@@ -213,8 +213,8 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdVersionInfoBes3 it = (IbdVersionInfoBes3)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(
+         Collection destination = destination$iv$iv;
+         destination.add(
             new AssistModeUpdateDetails(
                it.getName(),
                it.getId(),
@@ -250,42 +250,42 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
    }
 
    private final Semver getAssistModeFormerVersion(BduApplications applications, String id) {
-      Integer var12;
+      Integer configVersion;
       label30: {
          LOGGER.debug("Looking for assist mode with id {} in assistModes {}", id, applications != null ? applications.getAssistModes() : null);
          if (applications != null) {
-            Set var10000 = applications.getAssistModes();
-            if (var10000 != null) {
-               Iterable $this$firstOrNull$iv = var10000;
-               Iterator var6 = $this$firstOrNull$iv.iterator();
+            Set assistModes = applications.getAssistModes();
+            if (assistModes != null) {
+               Iterable $this$firstOrNull$iv = assistModes;
+               Iterator iterator = $this$firstOrNull$iv.iterator();
 
-               Object var10;
+               Object matchingApplication;
                while (true) {
-                  if (!var6.hasNext()) {
-                     var10 = null;
+                  if (!iterator.hasNext()) {
+                     matchingApplication = null;
                      break;
                   }
 
-                  Object element$iv = var6.next();
+                  Object element$iv = iterator.next();
                   BduApplication it = (BduApplication)element$iv;
                   if (Intrinsics.areEqual(it.getConfigId(), id)) {
-                     var10 = element$iv;
+                     matchingApplication = element$iv;
                      break;
                   }
                }
 
-               BduApplication var11 = (BduApplication)var10;
-               if ((BduApplication)var10 != null) {
-                  var12 = var11.getConfigVersion();
+               BduApplication application = (BduApplication)matchingApplication;
+               if ((BduApplication)matchingApplication != null) {
+                  configVersion = application.getConfigVersion();
                   break label30;
                }
             }
          }
 
-         var12 = null;
+         configVersion = null;
       }
 
-      Integer version = var12;
+      Integer version = configVersion;
       return SemverUtils.parse(version);
    }
 
@@ -303,8 +303,8 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       for (Object item$iv$iv$o : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv$o;
          Entry entry = item$iv$iv;
-         Collection var13 = destination$iv$iv;
-         var13.add(
+         Collection destination = destination$iv$iv;
+         destination.add(
             this.createComponentSoftwareUpdateDetail(
                (IdentificationData)entry.getValue(), releaseSet.getBootloaders(), releaseSet.getFirmwares(), (ProductName)productNames.get(entry.getKey())
             )
@@ -322,50 +322,50 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
       @Nullable ProductName productName
    ) {
       IbdVersionInfoBes3 firmwareVersionInfo;
-      SoftwareUpdateVersions var10000;
-      Semver var10002;
-      Semver var10003;
+      SoftwareUpdateVersions versions;
+      Semver before;
+      Semver after;
       label29: {
          Intrinsics.checkNotNullParameter(identificationData, "identificationData");
          Intrinsics.checkNotNullParameter(updatedBootloader, "updatedBootloader");
          Intrinsics.checkNotNullParameter(updatedFirmware, "updatedFirmware");
          firmwareVersionInfo = this.getVersionEntryForProductCode(updatedFirmware, identificationData.getProductCode());
 
-         var10002 = identificationData.getSoftwareVersion();
+         before = identificationData.getSoftwareVersion();
          if (firmwareVersionInfo != null) {
-            var10003 = firmwareVersionInfo.getVersion();
-            if (var10003 != null) {
+            after = firmwareVersionInfo.getVersion();
+            if (after != null) {
                break label29;
             }
          }
 
-         var10003 = identificationData.getSoftwareVersion();
+         after = identificationData.getSoftwareVersion();
       }
 
       SoftwareUpdateVersions softwareVersion;
       IbdVersionInfoBes3 bootloaderVersionInfo;
       label23: {
-         var10000 = new SoftwareUpdateVersions(
-            var10002, var10003, firmwareVersionInfo != null ? firmwareVersionInfo.getLocalizedReleaseNotes() : null
+         versions = new SoftwareUpdateVersions(
+            before, after, firmwareVersionInfo != null ? firmwareVersionInfo.getLocalizedReleaseNotes() : null
          );
-         softwareVersion = var10000;
+         softwareVersion = versions;
          bootloaderVersionInfo = this.getVersionEntryForProductCode(updatedBootloader, identificationData.getProductCode());
 
-         var10002 = identificationData.getBootloaderVersion();
+         before = identificationData.getBootloaderVersion();
          if (bootloaderVersionInfo != null) {
-            var10003 = bootloaderVersionInfo.getVersion();
-            if (var10003 != null) {
+            after = bootloaderVersionInfo.getVersion();
+            if (after != null) {
                break label23;
             }
          }
 
-         var10003 = identificationData.getBootloaderVersion();
+         after = identificationData.getBootloaderVersion();
       }
 
-      var10000 = new SoftwareUpdateVersions(
-         var10002, var10003, bootloaderVersionInfo != null ? bootloaderVersionInfo.getLocalizedReleaseNotes() : null
+      versions = new SoftwareUpdateVersions(
+         before, after, bootloaderVersionInfo != null ? bootloaderVersionInfo.getLocalizedReleaseNotes() : null
       );
-      SoftwareUpdateVersions bootloaderVersion = var10000;
+      SoftwareUpdateVersions bootloaderVersion = versions;
       return new ComponentSoftwareUpdateDetails(
          identificationData.getSerialNumber(),
          identificationData.getPartNumber(),
@@ -382,26 +382,26 @@ public final class SoftwareUpdateResultSourceBes3 extends AbstractService {
    public final IbdVersionInfoBes3 getVersionEntryForProductCode(@NotNull List<? extends IbdVersionInfoBes3> list, @Nullable String productCode) {
       Intrinsics.checkNotNullParameter(list, "list");
       Iterable $this$firstOrNull$iv = list;
-      Iterator var5 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var5.hasNext()) {
-            Object element$iv = var5.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             IbdVersionInfoBes3 it = (IbdVersionInfoBes3)element$iv;
             if (!Intrinsics.areEqual(it.getProductCodePattern(), productCode)) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (IbdVersionInfoBes3)var10000;
+      return (IbdVersionInfoBes3)matchingEntry;
    }
 
    @Metadata(

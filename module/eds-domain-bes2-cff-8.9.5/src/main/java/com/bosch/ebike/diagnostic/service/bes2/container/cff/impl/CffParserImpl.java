@@ -106,60 +106,60 @@ public final class CffParserImpl implements CffParser {
    @Override
    public Either<ErrorResult, CffContainer> parseCff(@NotNull Path filePath) {
       Intrinsics.checkNotNullParameter(filePath, "filePath");
-      Path var2 = filePath;
-      LinkOption[] var3 = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
-      var3 = var3;
-      Either var9;
-      if (Files.isRegularFile(var2, Arrays.copyOf(var3, var3.length))) {
-         Either var7;
+      Path path = filePath;
+      LinkOption[] linkOptions = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
+      linkOptions = linkOptions;
+      Either result;
+      if (Files.isRegularFile(path, Arrays.copyOf(linkOptions, linkOptions.length))) {
+         Either parseResult;
          try {
-            String var10000 = PathsKt.getExtension(filePath).toLowerCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
-            String var8 = var10000;
-            var7 = Intrinsics.areEqual(var8, cff2Extension)
+            String extensionRaw = PathsKt.getExtension(filePath).toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(extensionRaw, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+            String extension = extensionRaw;
+            parseResult = Intrinsics.areEqual(extension, cff2Extension)
                ? Either.right(this.parseCff2(filePath))
-               : (Intrinsics.areEqual(var8, cff3Extension) ? Either.right(this.parseCff3(filePath)) : Either.left(InvalidArgument.INSTANCE));
+               : (Intrinsics.areEqual(extension, cff3Extension) ? Either.right(this.parseCff3(filePath)) : Either.left(InvalidArgument.INSTANCE));
          } catch (Exception e) {
             LOGGER.error("Error parsing CFF", e);
-            var7 = Either.left(new ExceptionThrown(e));
+            parseResult = Either.left(new ExceptionThrown(e));
          }
 
-         var9 = var7;
-         Intrinsics.checkNotNullExpressionValue(var7, "{\n      try {\n        wh\u2026nThrown(e))\n      }\n    }");
+         result = parseResult;
+         Intrinsics.checkNotNullExpressionValue(parseResult, "{\n      try {\n        wh\u2026nThrown(e))\n      }\n    }");
       } else {
-         var9 = Either.left(InvalidArgument.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var9, "{\n      Either.left(Erro\u2026lt.InvalidArgument)\n    }");
+         result = Either.left(InvalidArgument.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026lt.InvalidArgument)\n    }");
       }
 
-      return var9;
+      return result;
    }
 
    private final CffContainer parseCff2(Path filePath) throws Exception {
-      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff2$lambda$0(this, (java.nio.file.FileSystem)lp$0));
-      Ebike metaData = (Ebike)var2.component1();
-      Map absInfoData = (Map)var2.component2();
+      Pair pair = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff2$lambda$0(this, (java.nio.file.FileSystem)lp$0));
+      Ebike metaData = (Ebike)pair.component1();
+      Map absInfoData = (Map)pair.component2();
       return new Cff2Container(this.zipFileHelper, filePath, metaData, absInfoData);
    }
 
    private final CffContainer parseCff3(Path filePath) throws Exception {
-      Pair var2 = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff3$lambda$1(this, (java.nio.file.FileSystem)lp$0));
-      com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike metaData = (com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike)var2.component1();
-      Map absInfoData = (Map)var2.component2();
+      Pair pair = this.zipFileHelper.withZipFileSystem(filePath, lp$0 -> CffParserImpl.parseCff3$lambda$1(this, (java.nio.file.FileSystem)lp$0));
+      com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike metaData = (com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike)pair.component1();
+      Map absInfoData = (Map)pair.component2();
       return new Cff3Container(this.zipFileHelper, filePath, metaData, absInfoData);
    }
 
    private final BasVariantInfo parseAbsData(FileSystem $this$parseAbsData, AbsMetaInfo metaInfo) throws Exception {
       byte[] encryptedBytes = Files.readAllBytes($this$parseAbsData.getPath(metaInfo.getFileName()));
-      CffCrypto var10000 = CffCrypto.INSTANCE;
+      CffCrypto crypto = CffCrypto.INSTANCE;
       Intrinsics.checkNotNullExpressionValue(encryptedBytes, "encryptedBytes");
-      byte[] decryptedBytes = var10000.decryptBasVariantData(encryptedBytes, metaInfo.getKeyIv());
+      byte[] decryptedBytes = crypto.decryptBasVariantData(encryptedBytes, metaInfo.getKeyIv());
       CRC32 crc32 = new CRC32();
       crc32.update(decryptedBytes);
       int crc32Checksum = KotlinBruecke.UInt_constructor$impl((int)crc32.getValue());
       Preconditions.checkState(crc32Checksum == metaInfo.getCrc32$pVg5ArA(), "CRC32 missmatch!");
-      Object var7 = basVariantUnmarshaller.unmarshal(new ByteArrayInputStream(decryptedBytes));
-      Intrinsics.checkNotNull(var7, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.basvariant.BasVariantInfo");
-      return (BasVariantInfo)var7;
+      Object basVariantInfoRaw = basVariantUnmarshaller.unmarshal(new ByteArrayInputStream(decryptedBytes));
+      Intrinsics.checkNotNull(basVariantInfoRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.basvariant.BasVariantInfo");
+      return (BasVariantInfo)basVariantInfoRaw;
    }
 
    private final Map<AbsMetaInfo, BasVariantInfo> getAllAbsVariantInfo(List<AbsMetaInfo> metaInfos, FileSystem fs) throws Exception {
@@ -172,33 +172,33 @@ public final class CffParserImpl implements CffParser {
          Object key$iv$iv = it.getFileName();
          Map $this$getOrPut$iv$iv$iv = destination$iv$iv;
          Object value$iv$iv$iv = $this$getOrPut$iv$iv$iv.get(key$iv$iv);
-         Object var10000;
+         Object groupValueRaw;
          if (value$iv$iv$iv == null) {
             Object answer$iv$iv$iv = new ArrayList();
             $this$getOrPut$iv$iv$iv.put(key$iv$iv, answer$iv$iv$iv);
-            var10000 = answer$iv$iv$iv;
+            groupValueRaw = answer$iv$iv$iv;
          } else {
-            var10000 = value$iv$iv$iv;
+            groupValueRaw = value$iv$iv$iv;
          }
 
-         List list$iv$iv = (List)var10000;
+         List list$iv$iv = (List)groupValueRaw;
          list$iv$iv.add(element$iv$iv);
       }
 
-      Map var23 = destination$iv$iv;
-      Map var27 = var23;
-      destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity(var23.size()));
-      Iterable $this$associateByTo$iv$iv$iv = var27.entrySet();
+      Map groupedMap = destination$iv$iv;
+      Map groupedMapCopy = groupedMap;
+      destination$iv$iv = new LinkedHashMap(MapsKt.mapCapacity(groupedMap.size()));
+      Iterable $this$associateByTo$iv$iv$iv = groupedMapCopy.entrySet();
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
-         Entry var43 = (Entry)element$iv$iv$iv;
-         Map var22 = destination$iv$iv;
-         BasVariantInfo var10001 = this.parseAbsData(fs, (AbsMetaInfo)((List)var43.getValue()).get(0));
-         Entry var47 = (Entry)element$iv$iv$iv;
-         BasVariantInfo var49 = var10001;
-         Map var52 = var22;
-         Object item$iv$iv = var47.getValue();
-         var52.put(var49, item$iv$iv);
+         Entry metaEntry = (Entry)element$iv$iv$iv;
+         Map variantMap = destination$iv$iv;
+         BasVariantInfo parsedVariant = this.parseAbsData(fs, (AbsMetaInfo)((List)metaEntry.getValue()).get(0));
+         Entry valueEntry = (Entry)element$iv$iv$iv;
+         BasVariantInfo variantKey = parsedVariant;
+         Map targetMap = variantMap;
+         Object item$iv$iv = valueEntry.getValue();
+         targetMap.put(variantKey, item$iv$iv);
       }
 
       $this$groupBy$iv = destination$iv$iv.entrySet();
@@ -208,13 +208,13 @@ public final class CffParserImpl implements CffParser {
       for (Object element$iv$iv : $this$flatMapTo$iv$iv) {
          Entry entry = (Entry)element$iv$iv;
          Iterable $this$map$iv = (Iterable)entry.getValue();
-         Iterable var48 = $this$map$iv;
+         Iterable valueIterable = $this$map$iv;
          var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
-         for (Object item$iv$iv : var48) {
+         for (Object item$iv$iv : valueIterable) {
             AbsMetaInfo it = (AbsMetaInfo)item$iv$iv;
-            Collection var20 = destination$iv$ivxx;
-            var20.add(TuplesKt.to(it, entry.getKey()));
+            Collection pairCollection = destination$iv$ivxx;
+            pairCollection.add(TuplesKt.to(it, entry.getKey()));
          }
 
          var list$iv$iv = (Iterable & List)destination$iv$ivxx;
@@ -227,24 +227,24 @@ public final class CffParserImpl implements CffParser {
    private static final Pair parseCff2$lambda$0(CffParserImpl this$0, FileSystem fs) throws Exception {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Path metaFilePath = fs.getPath(META_XML);
-      Object var10000 = cff2Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
-      Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.cff2.Ebike");
-      Ebike data = (Ebike)var10000;
-      List var10001 = Cff2Container.Companion.getAbsIds(data);
+      Object dataRaw = cff2Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
+      Intrinsics.checkNotNull(dataRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.cff2.Ebike");
+      Ebike data = (Ebike)dataRaw;
+      List absIds = Cff2Container.Companion.getAbsIds(data);
       Intrinsics.checkNotNullExpressionValue(fs, "fs");
-      Map absInfo = this$0.getAllAbsVariantInfo(var10001, fs);
+      Map absInfo = this$0.getAllAbsVariantInfo(absIds, fs);
       return TuplesKt.to(data, absInfo);
    }
 
    private static final Pair parseCff3$lambda$1(CffParserImpl this$0, FileSystem fs) throws Exception {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Path metaFilePath = fs.getPath(META_XML);
-      Object var10000 = cff3Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
-      Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike");
-      com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike data = (com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike)var10000;
-      List var10001 = Cff3Container.Companion.getAbsIds(data);
+      Object dataRaw = cff3Unmarshaller.unmarshal(new StreamSource(Files.newInputStream(metaFilePath)));
+      Intrinsics.checkNotNull(dataRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike");
+      com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike data = (com.bosch.ebike.diagnostic.service.bes2.cff.cff3.Ebike)dataRaw;
+      List absIds = Cff3Container.Companion.getAbsIds(data);
       Intrinsics.checkNotNullExpressionValue(fs, "fs");
-      Map absInfo = this$0.getAllAbsVariantInfo(var10001, fs);
+      Map absInfo = this$0.getAllAbsVariantInfo(absIds, fs);
       return TuplesKt.to(data, absInfo);
    }
 

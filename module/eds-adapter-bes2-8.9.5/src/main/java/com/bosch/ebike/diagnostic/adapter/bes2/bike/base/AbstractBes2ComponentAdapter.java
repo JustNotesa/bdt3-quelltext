@@ -504,56 +504,56 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    private final UdsDataPointMapping<String> getProductCodeMapping() {
-      Lazy var1 = this.productCodeMapping$delegate;
-      return (UdsDataPointMapping<String>)var1.getValue();
+      Lazy productCodeMappingDelegate = this.productCodeMapping$delegate;
+      return (UdsDataPointMapping<String>)productCodeMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Bes2ComponentType> getComponentTypeMapping() {
-      Lazy var1 = this.componentTypeMapping$delegate;
-      return (UdsDataPointMapping<Bes2ComponentType>)var1.getValue();
+      Lazy componentTypeMappingDelegate = this.componentTypeMapping$delegate;
+      return (UdsDataPointMapping<Bes2ComponentType>)componentTypeMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Semver> getHardwareVersionMapping() {
-      Lazy var1 = this.hardwareVersionMapping$delegate;
-      return (UdsDataPointMapping<Semver>)var1.getValue();
+      Lazy hardwareVersionMappingDelegate = this.hardwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)hardwareVersionMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Semver> getSoftwareVersionMapping() {
-      Lazy var1 = this.softwareVersionMapping$delegate;
-      return (UdsDataPointMapping<Semver>)var1.getValue();
+      Lazy softwareVersionMappingDelegate = this.softwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)softwareVersionMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Bes2ComponentType> getFblComponentTypeMapping() {
-      Lazy var1 = this.fblComponentTypeMapping$delegate;
-      return (UdsDataPointMapping<Bes2ComponentType>)var1.getValue();
+      Lazy fblComponentTypeMappingDelegate = this.fblComponentTypeMapping$delegate;
+      return (UdsDataPointMapping<Bes2ComponentType>)fblComponentTypeMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Semver> getFblSoftwareVersionMapping() {
-      Lazy var1 = this.fblSoftwareVersionMapping$delegate;
-      return (UdsDataPointMapping<Semver>)var1.getValue();
+      Lazy fblSoftwareVersionMappingDelegate = this.fblSoftwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)fblSoftwareVersionMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<Semver> getFblHardwareVersionMapping() {
-      Lazy var1 = this.fblHardwareVersionMapping$delegate;
-      return (UdsDataPointMapping<Semver>)var1.getValue();
+      Lazy fblHardwareVersionMappingDelegate = this.fblHardwareVersionMapping$delegate;
+      return (UdsDataPointMapping<Semver>)fblHardwareVersionMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<byte[]> getFblSerialNumberMapping() {
-      Lazy var1 = this.fblSerialNumberMapping$delegate;
-      return (UdsDataPointMapping<byte[]>)var1.getValue();
+      Lazy fblSerialNumberMappingDelegate = this.fblSerialNumberMapping$delegate;
+      return (UdsDataPointMapping<byte[]>)fblSerialNumberMappingDelegate.getValue();
    }
 
    @NotNull
    protected final UdsDataPointMapping<String> getFblPartNumberMapping() {
-      Lazy var1 = this.fblPartNumberMapping$delegate;
-      return (UdsDataPointMapping<String>)var1.getValue();
+      Lazy fblPartNumberMappingDelegate = this.fblPartNumberMapping$delegate;
+      return (UdsDataPointMapping<String>)fblPartNumberMappingDelegate.getValue();
    }
 
    @NotNull
@@ -570,8 +570,8 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Override
    protected void doInit() {
-      Collection var1 = this.dataPointMappings;
-      UdsDataPointMapping[] var2 = new UdsDataPointMapping[]{
+      Collection destination = this.dataPointMappings;
+      UdsDataPointMapping[] sequence = new UdsDataPointMapping[]{
          new UdsDataPointMapping(this._componentType, this.getBase().getComponentType(), null, 4, null),
          this.getSoftwareVersionMapping(),
          this.getHardwareVersionMapping(),
@@ -580,7 +580,7 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          new UdsDataPointMapping(this._manufacturingDate, this.getBase().getManufacturingDate(), null, 4, null),
          new UdsDataPointMapping(this._isSampleSoftware, this.getBase().isSampleSoftware(), null, 4, null)
       };
-      CollectionsKt.addAll(var1, SequencesKt.sequenceOf(var2));
+      CollectionsKt.addAll(destination, SequencesKt.sequenceOf(sequence));
    }
 
    @Override
@@ -612,13 +612,13 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    @NotNull
-   protected abstract Bes2Device getObcDeviceType(@Nullable String var1);
+   protected abstract Bes2Device getObcDeviceType(@Nullable String productCode);
 
    // $VF: Extended synchronized range to monitorexit
    protected final void onComponentConnected(@NotNull Function1<? super Continuation<? super Unit>, ? extends Object> continuation) {
       Intrinsics.checkNotNullParameter(continuation, "continuation");
       synchronized (this.currentReadContextMutex) {
-         Job var5 = KotlinBruecke.BuildersKt_launch$default(
+         Job launchedJob = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(),
             this.currentReadContext.plus(this.getIo()),
             null,
@@ -629,51 +629,51 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       }
    }
 
-   public static void onComponentConnected$default(AbstractBes2ComponentAdapter var0, Function1 var1, int var2, Object var3) {
-      if (var3 != null) {
+   public static void onComponentConnected$default(AbstractBes2ComponentAdapter $this, Function1 continuation, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: onComponentConnected");
       }
 
-      if ((var2 & 1) != 0) {
-         var1 = new AbstractBes2ComponentAdapter.onComponentConnected$1(null);
+      if ((mask & 1) != 0) {
+         continuation = new AbstractBes2ComponentAdapter.onComponentConnected$1(null);
       }
 
-      var0.onComponentConnected(var1);
+      $this.onComponentConnected(continuation);
    }
 
-   private final Object doOnComponentConnected(Continuation<? super Unit> var1) {
+   private final Object doOnComponentConnected(Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.doOnComponentConnected$1 $continuation;
       label27: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.doOnComponentConnected$1) {
-            $continuation = (AbstractBes2ComponentAdapter.doOnComponentConnected$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.doOnComponentConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnComponentConnected$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnComponentConnected$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnComponentConnected$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object readResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewaySharedView var7 = this.getGateway();
-            Bes2UdsDataPoint.IReadable var10001 = this.getBase().getContext();
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.IReadable contextDataPoint = this.getBase().getContext();
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = var7.read(var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            readResult = gateway.read(contextDataPoint, $continuation);
+            if (readResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            readResult = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -682,53 +682,53 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either context = (Either)var10000;
+      Either context = (Either)readResult;
       context.handleLeft(EitherUtils.log(LOGGER, "Error reading component context, assuming application mode"));
-      Object var3 = context.orElse(Bes2ComponentContext.APPLICATION);
-      Intrinsics.checkNotNullExpressionValue(var3, "context.orElse(Bes2ComponentContext.APPLICATION)");
-      Bes2ComponentContext var8 = (Bes2ComponentContext)var3;
+      Object defaultContext = context.orElse(Bes2ComponentContext.APPLICATION);
+      Intrinsics.checkNotNullExpressionValue(defaultContext, "context.orElse(Bes2ComponentContext.APPLICATION)");
+      Bes2ComponentContext componentContext = (Bes2ComponentContext)defaultContext;
       $continuation.L$0 = null;
       $continuation.label = 2;
-      return this.onConnectedInContext(var8, $continuation) == var6 ? var6 : Unit.INSTANCE;
+      return this.onConnectedInContext(componentContext, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    @Nullable
    protected final Object onConnectedInContext(@NotNull Bes2ComponentContext context, @NotNull Continuation<? super Unit> $completion) {
       if (context == Bes2ComponentContext.BOOTLOADER) {
-         Object var3 = this.doOnBootloaderConnected($completion);
-         return var3 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var3 : Unit.INSTANCE;
+         Object bootloaderResult = this.doOnBootloaderConnected($completion);
+         return bootloaderResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? bootloaderResult : Unit.INSTANCE;
       } else {
-         Object var10000 = this.doOnApplicationConnected($completion);
-         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+         Object applicationResult = this.doOnApplicationConnected($completion);
+         return applicationResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? applicationResult : Unit.INSTANCE;
       }
    }
 
    @Nullable
-   protected final Object doOnBootloaderConnected(@NotNull Continuation<? super Unit> var1) {
+   protected final Object doOnBootloaderConnected(@NotNull Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.doOnBootloaderConnected$1 $continuation;
       label27: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.doOnBootloaderConnected$1) {
-            $continuation = (AbstractBes2ComponentAdapter.doOnBootloaderConnected$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.doOnBootloaderConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnBootloaderConnected$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnBootloaderConnected$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnBootloaderConnected$1(this, $completion);
       }
 
       label22: {
          Object $result = $continuation.result;
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                this._connectedState.setValue(EConnectedState.BOOTLOADER);
                $continuation.L$0 = this;
                $continuation.label = 1;
-               if (this.doFblInitialization($continuation) == var4) {
-                  return var4;
+               if (this.doFblInitialization($continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -745,8 +745,8 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
          $continuation.L$0 = this;
          $continuation.label = 2;
-         if (this.doFblIdentificationReading($continuation) == var4) {
-            return var4;
+         if (this.doFblIdentificationReading($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -755,49 +755,49 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    @Nullable
-   protected abstract Object doFblInitialization(@NotNull Continuation<? super Unit> var1);
+   protected abstract Object doFblInitialization(@NotNull Continuation<? super Unit> $completion);
 
    @Nullable
-   protected abstract Object doFblIdentificationReading(@NotNull Continuation<? super Unit> var1);
+   protected abstract Object doFblIdentificationReading(@NotNull Continuation<? super Unit> $completion);
 
    @Nullable
-   protected final <T> Object readFromEeprom$_TFR7lA(short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super Unit> var3) {
+   protected final <T> Object readFromEeprom$_TFR7lA(short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.readFromEeprom$1 $continuation;
       label43: {
-         if (var3 instanceof AbstractBes2ComponentAdapter.readFromEeprom$1) {
-            $continuation = (AbstractBes2ComponentAdapter.readFromEeprom$1)var3;
+         if ($completion instanceof AbstractBes2ComponentAdapter.readFromEeprom$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readFromEeprom$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label43;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readFromEeprom$1(this, var3);
+         $continuation = new AbstractBes2ComponentAdapter.readFromEeprom$1(this, $completion);
       }
 
       label47: {
          Object $result = $continuation.result;
-         Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object writeCallResult;
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Bes2GatewaySharedView var14 = this.getGateway();
-               Bes2UdsDataPoint.IWritable var10001 = this.getBase().getEepromManagerId();
-               UShort var10002 = KotlinBruecke.UShort_box$impl((short)eepromId);
+               Bes2GatewaySharedView gateway = this.getGateway();
+               Bes2UdsDataPoint.IWritable eepromManagerIdDataPoint = this.getBase().getEepromManagerId();
+               UShort eepromIdValue = KotlinBruecke.UShort_box$impl((short)eepromId);
                $continuation.L$0 = this;
                $continuation.L$1 = mapping;
                $continuation.label = 1;
-               var10000 = var14.write(var10001, var10002, $continuation);
-               if (var10000 == var12) {
-                  return var12;
+               writeCallResult = gateway.write(eepromManagerIdDataPoint, eepromIdValue, $continuation);
+               if (writeCallResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                mapping = (UdsDataPointMapping)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               writeCallResult = $result;
                break;
             case 2:
 
@@ -807,13 +807,13 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either writeResult = (Either)var10000;
+         Either writeResult = (Either)writeCallResult;
          if (writeResult.isRight()) {
             $continuation.L$0 = this;
             $continuation.L$1 = null;
             $continuation.label = 2;
-            if (this.readUdsDataPoint(mapping, $continuation) == var12) {
-               return var12;
+            if (this.readUdsDataPoint(mapping, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
       }
@@ -834,32 +834,32 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    @Nullable
    protected final <T> Object readFromEepromWithFallback$k_pLkZQ(
-      short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull T fallback, @NotNull Continuation<? super Unit> var4
+      short eepromId, @NotNull UdsDataPointMapping<T> mapping, @NotNull T fallback, @NotNull Continuation<? super Unit> $completion
    ) {
       AbstractBes2ComponentAdapter.readFromEepromWithFallback$1 $continuation;
       label24: {
-         if (var4 instanceof AbstractBes2ComponentAdapter.readFromEepromWithFallback$1) {
-            $continuation = (AbstractBes2ComponentAdapter.readFromEepromWithFallback$1)var4;
+         if ($completion instanceof AbstractBes2ComponentAdapter.readFromEepromWithFallback$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readFromEepromWithFallback$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label24;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readFromEepromWithFallback$1(this, var4);
+         $continuation = new AbstractBes2ComponentAdapter.readFromEepromWithFallback$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            short var10001 = (short)eepromId;
+            short eepromIdValue = (short)eepromId;
             $continuation.L$0 = mapping;
             $continuation.L$1 = fallback;
             $continuation.label = 1;
-            if (this.readFromEeprom$_TFR7lA(var10001, mapping, $continuation) == var7) {
-               return var7;
+            if (this.readFromEeprom$_TFR7lA(eepromIdValue, mapping, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -879,49 +879,49 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    @Nullable
-   protected final Object doOnApplicationConnected(@NotNull Continuation<? super Unit> var1) {
+   protected final Object doOnApplicationConnected(@NotNull Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.doOnApplicationConnected$1 $continuation;
       label73: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.doOnApplicationConnected$1) {
-            $continuation = (AbstractBes2ComponentAdapter.doOnApplicationConnected$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.doOnApplicationConnected$1) {
+            $continuation = (AbstractBes2ComponentAdapter.doOnApplicationConnected$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label73;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.doOnApplicationConnected$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.doOnApplicationConnected$1(this, $completion);
       }
 
       label85: {
-         Object var7;
+         Object coroutineSuspended;
          label86: {
             label76: {
-               Object var10000;
+               Object suspendResult;
                label77: {
                   Object $result = $continuation.result;
-                  var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                  coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                   switch ($continuation.label) {
                      case 0:
                         ResultKt.throwOnFailure($result);
                         this._connectedState.setValue(EConnectedState.APPLICATION);
-                        UdsSession var10001 = UdsSession.EXTENDED_SESSION;
+                        UdsSession extendedSession = UdsSession.EXTENDED_SESSION;
                         $continuation.L$0 = this;
                         $continuation.label = 1;
-                        var10000 = this.startSession(var10001, $continuation);
-                        if (var10000 == var7) {
-                           return var7;
+                        suspendResult = this.startSession(extendedSession, $continuation);
+                        if (suspendResult == coroutineSuspended) {
+                           return coroutineSuspended;
                         }
                         break;
                      case 1:
 
                         ResultKt.throwOnFailure($result);
-                        var10000 = $result;
+                        suspendResult = $result;
                         break;
                      case 2:
 
                         ResultKt.throwOnFailure($result);
-                        var10000 = $result;
+                        suspendResult = $result;
                         break label77;
                      case 3:
 
@@ -939,29 +939,29 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                   }
 
-                  if (!(Boolean)var10000) {
+                  if (!(Boolean)suspendResult) {
                      return Unit.INSTANCE;
                   }
 
-                  UdsDataPointMapping var11 = this.getProductCodeMapping();
+                  UdsDataPointMapping productCodeMapping = this.getProductCodeMapping();
                   $continuation.L$0 = this;
                   $continuation.label = 2;
-                  var10000 = this.readUdsDataPoint(var11, $continuation);
-                  if (var10000 == var7) {
-                     return var7;
+                  suspendResult = this.readUdsDataPoint(productCodeMapping, $continuation);
+                  if (suspendResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                }
 
-               String productCode = (String)var10000;
+               String productCode = (String)suspendResult;
                if (!this.skipAuthenticate(productCode)) {
-                  AccessLevel var10 = this.getAccessLevelForUserState();
-                  if (var10 != null) {
-                     AccessLevel it = var10;
-                     Bes2Device var10002 = this.getObcDeviceType(productCode);
+                  AccessLevel accessLevel = this.getAccessLevelForUserState();
+                  if (accessLevel != null) {
+                     AccessLevel level = accessLevel;
+                     Bes2Device obcDeviceType = this.getObcDeviceType(productCode);
                      $continuation.L$0 = this;
                      $continuation.label = 3;
-                     if (this.authenticate(it, var10002, $continuation) == var7) {
-                        return var7;
+                     if (this.authenticate(level, obcDeviceType, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                   }
                }
@@ -969,15 +969,15 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
             $continuation.L$0 = this;
             $continuation.label = 4;
-            if (this.readDatapointMappings($continuation) == var7) {
-               return var7;
+            if (this.readDatapointMappings($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
          $continuation.L$0 = this;
          $continuation.label = 5;
-         if (this.readErrorMemory($continuation) == var7) {
-            return var7;
+         if (this.readErrorMemory($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -990,68 +990,68 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    @Nullable
-   protected final Object startSession(@NotNull UdsSession session, @NotNull Continuation<? super Boolean> var2) {
+   protected final Object startSession(@NotNull UdsSession session, @NotNull Continuation<? super Boolean> $completion) {
       AbstractBes2ComponentAdapter.startSession$1 $continuation;
       label20: {
-         if (var2 instanceof AbstractBes2ComponentAdapter.startSession$1) {
-            $continuation = (AbstractBes2ComponentAdapter.startSession$1)var2;
+         if ($completion instanceof AbstractBes2ComponentAdapter.startSession$1) {
+            $continuation = (AbstractBes2ComponentAdapter.startSession$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.startSession$1(this, var2);
+         $continuation = new AbstractBes2ComponentAdapter.startSession$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object sessionCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewaySharedView var7 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getEnterSession();
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable enterSessionDataPoint = this.getBase().getEnterSession();
             $continuation.L$0 = session;
             $continuation.label = 1;
-            var10000 = var7.call(var10001, session, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            sessionCallResult = gateway.call(enterSessionDataPoint, session, $continuation);
+            if (sessionCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             session = (UdsSession)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            sessionCallResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either sessionResult = (Either)var10000;
+      Either sessionResult = (Either)sessionCallResult;
       sessionResult.handleLeft(EitherUtils.log(LOGGER, "Error entering " + session));
       return Boxing.boxBoolean(sessionResult.isRight());
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object readDatapointMappings(Continuation<? super Unit> var1) {
+   private final Object readDatapointMappings(Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.readDatapointMappings$1 $continuation;
       label54: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.readDatapointMappings$1) {
-            $continuation = (AbstractBes2ComponentAdapter.readDatapointMappings$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.readDatapointMappings$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readDatapointMappings$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label54;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readDatapointMappings$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.readDatapointMappings$1(this, $completion);
       }
 
       Iterator prevValue$iv;
-      Object var15;
+      Object coroutineSuspended;
       Object $result = $continuation.result;
-      var15 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       label47:
       switch ($continuation.label) {
          case 0: {
@@ -1083,8 +1083,8 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                Object prevValue$ivx = $this$update$iv.getValue();
                int nextValue$iv = ((Number)prevValue$ivx).intValue();
                boolean $i$a$$update$AbstractBes2ComponentAdapter$readDatapointMappings$3$1 = false;
-               Integer var27 = Boxing.boxInt(nextValue$iv - 1);
-               if ($this$update$iv.compareAndSet(prevValue$ivx, var27)) {
+               Integer decrementedCount = Boxing.boxInt(nextValue$iv - 1);
+               if ($this$update$iv.compareAndSet(prevValue$ivx, decrementedCount)) {
                   break label47;
                }
             }
@@ -1099,8 +1099,8 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          $continuation.L$0 = this;
          $continuation.L$1 = prevValue$iv;
          $continuation.label = 1;
-         if (this.readUdsDataPoint(it, $continuation) == var15) {
-            return var15;
+         if (this.readUdsDataPoint(it, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
          MutableStateFlow $this$update$iv = this._openRequestCount;
@@ -1127,35 +1127,35 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       }
 
       Context userRole = this.systemStateService.getCurrentContextNow();
-      Context[] var3 = new Context[]{Context.OEM, Context.SP};
-      return SetsKt.setOf(var3).contains(userRole) ? AccessLevel.LEVEL2 : AccessLevel.LEVEL1;
+      Context[] adminContexts = new Context[]{Context.OEM, Context.SP};
+      return SetsKt.setOf(adminContexts).contains(userRole) ? AccessLevel.LEVEL2 : AccessLevel.LEVEL1;
    }
 
    @Nullable
-   protected final Object authenticate(@NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Unit> var3) {
+   protected final Object authenticate(@NotNull AccessLevel level, @NotNull Bes2Device obcDeviceType, @NotNull Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.authenticate$1 $continuation;
       label37: {
-         if (var3 instanceof AbstractBes2ComponentAdapter.authenticate$1) {
-            $continuation = (AbstractBes2ComponentAdapter.authenticate$1)var3;
+         if ($completion instanceof AbstractBes2ComponentAdapter.authenticate$1) {
+            $continuation = (AbstractBes2ComponentAdapter.authenticate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.authenticate$1(this, var3);
+         $continuation = new AbstractBes2ComponentAdapter.authenticate$1(this, $completion);
       }
 
-      Either var17;
+      Either authResult;
       label31: {
          label40: {
             Object $result = $continuation.result;
-            Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  Bes2GatewaySharedView var14 = this.getGateway();
-                  Bes2UdsDataPoint.ICallable var10001 = this.getBase().getRequestSeed();
+                  Bes2GatewaySharedView seedGateway = this.getGateway();
+                  Bes2UdsDataPoint.ICallable requestSeedDataPoint = this.getBase().getRequestSeed();
                   $continuation.L$0 = this;
                   $continuation.L$1 = level;
                   $continuation.L$2 = obcDeviceType;
@@ -1164,45 +1164,45 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                   // gecastet (Original-Bytecode 142: invokeinterface call; 147: dup; 148: aload 10;
                   // 150: if_acmpne 190; 190: checkcast Either) - erst nach dem Vergleich mit
                   // COROUTINE_SUSPENDED wird auf Either gecastet.
-                  Object var10003 = var14.call(var10001, level, $continuation);
-                  if (var10003 == var10) {
-                     return var10;
+                  Object seedCallResult = seedGateway.call(requestSeedDataPoint, level, $continuation);
+                  if (seedCallResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
-                  var17 = (Either)var10003;
+                  authResult = (Either)seedCallResult;
                   break;
                case 1:
                   obcDeviceType = (Bes2Device)$continuation.L$2;
                   level = (AccessLevel)$continuation.L$1;
 
                   ResultKt.throwOnFailure($result);
-                  var17 = (Either)$result;
+                  authResult = (Either)$result;
                   break;
                case 2:
 
                   ResultKt.throwOnFailure($result);
-                  var17 = (Either)$result;
+                  authResult = (Either)$result;
                   break label40;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
             final Bes2Device obcDeviceType$final = obcDeviceType;
-            var17 = var17.observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$6(this, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse)lp$0))
+            authResult = authResult.observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$6(this, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse)lp$0))
                .andThen(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$7(this, obcDeviceType$final, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.SeedResponse)lp$0))
                .observeRight(lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$8(this, (byte[])lp$0));
-            Intrinsics.checkNotNullExpressionValue(var17, "gateway\n      .call(base\u2026e, Hex.toHexString(it)) }");
-            Either $this$andThenKt$iv = var17;
+            Intrinsics.checkNotNullExpressionValue(authResult, "gateway\n      .call(base\u2026e, Hex.toHexString(it)) }");
+            Either $this$andThenKt$iv = authResult;
             if ($this$andThenKt$iv.isLeft()) {
-               var17 = $this$andThenKt$iv.coerceLeft();
-               Intrinsics.checkNotNullExpressionValue(var17, "{\n    this.coerceLeft()\n  }");
+               authResult = $this$andThenKt$iv.coerceLeft();
+               Intrinsics.checkNotNullExpressionValue(authResult, "{\n    this.coerceLeft()\n  }");
                break label31;
             }
 
             byte[] it = (byte[])$this$andThenKt$iv.getRight();
-            Bes2GatewaySharedView var16 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var18 = this.getBase().getSendKey();
+            Bes2GatewaySharedView keyGateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable sendKeyDataPoint = this.getBase().getSendKey();
             Intrinsics.checkNotNullExpressionValue(it, "it");
-            KeyResponse var10002 = new KeyResponse(level, it);
+            KeyResponse keyResponse = new KeyResponse(level, it);
             $continuation.L$0 = this;
             $continuation.L$1 = null;
             $continuation.L$2 = null;
@@ -1211,17 +1211,17 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             // gecastet (Original-Bytecode 1836: invokeinterface call; 1837: dup; 1838: aload 10;
             // 1839: if_acmpne 363; 363: checkcast Either) - erst nach dem Vergleich mit
             // COROUTINE_SUSPENDED wird auf Either gecastet.
-            Object var10004 = var16.call(var18, var10002, $continuation);
-            if (var10004 == var10) {
-               return var10;
+            Object keyCallResult = keyGateway.call(sendKeyDataPoint, keyResponse, $continuation);
+            if (keyCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
-            var17 = (Either)var10004;
+            authResult = (Either)keyCallResult;
          }
 
-         var17 = var17;
+         authResult = authResult;
       }
 
-      var17.handle(
+      authResult.handle(
          EitherUtils.log(LOGGER, "Error in Seed&Key " + Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName()),
          lp$0 -> AbstractBes2ComponentAdapter.authenticate$lambda$10(this, (kotlin.Unit)lp$0)
       );
@@ -1242,23 +1242,23 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    @Nullable
-   protected final <T> Object readUdsDataPoint(@NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super T> var2) {
+   protected final <T> Object readUdsDataPoint(@NotNull UdsDataPointMapping<T> mapping, @NotNull Continuation<? super T> $completion) {
       AbstractBes2ComponentAdapter.readUdsDataPoint$1 $continuation;
       label24: {
-         if (var2 instanceof AbstractBes2ComponentAdapter.readUdsDataPoint$1) {
-            $continuation = (AbstractBes2ComponentAdapter.readUdsDataPoint$1)var2;
+         if ($completion instanceof AbstractBes2ComponentAdapter.readUdsDataPoint$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readUdsDataPoint$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label24;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readUdsDataPoint$1(this, var2);
+         $continuation = new AbstractBes2ComponentAdapter.readUdsDataPoint$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object readCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -1266,28 +1266,28 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
                return null;
             }
 
-            Bes2GatewaySharedView var7 = this.getGateway();
-            Bes2UdsDataPoint.IReadable var10001 = mapping.getUdsDefinition();
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.IReadable udsDefinition = mapping.getUdsDefinition();
             $continuation.L$0 = this;
             $continuation.L$1 = mapping;
             $continuation.label = 1;
-            var10000 = var7.read(var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            readCallResult = gateway.read(udsDefinition, $continuation);
+            if (readCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             mapping = (UdsDataPointMapping)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            readCallResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
       final UdsDataPointMapping mapping$final = mapping;
-      Either result = ((Either)var10000)
+      Either result = ((Either)readCallResult)
          .mapLeft(lp$0 -> AbstractBes2ComponentAdapter.readUdsDataPoint$lambda$11(mapping$final, this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
          .mapRight(lp$0 -> AbstractBes2ComponentAdapter.readUdsDataPoint$lambda$12(mapping$final, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
@@ -1306,37 +1306,37 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       return clearAndReadErrorMemory$suspendImpl(this, $completion);
    }
 
-   static Object clearAndReadErrorMemory$suspendImpl(AbstractBes2ComponentAdapter $this, Continuation var1) {
+   static Object clearAndReadErrorMemory$suspendImpl(AbstractBes2ComponentAdapter $this, Continuation $completion) {
       AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1 $continuation;
       label27: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1) {
-            $continuation = (AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1($this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.clearAndReadErrorMemory$1($this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object clearCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = $this;
             $continuation.label = 1;
-            var10000 = $this.clearErrorMemory($continuation);
-            if (var10000 == var5) {
-               return var5;
+            clearCallResult = $this.clearErrorMemory($continuation);
+            if (clearCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             $this = (AbstractBes2ComponentAdapter)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            clearCallResult = $result;
             break;
          case 2:
             Either clearResponse = (Either)$continuation.L$0;
@@ -1346,108 +1346,108 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either clearResponse = (Either)var10000;
+      Either clearResponse = (Either)clearCallResult;
       $continuation.L$0 = clearResponse;
       $continuation.label = 2;
-      return $this.readErrorMemory($continuation) == var5 ? var5 : clearResponse;
+      return $this.readErrorMemory($continuation) == coroutineSuspended ? coroutineSuspended : clearResponse;
    }
 
-   private final Object readErrorMemory(Continuation<? super Unit> var1) {
+   private final Object readErrorMemory(Continuation<? super Unit> $completion) {
       AbstractBes2ComponentAdapter.readErrorMemory$1 $continuation;
       label20: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.readErrorMemory$1) {
-            $continuation = (AbstractBes2ComponentAdapter.readErrorMemory$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.readErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.readErrorMemory$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.readErrorMemory$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.readErrorMemory$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object readErrorCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewaySharedView var5 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getReadErrorMemory();
-            Unit var10002 = Unit.INSTANCE;
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable readErrorMemoryDataPoint = this.getBase().getReadErrorMemory();
+            Unit unitArgument = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = var5.call(var10001, var10002, $continuation);
-            if (var10000 == var4) {
-               return var4;
+            readErrorCallResult = gateway.call(readErrorMemoryDataPoint, unitArgument, $continuation);
+            if (readErrorCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            readErrorCallResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      ((Either)var10000).handle(lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$13(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$14(this, (java.util.List)lp$0));
+      ((Either)readErrorCallResult).handle(lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$13(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2ComponentAdapter.readErrorMemory$lambda$14(this, (java.util.List)lp$0));
       return Unit.INSTANCE;
    }
 
-   private final Object clearErrorMemory(Continuation<? super Either<ErrorResult, Unit>> var1) {
+   private final Object clearErrorMemory(Continuation<? super Either<ErrorResult, Unit>> $completion) {
       AbstractBes2ComponentAdapter.clearErrorMemory$1 $continuation;
       label20: {
-         if (var1 instanceof AbstractBes2ComponentAdapter.clearErrorMemory$1) {
-            $continuation = (AbstractBes2ComponentAdapter.clearErrorMemory$1)var1;
+         if ($completion instanceof AbstractBes2ComponentAdapter.clearErrorMemory$1) {
+            $continuation = (AbstractBes2ComponentAdapter.clearErrorMemory$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new AbstractBes2ComponentAdapter.clearErrorMemory$1(this, var1);
+         $continuation = new AbstractBes2ComponentAdapter.clearErrorMemory$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object clearCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewaySharedView var5 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getClearErrorMemory();
-            Unit var10002 = Unit.INSTANCE;
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable clearErrorMemoryDataPoint = this.getBase().getClearErrorMemory();
+            Unit unitArgument = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = var5.call(var10001, var10002, $continuation);
-            if (var10000 == var4) {
-               return var4;
+            clearCallResult = gateway.call(clearErrorMemoryDataPoint, unitArgument, $continuation);
+            if (clearCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            clearCallResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var6 = ((Either)var10000)
+      Either clearResponse = ((Either)clearCallResult)
          .observeLeft(EitherUtils.log(LOGGER, "Error clearing error memory " + Reflection.getOrCreateKotlinClass(this.getBase().getClass()).getSimpleName()));
-      Intrinsics.checkNotNullExpressionValue(var6, "gateway\n      .call(base\u2026ase::class.simpleName}\"))");
-      return var6;
+      Intrinsics.checkNotNullExpressionValue(clearResponse, "gateway\n      .call(base\u2026ase::class.simpleName}\"))");
+      return clearResponse;
    }
 
    private final List<BikeComponentIssue> getIssues(List<DtcResponse> dtcResponses) {
-      List var10000 = dtcResponses.stream()
+      List issueList = dtcResponses.stream()
          .map(AbstractBes2ComponentAdapter::getIssues$lambda$15)
          .map(AbstractBes2ComponentAdapter::getIssues$lambda$16)
          .map(lp$0 -> AbstractBes2ComponentAdapter.getIssues$lambda$17(this, (String)lp$0))
          .toList();
-      Intrinsics.checkNotNullExpressionValue(var10000, "dtcResponses.stream().ma\u2026ion.BES2))\n    }.toList()");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(issueList, "dtcResponses.stream().ma\u2026ion.BES2))\n    }.toList()");
+      return issueList;
    }
 
    private static final void authenticate$lambda$6(AbstractBes2ComponentAdapter this$0, SeedResponse it) {
@@ -1458,13 +1458,13 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    private static final Either authenticate$lambda$7(AbstractBes2ComponentAdapter this$0, Bes2Device $obcDeviceType, SeedResponse it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($obcDeviceType, "$obcDeviceType");
-      SecurityApi var10000 = this$0.securityApi;
+      SecurityApi securityApiValue = this$0.securityApi;
       if (this$0.securityApi == null) {
          Intrinsics.throwUninitializedPropertyAccessException("securityApi");
-         var10000 = null;
+         securityApiValue = null;
       }
 
-      return var10000.getKeyForSeed(it.getLevel(), it.getSeed(), $obcDeviceType);
+      return securityApiValue.getKeyForSeed(it.getLevel(), it.getSeed(), $obcDeviceType);
    }
 
    private static final void authenticate$lambda$8(AbstractBes2ComponentAdapter this$0, byte[] it) {
@@ -1500,9 +1500,9 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
 
    private static final void readErrorMemory$lambda$14(AbstractBes2ComponentAdapter this$0, List it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      MutableStateFlow var10000 = this$0._issues;
+      MutableStateFlow issuesFlow = this$0._issues;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var10000.setValue(this$0.getIssues(it));
+      issuesFlow.setValue(this$0.getIssues(it));
    }
 
    private static final byte[] getIssues$lambda$15(DtcResponse it) {
@@ -1510,19 +1510,19 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
    }
 
    private static final String getIssues$lambda$16(byte[] it) {
-      String var10000 = Hex.toHexString(it);
-      Intrinsics.checkNotNullExpressionValue(var10000, "toHexString(it)");
-      var10000 = var10000.toUpperCase(Locale.ROOT);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-      return var10000;
+      String hexCode = Hex.toHexString(it);
+      Intrinsics.checkNotNullExpressionValue(hexCode, "toHexString(it)");
+      hexCode = hexCode.toUpperCase(Locale.ROOT);
+      Intrinsics.checkNotNullExpressionValue(hexCode, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+      return hexCode;
    }
 
    private static final BikeComponentIssue getIssues$lambda$17(AbstractBes2ComponentAdapter this$0, String it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      IssueDetailsProvider var10000 = this$0.getIssueDetailsProvider();
-      Context var10001 = Context.UNKNOWN;
+      IssueDetailsProvider issueProvider = this$0.getIssueDetailsProvider();
+      Context unknownContext = Context.UNKNOWN;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return var10000.createBikeComponentIssue(var10001, new BikeComponentIssueMetaData(it, null, 0, BikeGeneration.BES2, null, 22, null));
+      return issueProvider.createBikeComponentIssue(unknownContext, new BikeComponentIssueMetaData(it, null, 0, BikeGeneration.BES2, null, 22, null));
    }
 
    public static final Object access$doOnComponentConnected(AbstractBes2ComponentAdapter $this, Continuation $completion) {
@@ -2092,15 +2092,15 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
          label29: {
-            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  AbstractBes2ComponentAdapter var10000 = this.this$0;
-                  Continuation var10001 = this;
+                  AbstractBes2ComponentAdapter adapter = this.this$0;
+                  Continuation completion = this;
                   this.label = 1;
-                  if (AbstractBes2ComponentAdapter.access$doOnComponentConnected(var10000, var10001) == var2) {
-                     return var2;
+                  if (AbstractBes2ComponentAdapter.access$doOnComponentConnected(adapter, completion) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
@@ -2114,10 +2114,10 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
             }
 
             if (((EConnectedState)AbstractBes2ComponentAdapter.access$get_connectedState$p(this.this$0).getValue()).getConnected()) {
-               Function1 var3 = this.$continuation;
+               Function1 continuation = this.$continuation;
                this.label = 2;
-               if (var3.invoke(this) == var2) {
-                  return var2;
+               if (continuation.invoke(this) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
          }
@@ -2159,11 +2159,11 @@ public abstract class AbstractBes2ComponentAdapter<T extends Bes2ComponentAddres
          this.this$0.get_componentConnectedAndReadOut().setValue(false);
          AbstractBes2ComponentAdapter.access$get_issues$p(this.this$0).setValue(CollectionsKt.emptyList());
          Iterable $this$forEach$iv = AbstractBes2ComponentAdapter.access$getDataPointMappings$p(this.this$0);
-         AbstractBes2ComponentAdapter var2 = this.this$0;
+         AbstractBes2ComponentAdapter adapter = this.this$0;
 
          for (Object element$iv : $this$forEach$iv) {
             UdsDataPointMapping it = (UdsDataPointMapping)element$iv;
-            AbstractBes2ComponentAdapter.access$resetDataPoint(var2, it);
+            AbstractBes2ComponentAdapter.access$resetDataPoint(adapter, it);
          }
 
          AbstractBes2ComponentAdapter.access$resetDataPoint(this.this$0, AbstractBes2ComponentAdapter.access$getProductCodeMapping(this.this$0));

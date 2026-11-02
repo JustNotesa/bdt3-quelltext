@@ -109,8 +109,8 @@ public abstract sealed class MigrationAction
          this.tablesToDelete = tablesToDelete;
       }
 
-      public AutoReCreateTable(int var1, Set var2, Set var3, int var4, DefaultConstructorMarker var5) {
-         this(var1, var2, ((var4 & 4) != 0 ? SetsKt.emptySet() : var3));
+      public AutoReCreateTable(int newVersion, Set tables, Set tablesToDelete, int mask, DefaultConstructorMarker $constructor_marker) {
+         this(newVersion, tables, ((mask & 4) != 0 ? SetsKt.emptySet() : tablesToDelete));
       }
 
       @NotNull

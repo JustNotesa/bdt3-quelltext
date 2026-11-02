@@ -91,11 +91,11 @@ public final class InspectionReportDataCollector extends AbstractServiceBookEntr
       Intrinsics.checkNotNullParameter(serviceBookEntry, "serviceBookEntry");
       InspectionReportData reportData = new InspectionReportData();
       if (serviceBookEntry.getEntryType() == EntryType.SERVICE_INSPECTION) {
-         EntryDetails var10000 = serviceBookEntry.getEntryDetails();
+         EntryDetails entryDetailsRaw = serviceBookEntry.getEntryDetails();
          Intrinsics.checkNotNull(
-            var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.ServiceInspectionDetails"
+            entryDetailsRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.ServiceInspectionDetails"
          );
-         ServiceInspectionDetails entryDetails = (ServiceInspectionDetails)var10000;
+         ServiceInspectionDetails entryDetails = (ServiceInspectionDetails)entryDetailsRaw;
          ServiceInspectionResult inspectionResults = entryDetails.getInspectionResults();
          String note = inspectionResults.getNote();
          reportData = this.getInspectionReportData(inspectionResults, note, serviceBookEntry.getDate(), serviceBookEntry.getOdometer());
@@ -112,11 +112,11 @@ public final class InspectionReportDataCollector extends AbstractServiceBookEntr
    private final InspectionReportData<InspectionCategoryModel, InspectionAction> getInspectionReportData(
       ServiceInspectionResult inspectionResults, String note, ZonedDateTime zonedDateTime, Long odometerValue
    ) {
-      Map var10000 = this.inspectionListModelHelper.createListFromResult(inspectionResults);
-      Intrinsics.checkNotNullExpressionValue(var10000, "inspectionListModelHelpe\u2026\n      inspectionResults)");
-      Map inspectionResultModel = var10000;
-      InspectionReportData var6 = this.inspectionReportGenerator.createPdfReportData(note, inspectionResultModel, zonedDateTime, odometerValue);
-      Intrinsics.checkNotNullExpressionValue(var6, "inspectionReportGenerato\u2026dDateTime, odometerValue)");
-      return var6;
+      Map inspectionResultModelRaw = this.inspectionListModelHelper.createListFromResult(inspectionResults);
+      Intrinsics.checkNotNullExpressionValue(inspectionResultModelRaw, "inspectionListModelHelpe\u2026\n      inspectionResults)");
+      Map inspectionResultModel = inspectionResultModelRaw;
+      InspectionReportData reportData = this.inspectionReportGenerator.createPdfReportData(note, inspectionResultModel, zonedDateTime, odometerValue);
+      Intrinsics.checkNotNullExpressionValue(reportData, "inspectionReportGenerato\u2026dDateTime, odometerValue)");
+      return reportData;
    }
 }

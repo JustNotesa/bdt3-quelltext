@@ -117,30 +117,30 @@ public final class UpdateSetsResponseAttributesSoftwareFirmware {
    }
 
    public UpdateSetsResponseAttributesSoftwareFirmware(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      UpdateSetsResponseAttributesSoftwareFirmware.Pki var5,
-      long var6,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      int var12,
-      DefaultConstructorMarker var13
+      String productCode,
+      String localizedReleaseNotes,
+      String softwareVersion,
+      String hardwareSoftwareVersion,
+      UpdateSetsResponseAttributesSoftwareFirmware.Pki pki,
+      long fileSizeBytes,
+      String fileHash,
+      String downloadUrl,
+      String partNumber,
+      String serialNumber,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var8,
-         var9,
-         (String)((var12 & 256) != 0 ? null : var10),
-         (String)((var12 & 512) != 0 ? null : var11)
+         productCode,
+         localizedReleaseNotes,
+         softwareVersion,
+         hardwareSoftwareVersion,
+         pki,
+         fileSizeBytes,
+         fileHash,
+         downloadUrl,
+         (String)((mask & 256) != 0 ? null : partNumber),
+         (String)((mask & 512) != 0 ? null : serialNumber)
       );
    }
 
@@ -268,61 +268,61 @@ public final class UpdateSetsResponseAttributesSoftwareFirmware {
    }
 
    public static UpdateSetsResponseAttributesSoftwareFirmware copy$default(
-      UpdateSetsResponseAttributesSoftwareFirmware var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      UpdateSetsResponseAttributesSoftwareFirmware.Pki var5,
-      long var6,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      int var12,
-      Object var13
+      UpdateSetsResponseAttributesSoftwareFirmware self,
+      String productCode,
+      String localizedReleaseNotes,
+      String softwareVersion,
+      String hardwareSoftwareVersion,
+      UpdateSetsResponseAttributesSoftwareFirmware.Pki pki,
+      long fileSizeBytes,
+      String fileHash,
+      String downloadUrl,
+      String partNumber,
+      String serialNumber,
+      int mask,
+      Object marker
    ) {
-      if ((var12 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var12 & 2) != 0) {
-         var2 = var0.localizedReleaseNotes;
+      if ((mask & 2) != 0) {
+         localizedReleaseNotes = self.localizedReleaseNotes;
       }
 
-      if ((var12 & 4) != 0) {
-         var3 = var0.softwareVersion;
+      if ((mask & 4) != 0) {
+         softwareVersion = self.softwareVersion;
       }
 
-      if ((var12 & 8) != 0) {
-         var4 = var0.hardwareSoftwareVersion;
+      if ((mask & 8) != 0) {
+         hardwareSoftwareVersion = self.hardwareSoftwareVersion;
       }
 
-      if ((var12 & 16) != 0) {
-         var5 = var0.pki;
+      if ((mask & 16) != 0) {
+         pki = self.pki;
       }
 
-      if ((var12 & 32) != 0) {
-         var6 = var0.fileSizeBytes;
+      if ((mask & 32) != 0) {
+         fileSizeBytes = self.fileSizeBytes;
       }
 
-      if ((var12 & 64) != 0) {
-         var8 = var0.fileHash;
+      if ((mask & 64) != 0) {
+         fileHash = self.fileHash;
       }
 
-      if ((var12 & 128) != 0) {
-         var9 = var0.downloadUrl;
+      if ((mask & 128) != 0) {
+         downloadUrl = self.downloadUrl;
       }
 
-      if ((var12 & 256) != 0) {
-         var10 = var0.partNumber;
+      if ((mask & 256) != 0) {
+         partNumber = self.partNumber;
       }
 
-      if ((var12 & 512) != 0) {
-         var11 = var0.serialNumber;
+      if ((mask & 512) != 0) {
+         serialNumber = self.serialNumber;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var8, var9, var10, var11);
+      return self.copy(productCode, localizedReleaseNotes, softwareVersion, hardwareSoftwareVersion, pki, fileSizeBytes, fileHash, downloadUrl, partNumber, serialNumber);
    }
 
    @NotNull
@@ -369,26 +369,26 @@ public final class UpdateSetsResponseAttributesSoftwareFirmware {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsResponseAttributesSoftwareFirmware var2)) {
+      } else if (!(other instanceof UpdateSetsResponseAttributesSoftwareFirmware otherUpdateSetsResponseAttributesSoftwareFirmware)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherUpdateSetsResponseAttributesSoftwareFirmware.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.localizedReleaseNotes, var2.localizedReleaseNotes)) {
+      } else if (!Intrinsics.areEqual(this.localizedReleaseNotes, otherUpdateSetsResponseAttributesSoftwareFirmware.localizedReleaseNotes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherUpdateSetsResponseAttributesSoftwareFirmware.softwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.hardwareSoftwareVersion, otherUpdateSetsResponseAttributesSoftwareFirmware.hardwareSoftwareVersion)) {
          return false;
-      } else if (this.pki != var2.pki) {
+      } else if (this.pki != otherUpdateSetsResponseAttributesSoftwareFirmware.pki) {
          return false;
-      } else if (this.fileSizeBytes != var2.fileSizeBytes) {
+      } else if (this.fileSizeBytes != otherUpdateSetsResponseAttributesSoftwareFirmware.fileSizeBytes) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileHash, var2.fileHash)) {
+      } else if (!Intrinsics.areEqual(this.fileHash, otherUpdateSetsResponseAttributesSoftwareFirmware.fileHash)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl)) {
+      } else if (!Intrinsics.areEqual(this.downloadUrl, otherUpdateSetsResponseAttributesSoftwareFirmware.downloadUrl)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.partNumber, var2.partNumber) ? false : Intrinsics.areEqual(this.serialNumber, var2.serialNumber);
+         return !Intrinsics.areEqual(this.partNumber, otherUpdateSetsResponseAttributesSoftwareFirmware.partNumber) ? false : Intrinsics.areEqual(this.serialNumber, otherUpdateSetsResponseAttributesSoftwareFirmware.serialNumber);
       }
    }
 

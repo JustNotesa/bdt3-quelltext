@@ -144,29 +144,29 @@ public final class IssueCertificateParameters {
    }
 
    public static IssueCertificateParameters copy$default(
-      IssueCertificateParameters var0, byte[] var1, RoleType var2, String var3, Function1 var4, boolean var5, int var6, Object var7
+      IssueCertificateParameters this$0, byte[] publicKeyFromHsm, RoleType targetRole, String serialNumberHsm, Function1 calculateSignature, boolean isTestCertificate, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.publicKeyFromHsm;
+      if ((mask & 1) != 0) {
+         publicKeyFromHsm = this$0.publicKeyFromHsm;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.targetRole;
+      if ((mask & 2) != 0) {
+         targetRole = this$0.targetRole;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.serialNumberHsm;
+      if ((mask & 4) != 0) {
+         serialNumberHsm = this$0.serialNumberHsm;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.calculateSignature;
+      if ((mask & 8) != 0) {
+         calculateSignature = this$0.calculateSignature;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.isTestCertificate;
+      if ((mask & 16) != 0) {
+         isTestCertificate = this$0.isTestCertificate;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(publicKeyFromHsm, targetRole, serialNumberHsm, calculateSignature, isTestCertificate);
    }
 
    @NotNull
@@ -191,29 +191,29 @@ public final class IssueCertificateParameters {
       result = result * 31 + this.targetRole.hashCode();
       result = result * 31 + this.serialNumberHsm.hashCode();
       result = result * 31 + this.calculateSignature.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.isTestCertificate ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte isTestCertificateFlag = (byte)(this.isTestCertificate ? 1 : 0);
       if (this.isTestCertificate) {
-         var10001 = 1;
+         isTestCertificateFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + isTestCertificateFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IssueCertificateParameters var2)) {
+      } else if (!(other instanceof IssueCertificateParameters otherIssueCertificateParameters)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.publicKeyFromHsm, var2.publicKeyFromHsm)) {
+      } else if (!Intrinsics.areEqual(this.publicKeyFromHsm, otherIssueCertificateParameters.publicKeyFromHsm)) {
          return false;
-      } else if (this.targetRole != var2.targetRole) {
+      } else if (this.targetRole != otherIssueCertificateParameters.targetRole) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumberHsm, var2.serialNumberHsm)) {
+      } else if (!Intrinsics.areEqual(this.serialNumberHsm, otherIssueCertificateParameters.serialNumberHsm)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.calculateSignature, var2.calculateSignature) ? false : this.isTestCertificate == var2.isTestCertificate;
+         return !Intrinsics.areEqual(this.calculateSignature, otherIssueCertificateParameters.calculateSignature) ? false : this.isTestCertificate == otherIssueCertificateParameters.isTestCertificate;
       }
    }
 }

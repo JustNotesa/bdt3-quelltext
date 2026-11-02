@@ -4,7 +4,7 @@ import com.bosch.ebike.diagnostic.common.common.ErrorResult;
 import com.bosch.ebike.diagnostic.common.common.either.Either;
 
 public interface SecurityModuleDriver extends AutoCloseable {
-   Either<ErrorResult, byte[]> signEddsa(byte[] var1);
+   Either<ErrorResult, byte[]> signEddsa(byte[] msg);
 
    Either<ErrorResult, byte[]> getPublicKey();
 

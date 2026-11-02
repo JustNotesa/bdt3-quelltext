@@ -68,11 +68,11 @@ public enum Bes2BuiDistanceUnit {
 
       @NotNull
       public final Bes2BuiDistanceUnit fromId(byte id) {
-         Bes2BuiDistanceUnit[] var2 = Bes2BuiDistanceUnit.values();
-         int var3 = 0;
+         Bes2BuiDistanceUnit[] enumValues = Bes2BuiDistanceUnit.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BuiDistanceUnit value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BuiDistanceUnit value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

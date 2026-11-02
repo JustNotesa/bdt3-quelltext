@@ -26,9 +26,9 @@ public final class ReportsErrorCodesFormatter$createErrorCodeData$$inlined$sorte
    @Override
    public final int compare(T a, T b) {
       Issue obj = (Issue)a;
-      Comparable var10000 = obj.getSeverity();
+      Comparable aValueRaw = obj.getSeverity();
       obj = (Issue)b;
-      Comparable var5 = var10000;
-      return ComparisonsKt.compareValues(var5, obj.getSeverity());
+      Comparable aValue = aValueRaw;
+      return ComparisonsKt.compareValues(aValue, obj.getSeverity());
    }
 }

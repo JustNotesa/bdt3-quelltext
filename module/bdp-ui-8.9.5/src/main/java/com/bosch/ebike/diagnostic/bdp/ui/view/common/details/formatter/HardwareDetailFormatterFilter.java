@@ -77,67 +77,67 @@ public final class HardwareDetailFormatterFilter {
       Intrinsics.checkNotNullParameter(bdDetailInfo, "bdDetailInfo");
       Intrinsics.checkNotNullParameter(bdDetailInfoList, "bdDetailInfoList");
       Intrinsics.checkNotNullParameter(dependencies, "dependencies");
-      DiagnosticDetailId var4 = bdDetailInfo.getDetailId();
-      FilterResult var10000;
-      if (Intrinsics.areEqual(var4, AbsBrakeHoseLengthFromCaliper.INSTANCE)) {
-         var10000 = this.applyAbsHoseFilter(bdDetailInfoList);
-      } else if (Intrinsics.areEqual(var4, AbsBrakeHoseLengthFromMasterCylinder.INSTANCE)) {
-         var10000 = this.applyAbsHoseFilter(bdDetailInfoList);
-      } else if (Intrinsics.areEqual(var4, BcmLatestGnssTimestamp.INSTANCE)) {
-         Object var5 = bdDetailInfo.getValue();
-         var10000 = this.applyLatestGnssTimestampFilter(var5 instanceof Long ? (Long)var5 : null);
-      } else if (Intrinsics.areEqual(var4, ModemFirmwareVersion.INSTANCE)) {
-         Object var6 = bdDetailInfo.getValue();
-         var10000 = this.applyBlankFilter(var6 instanceof String ? (String)var6 : null);
-      } else if (Intrinsics.areEqual(var4, BduLockFeatureEnabled.INSTANCE)) {
-         var10000 = this.applyBduLockFilter(dependencies);
-      } else if (Intrinsics.areEqual(var4, BduLocked.INSTANCE)) {
-         var10000 = this.applyBduLockFilter(dependencies);
-      } else if (Intrinsics.areEqual(var4, Bes2BikeLightConfiguration.INSTANCE)) {
-         var10000 = FilterResult.PASSED;
-      } else if (Intrinsics.areEqual(var4, Bes3BikeLightConfiguration.INSTANCE)) {
-         Object var7 = bdDetailInfo.getValue();
-         var10000 = this.applyLightAvailableFilter(
-            var7 instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration
-               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration)var7
+      DiagnosticDetailId detailId = bdDetailInfo.getDetailId();
+      FilterResult filterResult;
+      if (Intrinsics.areEqual(detailId, AbsBrakeHoseLengthFromCaliper.INSTANCE)) {
+         filterResult = this.applyAbsHoseFilter(bdDetailInfoList);
+      } else if (Intrinsics.areEqual(detailId, AbsBrakeHoseLengthFromMasterCylinder.INSTANCE)) {
+         filterResult = this.applyAbsHoseFilter(bdDetailInfoList);
+      } else if (Intrinsics.areEqual(detailId, BcmLatestGnssTimestamp.INSTANCE)) {
+         Object gnssTimestampValue = bdDetailInfo.getValue();
+         filterResult = this.applyLatestGnssTimestampFilter(gnssTimestampValue instanceof Long ? (Long)gnssTimestampValue : null);
+      } else if (Intrinsics.areEqual(detailId, ModemFirmwareVersion.INSTANCE)) {
+         Object modemFirmwareVersion = bdDetailInfo.getValue();
+         filterResult = this.applyBlankFilter(modemFirmwareVersion instanceof String ? (String)modemFirmwareVersion : null);
+      } else if (Intrinsics.areEqual(detailId, BduLockFeatureEnabled.INSTANCE)) {
+         filterResult = this.applyBduLockFilter(dependencies);
+      } else if (Intrinsics.areEqual(detailId, BduLocked.INSTANCE)) {
+         filterResult = this.applyBduLockFilter(dependencies);
+      } else if (Intrinsics.areEqual(detailId, Bes2BikeLightConfiguration.INSTANCE)) {
+         filterResult = FilterResult.PASSED;
+      } else if (Intrinsics.areEqual(detailId, Bes3BikeLightConfiguration.INSTANCE)) {
+         Object bikeLightConfiguration = bdDetailInfo.getValue();
+         filterResult = this.applyLightAvailableFilter(
+            bikeLightConfiguration instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration
+               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration)bikeLightConfiguration
                : null
          );
       } else {
-         var10000 = Intrinsics.areEqual(var4, BikeLightPower.INSTANCE)
+         filterResult = Intrinsics.areEqual(detailId, BikeLightPower.INSTANCE)
             ? this.applyLightAvailableFilterOld(bdDetailInfoList)
             : (
-               Intrinsics.areEqual(var4, SystemLockFeatureEnabled.INSTANCE)
+               Intrinsics.areEqual(detailId, SystemLockFeatureEnabled.INSTANCE)
                   ? this.applyBrcLockFilter(dependencies)
-                  : (Intrinsics.areEqual(var4, SystemLocked.INSTANCE) ? this.applyBrcLockFilter(dependencies) : FilterResult.PASSED)
+                  : (Intrinsics.areEqual(detailId, SystemLocked.INSTANCE) ? this.applyBrcLockFilter(dependencies) : FilterResult.PASSED)
             );
       }
 
-      return var10000;
+      return filterResult;
    }
 
    private final FilterResult applyAbsHoseFilter(List<? extends DiagnosticDetail<?>> bdDetailInfoList) {
-      Iterable var4 = bdDetailInfoList;
-      Iterator var5 = var4.iterator();
+      Iterable details = bdDetailInfoList;
+      Iterator iterator = details.iterator();
 
-      Object var10000;
+      Object matchingDetail;
       while (true) {
-         if (var5.hasNext()) {
-            Object var6 = var5.next();
-            DiagnosticDetail it = (DiagnosticDetail)var6;
+         if (iterator.hasNext()) {
+            Object element = iterator.next();
+            DiagnosticDetail it = (DiagnosticDetail)element;
             if (!Intrinsics.areEqual(it.getDetail(), AbsCalibrationType.INSTANCE)) {
                continue;
             }
 
-            var10000 = var6;
+            matchingDetail = element;
             break;
          }
 
-         var10000 = null;
+         matchingDetail = null;
          break;
       }
 
-      Object var3 = (DiagnosticDetail)var10000 != null ? ((DiagnosticDetail)var10000).getValue() : null;
-      String absCalibrationType = var3 instanceof String ? (String)var3 : null;
+      Object absCalibrationTypeValue = (DiagnosticDetail)matchingDetail != null ? ((DiagnosticDetail)matchingDetail).getValue() : null;
+      String absCalibrationType = absCalibrationTypeValue instanceof String ? (String)absCalibrationTypeValue : null;
       return CalibrationType.hasBrakeHoses(absCalibrationType) ? FilterResult.PASSED : FilterResult.NOT_APPLICABLE;
    }
 
@@ -155,59 +155,59 @@ public final class HardwareDetailFormatterFilter {
    }
 
    private final FilterResult applyBduLockFilter(List<? extends DiagnosticDetail<?>> dependencies) {
-      Iterable var5 = dependencies;
-      Iterator var6 = var5.iterator();
+      Iterable details = dependencies;
+      Iterator iterator = details.iterator();
 
-      Object var10000;
+      Object matchingDetail;
       while (true) {
-         if (var6.hasNext()) {
-            Object var7 = var6.next();
-            DiagnosticDetail it = (DiagnosticDetail)var7;
+         if (iterator.hasNext()) {
+            Object element = iterator.next();
+            DiagnosticDetail it = (DiagnosticDetail)element;
             if (!Intrinsics.areEqual(it.getDetail(), BduFeaturePropertiesRelease1.INSTANCE)) {
                continue;
             }
 
-            var10000 = var7;
+            matchingDetail = element;
             break;
          }
 
-         var10000 = null;
+         matchingDetail = null;
          break;
       }
 
-      DiagnosticDetail var4 = (DiagnosticDetail)var10000;
-      Object var3 = var4 != null ? var4.getValue() : null;
-      DriveUnitFeaturePropertiesRelease1 featureProperties = var3 instanceof DriveUnitFeaturePropertiesRelease1
-         ? (DriveUnitFeaturePropertiesRelease1)var3
+      DiagnosticDetail bduFeatureDetail = (DiagnosticDetail)matchingDetail;
+      Object featurePropertiesValue = bduFeatureDetail != null ? bduFeatureDetail.getValue() : null;
+      DriveUnitFeaturePropertiesRelease1 featureProperties = featurePropertiesValue instanceof DriveUnitFeaturePropertiesRelease1
+         ? (DriveUnitFeaturePropertiesRelease1)featurePropertiesValue
          : null;
       return featureProperties != null && featureProperties.getComponentLockingSupport() ? FilterResult.PASSED : FilterResult.NOT_AVAILABLE;
    }
 
    private final FilterResult applyBrcLockFilter(List<? extends DiagnosticDetail<?>> dependencies) {
-      Iterable var5 = dependencies;
-      Iterator var6 = var5.iterator();
+      Iterable details = dependencies;
+      Iterator iterator = details.iterator();
 
-      Object var10000;
+      Object matchingDetail;
       while (true) {
-         if (var6.hasNext()) {
-            Object var7 = var6.next();
-            DiagnosticDetail it = (DiagnosticDetail)var7;
+         if (iterator.hasNext()) {
+            Object element = iterator.next();
+            DiagnosticDetail it = (DiagnosticDetail)element;
             if (!Intrinsics.areEqual(it.getDetail(), BrcFeaturePropertiesRelease2.INSTANCE)) {
                continue;
             }
 
-            var10000 = var7;
+            matchingDetail = element;
             break;
          }
 
-         var10000 = null;
+         matchingDetail = null;
          break;
       }
 
-      DiagnosticDetail var4 = (DiagnosticDetail)var10000;
-      Object var3 = var4 != null ? var4.getValue() : null;
-      RemoteControlFeaturePropertiesRelease2 featureProperties = var3 instanceof RemoteControlFeaturePropertiesRelease2
-         ? (RemoteControlFeaturePropertiesRelease2)var3
+      DiagnosticDetail brcFeatureDetail = (DiagnosticDetail)matchingDetail;
+      Object featurePropertiesValue = brcFeatureDetail != null ? brcFeatureDetail.getValue() : null;
+      RemoteControlFeaturePropertiesRelease2 featureProperties = featurePropertiesValue instanceof RemoteControlFeaturePropertiesRelease2
+         ? (RemoteControlFeaturePropertiesRelease2)featurePropertiesValue
          : null;
       return featureProperties != null && featureProperties.getSystemLocking() ? FilterResult.PASSED : FilterResult.NOT_AVAILABLE;
    }
@@ -218,29 +218,29 @@ public final class HardwareDetailFormatterFilter {
    }
 
    private final FilterResult applyLightAvailableFilterOld(List<? extends DiagnosticDetail<?>> bdDetailInfoList) {
-      Iterable var5 = bdDetailInfoList;
-      Iterator var6 = var5.iterator();
+      Iterable details = bdDetailInfoList;
+      Iterator iterator = details.iterator();
 
-      Object var10000;
+      Object matchingDetail;
       while (true) {
-         if (var6.hasNext()) {
-            Object var7 = var6.next();
-            DiagnosticDetail it = (DiagnosticDetail)var7;
+         if (iterator.hasNext()) {
+            Object element = iterator.next();
+            DiagnosticDetail it = (DiagnosticDetail)element;
             if (!Intrinsics.areEqual(it.getDetail(), BikeLightAvailable.INSTANCE)) {
                continue;
             }
 
-            var10000 = var7;
+            matchingDetail = element;
             break;
          }
 
-         var10000 = null;
+         matchingDetail = null;
          break;
       }
 
-      DiagnosticDetail var4 = (DiagnosticDetail)var10000;
-      Object var3 = var4 != null ? var4.getValue() : null;
-      Boolean lightAvailable = var3 instanceof Boolean ? (Boolean)var3 : null;
+      DiagnosticDetail lightAvailableDetail = (DiagnosticDetail)matchingDetail;
+      Object lightAvailableValue = lightAvailableDetail != null ? lightAvailableDetail.getValue() : null;
+      Boolean lightAvailable = lightAvailableValue instanceof Boolean ? (Boolean)lightAvailableValue : null;
       return Intrinsics.areEqual(lightAvailable, true) ? FilterResult.PASSED : FilterResult.NOT_APPLICABLE;
    }
 }

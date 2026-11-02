@@ -39,6 +39,6 @@ public class ConfigurationExportErrorPopup extends BdJavaViewPopup<BdSimplePopup
    }
 
    public interface Provider {
-      ConfigurationExportErrorPopup get(Consumer<Boolean> var1, StringBinding var2, StringExpression var3);
+      ConfigurationExportErrorPopup get(Consumer<Boolean> consumer, StringBinding heading, StringExpression description);
    }
 }

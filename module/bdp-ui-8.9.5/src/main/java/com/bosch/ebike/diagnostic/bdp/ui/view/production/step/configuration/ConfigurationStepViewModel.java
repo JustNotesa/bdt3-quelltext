@@ -441,6 +441,6 @@ public class ConfigurationStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      ConfigurationStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      ConfigurationStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

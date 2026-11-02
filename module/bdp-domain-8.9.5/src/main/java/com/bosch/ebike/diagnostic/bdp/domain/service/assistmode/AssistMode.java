@@ -94,20 +94,20 @@ public final class AssistMode implements Identifiable {
       return new AssistMode(id, name, description);
    }
 
-   public static AssistMode copy$default(AssistMode var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.getId();
+   public static AssistMode copy$default(AssistMode this$0, String id, String name, String description, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = this$0.getId();
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = this$0.name;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.description;
+      if ((mask & 4) != 0) {
+         description = this$0.description;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(id, name, description);
    }
 
    @NotNull
@@ -127,12 +127,12 @@ public final class AssistMode implements Identifiable {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AssistMode var2)) {
+      } else if (!(other instanceof AssistMode otherAssistMode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getId(), var2.getId())) {
+      } else if (!Intrinsics.areEqual(this.getId(), otherAssistMode.getId())) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.name, var2.name) ? false : Intrinsics.areEqual(this.description, var2.description);
+         return !Intrinsics.areEqual(this.name, otherAssistMode.name) ? false : Intrinsics.areEqual(this.description, otherAssistMode.description);
       }
    }
 }

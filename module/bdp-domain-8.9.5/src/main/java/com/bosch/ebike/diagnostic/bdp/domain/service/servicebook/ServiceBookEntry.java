@@ -210,51 +210,51 @@ public final class ServiceBookEntry {
    }
 
    public static ServiceBookEntry copy$default(
-      ServiceBookEntry var0,
-      EntryType var1,
-      ZonedDateTime var2,
-      Long var3,
-      DealerInformation var4,
-      EBikeInformation var5,
-      String var6,
-      EntryDetails var7,
-      UUID var8,
-      int var9,
-      Object var10
+      ServiceBookEntry this$0,
+      EntryType entryType,
+      ZonedDateTime date,
+      Long odometer,
+      DealerInformation dealerInformation,
+      EBikeInformation ebikeInformation,
+      String toolVersion,
+      EntryDetails entryDetails,
+      UUID entryId,
+      int mask,
+      Object marker
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = var0.entryType;
+      if ((mask & 1) != 0) {
+         entryType = this$0.entryType;
       }
 
-      if ((var9 & 2) != 0) {
-         var2 = var0.date;
+      if ((mask & 2) != 0) {
+         date = this$0.date;
       }
 
-      if ((var9 & 4) != 0) {
-         var3 = var0.odometer;
+      if ((mask & 4) != 0) {
+         odometer = this$0.odometer;
       }
 
-      if ((var9 & 8) != 0) {
-         var4 = var0.dealerInformation;
+      if ((mask & 8) != 0) {
+         dealerInformation = this$0.dealerInformation;
       }
 
-      if ((var9 & 16) != 0) {
-         var5 = var0.ebikeInformation;
+      if ((mask & 16) != 0) {
+         ebikeInformation = this$0.ebikeInformation;
       }
 
-      if ((var9 & 32) != 0) {
-         var6 = var0.toolVersion;
+      if ((mask & 32) != 0) {
+         toolVersion = this$0.toolVersion;
       }
 
-      if ((var9 & 64) != 0) {
-         var7 = var0.entryDetails;
+      if ((mask & 64) != 0) {
+         entryDetails = this$0.entryDetails;
       }
 
-      if ((var9 & 128) != 0) {
-         var8 = var0.entryId;
+      if ((mask & 128) != 0) {
+         entryId = this$0.entryId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+      return this$0.copy(entryType, date, odometer, dealerInformation, ebikeInformation, toolVersion, entryDetails, entryId);
    }
 
    @NotNull
@@ -295,22 +295,22 @@ public final class ServiceBookEntry {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServiceBookEntry var2)) {
+      } else if (!(other instanceof ServiceBookEntry otherServiceBookEntry)) {
          return false;
-      } else if (this.entryType != var2.entryType) {
+      } else if (this.entryType != otherServiceBookEntry.entryType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.date, var2.date)) {
+      } else if (!Intrinsics.areEqual(this.date, otherServiceBookEntry.date)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.odometer, var2.odometer)) {
+      } else if (!Intrinsics.areEqual(this.odometer, otherServiceBookEntry.odometer)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dealerInformation, var2.dealerInformation)) {
+      } else if (!Intrinsics.areEqual(this.dealerInformation, otherServiceBookEntry.dealerInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ebikeInformation, var2.ebikeInformation)) {
+      } else if (!Intrinsics.areEqual(this.ebikeInformation, otherServiceBookEntry.ebikeInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.toolVersion, var2.toolVersion)) {
+      } else if (!Intrinsics.areEqual(this.toolVersion, otherServiceBookEntry.toolVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.entryDetails, var2.entryDetails) ? false : Intrinsics.areEqual(this.entryId, var2.entryId);
+         return !Intrinsics.areEqual(this.entryDetails, otherServiceBookEntry.entryDetails) ? false : Intrinsics.areEqual(this.entryId, otherServiceBookEntry.entryId);
       }
    }
 }

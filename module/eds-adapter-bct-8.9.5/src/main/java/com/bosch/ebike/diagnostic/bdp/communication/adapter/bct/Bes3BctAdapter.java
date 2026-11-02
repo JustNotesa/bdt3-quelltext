@@ -290,30 +290,30 @@ public final class Bes3BctAdapter implements BctInterface {
    @Override
    public BctStatusInfo getStatus() {
       Either response = sendCommand$default(this, BctCommand.GET_STATUS, null, Bes3BctAdapter.getStatus$response$1.INSTANCE, 2, null);
-      BctStatusInfo var2;
+      BctStatusInfo status;
       if (response.isRight()) {
-         Bes3StatusMapper.Companion var10000 = Bes3StatusMapper.Companion;
-         Object var10001 = response.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10001, "response.right");
-         var2 = var10000.getCompleteStatus((Bes3BctStatus)var10001);
+         Bes3StatusMapper.Companion statusMapper = Bes3StatusMapper.Companion;
+         Object rightValue = response.getRight();
+         Intrinsics.checkNotNullExpressionValue(rightValue, "response.right");
+         status = statusMapper.getCompleteStatus((Bes3BctStatus)rightValue);
       } else {
-         var2 = ((BctError)response.getLeft()).getStatus();
+         status = ((BctError)response.getLeft()).getStatus();
       }
 
-      return var2;
+      return status;
    }
 
    @NotNull
    public final BctStatusInfo getStatusWithout$eds_adapter_bct(@NotNull Function1<? super BctStatusInfo, Boolean> without) {
       Intrinsics.checkNotNullParameter(without, "without");
-      BctStatusInfo var2 = this.getStatus();
-      BctStatusInfo var10000 = !without.invoke(var2) ? var2 : null;
-      if (var10000 == null) {
+      BctStatusInfo status = this.getStatus();
+      BctStatusInfo acceptedStatus = !without.invoke(status) ? status : null;
+      if (acceptedStatus == null) {
          LOGGER.info("Retry BCT.getStatus");
          Unit it = Unit.INSTANCE;
          throw new RetryException("Retry BCT.getStatus");
       } else {
-         return var10000;
+         return acceptedStatus;
       }
    }
 
@@ -324,9 +324,9 @@ public final class Bes3BctAdapter implements BctInterface {
 
    @NotNull
    public final BctStatusInfo getStatusRetried$eds_adapter_bct() {
-      Object var10000 = this.retryTemplate.execute(lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$1(this, (org.springframework.retry.RetryContext)lp$0), lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$2((org.springframework.retry.RetryContext)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "retryTemplate.execute(Re\u2026NEXPECTED_RESPONSE)\n    }");
-      return (BctStatusInfo)var10000;
+      Object statusRaw = this.retryTemplate.execute(lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$1(this, (org.springframework.retry.RetryContext)lp$0), lp$0 -> Bes3BctAdapter.getStatusRetried$lambda$2((org.springframework.retry.RetryContext)lp$0));
+      Intrinsics.checkNotNullExpressionValue(statusRaw, "retryTemplate.execute(Re\u2026NEXPECTED_RESPONSE)\n    }");
+      return (BctStatusInfo)statusRaw;
    }
 
    @NotNull
@@ -335,13 +335,13 @@ public final class Bes3BctAdapter implements BctInterface {
       Either response = this.trigger(BctTrigger.CONNECT_BATTERY);
       BctStatusInfo status = this.getStatus();
       if (response.isRight()) {
-         Either var3 = Either.right(status);
-         Intrinsics.checkNotNullExpressionValue(var3, "right(status)");
-         return var3;
+         Either rightResult = Either.right(status);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(status)");
+         return rightResult;
       } else {
-         Either var10000 = Either.left(new BctError(status));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(BctError(status))");
-         return var10000;
+         Either leftResult = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(BctError(status))");
+         return leftResult;
       }
    }
 
@@ -386,10 +386,10 @@ public final class Bes3BctAdapter implements BctInterface {
    @NotNull
    @Override
    public Either<BctError, List<BctIssue>> getIssues() {
-      Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.getIssues$1.INSTANCE, 2, null)
+      Either issuesResult = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.getIssues$1.INSTANCE, 2, null)
          .mapRight(lp$0 -> Bes3BctAdapter.getIssues$lambda$6(this, (Integer)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026}.filterNotNull()\n      }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(issuesResult, "sendCommand(BctCommand.G\u2026}.filterNotNull()\n      }");
+      return issuesResult;
    }
 
    @NotNull
@@ -407,10 +407,10 @@ public final class Bes3BctAdapter implements BctInterface {
       ));
       BooleanRef isError = new BooleanRef();
       Object[] $this$forEach$iv = Bes3BctDatamining.values();
-      int var6 = 0;
+      int dataminingIndex = 0;
 
-      for (int var7 = $this$forEach$iv.length; var6 < var7; var6++) {
-         Object element$iv = $this$forEach$iv[var6];
+      for (int dataminingCount = $this$forEach$iv.length; dataminingIndex < dataminingCount; dataminingIndex++) {
+         Object element$iv = $this$forEach$iv[dataminingIndex];
          Bes3BctDatamining bes3BctDatamining = (Bes3BctDatamining)element$iv;
          if (bes3BctDatamining != Bes3BctDatamining.UNKNOWN) {
             this.sendCommand(
@@ -421,16 +421,16 @@ public final class Bes3BctAdapter implements BctInterface {
          }
       }
 
-      Either var10000;
+      Either miningResult;
       if (isError.element) {
-         var10000 = Either.left(error.element);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      left(error)\n    }");
+         miningResult = Either.left(error.element);
+         Intrinsics.checkNotNullExpressionValue(miningResult, "{\n      left(error)\n    }");
       } else {
-         var10000 = Either.right(retValue);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      right(retValue)\n    }");
+         miningResult = Either.right(retValue);
+         Intrinsics.checkNotNullExpressionValue(miningResult, "{\n      right(retValue)\n    }");
       }
 
-      return var10000;
+      return miningResult;
    }
 
    @NotNull
@@ -439,27 +439,27 @@ public final class Bes3BctAdapter implements BctInterface {
       Intrinsics.checkNotNullParameter(status, "status");
       if (status.getGeneralStatus() != BctGeneralStatus.OK) {
          LOGGER.error("getBctActionIssues not possible in this state: {}", status.getGeneralStatus());
-         Either var13 = Either.left(new BctError(status));
-         Intrinsics.checkNotNullExpressionValue(var13, "left(BctError(status))");
-         return var13;
+         Either errorResult = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "left(BctError(status))");
+         return errorResult;
       }
 
       if (status.getOperationStatus() != BctOperationStatus.MEASUREMENT_ERROR && status.getOperationStatus() != BctOperationStatus.DISCHARGE_ERROR) {
-         Either var12 = Either.right(CollectionsKt.emptyList());
-         Intrinsics.checkNotNullExpressionValue(var12, "right(emptyList())");
-         return var12;
+         Either emptyListResult = Either.right(CollectionsKt.emptyList());
+         Intrinsics.checkNotNullExpressionValue(emptyListResult, "right(emptyList())");
+         return emptyListResult;
       }
 
-      BctIssue[] var3 = new BctIssue[1];
-      Object var4 = status.getBctProtocolError();
-      var4 = ((Function1)BctProtocolErrorToBctActionIssueIdMapper.INSTANCE).invoke(var4);
-      IssueIdToComponentIssueMapper var5 = this.issueIdToComponentIssueMapper;
-      int p0 = KotlinBruecke.UInt_unbox$impl((UInt)var4);
-      byte var9 = 0;
-      BctIssue[] var8 = var3;
-      BctIssue var10 = IssueIdToComponentIssueMapper.map$VpqY9s0$default(var5, p0, (short)0, new Object[0], 2, null);
-      var8[var9] = var10;
-      List issues = CollectionsKt.mutableListOf(var3);
+      BctIssue[] issueArray = new BctIssue[1];
+      Object issueIdBox = status.getBctProtocolError();
+      issueIdBox = ((Function1)BctProtocolErrorToBctActionIssueIdMapper.INSTANCE).invoke(issueIdBox);
+      IssueIdToComponentIssueMapper issueMapper = this.issueIdToComponentIssueMapper;
+      int p0 = KotlinBruecke.UInt_unbox$impl((UInt)issueIdBox);
+      byte arrayIndex = 0;
+      BctIssue[] issueArrayTarget = issueArray;
+      BctIssue issue = IssueIdToComponentIssueMapper.map$VpqY9s0$default(issueMapper, p0, (short)0, new Object[0], 2, null);
+      issueArrayTarget[arrayIndex] = issue;
+      List issues = CollectionsKt.mutableListOf(issueArray);
       if (status.getOperationStatus() == BctOperationStatus.MEASUREMENT_ERROR) {
          this.createSpecificBctActionIssue$jXDDuk8(issues, this.getMeasuredCapacity(), 11262976);
       }
@@ -468,9 +468,9 @@ public final class Bes3BctAdapter implements BctInterface {
          this.createSpecificBctActionIssue$jXDDuk8(issues, this.getSoc(), 11263232);
       }
 
-      Either var10000 = Either.right(CollectionsKt.filterNotNull(issues));
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(issues.filterNotNull())");
-      return var10000;
+      Either issuesResult = Either.right(CollectionsKt.filterNotNull(issues));
+      Intrinsics.checkNotNullExpressionValue(issuesResult, "right(issues.filterNotNull())");
+      return issuesResult;
    }
 
    private final void createSpecificBctActionIssue$jXDDuk8(List<BctIssue> issues, Either<BctError, Integer> value, int fixIssueId) {
@@ -543,31 +543,31 @@ public final class Bes3BctAdapter implements BctInterface {
    ) {
       BctQuery query = new BctQuery(command, queryPayload);
       BctResponse response = this.bes3BctProtocol.send(query);
-      Logger var10000 = LOGGER;
-      Object[] var6 = new Object[]{command, queryPayload, response};
-      var10000.debug("BDP ---> BCT: send command {} with Payload: {}. Response: {}", var6);
-      Either var13;
+      Logger logger = LOGGER;
+      Object[] logArguments = new Object[]{command, queryPayload, response};
+      logger.debug("BDP ---> BCT: send command {} with Payload: {}. Response: {}", logArguments);
+      Either result;
       if (response.isError()) {
          LOGGER.error("BDP <--- BCT: ERROR while trying to " + command);
-         var13 = Either.left(
+         result = Either.left(
             command == BctCommand.GET_STATUS
                ? new BctError(Bes3StatusMapper.Companion.getCompleteStatus(response.payloadAsStatus()))
                : this.getStatusWithAdditionalErrorString(response.payloadAsString())
          );
-         Intrinsics.checkNotNullExpressionValue(var13, "{\n      LOGGER.error(\"BD\u2026payloadAsString()))\n    }");
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      LOGGER.error(\"BD\u2026payloadAsString()))\n    }");
       } else {
          String validationMessage = this.validateResponse(command, response);
          if (validationMessage != null) {
             LOGGER.error(validationMessage);
-            Either var14 = Either.left(
+            Either validationErrorResult = Either.left(
                new BctError(
                   new BctStatusInfo(
                      BctGeneralStatus.UNKNOWN_HW_STATUS, BctOperationStatus.UNKNOWN_HW_STATUS, BctProtocolError.UNEXPECTED_RESPONSE, validationMessage
                   )
                )
             );
-            Intrinsics.checkNotNullExpressionValue(var14, "left(BctError(\n         \u2026     validationMessage)))");
-            return var14;
+            Intrinsics.checkNotNullExpressionValue(validationErrorResult, "left(BctError(\n         \u2026     validationMessage)))");
+            return validationErrorResult;
          }
 
          Either responsePayload;
@@ -580,20 +580,20 @@ public final class Bes3BctAdapter implements BctInterface {
             responsePayload = Either.left(this.getStatusWithAdditionalErrorString(String.valueOf(e.getMessage())));
          }
 
-         Either var11 = responsePayload;
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n      val validationMe\u2026)\n        }\n      }\n    }");
-         var13 = var11;
+         Either payloadResult = responsePayload;
+         Intrinsics.checkNotNullExpressionValue(payloadResult, "{\n      val validationMe\u2026)\n        }\n      }\n    }");
+         result = payloadResult;
       }
 
-      return var13;
+      return result;
    }
 
-   static Either sendCommand$default(Bes3BctAdapter var0, BctCommand var1, QueryPayload var2, Function1 var3, int var4, Object var5) {
-      if ((var4 & 2) != 0) {
-         var2 = EmptyQueryPayload.INSTANCE;
+   static Either sendCommand$default(Bes3BctAdapter adapter, BctCommand command, QueryPayload queryPayload, Function1 responsePayloadMapper, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         queryPayload = EmptyQueryPayload.INSTANCE;
       }
 
-      return var0.sendCommand(var1, var2, var3);
+      return adapter.sendCommand(command, queryPayload, responsePayloadMapper);
    }
 
    private final String validateResponse(BctCommand command, BctResponse response) {
@@ -602,9 +602,9 @@ public final class Bes3BctAdapter implements BctInterface {
       }
 
       if (command.getResponsePayloadSize() != null) {
-         Integer var10000 = command.getResponsePayloadSize();
-         int var3 = response.getPayload().length;
-         if (var10000 == null) {
+         Integer expectedPayloadSize = command.getResponsePayloadSize();
+         int actualPayloadSize = response.getPayload().length;
+         if (expectedPayloadSize == null) {
             return "Expected payload size is "
                + command.getResponsePayloadSize()
                + " but Response payload size is "
@@ -613,7 +613,7 @@ public final class Bes3BctAdapter implements BctInterface {
                + command;
          }
 
-         if (var10000 != var3) {
+         if (expectedPayloadSize != actualPayloadSize) {
             return "Expected payload size is "
                + command.getResponsePayloadSize()
                + " but Response payload size is "
@@ -634,11 +634,11 @@ public final class Bes3BctAdapter implements BctInterface {
    @NotNull
    @Override
    public Either<BctError, BctStatusInfo> deleteAllIssues() {
-      Either var10000 = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.deleteAllIssues$1.INSTANCE, 2, null)
+      Either deleteResult = sendCommand$default(this, BctCommand.GET_NUMBER_OF_ISSUES, null, Bes3BctAdapter.deleteAllIssues$1.INSTANCE, 2, null)
          .observeLeft(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$11((com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0))
          .mapRight(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18(this, (Integer)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "sendCommand(BctCommand.G\u2026     latestStatus\n      }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(deleteResult, "sendCommand(BctCommand.G\u2026     latestStatus\n      }");
+      return deleteResult;
    }
 
    private static final BctStatusInfo getStatusRetried$lambda$1(Bes3BctAdapter this$0, RetryContext it) {
@@ -665,14 +665,14 @@ public final class Bes3BctAdapter implements BctInterface {
    private static final List getIssues$lambda$6(Bes3BctAdapter this$0, Integer num) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullExpressionValue(num, "num");
-      int var2 = num;
-      ArrayList var3 = new ArrayList(var2);
+      int issueCount = num;
+      ArrayList issueList = new ArrayList(issueCount);
 
-      for (int var4 = 0; var4 < var2; var4++) {
-         int var5 = var4;
-         int it = var5;
-         ArrayList var8 = var3;
-         var8.add(
+      for (int loopIndex = 0; loopIndex < issueCount; loopIndex++) {
+         int issueIndex = loopIndex;
+         int it = issueIndex;
+         ArrayList issueListTarget = issueList;
+         issueListTarget.add(
             Either.fromEither(
                this$0.sendCommand(BctCommand.READ_ISSUE, QueryPayloadsKt.createQueryPayload(it), Bes3BctAdapter.getIssues$2$1$1.INSTANCE)
                   .map(lp$0 -> Bes3BctAdapter.getIssues$lambda$6$lambda$5$lambda$3(com.bosch.ebike.diagnostic.domain.bct.api.mapper.BctErrorToComponentIssueMapper.INSTANCE, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0), lp$0 -> Bes3BctAdapter.getIssues$lambda$6$lambda$5$lambda$4(this$0, (com.bosch.ebike.diagnostic.communication.bct.bes3.error.Bes3BctIssue)lp$0))
@@ -680,7 +680,7 @@ public final class Bes3BctAdapter implements BctInterface {
          );
       }
 
-      return CollectionsKt.filterNotNull(var3);
+      return CollectionsKt.filterNotNull(issueList);
    }
 
    private static final Unit getBctMiningData$lambda$9$lambda$7(Bes3BctDatamining $bes3BctDatamining, EnumMap $retValue, BooleanRef $isError, Pair it) {
@@ -710,11 +710,11 @@ public final class Bes3BctAdapter implements BctInterface {
    private static final void createSpecificBctActionIssue_jXDDuk8$lambda$10(List $issues, Bes3BctAdapter this$0, int $fixIssueId, Integer it) {
       Intrinsics.checkNotNullParameter($issues, "$issues");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      IssueIdToComponentIssueMapper var10001 = this$0.issueIdToComponentIssueMapper;
-      Object[] var4 = new Object[1];
+      IssueIdToComponentIssueMapper issueMapper = this$0.issueIdToComponentIssueMapper;
+      Object[] issueArgs = new Object[1];
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var4[0] = it;
-      $issues.add(var10001.map$VpqY9s0($fixIssueId, (short)1, var4));
+      issueArgs[0] = it;
+      $issues.add(issueMapper.map$VpqY9s0($fixIssueId, (short)1, issueArgs));
    }
 
    private static final void deleteAllIssues$lambda$11(BctError it) {
@@ -728,14 +728,14 @@ public final class Bes3BctAdapter implements BctInterface {
    private static final void deleteAllIssues$lambda$18$lambda$17$lambda$16(Bes3BctAdapter this$0, ObjectRef $latestStatus, int $index, Unit it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($latestStatus, "$latestStatus");
-      BctStatusInfo var5 = this$0.getStatusRetried$eds_adapter_bct();
-      BctStatusInfo status = var5;
+      BctStatusInfo retriedStatus = this$0.getStatusRetried$eds_adapter_bct();
+      BctStatusInfo status = retriedStatus;
       $latestStatus.element = status;
-      var5 = var5;
-      status = var5;
-      BctStatusInfo var4 = status.getGeneralStatus() == BctGeneralStatus.STUCK_IN_LAST_COMMAND ? var5 : null;
-      if (var4 != null) {
-         status = var4;
+      retriedStatus = retriedStatus;
+      status = retriedStatus;
+      BctStatusInfo stuckStatus = status.getGeneralStatus() == BctGeneralStatus.STUCK_IN_LAST_COMMAND ? retriedStatus : null;
+      if (stuckStatus != null) {
+         status = stuckStatus;
          LOGGER.error("DELETE_ISSUE is STUCK_IN_LAST_COMMAND at index: " + $index + ". " + status);
       }
    }
@@ -744,10 +744,10 @@ public final class Bes3BctAdapter implements BctInterface {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       ObjectRef latestStatus = new ObjectRef();
       Intrinsics.checkNotNullExpressionValue(numberOfIssues, "numberOfIssues");
-      int var3 = numberOfIssues;
+      int issueCount = numberOfIssues;
 
-      for (int var4 = 0; var4 < var3; var4++) {
-         int it = var4;
+      for (int loopIndex = 0; loopIndex < issueCount; loopIndex++) {
+         int it = loopIndex;
          int index = numberOfIssues - it - 1;
          this$0.sendCommand(BctCommand.DELETE_ISSUE, QueryPayloadsKt.createQueryPayload(index), Bes3BctAdapter.deleteAllIssues$3$1$1.INSTANCE)
             .observeLeft(lp$0 -> Bes3BctAdapter.deleteAllIssues$lambda$18$lambda$17$lambda$12(index, (com.bosch.ebike.diagnostic.domain.bct.api.communication.BctError)lp$0))
@@ -758,9 +758,9 @@ public final class Bes3BctAdapter implements BctInterface {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(Bes3BctAdapter.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(Bes3BctAdapter::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(Bes3BctAdapter.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(Bes3BctAdapter::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -968,10 +968,10 @@ public final class Bes3BctAdapter implements BctInterface {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
+         mapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 

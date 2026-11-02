@@ -109,7 +109,7 @@ public interface Bes3BrcAdapter extends Bes3ComponentAdapter {
    BikeState<List<Button>> getPressedButtons();
 
    @Nullable
-   Object getPeripheralForButtonDevice(@NotNull ButtonDevice var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, Integer>> var3);
+   Object getPeripheralForButtonDevice(@NotNull ButtonDevice device, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> completion);
 
    @NotNull
    BikeState<Set<Precondition>> getSoftwareInstallationMissingPreconditions();
@@ -130,30 +130,30 @@ public interface Bes3BrcAdapter extends Bes3ComponentAdapter {
    BikeState<DownloadStatus> getSoftwareUpdateDownloadsFinished();
 
    @Nullable
-   Object cancelSoftwareUpdateDownloads(boolean var1, @NotNull Continuation<? super Either<ErrorResult, Boolean>> var2);
+   Object cancelSoftwareUpdateDownloads(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> completion);
 
    @Nullable
-   Object cancelConfigurationContainerDownloads(boolean var1, @NotNull Continuation<? super Either<ErrorResult, Boolean>> var2);
+   Object cancelConfigurationContainerDownloads(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> completion);
 
    @Nullable
-   Object refreshSoftwareInstallationComponentInformation(boolean var1, @NotNull Continuation<? super Either<ErrorResult, Boolean>> var2);
+   Object refreshSoftwareInstallationComponentInformation(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> completion);
 
    @Nullable
-   Object downloadSoftwareUpdateManifest(@NotNull Resource var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> var3);
+   Object downloadSoftwareUpdateManifest(@NotNull Resource manifest, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> completion);
 
    @Nullable
-   Object downloadConfigurationContainer(@NotNull Resource var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> var3);
+   Object downloadConfigurationContainer(@NotNull Resource ccf, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> completion);
 
    @Nullable
-   Object installSoftwareUpdate(boolean var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, InstallSoftwareUpdateReturn>> var3);
+   Object installSoftwareUpdate(boolean forceInstall, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, InstallSoftwareUpdateReturn>> completion);
 
    @Nullable
    Object overwriteSoftwareUpdateFinalizeBehaviour(
-      int var1, @NotNull SoftwareUpdateFinalAction var2, boolean var3, @NotNull Continuation<? super Either<ErrorResult, Boolean>> var4
+      int delay, @NotNull SoftwareUpdateFinalAction finalAction, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> completion
    );
 
    @Nullable
-   Object storeConfigurationBackupRecord(int var1, @NotNull byte[] var2, boolean var3, @NotNull Continuation<? super Either<ErrorResult, Boolean>> var4);
+   Object storeConfigurationBackupRecord(int slot, @NotNull byte[] content, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> completion);
 
    @NotNull
    BikeState<String> getLanguage();
@@ -184,122 +184,122 @@ public interface Bes3BrcAdapter extends Bes3ComponentAdapter {
 
    @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
    final class DefaultImpls {
-      public static Object getPeripheralForButtonDevice$default(Bes3BrcAdapter var0, ButtonDevice var1, boolean var2, Continuation var3, int var4, Object var5) {
-         if (var5 != null) {
+      public static Object getPeripheralForButtonDevice$default(Bes3BrcAdapter this$0, ButtonDevice device, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: getPeripheralForButtonDevice");
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = true;
+         if ((mask & 2) != 0) {
+            inForeground = true;
          }
 
-         return var0.getPeripheralForButtonDevice(var1, var2, var3);
+         return this$0.getPeripheralForButtonDevice(device, inForeground, completion);
       }
 
-      public static Object cancelSoftwareUpdateDownloads$default(Bes3BrcAdapter var0, boolean var1, Continuation var2, int var3, Object var4) {
-         if (var4 != null) {
+      public static Object cancelSoftwareUpdateDownloads$default(Bes3BrcAdapter this$0, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: cancelSoftwareUpdateDownloads");
          }
 
-         if ((var3 & 1) != 0) {
-            var1 = true;
+         if ((mask & 1) != 0) {
+            inForeground = true;
          }
 
-         return var0.cancelSoftwareUpdateDownloads(var1, var2);
+         return this$0.cancelSoftwareUpdateDownloads(inForeground, completion);
       }
 
-      public static Object cancelConfigurationContainerDownloads$default(Bes3BrcAdapter var0, boolean var1, Continuation var2, int var3, Object var4) {
-         if (var4 != null) {
+      public static Object cancelConfigurationContainerDownloads$default(Bes3BrcAdapter this$0, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException(
                "Super calls with default arguments not supported in this target, function: cancelConfigurationContainerDownloads"
             );
          }
 
-         if ((var3 & 1) != 0) {
-            var1 = true;
+         if ((mask & 1) != 0) {
+            inForeground = true;
          }
 
-         return var0.cancelConfigurationContainerDownloads(var1, var2);
+         return this$0.cancelConfigurationContainerDownloads(inForeground, completion);
       }
 
-      public static Object refreshSoftwareInstallationComponentInformation$default(Bes3BrcAdapter var0, boolean var1, Continuation var2, int var3, Object var4) {
-         if (var4 != null) {
+      public static Object refreshSoftwareInstallationComponentInformation$default(Bes3BrcAdapter this$0, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException(
                "Super calls with default arguments not supported in this target, function: refreshSoftwareInstallationComponentInformation"
             );
          }
 
-         if ((var3 & 1) != 0) {
-            var1 = true;
+         if ((mask & 1) != 0) {
+            inForeground = true;
          }
 
-         return var0.refreshSoftwareInstallationComponentInformation(var1, var2);
+         return this$0.refreshSoftwareInstallationComponentInformation(inForeground, completion);
       }
 
-      public static Object downloadSoftwareUpdateManifest$default(Bes3BrcAdapter var0, Resource var1, boolean var2, Continuation var3, int var4, Object var5) {
-         if (var5 != null) {
+      public static Object downloadSoftwareUpdateManifest$default(Bes3BrcAdapter this$0, Resource manifest, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: downloadSoftwareUpdateManifest");
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = true;
+         if ((mask & 2) != 0) {
+            inForeground = true;
          }
 
-         return var0.downloadSoftwareUpdateManifest(var1, var2, var3);
+         return this$0.downloadSoftwareUpdateManifest(manifest, inForeground, completion);
       }
 
-      public static Object downloadConfigurationContainer$default(Bes3BrcAdapter var0, Resource var1, boolean var2, Continuation var3, int var4, Object var5) {
-         if (var5 != null) {
+      public static Object downloadConfigurationContainer$default(Bes3BrcAdapter this$0, Resource ccf, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: downloadConfigurationContainer");
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = true;
+         if ((mask & 2) != 0) {
+            inForeground = true;
          }
 
-         return var0.downloadConfigurationContainer(var1, var2, var3);
+         return this$0.downloadConfigurationContainer(ccf, inForeground, completion);
       }
 
-      public static Object installSoftwareUpdate$default(Bes3BrcAdapter var0, boolean var1, boolean var2, Continuation var3, int var4, Object var5) {
-         if (var5 != null) {
+      public static Object installSoftwareUpdate$default(Bes3BrcAdapter this$0, boolean forceInstall, boolean inForeground, Continuation completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: installSoftwareUpdate");
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = true;
+         if ((mask & 2) != 0) {
+            inForeground = true;
          }
 
-         return var0.installSoftwareUpdate(var1, var2, var3);
+         return this$0.installSoftwareUpdate(forceInstall, inForeground, completion);
       }
 
       public static Object overwriteSoftwareUpdateFinalizeBehaviour$default(
-         Bes3BrcAdapter var0, int var1, SoftwareUpdateFinalAction var2, boolean var3, Continuation var4, int var5, Object var6
+         Bes3BrcAdapter this$0, int delay, SoftwareUpdateFinalAction finalAction, boolean inForeground, Continuation completion, int mask, Object marker
       ) {
-         if (var6 != null) {
+         if (marker != null) {
             throw new UnsupportedOperationException(
                "Super calls with default arguments not supported in this target, function: overwriteSoftwareUpdateFinalizeBehaviour"
             );
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = true;
+         if ((mask & 4) != 0) {
+            inForeground = true;
          }
 
-         return var0.overwriteSoftwareUpdateFinalizeBehaviour(var1, var2, var3, var4);
+         return this$0.overwriteSoftwareUpdateFinalizeBehaviour(delay, finalAction, inForeground, completion);
       }
 
       public static Object storeConfigurationBackupRecord$default(
-         Bes3BrcAdapter var0, int var1, byte[] var2, boolean var3, Continuation var4, int var5, Object var6
+         Bes3BrcAdapter this$0, int slot, byte[] content, boolean inForeground, Continuation completion, int mask, Object marker
       ) {
-         if (var6 != null) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: storeConfigurationBackupRecord");
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = true;
+         if ((mask & 4) != 0) {
+            inForeground = true;
          }
 
-         return var0.storeConfigurationBackupRecord(var1, var2, var3, var4);
+         return this$0.storeConfigurationBackupRecord(slot, content, inForeground, completion);
       }
    }
 }

@@ -116,19 +116,19 @@ public final class ReleaseSetRestModel {
    }
 
    public ReleaseSetRestModel(
-      boolean var1,
-      String var2,
-      String var3,
-      List var4,
-      List var5,
-      OffsetDateTime var6,
-      OffsetDateTime var7,
-      ReleaseSetRestModel.ReleaseChannel var8,
-      String var9,
-      int var10,
-      DefaultConstructorMarker var11
+      boolean isActive,
+      String releaseSetName,
+      String minimumBdpVersion,
+      List softwareComponents,
+      List applications,
+      OffsetDateTime createdAt,
+      OffsetDateTime lastModified,
+      ReleaseSetRestModel.ReleaseChannel releaseChannel,
+      String internalDescription,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, var5, var6, var7, var8, ((var10 & 256) != 0 ? null : var9));
+      this(isActive, releaseSetName, minimumBdpVersion, softwareComponents, applications, createdAt, lastModified, releaseChannel, ((mask & 256) != 0 ? null : internalDescription));
    }
 
    public final boolean isActive() {
@@ -244,56 +244,56 @@ public final class ReleaseSetRestModel {
    }
 
    public static ReleaseSetRestModel copy$default(
-      ReleaseSetRestModel var0,
-      boolean var1,
-      String var2,
-      String var3,
-      List var4,
-      List var5,
-      OffsetDateTime var6,
-      OffsetDateTime var7,
-      ReleaseSetRestModel.ReleaseChannel var8,
-      String var9,
-      int var10,
-      Object var11
+      ReleaseSetRestModel self,
+      boolean isActive,
+      String releaseSetName,
+      String minimumBdpVersion,
+      List softwareComponents,
+      List applications,
+      OffsetDateTime createdAt,
+      OffsetDateTime lastModified,
+      ReleaseSetRestModel.ReleaseChannel releaseChannel,
+      String internalDescription,
+      int mask,
+      Object marker
    ) {
-      if ((var10 & 1) != 0) {
-         var1 = var0.isActive;
+      if ((mask & 1) != 0) {
+         isActive = self.isActive;
       }
 
-      if ((var10 & 2) != 0) {
-         var2 = var0.releaseSetName;
+      if ((mask & 2) != 0) {
+         releaseSetName = self.releaseSetName;
       }
 
-      if ((var10 & 4) != 0) {
-         var3 = var0.minimumBdpVersion;
+      if ((mask & 4) != 0) {
+         minimumBdpVersion = self.minimumBdpVersion;
       }
 
-      if ((var10 & 8) != 0) {
-         var4 = var0.softwareComponents;
+      if ((mask & 8) != 0) {
+         softwareComponents = self.softwareComponents;
       }
 
-      if ((var10 & 16) != 0) {
-         var5 = var0.applications;
+      if ((mask & 16) != 0) {
+         applications = self.applications;
       }
 
-      if ((var10 & 32) != 0) {
-         var6 = var0.createdAt;
+      if ((mask & 32) != 0) {
+         createdAt = self.createdAt;
       }
 
-      if ((var10 & 64) != 0) {
-         var7 = var0.lastModified;
+      if ((mask & 64) != 0) {
+         lastModified = self.lastModified;
       }
 
-      if ((var10 & 128) != 0) {
-         var8 = var0.releaseChannel;
+      if ((mask & 128) != 0) {
+         releaseChannel = self.releaseChannel;
       }
 
-      if ((var10 & 256) != 0) {
-         var9 = var0.internalDescription;
+      if ((mask & 256) != 0) {
+         internalDescription = self.internalDescription;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      return self.copy(isActive, releaseSetName, minimumBdpVersion, softwareComponents, applications, createdAt, lastModified, releaseChannel, internalDescription);
    }
 
    @NotNull
@@ -322,12 +322,12 @@ public final class ReleaseSetRestModel {
 
    @Override
    public int hashCode() {
-      byte var10000 = (byte)(this.isActive ? 1 : 0);
+      byte activeFlag = (byte)(this.isActive ? 1 : 0);
       if (this.isActive) {
-         var10000 = 1;
+         activeFlag = 1;
       }
 
-      int result = var10000;
+      int result = activeFlag;
       result = result * 31 + this.releaseSetName.hashCode();
       result = result * 31 + this.minimumBdpVersion.hashCode();
       result = result * 31 + this.softwareComponents.hashCode();
@@ -345,23 +345,23 @@ public final class ReleaseSetRestModel {
       } else if (!(other instanceof ReleaseSetRestModel)) {
          return false;
       } else {
-         ReleaseSetRestModel var2 = (ReleaseSetRestModel)other;
-         if (this.isActive != var2.isActive) {
+         ReleaseSetRestModel otherModel = (ReleaseSetRestModel)other;
+         if (this.isActive != otherModel.isActive) {
             return false;
-         } else if (!Intrinsics.areEqual(this.releaseSetName, var2.releaseSetName)) {
+         } else if (!Intrinsics.areEqual(this.releaseSetName, otherModel.releaseSetName)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, var2.minimumBdpVersion)) {
+         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, otherModel.minimumBdpVersion)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.softwareComponents, var2.softwareComponents)) {
+         } else if (!Intrinsics.areEqual(this.softwareComponents, otherModel.softwareComponents)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.applications, var2.applications)) {
+         } else if (!Intrinsics.areEqual(this.applications, otherModel.applications)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.createdAt, var2.createdAt)) {
+         } else if (!Intrinsics.areEqual(this.createdAt, otherModel.createdAt)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.lastModified, var2.lastModified)) {
+         } else if (!Intrinsics.areEqual(this.lastModified, otherModel.lastModified)) {
             return false;
          } else {
-            return this.releaseChannel != var2.releaseChannel ? false : Intrinsics.areEqual(this.internalDescription, var2.internalDescription);
+            return this.releaseChannel != otherModel.releaseChannel ? false : Intrinsics.areEqual(this.internalDescription, otherModel.internalDescription);
          }
       }
    }

@@ -29,9 +29,9 @@ public final class BigDecimalAdapter {
    @NotNull
    public final String toJson(@NotNull BigDecimal value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      String var10000 = value.toPlainString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "value.toPlainString()");
-      return var10000;
+      String plainString = value.toPlainString();
+      Intrinsics.checkNotNullExpressionValue(plainString, "value.toPlainString()");
+      return plainString;
    }
 
    @FromJson

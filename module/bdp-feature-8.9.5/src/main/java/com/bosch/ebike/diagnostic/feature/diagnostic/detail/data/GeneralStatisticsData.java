@@ -131,29 +131,29 @@ public final class GeneralStatisticsData {
    }
 
    public static GeneralStatisticsData copy$default(
-      GeneralStatisticsData var0, Integer var1, boolean var2, Long var3, Integer var4, Integer var5, int var6, Object var7
+      GeneralStatisticsData this$0, Integer manipulationDetectionCount, boolean isManipulated, Long totalDistanceDriven, Integer powerOnTime, Integer powerOnTimeWithMotorSupport, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.manipulationDetectionCount;
+      if ((mask & 1) != 0) {
+         manipulationDetectionCount = this$0.manipulationDetectionCount;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.isManipulated;
+      if ((mask & 2) != 0) {
+         isManipulated = this$0.isManipulated;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.totalDistanceDriven;
+      if ((mask & 4) != 0) {
+         totalDistanceDriven = this$0.totalDistanceDriven;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.powerOnTime;
+      if ((mask & 8) != 0) {
+         powerOnTime = this$0.powerOnTime;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.powerOnTimeWithMotorSupport;
+      if ((mask & 16) != 0) {
+         powerOnTimeWithMotorSupport = this$0.powerOnTimeWithMotorSupport;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(manipulationDetectionCount, isManipulated, totalDistanceDriven, powerOnTime, powerOnTimeWithMotorSupport);
    }
 
    @NotNull
@@ -175,10 +175,10 @@ public final class GeneralStatisticsData {
    @Override
    public int hashCode() {
       int result = this.manipulationDetectionCount == null ? 0 : this.manipulationDetectionCount.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.isManipulated ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte isManipulatedFlag = (byte)(this.isManipulated ? 1 : 0);
 
-      result = var10000 + var10001;
+      result = resultTimes31 + isManipulatedFlag;
       result = result * 31 + (this.totalDistanceDriven == null ? 0 : this.totalDistanceDriven.hashCode());
       result = result * 31 + (this.powerOnTime == null ? 0 : this.powerOnTime.hashCode());
       return result * 31 + (this.powerOnTimeWithMotorSupport == null ? 0 : this.powerOnTimeWithMotorSupport.hashCode());
@@ -188,18 +188,18 @@ public final class GeneralStatisticsData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GeneralStatisticsData var2)) {
+      } else if (!(other instanceof GeneralStatisticsData otherGeneralStatisticsData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manipulationDetectionCount, var2.manipulationDetectionCount)) {
+      } else if (!Intrinsics.areEqual(this.manipulationDetectionCount, otherGeneralStatisticsData.manipulationDetectionCount)) {
          return false;
-      } else if (this.isManipulated != var2.isManipulated) {
+      } else if (this.isManipulated != otherGeneralStatisticsData.isManipulated) {
          return false;
-      } else if (!Intrinsics.areEqual(this.totalDistanceDriven, var2.totalDistanceDriven)) {
+      } else if (!Intrinsics.areEqual(this.totalDistanceDriven, otherGeneralStatisticsData.totalDistanceDriven)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.powerOnTime, var2.powerOnTime)
+         return !Intrinsics.areEqual(this.powerOnTime, otherGeneralStatisticsData.powerOnTime)
             ? false
-            : Intrinsics.areEqual(this.powerOnTimeWithMotorSupport, var2.powerOnTimeWithMotorSupport);
+            : Intrinsics.areEqual(this.powerOnTimeWithMotorSupport, otherGeneralStatisticsData.powerOnTimeWithMotorSupport);
       }
    }
 }

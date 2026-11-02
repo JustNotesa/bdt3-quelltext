@@ -166,29 +166,29 @@ public final class GuaranteeResultReportCumulatedData {
    }
 
    public static GuaranteeResultReportCumulatedData copy$default(
-      GuaranteeResultReportCumulatedData var0, String var1, String var2, BatteryUsage var3, boolean var4, TestResultAssessment var5, int var6, Object var7
+      GuaranteeResultReportCumulatedData this$0, String manufacturingDate, String purchaseDate, BatteryUsage batteryUsage, boolean guaranteeAssessment, TestResultAssessment capacityAssessment, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.manufacturingDate;
+      if ((mask & 1) != 0) {
+         manufacturingDate = this$0.manufacturingDate;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.purchaseDate;
+      if ((mask & 2) != 0) {
+         purchaseDate = this$0.purchaseDate;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.batteryUsage;
+      if ((mask & 4) != 0) {
+         batteryUsage = this$0.batteryUsage;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.guaranteeAssessment;
+      if ((mask & 8) != 0) {
+         guaranteeAssessment = this$0.guaranteeAssessment;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.capacityAssessment;
+      if ((mask & 16) != 0) {
+         capacityAssessment = this$0.capacityAssessment;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(manufacturingDate, purchaseDate, batteryUsage, guaranteeAssessment, capacityAssessment);
    }
 
    @NotNull
@@ -212,13 +212,13 @@ public final class GuaranteeResultReportCumulatedData {
       int result = this.manufacturingDate == null ? 0 : this.manufacturingDate.hashCode();
       result = result * 31 + (this.purchaseDate == null ? 0 : this.purchaseDate.hashCode());
       result = result * 31 + (this.batteryUsage == null ? 0 : this.batteryUsage.hashCode());
-      int var10000 = result * 31;
-      int var10001 = this.guaranteeAssessment ? 1 : 0;
+      int resultTimes31 = result * 31;
+      int booleanFlag = this.guaranteeAssessment ? 1 : 0;
       if (this.guaranteeAssessment) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + booleanFlag;
       return result * 31 + this.capacityAssessment.hashCode();
    }
 
@@ -226,16 +226,16 @@ public final class GuaranteeResultReportCumulatedData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GuaranteeResultReportCumulatedData var2)) {
+      } else if (!(other instanceof GuaranteeResultReportCumulatedData otherGuaranteeResultReportCumulatedData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manufacturingDate, var2.manufacturingDate)) {
+      } else if (!Intrinsics.areEqual(this.manufacturingDate, otherGuaranteeResultReportCumulatedData.manufacturingDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchaseDate, var2.purchaseDate)) {
+      } else if (!Intrinsics.areEqual(this.purchaseDate, otherGuaranteeResultReportCumulatedData.purchaseDate)) {
          return false;
-      } else if (this.batteryUsage != var2.batteryUsage) {
+      } else if (this.batteryUsage != otherGuaranteeResultReportCumulatedData.batteryUsage) {
          return false;
       } else {
-         return this.guaranteeAssessment != var2.guaranteeAssessment ? false : this.capacityAssessment == var2.capacityAssessment;
+         return this.guaranteeAssessment != otherGuaranteeResultReportCumulatedData.guaranteeAssessment ? false : this.capacityAssessment == otherGuaranteeResultReportCumulatedData.capacityAssessment;
       }
    }
 }

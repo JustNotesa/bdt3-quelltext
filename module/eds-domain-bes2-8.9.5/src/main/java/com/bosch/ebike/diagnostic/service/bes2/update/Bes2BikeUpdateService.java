@@ -79,9 +79,9 @@ public interface Bes2BikeUpdateService extends IService {
 
    @Nullable
    Object startUpdate(
-      @NotNull List<Bes2UpdatePackage> var1,
-      @NotNull List<? extends Bes2Component> var2,
-      boolean var3,
-      @NotNull Continuation<? super Either<ErrorResult, Unit>> var4
+      @NotNull List<Bes2UpdatePackage> updatePackages,
+      @NotNull List<? extends Bes2Component> connectedComponents,
+      boolean allowApplicationChange,
+      @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion
    );
 }

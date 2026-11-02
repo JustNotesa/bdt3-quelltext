@@ -125,13 +125,13 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] componentTypeMapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         componentTypeMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 1;
+         componentTypeMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 2;
+         componentTypeMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 3;
+         componentTypeMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 4;
+         componentTypeMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 5;
+         $EnumSwitchMapping$0 = componentTypeMapping;
       }
    }
 
@@ -210,66 +210,66 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    public Flow<DiagnosticDetails> getDetailsFlow(@NotNull Bes2DiagnosticOverviewComponent base) {
       Intrinsics.checkNotNullParameter(base, "base");
       Bes2Component $this$flatMapLatest$iv = base.getBase();
-      Bes2ComponentInformationService var10000;
+      Bes2ComponentInformationService componentServiceRaw;
       if (Intrinsics.areEqual($this$flatMapLatest$iv, Display.INSTANCE)) {
-         var10000 = this.display;
+         componentServiceRaw = this.display;
       } else if (Intrinsics.areEqual($this$flatMapLatest$iv, BatteryOne.INSTANCE)) {
-         var10000 = this.battery1;
+         componentServiceRaw = this.battery1;
       } else if (Intrinsics.areEqual($this$flatMapLatest$iv, BatteryTwo.INSTANCE)) {
-         var10000 = this.battery2;
+         componentServiceRaw = this.battery2;
       } else if (Intrinsics.areEqual($this$flatMapLatest$iv, Motor.INSTANCE)) {
-         var10000 = this.motor;
+         componentServiceRaw = this.motor;
       } else {
          if (!Intrinsics.areEqual($this$flatMapLatest$iv, ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.abs;
+         componentServiceRaw = this.abs;
       }
 
-      Bes2ComponentInformationService service = var10000;
-      Flow var5 = FlowKt.flowCombine(
+      Bes2ComponentInformationService service = componentServiceRaw;
+      Flow combinedFlow = FlowKt.flowCombine(
          service.getConnectedState(), service.getComponentConnectedAndReadOut(), new DiagnosticDetailsSourceBes2.getDetailsFlow$1(null)
       );
-      return FlowKt.transformLatest(var5, new DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(null, this, base));
+      return FlowKt.transformLatest(combinedFlow, new DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(null, this, base));
    }
 
    private final DiagnosticDetails getDetails(Bes2DiagnosticOverviewComponent comp) {
-      Bes2Component var2 = comp.getBase();
-      DiagnosticDetails var10000;
-      if (Intrinsics.areEqual(var2, Display.INSTANCE)) {
-         var10000 = new DiagnosticDetails(comp, this.getDisplayInformationGroups());
-      } else if (Intrinsics.areEqual(var2, BatteryOne.INSTANCE)) {
-         var10000 = new DiagnosticDetails(comp, this.getBatteryOneInformationGroups());
-      } else if (Intrinsics.areEqual(var2, BatteryTwo.INSTANCE)) {
-         var10000 = new DiagnosticDetails(comp, this.getBatteryTwoInformationGroups());
-      } else if (Intrinsics.areEqual(var2, Motor.INSTANCE)) {
-         var10000 = new DiagnosticDetails(comp, this.getMotorInformationGroups());
+      Bes2Component component = comp.getBase();
+      DiagnosticDetails detailsRaw;
+      if (Intrinsics.areEqual(component, Display.INSTANCE)) {
+         detailsRaw = new DiagnosticDetails(comp, this.getDisplayInformationGroups());
+      } else if (Intrinsics.areEqual(component, BatteryOne.INSTANCE)) {
+         detailsRaw = new DiagnosticDetails(comp, this.getBatteryOneInformationGroups());
+      } else if (Intrinsics.areEqual(component, BatteryTwo.INSTANCE)) {
+         detailsRaw = new DiagnosticDetails(comp, this.getBatteryTwoInformationGroups());
+      } else if (Intrinsics.areEqual(component, Motor.INSTANCE)) {
+         detailsRaw = new DiagnosticDetails(comp, this.getMotorInformationGroups());
       } else {
-         if (!Intrinsics.areEqual(var2, ABS.INSTANCE)) {
+         if (!Intrinsics.areEqual(component, ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = new DiagnosticDetails(comp, this.getBasInformationGroups());
+         detailsRaw = new DiagnosticDetails(comp, this.getBasInformationGroups());
       }
 
-      return var10000;
+      return detailsRaw;
    }
 
    private final List<DiagnosticDetailsGroup> getDisplayInformationGroups() {
-      DiagnosticDetailsGroup[] var1 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groups = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getBuiManufactureInformation(this.display)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getBuiComponentInformation(this.display))
       };
-      return CollectionsKt.listOf(var1);
+      return CollectionsKt.listOf(groups);
    }
 
    private final List<DiagnosticDetailsGroup> getMotorInformationGroups() {
-      DiagnosticDetailsGroup[] var2 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groupsArray = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getDetailsForBaseComponent(this.motor)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getMotorComponentInformation(this.motor))
       };
-      List groups = CollectionsKt.mutableListOf(var2);
+      List groups = CollectionsKt.mutableListOf(groupsArray);
       if (Intrinsics.areEqual(this.motor.getAutoGearEnabled().getValue(), true)) {
          groups.add(new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.ESHIFT_INFORMATION, this.getGearBoxComponentInformation(this.motor)));
       }
@@ -278,36 +278,36 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    }
 
    private final List<DiagnosticDetailsGroup> getBatteryOneInformationGroups() {
-      DiagnosticDetailsGroup[] var1 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groups = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getDetailsForBaseComponent(this.battery1)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getBbpComponentInformation(this.battery1))
       };
-      return CollectionsKt.listOf(var1);
+      return CollectionsKt.listOf(groups);
    }
 
    private final List<DiagnosticDetailsGroup> getBatteryTwoInformationGroups() {
-      DiagnosticDetailsGroup[] var1 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groups = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getDetailsForBaseComponent(this.battery2)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getBbpComponentInformation(this.battery2))
       };
-      return CollectionsKt.listOf(var1);
+      return CollectionsKt.listOf(groups);
    }
 
    private final List<DiagnosticDetailsGroup> getBasInformationGroups() {
-      DiagnosticDetailsGroup[] var1 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groups = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getBasManufactureInformation(this.abs)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getBasComponentInformation(this.abs))
       };
-      return CollectionsKt.listOf(var1);
+      return CollectionsKt.listOf(groups);
    }
 
    private final List<DiagnosticDetail<?>> getDetailsForBaseComponent(Bes2BasicComponentInformationService service) {
-      RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-      if (var10000 == null) {
-         var10000 = RoleType.UNKNOWN;
+      RoleType role = this.bus.read(CurrentRole.INSTANCE);
+      if (role == null) {
+         role = RoleType.UNKNOWN;
       }
 
-      RoleType currentRole = var10000;
+      RoleType currentRole = role;
       boolean isOemOrSp = currentRole.isOem() || currentRole.isSp();
       List manufacturingDateIfNotIbd = isOemOrSp
          ? CollectionsKt.listOf(new DiagnosticDetail<>(DiagnosticDetailId.ManufacturingDateUnformatted.INSTANCE, service.getManufacturingDate().getValue()))
@@ -315,45 +315,45 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       List componentTypeIfNotIbd = isOemOrSp
          ? CollectionsKt.listOf(new DiagnosticDetail<>(DiagnosticDetailId.ComponentType.INSTANCE, service.getComponentType().getValue()))
          : CollectionsKt.emptyList();
-      DiagnosticDetail[] var6 = new DiagnosticDetail[]{
+      DiagnosticDetail[] hardwareDetails = new DiagnosticDetail[]{
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(PartNumber.INSTANCE), service.getPartNumber().getValue()),
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE), service.getProductCode().getValue()),
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(SerialNumber.INSTANCE), service.getSerialNumber().getValue())
       };
-      Collection var9 = CollectionsKt.plus(CollectionsKt.listOf(var6), manufacturingDateIfNotIbd);
-      Bes2ComponentType var10001 = service.getComponentType().getValue();
-      List var10;
-      switch (var10001 == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10001.ordinal()]) {
+      Collection detailsWithDate = CollectionsKt.plus(CollectionsKt.listOf(hardwareDetails), manufacturingDateIfNotIbd);
+      Bes2ComponentType componentType = service.getComponentType().getValue();
+      List versionDetails;
+      switch (componentType == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[componentType.ordinal()]) {
          case 1:
          case 2:
-            DiagnosticDetail[] var8 = new DiagnosticDetail[]{
+            DiagnosticDetail[] backendVersionDetails = new DiagnosticDetail[]{
                new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(HardwareVersion.INSTANCE), service.getHardwareVersion().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.BackendSoftwareVersion.INSTANCE, service.getSoftwareVersion().getValue())
             };
-            var10 = CollectionsKt.listOf(var8);
+            versionDetails = CollectionsKt.listOf(backendVersionDetails);
             break;
          default:
-            DiagnosticDetail[] var7 = new DiagnosticDetail[]{
+            DiagnosticDetail[] softwareVersionDetails = new DiagnosticDetail[]{
                new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(HardwareVersion.INSTANCE), service.getHardwareVersion().getValue()),
                new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE), service.getSoftwareVersion().getValue())
             };
-            var10 = CollectionsKt.listOf(var7);
+            versionDetails = CollectionsKt.listOf(softwareVersionDetails);
       }
 
-      return CollectionsKt.plus(CollectionsKt.plus(var9, var10), componentTypeIfNotIbd);
+      return CollectionsKt.plus(CollectionsKt.plus(detailsWithDate, versionDetails), componentTypeIfNotIbd);
    }
 
    private final List<DiagnosticDetail<?>> getBuiManufactureInformation(Bes2DisplayInformationService service) {
-      Bes2ComponentType var10000 = (Bes2ComponentType)service.getComponentType().getValue();
-      List componentSpecificManufactureInformation = switch (var10000 == null
+      Bes2ComponentType componentType = (Bes2ComponentType)service.getComponentType().getValue();
+      List componentSpecificManufactureInformation = switch (componentType == null
          ? -1
-         : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[componentType.ordinal()]) {
          case 1, 2 -> {
-            DiagnosticDetail[] var3 = new DiagnosticDetail[]{
+            DiagnosticDetail[] softwareVersionDetails = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.FrontendSoftwareVersion.INSTANCE, service.getFrontendSoftwareVersion().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MapSoftwareVersion.INSTANCE, service.getMapSoftwareVersion().getValue())
             };
-            yield CollectionsKt.listOf(var3);
+            yield CollectionsKt.listOf(softwareVersionDetails);
          }
          case 3 -> CollectionsKt.listOf(new DiagnosticDetail<>(DiagnosticDetailId.MapSoftwareVersion.INSTANCE, service.getMapSoftwareVersion().getValue()));
          default -> CollectionsKt.emptyList();
@@ -362,12 +362,12 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    }
 
    private final List<DiagnosticDetail<?>> getBasManufactureInformation(Bes2AbsInformationService service) {
-      RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-      if (var10000 == null) {
-         var10000 = RoleType.UNKNOWN;
+      RoleType role = this.bus.read(CurrentRole.INSTANCE);
+      if (role == null) {
+         role = RoleType.UNKNOWN;
       }
 
-      RoleType currentRole = var10000;
+      RoleType currentRole = role;
       boolean isOemOrSp = currentRole.isOem() || currentRole.isSp();
       List manufacturingDateIfNotIbd = isOemOrSp
          ? CollectionsKt.listOf(new DiagnosticDetail<>(DiagnosticDetailId.AbsManufactureDate.INSTANCE, service.getManufacturingDate().getValue()))
@@ -375,18 +375,18 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       List componentTypeIfNotIbd = isOemOrSp
          ? CollectionsKt.listOf(new DiagnosticDetail<>(DiagnosticDetailId.ComponentType.INSTANCE, service.getComponentType().getValue()))
          : CollectionsKt.emptyList();
-      DiagnosticDetail[] var6 = new DiagnosticDetail[]{
+      DiagnosticDetail[] details = new DiagnosticDetail[]{
          new DiagnosticDetail<>(DiagnosticDetailId.AbsPartNumberKit.INSTANCE, service.getPartNumberKit().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.AbsPartNumberHydraulicUnit.INSTANCE, service.getPartNumberHydraulicUnit().getValue()),
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE), service.getProductCode().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.AbsSerialNumber.INSTANCE, service.getSerialNumber().getValue())
       };
-      Collection var8 = CollectionsKt.plus(CollectionsKt.listOf(var6), manufacturingDateIfNotIbd);
-      var6 = new DiagnosticDetail[]{
+      Collection detailsWithDate = CollectionsKt.plus(CollectionsKt.listOf(details), manufacturingDateIfNotIbd);
+      details = new DiagnosticDetail[]{
          new DiagnosticDetail<>(DiagnosticDetailId.AbsHardwareVersion.INSTANCE, service.getHardwareVersion().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.AbsSoftwareVersion.INSTANCE, service.getSoftwareVersion().getValue())
       };
-      return CollectionsKt.plus(CollectionsKt.plus(var8, CollectionsKt.listOf(var6)), componentTypeIfNotIbd);
+      return CollectionsKt.plus(CollectionsKt.plus(detailsWithDate, CollectionsKt.listOf(details)), componentTypeIfNotIbd);
    }
 
    private final List<DiagnosticDetail<?>> getBbpComponentInformation(Bes2BatteryInformationService service) {
@@ -397,10 +397,10 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       DiagnosticDetail deliveredAhOverLifetime = new DiagnosticDetail<>(
          DiagnosticDetailId.DeliveredAhOverLifetime.INSTANCE, service.getProvidedChargeTotal().getValue()
       );
-      DiagnosticDetailId var10002 = DiagnosticDetailId.DurationInThermalProtection.INSTANCE;
-      UInt var10003 = service.getPackThermalProtectionDuration().getValue();
+      DiagnosticDetailId detailId = DiagnosticDetailId.DurationInThermalProtection.INSTANCE;
+      UInt thermalProtectionDuration = service.getPackThermalProtectionDuration().getValue();
       DiagnosticDetail durationInThermalProtection = new DiagnosticDetail<>(
-         var10002, var10003 != null ? KotlinBruecke.UInt_unbox$impl(var10003) & 4294967295L : null
+         detailId, thermalProtectionDuration != null ? KotlinBruecke.UInt_unbox$impl(thermalProtectionDuration) & 4294967295L : null
       );
       DiagnosticDetail maximumChargingCurrent = new DiagnosticDetail<>(
          DiagnosticDetailId.MaximumChargingCurrent.INSTANCE, service.getMaxChargeCurrentMarketingValue().getValue()
@@ -417,11 +417,11 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       DiagnosticDetail numberOfChargeCycles = new DiagnosticDetail<>(
          DiagnosticDetailId.NumberOfChargeCycles.INSTANCE, service.getChargeCycleCountTotal().getValue()
       );
-      var10002 = DiagnosticDetailId.StateOfChargeBbp.INSTANCE;
-      Byte var15 = service.getStateOfCharge().getValue();
-      DiagnosticDetail stateOfCharge = new DiagnosticDetail<>(var10002, var15 != null ? (short)var15.byteValue() : null);
+      detailId = DiagnosticDetailId.StateOfChargeBbp.INSTANCE;
+      Byte stateOfChargeValue = service.getStateOfCharge().getValue();
+      DiagnosticDetail stateOfCharge = new DiagnosticDetail<>(detailId, stateOfChargeValue != null ? (short)stateOfChargeValue.byteValue() : null);
       DiagnosticDetail batteryCode = new DiagnosticDetail<>(DiagnosticDetailId.BatteryCode.INSTANCE, service.getBatteryCode().getValue());
-      DiagnosticDetail[] var13 = new DiagnosticDetail[]{
+      DiagnosticDetail[] details = new DiagnosticDetail[]{
          presentCellVoltage,
          minimumCellVoltage,
          deliveredAhOverLifetime,
@@ -434,11 +434,11 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
          stateOfCharge,
          batteryCode
       };
-      return CollectionsKt.listOf(var13);
+      return CollectionsKt.listOf(details);
    }
 
    private final List<DiagnosticDetail<?>> getMotorComponentInformation(Bes2MotorInformationService base) {
-      DiagnosticDetail[] var2 = new DiagnosticDetail[]{
+      DiagnosticDetail[] details = new DiagnosticDetail[]{
          new DiagnosticDetail<>(DiagnosticDetailId.EbikeDisablerFunction.INSTANCE, base.getLockingEnabled().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.StatusDisablerFunction.INSTANCE, base.getLocked().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.EbikeRecoveryIdentifier.INSTANCE, base.getDisablerRecoveryIdentifier().getValue()),
@@ -446,35 +446,35 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
          new DiagnosticDetail<>(DiagnosticDetailId.AutoDownShift.INSTANCE, base.getAutoDownShift().getValue()),
          null
       };
-      DiagnosticDetailId var10004 = DiagnosticDetailId.DefaultGear.INSTANCE;
-      Byte var10005 = base.getDefaultGear().getValue();
-      var2[5] = new DiagnosticDetail<>(var10004, var10005 != null ? Integer.valueOf(var10005) : null);
-      return CollectionsKt.listOf(var2);
+      DiagnosticDetailId defaultGearId = DiagnosticDetailId.DefaultGear.INSTANCE;
+      Byte defaultGearValue = base.getDefaultGear().getValue();
+      details[5] = new DiagnosticDetail<>(defaultGearId, defaultGearValue != null ? Integer.valueOf(defaultGearValue) : null);
+      return CollectionsKt.listOf(details);
    }
 
    private final List<DiagnosticDetail<?>> getGearBoxComponentInformation(Bes2MotorInformationService base) {
-      DiagnosticDetail[] var2 = new DiagnosticDetail[7];
-      var2[0] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxHwVersion.INSTANCE, base.getGearBoxHwVersion().getValue());
-      DiagnosticDetailId var10004 = DiagnosticDetailId.GearboxProductId.INSTANCE;
-      Byte var10005 = base.getGearBoxProductId().getValue();
-      var2[1] = new DiagnosticDetail<>(var10004, var10005 != null ? Integer.valueOf(var10005) : null);
-      var2[2] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxSerialNumber.INSTANCE, base.getGearBoxSerialNumber().getValue());
-      var2[3] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxSwVersion.INSTANCE, base.getGearBoxSwVersion().getValue());
-      var2[4] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxVendorId.INSTANCE, base.getGearBoxVendorId().getValue());
-      var2[5] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxType.INSTANCE, base.getGearBoxType().getValue());
-      var10004 = DiagnosticDetailId.NumberOfGears.INSTANCE;
-      var10005 = base.getNumberOfGears().getValue();
-      var2[6] = new DiagnosticDetail<>(var10004, var10005 != null ? Integer.valueOf(var10005) : null);
-      return CollectionsKt.listOf(var2);
+      DiagnosticDetail[] details = new DiagnosticDetail[7];
+      details[0] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxHwVersion.INSTANCE, base.getGearBoxHwVersion().getValue());
+      DiagnosticDetailId detailId = DiagnosticDetailId.GearboxProductId.INSTANCE;
+      Byte detailValue = base.getGearBoxProductId().getValue();
+      details[1] = new DiagnosticDetail<>(detailId, detailValue != null ? Integer.valueOf(detailValue) : null);
+      details[2] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxSerialNumber.INSTANCE, base.getGearBoxSerialNumber().getValue());
+      details[3] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxSwVersion.INSTANCE, base.getGearBoxSwVersion().getValue());
+      details[4] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxVendorId.INSTANCE, base.getGearBoxVendorId().getValue());
+      details[5] = new DiagnosticDetail<>(DiagnosticDetailId.GearboxType.INSTANCE, base.getGearBoxType().getValue());
+      detailId = DiagnosticDetailId.NumberOfGears.INSTANCE;
+      detailValue = base.getNumberOfGears().getValue();
+      details[6] = new DiagnosticDetail<>(detailId, detailValue != null ? Integer.valueOf(detailValue) : null);
+      return CollectionsKt.listOf(details);
    }
 
    private final List<DiagnosticDetail<?>> getBuiComponentInformation(Bes2DisplayInformationService base) {
-      Bes2ComponentType var10000 = (Bes2ComponentType)base.getComponentType().getValue();
-      return switch (var10000 == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      Bes2ComponentType componentType = (Bes2ComponentType)base.getComponentType().getValue();
+      return switch (componentType == null ? -1 : DiagnosticDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[componentType.ordinal()]) {
          case 1, 2, 3 -> {
-            DiagnosticDetailId var10002 = DiagnosticDetailId.NyonBatteryChargeValue.INSTANCE;
-            Byte var10003 = base.getNyonBatteryChargeValue().getValue();
-            yield CollectionsKt.listOf(new DiagnosticDetail<>(var10002, var10003 != null ? Integer.valueOf(var10003) : null));
+            DiagnosticDetailId nyonBatteryChargeId = DiagnosticDetailId.NyonBatteryChargeValue.INSTANCE;
+            Byte nyonBatteryChargeValue = base.getNyonBatteryChargeValue().getValue();
+            yield CollectionsKt.listOf(new DiagnosticDetail<>(nyonBatteryChargeId, nyonBatteryChargeValue != null ? Integer.valueOf(nyonBatteryChargeValue) : null));
          }
          case 4, 5 -> CollectionsKt.listOf(
             new DiagnosticDetail<>(DiagnosticDetailId.PurionBatteryChargeState.INSTANCE, base.getPurionBatteryChargeState().getValue())
@@ -484,58 +484,58 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
    }
 
    private final List<DiagnosticDetail<?>> getBasComponentInformation(Bes2AbsInformationService base) {
-      RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-      List var32;
-      if (var10000 != null ? var10000.isIbd() : false) {
-         var32 = CollectionsKt.emptyList();
+      RoleType role = this.bus.read(CurrentRole.INSTANCE);
+      List numberOfSoftwareUpdatesDetails;
+      if (role != null ? role.isIbd() : false) {
+         numberOfSoftwareUpdatesDetails = CollectionsKt.emptyList();
       } else {
-         DiagnosticDetailId var10002 = DiagnosticDetailId.AbsNumberOfSoftwareUpdates.INSTANCE;
-         UShort var10003 = base.getNumberOfSoftwareUpdates().getValue();
-         var32 = CollectionsKt.listOf(new DiagnosticDetail<>(var10002, var10003 != null ? KotlinBruecke.UShort_unbox$impl(var10003) & 65535 : null));
+         DiagnosticDetailId numberOfSoftwareUpdatesId = DiagnosticDetailId.AbsNumberOfSoftwareUpdates.INSTANCE;
+         UShort numberOfSoftwareUpdatesValue = base.getNumberOfSoftwareUpdates().getValue();
+         numberOfSoftwareUpdatesDetails = CollectionsKt.listOf(new DiagnosticDetail<>(numberOfSoftwareUpdatesId, numberOfSoftwareUpdatesValue != null ? KotlinBruecke.UShort_unbox$impl(numberOfSoftwareUpdatesValue) & 65535 : null));
       }
 
-      List numberOfSoftwareUpdatesIfNotIbd = var32;
-      Bes2AbsSpeedCounter var33 = base.getSpeedEventCounter().getValue();
-      Triple var34;
-      if (var33 != null) {
-         Bes2AbsSpeedCounter it = var33;
+      List numberOfSoftwareUpdatesIfNotIbd = numberOfSoftwareUpdatesDetails;
+      Bes2AbsSpeedCounter speedEventCounter = base.getSpeedEventCounter().getValue();
+      Triple eventCountsRaw;
+      if (speedEventCounter != null) {
+         Bes2AbsSpeedCounter it = speedEventCounter;
          short[] numberOfRearWheelLiftEventsDetail = it.getWscEvents$amswpOA();
-         int var10 = KotlinBruecke.UInt_constructor$impl(0);
-         int var11 = 0;
+         int slipCount = KotlinBruecke.UInt_constructor$impl(0);
+         int counter = 0;
 
-         for (int var12 = KotlinBruecke.UShortArray_getSize$impl(numberOfRearWheelLiftEventsDetail); var11 < var12; var11++) {
-            short var13 = KotlinBruecke.UShortArray_get$Mh2AYeg(numberOfRearWheelLiftEventsDetail, var11);
-            short var14 = var13;
-            int var15 = var10;
-            int var16 = KotlinBruecke.UInt_constructor$impl(var14 & 65535);
-            var10 = KotlinBruecke.UInt_constructor$impl(var15 + var16);
+         for (int wscEventCount = KotlinBruecke.UShortArray_getSize$impl(numberOfRearWheelLiftEventsDetail); counter < wscEventCount; counter++) {
+            short wscEvent = KotlinBruecke.UShortArray_get$Mh2AYeg(numberOfRearWheelLiftEventsDetail, counter);
+            short wscEventValue = wscEvent;
+            int slipCountBefore = slipCount;
+            int wscEventAmount = KotlinBruecke.UInt_constructor$impl(wscEventValue & 65535);
+            slipCount = KotlinBruecke.UInt_constructor$impl(slipCountBefore + wscEventAmount);
          }
 
-         int slip = var10;
-         short[] var23 = it.getRlcEvents$amswpOA();
-         var11 = KotlinBruecke.UInt_constructor$impl(0);
-         int var27 = 0;
+         int slip = slipCount;
+         short[] rearWheelLiftEvents = it.getRlcEvents$amswpOA();
+         counter = KotlinBruecke.UInt_constructor$impl(0);
+         int liftEventIndex = 0;
 
-         for (int var28 = KotlinBruecke.UShortArray_getSize$impl(var23); var27 < var28; var27++) {
-            short var29 = KotlinBruecke.UShortArray_get$Mh2AYeg(var23, var27);
-            short var30 = var29;
-            int var31 = var11;
-            int var18 = KotlinBruecke.UInt_constructor$impl(var30 & 65535);
-            var11 = KotlinBruecke.UInt_constructor$impl(var31 + var18);
+         for (int liftEventCount = KotlinBruecke.UShortArray_getSize$impl(rearWheelLiftEvents); liftEventIndex < liftEventCount; liftEventIndex++) {
+            short liftEvent = KotlinBruecke.UShortArray_get$Mh2AYeg(rearWheelLiftEvents, liftEventIndex);
+            short liftEventValue = liftEvent;
+            int liftCountBefore = counter;
+            int liftEventAmount = KotlinBruecke.UInt_constructor$impl(liftEventValue & 65535);
+            counter = KotlinBruecke.UInt_constructor$impl(liftCountBefore + liftEventAmount);
          }
 
-         int lift = var11;
-         var34 = new Triple<>(
+         int lift = counter;
+         eventCountsRaw = new Triple<>(
             KotlinBruecke.UInt_box$impl(slip), KotlinBruecke.UInt_box$impl(lift), KotlinBruecke.UInt_box$impl(KotlinBruecke.UInt_constructor$impl(slip + lift))
          );
       } else {
-         var34 = new Triple(null, null, null);
+         eventCountsRaw = new Triple(null, null, null);
       }
 
-      Triple var3 = var34;
-      UInt slipEvents = (UInt)var3.component1();
-      UInt liftEvents = (UInt)var3.component2();
-      UInt breakEvents = (UInt)var3.component3();
+      Triple eventCounts = eventCountsRaw;
+      UInt slipEvents = (UInt)eventCounts.component1();
+      UInt liftEvents = (UInt)eventCounts.component2();
+      UInt breakEvents = (UInt)eventCounts.component3();
       DiagnosticDetail numberOfAbsControlsDetail = new DiagnosticDetail<>(
          DiagnosticDetailId.NumberOfAbsControls.INSTANCE, breakEvents != null ? KotlinBruecke.UInt_unbox$impl(breakEvents) : null
       );
@@ -545,20 +545,20 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
       DiagnosticDetail numberOfRearWheelLiftEventsDetail = new DiagnosticDetail<>(
          DiagnosticDetailId.NumberOfRearWheelLiftEvents.INSTANCE, liftEvents != null ? KotlinBruecke.UInt_unbox$impl(liftEvents) : null
       );
-      DiagnosticDetail[] var24 = new DiagnosticDetail[]{
+      DiagnosticDetail[] absDetails = new DiagnosticDetail[]{
          numberOfAbsControlsDetail,
          numberOfFrontWheelSlipEventsDetail,
          numberOfRearWheelLiftEventsDetail,
          new DiagnosticDetail<>(DiagnosticDetailId.AbsSynchronizationStatus.INSTANCE, base.getAbsSynchronizationStatus().getValue())
       };
-      Collection var35 = CollectionsKt.plus(CollectionsKt.listOf(var24), numberOfSoftwareUpdatesIfNotIbd);
-      var24 = new DiagnosticDetail[]{
+      Collection absDetailsWithSoftwareUpdates = CollectionsKt.plus(CollectionsKt.listOf(absDetails), numberOfSoftwareUpdatesIfNotIbd);
+      absDetails = new DiagnosticDetail[]{
          new DiagnosticDetail<>(DiagnosticDetailId.AbsVariantId.INSTANCE, base.getAbsVariantId().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.AbsVariantChecksum.INSTANCE, base.getAbsVariantChecksum().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.WssTestStatusFront.INSTANCE, base.getWssTestStatusFront().getValue()),
          new DiagnosticDetail<>(DiagnosticDetailId.WssTestStatusBack.INSTANCE, base.getWssTestStatusBack().getValue())
       };
-      return CollectionsKt.plus(var35, CollectionsKt.listOf(var24));
+      return CollectionsKt.plus(absDetailsWithSoftwareUpdates, CollectionsKt.listOf(absDetails));
    }
 
    public static final DiagnosticDetails access$getDetails(DiagnosticDetailsSourceBes2 $this, Bes2DiagnosticOverviewComponent comp) {
@@ -607,10 +607,10 @@ public final class DiagnosticDetailsSourceBes2 extends AbstractService implement
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
-         DiagnosticDetailsSourceBes2.getDetailsFlow$1 var4 = new DiagnosticDetailsSourceBes2.getDetailsFlow$1(p3);
-         var4.L$0 = p1;
-         var4.Z$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         DiagnosticDetailsSourceBes2.getDetailsFlow$1 continuation = new DiagnosticDetailsSourceBes2.getDetailsFlow$1(p3);
+         continuation.L$0 = p1;
+         continuation.Z$0 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override

@@ -70,28 +70,28 @@ public class Component extends Product implements Diagnosable {
 
    @NotNull
    public ComponentDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (ComponentDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (ComponentDataPoints)dataPointsDelegate.getValue();
    }
 
    @NotNull
    public ComponentMethods getMethods() {
-      Lazy var1 = this.Methods$delegate;
-      return (ComponentMethods)var1.getValue();
+      Lazy methodsDelegate = this.Methods$delegate;
+      return (ComponentMethods)methodsDelegate.getValue();
    }
 
    @NotNull
    @Override
    public String toString() {
-      CharSequence var1 = this.getIdentifier();
-      CharSequence var10000;
-      if (StringsKt.isBlank(var1)) {
-         var10000 = this.getClass().getSimpleName().toString();
+      CharSequence identifier = this.getIdentifier();
+      CharSequence displayName;
+      if (StringsKt.isBlank(identifier)) {
+         displayName = this.getClass().getSimpleName().toString();
       } else {
-         var10000 = var1;
+         displayName = identifier;
       }
 
-      return (String)var10000;
+      return (String)displayName;
    }
 
    @Metadata(
@@ -189,13 +189,13 @@ public class Component extends Product implements Diagnosable {
          }
 
          public static Component.Errors.InformationManagerError copy$default(
-            Component.Errors.InformationManagerError var0, DiagnosticReturnValueEnum var1, int var2, Object var3
+            Component.Errors.InformationManagerError this$0, DiagnosticReturnValueEnum e, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.e;
+            if ((mask & 1) != 0) {
+               e = this$0.e;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(e);
          }
 
          @NotNull
@@ -214,7 +214,7 @@ public class Component extends Product implements Diagnosable {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Component.Errors.InformationManagerError var2) ? false : this.e == var2.e;
+               return !(other instanceof Component.Errors.InformationManagerError otherInformationManagerError) ? false : this.e == otherInformationManagerError.e;
             }
          }
       }
@@ -289,17 +289,17 @@ public class Component extends Product implements Diagnosable {
          }
 
          public static Component.Errors.TransformerReturnedNull copy$default(
-            Component.Errors.TransformerReturnedNull var0, Addressable var1, Object var2, int var3, Object var4
+            Component.Errors.TransformerReturnedNull this$0, Addressable dp, Object value, int mask, Object marker
          ) {
-            if ((var3 & 1) != 0) {
-               var1 = var0.dp;
+            if ((mask & 1) != 0) {
+               dp = this$0.dp;
             }
 
-            if ((var3 & 2) != 0) {
-               var2 = var0.value;
+            if ((mask & 2) != 0) {
+               value = this$0.value;
             }
 
-            return var0.copy(var1, var2);
+            return this$0.copy(dp, value);
          }
 
          @NotNull
@@ -318,10 +318,10 @@ public class Component extends Product implements Diagnosable {
          public boolean equals(@Nullable Object other) {
             if (this == other) {
                return true;
-            } else if (!(other instanceof Component.Errors.TransformerReturnedNull var2)) {
+            } else if (!(other instanceof Component.Errors.TransformerReturnedNull otherTransformerReturnedNull)) {
                return false;
             } else {
-               return !Intrinsics.areEqual(this.dp, var2.dp) ? false : Intrinsics.areEqual(this.value, var2.value);
+               return !Intrinsics.areEqual(this.dp, otherTransformerReturnedNull.dp) ? false : Intrinsics.areEqual(this.value, otherTransformerReturnedNull.value);
             }
          }
       }

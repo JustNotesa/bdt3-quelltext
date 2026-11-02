@@ -45,8 +45,8 @@ public final class UpdateBikeIdResponseContainersConfigurationContainers {
       this.brc = brc;
    }
 
-   public UpdateBikeIdResponseContainersConfigurationContainers(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public UpdateBikeIdResponseContainersConfigurationContainers(String bdu, String brc, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : bdu), ((mask & 2) != 0 ? null : brc));
    }
 
    @Nullable
@@ -75,17 +75,17 @@ public final class UpdateBikeIdResponseContainersConfigurationContainers {
    }
 
    public static UpdateBikeIdResponseContainersConfigurationContainers copy$default(
-      UpdateBikeIdResponseContainersConfigurationContainers var0, String var1, String var2, int var3, Object var4
+      UpdateBikeIdResponseContainersConfigurationContainers containers, String bdu, String brc, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.bdu;
+      if ((mask & 1) != 0) {
+         bdu = containers.bdu;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.brc;
+      if ((mask & 2) != 0) {
+         brc = containers.brc;
       }
 
-      return var0.copy(var1, var2);
+      return containers.copy(bdu, brc);
    }
 
    @NotNull
@@ -104,10 +104,10 @@ public final class UpdateBikeIdResponseContainersConfigurationContainers {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateBikeIdResponseContainersConfigurationContainers var2)) {
+      } else if (!(other instanceof UpdateBikeIdResponseContainersConfigurationContainers otherContainers)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bdu, var2.bdu) ? false : Intrinsics.areEqual(this.brc, var2.brc);
+         return !Intrinsics.areEqual(this.bdu, otherContainers.bdu) ? false : Intrinsics.areEqual(this.brc, otherContainers.brc);
       }
    }
 

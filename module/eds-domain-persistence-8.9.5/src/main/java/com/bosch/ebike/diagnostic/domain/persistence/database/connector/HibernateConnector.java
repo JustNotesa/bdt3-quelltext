@@ -116,9 +116,9 @@ public final class HibernateConnector implements Initializable {
       this.dbConf = dbConf;
       this.creds = creds;
       this.dbClasses = (Set)dbClasses;
-      Configuration var10001 = new Configuration().configure();
-      Intrinsics.checkNotNullExpressionValue(var10001, "Configuration().configure()");
-      this.configuration = var10001;
+      Configuration configurationValue = new Configuration().configure();
+      Intrinsics.checkNotNullExpressionValue(configurationValue, "Configuration().configure()");
+      this.configuration = configurationValue;
    }
 
    @NotNull
@@ -199,11 +199,11 @@ public final class HibernateConnector implements Initializable {
          .setProperty("hibernate.hbm2ddl.auto", autoMode)
          .setProperty("hibernate.c3p0.timeout", String.valueOf(this.settings.get(Setting.DatabaseC3p0Timeout).intValue()));
       if (this.creds != null) {
-         Configuration var10000 = this.configuration.setProperty("hibernate.connection.username", this.creds.getUsername());
-         char[] var10002 = this.creds.getPassword();
-         Intrinsics.checkNotNullExpressionValue(var10002, "creds.password");
-         char[] sources = var10002;
-         var10000.setProperty("hibernate.connection.password", new String(sources));
+         Configuration configurationValue = this.configuration.setProperty("hibernate.connection.username", this.creds.getUsername());
+         char[] password = this.creds.getPassword();
+         Intrinsics.checkNotNullExpressionValue(password, "creds.password");
+         char[] sources = password;
+         configurationValue.setProperty("hibernate.connection.password", new String(sources));
       }
 
       this.dbConf.getDialect().getParent().getAdditionalConfiguration().forEach(x$0 -> HibernateConnector.connectToDatabase$lambda$1(this, (Pair)x$0));
@@ -215,22 +215,22 @@ public final class HibernateConnector implements Initializable {
 
    @NotNull
    public final Session openSession() {
-      SessionFactory var10000 = this.sessionFactory;
+      SessionFactory sessionFactoryValue = this.sessionFactory;
       Intrinsics.checkNotNull(this.sessionFactory);
-      Session var1 = var10000.openSession();
-      Intrinsics.checkNotNullExpressionValue(var1, "sessionFactory!!.openSession()");
-      return var1;
+      Session session = sessionFactoryValue.openSession();
+      Intrinsics.checkNotNullExpressionValue(session, "sessionFactory!!.openSession()");
+      return session;
    }
 
    public final boolean hasSessionFactory() {
       return this.sessionFactory != null;
    }
 
-   private static final void connectToDatabase$lambda$1(HibernateConnector this$0, Pair var1) {
+   private static final void connectToDatabase$lambda$1(HibernateConnector this$0, Pair configurationEntry) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-      String first = (String)var1.component1();
-      String second = (String)var1.component2();
+      Intrinsics.checkNotNullParameter(configurationEntry, "<name for destructuring parameter 0>");
+      String first = (String)configurationEntry.component1();
+      String second = (String)configurationEntry.component2();
       this$0.configuration.setProperty(first, second);
    }
 
@@ -287,7 +287,7 @@ public final class HibernateConnector implements Initializable {
    public interface Factory {
       @NotNull
       HibernateConnector get(
-         @NotNull DbConf var1, @javax.annotation.Nullable @Nullable Credentials var2, @NotNull Set<? extends Class<? extends DatabaseObject>> var3
+         @NotNull DbConf dbConf, @javax.annotation.Nullable @Nullable Credentials creds, @NotNull Set<? extends Class<? extends DatabaseObject>> dbClasses
       );
    }
 }

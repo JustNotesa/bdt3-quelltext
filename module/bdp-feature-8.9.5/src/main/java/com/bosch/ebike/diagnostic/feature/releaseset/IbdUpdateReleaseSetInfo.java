@@ -71,7 +71,7 @@ public sealed interface IbdUpdateReleaseSetInfo permits IbdUpdateReleaseSetInfoB
    Either<ErrorResult, ? extends IbdUpdateReleaseSetInfo> getWithoutSamegradesExceptComponentInBootloaderMode();
 
    @NotNull
-   Either<ErrorResult, ? extends Map<IbdUpdateComponentId, List<IbdVersionInfo>>> getComponentClassification(boolean var1);
+   Either<ErrorResult, ? extends Map<IbdUpdateComponentId, List<IbdVersionInfo>>> getComponentClassification(boolean withSamegradeOrInBootloader);
 
    @NotNull
    Set<String> getPkiStrings();

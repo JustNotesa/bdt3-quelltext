@@ -89,16 +89,16 @@ public final class DtcResponse {
       return new DtcResponse(status, code);
    }
 
-   public static DtcResponse copy$default(DtcResponse var0, byte var1, byte[] var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.status;
+   public static DtcResponse copy$default(DtcResponse this$0, byte status, byte[] code, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         status = this$0.status;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.code;
+      if ((mask & 2) != 0) {
+         code = this$0.code;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(status, code);
    }
 
    @NotNull

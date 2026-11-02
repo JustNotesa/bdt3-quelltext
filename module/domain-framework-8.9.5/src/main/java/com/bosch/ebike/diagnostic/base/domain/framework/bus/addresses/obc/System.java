@@ -142,12 +142,12 @@ public final class System extends AddressBook {
             return new System.Errors.ApiException(msg);
          }
 
-         public static System.Errors.ApiException copy$default(System.Errors.ApiException var0, String var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+         public static System.Errors.ApiException copy$default(System.Errors.ApiException this$0, String msg, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -166,7 +166,7 @@ public final class System extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof System.Errors.ApiException var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof System.Errors.ApiException otherApiException) ? false : Intrinsics.areEqual(this.msg, otherApiException.msg);
             }
          }
       }
@@ -240,12 +240,12 @@ public final class System extends AddressBook {
             return new System.Errors.InternalDateTimeException(msg);
          }
 
-         public static System.Errors.InternalDateTimeException copy$default(System.Errors.InternalDateTimeException var0, String var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+         public static System.Errors.InternalDateTimeException copy$default(System.Errors.InternalDateTimeException this$0, String msg, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -264,7 +264,7 @@ public final class System extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof System.Errors.InternalDateTimeException var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof System.Errors.InternalDateTimeException otherInternalDateTimeException) ? false : Intrinsics.areEqual(this.msg, otherInternalDateTimeException.msg);
             }
          }
       }

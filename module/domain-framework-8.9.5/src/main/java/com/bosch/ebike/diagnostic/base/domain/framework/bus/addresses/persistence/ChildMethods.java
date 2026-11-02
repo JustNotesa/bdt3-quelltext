@@ -148,8 +148,8 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
 
    @NotNull
    public final ChildMethods.InternalMethods<ChildBook, ChildBeanType> getInternal() {
-      Lazy var1 = this.Internal$delegate;
-      return (ChildMethods.InternalMethods<ChildBook, ChildBeanType>)var1.getValue();
+      Lazy internalDelegate = this.Internal$delegate;
+      return (ChildMethods.InternalMethods<ChildBook, ChildBeanType>)internalDelegate.getValue();
    }
 
    @Metadata(
@@ -429,12 +429,12 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
          return new ChildMethods.InternalMethods<>(owner);
       }
 
-      public static ChildMethods.InternalMethods copy$default(ChildMethods.InternalMethods var0, ChildMethods var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.owner;
+      public static ChildMethods.InternalMethods copy$default(ChildMethods.InternalMethods this$0, ChildMethods owner, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            owner = this$0.owner;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(owner);
       }
 
       @NotNull
@@ -453,7 +453,7 @@ public class ChildMethods<ChildBook extends DbChildClientAddressBook<ChildBeanTy
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof ChildMethods.InternalMethods var2) ? false : Intrinsics.areEqual(this.owner, var2.owner);
+            return !(other instanceof ChildMethods.InternalMethods otherInternalMethods) ? false : Intrinsics.areEqual(this.owner, otherInternalMethods.owner);
          }
       }
 

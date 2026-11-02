@@ -83,26 +83,26 @@ public abstract class DbClientAddressBook<BeanType extends DatabaseObject> exten
    @NotNull
    @Override
    public URI getAddress() {
-      Lazy var1 = this.address$delegate;
-      return (URI)var1.getValue();
+      Lazy addressDelegate = this.address$delegate;
+      return (URI)addressDelegate.getValue();
    }
 
    @NotNull
    public DbClientAddressBook.DbClientDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (DbClientAddressBook.DbClientDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (DbClientAddressBook.DbClientDataPoints)dataPointsDelegate.getValue();
    }
 
    @NotNull
    public DbClientAddressBook.DbClientMethods<BeanType> getMethods() {
-      Lazy var1 = this.Methods$delegate;
-      return (DbClientAddressBook.DbClientMethods<BeanType>)var1.getValue();
+      Lazy methodsDelegate = this.Methods$delegate;
+      return (DbClientAddressBook.DbClientMethods<BeanType>)methodsDelegate.getValue();
    }
 
    @NotNull
    public DbClientAddressBook.DbClientEvents<BeanType> getEvents() {
-      Lazy var1 = this.Events$delegate;
-      return (DbClientAddressBook.DbClientEvents<BeanType>)var1.getValue();
+      Lazy eventsDelegate = this.Events$delegate;
+      return (DbClientAddressBook.DbClientEvents<BeanType>)eventsDelegate.getValue();
    }
 
    @Metadata(

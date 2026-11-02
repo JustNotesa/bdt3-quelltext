@@ -71,9 +71,9 @@ public final class InspectionCategoryModelFactory {
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
       Intrinsics.checkNotNullParameter(sharedProperties, "sharedProperties");
       this.sharedProperties = sharedProperties;
-      TextProperties var10001 = propertiesFactory.createTextProperties(InspectionCategoryTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026ategoryTexts::class.java)");
-      this.inspectionCategoryTexts = (InspectionCategoryTexts)var10001;
+      TextProperties categoryTexts = propertiesFactory.createTextProperties(InspectionCategoryTexts.class);
+      Intrinsics.checkNotNullExpressionValue(categoryTexts, "propertiesFactory.create\u2026ategoryTexts::class.java)");
+      this.inspectionCategoryTexts = (InspectionCategoryTexts)categoryTexts;
    }
 
    @NotNull
@@ -99,9 +99,9 @@ public final class InspectionCategoryModelFactory {
    @NotNull
    public final ObservableStringValue getTextForInspectionCategory(@Nullable InspectionCategory inspectionCategory) {
       if (inspectionCategory == null) {
-         StringBinding var6 = DEFAULT_TEXT;
+         StringBinding defaultText = DEFAULT_TEXT;
          Intrinsics.checkNotNullExpressionValue(DEFAULT_TEXT, "DEFAULT_TEXT");
-         return var6;
+         return defaultText;
       }
 
       StringBinding categoryText = switch (InspectionCategoryModelFactory.WhenMappings.$EnumSwitchMapping$0[inspectionCategory.getType().ordinal()]) {
@@ -117,32 +117,32 @@ public final class InspectionCategoryModelFactory {
          default -> DEFAULT_TEXT;
       };
       String productName = this.getTextForProductName(inspectionCategory);
-      Object[] var4 = new Object[]{categoryText, " ", productName};
-      StringExpression var5 = Bindings.concat(var4);
-      Intrinsics.checkNotNullExpressionValue(var5, "concat(categoryText, \" \", productName)");
-      return var5;
+      Object[] concatArgs = new Object[]{categoryText, " ", productName};
+      StringExpression concatExpression = Bindings.concat(concatArgs);
+      Intrinsics.checkNotNullExpressionValue(concatExpression, "concat(categoryText, \" \", productName)");
+      return concatExpression;
    }
 
    private final String getTextForProductName(InspectionCategory inspectionCategory) {
       InspectionCategoryName p = inspectionCategory.getCategoryName();
-      String var10000;
+      String productName;
       if (p instanceof Given) {
-         var10000 = ((Given)p).getName();
+         productName = ((Given)p).getName();
       } else if (Intrinsics.areEqual(p, NotAvailable.INSTANCE)) {
-         var10000 = this.sharedProperties.getTextProperty().notAvailable().get();
-         Intrinsics.checkNotNullExpressionValue(var10000, "sharedProperties.textProperty.notAvailable().get()");
+         productName = this.sharedProperties.getTextProperty().notAvailable().get();
+         Intrinsics.checkNotNullExpressionValue(productName, "sharedProperties.textProperty.notAvailable().get()");
       } else if (Intrinsics.areEqual(p, UnknownName.INSTANCE)) {
-         var10000 = this.sharedProperties.getTextProperty().unknownName().get();
-         Intrinsics.checkNotNullExpressionValue(var10000, "sharedProperties.textProperty.unknownName().get()");
+         productName = this.sharedProperties.getTextProperty().unknownName().get();
+         Intrinsics.checkNotNullExpressionValue(productName, "sharedProperties.textProperty.unknownName().get()");
       } else {
          if (!Intrinsics.areEqual(p, Empty.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = "";
+         productName = "";
       }
 
-      return var10000;
+      return productName;
    }
 
    private static final String DEFAULT_TEXT$lambda$0() {
@@ -179,17 +179,17 @@ public final class InspectionCategoryModelFactory {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[InspectionCategoryType.values().length];
-         var0[InspectionCategoryType.HEAD_UNIT.ordinal()] = 1;
-         var0[InspectionCategoryType.BATTERY.ordinal()] = 2;
-         var0[InspectionCategoryType.DRIVE_UNIT.ordinal()] = 3;
-         var0[InspectionCategoryType.ABS.ordinal()] = 4;
-         var0[InspectionCategoryType.BCM.ordinal()] = 5;
-         var0[InspectionCategoryType.MISC.ordinal()] = 6;
-         var0[InspectionCategoryType.REMOTE.ordinal()] = 7;
-         var0[InspectionCategoryType.REMOTE_BLE.ordinal()] = 8;
-         var0[InspectionCategoryType.HEAD_UNIT_BLE.ordinal()] = 9;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[InspectionCategoryType.values().length];
+         enumSwitchMapping[InspectionCategoryType.HEAD_UNIT.ordinal()] = 1;
+         enumSwitchMapping[InspectionCategoryType.BATTERY.ordinal()] = 2;
+         enumSwitchMapping[InspectionCategoryType.DRIVE_UNIT.ordinal()] = 3;
+         enumSwitchMapping[InspectionCategoryType.ABS.ordinal()] = 4;
+         enumSwitchMapping[InspectionCategoryType.BCM.ordinal()] = 5;
+         enumSwitchMapping[InspectionCategoryType.MISC.ordinal()] = 6;
+         enumSwitchMapping[InspectionCategoryType.REMOTE.ordinal()] = 7;
+         enumSwitchMapping[InspectionCategoryType.REMOTE_BLE.ordinal()] = 8;
+         enumSwitchMapping[InspectionCategoryType.HEAD_UNIT_BLE.ordinal()] = 9;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

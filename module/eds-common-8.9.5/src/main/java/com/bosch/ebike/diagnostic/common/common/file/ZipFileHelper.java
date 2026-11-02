@@ -215,13 +215,13 @@ public class ZipFileHelper {
                md = digestInputStream.getMessageDigest();
             }
 
-            StringBuilder var13 = new StringBuilder();
+            StringBuilder result = new StringBuilder();
 
             for (byte b : md.digest()) {
-               var13.append(String.format("%02x", b));
+               result.append(String.format("%02x", b));
             }
 
-            return var13.toString();
+            return result.toString();
          });
       } catch (Exception e) {
          LOGGER.error("Error hashing file {} in zip archive {}", pathInZip, zipFile);

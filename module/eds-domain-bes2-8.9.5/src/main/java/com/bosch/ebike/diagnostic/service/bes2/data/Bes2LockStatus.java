@@ -74,20 +74,20 @@ public final class Bes2LockStatus {
       return new Bes2LockStatus(lockingEnabled, locked, soundEnabled);
    }
 
-   public static Bes2LockStatus copy$default(Bes2LockStatus var0, boolean var1, boolean var2, boolean var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.lockingEnabled;
+   public static Bes2LockStatus copy$default(Bes2LockStatus this$0, boolean lockingEnabled, boolean locked, boolean soundEnabled, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         lockingEnabled = this$0.lockingEnabled;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.locked;
+      if ((mask & 2) != 0) {
+         locked = this$0.locked;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.soundEnabled;
+      if ((mask & 4) != 0) {
+         soundEnabled = this$0.soundEnabled;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(lockingEnabled, locked, soundEnabled);
    }
 
    @NotNull
@@ -98,38 +98,38 @@ public final class Bes2LockStatus {
 
    @Override
    public int hashCode() {
-      int var10000 = (int)(this.lockingEnabled ? 1 : 0);
+      int resultTimes31 = (int)(this.lockingEnabled ? 1 : 0);
       if (this.lockingEnabled) {
-         var10000 = 1;
+         resultTimes31 = 1;
       }
 
-      int result = var10000;
-      var10000 = result * 31;
-      byte var10001 = (byte)(this.locked ? 1 : 0);
+      int result = resultTimes31;
+      resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.locked ? 1 : 0);
       if (this.locked) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.soundEnabled ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.soundEnabled ? 1 : 0);
       if (this.soundEnabled) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2LockStatus var2)) {
+      } else if (!(other instanceof Bes2LockStatus otherBes2LockStatus)) {
          return false;
-      } else if (this.lockingEnabled != var2.lockingEnabled) {
+      } else if (this.lockingEnabled != otherBes2LockStatus.lockingEnabled) {
          return false;
       } else {
-         return this.locked != var2.locked ? false : this.soundEnabled == var2.soundEnabled;
+         return this.locked != otherBes2LockStatus.locked ? false : this.soundEnabled == otherBes2LockStatus.soundEnabled;
       }
    }
 }

@@ -133,17 +133,17 @@ public final class ProductionContainerFlash extends AddressBook {
       }
 
       public static ProductionContainerFlash.CollectFilesForTransferArgs copy$default(
-         ProductionContainerFlash.CollectFilesForTransferArgs var0, BikeProductionData var1, List var2, int var3, Object var4
+         ProductionContainerFlash.CollectFilesForTransferArgs this$0, BikeProductionData bikeProductionData, List components, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.bikeProductionData;
+         if ((mask & 1) != 0) {
+            bikeProductionData = this$0.bikeProductionData;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.components;
+         if ((mask & 2) != 0) {
+            components = this$0.components;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(bikeProductionData, components);
       }
 
       @NotNull
@@ -162,10 +162,10 @@ public final class ProductionContainerFlash extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ProductionContainerFlash.CollectFilesForTransferArgs var2)) {
+         } else if (!(other instanceof ProductionContainerFlash.CollectFilesForTransferArgs otherCollectFilesForTransferArgs)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.bikeProductionData, var2.bikeProductionData) ? false : Intrinsics.areEqual(this.components, var2.components);
+            return !Intrinsics.areEqual(this.bikeProductionData, otherCollectFilesForTransferArgs.bikeProductionData) ? false : Intrinsics.areEqual(this.components, otherCollectFilesForTransferArgs.components);
          }
       }
    }
@@ -240,17 +240,17 @@ public final class ProductionContainerFlash extends AddressBook {
       }
 
       public static ProductionContainerFlash.EffectiveVersions copy$default(
-         ProductionContainerFlash.EffectiveVersions var0, Semver var1, Semver var2, int var3, Object var4
+         ProductionContainerFlash.EffectiveVersions this$0, Semver bootloaderSwVersion, Semver swVersion, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.bootloaderSwVersion;
+         if ((mask & 1) != 0) {
+            bootloaderSwVersion = this$0.bootloaderSwVersion;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.swVersion;
+         if ((mask & 2) != 0) {
+            swVersion = this$0.swVersion;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(bootloaderSwVersion, swVersion);
       }
 
       @NotNull
@@ -269,10 +269,10 @@ public final class ProductionContainerFlash extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ProductionContainerFlash.EffectiveVersions var2)) {
+         } else if (!(other instanceof ProductionContainerFlash.EffectiveVersions otherEffectiveVersions)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.bootloaderSwVersion, var2.bootloaderSwVersion) ? false : Intrinsics.areEqual(this.swVersion, var2.swVersion);
+            return !Intrinsics.areEqual(this.bootloaderSwVersion, otherEffectiveVersions.bootloaderSwVersion) ? false : Intrinsics.areEqual(this.swVersion, otherEffectiveVersions.swVersion);
          }
       }
    }
@@ -366,13 +366,13 @@ public final class ProductionContainerFlash extends AddressBook {
          }
 
          public static ProductionContainerFlash.Errors.BlDowngrade copy$default(
-            ProductionContainerFlash.Errors.BlDowngrade var0, Semver var1, int var2, Object var3
+            ProductionContainerFlash.Errors.BlDowngrade this$0, Semver targetSwVersion, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.targetSwVersion;
+            if ((mask & 1) != 0) {
+               targetSwVersion = this$0.targetSwVersion;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(targetSwVersion);
          }
 
          @NotNull
@@ -391,9 +391,9 @@ public final class ProductionContainerFlash extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ProductionContainerFlash.Errors.BlDowngrade var2)
+               return !(other instanceof ProductionContainerFlash.Errors.BlDowngrade otherBlDowngrade)
                   ? false
-                  : Intrinsics.areEqual(this.targetSwVersion, var2.targetSwVersion);
+                  : Intrinsics.areEqual(this.targetSwVersion, otherBlDowngrade.targetSwVersion);
             }
          }
       }
@@ -451,13 +451,13 @@ public final class ProductionContainerFlash extends AddressBook {
          }
 
          public static ProductionContainerFlash.Errors.BlIncompatibleBlOutdated copy$default(
-            ProductionContainerFlash.Errors.BlIncompatibleBlOutdated var0, Semver var1, int var2, Object var3
+            ProductionContainerFlash.Errors.BlIncompatibleBlOutdated this$0, Semver minimumRequiredBlVersion, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.minimumRequiredBlVersion;
+            if ((mask & 1) != 0) {
+               minimumRequiredBlVersion = this$0.minimumRequiredBlVersion;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(minimumRequiredBlVersion);
          }
 
          @NotNull
@@ -476,9 +476,9 @@ public final class ProductionContainerFlash extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ProductionContainerFlash.Errors.BlIncompatibleBlOutdated var2)
+               return !(other instanceof ProductionContainerFlash.Errors.BlIncompatibleBlOutdated otherBlIncompatibleBlOutdated)
                   ? false
-                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, var2.minimumRequiredBlVersion);
+                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, otherBlIncompatibleBlOutdated.minimumRequiredBlVersion);
             }
          }
       }
@@ -536,13 +536,13 @@ public final class ProductionContainerFlash extends AddressBook {
          }
 
          public static ProductionContainerFlash.Errors.BlMissing copy$default(
-            ProductionContainerFlash.Errors.BlMissing var0, Semver var1, int var2, Object var3
+            ProductionContainerFlash.Errors.BlMissing this$0, Semver minimumRequiredBlVersion, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.minimumRequiredBlVersion;
+            if ((mask & 1) != 0) {
+               minimumRequiredBlVersion = this$0.minimumRequiredBlVersion;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(minimumRequiredBlVersion);
          }
 
          @NotNull
@@ -561,9 +561,9 @@ public final class ProductionContainerFlash extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ProductionContainerFlash.Errors.BlMissing var2)
+               return !(other instanceof ProductionContainerFlash.Errors.BlMissing otherBlMissing)
                   ? false
-                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, var2.minimumRequiredBlVersion);
+                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, otherBlMissing.minimumRequiredBlVersion);
             }
          }
       }
@@ -621,13 +621,13 @@ public final class ProductionContainerFlash extends AddressBook {
          }
 
          public static ProductionContainerFlash.Errors.SwDowngrade copy$default(
-            ProductionContainerFlash.Errors.SwDowngrade var0, Semver var1, int var2, Object var3
+            ProductionContainerFlash.Errors.SwDowngrade this$0, Semver targetSwVersion, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.targetSwVersion;
+            if ((mask & 1) != 0) {
+               targetSwVersion = this$0.targetSwVersion;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(targetSwVersion);
          }
 
          @NotNull
@@ -646,9 +646,9 @@ public final class ProductionContainerFlash extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ProductionContainerFlash.Errors.SwDowngrade var2)
+               return !(other instanceof ProductionContainerFlash.Errors.SwDowngrade otherSwDowngrade)
                   ? false
-                  : Intrinsics.areEqual(this.targetSwVersion, var2.targetSwVersion);
+                  : Intrinsics.areEqual(this.targetSwVersion, otherSwDowngrade.targetSwVersion);
             }
          }
       }
@@ -706,13 +706,13 @@ public final class ProductionContainerFlash extends AddressBook {
          }
 
          public static ProductionContainerFlash.Errors.SwIncompatibleBlOutdated copy$default(
-            ProductionContainerFlash.Errors.SwIncompatibleBlOutdated var0, Semver var1, int var2, Object var3
+            ProductionContainerFlash.Errors.SwIncompatibleBlOutdated this$0, Semver minimumRequiredBlVersion, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.minimumRequiredBlVersion;
+            if ((mask & 1) != 0) {
+               minimumRequiredBlVersion = this$0.minimumRequiredBlVersion;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(minimumRequiredBlVersion);
          }
 
          @NotNull
@@ -731,9 +731,9 @@ public final class ProductionContainerFlash extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ProductionContainerFlash.Errors.SwIncompatibleBlOutdated var2)
+               return !(other instanceof ProductionContainerFlash.Errors.SwIncompatibleBlOutdated otherSwIncompatibleBlOutdated)
                   ? false
-                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, var2.minimumRequiredBlVersion);
+                  : Intrinsics.areEqual(this.minimumRequiredBlVersion, otherSwIncompatibleBlOutdated.minimumRequiredBlVersion);
             }
          }
       }

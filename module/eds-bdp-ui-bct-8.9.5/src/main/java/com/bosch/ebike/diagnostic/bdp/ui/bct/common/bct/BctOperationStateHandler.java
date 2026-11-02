@@ -114,10 +114,10 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_MEMORY_FAULT.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_WATCHDOG_RESET.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_MEMORY_FAULT.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.adapter.BctProtocolError.BCT_WATCHDOG_RESET.ordinal()] = 2;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -197,19 +197,19 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       this.bctProtocolError = new SimpleObjectProperty<>(BctProtocolError.NO_FAULT);
       this.lastClickedMenuItem = MenuItem.HOME;
       this.operationStatus = new SimpleObjectProperty<>(BctOperationStatus.BCT_NOT_CONNECTED);
-      BdProperties var10001 = propertiesFactory.create(BctProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026ctProperties::class.java)");
-      this.bctProperties = (BctProperties)var10001;
+      BdProperties bctPropertiesValue = propertiesFactory.create(BctProperties.class);
+      Intrinsics.checkNotNullExpressionValue(bctPropertiesValue, "propertiesFactory.create\u2026ctProperties::class.java)");
+      this.bctProperties = (BctProperties)bctPropertiesValue;
    }
 
    @Override
    public void onUserAction(@Nullable UserActionEvent event) {
-      MenuItem var10000 = event != null ? event.getClickedMenuButton() : null;
-      if (var10000 == null) {
-         var10000 = MenuItem.HOME;
+      MenuItem newItemRaw = event != null ? event.getClickedMenuButton() : null;
+      if (newItemRaw == null) {
+         newItemRaw = MenuItem.HOME;
       }
 
-      MenuItem newItem = var10000;
+      MenuItem newItem = newItemRaw;
       if (!newItem.isMetaNavigationMenuButton()) {
          this.lastClickedMenuItem = newItem;
       }
@@ -227,8 +227,8 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          this.getScope()
       );
       this.eventPublisher.registerForUserActionEvents(this);
-      this.operationStatus.addListener((var1, oldStatus, newStatus) -> BctOperationStateHandler.doInit$lambda$1(this, var1, oldStatus, newStatus));
-      this.bctProtocolError.addListener((var1, var2, newError) -> BctOperationStateHandler.doInit$lambda$2(this, var1, var2, newError));
+      this.operationStatus.addListener((observable, oldStatus, newStatus) -> BctOperationStateHandler.doInit$lambda$1(this, observable, oldStatus, newStatus));
+      this.bctProtocolError.addListener((observable, oldError, newError) -> BctOperationStateHandler.doInit$lambda$2(this, observable, oldError, newError));
    }
 
    private final void doNecessaryNavigationJumps(MenuItem jumpToItem, BctDomainElement bctDomainElement) {
@@ -239,12 +239,12 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       this.bctDomainElementSelectionHolder.selectedBctDomainElement.set(bctDomainElement);
    }
 
-   static void doNecessaryNavigationJumps$default(BctOperationStateHandler var0, MenuItem var1, BctDomainElement var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = BctDomainElement.UNKNOWN;
+   static void doNecessaryNavigationJumps$default(BctOperationStateHandler this$0, MenuItem jumpToItem, BctDomainElement bctDomainElement, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         bctDomainElement = BctDomainElement.UNKNOWN;
       }
 
-      var0.doNecessaryNavigationJumps(var1, var2);
+      this$0.doNecessaryNavigationJumps(jumpToItem, bctDomainElement);
    }
 
    private final void onOperationStatusChanged(BctOperationStatus oldStatus, BctOperationStatus newStatus) {
@@ -297,15 +297,15 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          this.doNecessaryNavigationJumps(MenuItem.BCT, BctDomainElement.WINTER_STORAGE);
       }
 
-      BctOperationStatus var3 = newStatus;
-      if (var3 == BctOperationStatus.BATTERY_DATA_QUERY_RUNNING) {
+      BctOperationStatus status = newStatus;
+      if (status == BctOperationStatus.BATTERY_DATA_QUERY_RUNNING) {
          if (this.popupCommunication == null) {
             this.popupCommunication = this.popupProvider.getCommunication(null, this.bctProperties.header());
             if (this.popupCommunication != null) {
                this.popupCommunication.show();
             }
          }
-      } else if (BCT_ACTION_RUNNING_STATES.contains(var3)) {
+      } else if (BCT_ACTION_RUNNING_STATES.contains(status)) {
          if (this.popupBctAction != null) {
             this.popupBctAction.close(null);
          }
@@ -314,28 +314,28 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          if (this.popupBctAction != null) {
             this.popupBctAction.show();
          }
-      } else if (var3 == BctOperationStatus.BCT_NOT_CONNECTED) {
+      } else if (status == BctOperationStatus.BCT_NOT_CONNECTED) {
          if (this.popupBctAction != null) {
             this.popupBctAction.close(null);
          }
 
          this.popupBctAction = null;
          doNecessaryNavigationJumps$default(this, MenuItem.HOME, null, 2, null);
-      } else if (var3 == BctOperationStatus.BATTERY_DATA_QUERY_ERROR) {
+      } else if (status == BctOperationStatus.BATTERY_DATA_QUERY_ERROR) {
          if (oldStatus != BctOperationStatus.BCT_NOT_CONNECTED) {
             this.popupBctBatteryIssue = this.bctPopupProvider.getBctBatteryIssuePopup(this.bctProtocolError.get());
             if (this.popupBctBatteryIssue != null) {
                this.popupBctBatteryIssue.show();
             }
          }
-      } else if (BCT_ACTION_INTERRUPTED_STATES.contains(var3)) {
+      } else if (BCT_ACTION_INTERRUPTED_STATES.contains(status)) {
          if (this.popupBctDisconnectTimeout == null) {
             this.popupBctDisconnectTimeout = this.bctPopupProvider.getBctActionTimeoutPopup();
             if (this.popupBctDisconnectTimeout != null) {
                this.popupBctDisconnectTimeout.show();
             }
          }
-      } else if (var3 == BctOperationStatus.BCT_NOT_RESPONSIVE) {
+      } else if (status == BctOperationStatus.BCT_NOT_RESPONSIVE) {
          if (this.popupBctNotResponsive != null) {
             this.popupBctNotResponsive.close(null);
          }
@@ -344,7 +344,7 @@ public final class BctOperationStateHandler extends AbstractUiService implements
          if (this.popupBctNotResponsive != null) {
             this.popupBctNotResponsive.show();
          }
-      } else if (var3 == BctOperationStatus.EOL_MODE) {
+      } else if (status == BctOperationStatus.EOL_MODE) {
          if (this.popupBctEolMode != null) {
             this.popupBctEolMode.close(null);
          }
@@ -385,14 +385,14 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       return UiFlowUtils.INSTANCE.getNotNullConflatedFlow(this.uiParticipantMixin, Status.INSTANCE);
    }
 
-   private static final void doInit$lambda$1(BctOperationStateHandler this$0, ObservableValue var1, BctOperationStatus oldStatus, BctOperationStatus newStatus) {
+   private static final void doInit$lambda$1(BctOperationStateHandler this$0, ObservableValue observable, BctOperationStatus oldStatus, BctOperationStatus newStatus) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullExpressionValue(oldStatus, "oldStatus");
       Intrinsics.checkNotNullExpressionValue(newStatus, "newStatus");
       this$0.onOperationStatusChanged(oldStatus, newStatus);
    }
 
-   private static final void doInit$lambda$2(BctOperationStateHandler this$0, ObservableValue var1, BctProtocolError var2, BctProtocolError newError) {
+   private static final void doInit$lambda$2(BctOperationStateHandler this$0, ObservableValue observable, BctProtocolError oldError, BctProtocolError newError) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullExpressionValue(newError, "newError");
       this$0.onBctProtocolErrorChanged(newError);
@@ -427,9 +427,9 @@ public final class BctOperationStateHandler extends AbstractUiService implements
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(BctOperationStateHandler.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctOperationStateHandler::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(BctOperationStateHandler.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctOperationStateHandler::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -512,17 +512,17 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
-               CoroutineContext var10000 = BctOperationStateHandler.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctOperationStateHandler.doInit$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctOperationStateHandler.access$getJavaFx(this.this$0);
+               Function2 block = new BctOperationStateHandler.doInit$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -538,9 +538,9 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctOperationStateHandler.doInit$1 var3 = new BctOperationStateHandler.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctOperationStateHandler.doInit$1 continuation = new BctOperationStateHandler.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -631,17 +631,17 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctOperationStatus it = (BctOperationStatus)this.L$0;
-               CoroutineContext var10000 = BctOperationStateHandler.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctOperationStateHandler.doInit$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctOperationStateHandler.access$getJavaFx(this.this$0);
+               Function2 block = new BctOperationStateHandler.doInit$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -657,9 +657,9 @@ public final class BctOperationStateHandler extends AbstractUiService implements
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctOperationStateHandler.doInit$3 var3 = new BctOperationStateHandler.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctOperationStateHandler.doInit$3 continuation = new BctOperationStateHandler.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

@@ -135,36 +135,36 @@ public final class UpdateSetsResponseAttributesApplicationsAssistModes {
    }
 
    public UpdateSetsResponseAttributesApplicationsAssistModes(
-      String var1,
-      String var2,
-      Integer var3,
-      UpdateSetsResponseAttributesApplicationsAssistModes.Pki var4,
-      Long var5,
-      Integer var6,
-      Integer var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      int var14,
-      DefaultConstructorMarker var15
+      String productCode,
+      String id,
+      Integer version,
+      UpdateSetsResponseAttributesApplicationsAssistModes.Pki pki,
+      Long fileSizeBytes,
+      Integer modeStrength,
+      Integer modeRange,
+      String fileHash,
+      String downloadUrl,
+      String shortName,
+      String localizedName,
+      String localizedDescription,
+      String localizedReleaseNotes,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var14 & 1) != 0 ? null : var1),
-         (String)((var14 & 2) != 0 ? null : var2),
-         (Integer)((var14 & 4) != 0 ? null : var3),
-         (UpdateSetsResponseAttributesApplicationsAssistModes.Pki)((var14 & 8) != 0 ? null : var4),
-         (Long)((var14 & 16) != 0 ? null : var5),
-         (Integer)((var14 & 32) != 0 ? null : var6),
-         (Integer)((var14 & 64) != 0 ? null : var7),
-         (String)((var14 & 128) != 0 ? null : var8),
-         (String)((var14 & 256) != 0 ? null : var9),
-         (String)((var14 & 512) != 0 ? null : var10),
-         (String)((var14 & 1024) != 0 ? null : var11),
-         (String)((var14 & 2048) != 0 ? null : var12),
-         (String)((var14 & 4096) != 0 ? null : var13)
+         (String)((mask & 1) != 0 ? null : productCode),
+         (String)((mask & 2) != 0 ? null : id),
+         (Integer)((mask & 4) != 0 ? null : version),
+         (UpdateSetsResponseAttributesApplicationsAssistModes.Pki)((mask & 8) != 0 ? null : pki),
+         (Long)((mask & 16) != 0 ? null : fileSizeBytes),
+         (Integer)((mask & 32) != 0 ? null : modeStrength),
+         (Integer)((mask & 64) != 0 ? null : modeRange),
+         (String)((mask & 128) != 0 ? null : fileHash),
+         (String)((mask & 256) != 0 ? null : downloadUrl),
+         (String)((mask & 512) != 0 ? null : shortName),
+         (String)((mask & 1024) != 0 ? null : localizedName),
+         (String)((mask & 2048) != 0 ? null : localizedDescription),
+         (String)((mask & 4096) != 0 ? null : localizedReleaseNotes)
       );
    }
 
@@ -332,76 +332,76 @@ public final class UpdateSetsResponseAttributesApplicationsAssistModes {
    }
 
    public static UpdateSetsResponseAttributesApplicationsAssistModes copy$default(
-      UpdateSetsResponseAttributesApplicationsAssistModes var0,
-      String var1,
-      String var2,
-      Integer var3,
-      UpdateSetsResponseAttributesApplicationsAssistModes.Pki var4,
-      Long var5,
-      Integer var6,
-      Integer var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      int var14,
-      Object var15
+      UpdateSetsResponseAttributesApplicationsAssistModes self,
+      String productCode,
+      String id,
+      Integer version,
+      UpdateSetsResponseAttributesApplicationsAssistModes.Pki pki,
+      Long fileSizeBytes,
+      Integer modeStrength,
+      Integer modeRange,
+      String fileHash,
+      String downloadUrl,
+      String shortName,
+      String localizedName,
+      String localizedDescription,
+      String localizedReleaseNotes,
+      int mask,
+      Object marker
    ) {
-      if ((var14 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var14 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = self.id;
       }
 
-      if ((var14 & 4) != 0) {
-         var3 = var0.version;
+      if ((mask & 4) != 0) {
+         version = self.version;
       }
 
-      if ((var14 & 8) != 0) {
-         var4 = var0.pki;
+      if ((mask & 8) != 0) {
+         pki = self.pki;
       }
 
-      if ((var14 & 16) != 0) {
-         var5 = var0.fileSizeBytes;
+      if ((mask & 16) != 0) {
+         fileSizeBytes = self.fileSizeBytes;
       }
 
-      if ((var14 & 32) != 0) {
-         var6 = var0.modeStrength;
+      if ((mask & 32) != 0) {
+         modeStrength = self.modeStrength;
       }
 
-      if ((var14 & 64) != 0) {
-         var7 = var0.modeRange;
+      if ((mask & 64) != 0) {
+         modeRange = self.modeRange;
       }
 
-      if ((var14 & 128) != 0) {
-         var8 = var0.fileHash;
+      if ((mask & 128) != 0) {
+         fileHash = self.fileHash;
       }
 
-      if ((var14 & 256) != 0) {
-         var9 = var0.downloadUrl;
+      if ((mask & 256) != 0) {
+         downloadUrl = self.downloadUrl;
       }
 
-      if ((var14 & 512) != 0) {
-         var10 = var0.shortName;
+      if ((mask & 512) != 0) {
+         shortName = self.shortName;
       }
 
-      if ((var14 & 1024) != 0) {
-         var11 = var0.localizedName;
+      if ((mask & 1024) != 0) {
+         localizedName = self.localizedName;
       }
 
-      if ((var14 & 2048) != 0) {
-         var12 = var0.localizedDescription;
+      if ((mask & 2048) != 0) {
+         localizedDescription = self.localizedDescription;
       }
 
-      if ((var14 & 4096) != 0) {
-         var13 = var0.localizedReleaseNotes;
+      if ((mask & 4096) != 0) {
+         localizedReleaseNotes = self.localizedReleaseNotes;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13);
+      return self.copy(productCode, id, version, pki, fileSizeBytes, modeStrength, modeRange, fileHash, downloadUrl, shortName, localizedName, localizedDescription, localizedReleaseNotes);
    }
 
    @NotNull
@@ -457,34 +457,34 @@ public final class UpdateSetsResponseAttributesApplicationsAssistModes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsResponseAttributesApplicationsAssistModes var2)) {
+      } else if (!(other instanceof UpdateSetsResponseAttributesApplicationsAssistModes otherUpdateSetsResponseAttributesApplicationsAssistModes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherUpdateSetsResponseAttributesApplicationsAssistModes.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherUpdateSetsResponseAttributesApplicationsAssistModes.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherUpdateSetsResponseAttributesApplicationsAssistModes.version)) {
          return false;
-      } else if (this.pki != var2.pki) {
+      } else if (this.pki != otherUpdateSetsResponseAttributesApplicationsAssistModes.pki) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileSizeBytes, var2.fileSizeBytes)) {
+      } else if (!Intrinsics.areEqual(this.fileSizeBytes, otherUpdateSetsResponseAttributesApplicationsAssistModes.fileSizeBytes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modeStrength, var2.modeStrength)) {
+      } else if (!Intrinsics.areEqual(this.modeStrength, otherUpdateSetsResponseAttributesApplicationsAssistModes.modeStrength)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modeRange, var2.modeRange)) {
+      } else if (!Intrinsics.areEqual(this.modeRange, otherUpdateSetsResponseAttributesApplicationsAssistModes.modeRange)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileHash, var2.fileHash)) {
+      } else if (!Intrinsics.areEqual(this.fileHash, otherUpdateSetsResponseAttributesApplicationsAssistModes.fileHash)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl)) {
+      } else if (!Intrinsics.areEqual(this.downloadUrl, otherUpdateSetsResponseAttributesApplicationsAssistModes.downloadUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shortName, var2.shortName)) {
+      } else if (!Intrinsics.areEqual(this.shortName, otherUpdateSetsResponseAttributesApplicationsAssistModes.shortName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.localizedName, var2.localizedName)) {
+      } else if (!Intrinsics.areEqual(this.localizedName, otherUpdateSetsResponseAttributesApplicationsAssistModes.localizedName)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.localizedDescription, var2.localizedDescription)
+         return !Intrinsics.areEqual(this.localizedDescription, otherUpdateSetsResponseAttributesApplicationsAssistModes.localizedDescription)
             ? false
-            : Intrinsics.areEqual(this.localizedReleaseNotes, var2.localizedReleaseNotes);
+            : Intrinsics.areEqual(this.localizedReleaseNotes, otherUpdateSetsResponseAttributesApplicationsAssistModes.localizedReleaseNotes);
       }
    }
 

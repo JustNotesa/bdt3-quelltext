@@ -49,12 +49,12 @@ public final class RideStatisticsDataBes2 implements RideStatisticsData {
       return new RideStatisticsDataBes2(consumedEnergyTotal);
    }
 
-   public static RideStatisticsDataBes2 copy$default(RideStatisticsDataBes2 var0, int var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.consumedEnergyTotal;
+   public static RideStatisticsDataBes2 copy$default(RideStatisticsDataBes2 this$0, int consumedEnergyTotal, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         consumedEnergyTotal = this$0.consumedEnergyTotal;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(consumedEnergyTotal);
    }
 
    @NotNull
@@ -73,7 +73,7 @@ public final class RideStatisticsDataBes2 implements RideStatisticsData {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof RideStatisticsDataBes2 var2) ? false : this.consumedEnergyTotal == var2.consumedEnergyTotal;
+         return !(other instanceof RideStatisticsDataBes2 otherRideStatisticsDataBes2) ? false : this.consumedEnergyTotal == otherRideStatisticsDataBes2.consumedEnergyTotal;
       }
    }
 }

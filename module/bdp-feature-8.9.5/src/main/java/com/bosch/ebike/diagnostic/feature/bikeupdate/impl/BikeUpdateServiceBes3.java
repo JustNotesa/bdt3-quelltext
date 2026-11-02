@@ -148,15 +148,15 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
-         var0[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] componentUpdateStateMapping = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
+         componentUpdateStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$0 = componentUpdateStateMapping;
       }
    }
 
@@ -201,30 +201,30 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
    @NotNull
    public final BikeUpdateResult encodeBikeFlashError$bdp_feature(@NotNull ErrorResult it) {
       Intrinsics.checkNotNullParameter(it, "it");
-      ErrorResult var2 = it;
-      BikeUpdateResult var10000;
-      if (Intrinsics.areEqual(var2, LowBrcCharge.INSTANCE)) {
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE, null, 2, null);
-      } else if (Intrinsics.areEqual(var2, LowBbp1Charge.INSTANCE)) {
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE, null, 2, null);
-      } else if (Intrinsics.areEqual(var2, LowBbp2Charge.INSTANCE)) {
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE, null, 2, null);
+      ErrorResult errorResult = it;
+      BikeUpdateResult result;
+      if (Intrinsics.areEqual(errorResult, LowBrcCharge.INSTANCE)) {
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE, null, 2, null);
+      } else if (Intrinsics.areEqual(errorResult, LowBbp1Charge.INSTANCE)) {
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE, null, 2, null);
+      } else if (Intrinsics.areEqual(errorResult, LowBbp2Charge.INSTANCE)) {
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE, null, 2, null);
       } else if ((
-            (Intrinsics.areEqual(var2, ResourceInvalid.INSTANCE) ? true : Intrinsics.areEqual(var2, FilesystemError.INSTANCE))
+            (Intrinsics.areEqual(errorResult, ResourceInvalid.INSTANCE) ? true : Intrinsics.areEqual(errorResult, FilesystemError.INSTANCE))
                ? true
-               : Intrinsics.areEqual(var2, FilesystemCorrupted.INSTANCE)
+               : Intrinsics.areEqual(errorResult, FilesystemCorrupted.INSTANCE)
          )
          ? true
-         : Intrinsics.areEqual(var2, LastDownloadFailed.INSTANCE)) {
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED, null, 2, null);
-      } else if (var2 instanceof ComponentDisconnected) {
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED, ((ComponentDisconnected)it).getComponents());
+         : Intrinsics.areEqual(errorResult, LastDownloadFailed.INSTANCE)) {
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED, null, 2, null);
+      } else if (errorResult instanceof ComponentDisconnected) {
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED, ((ComponentDisconnected)it).getComponents());
       } else {
          LOGGER.error("other error during bike flash: {}", it);
-         var10000 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR, null, 2, null);
+         result = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR, null, 2, null);
       }
 
-      return var10000;
+      return result;
    }
 
    private final Map<IbdUpdateComponentId, BikeUpdateComponentProgress> fromBes3SoftwareUpdateStatus(SoftwareUpdateStatus softwareUpdateStatus) {
@@ -247,16 +247,16 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
       for (Entry element$iv$iv$iv : ((Map<?, ?>)$this$forEach$iv$iv$iv).entrySet()) {
          Entry element$iv$iv = element$iv$iv$iv;
-         Entry var15 = element$iv$iv;
-         Bes3Component component = (Bes3Component)var15.getKey();
-         ComponentSoftwareUpdateStatus it = (ComponentSoftwareUpdateStatus)var15.getValue();
-         IbdUpdateComponentId var10000 = new IbdUpdateComponentIdBes3(component);
-         int var10003 = it.getUpdateProgress();
-         ComponentUpdateStateEnum var10005 = it.getUpdateState();
-         Intrinsics.checkNotNullExpressionValue(var10005, "it.updateState");
-         Pair var22 = TuplesKt.to(var10000, new BikeUpdateComponentProgress(var10003, this.toIbdUpdateComponentStatus(var10005)));
-         if (var22 != null) {
-            Object it$iv$iv = var22;
+         Entry entry = element$iv$iv;
+         Bes3Component component = (Bes3Component)entry.getKey();
+         ComponentSoftwareUpdateStatus it = (ComponentSoftwareUpdateStatus)entry.getValue();
+         IbdUpdateComponentId componentId = new IbdUpdateComponentIdBes3(component);
+         int updateProgress = it.getUpdateProgress();
+         ComponentUpdateStateEnum updateState = it.getUpdateState();
+         Intrinsics.checkNotNullExpressionValue(updateState, "it.updateState");
+         Pair componentProgressEntry = TuplesKt.to(componentId, new BikeUpdateComponentProgress(updateProgress, this.toIbdUpdateComponentStatus(updateState)));
+         if (componentProgressEntry != null) {
+            Object it$iv$iv = componentProgressEntry;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -285,12 +285,12 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(involvedComponents, "involvedComponents");
       AbstractService this_$iv = this;
 
-      Either var7;
+      Either transferResult;
       try {
-         Either var13 = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
+         Either filesResult = ((Either)((java.util.stream.Stream)allUpdateFiles.stream().map(($a0) -> startTransfer$lambda$9$lambda$5(this, (Path)$a0))).collect(EitherUtils.setCollectDirect()))
             .andThen(($a0) -> startTransfer$lambda$9$lambda$8(this, involvedComponents, forceFlash, (Set)$a0));
-         Intrinsics.checkNotNullExpressionValue(var13, "allUpdateFiles.stream().\u2026ght { it.progress }\n    }");
-         var7 = var13;
+         Intrinsics.checkNotNullExpressionValue(filesResult, "allUpdateFiles.stream().\u2026ght { it.progress }\n    }");
+         transferResult = filesResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -301,57 +301,57 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var12 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var7 = var12;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            transferResult = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var7 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            transferResult = exceptionResult;
          }
       }
 
-      return var7;
+      return transferResult;
    }
 
    private final Either<ErrorResult, String> fixName(Path p) {
       String filename = p.getFileName().toString();
       if (filename.length() >= 36) {
-         String var10000 = filename.substring(filename.length() - 36);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).substring(startIndex)");
-         String filenameMax36 = var10000;
+         String filenameMax36Raw = filename.substring(filename.length() - 36);
+         Intrinsics.checkNotNullExpressionValue(filenameMax36Raw, "this as java.lang.String).substring(startIndex)");
+         String filenameMax36 = filenameMax36Raw;
          if (BIKE_RESOURCE_FILENAME_VALIDATOR.matches(filenameMax36)) {
-            Either var16 = Either.right(filenameMax36);
-            Intrinsics.checkNotNullExpressionValue(var16, "right(filenameMax36)");
-            return var16;
+            Either validNameResult = Either.right(filenameMax36);
+            Intrinsics.checkNotNullExpressionValue(validNameResult, "right(filenameMax36)");
+            return validNameResult;
          }
       }
 
-      Either var10;
+      Either nameResult;
       try {
          byte[] checksum = DigestUtils.sha256(Files.newInputStream(p));
-         String var13 = filename.substring(KotlinBruecke.StringsKt_lastIndexOf$default(filename, '.', 0, false, 6, null));
-         Intrinsics.checkNotNullExpressionValue(var13, "this as java.lang.String).substring(startIndex)");
-         String fileExtension = var13;
-         var13 = Hex.toHexString(checksum);
-         Intrinsics.checkNotNullExpressionValue(var13, "toHexString(checksum)");
-         String var6 = var13;
-         byte var7 = 0;
-         byte var8 = 32;
-         var13 = var6.substring(var7, var8);
-         Intrinsics.checkNotNullExpressionValue(var13, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         var10 = Either.right(var13 + fileExtension);
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n      val checksum = D\u20262) + fileExtension)\n    }");
-         var10 = var10;
+         String extensionOrHash = filename.substring(KotlinBruecke.StringsKt_lastIndexOf$default(filename, '.', 0, false, 6, null));
+         Intrinsics.checkNotNullExpressionValue(extensionOrHash, "this as java.lang.String).substring(startIndex)");
+         String fileExtension = extensionOrHash;
+         extensionOrHash = Hex.toHexString(checksum);
+         Intrinsics.checkNotNullExpressionValue(extensionOrHash, "toHexString(checksum)");
+         String hashHex = extensionOrHash;
+         byte startIndex = 0;
+         byte endIndex = 32;
+         extensionOrHash = hashHex.substring(startIndex, endIndex);
+         Intrinsics.checkNotNullExpressionValue(extensionOrHash, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         nameResult = Either.right(extensionOrHash + fileExtension);
+         Intrinsics.checkNotNullExpressionValue(nameResult, "{\n      val checksum = D\u20262) + fileExtension)\n    }");
+         nameResult = nameResult;
       } catch (IOException e) {
          LOGGER.error("Error calculating checksum", e);
-         Either var12 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
-         var10 = var12;
+         Either exceptionResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
+         nameResult = exceptionResult;
       }
 
-      return var10;
+      return nameResult;
    }
 
    private static final Object overallProgress$lambda$2$lambda$1$lambda$0(BikeUpdateResult p0, double p1, Continuation $completion) {
@@ -360,11 +360,11 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
 
    private static final Either startTransfer$lambda$9$lambda$5$lambda$4(BikeUpdateServiceBes3 this$0, Path $it, String name) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Bus var10000 = this$0.bus;
-      Method var10001 = RegisterResource.INSTANCE;
+      Bus busService = this$0.bus;
+      Method method = RegisterResource.INSTANCE;
       Intrinsics.checkNotNullExpressionValue(name, "name");
       Intrinsics.checkNotNullExpressionValue($it, "it");
-      return var10000.rpcSync(var10001, new PathBased(name, $it));
+      return busService.rpcSync(method, new PathBased(name, $it));
    }
 
    private static final Either startTransfer$lambda$9$lambda$5(BikeUpdateServiceBes3 this$0, Path it) {
@@ -381,25 +381,25 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($involvedComponents, "$involvedComponents");
       Iterable $this$map$iv = $involvedComponents;
-      BikeFlashService var13 = this$0.bikeFlashService;
+      BikeFlashService flashService = this$0.bikeFlashService;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdUpdateComponentIdBes3 it = (IbdUpdateComponentIdBes3)item$iv$iv;
-         Collection var14 = destination$iv$iv;
-         var14.add(it.getBase());
+         Collection destination = destination$iv$iv;
+         destination.add(it.getBase());
       }
 
-      Set var10001 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      Set baseComponents = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
       Intrinsics.checkNotNullExpressionValue(resources, "resources");
-      Set var10003 = SetsKt.emptySet();
-      BikeFlashFlags var15 = new BikeFlashFlags(true, true, false, $forceFlash, this$0.settings.get(Setting.IbdFlashSuccessBikeShutdownWaitMs).longValue());
-      Object var16 = null;
-      Set var17 = var10003;
-      Set var18 = resources;
-      Set var19 = var10001;
-      return var13.uploadAndApplyResources(new Direct(var19, var18, var17, (byte[])var16, var15), null)
+      Set emptyConfigCcfs = SetsKt.emptySet();
+      BikeFlashFlags flags = new BikeFlashFlags(true, true, false, $forceFlash, this$0.settings.get(Setting.IbdFlashSuccessBikeShutdownWaitMs).longValue());
+      Object brcBackup = null;
+      Set configCcfs = emptyConfigCcfs;
+      Set filesInManifest = resources;
+      Set expectedComponents = baseComponents;
+      return flashService.uploadAndApplyResources(new Direct(expectedComponents, filesInManifest, configCcfs, (byte[])brcBackup, flags), null)
          .mapRight(BikeUpdateServiceBes3::startTransfer$lambda$9$lambda$8$lambda$7);
    }
 
@@ -498,9 +498,9 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
             case 0:
                ResultKt.throwOnFailure($result);
                SoftwareUpdateStatus softwareUpdateStatus = (SoftwareUpdateStatus)this.L$0;
-               Pair var3 = (Pair)this.L$1;
-               BikeUpdateResult overallState = (BikeUpdateResult)var3.component1();
-               double overallProgress = ((Number)var3.component2()).doubleValue();
+               Pair pair = (Pair)this.L$1;
+               BikeUpdateResult overallState = (BikeUpdateResult)pair.component1();
+               double overallProgress = ((Number)pair.component2()).doubleValue();
                return new BikeUpdateProgress(
                   overallProgress, overallState, BikeUpdateServiceBes3.access$fromBes3SoftwareUpdateStatus(this.this$0, softwareUpdateStatus)
                );
@@ -513,10 +513,10 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       public final Object invoke(
          @NotNull SoftwareUpdateStatus p1, @NotNull Pair<BikeUpdateResult, Double> p2, @Nullable Continuation<? super BikeUpdateProgress> p3
       ) {
-         BikeUpdateServiceBes3.getUpdateStatus$1 var4 = new BikeUpdateServiceBes3.getUpdateStatus$1(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         BikeUpdateServiceBes3.getUpdateStatus$1 lambda = new BikeUpdateServiceBes3.getUpdateStatus$1(this.this$0, p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -574,7 +574,7 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -582,10 +582,10 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
                this.$bes3BikeUpdate
                   .getProgress()
                   .subscribeAndReadProgress(new BikeUpdateServiceBes3.overallProgress$1$1$progress$1.$1(this.this$0, $this$callbackFlow));
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.label = 1;
-               if (KotlinBruecke.ProduceKt_awaitClose$default($this$callbackFlow, null, var10002, 1, null) == var3) {
-                  return var3;
+               if (KotlinBruecke.ProduceKt_awaitClose$default($this$callbackFlow, null, continuation, 1, null) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -601,11 +601,11 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeUpdateServiceBes3.overallProgress$1$1$progress$1 var3 = new BikeUpdateServiceBes3.overallProgress$1$1$progress$1(
+         BikeUpdateServiceBes3.overallProgress$1$1$progress$1 lambda = new BikeUpdateServiceBes3.overallProgress$1$1$progress$1(
             this.$bes3BikeUpdate, this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable
@@ -676,17 +676,17 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ProducerScope $this$callbackFlow;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                $this$callbackFlow = (ProducerScope)this.L$0;
-               Continuation var10002 = this;
+               Continuation sendContinuation = this;
                this.L$0 = $this$callbackFlow;
                this.label = 1;
-               if ($this$callbackFlow.send(null, var10002) == var3) {
-                  return var3;
+               if ($this$callbackFlow.send(null, sendContinuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -706,20 +706,20 @@ public final class BikeUpdateServiceBes3 extends AbstractService {
          this.$bes3BikeUpdate
             .getProgress()
             .subscribeAndReadAborted(new BikeUpdateServiceBes3.overallProgress$1$1$state$1.$2<>(this.this$0, $this$callbackFlow));
-         Continuation var4 = this;
+         Continuation awaitCloseContinuation = this;
          this.L$0 = null;
          this.label = 2;
-         return KotlinBruecke.ProduceKt_awaitClose$default($this$callbackFlow, null, var4, 1, null) == var3 ? var3 : Unit.INSTANCE;
+         return KotlinBruecke.ProduceKt_awaitClose$default($this$callbackFlow, null, awaitCloseContinuation, 1, null) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeUpdateServiceBes3.overallProgress$1$1$state$1 var3 = new BikeUpdateServiceBes3.overallProgress$1$1$state$1(
+         BikeUpdateServiceBes3.overallProgress$1$1$state$1 lambda = new BikeUpdateServiceBes3.overallProgress$1$1$state$1(
             this.$bes3BikeUpdate, this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable

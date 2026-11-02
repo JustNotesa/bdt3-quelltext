@@ -25,6 +25,6 @@ public class SimpleIconDialogPopup extends BdViewPopup<SimpleIconDialogView, Sim
    }
 
    public interface Provider {
-      SimpleIconDialogPopup get(BdIcon var1);
+      SimpleIconDialogPopup get(BdIcon icon);
    }
 }

@@ -87,9 +87,9 @@ public final class CompleteConfiguration {
 
    @NotNull
    public final ConfigurationData getConfiguration() {
-      ConfigurationData var10000 = this.bikeProductionData.getConfigurationData();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bikeProductionData.configurationData");
-      return var10000;
+      ConfigurationData configurationData = this.bikeProductionData.getConfigurationData();
+      Intrinsics.checkNotNullExpressionValue(configurationData, "bikeProductionData.configurationData");
+      return configurationData;
    }
 
    @NotNull
@@ -122,21 +122,21 @@ public final class CompleteConfiguration {
    }
 
    public static CompleteConfiguration copy$default(
-      CompleteConfiguration var0, BikeProductionData var1, ProductionContainerData var2, UUID var3, int var4, Object var5
+      CompleteConfiguration this$0, BikeProductionData bikeProductionData, ProductionContainerData productionContainer, UUID bikeId, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.bikeProductionData;
+      if ((mask & 1) != 0) {
+         bikeProductionData = this$0.bikeProductionData;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.productionContainer;
+      if ((mask & 2) != 0) {
+         productionContainer = this$0.productionContainer;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.bikeId;
+      if ((mask & 4) != 0) {
+         bikeId = this$0.bikeId;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(bikeProductionData, productionContainer, bikeId);
    }
 
    @Override
@@ -150,12 +150,12 @@ public final class CompleteConfiguration {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CompleteConfiguration var2)) {
+      } else if (!(other instanceof CompleteConfiguration otherConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeProductionData, var2.bikeProductionData)) {
+      } else if (!Intrinsics.areEqual(this.bikeProductionData, otherConfiguration.bikeProductionData)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.productionContainer, var2.productionContainer) ? false : Intrinsics.areEqual(this.bikeId, var2.bikeId);
+         return !Intrinsics.areEqual(this.productionContainer, otherConfiguration.productionContainer) ? false : Intrinsics.areEqual(this.bikeId, otherConfiguration.bikeId);
       }
    }
 
@@ -195,41 +195,41 @@ public final class CompleteConfiguration {
 
       @NotNull
       public final CompleteConfiguration build() {
-         CompleteConfiguration var10000;
-         BikeProductionData var10002 = this.bikeProduction;
+         CompleteConfiguration completeConfiguration;
+         BikeProductionData bikeProductionValue = this.bikeProduction;
          if (this.bikeProduction == null) {
             Intrinsics.throwUninitializedPropertyAccessException("bikeProduction");
-            var10002 = null;
+            bikeProductionValue = null;
          }
 
-         var10000 = new CompleteConfiguration(var10002, this.productionContainer, this.bikeId);
-         return var10000;
+         completeConfiguration = new CompleteConfiguration(bikeProductionValue, this.productionContainer, this.bikeId);
+         return completeConfiguration;
       }
 
       @NotNull
       public final CompleteConfiguration.Builder configurationContainer(@NotNull BikeProductionData bikeProduction) {
          Intrinsics.checkNotNullParameter(bikeProduction, "bikeProduction");
-         CompleteConfiguration.Builder var2 = this;
-         CompleteConfiguration.Builder $this$configurationContainer_u24lambda_u2d0 = var2;
+         CompleteConfiguration.Builder builder = this;
+         CompleteConfiguration.Builder $this$configurationContainer_u24lambda_u2d0 = builder;
          $this$configurationContainer_u24lambda_u2d0.bikeProduction = bikeProduction;
-         return var2;
+         return builder;
       }
 
       @NotNull
       public final CompleteConfiguration.Builder productionContainer(@NotNull ProductionContainerData productionContainer) {
          Intrinsics.checkNotNullParameter(productionContainer, "productionContainer");
-         CompleteConfiguration.Builder var2 = this;
-         CompleteConfiguration.Builder $this$productionContainer_u24lambda_u2d1 = var2;
+         CompleteConfiguration.Builder builder = this;
+         CompleteConfiguration.Builder $this$productionContainer_u24lambda_u2d1 = builder;
          $this$productionContainer_u24lambda_u2d1.productionContainer = productionContainer;
-         return var2;
+         return builder;
       }
 
       @NotNull
       public final CompleteConfiguration.Builder bikeId(@Nullable UUID bikeId) {
-         CompleteConfiguration.Builder var2 = this;
-         CompleteConfiguration.Builder $this$bikeId_u24lambda_u2d2 = var2;
+         CompleteConfiguration.Builder builder = this;
+         CompleteConfiguration.Builder $this$bikeId_u24lambda_u2d2 = builder;
          $this$bikeId_u24lambda_u2d2.bikeId = bikeId;
-         return var2;
+         return builder;
       }
    }
 

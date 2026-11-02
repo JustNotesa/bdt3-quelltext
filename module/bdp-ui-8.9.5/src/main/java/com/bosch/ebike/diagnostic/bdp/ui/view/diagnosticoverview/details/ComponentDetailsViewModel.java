@@ -153,6 +153,6 @@ public class ComponentDetailsViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      ComponentDetailsViewModel get(Flow<DiagnosticDetails> var1);
+      ComponentDetailsViewModel get(Flow<DiagnosticDetails> infoFlow);
    }
 }

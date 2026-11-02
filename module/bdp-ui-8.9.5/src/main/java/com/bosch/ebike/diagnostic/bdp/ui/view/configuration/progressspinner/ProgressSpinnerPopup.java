@@ -54,6 +54,6 @@ public class ProgressSpinnerPopup extends BdViewPopup<ProgressSpinnerView, Progr
    }
 
    public interface Provider {
-      ProgressSpinnerPopup get(ProgressSpinnerTexts var1, SubscribableProgress var2, PopupPriority var3);
+      ProgressSpinnerPopup get(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor, PopupPriority popupPriority);
    }
 }

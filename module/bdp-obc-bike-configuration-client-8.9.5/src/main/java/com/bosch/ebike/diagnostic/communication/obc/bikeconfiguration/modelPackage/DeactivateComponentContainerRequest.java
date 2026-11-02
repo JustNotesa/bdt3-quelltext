@@ -141,29 +141,29 @@ public final class DeactivateComponentContainerRequest {
    }
 
    public static DeactivateComponentContainerRequest copy$default(
-      DeactivateComponentContainerRequest var0, String var1, String var2, String var3, String var4, String var5, int var6, Object var7
+      DeactivateComponentContainerRequest request, String serialNumber, String partNumber, String productCode, String softwareVersion, String hardwareSoftwareVersion, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.serialNumber;
+      if ((mask & 1) != 0) {
+         serialNumber = request.serialNumber;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.partNumber;
+      if ((mask & 2) != 0) {
+         partNumber = request.partNumber;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.productCode;
+      if ((mask & 4) != 0) {
+         productCode = request.productCode;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.softwareVersion;
+      if ((mask & 8) != 0) {
+         softwareVersion = request.softwareVersion;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.hardwareSoftwareVersion;
+      if ((mask & 16) != 0) {
+         hardwareSoftwareVersion = request.hardwareSoftwareVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return request.copy(serialNumber, partNumber, productCode, softwareVersion, hardwareSoftwareVersion);
    }
 
    @NotNull
@@ -195,18 +195,18 @@ public final class DeactivateComponentContainerRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DeactivateComponentContainerRequest var2)) {
+      } else if (!(other instanceof DeactivateComponentContainerRequest otherRequest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherRequest.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherRequest.partNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherRequest.productCode)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)
+         return !Intrinsics.areEqual(this.softwareVersion, otherRequest.softwareVersion)
             ? false
-            : Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion);
+            : Intrinsics.areEqual(this.hardwareSoftwareVersion, otherRequest.hardwareSoftwareVersion);
       }
    }
 }

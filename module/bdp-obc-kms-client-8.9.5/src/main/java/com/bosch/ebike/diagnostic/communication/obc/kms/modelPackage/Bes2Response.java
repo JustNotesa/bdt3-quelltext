@@ -56,12 +56,12 @@ public final class Bes2Response {
       return new Bes2Response(response);
    }
 
-   public static Bes2Response copy$default(Bes2Response var0, String var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.response;
+   public static Bes2Response copy$default(Bes2Response self, String response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1);
+      return self.copy(response);
    }
 
    @NotNull
@@ -80,7 +80,7 @@ public final class Bes2Response {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof Bes2Response var2) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !(other instanceof Bes2Response otherBes2Response) ? false : Intrinsics.areEqual(this.response, otherBes2Response.response);
       }
    }
 }

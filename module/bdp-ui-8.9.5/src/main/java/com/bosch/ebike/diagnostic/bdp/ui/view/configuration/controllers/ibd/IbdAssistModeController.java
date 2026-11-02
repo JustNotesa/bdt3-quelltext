@@ -113,6 +113,6 @@ public class IbdAssistModeController extends WorkshopConfigurationController {
    }
 
    public interface Factory {
-      IbdAssistModeController get(RemoteSupportModeTileViewModel var1);
+      IbdAssistModeController get(RemoteSupportModeTileViewModel viewModel);
    }
 }

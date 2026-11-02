@@ -85,20 +85,20 @@ public final class CommunicationState {
       return new CommunicationState(bikeConnected, requestCount, readingOutOther);
    }
 
-   public static CommunicationState copy$default(CommunicationState var0, boolean var1, int var2, boolean var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.bikeConnected;
+   public static CommunicationState copy$default(CommunicationState this$0, boolean bikeConnected, int requestCount, boolean readingOutOther, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         bikeConnected = this$0.bikeConnected;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.requestCount;
+      if ((mask & 2) != 0) {
+         requestCount = this$0.requestCount;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.readingOutOther;
+      if ((mask & 4) != 0) {
+         readingOutOther = this$0.readingOutOther;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(bikeConnected, requestCount, readingOutOther);
    }
 
    @NotNull
@@ -115,26 +115,26 @@ public final class CommunicationState {
 
    @Override
    public int hashCode() {
-      int var10000 = this.bikeConnected ? 1 : 0;
+      int hash = this.bikeConnected ? 1 : 0;
 
-      int result = var10000;
+      int result = hash;
       result = result * 31 + Integer.hashCode(this.requestCount);
-      var10000 = result * 31;
-      byte var10001 = (byte)(this.readingOutOther ? 1 : 0);
+      hash = result * 31;
+      byte readingOutOtherFlag = (byte)(this.readingOutOther ? 1 : 0);
 
-      return var10000 + var10001;
+      return hash + readingOutOtherFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CommunicationState var2)) {
+      } else if (!(other instanceof CommunicationState otherState)) {
          return false;
-      } else if (this.bikeConnected != var2.bikeConnected) {
+      } else if (this.bikeConnected != otherState.bikeConnected) {
          return false;
       } else {
-         return this.requestCount != var2.requestCount ? false : this.readingOutOther == var2.readingOutOther;
+         return this.requestCount != otherState.requestCount ? false : this.readingOutOther == otherState.readingOutOther;
       }
    }
 }

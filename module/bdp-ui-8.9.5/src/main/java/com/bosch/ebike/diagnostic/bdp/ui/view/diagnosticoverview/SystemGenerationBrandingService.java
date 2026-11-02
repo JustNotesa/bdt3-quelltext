@@ -98,26 +98,26 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
 
    @NotNull
    public final ReadOnlyStringProperty getSystemHeadingProperty() {
-      SimpleStringProperty var10000 = this._systemHeading;
+      SimpleStringProperty systemHeading = this._systemHeading;
       Intrinsics.checkNotNull(this._systemHeading, "null cannot be cast to non-null type javafx.beans.property.ReadOnlyStringProperty");
-      return var10000;
+      return systemHeading;
    }
 
    @NotNull
    public final ReadOnlyObjectProperty<Image> getSystemImageProperty() {
-      SimpleObjectProperty var10000 = this._systemImage;
+      SimpleObjectProperty systemImage = this._systemImage;
       Intrinsics.checkNotNull(this._systemImage, "null cannot be cast to non-null type javafx.beans.property.ReadOnlyObjectProperty<javafx.scene.image.Image?>");
-      return var10000;
+      return systemImage;
    }
 
    @Override
    protected void doInit() {
-      BdProperties var10001 = this.propertiesFactory.create(SystemGenerationBrandingService.SystemHeadingTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026HeadingTexts::class.java)");
-      this.systemHeadingTexts = (SystemGenerationBrandingService.SystemHeadingTexts)var10001;
-      var10001 = this.propertiesFactory.create(SystemGenerationBrandingService.SystemImages.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create(SystemImages::class.java)");
-      this.productImages = (SystemGenerationBrandingService.SystemImages)var10001;
+      BdProperties properties = this.propertiesFactory.create(SystemGenerationBrandingService.SystemHeadingTexts.class);
+      Intrinsics.checkNotNullExpressionValue(properties, "propertiesFactory.create\u2026HeadingTexts::class.java)");
+      this.systemHeadingTexts = (SystemGenerationBrandingService.SystemHeadingTexts)properties;
+      properties = this.propertiesFactory.create(SystemGenerationBrandingService.SystemImages.class);
+      Intrinsics.checkNotNullExpressionValue(properties, "propertiesFactory.create(SystemImages::class.java)");
+      this.productImages = (SystemGenerationBrandingService.SystemImages)properties;
       FlowKt.launchIn(FlowKt.onEach(this.bikeGenerationService.getGeneration(), new SystemGenerationBrandingService.doInit$1(this, null)), this.getScope());
    }
 
@@ -220,30 +220,30 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeGeneration generation = (BikeGeneration)this.L$0;
-               BikeGeneration var3 = generation;
+               BikeGeneration generationValue = generation;
                // REKONSTRUIERT aus Bytecode: doInit$1$WhenMappings.$EnumSwitchMapping$0 (BikeGeneration) -> BES2=1, BES3=2
-               if (var3 == BikeGeneration.BES2) {
-                  CoroutineContext var5 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
-                  Function2 var6 = new SystemGenerationBrandingService.doInit$1.$1(this.this$0, null);
-                  Continuation var7 = this;
+               if (generationValue == BikeGeneration.BES2) {
+                  CoroutineContext bes2JavaFxContext = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
+                  Function2 bes2Block = new SystemGenerationBrandingService.doInit$1.$1(this.this$0, null);
+                  Continuation bes2Completion = this;
                   this.label = 1;
-                  if (BuildersKt.withContext(var5, var6, var7) == var4) {
-                     return var4;
+                  if (BuildersKt.withContext(bes2JavaFxContext, bes2Block, bes2Completion) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
                   return Unit.INSTANCE;
-               } else if (var3 == BikeGeneration.BES3) {
-                  CoroutineContext var10000 = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
-                  Function2 var10001 = new SystemGenerationBrandingService.doInit$1.$2(this.this$0, null);
-                  Continuation var10002 = this;
+               } else if (generationValue == BikeGeneration.BES3) {
+                  CoroutineContext bes3JavaFxContext = SystemGenerationBrandingService.access$getJavaFx(this.this$0);
+                  Function2 bes3Block = new SystemGenerationBrandingService.doInit$1.$2(this.this$0, null);
+                  Continuation bes3Completion = this;
                   this.label = 2;
-                  if (BuildersKt.withContext(var10000, var10001, var10002) == var4) {
-                     return var4;
+                  if (BuildersKt.withContext(bes3JavaFxContext, bes3Block, bes3Completion) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
                   return Unit.INSTANCE;
@@ -274,9 +274,9 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SystemGenerationBrandingService.doInit$1 var3 = new SystemGenerationBrandingService.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SystemGenerationBrandingService.doInit$1 continuation = new SystemGenerationBrandingService.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -316,24 +316,24 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  SimpleObjectProperty var10000 = SystemGenerationBrandingService.access$get_systemImage$p(this.this$0);
-                  Image var10001;
-                  SystemGenerationBrandingService.SystemImages var10003 = SystemGenerationBrandingService.access$getProductImages$p(this.this$0);
-                  if (var10003 == null) {
+                  SimpleObjectProperty systemImage = SystemGenerationBrandingService.access$get_systemImage$p(this.this$0);
+                  Image image;
+                  SystemGenerationBrandingService.SystemImages productImages = SystemGenerationBrandingService.access$getProductImages$p(this.this$0);
+                  if (productImages == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("productImages");
-                     var10003 = null;
+                     productImages = null;
                   }
 
-                  var10001 = new Image(var10003.bes2System());
-                  var10000.set(var10001);
-                  SimpleStringProperty var2 = SystemGenerationBrandingService.access$get_systemHeading$p(this.this$0);
-                  SystemGenerationBrandingService.SystemHeadingTexts var3 = SystemGenerationBrandingService.access$getSystemHeadingTexts$p(this.this$0);
-                  if (var3 == null) {
+                  image = new Image(productImages.bes2System());
+                  systemImage.set(image);
+                  SimpleStringProperty systemHeading = SystemGenerationBrandingService.access$get_systemHeading$p(this.this$0);
+                  SystemGenerationBrandingService.SystemHeadingTexts systemHeadingTexts = SystemGenerationBrandingService.access$getSystemHeadingTexts$p(this.this$0);
+                  if (systemHeadingTexts == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("systemHeadingTexts");
-                     var3 = null;
+                     systemHeadingTexts = null;
                   }
 
-                  var2.bind(var3.bes2System());
+                  systemHeading.bind(systemHeadingTexts.bes2System());
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -384,24 +384,24 @@ public final class SystemGenerationBrandingService extends AbstractUiService {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  SimpleObjectProperty var10000 = SystemGenerationBrandingService.access$get_systemImage$p(this.this$0);
-                  Image var10001;
-                  SystemGenerationBrandingService.SystemImages var10003 = SystemGenerationBrandingService.access$getProductImages$p(this.this$0);
-                  if (var10003 == null) {
+                  SimpleObjectProperty systemImage = SystemGenerationBrandingService.access$get_systemImage$p(this.this$0);
+                  Image image;
+                  SystemGenerationBrandingService.SystemImages productImages = SystemGenerationBrandingService.access$getProductImages$p(this.this$0);
+                  if (productImages == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("productImages");
-                     var10003 = null;
+                     productImages = null;
                   }
 
-                  var10001 = new Image(var10003.smartSystem());
-                  var10000.set(var10001);
-                  SimpleStringProperty var2 = SystemGenerationBrandingService.access$get_systemHeading$p(this.this$0);
-                  SystemGenerationBrandingService.SystemHeadingTexts var3 = SystemGenerationBrandingService.access$getSystemHeadingTexts$p(this.this$0);
-                  if (var3 == null) {
+                  image = new Image(productImages.smartSystem());
+                  systemImage.set(image);
+                  SimpleStringProperty systemHeading = SystemGenerationBrandingService.access$get_systemHeading$p(this.this$0);
+                  SystemGenerationBrandingService.SystemHeadingTexts systemHeadingTexts = SystemGenerationBrandingService.access$getSystemHeadingTexts$p(this.this$0);
+                  if (systemHeadingTexts == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("systemHeadingTexts");
-                     var3 = null;
+                     systemHeadingTexts = null;
                   }
 
-                  var2.bind(var3.smartSystem());
+                  systemHeading.bind(systemHeadingTexts.smartSystem());
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

@@ -29,9 +29,9 @@ public final class BigIntegerAdapter {
    @NotNull
    public final String toJson(@NotNull BigInteger value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      String var10000 = value.toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "value.toString()");
-      return var10000;
+      String stringValue = value.toString();
+      Intrinsics.checkNotNullExpressionValue(stringValue, "value.toString()");
+      return stringValue;
    }
 
    @FromJson

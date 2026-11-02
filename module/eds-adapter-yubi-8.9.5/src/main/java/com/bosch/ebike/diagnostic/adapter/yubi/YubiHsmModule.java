@@ -33,9 +33,9 @@ public final class YubiHsmModule extends OverridableModule {
    protected void configure() {
       super.configure();
       this.bind(new YubiHsmModule.configure$1()).to(YubiHsmDriver.YubiHsmDriverProvider.class);
-      AnnotatedBindingBuilder var10000 = this.bind(new YubiHsmModule.configure$2());
-      String[] var1 = new String[]{"libyubihsm_http", "libyubihsm_usb", "libyubihsm"};
-      var10000.toInstance(new NativeLoaderImpl<>(YubiHsmBinding.class, SetsKt.setOf(var1), "libyubihsm"));
+      AnnotatedBindingBuilder nativeLoaderBinding = this.bind(new YubiHsmModule.configure$2());
+      String[] libraryNames = new String[]{"libyubihsm_http", "libyubihsm_usb", "libyubihsm"};
+      nativeLoaderBinding.toInstance(new NativeLoaderImpl<>(YubiHsmBinding.class, SetsKt.setOf(libraryNames), "libyubihsm"));
    }
 
    @Metadata(

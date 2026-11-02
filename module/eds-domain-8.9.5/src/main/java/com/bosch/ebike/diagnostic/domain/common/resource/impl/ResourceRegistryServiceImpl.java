@@ -82,35 +82,35 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(id, "id");
       AbstractService this_$iv = this;
 
-      Either var6;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         Resource var12 = this.getResources().getValue().get(id);
-         if (var12 == null) {
-            Either var14 = Either.left(ResourceRegistry.Errors.UnknownResource.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var14, "left(ResourceRegistry.Errors.UnknownResource)");
-            return var14;
+         Resource resultPathRaw = this.getResources().getValue().get(id);
+         if (resultPathRaw == null) {
+            Either leftResult = Either.left(ResourceRegistry.Errors.UnknownResource.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(leftResult, "left(ResourceRegistry.Errors.UnknownResource)");
+            return leftResult;
          }
 
-         Resource resultPath = var12;
-         Either var13 = Either.right(resultPath);
-         Intrinsics.checkNotNullExpressionValue(var13, "right(resultPath)");
-         return var13;
+         Resource resultPath = resultPathRaw;
+         Either rightResult = Either.right(resultPath);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(resultPath)");
+         return rightResult;
       } catch (InterruptedException e$iv) {
          Thread.currentThread().interrupt();
          String msg$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var6 = var11;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var6 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var6;
+      return result;
    }
 
    @NotNull
@@ -119,7 +119,7 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(resource, "resource");
       AbstractService this_$iv = this;
 
-      Either var13;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          MutableStateFlow $this$update$iv = this._resources;
@@ -132,24 +132,24 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
             nextValue$iv = MapsKt.plus((Map<? extends String, ? extends Resource>)nextValue$iv, TuplesKt.to(resource.getId(), resource));
          } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
-         Either var19 = Either.right(resource);
-         Intrinsics.checkNotNullExpressionValue(var19, "right(actual())");
-         var13 = var19;
+         Either rightResult = Either.right(resource);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var18 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var18, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var13 = var18;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var13 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var13;
+      return result;
    }
 
    @Override
@@ -175,21 +175,21 @@ public final class ResourceRegistryServiceImpl extends AbstractService implement
       Either $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         Either var12 = Either.left(new NotSupported(ResourceRegistry.Methods.CreateResourceForLbtpPushToDataPoint.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var12, "left(NotSupported(Resour\u2026eForLbtpPushToDataPoint))");
-         return var12;
+         Either leftResult = Either.left(new NotSupported(ResourceRegistry.Methods.CreateResourceForLbtpPushToDataPoint.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(NotSupported(Resour\u2026eForLbtpPushToDataPoint))");
+         return leftResult;
       } catch (InterruptedException e$iv) {
          Thread.currentThread().interrupt();
          String msg$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1 = var11;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1 = interruptedResult;
       } catch (Throwable e$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1 = exceptionResult;
       }
 
       return $i$a$$safe$ResourceRegistryServiceImpl$createResourceForLbtpPushToDataPoint$1;

@@ -90,11 +90,11 @@ public enum BikeTimeFormat {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR12.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR24.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.UNRECOGNIZED.ordinal()] = 3;
-            $EnumSwitchMapping$0 = var0;
+            int[] switchMapping = new int[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.values().length];
+            switchMapping[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR12.ordinal()] = 1;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.HOUR24.ordinal()] = 2;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TimeFormatEnumType.TimeFormatEnum.UNRECOGNIZED.ordinal()] = 3;
+            $EnumSwitchMapping$0 = switchMapping;
          }
       }
    }
@@ -105,11 +105,11 @@ public enum BikeTimeFormat {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.data.BikeTimeFormat.values().length];
-         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR12.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR24.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.data.BikeTimeFormat.UNRECOGNIZED.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.data.BikeTimeFormat.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR12.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeTimeFormat.HOUR24.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeTimeFormat.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 }

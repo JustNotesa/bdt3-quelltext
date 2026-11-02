@@ -8,13 +8,13 @@ import javafx.scene.Node;
 public interface ControlValidation {
    ObjectProperty<Node> errorContentProperty();
 
-   void setErrorContent(Node var1);
+   void setErrorContent(Node errorContent);
 
    Node getErrorContent();
 
    StringProperty errorTextProperty();
 
-   void setErrorText(String var1);
+   void setErrorText(String errorText);
 
    String getErrorText();
 
@@ -24,13 +24,13 @@ public interface ControlValidation {
 
    ObjectProperty<Node> warningContentProperty();
 
-   void setWarningContent(Node var1);
+   void setWarningContent(Node warningContent);
 
    Node getWarningContent();
 
    StringProperty warningTextProperty();
 
-   void setWarningText(String var1);
+   void setWarningText(String warningText);
 
    String getWarningText();
 
@@ -44,13 +44,13 @@ public interface ControlValidation {
 
    ObjectProperty<Node> verifiedContentProperty();
 
-   void setVerifiedContent(Node var1);
+   void setVerifiedContent(Node verifiedContent);
 
    Node getVerifiedContent();
 
    StringProperty verifiedTextProperty();
 
-   void setVerifiedText(String var1);
+   void setVerifiedText(String verifiedText);
 
    String getVerifiedText();
 

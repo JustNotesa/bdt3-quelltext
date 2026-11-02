@@ -292,6 +292,6 @@ public class DriveUnitSupportModesController extends ConfigurationDetailsControl
    }
 
    public interface Factory {
-      DriveUnitSupportModesController get(DriveUnitSupportModeTileViewModel var1, RemoteSupportModeTileViewModel var2);
+      DriveUnitSupportModesController get(DriveUnitSupportModeTileViewModel eBikeModel, RemoteSupportModeTileViewModel remoteModel);
    }
 }

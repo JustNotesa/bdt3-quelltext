@@ -5,7 +5,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 
 public interface ExecutableTask<T> extends Task<T>, Callable<T> {
-   void setFuture(Future<T> var1);
+   void setFuture(Future<T> future);
 
    default T wrappedExceptionCall() {
       try {

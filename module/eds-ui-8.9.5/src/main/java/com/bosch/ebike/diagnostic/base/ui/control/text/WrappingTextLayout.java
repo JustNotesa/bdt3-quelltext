@@ -68,7 +68,7 @@ public abstract class WrappingTextLayout extends TextLayout {
       return this.getLongestWordInfo(text).getValue();
    }
 
-   protected abstract String[] splitWordsForLongestWordAnalysis(@Nullable String var1);
+   protected abstract String[] splitWordsForLongestWordAnalysis(@Nullable String text);
 
-   public abstract String composeTextForMaxWidth(@Nullable String var1, double var2);
+   public abstract String composeTextForMaxWidth(@Nullable String text, double wrappingWidth);
 }

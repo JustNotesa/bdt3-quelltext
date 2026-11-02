@@ -170,6 +170,6 @@ public class ErrorDialogPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
    }
 
    public interface Provider {
-      ErrorDialogPopup get(ErrorDialogType var1);
+      ErrorDialogPopup get(ErrorDialogType type);
    }
 }

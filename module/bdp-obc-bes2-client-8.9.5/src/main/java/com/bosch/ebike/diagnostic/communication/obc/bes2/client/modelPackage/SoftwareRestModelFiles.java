@@ -63,8 +63,8 @@ public final class SoftwareRestModelFiles {
       this.rsaFile = rsaFile;
    }
 
-   public SoftwareRestModelFiles(FileRestModel var1, List var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public SoftwareRestModelFiles(FileRestModel hexFile, List fileSegmentSize, String rsaFile, int mask, DefaultConstructorMarker marker) {
+      this(hexFile, fileSegmentSize, ((mask & 4) != 0 ? null : rsaFile));
    }
 
    @NotNull
@@ -108,20 +108,20 @@ public final class SoftwareRestModelFiles {
       return new SoftwareRestModelFiles(hexFile, fileSegmentSize, rsaFile);
    }
 
-   public static SoftwareRestModelFiles copy$default(SoftwareRestModelFiles var0, FileRestModel var1, List var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.hexFile;
+   public static SoftwareRestModelFiles copy$default(SoftwareRestModelFiles self, FileRestModel hexFile, List fileSegmentSize, String rsaFile, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         hexFile = self.hexFile;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.fileSegmentSize;
+      if ((mask & 2) != 0) {
+         fileSegmentSize = self.fileSegmentSize;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.rsaFile;
+      if ((mask & 4) != 0) {
+         rsaFile = self.rsaFile;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(hexFile, fileSegmentSize, rsaFile);
    }
 
    @NotNull
@@ -144,11 +144,11 @@ public final class SoftwareRestModelFiles {
       } else if (!(other instanceof SoftwareRestModelFiles)) {
          return false;
       } else {
-         SoftwareRestModelFiles var2 = (SoftwareRestModelFiles)other;
-         if (!Intrinsics.areEqual(this.hexFile, var2.hexFile)) {
+         SoftwareRestModelFiles otherFiles = (SoftwareRestModelFiles)other;
+         if (!Intrinsics.areEqual(this.hexFile, otherFiles.hexFile)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.fileSegmentSize, var2.fileSegmentSize) ? false : Intrinsics.areEqual(this.rsaFile, var2.rsaFile);
+            return !Intrinsics.areEqual(this.fileSegmentSize, otherFiles.fileSegmentSize) ? false : Intrinsics.areEqual(this.rsaFile, otherFiles.rsaFile);
          }
       }
    }

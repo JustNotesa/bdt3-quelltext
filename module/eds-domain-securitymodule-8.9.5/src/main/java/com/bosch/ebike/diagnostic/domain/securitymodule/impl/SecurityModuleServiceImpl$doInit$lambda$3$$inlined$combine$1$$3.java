@@ -39,43 +39,43 @@ public final class SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$
    Object L$1;
    final Collection $securityModuleModules$inlined;
 
-   public SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3(Continuation $completion, Collection var2) {
+   public SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3(Continuation $completion, Collection securityModuleModules) {
       super(3, $completion);
-      this.$securityModuleModules$inlined = var2;
+      this.$securityModuleModules$inlined = securityModuleModules;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
-            Iterable var7 = this.$securityModuleModules$inlined;
-            Iterator var8 = var7.iterator();
+            FlowCollector collector = $this$combineInternal;
+            Iterable securityModuleModules = this.$securityModuleModules$inlined;
+            Iterator iterator = securityModuleModules.iterator();
 
-            Object var10000;
+            Object availableModule;
             while (true) {
-               if (!var8.hasNext()) {
-                  var10000 = null;
+               if (!iterator.hasNext()) {
+                  availableModule = null;
                   break;
                }
 
-               Object var9 = var8.next();
-               SecurityModuleModule itx = (SecurityModuleModule)var9;
+               Object module = iterator.next();
+               SecurityModuleModule itx = (SecurityModuleModule)module;
                if (itx.isAvailable().getValue()) {
-                  var10000 = var9;
+                  availableModule = module;
                   break;
                }
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10000, var10002) == var2) {
-               return var2;
+            if (collector.emit(availableModule, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -90,11 +90,11 @@ public final class SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super SecurityModuleModule> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3 var4 = new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3(
+      SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3 continuation = new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3(
          p3, this.$securityModuleModules$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

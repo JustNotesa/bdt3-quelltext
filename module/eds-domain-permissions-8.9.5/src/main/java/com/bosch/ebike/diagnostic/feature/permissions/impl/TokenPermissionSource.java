@@ -85,7 +85,7 @@ public final class TokenPermissionSource extends PermissionSource {
          throw TokenPermissionSource.<RuntimeException>sneakyThrow($e);
       }
 
-      Map var3 = this.mapping;
+      Map mappingValue = this.mapping;
       Intrinsics.checkNotNullExpressionValue(rawMap, "rawMap");
       Map $this$mapValues$iv = rawMap;
       Map $this$mapValuesTo$iv$iv = $this$mapValues$iv;
@@ -94,18 +94,18 @@ public final class TokenPermissionSource extends PermissionSource {
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry it$iv$iv = (Entry)element$iv$iv$iv;
-         Map var14 = destination$iv$iv;
-         Object var10001 = it$iv$iv.getKey();
-         Entry var16 = (Entry)element$iv$iv$iv;
-         Object var20 = var10001;
-         Map var19 = var14;
-         List v = (List)var16.getValue();
-         Permissions var21 = new Permissions(CollectionsKt.toSet(v));
-         var19.put(var20, var21);
+         Map destination = destination$iv$iv;
+         Object roleTypeRaw = it$iv$iv.getKey();
+         Entry entry = (Entry)element$iv$iv$iv;
+         Object roleType = roleTypeRaw;
+         Map target = destination;
+         List v = (List)entry.getValue();
+         Permissions permissionsValue = new Permissions(CollectionsKt.toSet(v));
+         target.put(roleType, permissionsValue);
       }
 
       $this$mapValues$iv = destination$iv$iv;
-      var3.putAll($this$mapValues$iv);
+      mappingValue.putAll($this$mapValues$iv);
       this.mapping.put(RoleType.OEM_OFFLINE, this.mapping.getOrDefault(RoleType.OEM, Permissions.Companion.getNONE()));
       this.mapping.put(RoleType.OEM_WORKER, this.mapping.getOrDefault(RoleType.OEM, Permissions.Companion.getNONE()));
       this.mapping.put(RoleType.IBD_OFFLINE, this.mapping.getOrDefault(RoleType.IBD, Permissions.Companion.getNONE()));
@@ -126,23 +126,23 @@ public final class TokenPermissionSource extends PermissionSource {
    @NotNull
    @Override
    protected Permissions computePermissions() {
-      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken var10000 = this.bus.read(AccessToken.INSTANCE);
-      if (var10000 == null) {
+      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken accessTokenRaw = this.bus.read(AccessToken.INSTANCE);
+      if (accessTokenRaw == null) {
          return Permissions.Companion.getNONE();
       }
 
-      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken accessToken = var10000;
+      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken accessToken = accessTokenRaw;
       Permissions permissions = null;
       permissions = new Permissions(SetsKt.emptySet());
-      List var10 = accessToken.getRoles();
-      Intrinsics.checkNotNullExpressionValue(var10, "accessToken.roles");
-      Iterable $this$forEach$iv = var10;
+      List roles = accessToken.getRoles();
+      Intrinsics.checkNotNullExpressionValue(roles, "accessToken.roles");
+      Iterable $this$forEach$iv = roles;
 
       for (Object element$iv : $this$forEach$iv) {
          RoleType it = (RoleType)element$iv;
-         Map var10001 = this.mapping;
+         Map mappingValue = this.mapping;
          Intrinsics.checkNotNullExpressionValue(it, "it");
-         permissions = permissions.plus((Permissions)var10001.getOrDefault(it, Permissions.Companion.getNONE()));
+         permissions = permissions.plus((Permissions)mappingValue.getOrDefault(it, Permissions.Companion.getNONE()));
       }
 
       return permissions;

@@ -148,33 +148,33 @@ public final class RideStatisticsDataBes3 implements RideStatisticsData {
    }
 
    public static RideStatisticsDataBes3 copy$default(
-      RideStatisticsDataBes3 var0, int var1, int var2, Instant var3, int var4, int var5, Short var6, int var7, Object var8
+      RideStatisticsDataBes3 this$0, int consumedEnergyMotorSupportWh, int consumedEnergyOthersWh, Instant lastReset, int totalDistanceMeter, int totalDistanceInOffModeMeter, Short averageRiderCadence, int mask, Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.consumedEnergyMotorSupportWh;
+      if ((mask & 1) != 0) {
+         consumedEnergyMotorSupportWh = this$0.consumedEnergyMotorSupportWh;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.consumedEnergyOthersWh;
+      if ((mask & 2) != 0) {
+         consumedEnergyOthersWh = this$0.consumedEnergyOthersWh;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.lastReset;
+      if ((mask & 4) != 0) {
+         lastReset = this$0.lastReset;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.totalDistanceMeter;
+      if ((mask & 8) != 0) {
+         totalDistanceMeter = this$0.totalDistanceMeter;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.totalDistanceInOffModeMeter;
+      if ((mask & 16) != 0) {
+         totalDistanceInOffModeMeter = this$0.totalDistanceInOffModeMeter;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.averageRiderCadence;
+      if ((mask & 32) != 0) {
+         averageRiderCadence = this$0.averageRiderCadence;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return this$0.copy(consumedEnergyMotorSupportWh, consumedEnergyOthersWh, lastReset, totalDistanceMeter, totalDistanceInOffModeMeter, averageRiderCadence);
    }
 
    @NotNull
@@ -209,20 +209,20 @@ public final class RideStatisticsDataBes3 implements RideStatisticsData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof RideStatisticsDataBes3 var2)) {
+      } else if (!(other instanceof RideStatisticsDataBes3 otherRideStatisticsDataBes3)) {
          return false;
-      } else if (this.consumedEnergyMotorSupportWh != var2.consumedEnergyMotorSupportWh) {
+      } else if (this.consumedEnergyMotorSupportWh != otherRideStatisticsDataBes3.consumedEnergyMotorSupportWh) {
          return false;
-      } else if (this.consumedEnergyOthersWh != var2.consumedEnergyOthersWh) {
+      } else if (this.consumedEnergyOthersWh != otherRideStatisticsDataBes3.consumedEnergyOthersWh) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReset, var2.lastReset)) {
+      } else if (!Intrinsics.areEqual(this.lastReset, otherRideStatisticsDataBes3.lastReset)) {
          return false;
-      } else if (this.totalDistanceMeter != var2.totalDistanceMeter) {
+      } else if (this.totalDistanceMeter != otherRideStatisticsDataBes3.totalDistanceMeter) {
          return false;
       } else {
-         return this.totalDistanceInOffModeMeter != var2.totalDistanceInOffModeMeter
+         return this.totalDistanceInOffModeMeter != otherRideStatisticsDataBes3.totalDistanceInOffModeMeter
             ? false
-            : Intrinsics.areEqual(this.averageRiderCadence, var2.averageRiderCadence);
+            : Intrinsics.areEqual(this.averageRiderCadence, otherRideStatisticsDataBes3.averageRiderCadence);
       }
    }
 }

@@ -97,9 +97,9 @@ public final class CreateSoftwareComponentRestModel {
    }
 
    public CreateSoftwareComponentRestModel(
-      String var1, String var2, List var3, Map var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9
+      String hexFile, String version, List compatibility, Map releaseNotesI18n, String rsaFile, String fileSegmentSize, String internalDescription, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
+      this(hexFile, version, compatibility, releaseNotesI18n, ((mask & 16) != 0 ? null : rsaFile), ((mask & 32) != 0 ? null : fileSegmentSize), ((mask & 64) != 0 ? null : internalDescription));
    }
 
    @NotNull
@@ -190,37 +190,37 @@ public final class CreateSoftwareComponentRestModel {
    }
 
    public static CreateSoftwareComponentRestModel copy$default(
-      CreateSoftwareComponentRestModel var0, String var1, String var2, List var3, Map var4, String var5, String var6, String var7, int var8, Object var9
+      CreateSoftwareComponentRestModel self, String hexFile, String version, List compatibility, Map releaseNotesI18n, String rsaFile, String fileSegmentSize, String internalDescription, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.hexFile;
+      if ((mask & 1) != 0) {
+         hexFile = self.hexFile;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = self.version;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.compatibility;
+      if ((mask & 4) != 0) {
+         compatibility = self.compatibility;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.releaseNotesI18n;
+      if ((mask & 8) != 0) {
+         releaseNotesI18n = self.releaseNotesI18n;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.rsaFile;
+      if ((mask & 16) != 0) {
+         rsaFile = self.rsaFile;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.fileSegmentSize;
+      if ((mask & 32) != 0) {
+         fileSegmentSize = self.fileSegmentSize;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.internalDescription;
+      if ((mask & 64) != 0) {
+         internalDescription = self.internalDescription;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(hexFile, version, compatibility, releaseNotesI18n, rsaFile, fileSegmentSize, internalDescription);
    }
 
    @NotNull
@@ -261,21 +261,21 @@ public final class CreateSoftwareComponentRestModel {
       } else if (!(other instanceof CreateSoftwareComponentRestModel)) {
          return false;
       } else {
-         CreateSoftwareComponentRestModel var2 = (CreateSoftwareComponentRestModel)other;
-         if (!Intrinsics.areEqual(this.hexFile, var2.hexFile)) {
+         CreateSoftwareComponentRestModel otherModel = (CreateSoftwareComponentRestModel)other;
+         if (!Intrinsics.areEqual(this.hexFile, otherModel.hexFile)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+         } else if (!Intrinsics.areEqual(this.version, otherModel.version)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.compatibility, var2.compatibility)) {
+         } else if (!Intrinsics.areEqual(this.compatibility, otherModel.compatibility)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.releaseNotesI18n, var2.releaseNotesI18n)) {
+         } else if (!Intrinsics.areEqual(this.releaseNotesI18n, otherModel.releaseNotesI18n)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.rsaFile, var2.rsaFile)) {
+         } else if (!Intrinsics.areEqual(this.rsaFile, otherModel.rsaFile)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.fileSegmentSize, var2.fileSegmentSize)
+            return !Intrinsics.areEqual(this.fileSegmentSize, otherModel.fileSegmentSize)
                ? false
-               : Intrinsics.areEqual(this.internalDescription, var2.internalDescription);
+               : Intrinsics.areEqual(this.internalDescription, otherModel.internalDescription);
          }
       }
    }

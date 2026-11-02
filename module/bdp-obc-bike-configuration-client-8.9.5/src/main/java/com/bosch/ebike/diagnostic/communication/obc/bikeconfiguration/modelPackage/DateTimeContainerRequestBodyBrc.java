@@ -180,46 +180,46 @@ public final class DateTimeContainerRequestBodyBrc {
    }
 
    public static DateTimeContainerRequestBodyBrc copy$default(
-      DateTimeContainerRequestBodyBrc var0,
-      int var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      OffsetDateTime var7,
-      int var8,
-      Object var9
+      DateTimeContainerRequestBodyBrc requestBody,
+      int nonce,
+      String productCode,
+      String serialNumber,
+      String partNumber,
+      String softwareVersion,
+      String hardwareSoftwareVersion,
+      OffsetDateTime currentDateTime,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.nonce;
+      if ((mask & 1) != 0) {
+         nonce = requestBody.nonce;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.productCode;
+      if ((mask & 2) != 0) {
+         productCode = requestBody.productCode;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.serialNumber;
+      if ((mask & 4) != 0) {
+         serialNumber = requestBody.serialNumber;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.partNumber;
+      if ((mask & 8) != 0) {
+         partNumber = requestBody.partNumber;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.softwareVersion;
+      if ((mask & 16) != 0) {
+         softwareVersion = requestBody.softwareVersion;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.hardwareSoftwareVersion;
+      if ((mask & 32) != 0) {
+         hardwareSoftwareVersion = requestBody.hardwareSoftwareVersion;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.currentDateTime;
+      if ((mask & 64) != 0) {
+         currentDateTime = requestBody.currentDateTime;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return requestBody.copy(nonce, productCode, serialNumber, partNumber, softwareVersion, hardwareSoftwareVersion, currentDateTime);
    }
 
    @NotNull
@@ -257,22 +257,22 @@ public final class DateTimeContainerRequestBodyBrc {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DateTimeContainerRequestBodyBrc var2)) {
+      } else if (!(other instanceof DateTimeContainerRequestBodyBrc otherBody)) {
          return false;
-      } else if (this.nonce != var2.nonce) {
+      } else if (this.nonce != otherBody.nonce) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherBody.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherBody.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherBody.partNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherBody.softwareVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)
+         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, otherBody.hardwareSoftwareVersion)
             ? false
-            : Intrinsics.areEqual(this.currentDateTime, var2.currentDateTime);
+            : Intrinsics.areEqual(this.currentDateTime, otherBody.currentDateTime);
       }
    }
 }

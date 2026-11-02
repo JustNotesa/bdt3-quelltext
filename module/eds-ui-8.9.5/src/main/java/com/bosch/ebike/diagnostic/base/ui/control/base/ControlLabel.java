@@ -6,7 +6,7 @@ import javafx.beans.property.StringProperty;
 public interface ControlLabel {
    StringProperty labelTextProperty();
 
-   void setLabelText(String var1);
+   void setLabelText(String labelText);
 
    String getLabelText();
 
@@ -16,7 +16,7 @@ public interface ControlLabel {
 
    StringProperty asteriskTextProperty();
 
-   void setAsteriskText(String var1);
+   void setAsteriskText(String asteriskText);
 
    String getAsteriskText();
 

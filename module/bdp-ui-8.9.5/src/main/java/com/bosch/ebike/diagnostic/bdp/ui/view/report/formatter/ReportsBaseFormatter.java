@@ -95,9 +95,9 @@ public final class ReportsBaseFormatter {
       this.postalFormatter = postalFormatter;
       this.pdfReportUtils = pdfReportUtils;
       this.commonPdfReportUtils = commonPdfReportUtils;
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(ReportGeneratorSharedSystemWithHeadingTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026HeadingTexts::class.java)");
-      this.reportGeneratorHeadingTexts = (ReportGeneratorSharedSystemWithHeadingTexts)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(ReportGeneratorSharedSystemWithHeadingTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026HeadingTexts::class.java)");
+      this.reportGeneratorHeadingTexts = (ReportGeneratorSharedSystemWithHeadingTexts)textProperties;
    }
 
    public final void addBaseReportData(
@@ -112,14 +112,14 @@ public final class ReportsBaseFormatter {
       this.addBaseServiceBookData(data, report, isCustomerReport, context);
       report.setReportHeaderTexts(this.pdfReportUtils.getReportHeaderTexts());
       report.setReportFooterTexts(this.pdfReportUtils.getReportFooterTexts());
-      ReportsPostalFormatter var10000 = this.postalFormatter;
-      PostalInformationReportData var10001 = report.getCustomerInformation();
-      Intrinsics.checkNotNullExpressionValue(var10001, "report.customerInformation");
-      var10000.addCustomerData(var10001);
-      var10000 = this.postalFormatter;
-      var10001 = report.getDealerInformation();
-      Intrinsics.checkNotNullExpressionValue(var10001, "report.dealerInformation");
-      var10000.addDealerInformation(var10001, context == Context.IBD);
+      ReportsPostalFormatter postalFormatterValue = this.postalFormatter;
+      PostalInformationReportData postalInformation = report.getCustomerInformation();
+      Intrinsics.checkNotNullExpressionValue(postalInformation, "report.customerInformation");
+      postalFormatterValue.addCustomerData(postalInformation);
+      postalFormatterValue = this.postalFormatter;
+      postalInformation = report.getDealerInformation();
+      Intrinsics.checkNotNullExpressionValue(postalInformation, "report.dealerInformation");
+      postalFormatterValue.addDealerInformation(postalInformation, context == Context.IBD);
    }
 
    public final void addBaseServiceBookData(

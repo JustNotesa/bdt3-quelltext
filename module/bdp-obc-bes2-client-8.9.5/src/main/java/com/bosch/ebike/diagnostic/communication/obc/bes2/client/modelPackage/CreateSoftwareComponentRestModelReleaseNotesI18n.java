@@ -39,8 +39,8 @@ public final class CreateSoftwareComponentRestModelReleaseNotesI18n {
       this.text = text;
    }
 
-   public CreateSoftwareComponentRestModelReleaseNotesI18n(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public CreateSoftwareComponentRestModelReleaseNotesI18n(String text, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : text));
    }
 
    @Nullable
@@ -59,13 +59,13 @@ public final class CreateSoftwareComponentRestModelReleaseNotesI18n {
    }
 
    public static CreateSoftwareComponentRestModelReleaseNotesI18n copy$default(
-      CreateSoftwareComponentRestModelReleaseNotesI18n var0, String var1, int var2, Object var3
+      CreateSoftwareComponentRestModelReleaseNotesI18n self, String text, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.text;
+      if ((mask & 1) != 0) {
+         text = self.text;
       }
 
-      return var0.copy(var1);
+      return self.copy(text);
    }
 
    @NotNull
@@ -89,8 +89,8 @@ public final class CreateSoftwareComponentRestModelReleaseNotesI18n {
          return false;
       }
 
-      CreateSoftwareComponentRestModelReleaseNotesI18n var2 = (CreateSoftwareComponentRestModelReleaseNotesI18n)other;
-      return Intrinsics.areEqual(this.text, var2.text);
+      CreateSoftwareComponentRestModelReleaseNotesI18n otherModel = (CreateSoftwareComponentRestModelReleaseNotesI18n)other;
+      return Intrinsics.areEqual(this.text, otherModel.text);
    }
 
    public CreateSoftwareComponentRestModelReleaseNotesI18n() {

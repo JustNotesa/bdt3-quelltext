@@ -137,8 +137,8 @@ public final class ConfigurationContainerParser extends ContainerParser {
       }
 
       private final Function1<MessageLite, Object> getUnwrap() {
-         Lazy var1 = ConfigurationContainerParser.access$getUnwrap$delegate$cp();
-         return (Function1<MessageLite, Object>)var1.getValue();
+         Lazy unwrapDelegate = ConfigurationContainerParser.access$getUnwrap$delegate$cp();
+         return (Function1<MessageLite, Object>)unwrapDelegate.getValue();
       }
 
       private final <T> ConfigurationContainerParser.DataPointAndValue<T> parseDataPoint(
@@ -146,26 +146,26 @@ public final class ConfigurationContainerParser extends ContainerParser {
       ) {
          Optional dataPoint = allDataPoints.stream().filter(lp$0 -> ConfigurationContainerParser.Companion.parseDataPoint$lambda$0(protoDp, lp$0)).findAny();
 
-         Object var5;
+         Object decodedValue;
          try {
-            Function1 var10000 = this.getUnwrap();
-            Object var8;
-            if (var10000 != null) {
-               Address var10001 = Address.Companion.fromRawAddress$xj2QHRw(KotlinBruecke.UShort_constructor$impl((short)protoDp.getAddress()));
-               byte[] var10003 = protoDp.getData().toByteArray();
-               Intrinsics.checkNotNullExpressionValue(var10003, "protoDp.data.toByteArray()");
-               var8 = var10000.invoke(PayloadKt.decodePayload(var10001, false, var10003));
+            Function1 unwrapFunction = this.getUnwrap();
+            Object unwrapResult;
+            if (unwrapFunction != null) {
+               Address address = Address.Companion.fromRawAddress$xj2QHRw(KotlinBruecke.UShort_constructor$impl((short)protoDp.getAddress()));
+               byte[] dataBytes = protoDp.getData().toByteArray();
+               Intrinsics.checkNotNullExpressionValue(dataBytes, "protoDp.data.toByteArray()");
+               unwrapResult = unwrapFunction.invoke(PayloadKt.decodePayload(address, false, dataBytes));
             } else {
-               var8 = null;
+               unwrapResult = null;
             }
 
-            var5 = var8;
+            decodedValue = unwrapResult;
          } catch (UnsupportedOperationException e) {
             ConfigurationContainerParser.access$getLOGGER$cp().error("Error decoding data point:", e);
-            var5 = Unit.INSTANCE;
+            decodedValue = Unit.INSTANCE;
          }
 
-         Object value = var5;
+         Object value = decodedValue;
          return new ConfigurationContainerParser.DataPointAndValue<>((DataPoint<T>)dataPoint.orElse(null), (T)value);
       }
 
@@ -224,9 +224,9 @@ public final class ConfigurationContainerParser extends ContainerParser {
                );
             }
 
-            DataPoints var10002 = configurationContainerx.getUnencrypted();
-            Intrinsics.checkNotNullExpressionValue(var10002, "configurationContainer.unencrypted");
-            List dataPoints = this.getDataPoints(allDataPoints, var10002);
+            DataPoints unencrypted = configurationContainerx.getUnencrypted();
+            Intrinsics.checkNotNullExpressionValue(unencrypted, "configurationContainer.unencrypted");
+            List dataPoints = this.getDataPoints(allDataPoints, unencrypted);
             configurationContainer = new ConfigurationContainerFileRepresentation(
                header,
                ((Container)optionalContainer.get()).getPayload(),
@@ -246,12 +246,12 @@ public final class ConfigurationContainerParser extends ContainerParser {
       private final List<ConfigurationContainerParser.DataPointAndValue<?>> getDataPoints(
          List<? extends DataPoint<Object>> allDataPoints, DataPoints unencrypted
       ) {
-         Object var3 = unencrypted.getDataPointsList()
+         Object dataPointsList = unencrypted.getDataPointsList()
             .stream()
             .map(lp$0 -> ConfigurationContainerParser.Companion.getDataPoints$lambda$3(allDataPoints, lp$0))
             .collect(Collectors.toList());
-         Intrinsics.checkNotNullExpressionValue(var3, "unencrypted.dataPointsLi\u2026lect(Collectors.toList())");
-         return (List<ConfigurationContainerParser.DataPointAndValue<?>>)var3;
+         Intrinsics.checkNotNullExpressionValue(dataPointsList, "unencrypted.dataPointsLi\u2026lect(Collectors.toList())");
+         return (List<ConfigurationContainerParser.DataPointAndValue<?>>)dataPointsList;
       }
 
       private static final boolean parseDataPoint$lambda$0(com.bosch.ebike.bes3.ConfigurationContainer.DataPoint $protoDp, DataPoint it) {
@@ -274,9 +274,9 @@ public final class ConfigurationContainerParser extends ContainerParser {
          List $allDataPoints, com.bosch.ebike.bes3.ConfigurationContainer.DataPoint protoDp
       ) {
          Intrinsics.checkNotNullParameter($allDataPoints, "$allDataPoints");
-         ConfigurationContainerParser.Companion var10000 = ConfigurationContainerParser.Companion;
+         ConfigurationContainerParser.Companion companion = ConfigurationContainerParser.Companion;
          Intrinsics.checkNotNullExpressionValue(protoDp, "protoDp");
-         return var10000.parseDataPoint($allDataPoints, protoDp);
+         return companion.parseDataPoint($allDataPoints, protoDp);
       }
 
       // Kotlin kennt keine gepruefften Ausnahmen: damit eine IOException unveraendert
@@ -313,10 +313,10 @@ public final class ConfigurationContainerParser extends ContainerParser {
                .getClass()
                .getClassLoader()
                .loadClass("com.bosch.ebike.messagebus.message.TypeUtilsKt");
-            Class[] var3 = new Class[]{MessageLite.class};
-            Method var10000 = typeUtilsClass.getMethod("unwrap", var3);
-            Intrinsics.checkNotNullExpressionValue(var10000, "typeUtilsClass.getMethod\u2026 MessageLite::class.java)");
-            Method method = var10000;
+            Class[] parameterTypes = new Class[]{MessageLite.class};
+            Method methodRaw = typeUtilsClass.getMethod("unwrap", parameterTypes);
+            Intrinsics.checkNotNullExpressionValue(methodRaw, "typeUtilsClass.getMethod\u2026 MessageLite::class.java)");
+            Method method = methodRaw;
             return new ConfigurationContainerParser.Companion$unwrap$2.$1(method);
          } catch (Exception e) {
             ConfigurationContainerParser.access$getLOGGER$cp().error(e.getMessage(), e);
@@ -344,17 +344,17 @@ public final class ConfigurationContainerParser extends ContainerParser {
          public final Object invoke(@NotNull MessageLite m) {
             Intrinsics.checkNotNullParameter(m, "m");
 
-            Object[] var2;
+            Object[] invokeArgs;
             try {
-               Method var10000 = this.$method;
-               var2 = new Object[]{m};
-               var2 = (Object[])var10000.invoke(null, var2);
+               Method method = this.$method;
+               invokeArgs = new Object[]{m};
+               invokeArgs = (Object[])method.invoke(null, invokeArgs);
             } catch (Exception e) {
                ConfigurationContainerParser.access$getLOGGER$cp().error(e.getMessage(), e);
-               var2 = null;
+               invokeArgs = null;
             }
 
-            return var2;
+            return invokeArgs;
          }
       }
    }

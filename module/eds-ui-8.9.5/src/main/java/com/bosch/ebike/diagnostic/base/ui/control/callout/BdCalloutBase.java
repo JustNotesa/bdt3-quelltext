@@ -8,13 +8,13 @@ import javafx.beans.property.ObjectProperty;
 public interface BdCalloutBase extends ControlBaseImpl, ControlLabelImpl {
    ObjectProperty<BdCalloutBase.CalloutType> typeProperty();
 
-   void setType(BdCalloutBase.CalloutType var1);
+   void setType(BdCalloutBase.CalloutType type);
 
    BdCalloutBase.CalloutType getType();
 
    ObjectProperty<BdIcon> customIconProperty();
 
-   void setCustomIcon(BdIcon var1);
+   void setCustomIcon(BdIcon customIcon);
 
    BdIcon getCustomIcon();
 

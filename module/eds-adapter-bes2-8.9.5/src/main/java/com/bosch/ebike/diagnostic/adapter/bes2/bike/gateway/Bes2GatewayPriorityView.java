@@ -42,11 +42,11 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface Bes2GatewayPriorityView {
    @Nullable
-   <T> Object readPriority(@NotNull Bes2UdsDataPoint.IReadable<T> var1, @NotNull Continuation<? super Either<ErrorResult, T>> var2);
+   <T> Object readPriority(@NotNull Bes2UdsDataPoint.IReadable<T> dp, @NotNull Continuation<? super Either<ErrorResult, T>> $completion);
 
    @Nullable
-   <T> Object writePriority(@NotNull Bes2UdsDataPoint.IWritable<T> var1, @NotNull T var2, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3);
+   <T> Object writePriority(@NotNull Bes2UdsDataPoint.IWritable<T> dp, @NotNull T value, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Nullable
-   <A, R> Object callPriority(@NotNull Bes2UdsDataPoint.ICallable<A, R> var1, @NotNull A var2, @NotNull Continuation<? super Either<ErrorResult, R>> var3);
+   <A, R> Object callPriority(@NotNull Bes2UdsDataPoint.ICallable<A, R> dp, @NotNull A arg, @NotNull Continuation<? super Either<ErrorResult, R>> $completion);
 }

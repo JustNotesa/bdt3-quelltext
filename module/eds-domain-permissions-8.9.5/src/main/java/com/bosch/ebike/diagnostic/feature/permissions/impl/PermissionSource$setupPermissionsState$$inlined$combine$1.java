@@ -32,22 +32,22 @@ public final class PermissionSource$setupPermissionsState$$inlined$combine$1 imp
    final Flow[] $flows$inlined;
    final PermissionSource this$0;
 
-   public PermissionSource$setupPermissionsState$$inlined$combine$1(Flow[] var1, PermissionSource var2) {
-      this.$flows$inlined = var1;
-      this.this$0 = var2;
+   public PermissionSource$setupPermissionsState$$inlined$combine$1(Flow[] flows, PermissionSource source) {
+      this.$flows$inlined = flows;
+      this.this$0 = source;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d9 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d9,
          this.$flows$inlined,
          new PermissionSource$setupPermissionsState$$inlined$combine$1$$2(this.$flows$inlined),
          new PermissionSource$setupPermissionsState$$inlined$combine$1$$3(null, this.this$0),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

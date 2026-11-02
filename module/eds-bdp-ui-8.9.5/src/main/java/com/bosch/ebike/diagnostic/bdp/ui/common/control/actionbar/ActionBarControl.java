@@ -5,19 +5,19 @@ import com.bosch.ebike.diagnostic.base.ui.control.bdview.BdViewModel;
 import java.util.Collection;
 
 public interface ActionBarControl extends BdViewModel {
-   void addCollapsibleChild(ControlCollapse var1);
+   void addCollapsibleChild(ControlCollapse collapsibleChildNode);
 
-   void addAllCollapsibleChildren(Collection<? extends ControlCollapse> var1);
+   void addAllCollapsibleChildren(Collection<? extends ControlCollapse> collapsibleChildren);
 
-   void addAllCollapsibleChildren(ControlCollapse... var1);
+   void addAllCollapsibleChildren(ControlCollapse... collapsibleChildren);
 
    void clearCollapsibleChildren();
 
    int numberOfCollapsibleChildren();
 
-   void setServiceIntervalManagedAndVisible(boolean var1);
+   void setServiceIntervalManagedAndVisible(boolean managedAndVisible);
 
-   void setManagedAndVisible(boolean var1);
+   void setManagedAndVisible(boolean isManagedAndVisible);
 
    boolean isVisible();
 

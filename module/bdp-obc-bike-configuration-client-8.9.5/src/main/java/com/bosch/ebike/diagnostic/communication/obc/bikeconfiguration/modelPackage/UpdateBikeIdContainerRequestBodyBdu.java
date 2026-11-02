@@ -86,9 +86,9 @@ public final class UpdateBikeIdContainerRequestBodyBdu {
    }
 
    public UpdateBikeIdContainerRequestBodyBdu(
-      String var1, String var2, String var3, String var4, String var5, UUID var6, int var7, DefaultConstructorMarker var8
+      String serialNumber, String partNumber, String productCode, String softwareVersion, String hardwareSoftwareVersion, UUID previousBikeId, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, var5, ((var7 & 32) != 0 ? null : var6));
+      this(serialNumber, partNumber, productCode, softwareVersion, hardwareSoftwareVersion, ((mask & 32) != 0 ? null : previousBikeId));
    }
 
    @NotNull
@@ -169,33 +169,33 @@ public final class UpdateBikeIdContainerRequestBodyBdu {
    }
 
    public static UpdateBikeIdContainerRequestBodyBdu copy$default(
-      UpdateBikeIdContainerRequestBodyBdu var0, String var1, String var2, String var3, String var4, String var5, UUID var6, int var7, Object var8
+      UpdateBikeIdContainerRequestBodyBdu requestBody, String serialNumber, String partNumber, String productCode, String softwareVersion, String hardwareSoftwareVersion, UUID previousBikeId, int mask, Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.serialNumber;
+      if ((mask & 1) != 0) {
+         serialNumber = requestBody.serialNumber;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.partNumber;
+      if ((mask & 2) != 0) {
+         partNumber = requestBody.partNumber;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.productCode;
+      if ((mask & 4) != 0) {
+         productCode = requestBody.productCode;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.softwareVersion;
+      if ((mask & 8) != 0) {
+         softwareVersion = requestBody.softwareVersion;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.hardwareSoftwareVersion;
+      if ((mask & 16) != 0) {
+         hardwareSoftwareVersion = requestBody.hardwareSoftwareVersion;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.previousBikeId;
+      if ((mask & 32) != 0) {
+         previousBikeId = requestBody.previousBikeId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return requestBody.copy(serialNumber, partNumber, productCode, softwareVersion, hardwareSoftwareVersion, previousBikeId);
    }
 
    @NotNull
@@ -230,20 +230,20 @@ public final class UpdateBikeIdContainerRequestBodyBdu {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateBikeIdContainerRequestBodyBdu var2)) {
+      } else if (!(other instanceof UpdateBikeIdContainerRequestBodyBdu otherBody)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherBody.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherBody.partNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherBody.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherBody.softwareVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)
+         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, otherBody.hardwareSoftwareVersion)
             ? false
-            : Intrinsics.areEqual(this.previousBikeId, var2.previousBikeId);
+            : Intrinsics.areEqual(this.previousBikeId, otherBody.previousBikeId);
       }
    }
 }

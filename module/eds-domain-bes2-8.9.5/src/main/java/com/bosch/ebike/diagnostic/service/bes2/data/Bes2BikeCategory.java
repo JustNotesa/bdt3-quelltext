@@ -84,11 +84,11 @@ public enum Bes2BikeCategory implements Translated {
 
       @NotNull
       public final Bes2BikeCategory fromId(byte id) {
-         Bes2BikeCategory[] var2 = Bes2BikeCategory.values();
-         int var3 = 0;
+         Bes2BikeCategory[] enumValues = Bes2BikeCategory.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BikeCategory value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BikeCategory value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

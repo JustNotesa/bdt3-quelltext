@@ -4,13 +4,13 @@ import com.bosch.ebike.diagnostic.bdp.ui.application.menu.menubutton.BdMenuButto
 import java.util.List;
 
 public interface Menu {
-   void addHomeNavigationItem(BdMenuButton var1);
+   void addHomeNavigationItem(BdMenuButton menuButton);
 
-   void addNavigationItem(BdMenuButton var1);
+   void addNavigationItem(BdMenuButton menuButton);
 
-   void addMetaNavigationItem(BdMenuButton var1);
+   void addMetaNavigationItem(BdMenuButton menuButton);
 
-   void setMinimizedNavigationItem(BdMenuButton var1);
+   void setMinimizedNavigationItem(BdMenuButton menuButton);
 
-   void setMinimizedDropdownItems(List<BdMenuButton> var1);
+   void setMinimizedDropdownItems(List<BdMenuButton> menuButtons);
 }

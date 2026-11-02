@@ -72,23 +72,23 @@ public final class RideStatisticsService {
    private static final Logger LOGGER = LoggerFactory.getLogger(RideStatisticsService.class);
 
    public final void resetStatistics() {
-      PermissionsService var10000 = this.permissionsService;
+      PermissionsService permissionsServiceValue = this.permissionsService;
       if (this.permissionsService == null) {
          Intrinsics.throwUninitializedPropertyAccessException("permissionsService");
-         var10000 = null;
+         permissionsServiceValue = null;
       }
 
-      boolean mayResetStats = var10000.hasPermissionNow(Permission.SERVICE_RESET_STATISTICS);
+      boolean mayResetStats = permissionsServiceValue.hasPermissionNow(Permission.SERVICE_RESET_STATISTICS);
       if (!mayResetStats) {
          LOGGER.error("Missing permission to reset statistics");
       } else {
-         GenerationService var2 = this.generationService;
+         GenerationService generationServiceValue = this.generationService;
          if (this.generationService == null) {
             Intrinsics.throwUninitializedPropertyAccessException("generationService");
-            var2 = null;
+            generationServiceValue = null;
          }
 
-         switch (RideStatisticsService.WhenMappings.$EnumSwitchMapping$0[var2.getGeneration().getValue().ordinal()]) {
+         switch (RideStatisticsService.WhenMappings.$EnumSwitchMapping$0[generationServiceValue.getGeneration().getValue().ordinal()]) {
             case 1:
                this.resetBes2Statistics();
                break;
@@ -101,43 +101,43 @@ public final class RideStatisticsService {
    }
 
    private final void resetBes2Statistics() {
-      Bes2MotorConfigurationService var10000 = this.motorConfigurationService;
+      Bes2MotorConfigurationService motorConfigurationServiceValue = this.motorConfigurationService;
       if (this.motorConfigurationService == null) {
          Intrinsics.throwUninitializedPropertyAccessException("motorConfigurationService");
-         var10000 = null;
+         motorConfigurationServiceValue = null;
       }
 
-      var10000.resetAndReadRideStatistics();
+      motorConfigurationServiceValue.resetAndReadRideStatistics();
    }
 
    private final void resetBes3Statistics() {
-      Bus var10000 = this.bus;
+      Bus busValue = this.bus;
       if (this.bus == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bus");
-         var10000 = null;
+         busValue = null;
       }
 
-      var10000.rpcSync(DriveUnit.INSTANCE.getMethods().getResetRideStatistics())
+      busValue.rpcSync(DriveUnit.INSTANCE.getMethods().getResetRideStatistics())
          .guard(RideStatisticsService::resetBes3Statistics$lambda$0, RideStatisticsService::resetBes3Statistics$lambda$1)
          .andThen(it -> RideStatisticsService.resetBes3Statistics$lambda$2(this, it));
    }
 
    private final void updateBes3Statistics() {
-      Bus var10000 = this.bus;
+      Bus busValue = this.bus;
       if (this.bus == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bus");
-         var10000 = null;
+         busValue = null;
       }
 
-      var10000.rpcSync(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation().getForceUpdate(), true)
+      busValue.rpcSync(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation().getForceUpdate(), true)
          .handle(RideStatisticsService::updateBes3Statistics$lambda$3, RideStatisticsService::updateBes3Statistics$lambda$4);
-      var10000 = this.bus;
+      busValue = this.bus;
       if (this.bus == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bus");
-         var10000 = null;
+         busValue = null;
       }
 
-      var10000.rpcSync(DriveUnit.INSTANCE.getDataPoints().getRideStatistics().getForceUpdate(), true)
+      busValue.rpcSync(DriveUnit.INSTANCE.getDataPoints().getRideStatistics().getForceUpdate(), true)
          .handle(RideStatisticsService::updateBes3Statistics$lambda$5, RideStatisticsService::updateBes3Statistics$lambda$6);
    }
 
@@ -151,20 +151,20 @@ public final class RideStatisticsService {
 
    private static final Either resetBes3Statistics$lambda$2(RideStatisticsService this$0, Boolean it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Settings var10000 = this$0.settings;
+      Settings settingsValue = this$0.settings;
       if (this$0.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsValue = null;
       }
 
-      long delay = var10000.get(Setting.RideStatisticsResetDelay).longValue();
-      TaskFactory var4 = this$0.taskFactory;
+      long delay = settingsValue.get(Setting.RideStatisticsResetDelay).longValue();
+      TaskFactory taskFactoryValue = this$0.taskFactory;
       if (this$0.taskFactory == null) {
          Intrinsics.throwUninitializedPropertyAccessException("taskFactory");
-         var4 = null;
+         taskFactoryValue = null;
       }
 
-      var4.create(this$0::updateBes3Statistics).executeWithDelay(delay);
+      taskFactoryValue.create(this$0::updateBes3Statistics).executeWithDelay(delay);
       return Either.right(Unit.INSTANCE);
    }
 
@@ -214,12 +214,12 @@ public final class RideStatisticsService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[BikeGeneration.values().length];
-         var0[BikeGeneration.BES2.ordinal()] = 1;
-         var0[BikeGeneration.BES3.ordinal()] = 2;
-         var0[BikeGeneration.AMBIGUOUS.ordinal()] = 3;
-         var0[BikeGeneration.NONE.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[BikeGeneration.values().length];
+         enumSwitchMapping[BikeGeneration.BES2.ordinal()] = 1;
+         enumSwitchMapping[BikeGeneration.BES3.ordinal()] = 2;
+         enumSwitchMapping[BikeGeneration.AMBIGUOUS.ordinal()] = 3;
+         enumSwitchMapping[BikeGeneration.NONE.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

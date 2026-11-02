@@ -20,5 +20,5 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface BikeStateSubscriber {
-   void subscribe(@NotNull CoroutineScope var1);
+   void subscribe(@NotNull CoroutineScope scope);
 }

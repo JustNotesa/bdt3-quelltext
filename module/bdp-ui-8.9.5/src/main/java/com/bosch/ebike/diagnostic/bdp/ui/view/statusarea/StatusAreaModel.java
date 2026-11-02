@@ -200,10 +200,10 @@ public final class StatusAreaModel extends BdModuleModel {
       public final Object invoke(
          boolean p1, @NotNull List<? extends ViewTuple<NavigationTileView, NavigationTileViewModel>> p2, @Nullable Continuation<? super Boolean> p3
       ) {
-         StatusAreaModel.startSubscriptions$1 var4 = new StatusAreaModel.startSubscriptions$1(this.this$0, p3);
-         var4.Z$0 = p1;
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         StatusAreaModel.startSubscriptions$1 continuation = new StatusAreaModel.startSubscriptions$1(this.this$0, p3);
+         continuation.Z$0 = p1;
+         continuation.L$0 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       /**

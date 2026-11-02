@@ -94,20 +94,20 @@ public final class BikeIdChangeResult {
       return new BikeIdChangeResult(oldBrcBikeId, newBrcBikeId, typeVariantBrc);
    }
 
-   public static BikeIdChangeResult copy$default(BikeIdChangeResult var0, UUID var1, UUID var2, TYPE_VARIANT var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.oldBrcBikeId;
+   public static BikeIdChangeResult copy$default(BikeIdChangeResult this$0, UUID oldBrcBikeId, UUID newBrcBikeId, TYPE_VARIANT typeVariantBrc, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         oldBrcBikeId = this$0.oldBrcBikeId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.newBrcBikeId;
+      if ((mask & 2) != 0) {
+         newBrcBikeId = this$0.newBrcBikeId;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.typeVariantBrc;
+      if ((mask & 4) != 0) {
+         typeVariantBrc = this$0.typeVariantBrc;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(oldBrcBikeId, newBrcBikeId, typeVariantBrc);
    }
 
    @NotNull
@@ -127,12 +127,12 @@ public final class BikeIdChangeResult {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeIdChangeResult var2)) {
+      } else if (!(other instanceof BikeIdChangeResult otherBikeIdChangeResult)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oldBrcBikeId, var2.oldBrcBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oldBrcBikeId, otherBikeIdChangeResult.oldBrcBikeId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.newBrcBikeId, var2.newBrcBikeId) ? false : this.typeVariantBrc == var2.typeVariantBrc;
+         return !Intrinsics.areEqual(this.newBrcBikeId, otherBikeIdChangeResult.newBrcBikeId) ? false : this.typeVariantBrc == otherBikeIdChangeResult.typeVariantBrc;
       }
    }
 }

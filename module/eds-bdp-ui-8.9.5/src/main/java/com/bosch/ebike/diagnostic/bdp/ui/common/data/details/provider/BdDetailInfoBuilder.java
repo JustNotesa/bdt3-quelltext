@@ -247,20 +247,20 @@ public final class BdDetailInfoBuilder<T, S> {
 
    @NotNull
    public final BdDetailInfo<T, S> build() {
-      StringBinding var10002 = this.label;
-      DataPoint var10003 = this.dataPoint;
-      Function1 var10004 = this.converter;
-      UnitHint var10005 = this.unitHint;
-      String var10006 = this.id;
-      BdDetailsIdSuffix var10007 = this.idSuffix;
+      StringBinding labelValue = this.label;
+      DataPoint dataPointValue = this.dataPoint;
+      Function1 converterValue = this.converter;
+      UnitHint unitHintValue = this.unitHint;
+      String idValue = this.id;
+      BdDetailsIdSuffix idSuffixValue = this.idSuffix;
       Intrinsics.checkNotNullExpressionValue(this.idSuffix, "idSuffix");
       return new BdDetailInfo<>(
-         var10002,
-         var10003,
-         var10004,
-         var10005,
-         var10006,
-         var10007,
+         labelValue,
+         dataPointValue,
+         converterValue,
+         unitHintValue,
+         idValue,
+         idSuffixValue,
          this.globalStateFilter,
          this.tooltip,
          this.tooltipVisibility,
@@ -333,9 +333,9 @@ public final class BdDetailInfoBuilder<T, S> {
       }
 
       private final String getId(DataPoint<?> $this$getId) {
-         String var10000 = $this$getId.getBaseAddress().getPath();
-         Intrinsics.checkNotNullExpressionValue(var10000, "baseAddress.path");
-         return KotlinBruecke.StringsKt_replace$default(var10000, "/", "", false, 4, null);
+         String baseAddressPath = $this$getId.getBaseAddress().getPath();
+         Intrinsics.checkNotNullExpressionValue(baseAddressPath, "baseAddress.path");
+         return KotlinBruecke.StringsKt_replace$default(baseAddressPath, "/", "", false, 4, null);
       }
 
       @JvmStatic
@@ -349,23 +349,23 @@ public final class BdDetailInfoBuilder<T, S> {
       @JvmStatic
       @NotNull
       public final <T> BdDetailInfoBuilder<T, T> create(@NotNull StringBinding label, @Nullable DataPoint<T> dataPoint) {
-         BdDetailInfoBuilder var10000;
-         String var10003;
+         BdDetailInfoBuilder builder;
+         String id;
          label11: {
             Intrinsics.checkNotNullParameter(label, "label");
 
             if (dataPoint != null) {
-               var10003 = this.getId(dataPoint);
-               if (var10003 != null) {
+               id = this.getId(dataPoint);
+               if (id != null) {
                   break label11;
                }
             }
 
-            var10003 = "";
+            id = "";
          }
 
-         var10000 = new BdDetailInfoBuilder(label, var10003, dataPoint, create$1.INSTANCE, null);
-         return var10000;
+         builder = new BdDetailInfoBuilder(label, id, dataPoint, create$1.INSTANCE, null);
+         return builder;
       }
 
       @JvmStatic

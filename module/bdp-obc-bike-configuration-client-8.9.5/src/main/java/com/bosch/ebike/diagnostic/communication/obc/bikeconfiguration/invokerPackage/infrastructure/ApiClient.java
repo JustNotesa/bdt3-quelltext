@@ -136,12 +136,12 @@ public class ApiClient {
    protected final String guessContentTypeFromFile(@NotNull File file) {
       Intrinsics.checkNotNullParameter(file, "file");
       String contentType = URLConnection.guessContentTypeFromName(file.getName());
-      String var10000 = contentType;
+      String guessedContentType = contentType;
       if (contentType == null) {
-         var10000 = "application/octet-stream";
+         guessedContentType = "application/octet-stream";
       }
 
-      return var10000;
+      return guessedContentType;
    }
 
    protected final <T> RequestBody requestBody(T content, String mediaType) {
@@ -149,12 +149,12 @@ public class ApiClient {
       return this.requestBodyImpl(content, mediaType, null, true);
    }
 
-   public static RequestBody requestBody$default(ApiClient $this, Object content, String mediaType, int var3, Object var4) {
-      if (var4 != null) {
+   public static RequestBody requestBody$default(ApiClient $this, Object content, String mediaType, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: requestBody");
       }
 
-      if ((var3 & 2) != 0) {
+      if ((mask & 2) != 0) {
          mediaType = "application/json";
       }
 
@@ -230,12 +230,12 @@ public class ApiClient {
       }
    }
 
-   public static Object responseBody$default(ApiClient $this, ResponseBody body, String mediaType, int var3, Object var4) {
-      if (var4 != null) {
+   public static Object responseBody$default(ApiClient $this, ResponseBody body, String mediaType, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: responseBody");
       }
 
-      if ((var3 & 2) != 0) {
+      if ((mask & 2) != 0) {
          mediaType = "application/json";
       }
 
@@ -296,32 +296,32 @@ public class ApiClient {
 
    protected final <T> void updateAuthParams(@NotNull RequestConfig<T> requestConfig) {
       Intrinsics.checkNotNullParameter(requestConfig, "requestConfig");
-      CharSequence var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      CharSequence authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
@@ -359,12 +359,12 @@ public class ApiClient {
    private <I, T> ApiInfrastructureResponse<T> requestImpl(
       RequestConfig<I> requestConfig, KType requestBodyType, KType responseType, Class<?> responseClass, boolean reified
    ) throws IOException {
-      HttpUrl var10000 = HttpUrl.Companion.parse(this.getBaseUrl());
-      if (var10000 == null) {
+      HttpUrl parsedBaseUrl = HttpUrl.Companion.parse(this.getBaseUrl());
+      if (parsedBaseUrl == null) {
          throw new IllegalStateException("baseUrl is invalid.");
       }
 
-      HttpUrl httpUrl = var10000;
+      HttpUrl httpUrl = parsedBaseUrl;
       this.updateAuthParams(requestConfig);
       okhttp3.HttpUrl.Builder urlBuilder = httpUrl.newBuilder().addPathSegments(StringsKt.trimStart(requestConfig.getPath(), new char[]{'/'}));
 
@@ -375,43 +375,43 @@ public class ApiClient {
       }
 
       HttpUrl url = urlBuilder.build();
-      CharSequence var8 = requestConfig.getHeaders().get("Content-Type");
-      if (var8 == null || var8.length() == 0) {
+      CharSequence contentTypeHeader = requestConfig.getHeaders().get("Content-Type");
+      if (contentTypeHeader == null || contentTypeHeader.length() == 0) {
          requestConfig.getHeaders().put("Content-Type", "application/json");
       }
 
-      CharSequence var9 = requestConfig.getHeaders().get("Accept");
-      if (var9 == null || var9.length() == 0) {
+      CharSequence acceptHeader = requestConfig.getHeaders().get("Accept");
+      if (acceptHeader == null || acceptHeader.length() == 0) {
          requestConfig.getHeaders().put("Accept", "application/json");
       }
 
       Map<String, String> headers = requestConfig.getHeaders();
-      String var11 = headers.get("Content-Type");
-      if (var11 == null) {
-         var11 = "";
+      String contentTypeValue = headers.get("Content-Type");
+      if (contentTypeValue == null) {
+         contentTypeValue = "";
       }
 
-      if (Intrinsics.areEqual(var11, "")) {
+      if (Intrinsics.areEqual(contentTypeValue, "")) {
          throw new IllegalStateException("Missing Content-Type header. This is required.");
       }
 
-      String var12 = headers.get("Accept");
-      if (var12 == null) {
-         var12 = "";
+      String acceptValue = headers.get("Accept");
+      if (acceptValue == null) {
+         acceptValue = "";
       }
 
-      if (Intrinsics.areEqual(var12, "")) {
+      if (Intrinsics.areEqual(acceptValue, "")) {
          throw new IllegalStateException("Missing Accept header. This is required.");
       }
 
-      Object var13 = headers.get("Content-Type");
-      Intrinsics.checkNotNull(var13, "null cannot be cast to non-null type kotlin.String");
-      String var14 = KotlinBruecke.StringsKt_substringBefore$default((String)var13, ";", null, 2, null);
-      Locale var15 = Locale.getDefault();
-      Intrinsics.checkNotNullExpressionValue(var15, "getDefault()");
-      String var16 = var14.toLowerCase(var15);
-      Intrinsics.checkNotNullExpressionValue(var16, "this as java.lang.String).toLowerCase(locale)");
-      String contentType = var16;
+      Object contentTypeRaw = headers.get("Content-Type");
+      Intrinsics.checkNotNull(contentTypeRaw, "null cannot be cast to non-null type kotlin.String");
+      String contentTypeBase = KotlinBruecke.StringsKt_substringBefore$default((String)contentTypeRaw, ";", null, 2, null);
+      Locale defaultLocale = Locale.getDefault();
+      Intrinsics.checkNotNullExpressionValue(defaultLocale, "getDefault()");
+      String contentTypeLowerCase = contentTypeBase.toLowerCase(defaultLocale);
+      Intrinsics.checkNotNullExpressionValue(contentTypeLowerCase, "this as java.lang.String).toLowerCase(locale)");
+      String contentType = contentTypeLowerCase;
       okhttp3.Request.Builder requestBuilder;
       switch (ApiClient.WhenMappings.$EnumSwitchMapping$0[requestConfig.getMethod().ordinal()]) {
          case 1:
@@ -450,13 +450,13 @@ public class ApiClient {
       Request request = requestBuilder.build();
       okhttp3.Response response = Companion.getClient().newCall(request).execute();
       String accept;
-      String var20 = KotlinBruecke.Response_header$default(response, "Content-Type", null, 2, null);
-      if (var20 != null) {
-         String var21 = KotlinBruecke.StringsKt_substringBefore$default(var20, ";", null, 2, null);
-         if (var21 != null) {
-            Locale var22 = Locale.getDefault();
-            Intrinsics.checkNotNullExpressionValue(var22, "getDefault()");
-            accept = var21.toLowerCase(var22);
+      String responseContentType = KotlinBruecke.Response_header$default(response, "Content-Type", null, 2, null);
+      if (responseContentType != null) {
+         String responseContentTypeBase = KotlinBruecke.StringsKt_substringBefore$default(responseContentType, ";", null, 2, null);
+         if (responseContentTypeBase != null) {
+            Locale responseLocale = Locale.getDefault();
+            Intrinsics.checkNotNullExpressionValue(responseLocale, "getDefault()");
+            accept = responseContentTypeBase.toLowerCase(responseLocale);
             Intrinsics.checkNotNullExpressionValue(accept, "this as java.lang.String).toLowerCase(locale)");
          } else {
             accept = null;
@@ -473,11 +473,11 @@ public class ApiClient {
       } else if (response.isSuccessful()) {
          result = new Success(this.responseBodyImpl(response.body(), accept, responseType, responseClass, reified), response.code(), response.headers().toMultimap());
       } else if (ResponseExtensionsKt.isClientError(response)) {
-         ResponseBody var23 = response.body();
-         result = new ClientError(response.message(), var23 != null ? var23.string() : null, response.code(), response.headers().toMultimap());
+         ResponseBody clientErrorBody = response.body();
+         result = new ClientError(response.message(), clientErrorBody != null ? clientErrorBody.string() : null, response.code(), response.headers().toMultimap());
       } else {
-         ResponseBody var24 = response.body();
-         result = new ServerError(response.message(), var24 != null ? var24.string() : null, response.code(), response.headers().toMultimap());
+         ResponseBody serverErrorBody = response.body();
+         result = new ServerError(response.message(), serverErrorBody != null ? serverErrorBody.string() : null, response.code(), response.headers().toMultimap());
       }
 
       return (ApiInfrastructureResponse<T>)result;
@@ -485,38 +485,38 @@ public class ApiClient {
 
    @NotNull
    protected final String parameterToString(@Nullable Object value) {
-      Object var2 = value;
-      String var10000;
-      if (var2 == null) {
-         var10000 = "";
-      } else if (var2 instanceof Object[]) {
-         var10000 = ApiAbstractionsKt.toMultiValue$default((Object[])value, "csv", null, 4, null).toString();
-      } else if (var2 instanceof Iterable) {
-         var10000 = ApiAbstractionsKt.toMultiValue$default((Iterable)value, "csv", null, 4, null).toString();
+      Object valueOrNull = value;
+      String stringValue;
+      if (valueOrNull == null) {
+         stringValue = "";
+      } else if (valueOrNull instanceof Object[]) {
+         stringValue = ApiAbstractionsKt.toMultiValue$default((Object[])value, "csv", null, 4, null).toString();
+      } else if (valueOrNull instanceof Iterable) {
+         stringValue = ApiAbstractionsKt.toMultiValue$default((Iterable)value, "csv", null, 4, null).toString();
       } else if ((
-            (((var2 instanceof OffsetDateTime ? true : var2 instanceof OffsetTime) ? true : var2 instanceof LocalDateTime) ? true : var2 instanceof LocalDate)
+            (((valueOrNull instanceof OffsetDateTime ? true : valueOrNull instanceof OffsetTime) ? true : valueOrNull instanceof LocalDateTime) ? true : valueOrNull instanceof LocalDate)
                ? true
-               : var2 instanceof LocalTime
+               : valueOrNull instanceof LocalTime
          )
          ? true
-         : var2 instanceof Date) {
-         var10000 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
-         Intrinsics.checkNotNullExpressionValue(var10000, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
-         var10000 = KotlinBruecke.StringsKt_replace$default(var10000, "\"", "", false, 4, null);
+         : valueOrNull instanceof Date) {
+         stringValue = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
+         Intrinsics.checkNotNullExpressionValue(stringValue, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
+         stringValue = KotlinBruecke.StringsKt_replace$default(stringValue, "\"", "", false, 4, null);
       } else {
-         var10000 = value.toString();
+         stringValue = value.toString();
       }
 
-      return var10000;
+      return stringValue;
    }
 
    protected final <T> String parseDateToQueryString(T value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      Moshi var10000 = Serializer.getMoshi();
+      Moshi moshi = Serializer.getMoshi();
       Intrinsics.reifiedOperationMarker(6, "T");
-      String var3 = _MoshiKotlinExtensionsKt.<Object>adapter(var10000, null).toJson(value);
-      Intrinsics.checkNotNullExpressionValue(var3, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
-      return KotlinBruecke.StringsKt_replace$default(var3, "\"", "", false, 4, null);
+      String json = _MoshiKotlinExtensionsKt.<Object>adapter(moshi, null).toJson(value);
+      Intrinsics.checkNotNullExpressionValue(json, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
+      return KotlinBruecke.StringsKt_replace$default(json, "\"", "", false, 4, null);
    }
 
    @NotNull
@@ -675,8 +675,8 @@ public class ApiClient {
 
       @NotNull
       public final OkHttpClient getClient() {
-         Lazy var1 = ApiClient.access$getClient$delegate$cp();
-         return (OkHttpClient)var1.getValue();
+         Lazy clientDelegate = ApiClient.access$getClient$delegate$cp();
+         return (OkHttpClient)clientDelegate.getValue();
       }
 
       /** @deprecated */
@@ -725,15 +725,15 @@ public class ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[RequestMethod.values().length];
-         var0[RequestMethod.DELETE.ordinal()] = 1;
-         var0[RequestMethod.GET.ordinal()] = 2;
-         var0[RequestMethod.HEAD.ordinal()] = 3;
-         var0[RequestMethod.PATCH.ordinal()] = 4;
-         var0[RequestMethod.PUT.ordinal()] = 5;
-         var0[RequestMethod.POST.ordinal()] = 6;
-         var0[RequestMethod.OPTIONS.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[RequestMethod.values().length];
+         mapping[RequestMethod.DELETE.ordinal()] = 1;
+         mapping[RequestMethod.GET.ordinal()] = 2;
+         mapping[RequestMethod.HEAD.ordinal()] = 3;
+         mapping[RequestMethod.PATCH.ordinal()] = 4;
+         mapping[RequestMethod.PUT.ordinal()] = 5;
+         mapping[RequestMethod.POST.ordinal()] = 6;
+         mapping[RequestMethod.OPTIONS.ordinal()] = 7;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

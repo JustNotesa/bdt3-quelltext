@@ -58,11 +58,11 @@ public final class ExternalFileResponse {
       this.response = response;
    }
 
-   public ExternalFileResponse(Boolean var1, Object var2, ExternalFile var3, int var4, DefaultConstructorMarker var5) {
+   public ExternalFileResponse(Boolean success, Object input, ExternalFile response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (ExternalFile)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (ExternalFile)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -103,20 +103,20 @@ public final class ExternalFileResponse {
       return new ExternalFileResponse(success, input, response);
    }
 
-   public static ExternalFileResponse copy$default(ExternalFileResponse var0, Boolean var1, Object var2, ExternalFile var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+   public static ExternalFileResponse copy$default(ExternalFileResponse self, Boolean success, Object input, ExternalFile response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -136,12 +136,12 @@ public final class ExternalFileResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExternalFileResponse var2)) {
+      } else if (!(other instanceof ExternalFileResponse otherExternalFileResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherExternalFileResponse.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherExternalFileResponse.input) ? false : Intrinsics.areEqual(this.response, otherExternalFileResponse.response);
       }
    }
 

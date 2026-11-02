@@ -67,13 +67,13 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(SecurityModuleService delegate) {
-      AddressBook var10001 = SecurityModule.INSTANCE;
-      SecurityModule.DataPoints[] var2 = new SecurityModule.DataPoints[]{
+      AddressBook addressBook = SecurityModule.INSTANCE;
+      SecurityModule.DataPoints[] dataPoints = new SecurityModule.DataPoints[]{
          SecurityModule.DataPoints.IsSoftwareSecurityModule.INSTANCE,
          SecurityModule.DataPoints.SerialNumber.INSTANCE,
          SecurityModule.DataPoints.ExpirationDate.INSTANCE
       };
-      return (T)((List)(CollectionsKt.listOf(var2)));
+      return (T)((List)(CollectionsKt.listOf(dataPoints)));
    }
 
    @NotNull
@@ -100,9 +100,9 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(SecurityModuleParticipant.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(SecurityModuleParticipant::class.java)");
-      LOGGER = var10000;
+      Logger loggerRaw = LoggerFactory.getLogger(SecurityModuleParticipant.class);
+      Intrinsics.checkNotNullExpressionValue(loggerRaw, "getLogger(SecurityModuleParticipant::class.java)");
+      LOGGER = loggerRaw;
    }
 
    @Metadata(
@@ -172,9 +172,9 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleParticipant.doInit$1$1 var3 = new SecurityModuleParticipant.doInit$1$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation)var3;
+         SecurityModuleParticipant.doInit$1$1 continuation = new SecurityModuleParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -234,9 +234,9 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleParticipant.doInit$1$2 var3 = new SecurityModuleParticipant.doInit$1$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleParticipant.doInit$1$2 continuation = new SecurityModuleParticipant.doInit$1$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -289,9 +289,9 @@ public final class SecurityModuleParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleParticipant.doInit$1$3 var3 = new SecurityModuleParticipant.doInit$1$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleParticipant.doInit$1$3 continuation = new SecurityModuleParticipant.doInit$1$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

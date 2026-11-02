@@ -54,9 +54,9 @@ public abstract class DiagnosableTestFactory {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(DiagnosableTestFactory.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(DiagnosableTestFactory::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(DiagnosableTestFactory.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(DiagnosableTestFactory::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

@@ -153,10 +153,10 @@ public final class BikeStateImplWritableSubscribable<K, T> extends BikeStateImpl
       // REKONSTRUIERT: typisiertes invoke(K)V und Bridge invoke(Object)Object haben in Java dieselbe Signatur;
       // zusammengelegt (Bytecode: invoke(Object) ruft invoke(K) und liefert Unit.INSTANCE)
       public final Object invoke(Object it) {
-         BikeStateImplWritableSubscribable var10000 = this.this$0;
-         Either var10001 = Either.right(it);
-         Intrinsics.checkNotNullExpressionValue(var10001, "right<ErrorResult, _>(it)");
-         var10000.updateCacheFromBike(var10001, "reading (from subscribe)");
+         BikeStateImplWritableSubscribable writableSubscribable = this.this$0;
+         Either rightValue = Either.right(it);
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right<ErrorResult, _>(it)");
+         writableSubscribable.updateCacheFromBike(rightValue, "reading (from subscribe)");
          return Unit.INSTANCE;
       }
    }

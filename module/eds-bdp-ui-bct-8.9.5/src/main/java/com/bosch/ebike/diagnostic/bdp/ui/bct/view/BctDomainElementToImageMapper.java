@@ -41,11 +41,11 @@ public final class BctDomainElementToImageMapper implements Function1<BctDomainE
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 3;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -60,9 +60,9 @@ public final class BctDomainElementToImageMapper implements Function1<BctDomainE
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
       Intrinsics.checkNotNullParameter(bctProperties, "bctProperties");
       this.bctProperties = bctProperties;
-      ImageProperties var10001 = propertiesFactory.createImageProperties(ProductImages.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026roductImages::class.java)");
-      this.productImages = (ProductImages)var10001;
+      ImageProperties imageProperties = propertiesFactory.createImageProperties(ProductImages.class);
+      Intrinsics.checkNotNullExpressionValue(imageProperties, "propertiesFactory.create\u2026roductImages::class.java)");
+      this.productImages = (ProductImages)imageProperties;
    }
 
    @Nullable

@@ -395,6 +395,6 @@ public class SpringStateMachine implements StateMachineListener<States, Events> 
    }
 
    public interface StateChangeListener {
-      void stateChanged(States var1);
+      void stateChanged(States state);
    }
 }

@@ -44,8 +44,8 @@ public final class BoschBleDevice extends BleDevice {
 
    @NotNull
    public BoschBleDevice.BoschBleDeviceDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (BoschBleDevice.BoschBleDeviceDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (BoschBleDevice.BoschBleDeviceDataPoints)dataPointsDelegate.getValue();
    }
 
    @Metadata(

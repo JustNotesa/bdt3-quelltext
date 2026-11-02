@@ -57,55 +57,55 @@ public final class HardwareDetailFormatterListNew {
    @NotNull
    public final <T> BdDetailInfoNew<T, ?> getDetailInfo(@NotNull HardwareDetail<T> detail) {
       Intrinsics.checkNotNullParameter(detail, "detail");
-      HardwareDetailId var3 = detail.getDetail();
-      BdDetailInfoNew var29;
-      if (var3 instanceof HardwareSoftwareVersion) {
-         BdDetailInfoListNew var10000 = this.oldList;
+      HardwareDetailId detailId = detail.getDetail();
+      BdDetailInfoNew detailInfo;
+      if (detailId instanceof HardwareSoftwareVersion) {
+         BdDetailInfoListNew hardwareSoftwareVersionList = this.oldList;
          Object it$iv = detail.getValue();
-         BdDetailInfoNew it$ivx = var10000.getHardwareSoftwareVersion(it$iv instanceof Semver ? (Semver)it$iv : null);
-         var29 = it$ivx;
-      } else if (var3 instanceof HardwareVersion) {
-         BdDetailInfoListNew var30 = this.oldList;
-         Object var8 = detail.getValue();
-         BdDetailInfoNew it$iv = var30.getHardwareVersion(var8 instanceof Semver ? (Semver)var8 : null);
-         var29 = it$iv;
-      } else if (var3 instanceof PartNumber) {
-         BdDetailInfoListNew var31 = this.oldList;
-         Object var10 = detail.getValue();
-         BdDetailInfoNew it$iv = var31.getPartNumber(var10 instanceof String ? (String)var10 : null);
-         var29 = it$iv;
-      } else if (var3 instanceof ProductCode) {
-         BdDetailInfoListNew var32 = this.oldList;
-         Object var12 = detail.getValue();
-         BdDetailInfoNew it$iv = var32.getProductCode(var12 instanceof String ? (String)var12 : null);
-         var29 = it$iv;
-      } else if (var3 instanceof SerialNumber) {
-         BdDetailInfoListNew var33 = this.oldList;
-         Object var14 = detail.getValue();
-         BdDetailInfoNew it$iv = var33.getSerialNumber(var14 instanceof String ? (String)var14 : null);
-         var29 = it$iv;
-      } else if (var3 instanceof SoftwareVersion) {
-         BdDetailInfoListNew var34 = this.oldList;
-         Object var16 = detail.getValue();
-         BdDetailInfoNew it$iv = var34.getSoftwareVersion(var16 instanceof Semver ? (Semver)var16 : null);
-         var29 = it$iv;
-      } else if (var3 instanceof BootloaderSoftwareVersion) {
-         BdDetailInfoListNew var35 = this.oldList;
-         Object var18 = detail.getValue();
-         BdDetailInfoNew it$iv = var35.getBootloaderSoftwareVersion(var18 instanceof Semver ? (Semver)var18 : null);
-         var29 = it$iv;
+         BdDetailInfoNew it$ivx = hardwareSoftwareVersionList.getHardwareSoftwareVersion(it$iv instanceof Semver ? (Semver)it$iv : null);
+         detailInfo = it$ivx;
+      } else if (detailId instanceof HardwareVersion) {
+         BdDetailInfoListNew hardwareVersionList = this.oldList;
+         Object hardwareVersionValue = detail.getValue();
+         BdDetailInfoNew it$iv = hardwareVersionList.getHardwareVersion(hardwareVersionValue instanceof Semver ? (Semver)hardwareVersionValue : null);
+         detailInfo = it$iv;
+      } else if (detailId instanceof PartNumber) {
+         BdDetailInfoListNew partNumberList = this.oldList;
+         Object partNumberValue = detail.getValue();
+         BdDetailInfoNew it$iv = partNumberList.getPartNumber(partNumberValue instanceof String ? (String)partNumberValue : null);
+         detailInfo = it$iv;
+      } else if (detailId instanceof ProductCode) {
+         BdDetailInfoListNew productCodeList = this.oldList;
+         Object productCodeValue = detail.getValue();
+         BdDetailInfoNew it$iv = productCodeList.getProductCode(productCodeValue instanceof String ? (String)productCodeValue : null);
+         detailInfo = it$iv;
+      } else if (detailId instanceof SerialNumber) {
+         BdDetailInfoListNew serialNumberList = this.oldList;
+         Object serialNumberValue = detail.getValue();
+         BdDetailInfoNew it$iv = serialNumberList.getSerialNumber(serialNumberValue instanceof String ? (String)serialNumberValue : null);
+         detailInfo = it$iv;
+      } else if (detailId instanceof SoftwareVersion) {
+         BdDetailInfoListNew softwareVersionList = this.oldList;
+         Object softwareVersionValue = detail.getValue();
+         BdDetailInfoNew it$iv = softwareVersionList.getSoftwareVersion(softwareVersionValue instanceof Semver ? (Semver)softwareVersionValue : null);
+         detailInfo = it$iv;
+      } else if (detailId instanceof BootloaderSoftwareVersion) {
+         BdDetailInfoListNew bootloaderSoftwareVersionList = this.oldList;
+         Object bootloaderSoftwareVersionValue = detail.getValue();
+         BdDetailInfoNew it$iv = bootloaderSoftwareVersionList.getBootloaderSoftwareVersion(bootloaderSoftwareVersionValue instanceof Semver ? (Semver)bootloaderSoftwareVersionValue : null);
+         detailInfo = it$iv;
       } else {
-         if (!(var3 instanceof ManufacturingDate)) {
+         if (!(detailId instanceof ManufacturingDate)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         BdDetailInfoListNew var36 = this.oldList;
-         Object var20 = detail.getValue();
-         BdDetailInfoNew it$iv = var36.getManufacturingDate(var20 instanceof String ? (String)var20 : null);
-         var29 = it$iv;
+         BdDetailInfoListNew manufacturingDateList = this.oldList;
+         Object manufacturingDateValue = detail.getValue();
+         BdDetailInfoNew it$iv = manufacturingDateList.getManufacturingDate(manufacturingDateValue instanceof String ? (String)manufacturingDateValue : null);
+         detailInfo = it$iv;
       }
 
-      BdDetailInfoNew result = var29;
+      BdDetailInfoNew result = detailInfo;
       Intrinsics.checkNotNull(
          result,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.ui.data.details.provider.BdDetailInfoNew<T of com.bosch.ebike.diagnostic.bdp.ui.view.common.details.formatter.HardwareDetailFormatterListNew.getDetailInfo, *>"

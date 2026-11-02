@@ -30,17 +30,17 @@ public final class OffsetDateTimeAdapter {
    @NotNull
    public final String toJson(@NotNull OffsetDateTime value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      String var10000 = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(value);
-      Intrinsics.checkNotNullExpressionValue(var10000, "ISO_OFFSET_DATE_TIME.format(value)");
-      return var10000;
+      String formattedDateTime = DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(value);
+      Intrinsics.checkNotNullExpressionValue(formattedDateTime, "ISO_OFFSET_DATE_TIME.format(value)");
+      return formattedDateTime;
    }
 
    @FromJson
    @NotNull
    public final OffsetDateTime fromJson(@NotNull String value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      OffsetDateTime var10000 = OffsetDateTime.parse(value, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
-      Intrinsics.checkNotNullExpressionValue(var10000, "parse(value, DateTimeFor\u2026ter.ISO_OFFSET_DATE_TIME)");
-      return var10000;
+      OffsetDateTime parsedDateTime = OffsetDateTime.parse(value, DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+      Intrinsics.checkNotNullExpressionValue(parsedDateTime, "parse(value, DateTimeFor\u2026ter.ISO_OFFSET_DATE_TIME)");
+      return parsedDateTime;
    }
 }

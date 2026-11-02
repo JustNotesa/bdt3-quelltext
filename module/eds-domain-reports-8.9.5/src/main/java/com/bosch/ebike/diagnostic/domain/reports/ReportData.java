@@ -217,51 +217,53 @@ public final class ReportData {
    }
 
    public static ReportData copy$default(
-      ReportData var0,
-      List var1,
-      List var2,
-      Set var3,
-      GeneralStatisticsData var4,
-      RideStatisticsData var5,
-      List var6,
-      AssistModeConfiguration var7,
-      List var8,
-      int var9,
-      Object var10
+      ReportData this$0,
+      List systemDataList,
+      List componentDataList,
+      Set assistModes,
+      GeneralStatisticsData generalStatistics,
+      RideStatisticsData rideStatistics,
+      List assistModeChart,
+      AssistModeConfiguration assistModeConfiguration,
+      List dependencyList,
+      int mask,
+      Object marker
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = var0.systemDataList;
+      if ((mask & 1) != 0) {
+         systemDataList = this$0.systemDataList;
       }
 
-      if ((var9 & 2) != 0) {
-         var2 = var0.componentDataList;
+      if ((mask & 2) != 0) {
+         componentDataList = this$0.componentDataList;
       }
 
-      if ((var9 & 4) != 0) {
-         var3 = var0.assistModes;
+      if ((mask & 4) != 0) {
+         assistModes = this$0.assistModes;
       }
 
-      if ((var9 & 8) != 0) {
-         var4 = var0.generalStatistics;
+      if ((mask & 8) != 0) {
+         generalStatistics = this$0.generalStatistics;
       }
 
-      if ((var9 & 16) != 0) {
-         var5 = var0.rideStatistics;
+      if ((mask & 16) != 0) {
+         rideStatistics = this$0.rideStatistics;
       }
 
-      if ((var9 & 32) != 0) {
-         var6 = var0.assistModeChart;
+      if ((mask & 32) != 0) {
+         assistModeChart = this$0.assistModeChart;
       }
 
-      if ((var9 & 64) != 0) {
-         var7 = var0.assistModeConfiguration;
+      if ((mask & 64) != 0) {
+         assistModeConfiguration = this$0.assistModeConfiguration;
       }
 
-      if ((var9 & 128) != 0) {
-         var8 = var0.dependencyList;
+      if ((mask & 128) != 0) {
+         dependencyList = this$0.dependencyList;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+      return this$0.copy(
+         systemDataList, componentDataList, assistModes, generalStatistics, rideStatistics, assistModeChart, assistModeConfiguration, dependencyList
+      );
    }
 
    @NotNull
@@ -302,24 +304,24 @@ public final class ReportData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReportData var2)) {
+      } else if (!(other instanceof ReportData otherReportData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemDataList, var2.systemDataList)) {
+      } else if (!Intrinsics.areEqual(this.systemDataList, otherReportData.systemDataList)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.componentDataList, var2.componentDataList)) {
+      } else if (!Intrinsics.areEqual(this.componentDataList, otherReportData.componentDataList)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assistModes, var2.assistModes)) {
+      } else if (!Intrinsics.areEqual(this.assistModes, otherReportData.assistModes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.generalStatistics, var2.generalStatistics)) {
+      } else if (!Intrinsics.areEqual(this.generalStatistics, otherReportData.generalStatistics)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.rideStatistics, var2.rideStatistics)) {
+      } else if (!Intrinsics.areEqual(this.rideStatistics, otherReportData.rideStatistics)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assistModeChart, var2.assistModeChart)) {
+      } else if (!Intrinsics.areEqual(this.assistModeChart, otherReportData.assistModeChart)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.assistModeConfiguration, var2.assistModeConfiguration)
+         return !Intrinsics.areEqual(this.assistModeConfiguration, otherReportData.assistModeConfiguration)
             ? false
-            : Intrinsics.areEqual(this.dependencyList, var2.dependencyList);
+            : Intrinsics.areEqual(this.dependencyList, otherReportData.dependencyList);
       }
    }
 }

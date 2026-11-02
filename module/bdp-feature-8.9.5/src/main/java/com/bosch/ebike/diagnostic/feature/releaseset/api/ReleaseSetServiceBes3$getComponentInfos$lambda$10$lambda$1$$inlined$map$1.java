@@ -32,20 +32,20 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$i
    final Flow $this_unsafeTransform$inlined;
    final Component $c$inlined;
 
-   public ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$inlined$map$1(Flow var1, Component var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$c$inlined = var2;
+   public ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$inlined$map$1(Flow flow, Component component) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.$c$inlined = component;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(
             new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$1$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.$c$inlined),
             $completion
          );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

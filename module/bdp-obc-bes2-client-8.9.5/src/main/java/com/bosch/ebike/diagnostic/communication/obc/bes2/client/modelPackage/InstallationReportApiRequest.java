@@ -90,16 +90,16 @@ public final class InstallationReportApiRequest {
    }
 
    public InstallationReportApiRequest(
-      InstallationReportApiRequest.Status var1,
-      UpdateSetJsonApiRequest var2,
-      UpdateSetJsonApiRequest var3,
-      Object var4,
-      InstallationReportApiRequest.ErrorCause var5,
-      InstallationReportApiRequestFailedCommand var6,
-      int var7,
-      DefaultConstructorMarker var8
+      InstallationReportApiRequest.Status status,
+      UpdateSetJsonApiRequest bikeProfileBeforeUpdate,
+      UpdateSetJsonApiRequest bikeProfileAfterUpdate,
+      Object statusFromClient,
+      InstallationReportApiRequest.ErrorCause errorCause,
+      InstallationReportApiRequestFailedCommand failedCommand,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var7 & 4) != 0 ? null : var3), ((var7 & 8) != 0 ? null : var4), ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? null : var6));
+      this(status, bikeProfileBeforeUpdate, ((mask & 4) != 0 ? null : bikeProfileAfterUpdate), ((mask & 8) != 0 ? null : statusFromClient), ((mask & 16) != 0 ? null : errorCause), ((mask & 32) != 0 ? null : failedCommand));
    }
 
    @NotNull
@@ -177,41 +177,41 @@ public final class InstallationReportApiRequest {
    }
 
    public static InstallationReportApiRequest copy$default(
-      InstallationReportApiRequest var0,
-      InstallationReportApiRequest.Status var1,
-      UpdateSetJsonApiRequest var2,
-      UpdateSetJsonApiRequest var3,
-      Object var4,
-      InstallationReportApiRequest.ErrorCause var5,
-      InstallationReportApiRequestFailedCommand var6,
-      int var7,
-      Object var8
+      InstallationReportApiRequest self,
+      InstallationReportApiRequest.Status status,
+      UpdateSetJsonApiRequest bikeProfileBeforeUpdate,
+      UpdateSetJsonApiRequest bikeProfileAfterUpdate,
+      Object statusFromClient,
+      InstallationReportApiRequest.ErrorCause errorCause,
+      InstallationReportApiRequestFailedCommand failedCommand,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.status;
+      if ((mask & 1) != 0) {
+         status = self.status;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.bikeProfileBeforeUpdate;
+      if ((mask & 2) != 0) {
+         bikeProfileBeforeUpdate = self.bikeProfileBeforeUpdate;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.bikeProfileAfterUpdate;
+      if ((mask & 4) != 0) {
+         bikeProfileAfterUpdate = self.bikeProfileAfterUpdate;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.statusFromClient;
+      if ((mask & 8) != 0) {
+         statusFromClient = self.statusFromClient;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.errorCause;
+      if ((mask & 16) != 0) {
+         errorCause = self.errorCause;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.failedCommand;
+      if ((mask & 32) != 0) {
+         failedCommand = self.failedCommand;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return self.copy(status, bikeProfileBeforeUpdate, bikeProfileAfterUpdate, statusFromClient, errorCause, failedCommand);
    }
 
    @NotNull
@@ -249,17 +249,17 @@ public final class InstallationReportApiRequest {
       } else if (!(other instanceof InstallationReportApiRequest)) {
          return false;
       } else {
-         InstallationReportApiRequest var2 = (InstallationReportApiRequest)other;
-         if (this.status != var2.status) {
+         InstallationReportApiRequest otherModel = (InstallationReportApiRequest)other;
+         if (this.status != otherModel.status) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bikeProfileBeforeUpdate, var2.bikeProfileBeforeUpdate)) {
+         } else if (!Intrinsics.areEqual(this.bikeProfileBeforeUpdate, otherModel.bikeProfileBeforeUpdate)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bikeProfileAfterUpdate, var2.bikeProfileAfterUpdate)) {
+         } else if (!Intrinsics.areEqual(this.bikeProfileAfterUpdate, otherModel.bikeProfileAfterUpdate)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.statusFromClient, var2.statusFromClient)) {
+         } else if (!Intrinsics.areEqual(this.statusFromClient, otherModel.statusFromClient)) {
             return false;
          } else {
-            return this.errorCause != var2.errorCause ? false : Intrinsics.areEqual(this.failedCommand, var2.failedCommand);
+            return this.errorCause != otherModel.errorCause ? false : Intrinsics.areEqual(this.failedCommand, otherModel.failedCommand);
          }
       }
    }

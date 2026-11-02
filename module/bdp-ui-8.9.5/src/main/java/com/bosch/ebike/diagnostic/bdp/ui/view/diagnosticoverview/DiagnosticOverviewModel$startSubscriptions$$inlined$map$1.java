@@ -33,17 +33,17 @@ public final class DiagnosticOverviewModel$startSubscriptions$$inlined$map$1 imp
    final Flow $this_unsafeTransform$inlined;
    final DiagnosticOverviewModel this$0;
 
-   public DiagnosticOverviewModel$startSubscriptions$$inlined$map$1(Flow var1, DiagnosticOverviewModel var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public DiagnosticOverviewModel$startSubscriptions$$inlined$map$1(Flow flow, DiagnosticOverviewModel this$0) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.this$0 = this$0;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new DiagnosticOverviewModel$startSubscriptions$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

@@ -53,8 +53,8 @@ public final class LockMinusConfigurationMinusRequest {
       this.components = components;
    }
 
-   public LockMinusConfigurationMinusRequest(UUID var1, List var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public LockMinusConfigurationMinusRequest(UUID bikeId, List components, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : bikeId), ((mask & 2) != 0 ? null : components));
    }
 
    @Nullable
@@ -84,16 +84,16 @@ public final class LockMinusConfigurationMinusRequest {
       return new LockMinusConfigurationMinusRequest(bikeId, components);
    }
 
-   public static LockMinusConfigurationMinusRequest copy$default(LockMinusConfigurationMinusRequest var0, UUID var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.bikeId;
+   public static LockMinusConfigurationMinusRequest copy$default(LockMinusConfigurationMinusRequest request, UUID bikeId, List components, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         bikeId = request.bikeId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.components;
+      if ((mask & 2) != 0) {
+         components = request.components;
       }
 
-      return var0.copy(var1, var2);
+      return request.copy(bikeId, components);
    }
 
    @NotNull
@@ -112,10 +112,10 @@ public final class LockMinusConfigurationMinusRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LockMinusConfigurationMinusRequest var2)) {
+      } else if (!(other instanceof LockMinusConfigurationMinusRequest otherRequest)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bikeId, var2.bikeId) ? false : Intrinsics.areEqual(this.components, var2.components);
+         return !Intrinsics.areEqual(this.bikeId, otherRequest.bikeId) ? false : Intrinsics.areEqual(this.components, otherRequest.components);
       }
    }
 

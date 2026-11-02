@@ -96,9 +96,9 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
    @Override
    public Either<ErrorResult, Unit> updateHsm(@NotNull UpdateableSecurityModule sm) {
       Intrinsics.checkNotNullParameter(sm, "sm");
-      Either var10000 = sm.getCertificateChain().andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1(this, sm, (CertChain)x$0)).andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$3(this, sm, (CertificateChainResponse)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "sm.getCertificateChain()\u2026ain(chainBytes) }\n      }");
-      return var10000;
+      Either result = sm.getCertificateChain().andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$1(this, sm, (CertChain)x$0)).andThen(x$0 -> SmUpdateServiceImpl.updateHsm$lambda$3(this, sm, (CertificateChainResponse)x$0));
+      Intrinsics.checkNotNullExpressionValue(result, "sm.getCertificateChain()\u2026ain(chainBytes) }\n      }");
+      return result;
    }
 
    private final List<Bes3Certificate> decodeChain(byte[] certificateChain) {
@@ -116,9 +116,9 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
          .map(x$0 -> SmUpdateServiceImpl.encodeObcResult$lambda$6(this, (String)x$0))
          .collect(Collectors.toCollection(SmUpdateServiceImpl::encodeObcResult$lambda$7));
       allCerts.add(this.decoder.decode(response.getCertificate()));
-      CvcEncoder var10000 = this.encoder;
+      CvcEncoder encoderValue = this.encoder;
       Intrinsics.checkNotNullExpressionValue(allCerts, "allCerts");
-      return var10000.encode(allCerts);
+      return encoderValue.encode(allCerts);
    }
 
    private final ErrorResult decodeRenewCertificateError(ErrorResult e) {
@@ -168,9 +168,9 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
       return this$0.certificateVerifier.validateCertificateChain(chain).sequence(() -> SmUpdateServiceImpl.updateHsm$lambda$3$lambda$2($sm, chainBytes));
    }
 
-   private static final int encodeObcResult$lambda$4(CertificateAuthorityResponse var0) {
-      Intrinsics.checkNotNullParameter(var0, "<name for destructuring parameter 0>");
-      String ownerId = var0.component1();
+   private static final int encodeObcResult$lambda$4(CertificateAuthorityResponse certificateAuthorityResponse) {
+      Intrinsics.checkNotNullParameter(certificateAuthorityResponse, "<name for destructuring parameter 0>");
+      String ownerId = certificateAuthorityResponse.component1();
       return ownerId.length();
    }
 
@@ -207,9 +207,9 @@ public final class SmUpdateServiceImpl extends AbstractService implements SmUpda
       @NotNull
       public final byte[] invoke(@NotNull byte[] b) {
          Intrinsics.checkNotNullParameter(b, "b");
-         Object var10000 = this.$sm.signEddsa(b).orElse(new byte[0]);
-         Intrinsics.checkNotNullExpressionValue(var10000, "sm.signEddsa(b).orElse(ByteArray(0))");
-         return (byte[])var10000;
+         Object signature = this.$sm.signEddsa(b).orElse(new byte[0]);
+         Intrinsics.checkNotNullExpressionValue(signature, "sm.signEddsa(b).orElse(ByteArray(0))");
+         return (byte[])signature;
       }
    }
 

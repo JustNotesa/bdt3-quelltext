@@ -35,6 +35,6 @@ public class ComponentUpdateViewPopup extends BdViewPopup<ComponentUpdateView, C
    }
 
    public interface Provider {
-      ComponentUpdateViewPopup get(Consumer<Boolean> var1);
+      ComponentUpdateViewPopup get(Consumer<Boolean> consumer);
    }
 }

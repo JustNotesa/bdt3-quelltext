@@ -47,6 +47,6 @@ public class ResetTestResultsPopup extends BdJavaViewPopup<BdSimplePopupView, Bd
    }
 
    public interface Provider {
-      ResetTestResultsPopup get(Consumer<Boolean> var1);
+      ResetTestResultsPopup get(Consumer<Boolean> consumer);
    }
 }

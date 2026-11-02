@@ -12,7 +12,7 @@ public abstract class AbstractComponentTestController {
    protected Bus bus;
    protected BooleanProperty isActive = new SimpleBooleanProperty();
 
-   public abstract void startTest(ActuatorTestViewModel var1);
+   public abstract void startTest(ActuatorTestViewModel viewModel);
 
    public abstract void stopTest();
 

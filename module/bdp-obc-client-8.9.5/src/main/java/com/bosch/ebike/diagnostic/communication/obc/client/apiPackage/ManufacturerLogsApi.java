@@ -80,9 +80,9 @@ public final class ManufacturerLogsApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public ManufacturerLogsApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public ManufacturerLogsApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -103,32 +103,32 @@ public final class ManufacturerLogsApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var7 = localVarError.getStatusCode();
-            String var8 = localVarError.getMessage();
-            if (var8 == null) {
-               var8 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var6 = new ClientException("Client error : " + var7 + " " + var8, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -152,11 +152,11 @@ public final class ManufacturerLogsApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/json");
-      String var6 = userAgent;
-      String $this$oemManufacturerLogsPostRequestConfig_u24lambda_u2d0 = var6;
+      String userAgentValue = userAgent;
+      String $this$oemManufacturerLogsPostRequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$oemManufacturerLogsPostRequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var9 = RequestMethod.POST;
-      return new RequestConfig<>(var9, "/oem/manufacturer-logs", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/oem/manufacturer-logs", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public ManufacturerLogsApi() {
@@ -197,10 +197,10 @@ public final class ManufacturerLogsApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = ManufacturerLogsApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = ManufacturerLogsApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -238,13 +238,13 @@ public final class ManufacturerLogsApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[ResponseType.values().length];
+         mapping[ResponseType.Success.ordinal()] = 1;
+         mapping[ResponseType.Informational.ordinal()] = 2;
+         mapping[ResponseType.Redirection.ordinal()] = 3;
+         mapping[ResponseType.ClientError.ordinal()] = 4;
+         mapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
 
       private WhenMappings() {

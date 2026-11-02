@@ -129,9 +129,9 @@ public final class ActuatorTestResult {
    }
 
    public ActuatorTestResult(
-      ActuatorTestId var1, Map var2, String var3, String var4, TYPE_VARIANT var5, DeviceIdentifier var6, int var7, DefaultConstructorMarker var8
+      ActuatorTestId actuatorTestId, Map stepResults, String note, String productName, TYPE_VARIANT typeVariant, DeviceIdentifier deviceId, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? new IdentityDeviceIdentifier() : var6));
+      this(actuatorTestId, stepResults, note, productName, ((mask & 16) != 0 ? null : typeVariant), ((mask & 32) != 0 ? new IdentityDeviceIdentifier() : deviceId));
    }
 
    @NotNull
@@ -253,10 +253,10 @@ public final class ActuatorTestResult {
       return "(" + this.actuatorTestId + ", " + this.stepResults.size() + " StepResults)";
    }
 
-   private static final void _init_$lambda$0(ActuatorTestResult this$0, ActuatorTestStepId var1, ActuatorTestStepResult var2) {
+   private static final void _init_$lambda$0(ActuatorTestResult this$0, ActuatorTestStepId stepId, ActuatorTestStepResult stepResult) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
-      Intrinsics.checkNotNullParameter(var2, "<anonymous parameter 1>");
+      Intrinsics.checkNotNullParameter(stepId, "<anonymous parameter 0>");
+      Intrinsics.checkNotNullParameter(stepResult, "<anonymous parameter 1>");
       this$0.recomputeTestResult();
    }
 

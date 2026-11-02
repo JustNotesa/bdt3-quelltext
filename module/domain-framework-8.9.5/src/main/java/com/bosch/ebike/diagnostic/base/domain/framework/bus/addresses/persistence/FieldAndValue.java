@@ -74,16 +74,16 @@ public final class FieldAndValue<T, V> {
       return new FieldAndValue<>(field, (V)value);
    }
 
-   public static FieldAndValue copy$default(FieldAndValue var0, Field var1, Object var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.field;
+   public static FieldAndValue copy$default(FieldAndValue this$0, Field field, Object value, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         field = this$0.field;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.value;
+      if ((mask & 2) != 0) {
+         value = this$0.value;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(field, value);
    }
 
    @NotNull
@@ -102,10 +102,10 @@ public final class FieldAndValue<T, V> {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof FieldAndValue var2)) {
+      } else if (!(other instanceof FieldAndValue otherFieldAndValue)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.field, var2.field) ? false : Intrinsics.areEqual(this.value, var2.value);
+         return !Intrinsics.areEqual(this.field, otherFieldAndValue.field) ? false : Intrinsics.areEqual(this.value, otherFieldAndValue.value);
       }
    }
 }

@@ -242,17 +242,17 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter(additionalDataPointTypes, "additionalDataPointTypes");
       Intrinsics.checkNotNullParameter(productCodeTypeVariantMapper, "productCodeTypeVariantMapper");
       Intrinsics.checkNotNullParameter(componentAddresses, "componentAddresses");
-      Product var10001 = baseAddress;
-      DataPoint[] var5 = new DataPoint[]{
+      Product product = baseAddress;
+      DataPoint[] baseDataPoints = new DataPoint[]{
          baseAddress.getDataPoints().getSoftwareUpdateAvailable(),
          baseAddress.getDataPoints().getBootloaderUpdateAvailable(),
          baseAddress.getDataPoints().getTypeVariant(),
          baseAddress.getDataPoints().getIssues(),
          baseAddress.getDataPoints().getIssuesReadOut()
       };
-      Object var10002 = Stream.concat(Stream.of(var5), additionalDataPointTypes.stream()).collect(Collectors.toList());
-      Intrinsics.checkNotNullExpressionValue(var10002, "concat(Stream.of(\n    ba\u2026lect(Collectors.toList())");
-      return (T)((List<? extends DataPoint<?>>)var10002);
+      Object allDataPoints = Stream.concat(Stream.of(baseDataPoints), additionalDataPointTypes.stream()).collect(Collectors.toList());
+      Intrinsics.checkNotNullExpressionValue(allDataPoints, "concat(Stream.of(\n    ba\u2026lect(Collectors.toList())");
+      return (T)((List<? extends DataPoint<?>>)allDataPoints);
    }
 
    @Override
@@ -283,9 +283,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    }
 
    private final Either<ErrorResult, Set<DataPoint<?>>> getAllDatapoints() {
-      Either var10000 = Either.right(this.mappingToBikeDataPoints.keySet());
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(mappingToBikeDataPoints.keys)");
-      return var10000;
+      Either result = Either.right(this.mappingToBikeDataPoints.keySet());
+      Intrinsics.checkNotNullExpressionValue(result, "right(mappingToBikeDataPoints.keys)");
+      return result;
    }
 
    private final Either<ErrorResult, IdentificationData> getIdentificationData() {
@@ -298,7 +298,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Semver hardwareVersion = this.readOwn(dps.getHardwareVersion());
       Semver bootloaderVersion = this.readOwn(dps.getBootloaderSoftwareVersion());
       if (serialNumber != null && productCode != null && softwareVersion != null && hardwareSoftwareVersion != null && bootloaderVersion != null) {
-         Either var11 = Either.right(
+         Either identificationData = Either.right(
             new IdentificationData(
                serialNumber,
                partNumber,
@@ -310,15 +310,15 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
                this.readOwn(dps.getConnectedState()) == EConnectedState.BOOTLOADER
             )
          );
-         Intrinsics.checkNotNullExpressionValue(var11, "right(\n      Identificat\u2026nnectedState.BOOTLOADER))");
-         return var11;
+         Intrinsics.checkNotNullExpressionValue(identificationData, "right(\n      Identificat\u2026nnectedState.BOOTLOADER))");
+         return identificationData;
       } else {
-         Logger var10000 = LOGGER;
-         Object[] var9 = new Object[]{serialNumber, productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion};
-         var10000.error("One of these is null: {} | {} | {} | {} | {}", var9);
-         Either var10 = Either.left(new ErrorMessage("Base identification data could not be read"));
-         Intrinsics.checkNotNullExpressionValue(var10, "left(ErrorResult.ErrorMe\u2026data could not be read\"))");
-         return var10;
+         Logger logger = LOGGER;
+         Object[] nullValues = new Object[]{serialNumber, productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion};
+         logger.error("One of these is null: {} | {} | {} | {} | {}", nullValues);
+         Either errorResult = Either.left(new ErrorMessage("Base identification data could not be read"));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "left(ErrorResult.ErrorMe\u2026data could not be read\"))");
+         return errorResult;
       }
    }
 
@@ -394,11 +394,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    @NotNull
    public Set<ComponentRuntimeState> recomputeComponentSpecialStates() {
       Set result = new LinkedHashSet();
-      EConnectedState var10000 = this.readOwn(this.getBaseAddressBook().getDataPoints().getConnectedState());
-      switch (var10000 == null ? -1 : ComponentParticipant.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      EConnectedState connectedState = this.readOwn(this.getBaseAddressBook().getDataPoints().getConnectedState());
+      switch (connectedState == null ? -1 : ComponentParticipant.WhenMappings.$EnumSwitchMapping$0[connectedState.ordinal()]) {
          case 1:
-            ComponentRuntimeState[] var2 = new ComponentRuntimeState[]{ComponentRuntimeState.UNPROGRAMMED};
-            return SetsKt.mutableSetOf(var2);
+            ComponentRuntimeState[] unprogrammedStates = new ComponentRuntimeState[]{ComponentRuntimeState.UNPROGRAMMED};
+            return SetsKt.mutableSetOf(unprogrammedStates);
          case 2:
             this.computeConnectedRuntimeStates(result);
             break;
@@ -490,11 +490,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       CompletableFuture blockingFuture = this.createBlockReportingFuture(role);
       Function0 issueCountFuture = new ComponentParticipant.getIssuesForRole$issueCountFuture$1(this, role);
       LOGGER.debug("Performing requests: block reporting, then get number of issues...");
-      CompletableFuture var10000 = blockingFuture.thenCompose(x$0 -> ComponentParticipant.getIssuesForRole$lambda$3(issueCountFuture, (Either)x$0))
+      CompletableFuture issuesFuture = blockingFuture.thenCompose(x$0 -> ComponentParticipant.getIssuesForRole$lambda$3(issueCountFuture, (Either)x$0))
          .thenCompose(x$0 -> ComponentParticipant.getIssuesForRole$lambda$6(this, role, (Either)x$0))
          .whenComplete((x$0, x$1) -> ComponentParticipant.getIssuesForRole$lambda$7(this, (Either)x$0, (Throwable)x$1));
-      Intrinsics.checkNotNullExpressionValue(var10000, "blockingFuture.thenCompo\u2026.DataPoints.Issues)\n    }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(issuesFuture, "blockingFuture.thenCompo\u2026.DataPoints.Issues)\n    }");
+      return issuesFuture;
    }
 
    public final void startReadOutOfComponentIssues() {
@@ -549,9 +549,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter(currentRole, "currentRole");
       LOGGER.debug("Will make RPC getInformationManagerAccessRpc with params: {}", params);
       CallableDataPoint infoManagerRpc = this.getInfoMangerRpcForCurrentRole(currentRole);
-      Function var10003 = Function.identity();
-      Intrinsics.checkNotNullExpressionValue(var10003, "identity()");
-      return this.callBikeRpcFuture(false, infoManagerRpc, var10003, Function.identity(), params);
+      Function identityFunction = Function.identity();
+      Intrinsics.checkNotNullExpressionValue(identityFunction, "identity()");
+      return this.callBikeRpcFuture(false, infoManagerRpc, identityFunction, Function.identity(), params);
    }
 
    @NotNull
@@ -588,14 +588,14 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    private final CompletableFuture<List<BikeComponentIssue>> fetchIssuesByIndex(IssueRole role, int noOfIssues) {
       LOGGER.debug("Will process the {} found issues.", noOfIssues);
       if (noOfIssues <= 0) {
-         CompletableFuture var4 = CompletableFuture.completedFuture(CollectionsKt.emptyList());
-         Intrinsics.checkNotNullExpressionValue(var4, "completedFuture(listOf())");
-         return var4;
+         CompletableFuture emptyIssuesFuture = CompletableFuture.completedFuture(CollectionsKt.emptyList());
+         Intrinsics.checkNotNullExpressionValue(emptyIssuesFuture, "completedFuture(listOf())");
+         return emptyIssuesFuture;
       } else {
          CompletableFuture resultFuture = this.fetchIssuesByIndexRaw(role, noOfIssues);
-         CompletableFuture var10000 = resultFuture.thenApply(x$0 -> ComponentParticipant.fetchIssuesByIndex$lambda$10(this, role, (List)x$0));
-         Intrinsics.checkNotNullExpressionValue(var10000, "resultFuture.thenApply {\u2026rNotNull().toList()\n    }");
-         return var10000;
+         CompletableFuture componentIssuesFuture = resultFuture.thenApply(x$0 -> ComponentParticipant.fetchIssuesByIndex$lambda$10(this, role, (List)x$0));
+         Intrinsics.checkNotNullExpressionValue(componentIssuesFuture, "resultFuture.thenApply {\u2026rNotNull().toList()\n    }");
+         return componentIssuesFuture;
       }
    }
 
@@ -617,14 +617,14 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter(returnValue, "returnValue");
       int issueIdDecimal = returnValue.getExecuteInformationManagerCommandParameters().getIssueId().getValue();
       LOGGER.debug("InformationManagerReturn reported issueId (decimal): {}", issueIdDecimal);
-      String var10000 = Integer.toHexString(issueIdDecimal);
-      Intrinsics.checkNotNullExpressionValue(var10000, "toHexString(issueIdDecimal)");
-      String dataFrame = var10000;
-      Locale var12 = Locale.getDefault();
-      Intrinsics.checkNotNullExpressionValue(var12, "getDefault()");
-      var10000 = dataFrame.toUpperCase(var12);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(locale)");
-      String issueIdHex = var10000;
+      String issueIdHexRaw = Integer.toHexString(issueIdDecimal);
+      Intrinsics.checkNotNullExpressionValue(issueIdHexRaw, "toHexString(issueIdDecimal)");
+      String dataFrame = issueIdHexRaw;
+      Locale locale = Locale.getDefault();
+      Intrinsics.checkNotNullExpressionValue(locale, "getDefault()");
+      issueIdHexRaw = dataFrame.toUpperCase(locale);
+      Intrinsics.checkNotNullExpressionValue(issueIdHexRaw, "this as java.lang.String).toUpperCase(locale)");
+      String issueIdHex = issueIdHexRaw;
       LOGGER.debug("Found issue id (hex) {}.", issueIdHex);
       IssueDataFrame dataFramex = returnValue.getDataFrame();
       LOGGER.debug("Issue dataFrame {}.", dataFramex);
@@ -641,16 +641,16 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          snapshot = lastOccurrence2;
       } catch (DateTimeException e) {
          LOGGER.error("Error in getTimestamp: InformationManagerReturn was {}.", returnValue, e);
-         Instant var14 = Instant.EPOCH;
+         Instant epochInstant = Instant.EPOCH;
          Intrinsics.checkNotNullExpressionValue(Instant.EPOCH, "{\n      LOGGER.error(\"Er\u2026      Instant.EPOCH\n    }");
-         snapshot = var14;
+         snapshot = epochInstant;
       }
 
       Instant lastOccurrence = snapshot;
       String snapshotx = Base64.encodeBase64String(dataFramex.getSnapshot().getValue().toByteArray());
-      BikeGeneration var10005 = BikeGeneration.BES3;
+      BikeGeneration generation = BikeGeneration.BES3;
       Intrinsics.checkNotNullExpressionValue(snapshotx, "snapshot");
-      return new BikeComponentIssueMetaData(issueIdHex, lastOccurrence, numberOfOccurrences, var10005, snapshotx);
+      return new BikeComponentIssueMetaData(issueIdHex, lastOccurrence, numberOfOccurrences, generation, snapshotx);
    }
 
    private final BikeComponentIssue toComponentIssue(IssueRole role, BikeComponentIssueMetaData issueData) {
@@ -663,13 +663,13 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
             case 3 -> Context.SP;
             default -> Context.IBD;
          };
-         IssueDetailsProvider var7 = this.issueDetailsProvider;
+         IssueDetailsProvider provider = this.issueDetailsProvider;
          if (this.issueDetailsProvider == null) {
             Intrinsics.throwUninitializedPropertyAccessException("issueDetailsProvider");
-            var7 = null;
+            provider = null;
          }
 
-         context = var7.createBikeComponentIssue(contextx, issueData);
+         context = provider.createBikeComponentIssue(contextx, issueData);
       } catch (UnsupportedOperationException e) {
          LOGGER.warn("Missing rights to access issue, will skip it.");
          context = (BikeComponentIssue)null;
@@ -684,9 +684,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       CompletableFuture blockingFuture = this.createBlockReportingFuture(IssueRole.Companion.fromRoleType(currentRole));
       Function0 deleteFuture = new ComponentParticipant.deleteAllIssues$deleteFuture$1(this);
       CompletableFuture overallFuture = blockingFuture.thenCompose(x$0 -> ComponentParticipant.deleteAllIssues$lambda$16(deleteFuture, (Either)x$0));
-      CompletableFuture var10000 = overallFuture.thenApply(x$0 -> ComponentParticipant.deleteAllIssues$lambda$18((Either)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "overallFuture.thenApply \u2026turnValue))\n      }\n    }");
-      return var10000;
+      CompletableFuture deleteAllFuture = overallFuture.thenApply(x$0 -> ComponentParticipant.deleteAllIssues$lambda$18((Either)x$0));
+      Intrinsics.checkNotNullExpressionValue(deleteAllFuture, "overallFuture.thenApply \u2026turnValue))\n      }\n    }");
+      return deleteAllFuture;
    }
 
    @NotNull
@@ -694,28 +694,28 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       Intrinsics.checkNotNullParameter(issueIds, "issueIds");
       Intrinsics.checkNotNullParameter(onSuccess, "onSuccess");
       Intrinsics.checkNotNullParameter(onError, "onError");
-      PermissionsService var10000 = this.permissionsService;
+      PermissionsService permissions = this.permissionsService;
       if (this.permissionsService == null) {
          Intrinsics.throwUninitializedPropertyAccessException("permissionsService");
-         var10000 = null;
+         permissions = null;
       }
 
-      boolean mayDeleteIssues = var10000.hasPermissionNow(Permission.SERVICE_DELETE_ISSUES);
+      boolean mayDeleteIssues = permissions.hasPermissionNow(Permission.SERVICE_DELETE_ISSUES);
       if (!mayDeleteIssues) {
-         Either var11 = Either.left(new Forbidden("Missing permission to delete issues"));
-         Intrinsics.checkNotNullExpressionValue(var11, "left(ErrorResult.Forbidd\u2026ssion to delete issues\"))");
-         return var11;
+         Either forbidden = Either.left(new Forbidden("Missing permission to delete issues"));
+         Intrinsics.checkNotNullExpressionValue(forbidden, "left(ErrorResult.Forbidd\u2026ssion to delete issues\"))");
+         return forbidden;
       } else {
          List futures = this.getCompletableFuturesForDeletingIssues(issueIds);
          Collection $this$toTypedArray$iv = futures;
          Collection thisCollection$iv = $this$toTypedArray$iv;
-         CompletableFuture[] var6 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
-         CompletableFuture.allOf(Arrays.copyOf(var6, var6.length))
+         CompletableFuture[] futureArray = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
+         CompletableFuture.allOf(Arrays.copyOf(futureArray, futureArray.length))
             .thenApply(x$0 -> ComponentParticipant.deleteIssues$lambda$20(futures, (Void)x$0))
             .whenComplete((x$0, x$1) -> ComponentParticipant.deleteIssues$lambda$23(this, onError, issueIds, onSuccess, (List)x$0, (Throwable)x$1));
-         Either var10 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
-         return var10;
+         Either success = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(success, "right(Unit)");
+         return success;
       }
    }
 
@@ -730,7 +730,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       LOGGER.debug("Delete issues: received values {}", returnValues);
       int i = 0;
 
-      for (int var8 = returnValues.size(); i < var8; i++) {
+      for (int size = returnValues.size(); i < size; i++) {
          if (((ExecuteInformationManagerCommandReturn)returnValues.get(i)).getReturnValue() == DiagnosticReturnValueEnum.SUCCESS) {
             LOGGER.debug("Delete issues: removed issue with id {}", issueIds.get(i));
             idsSuccessfullyRemoved.add(issueIds.get(i));
@@ -807,12 +807,12 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    @Override
    protected List<DataPoint<?>> getDataPointsForClearOnConnectionLoss() {
       List superDataPoints = CollectionsKt.toMutableList(super.getDataPointsForClearOnConnectionLoss());
-      DataPoint[] var2 = new DataPoint[]{
+      DataPoint[] additionalDataPoints = new DataPoint[]{
          this.getBaseAddressBook().getDataPoints().getSoftwareUpdateAvailable(),
          this.getBaseAddressBook().getDataPoints().getBootloaderUpdateAvailable(),
          this.getBaseAddressBook().getDataPoints().getIssues()
       };
-      superDataPoints.addAll(CollectionsKt.listOf(var2));
+      superDataPoints.addAll(CollectionsKt.listOf(additionalDataPoints));
       return superDataPoints;
    }
 
@@ -826,8 +826,8 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    @Override
    protected void logMainIdentificationData() {
       ComponentDataPoints dps = this.getBaseAddressBook().getDataPoints();
-      Logger var10000 = LOGGER;
-      Object[] var2 = new Object[]{
+      Logger logger = LOGGER;
+      Object[] identificationValues = new Object[]{
          this.readOwn(dps.getProductCode()),
          this.readOwn(dps.getSoftwareVersion()),
          this.readOwn(dps.getHardwareSoftwareVersion()),
@@ -836,7 +836,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          this.readOwn(dps.getPartNumber()),
          this.readOwn(dps.getConnectedState())
       };
-      var10000.info("Component connected: {} | {} | {} | {} | {} | {} | {}", var2);
+      logger.info("Component connected: {} | {} | {} | {} | {} | {} | {}", identificationValues);
    }
 
    private static final void setupIssueSubscriptions$lambda$0(ComponentParticipant this$0, BdLanguage it) {
@@ -864,7 +864,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       this$0.update(((Component)this$0.getBaseAddressBook()).getDataPoints().getComponentConnectedAndFullyReadOut(), true);
    }
 
-   private static final void updateConnectedState$lambda$2(ComponentParticipant this$0, Either result, Throwable var2) {
+   private static final void updateConnectedState$lambda$2(ComponentParticipant this$0, Either result, Throwable throwable) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       result.handle(EitherUtils.log(LOGGER), x$0 -> ComponentParticipant.updateConnectedState$lambda$2$lambda$1(this$0, (UdsIdentificationData)x$0));
    }
@@ -900,7 +900,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       return issueCountResult.andThenAsync(x$0 -> ComponentParticipant.getIssuesForRole$lambda$6$lambda$5(this$0, $role, (ExecuteInformationManagerCommandReturn)x$0));
    }
 
-   private static final void getIssuesForRole$lambda$7(ComponentParticipant this$0, Either var1, Throwable var2) {
+   private static final void getIssuesForRole$lambda$7(ComponentParticipant this$0, Either result, Throwable throwable) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       this$0.removeDataPointFromBulkReadQueue(((Component)this$0.getBaseAddressBook()).getDataPoints().getIssues());
    }
@@ -980,9 +980,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          return Either.right(Unit.INSTANCE);
       }
 
-      DiagnosticReturnValueEnum var10002 = r.getReturnValue();
-      Intrinsics.checkNotNullExpressionValue(var10002, "r.returnValue");
-      return Either.left(new InformationManagerError(var10002));
+      DiagnosticReturnValueEnum returnValue = r.getReturnValue();
+      Intrinsics.checkNotNullExpressionValue(returnValue, "r.returnValue");
+      return Either.left(new InformationManagerError(returnValue));
    }
 
    private static final Either deleteAllIssues$lambda$18(Either it) {
@@ -1030,7 +1030,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
    }
 
    private static final void deleteIssues$lambda$23(
-      ComponentParticipant this$0, Runnable $onError, List $issueIds, Runnable $onSuccess, List ret, Throwable var5
+      ComponentParticipant this$0, Runnable $onError, List $issueIds, Runnable $onSuccess, List ret, Throwable throwable
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($onError, "$onError");
@@ -1158,9 +1158,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          Intrinsics.checkNotNullParameter(first, "first");
          Intrinsics.checkNotNullParameter(then, "then");
          Intrinsics.checkNotNullParameter(combiner, "combiner");
-         CompletableFuture var10000 = first.andThenAsync(x$0 -> ComponentParticipant.Companion.compose$lambda$2(then, combiner, first, x$0));
-         Intrinsics.checkNotNullExpressionValue(var10000, "first.andThenAsync {\n   \u2026      }\n        }\n      }");
-         return var10000;
+         CompletableFuture composed = first.andThenAsync(x$0 -> ComponentParticipant.Companion.compose$lambda$2(then, combiner, first, x$0));
+         Intrinsics.checkNotNullExpressionValue(composed, "first.andThenAsync {\n   \u2026      }\n        }\n      }");
+         return composed;
       }
 
       @JvmStatic
@@ -1223,7 +1223,7 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
          }
 
          @Override
-         public final T invoke(Object var1, T y) {
+         public final T invoke(Object x, T y) {
             return (T)y;
          }
       }
@@ -1518,11 +1518,11 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       }
 
       @NotNull
-      public final Either<ErrorResult, Unit> invoke(@NotNull Triple<? extends List<String>, ? extends Runnable, ? extends Runnable> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         List issueIds = (List)var1.component1();
-         Runnable onSuccess = (Runnable)var1.component2();
-         Runnable onError = (Runnable)var1.component3();
+      public final Either<ErrorResult, Unit> invoke(@NotNull Triple<? extends List<String>, ? extends Runnable, ? extends Runnable> triple) {
+         Intrinsics.checkNotNullParameter(triple, "<name for destructuring parameter 0>");
+         List issueIds = (List)triple.component1();
+         Runnable onSuccess = (Runnable)triple.component2();
+         Runnable onError = (Runnable)triple.component3();
          return this.this$0.deleteIssues(issueIds, onSuccess, onError);
       }
 
@@ -1980,9 +1980,9 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentParticipant.subscribeConnectedState$1 var3 = new ComponentParticipant.subscribeConnectedState$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         ComponentParticipant.subscribeConnectedState$1 continuation = new ComponentParticipant.subscribeConnectedState$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -1998,16 +1998,16 @@ public abstract class ComponentParticipant<A extends Component> extends ProductP
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
-         var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
-         $EnumSwitchMapping$1 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
+         $EnumSwitchMapping$0 = switchMapping;
+         switchMapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
+         switchMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
+         $EnumSwitchMapping$1 = switchMapping;
       }
    }
 }

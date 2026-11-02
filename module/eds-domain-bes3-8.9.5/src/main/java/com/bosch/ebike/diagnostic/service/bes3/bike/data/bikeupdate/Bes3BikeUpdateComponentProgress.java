@@ -113,31 +113,31 @@ public final class Bes3BikeUpdateComponentProgress {
    }
 
    public static Bes3BikeUpdateComponentProgress copy$default(
-      Bes3BikeUpdateComponentProgress var0,
-      double var1,
-      Bes3BikeUpdateComponentStatus var3,
-      Bes3BikeUpdateComponentStep var4,
-      String var5,
-      int var6,
-      Object var7
+      Bes3BikeUpdateComponentProgress this$0,
+      double progress,
+      Bes3BikeUpdateComponentStatus state,
+      Bes3BikeUpdateComponentStep step,
+      String errorMessage,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.progress;
+      if ((mask & 1) != 0) {
+         progress = this$0.progress;
       }
 
-      if ((var6 & 2) != 0) {
-         var3 = var0.state;
+      if ((mask & 2) != 0) {
+         state = this$0.state;
       }
 
-      if ((var6 & 4) != 0) {
-         var4 = var0.step;
+      if ((mask & 4) != 0) {
+         step = this$0.step;
       }
 
-      if ((var6 & 8) != 0) {
-         var5 = var0.errorMessage;
+      if ((mask & 8) != 0) {
+         errorMessage = this$0.errorMessage;
       }
 
-      return var0.copy(var1, var3, var4, var5);
+      return this$0.copy(progress, state, step, errorMessage);
    }
 
    @NotNull
@@ -166,14 +166,14 @@ public final class Bes3BikeUpdateComponentProgress {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BikeUpdateComponentProgress var2)) {
+      } else if (!(other instanceof Bes3BikeUpdateComponentProgress otherBes3BikeUpdateComponentProgress)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)Double.valueOf(this.progress), (Object)Double.valueOf(var2.progress))) {
+      } else if (!Intrinsics.areEqual((Object)Double.valueOf(this.progress), (Object)Double.valueOf(otherBes3BikeUpdateComponentProgress.progress))) {
          return false;
-      } else if (this.state != var2.state) {
+      } else if (this.state != otherBes3BikeUpdateComponentProgress.state) {
          return false;
       } else {
-         return this.step != var2.step ? false : Intrinsics.areEqual(this.errorMessage, var2.errorMessage);
+         return this.step != otherBes3BikeUpdateComponentProgress.step ? false : Intrinsics.areEqual(this.errorMessage, otherBes3BikeUpdateComponentProgress.errorMessage);
       }
    }
 }

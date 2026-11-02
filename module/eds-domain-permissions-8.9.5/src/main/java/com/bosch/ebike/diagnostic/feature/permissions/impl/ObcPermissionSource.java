@@ -91,9 +91,9 @@ public final class ObcPermissionSource extends PermissionSource {
             AbstractService.Companion.getLOGGER().debug(((ErrorResult)permissionResult.getLeft()).toString());
             return Permissions.Companion.getNONE();
          } else {
-            Object var10000 = permissionResult.getRight();
-            Intrinsics.checkNotNullExpressionValue(var10000, "permissionResult.right");
-            return (Permissions)var10000;
+            Object rightValue = permissionResult.getRight();
+            Intrinsics.checkNotNullExpressionValue(rightValue, "permissionResult.right");
+            return (Permissions)rightValue;
          }
       }
    }

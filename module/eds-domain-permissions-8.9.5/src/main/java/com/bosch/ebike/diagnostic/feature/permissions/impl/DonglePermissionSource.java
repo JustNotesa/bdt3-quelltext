@@ -71,42 +71,42 @@ public final class DonglePermissionSource extends PermissionSource {
          throw DonglePermissionSource.<RuntimeException>sneakyThrow($e);
       }
 
-      Map var3 = this.mapping;
+      Map mappingValue = this.mapping;
       SecurityModuleRole[] $this$associateWith$iv = SecurityModuleRole.values();
       LinkedHashMap result$iv = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity($this$associateWith$iv.length), 16));
       SecurityModuleRole[] $this$associateWithTo$iv$iv = $this$associateWith$iv;
-      int var9 = 0;
+      int index = 0;
 
-      for (int var10 = $this$associateWithTo$iv$iv.length; var9 < var10; var9++) {
-         Map var14;
-         Object var15;
-         Permissions var18;
-         Set var19;
+      for (int length = $this$associateWithTo$iv$iv.length; index < length; index++) {
+         Map destination;
+         Object key;
+         Permissions permissionsRaw;
+         Set permissionSet;
          label16: {
-            SecurityModuleRole element$iv$iv = $this$associateWithTo$iv$iv[var9];
-            Map var10000 = result$iv;
+            SecurityModuleRole element$iv$iv = $this$associateWithTo$iv$iv[index];
+            Map destinationRaw = result$iv;
             SecurityModuleRole it = element$iv$iv;
-            var15 = element$iv$iv;
-            var14 = var10000;
+            key = element$iv$iv;
+            destination = destinationRaw;
 
-            List var10002 = (List)rawMap.get(it.name());
-            if (var10002 != null) {
-               var19 = CollectionsKt.toSet(var10002);
-               if (var19 != null) {
+            List rawPermissions = (List)rawMap.get(it.name());
+            if (rawPermissions != null) {
+               permissionSet = CollectionsKt.toSet(rawPermissions);
+               if (permissionSet != null) {
                   break label16;
                }
             }
 
-            var19 = SetsKt.emptySet();
+            permissionSet = SetsKt.emptySet();
          }
 
-         var18 = new Permissions(var19);
-         Permissions var16 = var18;
-         var14.put(var15, var16);
+         permissionsRaw = new Permissions(permissionSet);
+         Permissions permissionsValue = permissionsRaw;
+         destination.put(key, permissionsValue);
       }
 
-      Map var17 = result$iv;
-      var3.putAll(var17);
+      Map resultMap = result$iv;
+      mappingValue.putAll(resultMap);
       this.setupPermissionsState();
    }
 

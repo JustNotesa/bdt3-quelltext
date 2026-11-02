@@ -294,6 +294,6 @@ public class BdApplicationViewPopups {
    }
 
    public interface Provider {
-      BdApplicationViewPopups provide(BdApplicationViewModel var1);
+      BdApplicationViewPopups provide(BdApplicationViewModel applicationViewModel);
    }
 }

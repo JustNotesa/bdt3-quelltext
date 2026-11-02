@@ -92,9 +92,9 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FIRMWARE.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2SoftwareComponentType.FIRMWARE.ordinal()] = 1;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 
@@ -143,9 +143,9 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
    @NotNull
    @Override
    public Either<ErrorResult, IbdUpdateReleaseSetInfoBes2> getWithoutUnknownApplications() {
-      Either var10000 = Either.right(this);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(this)");
-      return var10000;
+      Either rightValue = Either.right(this);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(this)");
+      return rightValue;
    }
 
    @NotNull
@@ -157,9 +157,9 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
       for (Object element$iv : $this$forEach$iv) {
          Bes2ComponentFirmware versionInfo = (Bes2ComponentFirmware)element$iv;
          if (IbdUpdateReleaseSetInfoBes2.WhenMappings.$EnumSwitchMapping$0[versionInfo.getFirmwareType().ordinal()] == 1) {
-            Bes2BikeComponent var10000 = this.getMatchingBikeComponent(versionInfo);
-            if (var10000 != null) {
-               Bes2BikeComponent it = var10000;
+            Bes2BikeComponent matchingBikeComponent = this.getMatchingBikeComponent(versionInfo);
+            if (matchingBikeComponent != null) {
+               Bes2BikeComponent it = matchingBikeComponent;
                if (this.isFirmwareNewer(it, versionInfo) || this.isFirmwareEqual(it, versionInfo) && this.isInFbl(it)) {
                   filteredVersionInfos.add(versionInfo);
                }
@@ -169,39 +169,39 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
          }
       }
 
-      Either var10 = Either.right(
+      Either rightValue = Either.right(
          new IbdUpdateReleaseSetInfoBes2(
             IbdUpdateReleaseSetBes2.copy$default(this.getReleaseSet(), null, null, null, filteredVersionInfos, null, 23, null),
             this.bikeInfos,
             this.requestedApplication
          )
       );
-      Intrinsics.checkNotNullExpressionValue(var10, "right(IbdUpdateReleaseSe\u2026   requestedApplication))");
-      return var10;
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(IbdUpdateReleaseSe\u2026   requestedApplication))");
+      return rightValue;
    }
 
    private final Bes2BikeComponent getMatchingBikeComponent(Bes2ComponentFirmware $this$getMatchingBikeComponent) {
-      Iterable var2 = this.bikeInfos;
-      Iterator var3 = var2.iterator();
+      Iterable bikeComponents = this.bikeInfos;
+      Iterator iterator = bikeComponents.iterator();
 
-      Object var10000;
+      Object matchingBikeComponent;
       while (true) {
-         if (var3.hasNext()) {
-            Object var4 = var3.next();
-            Bes2BikeComponent bes2BikeComponent = (Bes2BikeComponent)var4;
+         if (iterator.hasNext()) {
+            Object bikeComponentValue = iterator.next();
+            Bes2BikeComponent bes2BikeComponent = (Bes2BikeComponent)bikeComponentValue;
             if (bes2BikeComponent.getComponentType() != $this$getMatchingBikeComponent.getComponentType()) {
                continue;
             }
 
-            var10000 = var4;
+            matchingBikeComponent = bikeComponentValue;
             break;
          }
 
-         var10000 = null;
+         matchingBikeComponent = null;
          break;
       }
 
-      return (Bes2BikeComponent)var10000;
+      return (Bes2BikeComponent)matchingBikeComponent;
    }
 
    private final boolean isInFbl(Bes2BikeComponent $this$isInFbl) {
@@ -238,52 +238,52 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
             List componentVersionInfos = new ArrayList();
             componentVersionInfos.addAll(firmwareInfos);
             if (bikeComponent instanceof Bes2BikeComponentMotor) {
-               Iterable var18 = this.getReleaseSet().getDuApplications();
-               List var16 = componentVersionInfos;
-               Iterable var20 = var18;
+               Iterable duApplications = this.getReleaseSet().getDuApplications();
+               List updateInfos = componentVersionInfos;
+               Iterable duApplicationsIterable = duApplications;
                var destination$iv$ivx = new ArrayList();
 
-               for (Object element$iv$iv : var20) {
+               for (Object element$iv$iv : duApplicationsIterable) {
                   Bes2DuApplication it = (Bes2DuApplication)element$iv$iv;
                   if (Intrinsics.areEqual(it.getName(), ((Bes2BikeComponentMotor)bikeComponent).getApplicationId())) {
                      destination$iv$ivx.add(element$iv$iv);
                   }
                }
 
-               var16.addAll((Collection & List)destination$iv$ivx);
+               updateInfos.addAll((Collection & List)destination$iv$ivx);
             }
 
             componentInformations.put(new IbdUpdateComponentIdBes2(bikeComponent.getBase()), componentVersionInfos);
          }
       }
 
-      Either var10000 = Either.right(componentInformations);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(componentInformations)");
-      return var10000;
+      Either rightValue = Either.right(componentInformations);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(componentInformations)");
+      return rightValue;
    }
 
    private final boolean containsFirmware(List<Bes2ComponentFirmware> $this$containsFirmware) {
-      Iterable var2 = $this$containsFirmware;
-      Iterator var3 = var2.iterator();
+      Iterable firmwares = $this$containsFirmware;
+      Iterator iterator = firmwares.iterator();
 
-      Object var10000;
+      Object firmware;
       while (true) {
-         if (var3.hasNext()) {
-            Object var4 = var3.next();
-            Bes2ComponentFirmware it = (Bes2ComponentFirmware)var4;
+         if (iterator.hasNext()) {
+            Object firmwareValue = iterator.next();
+            Bes2ComponentFirmware it = (Bes2ComponentFirmware)firmwareValue;
             if (it.getFirmwareType() != Bes2SoftwareComponentType.FIRMWARE) {
                continue;
             }
 
-            var10000 = var4;
+            firmware = firmwareValue;
             break;
          }
 
-         var10000 = null;
+         firmware = null;
          break;
       }
 
-      return var10000 != null;
+      return firmware != null;
    }
 
    private final boolean matchesComponentType(Bes2ComponentFirmware firmware, Bes2BikeComponent bikeComponent) {
@@ -315,8 +315,8 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2BikeComponent it = (Bes2BikeComponent)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes2(it.getBase()));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes2(it.getBase()));
       }
 
       return (List<IbdUpdateComponentIdBes2>)destination$iv$iv;
@@ -330,8 +330,8 @@ public final class IbdUpdateReleaseSetInfoBes2 implements IbdUpdateReleaseSetInf
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2BikeComponent it = (Bes2BikeComponent)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(it.getBase());
+         Collection requestedComponents = destination$iv$iv;
+         requestedComponents.add(it.getBase());
       }
 
       return (List<Bes2Component>)destination$iv$iv;

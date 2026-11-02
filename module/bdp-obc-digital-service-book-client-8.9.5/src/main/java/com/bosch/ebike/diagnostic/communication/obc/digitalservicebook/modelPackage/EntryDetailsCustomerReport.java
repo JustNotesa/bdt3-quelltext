@@ -70,14 +70,14 @@ public final class EntryDetailsCustomerReport {
    }
 
    public EntryDetailsCustomerReport(
-      EntryDetailsCustomerReportMetaData var1,
-      CustomerReportBike var2,
-      DeactivatedRecords var3,
-      NextServiceInformation var4,
-      int var5,
-      DefaultConstructorMarker var6
+      EntryDetailsCustomerReportMetaData metaData,
+      CustomerReportBike bike,
+      DeactivatedRecords deactivatedRecords,
+      NextServiceInformation nextServiceInformation,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+      this(((mask & 1) != 0 ? null : metaData), ((mask & 2) != 0 ? null : bike), ((mask & 4) != 0 ? null : deactivatedRecords), ((mask & 8) != 0 ? null : nextServiceInformation));
    }
 
    @Nullable
@@ -131,31 +131,31 @@ public final class EntryDetailsCustomerReport {
    }
 
    public static EntryDetailsCustomerReport copy$default(
-      EntryDetailsCustomerReport var0,
-      EntryDetailsCustomerReportMetaData var1,
-      CustomerReportBike var2,
-      DeactivatedRecords var3,
-      NextServiceInformation var4,
-      int var5,
-      Object var6
+      EntryDetailsCustomerReport instance,
+      EntryDetailsCustomerReportMetaData metaData,
+      CustomerReportBike bike,
+      DeactivatedRecords deactivatedRecords,
+      NextServiceInformation nextServiceInformation,
+      int mask,
+      Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.metaData;
+      if ((mask & 1) != 0) {
+         metaData = instance.metaData;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.bike;
+      if ((mask & 2) != 0) {
+         bike = instance.bike;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.deactivatedRecords;
+      if ((mask & 4) != 0) {
+         deactivatedRecords = instance.deactivatedRecords;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.nextServiceInformation;
+      if ((mask & 8) != 0) {
+         nextServiceInformation = instance.nextServiceInformation;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(metaData, bike, deactivatedRecords, nextServiceInformation);
    }
 
    @NotNull
@@ -184,16 +184,16 @@ public final class EntryDetailsCustomerReport {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsCustomerReport var2)) {
+      } else if (!(other instanceof EntryDetailsCustomerReport otherEntryDetailsCustomerReport)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.metaData, var2.metaData)) {
+      } else if (!Intrinsics.areEqual(this.metaData, otherEntryDetailsCustomerReport.metaData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bike, var2.bike)) {
+      } else if (!Intrinsics.areEqual(this.bike, otherEntryDetailsCustomerReport.bike)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.deactivatedRecords, var2.deactivatedRecords)
+         return !Intrinsics.areEqual(this.deactivatedRecords, otherEntryDetailsCustomerReport.deactivatedRecords)
             ? false
-            : Intrinsics.areEqual(this.nextServiceInformation, var2.nextServiceInformation);
+            : Intrinsics.areEqual(this.nextServiceInformation, otherEntryDetailsCustomerReport.nextServiceInformation);
       }
    }
 

@@ -818,6 +818,6 @@ public class GeneralOemController extends ConfigurationDetailsController {
    }
 
    public interface Factory {
-      GeneralOemController get(GeneralOemTileViewModel var1);
+      GeneralOemController get(GeneralOemTileViewModel model);
    }
 }

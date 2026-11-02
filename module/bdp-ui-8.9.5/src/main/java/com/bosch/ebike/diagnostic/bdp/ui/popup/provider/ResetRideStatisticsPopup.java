@@ -45,6 +45,6 @@ public class ResetRideStatisticsPopup extends BdJavaViewPopup<BdSimplePopupView,
    }
 
    public interface Provider {
-      ResetRideStatisticsPopup get(Consumer<Boolean> var1);
+      ResetRideStatisticsPopup get(Consumer<Boolean> consumer);
    }
 }

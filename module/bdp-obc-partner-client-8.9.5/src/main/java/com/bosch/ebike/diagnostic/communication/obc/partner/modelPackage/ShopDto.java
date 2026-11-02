@@ -83,15 +83,15 @@ public final class ShopDto {
       this.homepage = homepage;
    }
 
-   public ShopDto(String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9) {
+   public ShopDto(String customerNumber, String name, String street, String postalCode, String city, String phoneNumber, String homepage, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var8 & 1) != 0 ? null : var1),
-         (String)((var8 & 2) != 0 ? null : var2),
-         (String)((var8 & 4) != 0 ? null : var3),
-         (String)((var8 & 8) != 0 ? null : var4),
-         (String)((var8 & 16) != 0 ? null : var5),
-         (String)((var8 & 32) != 0 ? null : var6),
-         (String)((var8 & 64) != 0 ? null : var7)
+         (String)((mask & 1) != 0 ? null : customerNumber),
+         (String)((mask & 2) != 0 ? null : name),
+         (String)((mask & 4) != 0 ? null : street),
+         (String)((mask & 8) != 0 ? null : postalCode),
+         (String)((mask & 16) != 0 ? null : city),
+         (String)((mask & 32) != 0 ? null : phoneNumber),
+         (String)((mask & 64) != 0 ? null : homepage)
       );
    }
 
@@ -179,37 +179,37 @@ public final class ShopDto {
    }
 
    public static ShopDto copy$default(
-      ShopDto var0, String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, Object var9
+      ShopDto self, String customerNumber, String name, String street, String postalCode, String city, String phoneNumber, String homepage, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.customerNumber;
+      if ((mask & 1) != 0) {
+         customerNumber = self.customerNumber;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = self.name;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.street;
+      if ((mask & 4) != 0) {
+         street = self.street;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.postalCode;
+      if ((mask & 8) != 0) {
+         postalCode = self.postalCode;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.city;
+      if ((mask & 16) != 0) {
+         city = self.city;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.phoneNumber;
+      if ((mask & 32) != 0) {
+         phoneNumber = self.phoneNumber;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.homepage;
+      if ((mask & 64) != 0) {
+         homepage = self.homepage;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(customerNumber, name, street, postalCode, city, phoneNumber, homepage);
    }
 
    @NotNull
@@ -247,20 +247,20 @@ public final class ShopDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ShopDto var2)) {
+      } else if (!(other instanceof ShopDto otherShopDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customerNumber, var2.customerNumber)) {
+      } else if (!Intrinsics.areEqual(this.customerNumber, otherShopDto.customerNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherShopDto.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, otherShopDto.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.postalCode, var2.postalCode)) {
+      } else if (!Intrinsics.areEqual(this.postalCode, otherShopDto.postalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, otherShopDto.city)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber) ? false : Intrinsics.areEqual(this.homepage, var2.homepage);
+         return !Intrinsics.areEqual(this.phoneNumber, otherShopDto.phoneNumber) ? false : Intrinsics.areEqual(this.homepage, otherShopDto.homepage);
       }
    }
 

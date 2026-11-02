@@ -104,20 +104,20 @@ public final class ServicePartnerDto {
       return new ServicePartnerDto(servicePartnerId, servicePartnerName, affiliatedGroups);
    }
 
-   public static ServicePartnerDto copy$default(ServicePartnerDto var0, String var1, String var2, List var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.servicePartnerId;
+   public static ServicePartnerDto copy$default(ServicePartnerDto self, String servicePartnerId, String servicePartnerName, List affiliatedGroups, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         servicePartnerId = self.servicePartnerId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.servicePartnerName;
+      if ((mask & 2) != 0) {
+         servicePartnerName = self.servicePartnerName;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.affiliatedGroups;
+      if ((mask & 4) != 0) {
+         affiliatedGroups = self.affiliatedGroups;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(servicePartnerId, servicePartnerName, affiliatedGroups);
    }
 
    @NotNull
@@ -143,14 +143,14 @@ public final class ServicePartnerDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServicePartnerDto var2)) {
+      } else if (!(other instanceof ServicePartnerDto otherServicePartnerDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.servicePartnerId, var2.servicePartnerId)) {
+      } else if (!Intrinsics.areEqual(this.servicePartnerId, otherServicePartnerDto.servicePartnerId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.servicePartnerName, var2.servicePartnerName)
+         return !Intrinsics.areEqual(this.servicePartnerName, otherServicePartnerDto.servicePartnerName)
             ? false
-            : Intrinsics.areEqual(this.affiliatedGroups, var2.affiliatedGroups);
+            : Intrinsics.areEqual(this.affiliatedGroups, otherServicePartnerDto.affiliatedGroups);
       }
    }
 }

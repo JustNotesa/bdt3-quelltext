@@ -93,8 +93,8 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       }
 
       if (newConnected) {
-         Object var10000 = this.triggerDataPointCaching($completion);
-         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+         Object cachingResult = this.triggerDataPointCaching($completion);
+         return cachingResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? cachingResult : Unit.INSTANCE;
       } else {
          this.clearAllDataPoints();
          return Unit.INSTANCE;
@@ -107,8 +107,8 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       MainUseCase oldUseCase = this.state.getCurrentUseCase();
       this.state.setCurrentUseCase(newUseCase);
       if (oldUseCase != newUseCase && this.state.getConnectedState()) {
-         Object var10000 = this.triggerDataPointCaching($completion);
-         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+         Object cachingResult = this.triggerDataPointCaching($completion);
+         return cachingResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? cachingResult : Unit.INSTANCE;
       } else {
          return Unit.INSTANCE;
       }
@@ -123,23 +123,23 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       }
    }
 
-   private final Object triggerDataPointCaching(Continuation<? super Unit> var1) {
+   private final Object triggerDataPointCaching(Continuation<? super Unit> $completion) {
       DataPointCacheManagerImpl.triggerDataPointCaching$1 $continuation;
       label50: {
-         if (var1 instanceof DataPointCacheManagerImpl.triggerDataPointCaching$1) {
-            $continuation = (DataPointCacheManagerImpl.triggerDataPointCaching$1)var1;
+         if ($completion instanceof DataPointCacheManagerImpl.triggerDataPointCaching$1) {
+            $continuation = (DataPointCacheManagerImpl.triggerDataPointCaching$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label50;
             }
          }
 
-         $continuation = new DataPointCacheManagerImpl.triggerDataPointCaching$1(this, var1);
+         $continuation = new DataPointCacheManagerImpl.triggerDataPointCaching$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var16 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object jobResults;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -156,38 +156,38 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
 
             List shouldCache = (List)destination$iv$iv;
             Iterable $this$map$iv = shouldCache;
-            Iterable var21 = $this$map$iv;
+            Iterable dataPointsToCache = $this$map$iv;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
-            for (Object item$iv$iv : var21) {
-               BikeStateImpl var26 = (BikeStateImpl)item$iv$iv;
-               Collection var13 = destination$iv$ivx;
-               var13.add(
+            for (Object item$iv$iv : dataPointsToCache) {
+               BikeStateImpl dataPoint = (BikeStateImpl)item$iv$iv;
+               Collection jobs = destination$iv$ivx;
+               jobs.add(
                   KotlinBruecke.BuildersKt_async$default(
-                     this.scope, $continuation.getContext(), null, new DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1(var26, null), 2, null
+                     this.scope, $continuation.getContext(), null, new DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1(dataPoint, null), 2, null
                   )
                );
             }
 
             $this$filter$iv = (List)destination$iv$ivx;
-            var10000 = (Collection)$this$filter$iv;
+            jobResults = (Collection)$this$filter$iv;
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = AwaitKt.awaitAll((Collection)var10000, (Continuation)$continuation);
-            if (var10000 == var16) {
-               return var16;
+            jobResults = AwaitKt.awaitAll((Collection)jobResults, (Continuation)$continuation);
+            if (jobResults == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = (Collection)$result;
+            jobResults = (Collection)$result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      List cachedDataPoints = CollectionsKt.filterNotNull((Iterable)var10000);
+      List cachedDataPoints = CollectionsKt.filterNotNull((Iterable)jobResults);
       this.state.setUncachedDataPoints(SetsKt.minus(this.state.getUncachedDataPoints(), CollectionsKt.toSet(cachedDataPoints)));
       return Unit.INSTANCE;
    }
@@ -368,28 +368,28 @@ public final class DataPointCacheManagerImpl implements DataPointCacheManager {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object updateResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               BikeState var3 = this.$dp;
-               Continuation var10002 = this;
+               BikeState bikeState = this.$dp;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = DefaultImpls.forceUpdate$default(var3, false, var10002, 1, null);
-               if (var10000 == var2) {
-                  return var2;
+               updateResult = DefaultImpls.forceUpdate$default(bikeState, false, continuation, 1, null);
+               if (updateResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               updateResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return ((Either)var10000).mapRight(lp$0 -> DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1.invokeSuspend$lambda$0(this.$dp, lp$0)).orElse(null);
+         return ((Either)updateResult).mapRight(lp$0 -> DataPointCacheManagerImpl.triggerDataPointCaching$jobs$1$1.invokeSuspend$lambda$0(this.$dp, lp$0)).orElse(null);
       }
 
       @NotNull

@@ -52,8 +52,8 @@ public final class BikeComponentIssueMetaData extends IssueMetaData {
       this.snapshot = snapshot;
    }
 
-   public BikeComponentIssueMetaData(String var1, Instant var2, int var3, BikeGeneration var4, String var5, int var6, DefaultConstructorMarker var7) {
-      this(var1, ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? 1 : var3), ((var6 & 8) != 0 ? BikeGeneration.NONE : var4), ((var6 & 16) != 0 ? "" : var5));
+   public BikeComponentIssueMetaData(String issueId, Instant lastOccurrence, int numberOfOccurrences, BikeGeneration bikeGeneration, String snapshot, int mask, DefaultConstructorMarker marker) {
+      this(issueId, ((mask & 2) != 0 ? null : lastOccurrence), ((mask & 4) != 0 ? 1 : numberOfOccurrences), ((mask & 8) != 0 ? BikeGeneration.NONE : bikeGeneration), ((mask & 16) != 0 ? "" : snapshot));
    }
 
    @NotNull
@@ -70,8 +70,8 @@ public final class BikeComponentIssueMetaData extends IssueMetaData {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{this.getIssueId(), this.getLastOccurrence(), this.getNumberOfOccurrences(), this.getBikeGeneration(), this.snapshot};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{this.getIssueId(), this.getLastOccurrence(), this.getNumberOfOccurrences(), this.getBikeGeneration(), this.snapshot};
+      return Objects.hash(hashValues);
    }
 
    @NotNull

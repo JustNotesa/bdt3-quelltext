@@ -51,8 +51,8 @@ public final class DescriptionItem {
       this.text = text;
    }
 
-   public DescriptionItem(String var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public DescriptionItem(String icon, String title, String text, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : icon), ((mask & 2) != 0 ? null : title), ((mask & 4) != 0 ? null : text));
    }
 
    @Nullable
@@ -92,20 +92,20 @@ public final class DescriptionItem {
       return new DescriptionItem(icon, title, text);
    }
 
-   public static DescriptionItem copy$default(DescriptionItem var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.icon;
+   public static DescriptionItem copy$default(DescriptionItem self, String icon, String title, String text, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         icon = self.icon;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.title;
+      if ((mask & 2) != 0) {
+         title = self.title;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.text;
+      if ((mask & 4) != 0) {
+         text = self.text;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(icon, title, text);
    }
 
    @NotNull
@@ -128,11 +128,11 @@ public final class DescriptionItem {
       } else if (!(other instanceof DescriptionItem)) {
          return false;
       } else {
-         DescriptionItem var2 = (DescriptionItem)other;
-         if (!Intrinsics.areEqual(this.icon, var2.icon)) {
+         DescriptionItem otherModel = (DescriptionItem)other;
+         if (!Intrinsics.areEqual(this.icon, otherModel.icon)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.title, var2.title) ? false : Intrinsics.areEqual(this.text, var2.text);
+            return !Intrinsics.areEqual(this.title, otherModel.title) ? false : Intrinsics.areEqual(this.text, otherModel.text);
          }
       }
    }

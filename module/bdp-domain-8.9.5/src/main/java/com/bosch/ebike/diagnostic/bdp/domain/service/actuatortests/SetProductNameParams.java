@@ -57,8 +57,8 @@ public final class SetProductNameParams {
       this.deviceId = deviceId;
    }
 
-   public SetProductNameParams(ActuatorTestId var1, String var2, DeviceIdentifier var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public SetProductNameParams(ActuatorTestId testId, String componentName, DeviceIdentifier deviceId, int mask, DefaultConstructorMarker marker) {
+      this(testId, componentName, ((mask & 4) != 0 ? null : deviceId));
    }
 
    @NotNull
@@ -97,20 +97,20 @@ public final class SetProductNameParams {
       return new SetProductNameParams(testId, componentName, deviceId);
    }
 
-   public static SetProductNameParams copy$default(SetProductNameParams var0, ActuatorTestId var1, String var2, DeviceIdentifier var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.testId;
+   public static SetProductNameParams copy$default(SetProductNameParams this$0, ActuatorTestId testId, String componentName, DeviceIdentifier deviceId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         testId = this$0.testId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.componentName;
+      if ((mask & 2) != 0) {
+         componentName = this$0.componentName;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.deviceId;
+      if ((mask & 4) != 0) {
+         deviceId = this$0.deviceId;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(testId, componentName, deviceId);
    }
 
    @NotNull
@@ -130,12 +130,12 @@ public final class SetProductNameParams {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SetProductNameParams var2)) {
+      } else if (!(other instanceof SetProductNameParams otherParams)) {
          return false;
-      } else if (this.testId != var2.testId) {
+      } else if (this.testId != otherParams.testId) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.componentName, var2.componentName) ? false : Intrinsics.areEqual(this.deviceId, var2.deviceId);
+         return !Intrinsics.areEqual(this.componentName, otherParams.componentName) ? false : Intrinsics.areEqual(this.deviceId, otherParams.deviceId);
       }
    }
 }

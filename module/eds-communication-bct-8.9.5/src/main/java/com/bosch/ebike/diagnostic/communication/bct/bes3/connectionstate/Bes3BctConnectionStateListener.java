@@ -19,5 +19,5 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface Bes3BctConnectionStateListener {
-   void bctConnectionStateChanged(@NotNull Bes3BctConnectionState var1);
+   void bctConnectionStateChanged(@NotNull Bes3BctConnectionState bctConnectionState);
 }

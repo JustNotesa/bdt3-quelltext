@@ -58,11 +58,11 @@ public final class Product2Response {
       this.response = response;
    }
 
-   public Product2Response(Boolean var1, Object var2, Product2 var3, int var4, DefaultConstructorMarker var5) {
+   public Product2Response(Boolean success, Object input, Product2 response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (Product2)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (Product2)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -103,20 +103,20 @@ public final class Product2Response {
       return new Product2Response(success, input, response);
    }
 
-   public static Product2Response copy$default(Product2Response var0, Boolean var1, Object var2, Product2 var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+   public static Product2Response copy$default(Product2Response self, Boolean success, Object input, Product2 response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -136,12 +136,12 @@ public final class Product2Response {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Product2Response var2)) {
+      } else if (!(other instanceof Product2Response otherProduct2Response)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherProduct2Response.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherProduct2Response.input) ? false : Intrinsics.areEqual(this.response, otherProduct2Response.response);
       }
    }
 

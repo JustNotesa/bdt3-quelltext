@@ -99,44 +99,44 @@ public final class ObcResetTuningDetectionFacadeImpl extends HttpService impleme
       Intrinsics.checkNotNullParameter(data, "data");
       ResetTuningDetectionContainerRequest body = this.createRequestBody(data);
 
-      Either var3;
+      Either result;
       try {
-         BikeServiceApi var10 = this.api;
+         BikeServiceApi bikeServiceApi = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
-            var10 = null;
+            bikeServiceApi = null;
          }
 
-         String containerBase64 = var10.resetTuningDetectionPost(this.getUserAgent(), body).component1();
+         String containerBase64 = bikeServiceApi.resetTuningDetectionPost(this.getUserAgent(), body).component1();
          byte[] container = Base64.decode(containerBase64);
-         Either var11 = Either.right(container);
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n      val (containerBa\u2026er.right(container)\n    }");
-         var3 = var11;
+         Either rightResult = Either.right(container);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "{\n      val (containerBa\u2026er.right(container)\n    }");
+         result = rightResult;
       } catch (ServerException e) {
          LOGGER.error("Error getting reset tuning detection container", e);
-         Either var9 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var9, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
-         var3 = var9;
+         Either serverErrorResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(serverErrorResult, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
+         result = serverErrorResult;
       } catch (ClientException e) {
          LOGGER.error("Error getting reset tuning detection container", e);
-         Either var10000 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
-         var3 = var10000;
+         Either clientErrorResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(clientErrorResult, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
+         result = clientErrorResult;
       }
 
-      return var3;
+      return result;
    }
 
    private final ResetTuningDetectionContainerRequest createRequestBody(TuningDetectionData data) {
-      int var10002 = data.getDuTuningDetectionNonce();
-      String var10003 = data.getDuProductCode();
-      String var10004 = data.getDuSerialNumber();
-      String var10005 = data.getDuPartNumber();
-      String var10006 = data.getDuSoftwareVersion().toString();
-      Intrinsics.checkNotNullExpressionValue(var10006, "data.duSoftwareVersion.toString()");
-      String var10007 = data.getDuHardwareSoftwareVersion().toString();
-      Intrinsics.checkNotNullExpressionValue(var10007, "data.duHardwareSoftwareVersion.toString()");
-      BikeComponent bikeComponent = new BikeComponent(var10002, var10003, var10004, var10005, var10006, var10007);
+      int duTuningDetectionNonce = data.getDuTuningDetectionNonce();
+      String duProductCode = data.getDuProductCode();
+      String duSerialNumber = data.getDuSerialNumber();
+      String duPartNumber = data.getDuPartNumber();
+      String duSoftwareVersion = data.getDuSoftwareVersion().toString();
+      Intrinsics.checkNotNullExpressionValue(duSoftwareVersion, "data.duSoftwareVersion.toString()");
+      String duHardwareSoftwareVersion = data.getDuHardwareSoftwareVersion().toString();
+      Intrinsics.checkNotNullExpressionValue(duHardwareSoftwareVersion, "data.duHardwareSoftwareVersion.toString()");
+      BikeComponent bikeComponent = new BikeComponent(duTuningDetectionNonce, duProductCode, duSerialNumber, duPartNumber, duSoftwareVersion, duHardwareSoftwareVersion);
       ResetTuningDetectionContainerRequest body = new ResetTuningDetectionContainerRequest(bikeComponent, data.getDuSystemId());
       LOGGER.debug("Reset tuning detection request body: '{}'", body);
       return body;

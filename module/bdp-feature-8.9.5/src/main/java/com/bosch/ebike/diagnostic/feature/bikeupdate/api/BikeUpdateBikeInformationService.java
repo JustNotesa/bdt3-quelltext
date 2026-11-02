@@ -59,10 +59,10 @@ public final class BikeUpdateBikeInformationService extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] generationMapping = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         $EnumSwitchMapping$0 = generationMapping;
       }
    }
 
@@ -92,39 +92,39 @@ public final class BikeUpdateBikeInformationService extends AbstractService {
    @NotNull
    public final Flow<BikeUpdateComponentInfo> getComponentInfo(@NotNull IbdUpdateComponentId component) {
       Intrinsics.checkNotNullParameter(component, "component");
-      IbdUpdateComponentId var2 = component;
-      Flow var10000;
-      if (var2 instanceof IbdUpdateComponentIdBes2) {
-         var10000 = this.bikeUpdateBikeInformationServiceBes2.getComponentInfos((IbdUpdateComponentIdBes2)component);
+      IbdUpdateComponentId componentId = component;
+      Flow componentInfos;
+      if (componentId instanceof IbdUpdateComponentIdBes2) {
+         componentInfos = this.bikeUpdateBikeInformationServiceBes2.getComponentInfos((IbdUpdateComponentIdBes2)component);
       } else {
-         if (!(var2 instanceof IbdUpdateComponentIdBes3)) {
-            String var3 = "unexpected ID: " + component;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(componentId instanceof IbdUpdateComponentIdBes3)) {
+            String unexpectedId = "unexpected ID: " + component;
+            throw new NotImplementedError("An operation is not implemented: " + unexpectedId);
          }
 
-         var10000 = this.bikeUpdateBikeInformationServiceBes3.getComponentInfos((IbdUpdateComponentIdBes3)component);
+         componentInfos = this.bikeUpdateBikeInformationServiceBes3.getComponentInfos((IbdUpdateComponentIdBes3)component);
       }
 
-      return var10000;
+      return componentInfos;
    }
 
    @NotNull
    public final BikeUpdateComponentInfo getComponentInfoNow(@NotNull IbdUpdateComponentId component) {
       Intrinsics.checkNotNullParameter(component, "component");
-      IbdUpdateComponentId var2 = component;
-      BikeUpdateComponentInfo var10000;
-      if (var2 instanceof IbdUpdateComponentIdBes2) {
-         var10000 = this.bikeUpdateBikeInformationServiceBes2.getComponentInfosNow((IbdUpdateComponentIdBes2)component);
+      IbdUpdateComponentId componentId = component;
+      BikeUpdateComponentInfo componentInfo;
+      if (componentId instanceof IbdUpdateComponentIdBes2) {
+         componentInfo = this.bikeUpdateBikeInformationServiceBes2.getComponentInfosNow((IbdUpdateComponentIdBes2)component);
       } else {
-         if (!(var2 instanceof IbdUpdateComponentIdBes3)) {
-            String var3 = "unexpected ID: " + component;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(componentId instanceof IbdUpdateComponentIdBes3)) {
+            String unexpectedId = "unexpected ID: " + component;
+            throw new NotImplementedError("An operation is not implemented: " + unexpectedId);
          }
 
-         var10000 = this.bikeUpdateBikeInformationServiceBes3.getComponentInfosNow((IbdUpdateComponentIdBes3)component);
+         componentInfo = this.bikeUpdateBikeInformationServiceBes3.getComponentInfosNow((IbdUpdateComponentIdBes3)component);
       }
 
-      return var10000;
+      return componentInfo;
    }
 
    @NotNull
@@ -157,19 +157,19 @@ public final class BikeUpdateBikeInformationService extends AbstractService {
    @NotNull
    public final TYPE getFallbackType(@NotNull IbdUpdateComponentId component) {
       Intrinsics.checkNotNullParameter(component, "component");
-      IbdUpdateComponentId var2 = component;
-      TYPE var10000;
-      if (var2 instanceof IbdUpdateComponentIdBes2) {
-         var10000 = this.bikeUpdateBikeInformationServiceBes2.getFallbackType((IbdUpdateComponentIdBes2)component);
+      IbdUpdateComponentId componentId = component;
+      TYPE fallbackType;
+      if (componentId instanceof IbdUpdateComponentIdBes2) {
+         fallbackType = this.bikeUpdateBikeInformationServiceBes2.getFallbackType((IbdUpdateComponentIdBes2)component);
       } else {
-         if (!(var2 instanceof IbdUpdateComponentIdBes3)) {
-            String var3 = "unexpected ID: " + component;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(componentId instanceof IbdUpdateComponentIdBes3)) {
+            String unexpectedId = "unexpected ID: " + component;
+            throw new NotImplementedError("An operation is not implemented: " + unexpectedId);
          }
 
-         var10000 = this.bikeUpdateBikeInformationServiceBes3.getFallbackType((IbdUpdateComponentIdBes3)component);
+         fallbackType = this.bikeUpdateBikeInformationServiceBes3.getFallbackType((IbdUpdateComponentIdBes3)component);
       }
 
-      return var10000;
+      return fallbackType;
    }
 }

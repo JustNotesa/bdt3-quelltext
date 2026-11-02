@@ -39,40 +39,40 @@ public final class DiagnosticOverviewService$special$$inlined$flatMapLatest$2
    Object L$1;
    final DiagnosticOverviewService this$0;
 
-   public DiagnosticOverviewService$special$$inlined$flatMapLatest$2(Continuation $completion, DiagnosticOverviewService var2) {
+   public DiagnosticOverviewService$special$$inlined$flatMapLatest$2(Continuation $completion, DiagnosticOverviewService service) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
-            FlowCollector var5;
-            Flow var8;
+            FlowCollector collector;
+            Flow flow;
             label17: {
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                Object it = this.L$1;
-               var5 = $this$transformLatest;
+               collector = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               DiagnosticOverviewSource var10000 = DiagnosticOverviewService.access$getImpl(this.this$0, itx);
-               if (var10000 != null) {
-                  var8 = var10000.getOdometer();
-                  if (var8 != null) {
+               DiagnosticOverviewSource source = DiagnosticOverviewService.access$getImpl(this.this$0, itx);
+               if (source != null) {
+                  flow = source.getOdometer();
+                  if (flow != null) {
                      break label17;
                   }
                }
 
-               var8 = FlowKt.flowOf((Object)null);
+               flow = FlowKt.flowOf((Object)null);
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var8, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, flow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -87,9 +87,9 @@ public final class DiagnosticOverviewService$special$$inlined$flatMapLatest$2
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Long> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      DiagnosticOverviewService$special$$inlined$flatMapLatest$2 var4 = new DiagnosticOverviewService$special$$inlined$flatMapLatest$2(p3, this.this$0);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      DiagnosticOverviewService$special$$inlined$flatMapLatest$2 lambda = new DiagnosticOverviewService$special$$inlined$flatMapLatest$2(p3, this.this$0);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

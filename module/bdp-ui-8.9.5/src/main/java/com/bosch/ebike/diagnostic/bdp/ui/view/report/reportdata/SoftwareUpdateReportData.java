@@ -139,12 +139,12 @@ public final class SoftwareUpdateReportData extends ReportWithHeaderAndSubtitle 
       return new SoftwareUpdateReportData(entry);
    }
 
-   public static SoftwareUpdateReportData copy$default(SoftwareUpdateReportData var0, ServiceBookEntry var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.entry;
+   public static SoftwareUpdateReportData copy$default(SoftwareUpdateReportData instance, ServiceBookEntry entry, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         entry = instance.entry;
       }
 
-      return var0.copy(var1);
+      return instance.copy(entry);
    }
 
    @NotNull
@@ -163,7 +163,7 @@ public final class SoftwareUpdateReportData extends ReportWithHeaderAndSubtitle 
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof SoftwareUpdateReportData var2) ? false : Intrinsics.areEqual(this.entry, var2.entry);
+         return !(other instanceof SoftwareUpdateReportData otherSoftwareUpdateReportData) ? false : Intrinsics.areEqual(this.entry, otherSoftwareUpdateReportData.entry);
       }
    }
 }

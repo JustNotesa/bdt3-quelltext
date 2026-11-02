@@ -78,16 +78,16 @@ public final class OemUserProfileOemDto {
       return new OemUserProfileOemDto(name, brands);
    }
 
-   public static OemUserProfileOemDto copy$default(OemUserProfileOemDto var0, String var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.name;
+   public static OemUserProfileOemDto copy$default(OemUserProfileOemDto self, String name, List brands, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = self.name;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.brands;
+      if ((mask & 2) != 0) {
+         brands = self.brands;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(name, brands);
    }
 
    @NotNull
@@ -106,10 +106,10 @@ public final class OemUserProfileOemDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof OemUserProfileOemDto var2)) {
+      } else if (!(other instanceof OemUserProfileOemDto otherOemUserProfileOemDto)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.name, var2.name) ? false : Intrinsics.areEqual(this.brands, var2.brands);
+         return !Intrinsics.areEqual(this.name, otherOemUserProfileOemDto.name) ? false : Intrinsics.areEqual(this.brands, otherOemUserProfileOemDto.brands);
       }
    }
 }

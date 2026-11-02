@@ -133,8 +133,8 @@ public final class BikeDataCollector {
       if (isConnected) {
          this.lastOemBikeId = this.mixin.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBikeId());
          this.lastBrandName = this.mixin.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBrandName());
-         UUID var10001 = this.mixin.getBus().read(DriveUnit.INSTANCE.getDataPoints().getBikeId());
-         this.lastSystemIdAsString = var10001 != null ? var10001.toString() : null;
+         UUID bikeId = this.mixin.getBus().read(DriveUnit.INSTANCE.getDataPoints().getBikeId());
+         this.lastSystemIdAsString = bikeId != null ? bikeId.toString() : null;
       }
    }
 
@@ -199,9 +199,9 @@ public final class BikeDataCollector {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeDataCollector.$1 var3 = new BikeDataCollector.$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         BikeDataCollector.$1 continuation = new BikeDataCollector.$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

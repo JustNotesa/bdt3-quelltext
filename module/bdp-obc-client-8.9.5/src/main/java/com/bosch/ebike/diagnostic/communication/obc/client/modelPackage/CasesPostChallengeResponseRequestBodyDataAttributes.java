@@ -81,17 +81,17 @@ public final class CasesPostChallengeResponseRequestBodyDataAttributes {
    }
 
    public static CasesPostChallengeResponseRequestBodyDataAttributes copy$default(
-      CasesPostChallengeResponseRequestBodyDataAttributes var0, String var1, Bes2DeviceType var2, int var3, Object var4
+      CasesPostChallengeResponseRequestBodyDataAttributes self, String challenge, Bes2DeviceType deviceType, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.challenge;
+      if ((mask & 1) != 0) {
+         challenge = self.challenge;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.deviceType;
+      if ((mask & 2) != 0) {
+         deviceType = self.deviceType;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(challenge, deviceType);
    }
 
    @NotNull
@@ -110,10 +110,12 @@ public final class CasesPostChallengeResponseRequestBodyDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPostChallengeResponseRequestBodyDataAttributes var2)) {
+      } else if (!(other instanceof CasesPostChallengeResponseRequestBodyDataAttributes otherCasesPostChallengeResponseRequestBodyDataAttributes)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.challenge, var2.challenge) ? false : this.deviceType == var2.deviceType;
+         return !Intrinsics.areEqual(this.challenge, otherCasesPostChallengeResponseRequestBodyDataAttributes.challenge)
+            ? false
+            : this.deviceType == otherCasesPostChallengeResponseRequestBodyDataAttributes.deviceType;
       }
    }
 }

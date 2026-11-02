@@ -54,8 +54,8 @@ public final class LockMinusConfigurationMinusResponse {
       this.configurationContainers = configurationContainers;
    }
 
-   public LockMinusConfigurationMinusResponse(UUID var1, List var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public LockMinusConfigurationMinusResponse(UUID bikeId, List configurationContainers, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : bikeId), ((mask & 2) != 0 ? null : configurationContainers));
    }
 
    @Nullable
@@ -86,16 +86,16 @@ public final class LockMinusConfigurationMinusResponse {
       return new LockMinusConfigurationMinusResponse(bikeId, configurationContainers);
    }
 
-   public static LockMinusConfigurationMinusResponse copy$default(LockMinusConfigurationMinusResponse var0, UUID var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.bikeId;
+   public static LockMinusConfigurationMinusResponse copy$default(LockMinusConfigurationMinusResponse response, UUID bikeId, List configurationContainers, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         bikeId = response.bikeId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.configurationContainers;
+      if ((mask & 2) != 0) {
+         configurationContainers = response.configurationContainers;
       }
 
-      return var0.copy(var1, var2);
+      return response.copy(bikeId, configurationContainers);
    }
 
    @NotNull
@@ -114,10 +114,10 @@ public final class LockMinusConfigurationMinusResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LockMinusConfigurationMinusResponse var2)) {
+      } else if (!(other instanceof LockMinusConfigurationMinusResponse otherResponse)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bikeId, var2.bikeId) ? false : Intrinsics.areEqual(this.configurationContainers, var2.configurationContainers);
+         return !Intrinsics.areEqual(this.bikeId, otherResponse.bikeId) ? false : Intrinsics.areEqual(this.configurationContainers, otherResponse.configurationContainers);
       }
    }
 

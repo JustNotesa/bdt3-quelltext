@@ -67,8 +67,8 @@ public final class ComponentTestList {
 
       for (Object element$iv$iv : $this$associateByTo$iv$iv) {
          ComponentTest it = (ComponentTest)element$iv$iv;
-         Map var13 = destination$iv$iv;
-         var13.put(it.getComponent(), element$iv$iv);
+         Map destination = destination$iv$iv;
+         destination.put(it.getComponent(), element$iv$iv);
       }
 
       return destination$iv$iv;
@@ -100,12 +100,12 @@ public final class ComponentTestList {
       return new ComponentTestList(componentTests);
    }
 
-   public static ComponentTestList copy$default(ComponentTestList var0, Map var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.componentTests;
+   public static ComponentTestList copy$default(ComponentTestList this$0, Map componentTests, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         componentTests = this$0.componentTests;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(componentTests);
    }
 
    @NotNull
@@ -124,7 +124,7 @@ public final class ComponentTestList {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof ComponentTestList var2) ? false : Intrinsics.areEqual(this.componentTests, var2.componentTests);
+         return !(other instanceof ComponentTestList otherList) ? false : Intrinsics.areEqual(this.componentTests, otherList.componentTests);
       }
    }
 }

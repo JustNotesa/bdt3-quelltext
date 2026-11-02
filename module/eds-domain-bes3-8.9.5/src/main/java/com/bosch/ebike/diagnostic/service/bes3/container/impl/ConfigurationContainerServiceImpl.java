@@ -270,9 +270,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
    private final Either<ErrorResult, byte[]> createPayload(IdentificationData identificationData, CompleteConfiguration config) {
       UUID uuid = UUID.randomUUID();
       Builder payloadBuilder = ConfigurationContainer.newBuilder();
-      com.bosch.ebike.bes3.ConfigurationContainer.MetaData.Builder var10000 = MetaData.newBuilder();
+      com.bosch.ebike.bes3.ConfigurationContainer.MetaData.Builder metaDataBuilderRaw = MetaData.newBuilder();
       Intrinsics.checkNotNullExpressionValue(uuid, "uuid");
-      com.bosch.ebike.bes3.ConfigurationContainer.MetaData.Builder metaData = var10000.setContainerId(ByteString.copyFrom(ConversionsKt.toByteBuffer(uuid)))
+      com.bosch.ebike.bes3.ConfigurationContainer.MetaData.Builder metaData = metaDataBuilderRaw.setContainerId(ByteString.copyFrom(ConversionsKt.toByteBuffer(uuid)))
          .setContainerType(ConfigurationContainerType.CONFIGURATION)
          .setProductCode(identificationData.getProductCode())
          .setMinimumReleaseId(0);
@@ -284,9 +284,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       if (partNumber != null) {
          deviceIdentification.setPartNumber(partNumber);
       } else if (!partNumberMayBeMissing) {
-         Either var13 = Either.left(MissingBikeDetails.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var13, "left(ConfigurationContai\u2026rrors.MissingBikeDetails)");
-         return var13;
+         Either missingBikeDetailsResult = Either.left(MissingBikeDetails.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(missingBikeDetailsResult, "left(ConfigurationContai\u2026rrors.MissingBikeDetails)");
+         return missingBikeDetailsResult;
       }
 
       metaData.addDeviceIds(deviceIdentification.build());
@@ -294,28 +294,28 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Intrinsics.checkNotNullExpressionValue(payloadBuilder, "payloadBuilder");
       payloadBuilder = this.addDataPoints(identificationData, payloadBuilder, Bike.getComponent(identificationData.getProductCode()), config);
       byte[] payloadBytes = payloadBuilder.build().toByteArray();
-      Either var12;
+      Either payloadResult;
       if (payloadBytes.length + 15 > 32767) {
-         var12 = Either.left(PayloadLengthExceeded.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n      Either.left(Conf\u2026loadLengthExceeded)\n    }");
+         payloadResult = Either.left(PayloadLengthExceeded.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(payloadResult, "{\n      Either.left(Conf\u2026loadLengthExceeded)\n    }");
       } else {
-         var12 = Either.right(payloadBytes);
-         Intrinsics.checkNotNullExpressionValue(var12, "right(payloadBytes)");
+         payloadResult = Either.right(payloadBytes);
+         Intrinsics.checkNotNullExpressionValue(payloadResult, "right(payloadBytes)");
       }
 
-      return var12;
+      return payloadResult;
    }
 
    private final byte[] createHeader(byte[] payloadBytes) {
       byte[] headerBytes = new byte[15];
       ByteBuffer header = ByteBuffer.wrap(headerBytes);
       header.order(ByteOrder.LITTLE_ENDIAN);
-      String var4 = "BES3CONFIG";
-      Charset var10001 = StandardCharsets.UTF_8;
+      String headerMagic = "BES3CONFIG";
+      Charset charset = StandardCharsets.UTF_8;
       Intrinsics.checkNotNullExpressionValue(StandardCharsets.UTF_8, "UTF_8");
-      byte[] var5 = var4.getBytes(var10001);
-      Intrinsics.checkNotNullExpressionValue(var5, "this as java.lang.String).getBytes(charset)");
-      header.put(var5);
+      byte[] headerMagicBytes = headerMagic.getBytes(charset);
+      Intrinsics.checkNotNullExpressionValue(headerMagicBytes, "this as java.lang.String).getBytes(charset)");
+      header.put(headerMagicBytes);
       LOGGER.info("Use container format version: {}", (byte)4);
       header.put((byte)4);
       header.putShort((short)(payloadBytes.length + 15));
@@ -330,12 +330,12 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Intrinsics.checkNotNullParameter(config, "config");
       AbstractService this_$iv = this;
 
-      Either var6;
+      Either containerResult;
       try {
-         Either var12 = this.createPayload(component, config)
+         Either payloadResult = this.createPayload(component, config)
             .mapRight(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainerForBackup$lambda$1$lambda$0(this, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026es\n      totalBytes\n    }");
-         return var12;
+         Intrinsics.checkNotNullExpressionValue(payloadResult, "createPayload(component,\u2026es\n      totalBytes\n    }");
+         return payloadResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -346,18 +346,18 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var11 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var6 = var11;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            containerResult = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var6 = var10000;
+            Either exceptionThrownResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrownResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            containerResult = exceptionThrownResult;
          }
       }
 
-      return var6;
+      return containerResult;
    }
 
    @NotNull
@@ -367,11 +367,11 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Intrinsics.checkNotNullParameter(config, "config");
       AbstractService this_$iv = this;
 
-      Either var6;
+      Either containerResult;
       try {
-         Either var12 = this.createPayload(component, config).andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6(this, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var12, "createPayload(component,\u2026)\n        }\n      }\n    }");
-         return var12;
+         Either payloadResult = this.createPayload(component, config).andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6(this, lp$0));
+         Intrinsics.checkNotNullExpressionValue(payloadResult, "createPayload(component,\u2026)\n        }\n      }\n    }");
+         return payloadResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -382,18 +382,18 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var11 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var6 = var11;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            containerResult = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var6 = var10000;
+            Either exceptionThrownResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrownResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            containerResult = exceptionThrownResult;
          }
       }
 
-      return var6;
+      return containerResult;
    }
 
    private final Either<ErrorResult, Resource> buildOverallContainer(byte[] headerBytes, byte[] payloadBytes, byte[] signatureBytes, byte[] certificateChain) {
@@ -403,15 +403,15 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       checksumBuilder.update(signatureBytes);
       String checksumString = Hex.encodeHexString(checksumBuilder.digest());
       if (checksumString.length() < 32) {
-         Either var13 = Either.left(new ExceptionThrown(new Exception("Checksum too short! " + checksumString)));
-         Intrinsics.checkNotNullExpressionValue(var13, "left(ExceptionThrown(Exc\u2026hort! $checksumString\")))");
-         return var13;
+         Either checksumTooShortResult = Either.left(new ExceptionThrown(new Exception("Checksum too short! " + checksumString)));
+         Intrinsics.checkNotNullExpressionValue(checksumTooShortResult, "left(ExceptionThrown(Exc\u2026hort! $checksumString\")))");
+         return checksumTooShortResult;
       }
 
       Intrinsics.checkNotNullExpressionValue(checksumString, "checksumString");
-      String var10000 = checksumString.substring(0, 32);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      String checksumFileName = var10000 + ".ccf";
+      String checksumPrefix = checksumString.substring(0, 32);
+      Intrinsics.checkNotNullExpressionValue(checksumPrefix, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      String checksumFileName = checksumPrefix + ".ccf";
       byte[] allBytes = new byte[headerBytes.length + payloadBytes.length + signatureBytes.length + certificateChain.length];
       System.arraycopy(headerBytes, 0, allBytes, 0, headerBytes.length);
       System.arraycopy(payloadBytes, 0, allBytes, headerBytes.length, payloadBytes.length);
@@ -428,9 +428,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       }
 
       Direct resource = new Direct(checksumFileName, allBytes);
-      Either var12 = Either.right(resource);
-      Intrinsics.checkNotNullExpressionValue(var12, "right(resource)");
-      return var12;
+      Either resourceResult = Either.right(resource);
+      Intrinsics.checkNotNullExpressionValue(resourceResult, "right(resource)");
+      return resourceResult;
    }
 
    private final Either<ErrorResult, Pair<byte[], byte[]>> calculateChecksum(byte[] headerBytes, byte[] payloadBytes, SecurityModuleDriver driver) {
@@ -438,11 +438,11 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       checksumBuilder.update(headerBytes);
       checksumBuilder.update(payloadBytes);
       byte[] checksum = checksumBuilder.digest();
-      Either var10000 = driver.signEddsa(checksum)
+      Either signatureResult = driver.signEddsa(checksum)
          .guard(ConfigurationContainerServiceImpl::calculateChecksum$lambda$8, ConfigurationContainerServiceImpl::calculateChecksum$lambda$9)
          .and(driver.getCertificateChain());
-      Intrinsics.checkNotNullExpressionValue(var10000, "driver\n      .signEddsa(\u2026(driver.certificateChain)");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(signatureResult, "driver\n      .signEddsa(\u2026(driver.certificateChain)");
+      return signatureResult;
    }
 
    private final Builder addDataPoints(IdentificationData componentVersions, Builder builder, Component forComponent, CompleteConfiguration config) {
@@ -452,16 +452,16 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       if (forComponent == DriveUnit.INSTANCE) {
          Intrinsics.checkNotNullExpressionValue(dataPoints, "dataPoints");
          this.addDuDataPoints(config, dataPoints, configData, container, componentVersions);
-         CcfLowPrioDataPointValues var10000;
+         CcfLowPrioDataPointValues lowPrioValuesRaw;
          if (config.getBikeProductionData().isEditWithoutContainer()) {
-            var10000 = this.addDuDataPointsWithoutProductionContainer(componentVersions, config, dataPoints);
+            lowPrioValuesRaw = this.addDuDataPointsWithoutProductionContainer(componentVersions, config, dataPoints);
          } else {
-            ProductionContainerData var10005 = config.getProductionContainer();
-            Intrinsics.checkNotNull(var10005);
-            var10000 = this.addDuDataPointsWithProductionContainer(componentVersions, config, dataPoints, configData, var10005);
+            ProductionContainerData productionContainerData = config.getProductionContainer();
+            Intrinsics.checkNotNull(productionContainerData);
+            lowPrioValuesRaw = this.addDuDataPointsWithProductionContainer(componentVersions, config, dataPoints, configData, productionContainerData);
          }
 
-         CcfLowPrioDataPointValues lowPrioValues = var10000;
+         CcfLowPrioDataPointValues lowPrioValues = lowPrioValuesRaw;
          this.addDuDataPointsLowPrio(dataPoints, configData, container, lowPrioValues);
       } else if (forComponent == RemoteControl.INSTANCE) {
          Intrinsics.checkNotNullExpressionValue(dataPoints, "dataPoints");
@@ -477,32 +477,32 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
    private final void addAbsDataPoints(com.bosch.ebike.bes3.ConfigurationContainer.DataPoints.Builder dataPoints, ConfigurationData configData) {
       com.bosch.ebike.messagebus.MessageBus.AntiLockBrakeSystem c = this.messageBus.getAntiLockBrakeSystem();
-      DataPoint var10002 = c.getFrontBrakeDiscSize();
-      com.bosch.ebike.bes3.messagebus.SafeUint16.Builder var10003 = SafeUint16.newBuilder();
-      Integer var10004 = configData.getFrontBrakeDiscDiameter();
-      Intrinsics.checkNotNull(var10004);
-      var10003 = var10003.setValue(var10004);
-      Short var10005 = configData.getFrontBrakeDiscDiameterChecksum();
-      Intrinsics.checkNotNull(var10005);
-      this.addDataPoint(dataPoints, var10002, var10003.setChecksum(65535 & var10005).build());
-      var10002 = c.getFrontBrakeFoundation();
-      com.bosch.ebike.bes3.messagebus.SafeShortString.Builder var7 = SafeShortString.newBuilder().setType(configData.getFrontBrakeDiscCalliper());
-      var10005 = configData.getFrontBrakeDiscCalliperChecksum();
-      Intrinsics.checkNotNull(var10005);
-      this.addDataPoint(dataPoints, var10002, var7.setChecksum(65535 & var10005).build());
+      DataPoint dataPoint = c.getFrontBrakeDiscSize();
+      com.bosch.ebike.bes3.messagebus.SafeUint16.Builder safeUint16Builder = SafeUint16.newBuilder();
+      Integer frontBrakeDiscDiameter = configData.getFrontBrakeDiscDiameter();
+      Intrinsics.checkNotNull(frontBrakeDiscDiameter);
+      safeUint16Builder = safeUint16Builder.setValue(frontBrakeDiscDiameter);
+      Short checksum = configData.getFrontBrakeDiscDiameterChecksum();
+      Intrinsics.checkNotNull(checksum);
+      this.addDataPoint(dataPoints, dataPoint, safeUint16Builder.setChecksum(65535 & checksum).build());
+      dataPoint = c.getFrontBrakeFoundation();
+      com.bosch.ebike.bes3.messagebus.SafeShortString.Builder safeShortStringBuilder = SafeShortString.newBuilder().setType(configData.getFrontBrakeDiscCalliper());
+      checksum = configData.getFrontBrakeDiscCalliperChecksum();
+      Intrinsics.checkNotNull(checksum);
+      this.addDataPoint(dataPoints, dataPoint, safeShortStringBuilder.setChecksum(65535 & checksum).build());
       this.addDataPoint(
          dataPoints,
          c.getAbsCalibrationType(),
          SafeShortString.newBuilder().setType(configData.getAbsCalibration()).setChecksum(65535 & configData.getAbsCalibrationChecksum()).build()
       );
-      var10002 = c.getFrontWheelCircumference();
-      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder var8 = SafeUint16NormFactor10.newBuilder();
-      Double var10 = configData.getFrontWheelCircumference();
-      Intrinsics.checkNotNull(var10);
-      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder var9 = var8.setValue((int)(var10 * 10));
-      var10005 = configData.getFrontWheelCircumferenceChecksum();
-      Intrinsics.checkNotNull(var10005);
-      this.addDataPoint(dataPoints, var10002, var9.setChecksum(65535 & var10005).build());
+      dataPoint = c.getFrontWheelCircumference();
+      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder safeUint16NormFactor10Builder = SafeUint16NormFactor10.newBuilder();
+      Double frontWheelCircumference = configData.getFrontWheelCircumference();
+      Intrinsics.checkNotNull(frontWheelCircumference);
+      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder safeUint16NormFactor10ValueBuilder = safeUint16NormFactor10Builder.setValue((int)(frontWheelCircumference * 10));
+      checksum = configData.getFrontWheelCircumferenceChecksum();
+      Intrinsics.checkNotNull(checksum);
+      this.addDataPoint(dataPoints, dataPoint, safeUint16NormFactor10ValueBuilder.setChecksum(65535 & checksum).build());
       if (CalibrationType.hasBrakeHoses(configData.getAbsCalibration())) {
          if (Objects.nonNull(configData.getBrakeHoseLengthFromMasterCylinder()) && Objects.nonNull(configData.getBrakeHoseLengthFromMasterCylinderChecksum())) {
             this.addDataPoint(
@@ -538,31 +538,31 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       this.addDataPoint(dataPoints, c.getTimeFormat(), TimeFormatEnumMessage.newBuilder().setValue(configData.getTimeFormat()).build());
       this.addDataPoint(dataPoints, c.getUnits(), UnitEnumMessage.newBuilder().setValue(configData.getLengthUnit()).build());
       if (Objects.nonNull(config.getBikeId())) {
-         DataPoint var10002 = c.getBikeId();
-         UUID var10003 = config.getBikeId();
-         this.addDataPoint(dataPoints, var10002, var10003 != null ? MessageBusConversionsKt.toUuid(var10003) : null);
+         DataPoint bikeIdDataPoint = c.getBikeId();
+         UUID bikeId = config.getBikeId();
+         this.addDataPoint(dataPoints, bikeIdDataPoint, bikeId != null ? MessageBusConversionsKt.toUuid(bikeId) : null);
       }
 
       this.addDataPoint(dataPoints, c.getLanguage(), Language.newBuilder().setValue(configData.getDisplayLanguage()).build());
 
       for (Integer bleDeviceId : container.getSuperfluousBleDevices()) {
-         CallableDataPoint<BleCentralPeripheralIdentifier, Unit> var10 = c.getBleCentralUnbookmark();
+         CallableDataPoint<BleCentralPeripheralIdentifier, Unit> bleCentralUnbookmarkDataPoint = c.getBleCentralUnbookmark();
          Intrinsics.checkNotNullExpressionValue(bleDeviceId, "bleDeviceId");
-         this.addDataPoint(dataPoints, var10, this.createUnBookmark(bleDeviceId));
+         this.addDataPoint(dataPoints, bleCentralUnbookmarkDataPoint, this.createUnBookmark(bleDeviceId));
       }
 
       for (byte[] macBytes : container.getBleMacAddresses()) {
-         CallableDataPoint<BleCentralBookmarkParameter, com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable> var11 = c.getBleCentralBookmark();
+         CallableDataPoint<BleCentralBookmarkParameter, com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable> bleCentralBookmarkDataPoint = c.getBleCentralBookmark();
          Intrinsics.checkNotNullExpressionValue(macBytes, "macBytes");
-         this.addDataPoint(dataPoints, var11, this.createBookmark(macBytes));
+         this.addDataPoint(dataPoints, bleCentralBookmarkDataPoint, this.createBookmark(macBytes));
       }
    }
 
    @NotNull
    public final BleCentralPeripheralIdentifier createUnBookmark(int id) {
-      BleCentralPeripheralIdentifier var10000 = BleCentralPeripheralIdentifier.newBuilder().setValue(id).build();
-      Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(id).build()");
-      return var10000;
+      BleCentralPeripheralIdentifier bleCentralPeripheralIdentifier = BleCentralPeripheralIdentifier.newBuilder().setValue(id).build();
+      Intrinsics.checkNotNullExpressionValue(bleCentralPeripheralIdentifier, "newBuilder().setValue(id).build()");
+      return bleCentralPeripheralIdentifier;
    }
 
    @NotNull
@@ -579,9 +579,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          builder.setBleAddress(macAddress).setBleAddressType(addressType).setDeviceId(bleDeviceID);
       }
 
-      BleCentralBookmarkParameter var10000 = builder.build();
-      Intrinsics.checkNotNullExpressionValue(var10000, "builder.build()");
-      return var10000;
+      BleCentralBookmarkParameter bleCentralBookmarkParameter = builder.build();
+      Intrinsics.checkNotNullExpressionValue(bleCentralBookmarkParameter, "builder.build()");
+      return bleCentralBookmarkParameter;
    }
 
    private final void addDuDataPointsLowPrio(
@@ -591,14 +591,14 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       CcfLowPrioDataPointValues extraInfo
    ) {
       com.bosch.ebike.messagebus.MessageBus.DriveUnit c = this.messageBus.getDriveUnit();
-      DataPoint var10002 = c.getOemFreeTextField();
-      com.bosch.ebike.bes3.messagebus.String30Message.Builder var10003 = String30Message.newBuilder();
-      String var10004 = container.getNote();
-      if (var10004 == null) {
-         var10004 = "";
+      DataPoint oemFreeTextFieldDataPoint = c.getOemFreeTextField();
+      com.bosch.ebike.bes3.messagebus.String30Message.Builder string30MessageBuilder = String30Message.newBuilder();
+      String note = container.getNote();
+      if (note == null) {
+         note = "";
       }
 
-      this.addDataPoint(dataPoints, var10002, var10003.setValue(var10004).build());
+      this.addDataPoint(dataPoints, oemFreeTextFieldDataPoint, string30MessageBuilder.setValue(note).build());
       this.addDataPoint(dataPoints, c.getAddingAssistModesLocked(), !Intrinsics.areEqual(true, configData.getAssistModesConfigurableIbd()));
       this.addDataPoint(dataPoints, c.getOemManufacturingLocation(), String30Message.newBuilder().setValue(configData.getProductionSite()).build());
       String manufacturingLine = this.settings.get(Setting.ProductionLocation);
@@ -630,29 +630,29 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
             .build()
       );
       if (Intrinsics.areEqual(true, configData.getLightAttached())) {
-         DataPoint var10002 = c.getBikeLightPower();
-         com.bosch.ebike.bes3.messagebus.Uint8NormFactor10Message.Builder var10003 = Uint8NormFactor10Message.newBuilder();
-         com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion var10004 = com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion;
-         Double var10005 = configData.getLightPower();
-         Intrinsics.checkNotNull(var10005);
-         this.addDataPoint(dataPoints, var10002, var10003.setValue(var10004.denormalizeBikeLightPower(var10005)).build());
+         DataPoint bikeLightPowerDataPoint = c.getBikeLightPower();
+         com.bosch.ebike.bes3.messagebus.Uint8NormFactor10Message.Builder uint8NormFactor10MessageBuilder = Uint8NormFactor10Message.newBuilder();
+         com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion bikeLightCompanion = com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion;
+         Double lightPower = configData.getLightPower();
+         Intrinsics.checkNotNull(lightPower);
+         this.addDataPoint(dataPoints, bikeLightPowerDataPoint, uint8NormFactor10MessageBuilder.setValue(bikeLightCompanion.denormalizeBikeLightPower(lightPower)).build());
       }
 
-      DataPoint var11 = c.getMaximumGearRatio();
-      com.bosch.ebike.bes3.messagebus.Uint16NormFactor100Message.Builder var16 = Uint16NormFactor100Message.newBuilder();
-      com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion var22 = com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion;
-      Double var24 = configData.getMaxGearTransmissionRatio();
-      Intrinsics.checkNotNull(var24);
-      this.addDataPoint(dataPoints, var11, var16.setValue(var22.denormalizeMaximumGearRatio(var24)).build());
-      var11 = c.getRearWheelCircumferenceOem();
-      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder var17 = SafeUint16NormFactor10.newBuilder();
-      double var23 = 10;
-      var24 = configData.getRearWheelCircumferenceOem();
-      Intrinsics.checkNotNull(var24);
-      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder var18 = var17.setValue((int)(var23 * var24));
-      Short var26 = configData.getRearWheelCircumferenceChecksum();
-      Intrinsics.checkNotNull(var26);
-      this.addDataPoint(dataPoints, var11, var18.setChecksum(65535 & var26).build());
+      DataPoint dataPoint = c.getMaximumGearRatio();
+      com.bosch.ebike.bes3.messagebus.Uint16NormFactor100Message.Builder uint16NormFactor100MessageBuilder = Uint16NormFactor100Message.newBuilder();
+      com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion maxGearRatioCompanion = com.bosch.ebike.messagebus.MessageBus.DriveUnit.Companion;
+      Double doubleValue = configData.getMaxGearTransmissionRatio();
+      Intrinsics.checkNotNull(doubleValue);
+      this.addDataPoint(dataPoints, dataPoint, uint16NormFactor100MessageBuilder.setValue(maxGearRatioCompanion.denormalizeMaximumGearRatio(doubleValue)).build());
+      dataPoint = c.getRearWheelCircumferenceOem();
+      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder safeUint16NormFactor10Builder = SafeUint16NormFactor10.newBuilder();
+      double normFactor = 10;
+      doubleValue = configData.getRearWheelCircumferenceOem();
+      Intrinsics.checkNotNull(doubleValue);
+      com.bosch.ebike.bes3.messagebus.SafeUint16NormFactor10.Builder safeUint16NormFactor10ValueBuilder = safeUint16NormFactor10Builder.setValue((int)(normFactor * doubleValue));
+      Short rearWheelCircumferenceChecksum = configData.getRearWheelCircumferenceChecksum();
+      Intrinsics.checkNotNull(rearWheelCircumferenceChecksum);
+      this.addDataPoint(dataPoints, dataPoint, safeUint16NormFactor10ValueBuilder.setChecksum(65535 & rearWheelCircumferenceChecksum).build());
       com.bosch.ebike.bes3.messagebus.OemSpeedSourceConfiguration.Builder oemSpeedSourceConfigurationBuilder = OemSpeedSourceConfiguration.newBuilder()
          .setOemSpeedSource(configData.getSpeedSource())
          .setSpeedSourceConfigurableByIbd(false);
@@ -662,9 +662,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
       this.addDataPoint(dataPoints, c.getOemSpeedSourceConfiguration(), oemSpeedSourceConfigurationBuilder.build());
       if (Objects.nonNull(config.getBikeId())) {
-         var11 = c.getBikeId();
-         UUID var19 = config.getBikeId();
-         this.addDataPoint(dataPoints, var11, var19 != null ? MessageBusConversionsKt.toUuid(var19) : null);
+         dataPoint = c.getBikeId();
+         UUID bikeId = config.getBikeId();
+         this.addDataPoint(dataPoints, dataPoint, bikeId != null ? MessageBusConversionsKt.toUuid(bikeId) : null);
       }
 
       String batteryKeyLockNumber = container.getBatteryKeyLockNumber();
@@ -684,16 +684,16 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          .stream()
          .filter(ConfigurationContainerServiceImpl::addDuDataPoints$lambda$10)
          .limit(4L);
-      var11 = c.getActiveAssistModes();
-      Stream var20 = brcAssistModes.map(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPoints$lambda$11((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.AssistModeData)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var20, "brcAssistModes.map { obj\u2026idInProductionContainer }");
-      this.addDataPoint(dataPoints, var11, DriveUnit.createPaddedAssistModeIdentifierArray(var20));
+      dataPoint = c.getActiveAssistModes();
+      Stream mappedAssistModes = brcAssistModes.map(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPoints$lambda$11((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.AssistModeData)lp$0));
+      Intrinsics.checkNotNullExpressionValue(mappedAssistModes, "brcAssistModes.map { obj\u2026idInProductionContainer }");
+      this.addDataPoint(dataPoints, dataPoint, DriveUnit.createPaddedAssistModeIdentifierArray(mappedAssistModes));
       Semver targetDuSwVersion = this.getTargetDuSwVersion(componentVersions, config.getProductionContainer());
-      var11 = c.getOemBikeModelId();
-      String200Message var21 = String200Message.newBuilder().setValue(Strings.nullToEmpty(container.getOemBikeModelId())).build();
-      Semver var27 = Firmware.BDU_FIRST_MY23_VERSION_WITH_OEM_BIKE_MODEL_ID;
+      dataPoint = c.getOemBikeModelId();
+      String200Message oemBikeModelIdMessage = String200Message.newBuilder().setValue(Strings.nullToEmpty(container.getOemBikeModelId())).build();
+      Semver minOemBikeModelIdVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_OEM_BIKE_MODEL_ID;
       Intrinsics.checkNotNullExpressionValue(Firmware.BDU_FIRST_MY23_VERSION_WITH_OEM_BIKE_MODEL_ID, "BDU_FIRST_MY23_VERSION_WITH_OEM_BIKE_MODEL_ID");
-      this.addDataPointIfVersionCompatible(dataPoints, var11, var21, targetDuSwVersion, var27);
+      this.addDataPointIfVersionCompatible(dataPoints, dataPoint, oemBikeModelIdMessage, targetDuSwVersion, minOemBikeModelIdVersion);
    }
 
    private final void configurePowerPorts(
@@ -722,35 +722,35 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       String brandIdentifier = this.bdu.getOemBrandIdentifier().getValue();
       String brandName = this.bdu.getOemBrandName().getValue();
       if (gear == null || product == null || speedRegion == null || brandIdentifier == null || brandName == null) {
-         String var18 = "DU could not be read!";
-         throw new IllegalArgumentException(var18.toString());
+         String errorMessage = "DU could not be read!";
+         throw new IllegalArgumentException(errorMessage.toString());
       }
 
       if (Bike.hasMultiPurposePort(duVersions.getProductCode())) {
-         MultiPurposePortConfigurationEnum var27;
-         DataPoint var10002;
-         com.bosch.ebike.bes3.messagebus.OemMultiPurposePortConfiguration.Builder var10003;
+         MultiPurposePortConfigurationEnum multiPurposePortConfiguration;
+         DataPoint oemMultiPurposePortConfigurationDataPoint;
+         com.bosch.ebike.bes3.messagebus.OemMultiPurposePortConfiguration.Builder oemMultiPurposePortConfigurationBuilder;
          label39: {
-            var10002 = c.getOemMultiPurposePortConfiguration();
-            var10003 = OemMultiPurposePortConfiguration.newBuilder();
-            MultiPurposePortStatus var10004 = config.getConfiguration().getMultiPurposePortStatus();
-            if (var10004 != null) {
-               var27 = var10004.getMbValue();
-               if (var27 != null) {
+            oemMultiPurposePortConfigurationDataPoint = c.getOemMultiPurposePortConfiguration();
+            oemMultiPurposePortConfigurationBuilder = OemMultiPurposePortConfiguration.newBuilder();
+            MultiPurposePortStatus multiPurposePortStatus = config.getConfiguration().getMultiPurposePortStatus();
+            if (multiPurposePortStatus != null) {
+               multiPurposePortConfiguration = multiPurposePortStatus.getMbValue();
+               if (multiPurposePortConfiguration != null) {
                   break label39;
                }
             }
 
-            var27 = MultiPurposePortStatus.DEACTIVATED.getMbValue();
+            multiPurposePortConfiguration = MultiPurposePortStatus.DEACTIVATED.getMbValue();
          }
 
-         var10003 = var10003.setMultiPurposePortConfiguration(var27);
-         Boolean var28 = config.getConfiguration().getMultiPurposePortConfigurableIbd();
-         OemMultiPurposePortConfiguration var24 = var10003.setMultiPurposePortConfigurableByIbd(var28 == null ? true : var28).build();
-         Semver var29 = duVersions.getSoftwareVersion();
-         Semver var10005 = Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY;
+         oemMultiPurposePortConfigurationBuilder = oemMultiPurposePortConfigurationBuilder.setMultiPurposePortConfiguration(multiPurposePortConfiguration);
+         Boolean multiPurposePortConfigurable = config.getConfiguration().getMultiPurposePortConfigurableIbd();
+         OemMultiPurposePortConfiguration oemMultiPurposePortConfiguration = oemMultiPurposePortConfigurationBuilder.setMultiPurposePortConfigurableByIbd(multiPurposePortConfigurable == null ? true : multiPurposePortConfigurable).build();
+         Semver duSoftwareVersion = duVersions.getSoftwareVersion();
+         Semver minMppCompatibilityVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY;
          Intrinsics.checkNotNullExpressionValue(Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY, "BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY");
-         this.addDataPointIfVersionCompatible(dataPoints, var10002, var24, var29, var10005);
+         this.addDataPointIfVersionCompatible(dataPoints, oemMultiPurposePortConfigurationDataPoint, oemMultiPurposePortConfiguration, duSoftwareVersion, minMppCompatibilityVersion);
       } else {
          this.configurePowerPorts(dataPoints, config.getConfiguration());
       }
@@ -794,29 +794,29 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       assistModesHigher.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithoutProductionContainer$lambda$16(assistModesHigherBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
       this.addDataPoint(dataPoints, c.getOemBrandIdentifier(), String30Message.newBuilder().setValue(brandIdentifier).build());
       this.addDataPoint(dataPoints, c.getOemBrandName(), String30Message.newBuilder().setValue(brandName).build());
-      EConnectModuleReadiness var10000 = config.getConfiguration().getConnectModuleReadiness();
-      boolean connectModuleReadiness = var10000 != null ? var10000.getReady() : false;
-      DataPoint var20 = c.getConnectModuleReady();
-      Boolean var25 = connectModuleReadiness;
-      Semver var30 = duVersions.getSoftwareVersion();
-      Semver var32 = Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS;
+      EConnectModuleReadiness connectModuleReadinessInfo = config.getConfiguration().getConnectModuleReadiness();
+      boolean connectModuleReadiness = connectModuleReadinessInfo != null ? connectModuleReadinessInfo.getReady() : false;
+      DataPoint readinessDataPoint = c.getConnectModuleReady();
+      Boolean readinessValue = connectModuleReadiness;
+      Semver duSoftwareVersionForReadiness = duVersions.getSoftwareVersion();
+      Semver minimumVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS;
       Intrinsics.checkNotNullExpressionValue(
          Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS, "BDU_FIRST_MY23_VERSION_W\u2026_CONNECT_MODULE_READINESS"
       );
-      this.addDataPointIfVersionCompatible(dataPoints, var20, var25, var30, var32);
-      Boolean var19 = config.getConfiguration().getRangeExtenderReadiness();
-      boolean rangeExtenderReadiness = var19 == null ? false : var19;
-      var20 = c.getRangeExtenderReady();
-      var25 = rangeExtenderReadiness;
-      var30 = duVersions.getSoftwareVersion();
-      var32 = Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY;
+      this.addDataPointIfVersionCompatible(dataPoints, readinessDataPoint, readinessValue, duSoftwareVersionForReadiness, minimumVersion);
+      Boolean rangeExtenderReadinessValue = config.getConfiguration().getRangeExtenderReadiness();
+      boolean rangeExtenderReadiness = rangeExtenderReadinessValue == null ? false : rangeExtenderReadinessValue;
+      readinessDataPoint = c.getRangeExtenderReady();
+      readinessValue = rangeExtenderReadiness;
+      duSoftwareVersionForReadiness = duVersions.getSoftwareVersion();
+      minimumVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY;
       Intrinsics.checkNotNullExpressionValue(
          Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY, "BDU_FIRST_MY23_VERSION_W\u2026GE_EXTENDER_COMPATIBILITY"
       );
-      this.addDataPointIfVersionCompatible(dataPoints, var20, var25, var30, var32);
-      ArrayOf8AssistModeIdentifier var22 = assistModesHigherBuilder.build();
-      Intrinsics.checkNotNullExpressionValue(var22, "assistModesHigherBuilder.build()");
-      return new CcfLowPrioDataPointValues(var22);
+      this.addDataPointIfVersionCompatible(dataPoints, readinessDataPoint, readinessValue, duSoftwareVersionForReadiness, minimumVersion);
+      ArrayOf8AssistModeIdentifier assistModesHigherIdentifiers = assistModesHigherBuilder.build();
+      Intrinsics.checkNotNullExpressionValue(assistModesHigherIdentifiers, "assistModesHigherBuilder.build()");
+      return new CcfLowPrioDataPointValues(assistModesHigherIdentifiers);
    }
 
    private final CcfLowPrioDataPointValues addDuDataPointsWithProductionContainer(
@@ -829,29 +829,29 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       com.bosch.ebike.messagebus.MessageBus.DriveUnit c = this.messageBus.getDriveUnit();
       Semver targetDuVersion = this.getTargetDuSwVersion(duVersions, productionContainer);
       if (Bike.hasMultiPurposePort(duVersions.getProductCode())) {
-         MultiPurposePortConfigurationEnum var28;
-         DataPoint var10002;
-         com.bosch.ebike.bes3.messagebus.OemMultiPurposePortConfiguration.Builder var10003;
+         MultiPurposePortConfigurationEnum multiPurposePortConfiguration;
+         DataPoint oemMultiPurposePortConfigurationDataPoint;
+         com.bosch.ebike.bes3.messagebus.OemMultiPurposePortConfiguration.Builder oemMultiPurposePortConfigurationBuilder;
          label44: {
-            var10002 = c.getOemMultiPurposePortConfiguration();
-            var10003 = OemMultiPurposePortConfiguration.newBuilder();
-            MultiPurposePortStatus var10004 = config.getConfiguration().getMultiPurposePortStatus();
-            if (var10004 != null) {
-               var28 = var10004.getMbValue();
-               if (var28 != null) {
+            oemMultiPurposePortConfigurationDataPoint = c.getOemMultiPurposePortConfiguration();
+            oemMultiPurposePortConfigurationBuilder = OemMultiPurposePortConfiguration.newBuilder();
+            MultiPurposePortStatus multiPurposePortStatus = config.getConfiguration().getMultiPurposePortStatus();
+            if (multiPurposePortStatus != null) {
+               multiPurposePortConfiguration = multiPurposePortStatus.getMbValue();
+               if (multiPurposePortConfiguration != null) {
                   break label44;
                }
             }
 
-            var28 = MultiPurposePortStatus.DEACTIVATED.getMbValue();
+            multiPurposePortConfiguration = MultiPurposePortStatus.DEACTIVATED.getMbValue();
          }
 
-         var10003 = var10003.setMultiPurposePortConfiguration(var28);
-         Boolean var29 = config.getConfiguration().getMultiPurposePortConfigurableIbd();
-         OemMultiPurposePortConfiguration var25 = var10003.setMultiPurposePortConfigurableByIbd(var29 == null ? true : var29).build();
-         Semver var10005 = Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY;
+         oemMultiPurposePortConfigurationBuilder = oemMultiPurposePortConfigurationBuilder.setMultiPurposePortConfiguration(multiPurposePortConfiguration);
+         Boolean multiPurposePortConfigurable = config.getConfiguration().getMultiPurposePortConfigurableIbd();
+         OemMultiPurposePortConfiguration oemMultiPurposePortConfiguration = oemMultiPurposePortConfigurationBuilder.setMultiPurposePortConfigurableByIbd(multiPurposePortConfigurable == null ? true : multiPurposePortConfigurable).build();
+         Semver minMppCompatibilityVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY;
          Intrinsics.checkNotNullExpressionValue(Firmware.BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY, "BDU_FIRST_MY23_VERSION_WITH_MPP_COMPATIBILITY");
-         this.addDataPointIfVersionCompatible(dataPoints, var10002, var25, targetDuVersion, var10005);
+         this.addDataPointIfVersionCompatible(dataPoints, oemMultiPurposePortConfigurationDataPoint, oemMultiPurposePortConfiguration, targetDuVersion, minMppCompatibilityVersion);
       } else {
          this.configurePowerPorts(dataPoints, config.getConfiguration());
       }
@@ -860,8 +860,8 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       Product product = configData.getProduct(productionContainer).orElse(null);
       SpeedRegion speedRegion = configData.getSpeedRegion(productionContainer).orElse(null);
       if (gear == null || product == null || speedRegion == null) {
-         String var19 = "Invalid container!";
-         throw new IllegalArgumentException(var19.toString());
+         String errorMessage = "Invalid container!";
+         throw new IllegalArgumentException(errorMessage.toString());
       } else {
          this.addDataPoint(
             dataPoints,
@@ -903,53 +903,53 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
          assistModesHigher.forEach(lp$0 -> ConfigurationContainerServiceImpl.addDuDataPointsWithProductionContainer$lambda$22(assistModesHigherBuilder, (com.bosch.ebike.bes3.messagebus.ApplicationIdentifier)lp$0));
          this.addDataPoint(dataPoints, c.getOemBrandIdentifier(), String30Message.newBuilder().setValue(productionContainer.getContainerBrandId()).build());
          this.addDataPoint(dataPoints, c.getOemBrandName(), String30Message.newBuilder().setValue(productionContainer.getContainerBrandName()).build());
-         EConnectModuleReadiness var10000 = config.getConfiguration().getConnectModuleReadiness();
-         boolean connectModuleReadiness = var10000 != null ? var10000.getReady() : false;
-         DataPoint var21 = c.getConnectModuleReady();
-         Boolean var26 = connectModuleReadiness;
-         Semver var30 = Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS;
+         EConnectModuleReadiness connectModuleReadinessInfo = config.getConfiguration().getConnectModuleReadiness();
+         boolean connectModuleReadiness = connectModuleReadinessInfo != null ? connectModuleReadinessInfo.getReady() : false;
+         DataPoint readinessDataPoint = c.getConnectModuleReady();
+         Boolean readinessValue = connectModuleReadiness;
+         Semver minimumVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS;
          Intrinsics.checkNotNullExpressionValue(
             Firmware.BDU_FIRST_MY23_VERSION_WITH_CONNECT_MODULE_READINESS, "BDU_FIRST_MY23_VERSION_W\u2026_CONNECT_MODULE_READINESS"
          );
-         this.addDataPointIfVersionCompatible(dataPoints, var21, var26, targetDuVersion, var30);
-         Boolean var20 = config.getConfiguration().getRangeExtenderReadiness();
-         boolean rangeExtenderReadiness = var20 == null ? false : var20;
-         var21 = c.getRangeExtenderReady();
-         var26 = rangeExtenderReadiness;
-         var30 = Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY;
+         this.addDataPointIfVersionCompatible(dataPoints, readinessDataPoint, readinessValue, targetDuVersion, minimumVersion);
+         Boolean rangeExtenderReadinessValue = config.getConfiguration().getRangeExtenderReadiness();
+         boolean rangeExtenderReadiness = rangeExtenderReadinessValue == null ? false : rangeExtenderReadinessValue;
+         readinessDataPoint = c.getRangeExtenderReady();
+         readinessValue = rangeExtenderReadiness;
+         minimumVersion = Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY;
          Intrinsics.checkNotNullExpressionValue(
             Firmware.BDU_FIRST_MY23_VERSION_WITH_RANGE_EXTENDER_COMPATIBILITY, "BDU_FIRST_MY23_VERSION_W\u2026GE_EXTENDER_COMPATIBILITY"
          );
-         this.addDataPointIfVersionCompatible(dataPoints, var21, var26, targetDuVersion, var30);
-         ArrayOf8AssistModeIdentifier var23 = assistModesHigherBuilder.build();
-         Intrinsics.checkNotNullExpressionValue(var23, "assistModesHigherBuilder.build()");
-         return new CcfLowPrioDataPointValues(var23);
+         this.addDataPointIfVersionCompatible(dataPoints, readinessDataPoint, readinessValue, targetDuVersion, minimumVersion);
+         ArrayOf8AssistModeIdentifier assistModesHigherIdentifiers = assistModesHigherBuilder.build();
+         Intrinsics.checkNotNullExpressionValue(assistModesHigherIdentifiers, "assistModesHigherBuilder.build()");
+         return new CcfLowPrioDataPointValues(assistModesHigherIdentifiers);
       }
    }
 
    private final Semver getTargetDuSwVersion(IdentificationData duVersions, ProductionContainerData productionContainer) {
-      Either var6;
+      Either firmwareResult;
       label11: {
          if (productionContainer != null) {
-            ProductionContainerService.Companion var10000 = ProductionContainerService.Companion;
-            Stream var10002 = productionContainer.getSoftware().getFirmware().stream();
-            Intrinsics.checkNotNullExpressionValue(var10002, "productionContainer.software.firmware.stream()");
-            var6 = var10000.getFirmwareForComponent(duVersions, var10002);
-            if (var6 != null) {
+            ProductionContainerService.Companion productionContainerService = ProductionContainerService.Companion;
+            Stream firmwareStream = productionContainer.getSoftware().getFirmware().stream();
+            Intrinsics.checkNotNullExpressionValue(firmwareStream, "productionContainer.software.firmware.stream()");
+            firmwareResult = productionContainerService.getFirmwareForComponent(duVersions, firmwareStream);
+            if (firmwareResult != null) {
                break label11;
             }
          }
 
-         var6 = Either.left(new ErrorResult());
-         Intrinsics.checkNotNullExpressionValue(var6, "left(ErrorResult())");
+         firmwareResult = Either.left(new ErrorResult());
+         Intrinsics.checkNotNullExpressionValue(firmwareResult, "left(ErrorResult())");
       }
 
-      Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware> targetDuFirmware = (Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware>)var6;
-      Object var7 = targetDuFirmware
+      Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware> targetDuFirmware = (Either<ErrorResult, com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware>)firmwareResult;
+      Object targetDuVersion = targetDuFirmware
          .mapRight(lp$0 -> ConfigurationContainerServiceImpl.getTargetDuSwVersion$lambda$24((com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.production.Firmware)lp$0))
          .orElse(duVersions.getSoftwareVersion());
-      Intrinsics.checkNotNullExpressionValue(var7, "targetDuFirmware.mapRigh\u2026Versions.softwareVersion)");
-      return (Semver)var7;
+      Intrinsics.checkNotNullExpressionValue(targetDuVersion, "targetDuFirmware.mapRigh\u2026Versions.softwareVersion)");
+      return (Semver)targetDuVersion;
    }
 
    private final <T> void addDataPointIfVersionCompatible(
@@ -967,32 +967,32 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
    private final <T> com.bosch.ebike.bes3.ConfigurationContainer.DataPoints.Builder addDataPoint(
       com.bosch.ebike.bes3.ConfigurationContainer.DataPoints.Builder dataPoints, DataPoint<T> dataPoint, T data
    ) {
-      Object var5 = data;
-      Message var10000;
-      if (var5 instanceof Byte) {
-         var10000 = Int8Message.newBuilder().setValue(255 & ((Number)data).byteValue()).build();
-      } else if (var5 instanceof UInt) {
-         var10000 = Uint32Message.newBuilder().setValue(KotlinBruecke.UInt_unbox$impl((UInt)data)).build();
-      } else if (var5 instanceof UShort) {
-         var10000 = Uint16Message.newBuilder().setValue(65535 & KotlinBruecke.UShort_unbox$impl((UShort)data) & 65535).build();
-      } else if (var5 instanceof UByte) {
-         var10000 = Uint8Message.newBuilder().setValue(0xFF & KotlinBruecke.UByte_unbox$impl((UByte)data) & 255).build();
-      } else if (var5 instanceof Boolean) {
-         var10000 = BooleanMessage.newBuilder().setValue((Boolean)data).build();
+      Object dataValue = data;
+      Message message;
+      if (dataValue instanceof Byte) {
+         message = Int8Message.newBuilder().setValue(255 & ((Number)data).byteValue()).build();
+      } else if (dataValue instanceof UInt) {
+         message = Uint32Message.newBuilder().setValue(KotlinBruecke.UInt_unbox$impl((UInt)data)).build();
+      } else if (dataValue instanceof UShort) {
+         message = Uint16Message.newBuilder().setValue(65535 & KotlinBruecke.UShort_unbox$impl((UShort)data) & 65535).build();
+      } else if (dataValue instanceof UByte) {
+         message = Uint8Message.newBuilder().setValue(0xFF & KotlinBruecke.UByte_unbox$impl((UByte)data) & 255).build();
+      } else if (dataValue instanceof Boolean) {
+         message = BooleanMessage.newBuilder().setValue((Boolean)data).build();
       } else {
-         if (!(var5 instanceof Message)) {
+         if (!(dataValue instanceof Message)) {
             throw new IllegalArgumentException("Unhandled type for argument data: " + (data != null ? data.getClass().getSimpleName() : "null"));
          }
 
-         var10000 = (Message)data;
+         message = (Message)data;
       }
 
-      Message messageData = var10000;
+      Message messageData = message;
       this.logDataPointInfo(DataPointExtensionsKt.getName(dataPoint), messageData);
-      Addressable var10002 = dataPoint;
-      ByteString var10003 = messageData.toByteString();
-      Intrinsics.checkNotNullExpressionValue(var10003, "messageData.toByteString()");
-      return this.addDataPointRaw(dataPoints, var10002, var10003);
+      Addressable address = dataPoint;
+      ByteString byteString = messageData.toByteString();
+      Intrinsics.checkNotNullExpressionValue(byteString, "messageData.toByteString()");
+      return this.addDataPointRaw(dataPoints, address, byteString);
    }
 
    private final <S, T> com.bosch.ebike.bes3.ConfigurationContainer.DataPoints.Builder addDataPoint(
@@ -1001,10 +1001,10 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       if (data instanceof Message) {
          Object messageData = data;
          this.logDataPointInfo(DataPointExtensionsKt.getName(dataPoint), (Message)data);
-         Addressable var10002 = dataPoint;
-         ByteString var10003 = ((Message)messageData).toByteString();
-         Intrinsics.checkNotNullExpressionValue(var10003, "messageData.toByteString()");
-         return this.addDataPointRaw(dataPoints, var10002, var10003);
+         Addressable address = dataPoint;
+         ByteString byteString = ((Message)messageData).toByteString();
+         Intrinsics.checkNotNullExpressionValue(byteString, "messageData.toByteString()");
+         return this.addDataPointRaw(dataPoints, address, byteString);
       } else {
          throw new IllegalArgumentException("Unhandled type for argument data: " + (data != null ? data.getClass().getSimpleName() : "null"));
       }
@@ -1014,10 +1014,10 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
       com.bosch.ebike.bes3.ConfigurationContainer.DataPoints.Builder dataPoints, ArgumentLessCallableDataPoint<Unit> dataPoint
    ) {
       this.logDataPointInfo(DataPointExtensionsKt.getName(dataPoint), null);
-      Addressable var10002 = dataPoint;
-      ByteString var10003 = ByteString.EMPTY;
+      Addressable address = dataPoint;
+      ByteString byteString = ByteString.EMPTY;
       Intrinsics.checkNotNullExpressionValue(ByteString.EMPTY, "EMPTY");
-      return this.addDataPointRaw(dataPoints, var10002, var10003);
+      return this.addDataPointRaw(dataPoints, address, byteString);
    }
 
    private final void logDataPointInfo(String dataPoint, Message messageData) {
@@ -1054,19 +1054,19 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($headerBytes, "$headerBytes");
-      var var4 = driver;
-      Throwable var5 = null;
+      var closeable = driver;
+      Throwable caughtThrowable = null;
 
       try {
-         SecurityModuleDriver it = (SecurityModuleDriver)var4;
+         SecurityModuleDriver it = (SecurityModuleDriver)closeable;
          Intrinsics.checkNotNullExpressionValue($payloadBytes, "payloadBytes");
          Intrinsics.checkNotNullExpressionValue(driver, "driver");
          return this$0.calculateChecksum($headerBytes, $payloadBytes, driver);
-      } catch (Throwable var10) {
-         var5 = var10;
-         throw var10;
+      } catch (Throwable throwable) {
+         caughtThrowable = throwable;
+         throw throwable;
       } finally {
-         AutoCloseableKt.closeFinally(var4, var5);
+         AutoCloseableKt.closeFinally(closeable, caughtThrowable);
       }
    }
 
@@ -1077,12 +1077,12 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
    }
 
    private static final Either buildConfigurationContainer$lambda$7$lambda$6$lambda$5(
-      ConfigurationContainerServiceImpl this$0, byte[] $headerBytes, byte[] $payloadBytes, Pair var3
+      ConfigurationContainerServiceImpl this$0, byte[] $headerBytes, byte[] $payloadBytes, Pair signaturePair
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($headerBytes, "$headerBytes");
-      byte[] signatureBytes = (byte[])var3.component1();
-      byte[] certificateChain = (byte[])var3.component2();
+      byte[] signatureBytes = (byte[])signaturePair.component1();
+      byte[] certificateChain = (byte[])signaturePair.component2();
       Intrinsics.checkNotNullExpressionValue($payloadBytes, "payloadBytes");
       return this$0.buildOverallContainer($headerBytes, $payloadBytes, signatureBytes, certificateChain)
          .andThen(lp$0 -> ConfigurationContainerServiceImpl.buildConfigurationContainer$lambda$7$lambda$6$lambda$5$lambda$4(this$0, lp$0));
@@ -1110,9 +1110,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
    private static final boolean addDuDataPoints$lambda$10(AssistModeData obj) {
       Intrinsics.checkNotNullParameter(obj, "obj");
-      Boolean var10000 = obj.isAvailableOnBrc();
-      Intrinsics.checkNotNullExpressionValue(var10000, "obj.isAvailableOnBrc");
-      return var10000;
+      Boolean isAvailableOnBrc = obj.isAvailableOnBrc();
+      Intrinsics.checkNotNullExpressionValue(isAvailableOnBrc, "obj.isAvailableOnBrc");
+      return isAvailableOnBrc;
    }
 
    private static final String addDuDataPoints$lambda$11(AssistModeData obj) {
@@ -1122,18 +1122,18 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
    private static final boolean addDuDataPointsWithoutProductionContainer$lambda$13(AssistModeData obj) {
       Intrinsics.checkNotNullParameter(obj, "obj");
-      Boolean var10000 = obj.isAvailableOnBike();
-      Intrinsics.checkNotNullExpressionValue(var10000, "obj.isAvailableOnBike");
-      return var10000;
+      Boolean isAvailableOnBike = obj.isAvailableOnBike();
+      Intrinsics.checkNotNullExpressionValue(isAvailableOnBike, "obj.isAvailableOnBike");
+      return isAvailableOnBike;
    }
 
    private static final ApplicationIdentifier addDuDataPointsWithoutProductionContainer$lambda$14(AssistModeData it) {
       Intrinsics.checkNotNullParameter(it, "it");
-      com.bosch.ebike.bes3.messagebus.ApplicationIdentifier.Builder var10000 = ApplicationIdentifier.newBuilder()
+      com.bosch.ebike.bes3.messagebus.ApplicationIdentifier.Builder applicationIdentifierBuilder = ApplicationIdentifier.newBuilder()
          .setConfigId(ConfigId.newBuilder().setValue(it.getIdInProductionContainer()).build());
-      Integer var10001 = it.getVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "it.version");
-      return var10000.setConfigVersion(var10001.intValue()).build();
+      Integer version = it.getVersion();
+      Intrinsics.checkNotNullExpressionValue(version, "it.version");
+      return applicationIdentifierBuilder.setConfigVersion(version.intValue()).build();
    }
 
    private static final void addDuDataPointsWithoutProductionContainer$lambda$15(
@@ -1150,9 +1150,9 @@ public final class ConfigurationContainerServiceImpl extends AbstractService imp
 
    private static final boolean addDuDataPointsWithProductionContainer$lambda$18(AssistModeData obj) {
       Intrinsics.checkNotNullParameter(obj, "obj");
-      Boolean var10000 = obj.isAvailableOnBike();
-      Intrinsics.checkNotNullExpressionValue(var10000, "obj.isAvailableOnBike");
-      return var10000;
+      Boolean isAvailableOnBike = obj.isAvailableOnBike();
+      Intrinsics.checkNotNullExpressionValue(isAvailableOnBike, "obj.isAvailableOnBike");
+      return isAvailableOnBike;
    }
 
    private static final Stream addDuDataPointsWithProductionContainer$lambda$19(ProductionContainerData $productionContainer, AssistModeData it) {

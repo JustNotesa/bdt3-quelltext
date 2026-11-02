@@ -18,6 +18,6 @@ public class ServiceCaseSubmittedFailurePopup extends BdJavaViewPopup<ServiceCas
    }
 
    public interface Provider {
-      ServiceCaseSubmittedFailurePopup get(String var1, Consumer<Boolean> var2);
+      ServiceCaseSubmittedFailurePopup get(String fileName, Consumer<Boolean> consumer);
    }
 }

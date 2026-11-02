@@ -91,12 +91,12 @@ public final class ServiceInspectionService extends AbstractService implements I
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -256,15 +256,15 @@ public final class ServiceInspectionService extends AbstractService implements I
             case 0:
                ResultKt.throwOnFailure($result);
                BikeIdentifier it = (BikeIdentifier)this.L$0;
-               ServiceInspectionService var3 = this.this$0;
-               ServiceInspectionService var4 = this.this$0;
-               synchronized (var3) {
-                  if (!Objects.equals(ServiceInspectionService.access$getLastActualBikeIdentifier$p(var4), it)) {
-                     ServiceInspectionService.access$setLastActualBikeIdentifier$p(var4, it);
-                     var4.getLastInspectionResult().setValue(null);
+               ServiceInspectionService monitor = this.this$0;
+               ServiceInspectionService service = this.this$0;
+               synchronized (monitor) {
+                  if (!Objects.equals(ServiceInspectionService.access$getLastActualBikeIdentifier$p(service), it)) {
+                     ServiceInspectionService.access$setLastActualBikeIdentifier$p(service, it);
+                     service.getLastInspectionResult().setValue(null);
                   }
 
-                  Unit var8 = Unit.INSTANCE;
+                  Unit unit = Unit.INSTANCE;
                }
 
                return Unit.INSTANCE;
@@ -276,9 +276,9 @@ public final class ServiceInspectionService extends AbstractService implements I
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionService.doInit$1 var3 = new ServiceInspectionService.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionService.doInit$1 lambda = new ServiceInspectionService.doInit$1(this.this$0, $completion);
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable
@@ -334,9 +334,9 @@ public final class ServiceInspectionService extends AbstractService implements I
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionService.doInit$3 var3 = new ServiceInspectionService.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionService.doInit$3 lambda = new ServiceInspectionService.doInit$3(this.this$0, $completion);
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable

@@ -202,19 +202,19 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
    ) {
       Intrinsics.checkNotNullParameter(comp, "comp");
       Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
-      Diagnosable var3 = comp;
-      if (var3 instanceof Component) {
-         Diagnosable var5 = comp;
-         return Intrinsics.areEqual(var5, HeadUnit.INSTANCE)
+      Diagnosable compValue = comp;
+      if (compValue instanceof Component) {
+         Diagnosable component = comp;
+         return Intrinsics.areEqual(component, HeadUnit.INSTANCE)
             ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$1(this))
             : (
-               Intrinsics.areEqual(var5, ConnectModule.INSTANCE)
+               Intrinsics.areEqual(component, ConnectModule.INSTANCE)
                   ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$2(this))
                   : (
-                     Intrinsics.areEqual(var5, PrimaryBattery.INSTANCE)
+                     Intrinsics.areEqual(component, PrimaryBattery.INSTANCE)
                         ? this.createComponent((Component)comp, releaseSetInfo, null)
                         : (
-                           var5 instanceof Battery
+                           component instanceof Battery
                               ? this.createComponent((Component)comp, releaseSetInfo, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$3(this))
                               : this.createComponent((Component)comp, releaseSetInfo, null)
                         )
@@ -222,27 +222,27 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             );
       }
 
-      if (var3 instanceof BleDevice) {
+      if (compValue instanceof BleDevice) {
          return this.createBleDevice((BleDevice)comp);
       }
 
-      if (var3 instanceof ThirdPartyComponent) {
+      if (compValue instanceof ThirdPartyComponent) {
          return this.createThirdPartyDevice((ThirdPartyComponent<?>)comp, new DiagnosticOverviewSourceBes3.toDiagnosticComponent$4(this, comp));
       }
 
-      String var4 = "implement this diagnosable: " + comp;
-      throw new NotImplementedError("An operation is not implemented: " + var4);
+      String notImplementedMessage = "implement this diagnosable: " + comp;
+      throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
    }
 
    private final boolean removeThirdPartyComponent(ThirdPartyComponent<?> thirdPartyDevice) {
-      Either var3;
+      Either rpcResult;
       try {
-         var3 = this.bus
+         rpcResult = this.bus
             .rpcAsyncNative(thirdPartyDevice.getMethods().getRemove(), Unit.INSTANCE)
             .get()
             .mapRight(DiagnosticOverviewSourceBes3::removeThirdPartyComponent$lambda$2);
       } catch (InterruptedException e) {
-         var3 = Either.left(new Interrupted(null));
+         rpcResult = Either.left(new Interrupted(null));
       } catch (ExecutionException e) {
          // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
          // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
@@ -250,18 +250,18 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
-      Either result = var3;
-      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + thirdPartyDevice + ")")).orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026yDevice)\")).orElse(false)");
-      return (Boolean)var10000;
+      Either result = rpcResult;
+      Object removeResult = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + thirdPartyDevice + ")")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(removeResult, "result.observeLeft(Eithe\u2026yDevice)\")).orElse(false)");
+      return (Boolean)removeResult;
    }
 
    private final boolean removeComponent(SettableBikeDataPoint<Boolean> wasSeen) {
-      Either var3;
+      Either rpcResult;
       try {
-         var3 = this.bus.<Boolean, Boolean>rpcAsyncNative(wasSeen.getSet(), false).get().mapRight(DiagnosticOverviewSourceBes3::removeComponent$lambda$3);
+         rpcResult = this.bus.<Boolean, Boolean>rpcAsyncNative(wasSeen.getSet(), false).get().mapRight(DiagnosticOverviewSourceBes3::removeComponent$lambda$3);
       } catch (InterruptedException e) {
-         var3 = Either.left(new Interrupted(null));
+         rpcResult = Either.left(new Interrupted(null));
       } catch (ExecutionException e) {
          // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
          // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
@@ -269,21 +269,21 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
-      Either result = var3;
-      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + wasSeen + ")")).orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026wasSeen)\")).orElse(false)");
-      return (Boolean)var10000;
+      Either result = rpcResult;
+      Object removeResult = result.observeLeft(EitherUtils.log(LOGGER, "Error removing component (" + wasSeen + ")")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(removeResult, "result.observeLeft(Eithe\u2026wasSeen)\")).orElse(false)");
+      return (Boolean)removeResult;
    }
 
    private final boolean resetBatteryCount() {
-      Either var2;
+      Either rpcResult;
       try {
-         var2 = this.bus
+         rpcResult = this.bus
             .rpcAsyncNative(RemoteControl.INSTANCE.getDataPoints().getMaximumBatteriesAvailableAtSomePoint().getSet(), 0)
             .get()
             .mapRight(DiagnosticOverviewSourceBes3::resetBatteryCount$lambda$4);
       } catch (InterruptedException e) {
-         var2 = Either.left(new Interrupted(null));
+         rpcResult = Either.left(new Interrupted(null));
       } catch (ExecutionException e) {
          // Kotlin kennt keine gepruefften Ausnahmen: die ExecutionException aus
          // CompletableFuture.get() wird im Original-Bytecode unveraendert weitergereicht
@@ -291,158 +291,158 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          throw DiagnosticOverviewSourceBes3.<RuntimeException>sneakyThrow(e);
       }
 
-      Either result = var2;
-      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error resetting battery count")).orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026ry count\")).orElse(false)");
-      return (Boolean)var10000;
+      Either result = rpcResult;
+      Object resetResult = result.observeLeft(EitherUtils.log(LOGGER, "Error resetting battery count")).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(resetResult, "result.observeLeft(Eithe\u2026ry count\")).orElse(false)");
+      return (Boolean)resetResult;
    }
 
    private final boolean removeBleDevice(BleDevice comp) {
       Either result = this.bus.rpcSync(comp.getMethods().getUnbookmark()).mapRight(DiagnosticOverviewSourceBes3::removeBleDevice$lambda$5);
-      Object var10000 = result.observeLeft(EitherUtils.log(LOGGER, "Error removing bleDevice " + comp)).orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.observeLeft(Eithe\u2026ce $comp\")).orElse(false)");
-      return (Boolean)var10000;
+      Object removeResult = result.observeLeft(EitherUtils.log(LOGGER, "Error removing bleDevice " + comp)).orElse(false);
+      Intrinsics.checkNotNullExpressionValue(removeResult, "result.observeLeft(Eithe\u2026ce $comp\")).orElse(false)");
+      return (Boolean)removeResult;
    }
 
    private final Bes3DiagnosticOverviewComponent createComponent(
       Component comp, Either<ComponentUpdateCheckStatus, ? extends List<? extends IbdUpdateReleaseSetInfo>> releaseSetInfo, Function0<Boolean> removeAction
    ) {
-      Bes3DiagnosticOverviewComponent var10000;
-      Diagnosable var10002 = comp;
-      TYPE_VARIANT var10003 = this.bus.read(comp.getDataPoints().getTypeVariant());
-      if (var10003 == null) {
-         var10003 = this.fallbackTypeVariant(comp);
+      Bes3DiagnosticOverviewComponent component;
+      Diagnosable base = comp;
+      TYPE_VARIANT type = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (type == null) {
+         type = this.fallbackTypeVariant(comp);
       }
 
-      List var4;
-      boolean var10004;
-      String var10006;
-      ProductName var10007;
+      List runtimeStates;
+      boolean connected;
+      String productCode;
+      ProductName productName;
       label22: {
-         var10004 = EConnectedState.Companion.isConnected(this.bus.read(comp.getDataPoints().getConnectedState()));
-         var10006 = this.bus.read(comp.getDataPoints().getProductCode());
-         var10007 = this.productNameService.getProductNameNow(comp);
-         Set var10008 = this.bus.read(comp.getDataPoints().getRuntimeStates());
-         if (var10008 != null) {
-            var4 = CollectionsKt.toList(var10008);
-            if (var4 != null) {
+         connected = EConnectedState.Companion.isConnected(this.bus.read(comp.getDataPoints().getConnectedState()));
+         productCode = this.bus.read(comp.getDataPoints().getProductCode());
+         productName = this.productNameService.getProductNameNow(comp);
+         Set runtimeStatesSet = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (runtimeStatesSet != null) {
+            runtimeStates = CollectionsKt.toList(runtimeStatesSet);
+            if (runtimeStates != null) {
                break label22;
             }
          }
 
-         var4 = CollectionsKt.emptyList();
+         runtimeStates = CollectionsKt.emptyList();
       }
 
-      List var10009 = this.bus.read(comp.getDataPoints().getIssues());
-      if (var10009 == null) {
-         var10009 = CollectionsKt.emptyList();
+      List issues = this.bus.read(comp.getDataPoints().getIssues());
+      if (issues == null) {
+         issues = CollectionsKt.emptyList();
       }
 
-      boolean var10010 = Companion.isUpdateAvailable(releaseSetInfo, comp);
-      String var10011 = this.bus.read(comp.getDataPoints().getSerialNumber());
-      if (var10011 == null) {
-         var10011 = "";
+      boolean updateAvailable = Companion.isUpdateAvailable(releaseSetInfo, comp);
+      String serialNumber = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (serialNumber == null) {
+         serialNumber = "";
       }
 
-      var10000 = new Bes3DiagnosticOverviewComponent(
-         var10002, var10003, var10004, removeAction, var10006, var10007, var4, var10009, var10010, var10011
+      component = new Bes3DiagnosticOverviewComponent(
+         base, type, connected, removeAction, productCode, productName, runtimeStates, issues, updateAvailable, serialNumber
       );
-      return var10000;
+      return component;
    }
 
    private final Bes3DiagnosticOverviewComponent createBleDevice(BleDevice comp) {
-      Diagnosable var10000 = comp;
-      TYPE_VARIANT var10001 = this.bus.read(comp.getDataPoints().getTypeVariant());
-      if (var10001 == null) {
-         var10001 = this.fallbackTypeVariant(comp);
+      Diagnosable base = comp;
+      TYPE_VARIANT type = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (type == null) {
+         type = this.fallbackTypeVariant(comp);
       }
 
-      boolean var10002 = this.isConnected(this.bus.read(comp.getDataPoints().getConnectionState()));
-      Function0 var10003 = new DiagnosticOverviewSourceBes3.createBleDevice$1(this, comp);
-      String var10004;
+      boolean connected = this.isConnected(this.bus.read(comp.getDataPoints().getConnectionState()));
+      Function0 removeAction = new DiagnosticOverviewSourceBes3.createBleDevice$1(this, comp);
+      String productCode;
       if ((comp instanceof BoschBleDevice ? (BoschBleDevice)comp : null) != null) {
-         Function0 var7 = var10003;
-         boolean var6 = var10002;
-         TYPE_VARIANT var5 = var10001;
-         Diagnosable var4 = var10000;
-         String var8 = this.bus.read(((BoschBleDevice)comp).getDataPoints().getProductCode());
-         var10000 = var4;
-         var10001 = var5;
-         var10002 = var6;
-         var10003 = var7;
-         var10004 = var8;
+         Function0 removeActionTemp = removeAction;
+         boolean connectedTemp = connected;
+         TYPE_VARIANT typeTemp = type;
+         Diagnosable baseTemp = base;
+         String boschProductCode = this.bus.read(((BoschBleDevice)comp).getDataPoints().getProductCode());
+         base = baseTemp;
+         type = typeTemp;
+         connected = connectedTemp;
+         removeAction = removeActionTemp;
+         productCode = boschProductCode;
       } else {
-         var10004 = null;
+         productCode = null;
       }
 
-      List var19;
-      ProductName var10005;
+      List runtimeStates;
+      ProductName productName;
       label26: {
-         var10005 = this.productNameService.getProductNameNow(comp);
-         Set var10006 = this.bus.read(comp.getDataPoints().getRuntimeStates());
-         if (var10006 != null) {
-            var19 = CollectionsKt.toList(var10006);
-            if (var19 != null) {
+         productName = this.productNameService.getProductNameNow(comp);
+         Set runtimeStatesSet = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (runtimeStatesSet != null) {
+            runtimeStates = CollectionsKt.toList(runtimeStatesSet);
+            if (runtimeStates != null) {
                break label26;
             }
          }
 
-         var19 = CollectionsKt.emptyList();
+         runtimeStates = CollectionsKt.emptyList();
       }
 
-      List var10007 = CollectionsKt.emptyList();
-      String var10009 = this.bus.read(comp.getDataPoints().getSerialNumber());
-      if (var10009 == null) {
-         var10009 = "";
+      List issues = CollectionsKt.emptyList();
+      String serialNumber = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (serialNumber == null) {
+         serialNumber = "";
       }
 
-      String var9 = var10009;
-      boolean var10 = false;
-      List var11 = var10007;
-      List var12 = var19;
-      ProductName var13 = var10005;
-      String var14 = var10004;
-      Function0 var15 = var10003;
-      boolean var16 = var10002;
-      TYPE_VARIANT var17 = var10001;
-      Diagnosable var18 = var10000;
-      return new Bes3DiagnosticOverviewComponent(var18, var17, var16, var15, var14, var13, var12, var11, var10, var9);
+      String serialNumberValue = serialNumber;
+      boolean updateAvailableValue = false;
+      List issuesValue = issues;
+      List runtimeStatesValue = runtimeStates;
+      ProductName productNameValue = productName;
+      String productCodeValue = productCode;
+      Function0 removeActionValue = removeAction;
+      boolean connectedValue = connected;
+      TYPE_VARIANT typeValue = type;
+      Diagnosable baseValue = base;
+      return new Bes3DiagnosticOverviewComponent(baseValue, typeValue, connectedValue, removeActionValue, productCodeValue, productNameValue, runtimeStatesValue, issuesValue, updateAvailableValue, serialNumberValue);
    }
 
    private final Bes3DiagnosticOverviewComponent createThirdPartyDevice(ThirdPartyComponent<?> comp, Function0<Boolean> removeAction) {
-      Bes3DiagnosticOverviewComponent var10000;
-      Diagnosable var10002 = comp;
-      TYPE_VARIANT var10003 = this.bus.read(comp.getDataPoints().getTypeVariant());
-      if (var10003 == null) {
-         var10003 = TYPE_VARIANT.THIRD_PARTY_DEVICE_UNKNOWN;
+      Bes3DiagnosticOverviewComponent component;
+      Diagnosable base = comp;
+      TYPE_VARIANT type = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (type == null) {
+         type = TYPE_VARIANT.THIRD_PARTY_DEVICE_UNKNOWN;
       }
 
-      boolean var3;
-      List var4;
-      ProductName var10007;
+      boolean connected;
+      List runtimeStates;
+      ProductName productName;
       label21: {
-         Boolean var10004 = this.bus.read(comp.getDataPoints().getIsConnected());
-         var3 = var10004 != null ? var10004 : false;
-         var10007 = this.productNameService.getProductNameNow(comp);
-         Set var10008 = this.bus.read(comp.getDataPoints().getRuntimeStates());
-         if (var10008 != null) {
-            var4 = CollectionsKt.toList(var10008);
-            if (var4 != null) {
+         Boolean isConnectedValue = this.bus.read(comp.getDataPoints().getIsConnected());
+         connected = isConnectedValue != null ? isConnectedValue : false;
+         productName = this.productNameService.getProductNameNow(comp);
+         Set runtimeStatesSet = this.bus.read(comp.getDataPoints().getRuntimeStates());
+         if (runtimeStatesSet != null) {
+            runtimeStates = CollectionsKt.toList(runtimeStatesSet);
+            if (runtimeStates != null) {
                break label21;
             }
          }
 
-         var4 = CollectionsKt.emptyList();
+         runtimeStates = CollectionsKt.emptyList();
       }
 
-      List var10009 = CollectionsKt.emptyList();
-      String var10011 = this.bus.read(comp.getDataPoints().getSerialNumber());
-      if (var10011 == null) {
-         var10011 = "";
+      List issues = CollectionsKt.emptyList();
+      String serialNumber = this.bus.read(comp.getDataPoints().getSerialNumber());
+      if (serialNumber == null) {
+         serialNumber = "";
       }
 
-      var10000 = new Bes3DiagnosticOverviewComponent(var10002, var10003, var3, removeAction, null, var10007, var4, var10009, false, var10011);
-      return var10000;
+      component = new Bes3DiagnosticOverviewComponent(base, type, connected, removeAction, null, productName, runtimeStates, issues, false, serialNumber);
+      return component;
    }
 
    private final boolean isConnected(BleConnectionStateEnum $this$isConnected) {
@@ -559,23 +559,23 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       @NotNull
       public final List<DataPoint<?>> getConnectedDps(@NotNull Diagnosable base) {
          Intrinsics.checkNotNullParameter(base, "base");
-         Diagnosable var2 = base;
-         List var10000;
-         if (var2 instanceof Component) {
-            DataPoint[] var3 = new DataPoint[]{
+         Diagnosable baseValue = base;
+         List connectedDps;
+         if (baseValue instanceof Component) {
+            DataPoint[] componentDataPoints = new DataPoint[]{
                ((Component)base).getDataPoints().getComponentConnectedAndFullyReadOut(), ((Component)base).getDataPoints().getIssuesReadOut()
             };
-            var10000 = CollectionsKt.listOf(var3);
-         } else if (var2 instanceof BleDevice) {
-            DataPoint[] var4 = new DataPoint[]{
+            connectedDps = CollectionsKt.listOf(componentDataPoints);
+         } else if (baseValue instanceof BleDevice) {
+            DataPoint[] bleDeviceDataPoints = new DataPoint[]{
                ((BleDevice)base).getDataPoints().getReadingDataFromDevice(), ((BleDevice)base).getDataPoints().getConnectionState()
             };
-            var10000 = CollectionsKt.listOf(var4);
+            connectedDps = CollectionsKt.listOf(bleDeviceDataPoints);
          } else {
-            var10000 = var2 instanceof CanEShift ? CollectionsKt.listOf(((CanEShift)base).getDataPoints().getFullInfo()) : CollectionsKt.emptyList();
+            connectedDps = baseValue instanceof CanEShift ? CollectionsKt.listOf(((CanEShift)base).getDataPoints().getFullInfo()) : CollectionsKt.emptyList();
          }
 
-         return var10000;
+         return connectedDps;
       }
 
       public final boolean isUpdateAvailable(
@@ -583,12 +583,12 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
       ) {
          Intrinsics.checkNotNullParameter(releaseSetInfo, "releaseSetInfo");
          Intrinsics.checkNotNullParameter(component, "component");
-         Object var3 = releaseSetInfo
+         Object updateAvailableValue = releaseSetInfo
             .<Boolean>mapRight(($a0) -> isUpdateAvailable$lambda$0(new isUpdateAvailable$1(component), $a0))
             .observeLeft(($a0) -> isUpdateAvailable$lambda$1((ComponentUpdateCheckStatus)$a0))
             .orElse(false);
-         Intrinsics.checkNotNullExpressionValue(var3, "component: Component): B\u2026it)\n      }.orElse(false)");
-         return (Boolean)var3;
+         Intrinsics.checkNotNullExpressionValue(updateAvailableValue, "component: Component): B\u2026it)\n      }.orElse(false)");
+         return (Boolean)updateAvailableValue;
       }
 
       private static final Boolean isUpdateAvailable$lambda$0(Function1 $tmp0, Object p0) {
@@ -631,39 +631,39 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          public final Boolean invoke(List<? extends IbdUpdateReleaseSetInfo> ibdUpdateInfos) {
             Intrinsics.checkNotNullExpressionValue(ibdUpdateInfos, "ibdUpdateInfos");
             var $this$any$iv = ibdUpdateInfos;
-            Component var3 = this.$component;
-            boolean var13;
+            Component component = this.$component;
+            boolean updateAvailable;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
-               var13 = false;
+               updateAvailable = false;
             } else {
-               Iterator var5 = $this$any$iv.iterator();
+               Iterator iterator = $this$any$iv.iterator();
 
                while (true) {
-                  if (!var5.hasNext()) {
-                     var13 = false;
+                  if (!iterator.hasNext()) {
+                     updateAvailable = false;
                      break;
                   }
 
-                  Object element$iv = var5.next();
+                  Object element$iv = iterator.next();
                   IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfo)element$iv;
-                  Either var10000 = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
-                  Either var12 = var10000.andThen(
+                  Either withoutUnknownApplications = ibdUpdateReleaseSetInfo.getWithoutUnknownApplications();
+                  Either withoutSamegrades = withoutUnknownApplications.andThen(
                      (java.util.function.Function)new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(isUpdateAvailable$1.$1$1.INSTANCE)
                   );
-                  Object var10 = var12
+                  Object updateAvailableValue = withoutSamegrades
                      .andThen((java.util.function.Function)new DiagnosticOverviewSourceBes3.sam$java_util_function_Function$0(isUpdateAvailable$1.$1$2.INSTANCE))
                      .mapRight((java.util.function.Function)($a0) -> new isUpdateAvailable$1.$1$3(this.$component).invoke((Map)$a0))
                      .observeLeft(EitherUtils.log(DiagnosticOverviewSourceBes3.access$getLOGGER$cp$DiagnosticOverviewSourceBes3(), "Could not resolve release set info"))
                      .orElse(false);
-                  Intrinsics.checkNotNullExpressionValue(var10, "component: Component): B\u2026           .orElse(false)");
-                  if ((Boolean)var10) {
-                     var13 = true;
+                  Intrinsics.checkNotNullExpressionValue(updateAvailableValue, "component: Component): B\u2026           .orElse(false)");
+                  if ((Boolean)updateAvailableValue) {
+                     updateAvailable = true;
                      break;
                   }
                }
             }
 
-            return var13;
+            return updateAvailable;
          }
 
          private static final Boolean invoke$lambda$1$lambda$0(Function1 $tmp0, Object p0) {
@@ -760,8 +760,8 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
             }
 
             public final Boolean invoke(Map<IbdUpdateComponentId, ? extends List<? extends IbdVersionInfo>> it) {
-               List var10000 = (List)it.get(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(this.$component)));
-               return var10000 != null ? !var10000.isEmpty() : false;
+               List versionInfos = (List)it.get(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(this.$component)));
+               return versionInfos != null ? !versionInfos.isEmpty() : false;
             }
          }
       }
@@ -880,14 +880,14 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
                ResultKt.throwOnFailure($result);
                Either releaseSetInfo = (Either)this.L$0;
                Iterable $this$map$iv = this.$diagnosables;
-               DiagnosticOverviewSourceBes3 var4 = this.this$0;
+               DiagnosticOverviewSourceBes3 source = this.this$0;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   Diagnosable it = (Diagnosable)item$iv$iv;
-                  Collection var13 = destination$iv$iv;
-                  var13.add(var4.toDiagnosticComponent(it, releaseSetInfo));
+                  Collection components = destination$iv$iv;
+                  components.add(source.toDiagnosticComponent(it, releaseSetInfo));
                }
 
                return (List)destination$iv$iv;
@@ -902,11 +902,11 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          @NotNull Unit p2,
          @Nullable Continuation<? super List<? extends DiagnosticOverviewComponent>> p3
       ) {
-         DiagnosticOverviewSourceBes3.configuredComponents$1$2 var4 = new DiagnosticOverviewSourceBes3.configuredComponents$1$2(
+         DiagnosticOverviewSourceBes3.configuredComponents$1$2 lambda = new DiagnosticOverviewSourceBes3.configuredComponents$1$2(
             this.$diagnosables, this.this$0, p3
          );
-         var4.L$0 = p1;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         lambda.L$0 = p1;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1041,9 +1041,9 @@ public final class DiagnosticOverviewSourceBes3 extends AbstractService implemen
          @NotNull Either<ComponentUpdateCheckStatus, List<? extends IbdUpdateReleaseSetInfoBes3>> p2,
          @Nullable Continuation<? super DiagnosticOverviewComponent> p3
       ) {
-         DiagnosticOverviewSourceBes3.getOverviewFlow$2 var4 = new DiagnosticOverviewSourceBes3.getOverviewFlow$2(this.this$0, this.$base, p3);
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         DiagnosticOverviewSourceBes3.getOverviewFlow$2 lambda = new DiagnosticOverviewSourceBes3.getOverviewFlow$2(this.this$0, this.$base, p3);
+         lambda.L$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 

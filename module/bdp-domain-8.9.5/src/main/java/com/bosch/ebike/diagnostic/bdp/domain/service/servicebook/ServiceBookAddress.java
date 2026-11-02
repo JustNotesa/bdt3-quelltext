@@ -393,13 +393,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.ConnectionError copy$default(
-            ServiceBookAddress.Errors.ConnectionError var0, String var1, int var2, Object var3
+            ServiceBookAddress.Errors.ConnectionError this$0, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -418,7 +418,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.ConnectionError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceBookAddress.Errors.ConnectionError otherConnectionError) ? false : Intrinsics.areEqual(this.msg, otherConnectionError.msg);
             }
          }
       }
@@ -497,13 +497,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.EntryIdWasNull copy$default(
-            ServiceBookAddress.Errors.EntryIdWasNull var0, ServiceBookEntry var1, int var2, Object var3
+            ServiceBookAddress.Errors.EntryIdWasNull this$0, ServiceBookEntry entry, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.entry;
+            if ((mask & 1) != 0) {
+               entry = this$0.entry;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(entry);
          }
 
          @NotNull
@@ -522,7 +522,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.EntryIdWasNull var2) ? false : Intrinsics.areEqual(this.entry, var2.entry);
+               return !(other instanceof ServiceBookAddress.Errors.EntryIdWasNull otherEntryIdWasNull) ? false : Intrinsics.areEqual(this.entry, otherEntryIdWasNull.entry);
             }
          }
       }
@@ -580,13 +580,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.EntryWasNotPresent copy$default(
-            ServiceBookAddress.Errors.EntryWasNotPresent var0, ServiceBookEntry var1, int var2, Object var3
+            ServiceBookAddress.Errors.EntryWasNotPresent this$0, ServiceBookEntry entry, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.entry;
+            if ((mask & 1) != 0) {
+               entry = this$0.entry;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(entry);
          }
 
          @NotNull
@@ -605,7 +605,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.EntryWasNotPresent var2) ? false : Intrinsics.areEqual(this.entry, var2.entry);
+               return !(other instanceof ServiceBookAddress.Errors.EntryWasNotPresent otherEntryWasNotPresent) ? false : Intrinsics.areEqual(this.entry, otherEntryWasNotPresent.entry);
             }
          }
       }
@@ -681,17 +681,17 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.HttpError copy$default(
-            ServiceBookAddress.Errors.HttpError var0, String var1, Integer var2, int var3, Object var4
+            ServiceBookAddress.Errors.HttpError this$0, String msg, Integer statusCode, int mask, Object marker
          ) {
-            if ((var3 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            if ((var3 & 2) != 0) {
-               var2 = var0.statusCode;
+            if ((mask & 2) != 0) {
+               statusCode = this$0.statusCode;
             }
 
-            return var0.copy(var1, var2);
+            return this$0.copy(msg, statusCode);
          }
 
          @NotNull
@@ -710,10 +710,10 @@ public final class ServiceBookAddress extends AddressBook {
          public boolean equals(@Nullable Object other) {
             if (this == other) {
                return true;
-            } else if (!(other instanceof ServiceBookAddress.Errors.HttpError var2)) {
+            } else if (!(other instanceof ServiceBookAddress.Errors.HttpError otherHttpError)) {
                return false;
             } else {
-               return !Intrinsics.areEqual(this.msg, var2.msg) ? false : Intrinsics.areEqual(this.statusCode, var2.statusCode);
+               return !Intrinsics.areEqual(this.msg, otherHttpError.msg) ? false : Intrinsics.areEqual(this.statusCode, otherHttpError.statusCode);
             }
          }
       }
@@ -771,13 +771,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.InvalidEntrySystemId copy$default(
-            ServiceBookAddress.Errors.InvalidEntrySystemId var0, ServiceBookEntry var1, int var2, Object var3
+            ServiceBookAddress.Errors.InvalidEntrySystemId this$0, ServiceBookEntry entry, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.entry;
+            if ((mask & 1) != 0) {
+               entry = this$0.entry;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(entry);
          }
 
          @NotNull
@@ -796,7 +796,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.InvalidEntrySystemId var2) ? false : Intrinsics.areEqual(this.entry, var2.entry);
+               return !(other instanceof ServiceBookAddress.Errors.InvalidEntrySystemId otherInvalidEntrySystemId) ? false : Intrinsics.areEqual(this.entry, otherInvalidEntrySystemId.entry);
             }
          }
       }
@@ -852,12 +852,12 @@ public final class ServiceBookAddress extends AddressBook {
             return new ServiceBookAddress.Errors.ParsingError(msg);
          }
 
-         public static ServiceBookAddress.Errors.ParsingError copy$default(ServiceBookAddress.Errors.ParsingError var0, String var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+         public static ServiceBookAddress.Errors.ParsingError copy$default(ServiceBookAddress.Errors.ParsingError this$0, String msg, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -876,7 +876,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.ParsingError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceBookAddress.Errors.ParsingError otherParsingError) ? false : Intrinsics.areEqual(this.msg, otherParsingError.msg);
             }
          }
       }
@@ -933,13 +933,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.SystemIdWasNull copy$default(
-            ServiceBookAddress.Errors.SystemIdWasNull var0, String var1, int var2, Object var3
+            ServiceBookAddress.Errors.SystemIdWasNull this$0, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -958,7 +958,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.SystemIdWasNull var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceBookAddress.Errors.SystemIdWasNull otherSystemIdWasNull) ? false : Intrinsics.areEqual(this.msg, otherSystemIdWasNull.msg);
             }
          }
       }
@@ -1015,13 +1015,13 @@ public final class ServiceBookAddress extends AddressBook {
          }
 
          public static ServiceBookAddress.Errors.UnspecificConnectionError copy$default(
-            ServiceBookAddress.Errors.UnspecificConnectionError var0, String var1, int var2, Object var3
+            ServiceBookAddress.Errors.UnspecificConnectionError this$0, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -1040,7 +1040,7 @@ public final class ServiceBookAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceBookAddress.Errors.UnspecificConnectionError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceBookAddress.Errors.UnspecificConnectionError otherUnspecificConnectionError) ? false : Intrinsics.areEqual(this.msg, otherUnspecificConnectionError.msg);
             }
          }
       }

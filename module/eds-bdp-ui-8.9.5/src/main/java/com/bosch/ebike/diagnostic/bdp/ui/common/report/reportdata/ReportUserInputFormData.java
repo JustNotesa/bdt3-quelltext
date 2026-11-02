@@ -91,9 +91,9 @@ public final class ReportUserInputFormData {
    }
 
    public ReportUserInputFormData(
-      String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9
+      String name, String street, String city, String telephone, String email, String website, String customerNumber, int mask, DefaultConstructorMarker marker
    ) {
-      this(((var8 & 1) != 0 ? null : var1), ((var8 & 2) != 0 ? null : var2), ((var8 & 4) != 0 ? null : var3), ((var8 & 8) != 0 ? null : var4), ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
+      this(((mask & 1) != 0 ? null : name), ((mask & 2) != 0 ? null : street), ((mask & 4) != 0 ? null : city), ((mask & 8) != 0 ? null : telephone), ((mask & 16) != 0 ? null : email), ((mask & 32) != 0 ? null : website), ((mask & 64) != 0 ? null : customerNumber));
    }
 
    @Nullable
@@ -208,37 +208,37 @@ public final class ReportUserInputFormData {
    }
 
    public static ReportUserInputFormData copy$default(
-      ReportUserInputFormData var0, String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, Object var9
+      ReportUserInputFormData this$0, String name, String street, String city, String telephone, String email, String website, String customerNumber, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.name;
+      if ((mask & 1) != 0) {
+         name = this$0.name;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.street;
+      if ((mask & 2) != 0) {
+         street = this$0.street;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.city;
+      if ((mask & 4) != 0) {
+         city = this$0.city;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.telephone;
+      if ((mask & 8) != 0) {
+         telephone = this$0.telephone;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.email;
+      if ((mask & 16) != 0) {
+         email = this$0.email;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.website;
+      if ((mask & 32) != 0) {
+         website = this$0.website;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.customerNumber;
+      if ((mask & 64) != 0) {
+         customerNumber = this$0.customerNumber;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return this$0.copy(name, street, city, telephone, email, website, customerNumber);
    }
 
    @NotNull
@@ -276,20 +276,20 @@ public final class ReportUserInputFormData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReportUserInputFormData var2)) {
+      } else if (!(other instanceof ReportUserInputFormData otherReportUserInputFormData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherReportUserInputFormData.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, otherReportUserInputFormData.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, otherReportUserInputFormData.city)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.telephone, var2.telephone)) {
+      } else if (!Intrinsics.areEqual(this.telephone, otherReportUserInputFormData.telephone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+      } else if (!Intrinsics.areEqual(this.email, otherReportUserInputFormData.email)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.website, var2.website) ? false : Intrinsics.areEqual(this.customerNumber, var2.customerNumber);
+         return !Intrinsics.areEqual(this.website, otherReportUserInputFormData.website) ? false : Intrinsics.areEqual(this.customerNumber, otherReportUserInputFormData.customerNumber);
       }
    }
 

@@ -17,6 +17,6 @@ public class ComponentTestReportPreviewPopup extends BdJavaViewPopup<ComponentTe
    }
 
    public interface Provider {
-      ComponentTestReportPreviewPopup get(String var1);
+      ComponentTestReportPreviewPopup get(String json);
    }
 }

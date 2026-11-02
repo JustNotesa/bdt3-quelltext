@@ -151,9 +151,9 @@ public final class Bes3Bbp3AdapterImpl extends Bes3BaseBbpAdapterImpl implements
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3Bbp3AdapterImpl.doInit$1 var3 = new Bes3Bbp3AdapterImpl.doInit$1(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return var3;
+         Bes3Bbp3AdapterImpl.doInit$1 continuation = new Bes3Bbp3AdapterImpl.doInit$1(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return continuation;
       }
 
       @Nullable

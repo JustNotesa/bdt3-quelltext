@@ -45,8 +45,8 @@ public final class InstallationReportApiRequestFailedCommand {
       this.response = response;
    }
 
-   public InstallationReportApiRequestFailedCommand(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public InstallationReportApiRequestFailedCommand(String request, String response, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : request), ((mask & 2) != 0 ? null : response));
    }
 
    @Nullable
@@ -77,17 +77,17 @@ public final class InstallationReportApiRequestFailedCommand {
    }
 
    public static InstallationReportApiRequestFailedCommand copy$default(
-      InstallationReportApiRequestFailedCommand var0, String var1, String var2, int var3, Object var4
+      InstallationReportApiRequestFailedCommand self, String request, String response, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.request;
+      if ((mask & 1) != 0) {
+         request = self.request;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.response;
+      if ((mask & 2) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(request, response);
    }
 
    @NotNull
@@ -112,8 +112,8 @@ public final class InstallationReportApiRequestFailedCommand {
          return false;
       }
 
-      InstallationReportApiRequestFailedCommand var2 = (InstallationReportApiRequestFailedCommand)other;
-      return !Intrinsics.areEqual(this.request, var2.request) ? false : Intrinsics.areEqual(this.response, var2.response);
+      InstallationReportApiRequestFailedCommand otherModel = (InstallationReportApiRequestFailedCommand)other;
+      return !Intrinsics.areEqual(this.request, otherModel.request) ? false : Intrinsics.areEqual(this.response, otherModel.response);
    }
 
    public InstallationReportApiRequestFailedCommand() {

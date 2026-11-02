@@ -285,8 +285,8 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
    public void startSubscriptions() {
       super.startSubscriptions();
       this.permissionModel.startSubscriptions();
-      ConfigurationBrowserMode[] var1 = new ConfigurationBrowserMode[]{ConfigurationBrowserMode.CONFIG_MANAGEMENT, ConfigurationBrowserMode.PRODUCTION};
-      if (SetsKt.setOf(var1).contains(this.browserMode.get())) {
+      ConfigurationBrowserMode[] browserModes = new ConfigurationBrowserMode[]{ConfigurationBrowserMode.CONFIG_MANAGEMENT, ConfigurationBrowserMode.PRODUCTION};
+      if (SetsKt.setOf(browserModes).contains(this.browserMode.get())) {
          this.getParticipant()
             .subscribeToDataPointAndReadFromUi(
                RemoteControl.INSTANCE.getDataPoints().getConnectedState(),
@@ -357,21 +357,21 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
 
    @NotNull
    public final Either<ErrorResult, ProductionContainerData> getProductionContainerData(@Nullable ConfigurationSet configurationSet) {
-      Either var10000;
+      Either productionContainerResult;
       if (configurationSet == null) {
-         var10000 = Either.left(InvalidArgument.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026lt.InvalidArgument)\n    }");
+         productionContainerResult = Either.left(InvalidArgument.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(productionContainerResult, "{\n      Either.left(Erro\u2026lt.InvalidArgument)\n    }");
       } else {
          Long containerId = this.getBus().read(configurationSet.getDataPoints().getProductionContainer());
          if (containerId == null) {
-            var10000 = Either.left(InvalidArgument.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n        Either.left(Er\u2026.InvalidArgument)\n      }");
+            productionContainerResult = Either.left(InvalidArgument.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(productionContainerResult, "{\n        Either.left(Er\u2026.InvalidArgument)\n      }");
          } else {
-            var10000 = this.getBus().rpcSync(GetProductionContainerData.INSTANCE, containerId);
+            productionContainerResult = this.getBus().rpcSync(GetProductionContainerData.INSTANCE, containerId);
          }
       }
 
-      return var10000;
+      return productionContainerResult;
    }
 
    @NotNull
@@ -379,15 +379,15 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       @NotNull List<? extends ProductionConfiguration> availableConfigurations
    ) {
       Intrinsics.checkNotNullParameter(availableConfigurations, "availableConfigurations");
-      ArticleNumberMappingProvider.ArticleNumberToConfigurationIdMapper var10000 = this.articleNumberMappingProvider
+      ArticleNumberMappingProvider.ArticleNumberToConfigurationIdMapper articleNumberMapper = this.articleNumberMappingProvider
          .getArticleNumberToConfigurationIdMapper(
             this.getBus(),
             availableConfigurations.stream()
                .map((productionConfiguration) -> ConfigurationBrowserModel.getArticleNumberToConfigurationIdMapper$lambda$6(this, productionConfiguration))
                .collect(Collectors.toList())
          );
-      Intrinsics.checkNotNullExpressionValue(var10000, "articleNumberMappingProv\u2026ect(Collectors.toList()))");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(articleNumberMapper, "articleNumberMappingProv\u2026ect(Collectors.toList()))");
+      return articleNumberMapper;
    }
 
    @NotNull
@@ -513,11 +513,11 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
    }
 
    public final boolean doVersionsMatch(long productionContainerId) {
-      ConfigurationBrowserModel.Companion var10000 = Companion;
-      Bes3BusBikeInformationService var10001 = this.bikeInformationService;
-      Bus var10002 = this.getBus();
-      Intrinsics.checkNotNullExpressionValue(var10002, "bus");
-      return var10000.doVersionsMatch(var10001, var10002, productionContainerId);
+      ConfigurationBrowserModel.Companion companion = Companion;
+      Bes3BusBikeInformationService bikeInfoService = this.bikeInformationService;
+      Bus bus = this.getBus();
+      Intrinsics.checkNotNullExpressionValue(bus, "bus");
+      return companion.doVersionsMatch(bikeInfoService, bus, productionContainerId);
    }
 
    @NotNull
@@ -533,9 +533,9 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
 
    @NotNull
    public final ConfigurationBrowserMode getBrowserMode() {
-      Object var10000 = this.browserMode.get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "browserMode.get()");
-      return (ConfigurationBrowserMode)var10000;
+      Object browserModeValue = this.browserMode.get();
+      Intrinsics.checkNotNullExpressionValue(browserModeValue, "browserMode.get()");
+      return (ConfigurationBrowserMode)browserModeValue;
    }
 
    @NotNull
@@ -551,11 +551,11 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
    @NotNull
    public final Either<ErrorResult, AbsConfigData> getAbsConfig(@NotNull ProductionContainerData productionContainer) {
       Intrinsics.checkNotNullParameter(productionContainer, "productionContainer");
-      Bus var10000 = this.getBus();
-      Method var10001 = GetAbsConfigData.INSTANCE;
-      Long var10002 = productionContainer.getAbsConfigId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "productionContainer.absConfigId");
-      return var10000.rpcSync(var10001, var10002);
+      Bus bus = this.getBus();
+      Method getAbsConfigData = GetAbsConfigData.INSTANCE;
+      Long absConfigId = productionContainer.getAbsConfigId();
+      Intrinsics.checkNotNullExpressionValue(absConfigId, "productionContainer.absConfigId");
+      return bus.rpcSync(getAbsConfigData, absConfigId);
    }
 
    @Nullable
@@ -570,9 +570,9 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
 
    private static final void dbUseOwnServerListener$lambda$0(ConfigurationBrowserModel this$0, Boolean value) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      BooleanProperty var10000 = this$0.useRemoteDatabaseProperty;
+      BooleanProperty useRemoteDatabaseProperty = this$0.useRemoteDatabaseProperty;
       Intrinsics.checkNotNull(value);
-      var10000.set(value);
+      useRemoteDatabaseProperty.set(value);
    }
 
    private static final void startSubscriptions$lambda$1(ConfigurationBrowserModel this$0, EConnectedState connected) {
@@ -609,10 +609,10 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(productionConfiguration, "productionConfiguration");
-      Bus var10000 = this$0.getBus();
-      Long var10001 = productionConfiguration.getDetails().getDbId();
-      Intrinsics.checkNotNullExpressionValue(var10001, "productionConfiguration.details.dbId");
-      return ConfigurationItem.make(var10000, var10001.longValue());
+      Bus bus = this$0.getBus();
+      Long dbId = productionConfiguration.getDetails().getDbId();
+      Intrinsics.checkNotNullExpressionValue(dbId, "productionConfiguration.details.dbId");
+      return ConfigurationItem.make(bus, dbId.longValue());
    }
 
    @JvmStatic
@@ -656,13 +656,13 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       public final boolean doVersionsMatch(@NotNull Bes3BusBikeInformationService bikeInformationService, @NotNull Bus bus, long productionContainerId) {
          Intrinsics.checkNotNullParameter(bikeInformationService, "bikeInformationService");
          Intrinsics.checkNotNullParameter(bus, "bus");
-         Object var10000 = bus.rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication())
+         Object versionsMatch = bus.rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication())
             .andThen((cs) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$2(bikeInformationService, bus, productionContainerId, (List)cs))
             .observeLeft(EitherUtils.log(ConfigurationBrowserModel.access$getLOGGER$cp$ConfigurationBrowserModel(), "incompatible version"))
             .mapRight((issueLists) -> ConfigurationBrowserModel.Companion.doVersionsMatch$lambda$4((Stream)issueLists))
             .orElse(false);
-         Intrinsics.checkNotNullExpressionValue(var10000, "bus\n        .rpcSync(Met\u2026 }\n        .orElse(false)");
-         return (Boolean)var10000;
+         Intrinsics.checkNotNullExpressionValue(versionsMatch, "bus\n        .rpcSync(Met\u2026 }\n        .orElse(false)");
+         return (Boolean)versionsMatch;
       }
 
       private static final Either doVersionsMatch$lambda$2$lambda$1$lambda$0(Bus $bus, long $productionContainerId, IdentificationData v) {
@@ -759,9 +759,9 @@ public final class ConfigurationBrowserModel extends BdModuleModel implements Fo
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ConfigurationBrowserModel.startSubscriptions$5 var3 = new ConfigurationBrowserModel.startSubscriptions$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ConfigurationBrowserModel.startSubscriptions$5 continuation = new ConfigurationBrowserModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

@@ -85,22 +85,22 @@ public final class InstallationReportRequest {
    }
 
    public InstallationReportRequest(
-      InstallationReportRequest.Status var1,
-      String var2,
-      Object var3,
-      Object var4,
-      InstallationReportRequestBootloaderErrorStatesFromBrc var5,
-      Object var6,
-      int var7,
-      DefaultConstructorMarker var8
+      InstallationReportRequest.Status status,
+      String brandId,
+      Object statusFromClient,
+      Object softwareUpdateStatusFromBrc,
+      InstallationReportRequestBootloaderErrorStatesFromBrc bootloaderErrorStatesFromBrc,
+      Object bikeProfileBeforeUpdate,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         (String)((var7 & 2) != 0 ? null : var2),
-         (Object)((var7 & 4) != 0 ? null : var3),
-         (Object)((var7 & 8) != 0 ? null : var4),
-         (InstallationReportRequestBootloaderErrorStatesFromBrc)((var7 & 16) != 0 ? null : var5),
-         (Object)((var7 & 32) != 0 ? null : var6)
+         status,
+         (String)((mask & 2) != 0 ? null : brandId),
+         (Object)((mask & 4) != 0 ? null : statusFromClient),
+         (Object)((mask & 8) != 0 ? null : softwareUpdateStatusFromBrc),
+         (InstallationReportRequestBootloaderErrorStatesFromBrc)((mask & 16) != 0 ? null : bootloaderErrorStatesFromBrc),
+         (Object)((mask & 32) != 0 ? null : bikeProfileBeforeUpdate)
       );
    }
 
@@ -180,41 +180,41 @@ public final class InstallationReportRequest {
    }
 
    public static InstallationReportRequest copy$default(
-      InstallationReportRequest var0,
-      InstallationReportRequest.Status var1,
-      String var2,
-      Object var3,
-      Object var4,
-      InstallationReportRequestBootloaderErrorStatesFromBrc var5,
-      Object var6,
-      int var7,
-      Object var8
+      InstallationReportRequest self,
+      InstallationReportRequest.Status status,
+      String brandId,
+      Object statusFromClient,
+      Object softwareUpdateStatusFromBrc,
+      InstallationReportRequestBootloaderErrorStatesFromBrc bootloaderErrorStatesFromBrc,
+      Object bikeProfileBeforeUpdate,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.status;
+      if ((mask & 1) != 0) {
+         status = self.status;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.brandId;
+      if ((mask & 2) != 0) {
+         brandId = self.brandId;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.statusFromClient;
+      if ((mask & 4) != 0) {
+         statusFromClient = self.statusFromClient;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.softwareUpdateStatusFromBrc;
+      if ((mask & 8) != 0) {
+         softwareUpdateStatusFromBrc = self.softwareUpdateStatusFromBrc;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.bootloaderErrorStatesFromBrc;
+      if ((mask & 16) != 0) {
+         bootloaderErrorStatesFromBrc = self.bootloaderErrorStatesFromBrc;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.bikeProfileBeforeUpdate;
+      if ((mask & 32) != 0) {
+         bikeProfileBeforeUpdate = self.bikeProfileBeforeUpdate;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return self.copy(status, brandId, statusFromClient, softwareUpdateStatusFromBrc, bootloaderErrorStatesFromBrc, bikeProfileBeforeUpdate);
    }
 
    @NotNull
@@ -249,20 +249,20 @@ public final class InstallationReportRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InstallationReportRequest var2)) {
+      } else if (!(other instanceof InstallationReportRequest otherInstallationReportRequest)) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != otherInstallationReportRequest.status) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brandId, var2.brandId)) {
+      } else if (!Intrinsics.areEqual(this.brandId, otherInstallationReportRequest.brandId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.statusFromClient, var2.statusFromClient)) {
+      } else if (!Intrinsics.areEqual(this.statusFromClient, otherInstallationReportRequest.statusFromClient)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareUpdateStatusFromBrc, var2.softwareUpdateStatusFromBrc)) {
+      } else if (!Intrinsics.areEqual(this.softwareUpdateStatusFromBrc, otherInstallationReportRequest.softwareUpdateStatusFromBrc)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bootloaderErrorStatesFromBrc, var2.bootloaderErrorStatesFromBrc)
+         return !Intrinsics.areEqual(this.bootloaderErrorStatesFromBrc, otherInstallationReportRequest.bootloaderErrorStatesFromBrc)
             ? false
-            : Intrinsics.areEqual(this.bikeProfileBeforeUpdate, var2.bikeProfileBeforeUpdate);
+            : Intrinsics.areEqual(this.bikeProfileBeforeUpdate, otherInstallationReportRequest.bikeProfileBeforeUpdate);
       }
    }
 

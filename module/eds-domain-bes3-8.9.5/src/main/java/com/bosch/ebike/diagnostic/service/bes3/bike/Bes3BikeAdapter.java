@@ -49,5 +49,5 @@ public interface Bes3BikeAdapter extends IService {
    StateFlow<Integer> getBrcUsbVersion();
 
    @Nullable
-   Object setMainUseCase(@NotNull MainUseCase var1, @NotNull Continuation<? super Unit> var2);
+   Object setMainUseCase(@NotNull MainUseCase useCase, @NotNull Continuation<? super Unit> completion);
 }

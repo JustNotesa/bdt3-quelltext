@@ -59,12 +59,12 @@ public final class DiagnosticDetailSpecialTreatments {
    public final <T> BdDetail<T> postProcessDetail(@NotNull DiagnosticDetail<T> info, @NotNull BdDetail<T> detail) {
       Intrinsics.checkNotNullParameter(info, "info");
       Intrinsics.checkNotNullParameter(detail, "detail");
-      DiagnosticDetailId var3 = info.getDetail();
-      if ((Intrinsics.areEqual(var3, BrcSystemId.INSTANCE) ? true : Intrinsics.areEqual(var3, BduSystemId.INSTANCE))
+      DiagnosticDetailId detailId = info.getDetail();
+      if ((Intrinsics.areEqual(detailId, BrcSystemId.INSTANCE) ? true : Intrinsics.areEqual(detailId, BduSystemId.INSTANCE))
          ? true
-         : Intrinsics.areEqual(var3, SystemId.INSTANCE)) {
+         : Intrinsics.areEqual(detailId, SystemId.INSTANCE)) {
          this.formatSystemId(detail);
-      } else if (Intrinsics.areEqual(var3, BduComponentLockNonce.INSTANCE)) {
+      } else if (Intrinsics.areEqual(detailId, BduComponentLockNonce.INSTANCE)) {
          this.hideIfIbd(detail);
       }
 

@@ -46,21 +46,21 @@ public final class SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inl
    Object L$1;
    final SystemDetailsSourceBes2 this$0;
 
-   public SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3(Continuation $completion, SystemDetailsSourceBes2 var2) {
+   public SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3(Continuation $completion, SystemDetailsSourceBes2 source) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = source;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             Bes2ComponentType motorType = this.this$0.getMotor().getComponentType().getValue();
             Bes2BikeCategory bikeType = this.this$0.getMotor().getBikeType().getValue();
             List bikeLightPower = !SystemDetailsSourceBes2.access$isGen2(this.this$0, motorType)
@@ -78,52 +78,52 @@ public final class SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inl
                : CollectionsKt.listOf(
                   new DiagnosticDetail<>(DiagnosticDetailId.WalkAssistEnabledIbd.INSTANCE, this.this$0.getMotor().getWalkAssistEnabled().getValue())
                );
-            DiagnosticDetail[] var12 = new DiagnosticDetail[13];
-            var12[0] = new DiagnosticDetail<>(DiagnosticDetailId.ApplicationId.INSTANCE, this.this$0.getMotor().getApplicationId().getValue());
-            var12[1] = new DiagnosticDetail<>(DiagnosticDetailId.OemManufacturingDate.INSTANCE, this.this$0.getMotor().getOemManufactureDate().getValue());
-            var12[2] = new DiagnosticDetail<>(
+            DiagnosticDetail[] detailArray = new DiagnosticDetail[13];
+            detailArray[0] = new DiagnosticDetail<>(DiagnosticDetailId.ApplicationId.INSTANCE, this.this$0.getMotor().getApplicationId().getValue());
+            detailArray[1] = new DiagnosticDetail<>(DiagnosticDetailId.OemManufacturingDate.INSTANCE, this.this$0.getMotor().getOemManufactureDate().getValue());
+            detailArray[2] = new DiagnosticDetail<>(
                DiagnosticDetailId.OemManufacturingLocation.INSTANCE, this.this$0.getMotor().getOemManufactureLocation().getValue()
             );
-            var12[3] = new DiagnosticDetail<>(DiagnosticDetailId.OemBikeId.INSTANCE, this.this$0.getMotor().getOemBikeId().getValue());
-            var12[4] = new DiagnosticDetail<>(DiagnosticDetailId.BatteryKeyLockNumber.INSTANCE, this.this$0.getMotor().getBatteryLockNumber().getValue());
-            var12[5] = new DiagnosticDetail<>(DiagnosticDetailId.MaximumGearRatio.INSTANCE, this.this$0.getMotor().getMaxGearRatio().getValue());
-            var12[6] = new DiagnosticDetail<>(DiagnosticDetailId.MinimumGearRatio.INSTANCE, this.this$0.getMotor().getMinGearRatio().getValue());
-            DiagnosticDetailId var10004 = DiagnosticDetailId.RearWheelCircumferenceOem.INSTANCE;
-            Integer var10005 = this.this$0.getMotor().getRearWheelCircumference().getValue();
-            var12[7] = new DiagnosticDetail<>(var10004, var10005 != null ? Boxing.boxDouble(var10005.intValue()) : null);
-            var12[8] = new DiagnosticDetail<>(
+            detailArray[3] = new DiagnosticDetail<>(DiagnosticDetailId.OemBikeId.INSTANCE, this.this$0.getMotor().getOemBikeId().getValue());
+            detailArray[4] = new DiagnosticDetail<>(DiagnosticDetailId.BatteryKeyLockNumber.INSTANCE, this.this$0.getMotor().getBatteryLockNumber().getValue());
+            detailArray[5] = new DiagnosticDetail<>(DiagnosticDetailId.MaximumGearRatio.INSTANCE, this.this$0.getMotor().getMaxGearRatio().getValue());
+            detailArray[6] = new DiagnosticDetail<>(DiagnosticDetailId.MinimumGearRatio.INSTANCE, this.this$0.getMotor().getMinGearRatio().getValue());
+            DiagnosticDetailId rearWheelCircumferenceDetailId = DiagnosticDetailId.RearWheelCircumferenceOem.INSTANCE;
+            Integer rearWheelCircumferenceValue = this.this$0.getMotor().getRearWheelCircumference().getValue();
+            detailArray[7] = new DiagnosticDetail<>(rearWheelCircumferenceDetailId, rearWheelCircumferenceValue != null ? Boxing.boxDouble(rearWheelCircumferenceValue.intValue()) : null);
+            detailArray[8] = new DiagnosticDetail<>(
                DiagnosticDetailId.RearWheelCircumferenceChecksum.INSTANCE, this.this$0.getMotor().getRearWheelCircumferenceChecksum().getValue()
             );
-            var10004 = DiagnosticDetailId.RearWheelCircumferenceUser.INSTANCE;
-            UShort var17 = this.this$0.getMotor().getRearWheelCircumferenceCorrection().getValue();
-            var12[9] = new DiagnosticDetail<>(var10004, var17 != null ? Boxing.boxDouble(KotlinBruecke.UShort_unbox$impl(var17) & 65535) : null);
-            var12[10] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightAvailable.INSTANCE, this.this$0.getMotor().getLightSupported().getValue());
-            var12[11] = new DiagnosticDetail<>(
+            rearWheelCircumferenceDetailId = DiagnosticDetailId.RearWheelCircumferenceUser.INSTANCE;
+            UShort rearWheelCircumferenceCorrection = this.this$0.getMotor().getRearWheelCircumferenceCorrection().getValue();
+            detailArray[9] = new DiagnosticDetail<>(rearWheelCircumferenceDetailId, rearWheelCircumferenceCorrection != null ? Boxing.boxDouble(KotlinBruecke.UShort_unbox$impl(rearWheelCircumferenceCorrection) & 65535) : null);
+            detailArray[10] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightAvailable.INSTANCE, this.this$0.getMotor().getLightSupported().getValue());
+            detailArray[11] = new DiagnosticDetail<>(
                DiagnosticDetailId.Bes2BikeLightConfiguration.INSTANCE, this.this$0.getMotor().getLightConfiguration().getValue()
             );
-            var12[12] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightOutput.INSTANCE, this.this$0.getMotor().getLightOutput().getValue());
-            Collection var10000 = CollectionsKt.plus(CollectionsKt.listOf(var12), bikeLightPower);
-            var12 = new DiagnosticDetail[]{
+            detailArray[12] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightOutput.INSTANCE, this.this$0.getMotor().getLightOutput().getValue());
+            Collection accumulatedDetails = CollectionsKt.plus(CollectionsKt.listOf(detailArray), bikeLightPower);
+            detailArray = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.BikeLightConfigurableIbd.INSTANCE, this.this$0.getMotor().getLightConfigurable().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.AbsVariantId.INSTANCE, this.this$0.getMotor().getAbsVariantId().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.AbsVariantChecksum.INSTANCE, this.this$0.getMotor().getAbsVariantChecksum().getValue())
             };
-            var10000 = CollectionsKt.plus(
-               CollectionsKt.plus(CollectionsKt.plus(var10000, CollectionsKt.listOf(var12)), hppEnabled), driveOffOrWalkAssistEnabled
+            accumulatedDetails = CollectionsKt.plus(
+               CollectionsKt.plus(CollectionsKt.plus(accumulatedDetails, CollectionsKt.listOf(detailArray)), hppEnabled), driveOffOrWalkAssistEnabled
             );
-            var12 = new DiagnosticDetail[]{
+            detailArray = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Bes2BikeCategory.INSTANCE, this.this$0.getMotor().getBikeType().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MaxAssistanceSpeed.INSTANCE, this.this$0.getMotor().getMaxSpeedForAssistance().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.ModelYear.INSTANCE, this.this$0.getMotor().getModelYear().getValue())
             };
-            List var10001 = CollectionsKt.plus(
-               CollectionsKt.plus(var10000, CollectionsKt.listOf(var12)),
+            List details = CollectionsKt.plus(
+               CollectionsKt.plus(accumulatedDetails, CollectionsKt.listOf(detailArray)),
                SystemDetailsSourceBes2.access$getDisplayEntries(this.this$0, this.this$0.getDisplay())
             );
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(details, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -140,11 +140,11 @@ public final class SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inl
    public final Object invoke(
       @NotNull FlowCollector<? super List<? extends DiagnosticDetail<?>>> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3
    ) {
-      SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3 var4 = new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3(
+      SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3 lambda = new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3(
          p3, this.this$0
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

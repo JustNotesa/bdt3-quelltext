@@ -87,20 +87,20 @@ public final class BduApplicationWithName {
       return new BduApplicationWithName(name, configId, configVersion);
    }
 
-   public static BduApplicationWithName copy$default(BduApplicationWithName var0, String var1, String var2, int var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.name;
+   public static BduApplicationWithName copy$default(BduApplicationWithName this$0, String name, String configId, int configVersion, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = this$0.name;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.configId;
+      if ((mask & 2) != 0) {
+         configId = this$0.configId;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.configVersion;
+      if ((mask & 4) != 0) {
+         configVersion = this$0.configVersion;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(name, configId, configVersion);
    }
 
    @NotNull
@@ -120,12 +120,12 @@ public final class BduApplicationWithName {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BduApplicationWithName var2)) {
+      } else if (!(other instanceof BduApplicationWithName otherBduApplicationWithName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherBduApplicationWithName.name)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.configId, var2.configId) ? false : this.configVersion == var2.configVersion;
+         return !Intrinsics.areEqual(this.configId, otherBduApplicationWithName.configId) ? false : this.configVersion == otherBduApplicationWithName.configVersion;
       }
    }
 }

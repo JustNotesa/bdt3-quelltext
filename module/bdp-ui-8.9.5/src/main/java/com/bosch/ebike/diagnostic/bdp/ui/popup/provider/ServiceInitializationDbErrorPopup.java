@@ -68,7 +68,7 @@ public class ServiceInitializationDbErrorPopup extends BdJavaViewPopup<BdSimpleP
    }
 
    public interface Provider {
-      ServiceInitializationDbErrorPopup get(String var1, ErrorResult var2);
+      ServiceInitializationDbErrorPopup get(String dbPath, ErrorResult error);
    }
 
    @Bundle(tag = "diagnostic", prefix = "ServiceError")

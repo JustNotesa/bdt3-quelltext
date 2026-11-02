@@ -76,16 +76,16 @@ public final class BctDetail<T> {
       return new BctDetail<>(detail, (T)value);
    }
 
-   public static BctDetail copy$default(BctDetail var0, BctDetailId var1, Object var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.detail;
+   public static BctDetail copy$default(BctDetail this$0, BctDetailId detail, Object value, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         detail = this$0.detail;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.value;
+      if ((mask & 2) != 0) {
+         value = this$0.value;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(detail, value);
    }
 
    @NotNull
@@ -104,10 +104,10 @@ public final class BctDetail<T> {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BctDetail var2)) {
+      } else if (!(other instanceof BctDetail otherBctDetail)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.detail, var2.detail) ? false : Intrinsics.areEqual(this.value, var2.value);
+         return !Intrinsics.areEqual(this.detail, otherBctDetail.detail) ? false : Intrinsics.areEqual(this.value, otherBctDetail.value);
       }
    }
 }

@@ -61,16 +61,16 @@ public final class Bes2BduLightSwitching {
       return new Bes2BduLightSwitching(autoSwitching, driverSwitchingAllowed);
    }
 
-   public static Bes2BduLightSwitching copy$default(Bes2BduLightSwitching var0, boolean var1, boolean var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.autoSwitching;
+   public static Bes2BduLightSwitching copy$default(Bes2BduLightSwitching this$0, boolean autoSwitching, boolean driverSwitchingAllowed, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         autoSwitching = this$0.autoSwitching;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.driverSwitchingAllowed;
+      if ((mask & 2) != 0) {
+         driverSwitchingAllowed = this$0.driverSwitchingAllowed;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(autoSwitching, driverSwitchingAllowed);
    }
 
    @NotNull
@@ -81,29 +81,29 @@ public final class Bes2BduLightSwitching {
 
    @Override
    public int hashCode() {
-      int var10000 = (int)(this.autoSwitching ? 1 : 0);
+      int resultTimes31 = (int)(this.autoSwitching ? 1 : 0);
       if (this.autoSwitching) {
-         var10000 = 1;
+         resultTimes31 = 1;
       }
 
-      int result = var10000;
-      var10000 = result * 31;
-      byte var10001 = (byte)(this.driverSwitchingAllowed ? 1 : 0);
+      int result = resultTimes31;
+      resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.driverSwitchingAllowed ? 1 : 0);
       if (this.driverSwitchingAllowed) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2BduLightSwitching var2)) {
+      } else if (!(other instanceof Bes2BduLightSwitching otherBes2BduLightSwitching)) {
          return false;
       } else {
-         return this.autoSwitching != var2.autoSwitching ? false : this.driverSwitchingAllowed == var2.driverSwitchingAllowed;
+         return this.autoSwitching != otherBes2BduLightSwitching.autoSwitching ? false : this.driverSwitchingAllowed == otherBes2BduLightSwitching.driverSwitchingAllowed;
       }
    }
 }

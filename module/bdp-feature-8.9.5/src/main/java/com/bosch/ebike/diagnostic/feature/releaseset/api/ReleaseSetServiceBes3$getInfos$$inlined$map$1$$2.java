@@ -36,46 +36,46 @@ public final class ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2<T> implement
    final ReleaseSetServiceBes3 this$0;
    final Component $c$inlined;
 
-   public ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2(FlowCollector $receiver, ReleaseSetServiceBes3 var2, Component var3) {
+   public ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2(FlowCollector $receiver, ReleaseSetServiceBes3 service, Component component) {
       this.$this_unsafeFlow = $receiver;
-      this.this$0 = var2;
-      this.$c$inlined = var3;
+      this.this$0 = service;
+      this.$c$inlined = component;
    }
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1 $continuation;
       label25: {
-         if (var2 instanceof ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1) {
-            $continuation = (ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1) {
+            $continuation = (ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ReleaseSetServiceBes3$getInfos$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             Boolean it = (Boolean)valuex;
-            IdentificationData var10000 = Intrinsics.areEqual(it, Boxing.boxBoolean(true))
+            IdentificationData identificationData = Intrinsics.areEqual(it, Boxing.boxBoolean(true))
                ? ReleaseSetServiceBes3.access$getBus$p(this.this$0)
                   .rpcSync(this.$c$inlined.getMethods().getGetIdentificationData())
                   .observeLeft(EitherUtils.log(ReleaseSetServiceBes3.access$getLOGGER$cp$ReleaseSetServiceBes3(), "Error getting identification data"))
                   .orElse(null)
                : (IdentificationData)null;
             $continuation.label = 1;
-            if (var9.emit(var10000, $continuation) == var5) {
-               return var5;
+            if (collector.emit(identificationData, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

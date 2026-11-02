@@ -211,50 +211,50 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       @NotNull CustomerReportDetails entryDetails, @Nullable String bdpVersion, @Nullable String brandName, @Nullable String oemBikeId
    ) {
       Intrinsics.checkNotNullParameter(entryDetails, "entryDetails");
-      EntryDetailsCustomerReportMetaData var10002 = this.createMetaData(bdpVersion);
-      CustomerReportBike var10003 = this.createCustomerReportBike(entryDetails.getReportData(), entryDetails.getEncodedSupportModeChartImage());
-      DeactivatedRecords var10004 = this.toObcDeactivatedRecords(entryDetails.getDeactivatedServiceBookEntries());
-      NextServiceData var10007 = entryDetails.getNextServiceData();
-      Long var7 = var10007 != null ? var10007.getDaysNextService() : null;
-      NextServiceData var10008 = entryDetails.getNextServiceData();
+      EntryDetailsCustomerReportMetaData metaData = this.createMetaData(bdpVersion);
+      CustomerReportBike customerReportBike = this.createCustomerReportBike(entryDetails.getReportData(), entryDetails.getEncodedSupportModeChartImage());
+      DeactivatedRecords deactivatedRecords = this.toObcDeactivatedRecords(entryDetails.getDeactivatedServiceBookEntries());
+      NextServiceData nextServiceDataForDays = entryDetails.getNextServiceData();
+      Long daysNextService = nextServiceDataForDays != null ? nextServiceDataForDays.getDaysNextService() : null;
+      NextServiceData nextServiceDataForMeters = entryDetails.getNextServiceData();
       EntryDetailsCustomerReport details = new EntryDetailsCustomerReport(
-         var10002, var10003, var10004, new NextServiceInformation(var7, var10008 != null ? var10008.getMetersNextService() : null)
+         metaData, customerReportBike, deactivatedRecords, new NextServiceInformation(daysNextService, nextServiceDataForMeters != null ? nextServiceDataForMeters.getMetersNextService() : null)
       );
-      BikeInformation var6 = this.getBikeDetails(brandName, oemBikeId);
-      return new EntryDetails(2, bdpVersion, var6, null, null, null, null, details, null, 376, null);
+      BikeInformation bikeInformation = this.getBikeDetails(brandName, oemBikeId);
+      return new EntryDetails(2, bdpVersion, bikeInformation, null, null, null, null, details, null, 376, null);
    }
 
    @NotNull
    protected CustomerReportDetails toBdpDetailsFromVersionOne(@NotNull ServiceRecordResponseItem item) {
       CustomerReportBike bike;
-      List var14;
+      List rawList;
       label72: {
          Intrinsics.checkNotNullParameter(item, "item");
-         EntryDetailsCustomerReport var10000 = item.getAttributes().getDetails().getCustomerReport();
-         bike = var10000 != null ? var10000.getBike() : null;
+         EntryDetailsCustomerReport customerReportWithBike = item.getAttributes().getDetails().getCustomerReport();
+         bike = customerReportWithBike != null ? customerReportWithBike.getBike() : null;
          if (bike != null) {
-            CustomerReportBikeInformation var10001 = bike.getBikeInformation();
-            if (var10001 != null) {
-               var14 = var10001.getDatapointValues();
+            CustomerReportBikeInformation bikeInformation = bike.getBikeInformation();
+            if (bikeInformation != null) {
+               rawList = bikeInformation.getDatapointValues();
                break label72;
             }
          }
 
-         var14 = null;
+         rawList = null;
       }
 
       List systemDetails;
       label67: {
-         systemDetails = this.dataPointValuesToDiagnosticDetails(var14);
+         systemDetails = this.dataPointValuesToDiagnosticDetails(rawList);
          if (bike != null) {
-            CustomerReportAdditionalInformation var15 = bike.getAdditionalInformation();
-            if (var15 != null) {
-               var14 = var15.getDatapointValues();
+            CustomerReportAdditionalInformation additionalInformation = bike.getAdditionalInformation();
+            if (additionalInformation != null) {
+               rawList = additionalInformation.getDatapointValues();
                break label67;
             }
          }
 
-         var14 = null;
+         rawList = null;
       }
 
       List dependencyList;
@@ -262,60 +262,60 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       List componentDataList;
       Set supportModes;
       label61: {
-         dependencyList = this.dataPointValuesToDiagnosticDetails(var14);
+         dependencyList = this.dataPointValuesToDiagnosticDetails(rawList);
          rideStatistics = this.createBdpRideStatistics(bike != null ? bike.getStatistics() : null);
          componentDataList = this.createBdpComponentData(bike != null ? bike.getComponents() : null);
          supportModes = this.createBdpSupportModes(bike != null ? bike.getSupportModes() : null);
          if (bike != null) {
-            CustomerReportStatistics var17 = bike.getStatistics();
-            if (var17 != null) {
-               var14 = var17.getChartData();
+            CustomerReportStatistics statistics = bike.getStatistics();
+            if (statistics != null) {
+               rawList = statistics.getChartData();
                break label61;
             }
          }
 
-         var14 = null;
+         rawList = null;
       }
 
       List chartData;
       GeneralStatisticsData generalStatistics;
       DeactivatedRecords deactivatedRecords;
-      NextServiceData var13;
-      Long var20;
+      NextServiceData newNextServiceData;
+      Long daysNextService;
       label55: {
-         chartData = this.createBdpChartData(var14);
+         chartData = this.createBdpChartData(rawList);
          generalStatistics = this.createBdpGeneralStatistics(item.getAttributes().getOdometerValue());
-         EntryDetailsCustomerReport var12 = item.getAttributes().getDetails().getCustomerReport();
-         deactivatedRecords = var12 != null ? var12.getDeactivatedRecords() : null;
+         EntryDetailsCustomerReport customerReport = item.getAttributes().getDetails().getCustomerReport();
+         deactivatedRecords = customerReport != null ? customerReport.getDeactivatedRecords() : null;
 
-         EntryDetailsCustomerReport var10002 = item.getAttributes().getDetails().getCustomerReport();
-         if (var10002 != null) {
-            NextServiceInformation var19 = var10002.getNextServiceInformation();
-            if (var19 != null) {
-               var20 = var19.getDaysNextService();
+         EntryDetailsCustomerReport customerReportForNextService = item.getAttributes().getDetails().getCustomerReport();
+         if (customerReportForNextService != null) {
+            NextServiceInformation nextServiceInformation = customerReportForNextService.getNextServiceInformation();
+            if (nextServiceInformation != null) {
+               daysNextService = nextServiceInformation.getDaysNextService();
                break label55;
             }
          }
 
-         var20 = null;
+         daysNextService = null;
       }
 
-      Long var22;
+      Long metersNextService;
       label50: {
-         EntryDetailsCustomerReport var10003 = item.getAttributes().getDetails().getCustomerReport();
-         if (var10003 != null) {
-            NextServiceInformation var21 = var10003.getNextServiceInformation();
-            if (var21 != null) {
-               var22 = var21.getMetersNextService();
+         EntryDetailsCustomerReport customerReportForMeters = item.getAttributes().getDetails().getCustomerReport();
+         if (customerReportForMeters != null) {
+            NextServiceInformation metersNextServiceInformation = customerReportForMeters.getNextServiceInformation();
+            if (metersNextServiceInformation != null) {
+               metersNextService = metersNextServiceInformation.getMetersNextService();
                break label50;
             }
          }
 
-         var22 = null;
+         metersNextService = null;
       }
 
-      var13 = new NextServiceData(var20, var22, null, 4, null);
-      NextServiceData nextServiceData = var13;
+      newNextServiceData = new NextServiceData(daysNextService, metersNextService, null, 4, null);
+      NextServiceData nextServiceData = newNextServiceData;
       return new CustomerReportDetails(
          new ReportData(systemDetails, componentDataList, supportModes, generalStatistics, rideStatistics, chartData, null, dependencyList),
          this.toBdpDeactivatedServiceEntries(deactivatedRecords),
@@ -332,37 +332,37 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportSupportMode it = (CustomerReportSupportMode)item$iv$iv;
-            Collection var17 = destination$iv$iv;
-            Boolean var10000 = it.isActive();
-            boolean var11 = var10000 != null ? var10000 : false;
-            String var18 = it.getId();
-            if (var18 == null) {
-               var18 = "-";
+            Collection destination = destination$iv$iv;
+            Boolean rawBoolean = it.isActive();
+            boolean active = rawBoolean != null ? rawBoolean : false;
+            String rawId = it.getId();
+            if (rawId == null) {
+               rawId = "-";
             }
 
-            String var12 = var18;
-            Integer var19 = it.getVersion();
-            int var13 = var19 != null ? var19 : 0;
-            String var20 = it.getShortName();
-            if (var20 == null) {
-               var20 = "-";
+            String id = rawId;
+            Integer rawVersion = it.getVersion();
+            int version = rawVersion != null ? rawVersion : 0;
+            String rawShortName = it.getShortName();
+            if (rawShortName == null) {
+               rawShortName = "-";
             }
 
-            String var14 = var20;
-            String var21 = it.getLongName();
-            if (var21 == null) {
-               var21 = "-";
+            String shortName = rawShortName;
+            String rawLongName = it.getLongName();
+            if (rawLongName == null) {
+               rawLongName = "-";
             }
 
-            String var15 = var21;
-            var10000 = it.isUserAdjusted();
-            boolean var16 = var10000 != null ? var10000 : false;
-            var17.add(new IbdAssistMode(var12, var13, var15, var14, 0, var11, var16, 0, 0));
+            String longName = rawLongName;
+            rawBoolean = it.isUserAdjusted();
+            boolean userAdjusted = rawBoolean != null ? rawBoolean : false;
+            destination.add(new IbdAssistMode(id, version, longName, shortName, 0, active, userAdjusted, 0, 0));
          }
 
-         Set var23 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
-         if (var23 != null) {
-            return var23;
+         Set ibdAssistModes = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+         if (ibdAssistModes != null) {
+            return ibdAssistModes;
          }
       }
 
@@ -370,7 +370,7 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
    }
 
    private final List<ReportComponentData> createBdpComponentData(List<CustomerReportComponent> components) {
-      List var30;
+      List issues;
       if (components != null) {
          Iterable $this$map$iv = components;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -378,44 +378,44 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportComponent it = (CustomerReportComponent)item$iv$iv;
-            Collection var25 = destination$iv$iv;
-            TYPE_VARIANT var11 = this.getBdpTypeVariant(it.getTypeVariant());
-            var30 = it.getIssues();
-            if (var30 == null) {
-               var30 = CollectionsKt.emptyList();
+            Collection destination = destination$iv$iv;
+            TYPE_VARIANT typeVariant = this.getBdpTypeVariant(it.getTypeVariant());
+            issues = it.getIssues();
+            if (issues == null) {
+               issues = CollectionsKt.emptyList();
             } else {
-               Iterable $this$map$ivx = var30;
+               Iterable $this$map$ivx = issues;
                Iterable $this$mapTo$iv$ivx = $this$map$ivx;
                var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
                for (Object item$iv$ivx : $this$mapTo$iv$ivx) {
                   String id = (String)item$iv$ivx;
-                  Collection var20 = destination$iv$ivx;
-                  var20.add(this.issueDetailsProvider.createBikeComponentIssue(Context.IBD, new BikeComponentIssueMetaData(id, null, 0, null, null, 30, null)));
+                  Collection issueDestination = destination$iv$ivx;
+                  issueDestination.add(this.issueDetailsProvider.createBikeComponentIssue(Context.IBD, new BikeComponentIssueMetaData(id, null, 0, null, null, 30, null)));
                }
 
-               var30 = (List)destination$iv$ivx;
+               issues = (List)destination$iv$ivx;
             }
 
-            List var22 = var30;
-            List var23 = CollectionsKt.listOfNotNull(this.toBdpSpecialState(it.getHighestSpecialState()));
-            List var24 = it.getDatapointValues() != null
+            List mappedIssues = issues;
+            List specialStates = CollectionsKt.listOfNotNull(this.toBdpSpecialState(it.getHighestSpecialState()));
+            List detailGroups = it.getDatapointValues() != null
                ? CollectionsKt.listOf(
                   new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.dataPointValuesToDiagnosticDetails(it.getDatapointValues()))
                )
                : CollectionsKt.emptyList();
-            Boolean var29 = it.getConnected();
-            boolean var26 = var29 != null ? var29 : false;
-            ProductName var27 = this.extractProductName(it.getProductName());
-            var25.add(new ReportComponentData(var11, var24, var27, var23, var22, false, var26));
+            Boolean rawConnected = it.getConnected();
+            boolean connected = rawConnected != null ? rawConnected : false;
+            ProductName productName = this.extractProductName(it.getProductName());
+            destination.add(new ReportComponentData(typeVariant, detailGroups, productName, specialStates, mappedIssues, false, connected));
          }
 
-         var30 = (List)destination$iv$iv;
+         issues = (List)destination$iv$iv;
       } else {
-         var30 = CollectionsKt.emptyList();
+         issues = CollectionsKt.emptyList();
       }
 
-      return var30;
+      return issues;
    }
 
    private final TYPE_VARIANT getBdpTypeVariant(ServiceBookTypeVariant obcType) {
@@ -424,12 +424,12 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          LOGGER.error("Unknown component type variant from OBC: " + obcType.getValue());
       }
 
-      TYPE_VARIANT var10000 = typeVariant;
+      TYPE_VARIANT resultTypeVariant = typeVariant;
       if (typeVariant == null) {
-         var10000 = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
+         resultTypeVariant = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
       }
 
-      return var10000;
+      return resultTypeVariant;
    }
 
    private final ProductName extractProductName(String name) {
@@ -445,41 +445,41 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          return null;
       }
 
-      Object var24;
-      RideStatistics var26;
+      Object rideStatsElement;
+      RideStatistics parsedRideStats;
       label62: {
-         List var10000 = customerReportStatistics.getDatapointValues();
-         if (var10000 != null) {
-            Iterable $this$firstOrNull$iv = var10000;
+         List rideStatsDatapointValues = customerReportStatistics.getDatapointValues();
+         if (rideStatsDatapointValues != null) {
+            Iterable $this$firstOrNull$iv = rideStatsDatapointValues;
             Iterator it = $this$firstOrNull$iv.iterator();
 
             while (true) {
                if (!it.hasNext()) {
-                  var24 = null;
+                  rideStatsElement = null;
                   break;
                }
 
                Object element$iv = it.next();
                CustomerReportDataPointValue itx = (CustomerReportDataPointValue)element$iv;
                if (Intrinsics.areEqual(itx.getId(), "DriveUnit/RideStatistics")) {
-                  var24 = element$iv;
+                  rideStatsElement = element$iv;
                   break;
                }
             }
 
-            CustomerReportDataPointValue var25 = (CustomerReportDataPointValue)var24;
-            if ((CustomerReportDataPointValue)var24 != null) {
-               CustomerReportDataPointValue itx = var25;
-               StringReader var27;
-               String var10002 = itx.getValue();
-               if (var10002 == null) {
-                  var10002 = "";
+            CustomerReportDataPointValue rideStatsDataPoint = (CustomerReportDataPointValue)rideStatsElement;
+            if ((CustomerReportDataPointValue)rideStatsElement != null) {
+               CustomerReportDataPointValue itx = rideStatsDataPoint;
+               StringReader rideStatsReader;
+               String rideStatsJson = itx.getValue();
+               if (rideStatsJson == null) {
+                  rideStatsJson = "";
                }
 
-               var27 = new StringReader(var10002);
-               StringReader reader = var27;
+               rideStatsReader = new StringReader(rideStatsJson);
+               StringReader reader = rideStatsReader;
                try {
-                  var26 = this.jsonLib.readValue(reader, RideStatistics.class);
+                  parsedRideStats = this.jsonLib.readValue(reader, RideStatistics.class);
                } catch (java.io.IOException $e) {
                   throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
                }
@@ -487,46 +487,46 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             }
          }
 
-         var26 = null;
+         parsedRideStats = null;
       }
 
       RideStatistics rideStats;
-      Object var28;
-      Short var29;
+      Object averageCadenceElement;
+      Short parsedAverageCadence;
       label50: {
-         rideStats = var26;
-         List var4 = customerReportStatistics.getDatapointValues();
-         if (var4 != null) {
-            Iterable var14 = var4;
-            Iterator var19 = var14.iterator();
+         rideStats = parsedRideStats;
+         List averageCadenceDatapointValues = customerReportStatistics.getDatapointValues();
+         if (averageCadenceDatapointValues != null) {
+            Iterable averageCadenceIterable = averageCadenceDatapointValues;
+            Iterator averageCadenceIterator = averageCadenceIterable.iterator();
 
             while (true) {
-               if (!var19.hasNext()) {
-                  var28 = null;
+               if (!averageCadenceIterator.hasNext()) {
+                  averageCadenceElement = null;
                   break;
                }
 
-               Object element$iv = var19.next();
+               Object element$iv = averageCadenceIterator.next();
                CustomerReportDataPointValue it = (CustomerReportDataPointValue)element$iv;
                if (Intrinsics.areEqual(it.getId(), "DriveUnit/AverageRiderCadence")) {
-                  var28 = element$iv;
+                  averageCadenceElement = element$iv;
                   break;
                }
             }
 
-            CustomerReportDataPointValue var12 = (CustomerReportDataPointValue)var28;
-            if (var12 != null) {
-               CustomerReportDataPointValue it = var12;
-               StringReader var30;
-               String var31 = it.getValue();
-               if (var31 == null) {
-                  var31 = "";
+            CustomerReportDataPointValue averageCadenceDataPoint = (CustomerReportDataPointValue)averageCadenceElement;
+            if (averageCadenceDataPoint != null) {
+               CustomerReportDataPointValue it = averageCadenceDataPoint;
+               StringReader averageCadenceReader;
+               String averageCadenceJson = it.getValue();
+               if (averageCadenceJson == null) {
+                  averageCadenceJson = "";
                }
 
-               var30 = new StringReader(var31);
-               StringReader reader = var30;
+               averageCadenceReader = new StringReader(averageCadenceJson);
+               StringReader reader = averageCadenceReader;
                try {
-                  var29 = this.jsonLib.readValue(reader, short.class);
+                  parsedAverageCadence = this.jsonLib.readValue(reader, short.class);
                } catch (java.io.IOException $e) {
                   throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
                }
@@ -534,23 +534,23 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             }
          }
 
-         var29 = null;
+         parsedAverageCadence = null;
       }
 
-      Short averageCadence = var29;
+      Short averageCadence = parsedAverageCadence;
       if (rideStats != null && averageCadence != null) {
-         int var32 = rideStats.getConsumedEnergyMotorSupport();
-         int var10003 = rideStats.getConsumedEnergyOthers();
-         Instant var10004 = Instant.ofEpochSecond(rideStats.getLastResetTimestamp().getValue());
-         Intrinsics.checkNotNullExpressionValue(var10004, "ofEpochSecond(rideStats.lastResetTimestamp.value)");
-         return new RideStatisticsDataBes3(var32, var10003, var10004, rideStats.getTotalDistance(), rideStats.getTotalDistanceInOffMode(), averageCadence);
+         int consumedEnergyMotorSupport = rideStats.getConsumedEnergyMotorSupport();
+         int consumedEnergyOthers = rideStats.getConsumedEnergyOthers();
+         Instant lastResetTimestamp = Instant.ofEpochSecond(rideStats.getLastResetTimestamp().getValue());
+         Intrinsics.checkNotNullExpressionValue(lastResetTimestamp, "ofEpochSecond(rideStats.lastResetTimestamp.value)");
+         return new RideStatisticsDataBes3(consumedEnergyMotorSupport, consumedEnergyOthers, lastResetTimestamp, rideStats.getTotalDistance(), rideStats.getTotalDistanceInOffMode(), averageCadence);
       } else {
          return null;
       }
    }
 
    private final List<AssistModeChartData> createBdpChartData(List<CustomerReportSupportModeChartData> chartData) {
-      List var13;
+      List chartDataList;
       if (chartData != null) {
          Iterable $this$map$iv = chartData;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -558,49 +558,49 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             CustomerReportSupportModeChartData it = (CustomerReportSupportModeChartData)item$iv$iv;
-            Collection var11 = destination$iv$iv;
-            AssistModeChartData var12;
+            Collection destination = destination$iv$iv;
+            AssistModeChartData assistModeChartData;
             if (it.getDisplayName() != null) {
-               ActualAssistModeChartData var10000;
-               Integer var10002 = it.getDistanceValue();
-               int var14 = var10002 != null ? var10002 : 0;
-               Integer var10003 = it.getEnergyValue();
-               int var18 = var10003 != null ? var10003 : 0;
-               String var10004 = it.getDisplayName();
-               if (var10004 == null) {
-                  var10004 = "";
+               ActualAssistModeChartData actualChartData;
+               Integer distanceValue = it.getDistanceValue();
+               int distance = distanceValue != null ? distanceValue : 0;
+               Integer energyValue = it.getEnergyValue();
+               int energy = energyValue != null ? energyValue : 0;
+               String displayName = it.getDisplayName();
+               if (displayName == null) {
+                  displayName = "";
                }
 
-               String var10005 = it.getTooltipName();
-               if (var10005 == null) {
-                  var10005 = "";
+               String tooltipName = it.getTooltipName();
+               if (tooltipName == null) {
+                  tooltipName = "";
                }
 
-               var10000 = new ActualAssistModeChartData(var14, var18, var10004, var10005);
-               var12 = var10000;
+               actualChartData = new ActualAssistModeChartData(distance, energy, displayName, tooltipName);
+               assistModeChartData = actualChartData;
             } else if (it.getEnergyValue() != null) {
-               Integer var15 = it.getDistanceValue();
-               int var16 = var15 != null ? var15 : 0;
-               Integer var19 = it.getEnergyValue();
-               var12 = new OtherAssistModeChartData(var16, var19 != null ? var19 : 0);
+               Integer otherDistanceValue = it.getDistanceValue();
+               int otherDistance = otherDistanceValue != null ? otherDistanceValue : 0;
+               Integer otherEnergyValue = it.getEnergyValue();
+               assistModeChartData = new OtherAssistModeChartData(otherDistance, otherEnergyValue != null ? otherEnergyValue : 0);
             } else {
-               Integer var17 = it.getDistanceValue();
-               var12 = new OffAssistModeChartData(var17 != null ? var17 : 0);
+               Integer offDistanceValue = it.getDistanceValue();
+               assistModeChartData = new OffAssistModeChartData(offDistanceValue != null ? offDistanceValue : 0);
             }
 
-            var11.add(var12);
+            destination.add(assistModeChartData);
          }
 
-         var13 = (List)destination$iv$iv;
+         chartDataList = (List)destination$iv$iv;
       } else {
-         var13 = CollectionsKt.emptyList();
+         chartDataList = CollectionsKt.emptyList();
       }
 
-      return var13;
+      return chartDataList;
    }
 
    private final List<DiagnosticDetail<?>> dataPointValuesToDiagnosticDetails(List<CustomerReportDataPointValue> datapointValues) {
-      List var17;
+      List diagnosticDetails;
       if (datapointValues != null) {
          Iterable $this$mapNotNull$iv = datapointValues;
          Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
@@ -610,19 +610,19 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
             Object element$iv$iv = element$iv$iv$iv;
             CustomerReportDataPointValue it = (CustomerReportDataPointValue)element$iv$iv;
-            DiagnosticDetail var10000 = this.diagnosticDetail(it);
-            if (var10000 != null) {
-               Object it$iv$iv = var10000;
+            DiagnosticDetail detail = this.diagnosticDetail(it);
+            if (detail != null) {
+               Object it$iv$iv = detail;
                destination$iv$iv.add(it$iv$iv);
             }
          }
 
-         var17 = (List)destination$iv$iv;
+         diagnosticDetails = (List)destination$iv$iv;
       } else {
-         var17 = CollectionsKt.emptyList();
+         diagnosticDetails = CollectionsKt.emptyList();
       }
 
-      return var17;
+      return diagnosticDetails;
    }
 
    private final CustomerReportBike createCustomerReportBike(ReportData reportData, String encodedSupportModeChartImage) {
@@ -642,35 +642,35 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ReportComponentData it = (ReportComponentData)item$iv$iv;
-         Collection var27 = destination$iv$iv;
-         ServiceBookTypeVariant var11 = this.toObcTypeVariant(it.getTypeVariant());
-         ComponentStateWrapper var10001 = SpecialStateUtils.getWorstComponentState(it.getRuntimeStates());
-         SpecialState var12 = this.toObcSpecialState(var10001 != null ? var10001.getComponentRuntimeState() : null);
-         String var13 = this.createObcProductName(it.getProductName());
-         boolean var14 = it.getConnected();
+         Collection destination = destination$iv$iv;
+         ServiceBookTypeVariant typeVariant = this.toObcTypeVariant(it.getTypeVariant());
+         ComponentStateWrapper worstComponentState = SpecialStateUtils.getWorstComponentState(it.getRuntimeStates());
+         SpecialState specialState = this.toObcSpecialState(worstComponentState != null ? worstComponentState.getComponentRuntimeState() : null);
+         String productName = this.createObcProductName(it.getProductName());
+         boolean connected = it.getConnected();
          Iterable $this$map$ivx = it.getIssues();
          Iterable $i$f$flatMap = $this$map$ivx;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
          for (Object item$iv$ivx : $i$f$flatMap) {
             Issue element$iv$iv = (Issue)item$iv$ivx;
-            Collection var23 = destination$iv$ivx;
-            var23.add(element$iv$iv.getIssueId());
+            Collection issueIdsDestination = destination$iv$ivx;
+            issueIdsDestination.add(element$iv$iv.getIssueId());
          }
 
-         List var25 = (List)destination$iv$ivx;
+         List issueIds = (List)destination$iv$ivx;
          Iterable $this$flatMap$iv = it.getContentList();
-         Iterable var31 = $this$flatMap$iv;
+         Iterable contentList = $this$flatMap$iv;
          var destination$iv$ivxx = new ArrayList();
 
-         for (Object element$iv$iv : var31) {
+         for (Object element$iv$iv : contentList) {
             DiagnosticDetailsGroup group = (DiagnosticDetailsGroup)element$iv$iv;
             Iterable list$iv$iv = this.createDatapointValues(group.getDetails());
             CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
          }
 
-         List var32 = (List)destination$iv$ivxx;
-         var27.add(new CustomerReportComponent(var11, var12, var14, var13, var25, var32));
+         List datapointValues = (List)destination$iv$ivxx;
+         destination.add(new CustomerReportComponent(typeVariant, specialState, connected, productName, issueIds, datapointValues));
       }
 
       return (List<CustomerReportComponent>)destination$iv$iv;
@@ -724,28 +724,28 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         AssistModeChartData var27 = (AssistModeChartData)item$iv$iv;
-         Collection var16 = destination$iv$iv;
-         AssistModeChartData var15 = var27;
-         CustomerReportSupportModeChartData var10000;
-         if (var15 instanceof ActualAssistModeChartData) {
-            var10000 = new CustomerReportSupportModeChartData(
-               var27.getDistanceValue(),
-               var27.getEnergyValue(),
-               ((ActualAssistModeChartData)var27).getDisplayName(),
-               ((ActualAssistModeChartData)var27).getTooltipName()
+         AssistModeChartData chartDataItem = (AssistModeChartData)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         AssistModeChartData chartDataValue = chartDataItem;
+         CustomerReportSupportModeChartData supportModeChartData;
+         if (chartDataValue instanceof ActualAssistModeChartData) {
+            supportModeChartData = new CustomerReportSupportModeChartData(
+               chartDataItem.getDistanceValue(),
+               chartDataItem.getEnergyValue(),
+               ((ActualAssistModeChartData)chartDataItem).getDisplayName(),
+               ((ActualAssistModeChartData)chartDataItem).getTooltipName()
             );
-         } else if (var15 instanceof OtherAssistModeChartData) {
-            var10000 = new CustomerReportSupportModeChartData(var27.getDistanceValue(), var27.getEnergyValue(), null, null, 12, null);
+         } else if (chartDataValue instanceof OtherAssistModeChartData) {
+            supportModeChartData = new CustomerReportSupportModeChartData(chartDataItem.getDistanceValue(), chartDataItem.getEnergyValue(), null, null, 12, null);
          } else {
-            if (!(var15 instanceof OffAssistModeChartData)) {
+            if (!(chartDataValue instanceof OffAssistModeChartData)) {
                throw new NoWhenBranchMatchedException();
             }
 
-            var10000 = new CustomerReportSupportModeChartData(var27.getDistanceValue(), null, null, null, 14, null);
+            supportModeChartData = new CustomerReportSupportModeChartData(chartDataItem.getDistanceValue(), null, null, null, 14, null);
          }
 
-         var16.add(var10000);
+         destination.add(supportModeChartData);
       }
 
       List chartData = (List)destination$iv$iv;
@@ -759,8 +759,8 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdAssistMode it = (IbdAssistMode)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(
+         Collection destination = destination$iv$iv;
+         destination.add(
             new CustomerReportSupportMode(
                it.getActive(), it.getId(), it.getVersion(), it.getShortName(), it.getLongName(), null, it.getUserAdjusted(), 32, null
             )
@@ -780,9 +780,9 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          Object element$iv$iv = element$iv$iv$iv;
          DiagnosticDetail diagnosticDetail = (DiagnosticDetail)element$iv$iv;
          String it = this.detailToDataPointMapper.detailIdToCloudModelId(diagnosticDetail.getDetail());
-         CustomerReportDataPointValue var10000;
+         CustomerReportDataPointValue dataPointValue;
          if (it == null) {
-            var10000 = null;
+            dataPointValue = null;
          } else {
             String serializedValue;
             try {
@@ -790,11 +790,11 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
             } catch (com.fasterxml.jackson.core.JsonProcessingException $e) {
                throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
             }
-            var10000 = new CustomerReportDataPointValue(it, serializedValue);
+            dataPointValue = new CustomerReportDataPointValue(it, serializedValue);
          }
 
-         if (var10000 != null) {
-            Object it$iv$iv = var10000;
+         if (dataPointValue != null) {
+            Object it$iv$iv = dataPointValue;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -815,48 +815,48 @@ public final class CustomerReportDetailsConverter extends DetailsConverter<Custo
          return null;
       }
 
-      DetailToDataPointMapper var10000 = this.detailToDataPointMapper;
-      String var10001 = it.getId();
-      Intrinsics.checkNotNull(var10001);
-      DiagnosticDetailId var7 = var10000.cloudModelIdToDetailId(var10001);
-      if (var7 == null) {
+      DetailToDataPointMapper mapper = this.detailToDataPointMapper;
+      String cloudModelId = it.getId();
+      Intrinsics.checkNotNull(cloudModelId);
+      DiagnosticDetailId mappedDetailId = mapper.cloudModelIdToDetailId(cloudModelId);
+      if (mappedDetailId == null) {
          return null;
       }
 
-      DiagnosticDetailId detailId = var7;
+      DiagnosticDetailId detailId = mappedDetailId;
       TypeToken type = detailId.getType();
-      StringReader var8;
-      String var10002 = it.getValue();
-      if (var10002 == null) {
-         var10002 = "";
+      StringReader valueReader;
+      String valueOrEmpty = it.getValue();
+      if (valueOrEmpty == null) {
+         valueOrEmpty = "";
       }
 
-      var8 = new StringReader(var10002);
-      StringReader reader = var8;
-      Object var9;
+      valueReader = new StringReader(valueOrEmpty);
+      StringReader reader = valueReader;
+      Object parsedValue;
       if (Intrinsics.areEqual(detailId, new WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE))) {
          try {
-            var9 = this.jsonLib.readValue(reader, Semver.class);
+            parsedValue = this.jsonLib.readValue(reader, Semver.class);
          } catch (java.io.IOException $e) {
             throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
          }
       } else {
          JavaType javaType = this.jsonLib.getTypeFactory().constructType(type.getType());
          try {
-            var9 = this.jsonLib.readValue(reader, javaType);
+            parsedValue = this.jsonLib.readValue(reader, javaType);
          } catch (java.io.IOException $e) {
             throw CustomerReportDetailsConverter.<RuntimeException>$sneakyThrow($e);
          }
       }
 
-      Object parsed = var9;
+      Object parsed = parsedValue;
       return this.detailConvert(detailId, parsed);
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(CustomerReportDetailsConverter.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(CustomerReport\u2026ilsConverter::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(CustomerReportDetailsConverter.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(CustomerReport\u2026ilsConverter::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

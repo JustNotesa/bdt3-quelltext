@@ -21,6 +21,6 @@ public class TimeSynchronizationPopup extends BdJavaViewPopup<TimeSynchronizatio
    }
 
    public interface Provider {
-      TimeSynchronizationPopup get(Consumer<Boolean> var1, ObjectProperty<TimeSyncPhase> var2);
+      TimeSynchronizationPopup get(Consumer<Boolean> consumer, ObjectProperty<TimeSyncPhase> phaseProperty);
    }
 }

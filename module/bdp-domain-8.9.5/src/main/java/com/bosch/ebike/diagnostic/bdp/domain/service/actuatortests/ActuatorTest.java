@@ -88,15 +88,15 @@ public final class ActuatorTest {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ActuatorTestStepId it = (ActuatorTestStepId)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         var15.add(new ActuatorTestStep(it));
+         Collection destination = destination$iv$iv;
+         destination.add(new ActuatorTestStep(it));
       }
 
       this.steps = (List<ActuatorTestStep>)destination$iv$iv;
    }
 
-   public ActuatorTest(ActuatorTestId var1, List var2, TYPE_VARIANT var3, DeviceIdentifier var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, ((var5 & 2) != 0 ? CollectionsKt.emptyList() : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? new IdentityDeviceIdentifier() : var4));
+   public ActuatorTest(ActuatorTestId id, List stepIds, TYPE_VARIANT typeVariant, DeviceIdentifier deviceId, int mask, DefaultConstructorMarker marker) {
+      this(id, ((mask & 2) != 0 ? CollectionsKt.emptyList() : stepIds), ((mask & 4) != 0 ? null : typeVariant), ((mask & 8) != 0 ? new IdentityDeviceIdentifier() : deviceId));
    }
 
    @NotNull
@@ -127,12 +127,12 @@ public final class ActuatorTest {
    @NotNull
    @Override
    public String toString() {
-      String var1 = this.typeVariant + ": " + this.id;
-      Object[] var2 = new Object[]{this};
-      var2 = var2;
-      String var10000 = String.format(var1, Arrays.copyOf(var2, var2.length));
-      Intrinsics.checkNotNullExpressionValue(var10000, "format(this, *args)");
-      return var10000;
+      String format = this.typeVariant + ": " + this.id;
+      Object[] args = new Object[]{this};
+      args = args;
+      String formatted = String.format(format, Arrays.copyOf(args, args.length));
+      Intrinsics.checkNotNullExpressionValue(formatted, "format(this, *args)");
+      return formatted;
    }
 
    @NotNull
@@ -164,24 +164,24 @@ public final class ActuatorTest {
       return new ActuatorTest(id, stepIds, typeVariant, deviceId);
    }
 
-   public static ActuatorTest copy$default(ActuatorTest var0, ActuatorTestId var1, List var2, TYPE_VARIANT var3, DeviceIdentifier var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.id;
+   public static ActuatorTest copy$default(ActuatorTest this$0, ActuatorTestId id, List stepIds, TYPE_VARIANT typeVariant, DeviceIdentifier deviceId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = this$0.id;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.stepIds;
+      if ((mask & 2) != 0) {
+         stepIds = this$0.stepIds;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.typeVariant;
+      if ((mask & 4) != 0) {
+         typeVariant = this$0.typeVariant;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.deviceId;
+      if ((mask & 8) != 0) {
+         deviceId = this$0.deviceId;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(id, stepIds, typeVariant, deviceId);
    }
 
    @Override
@@ -196,14 +196,14 @@ public final class ActuatorTest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ActuatorTest var2)) {
+      } else if (!(other instanceof ActuatorTest otherTest)) {
          return false;
-      } else if (this.id != var2.id) {
+      } else if (this.id != otherTest.id) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stepIds, var2.stepIds)) {
+      } else if (!Intrinsics.areEqual(this.stepIds, otherTest.stepIds)) {
          return false;
       } else {
-         return this.typeVariant != var2.typeVariant ? false : Intrinsics.areEqual(this.deviceId, var2.deviceId);
+         return this.typeVariant != otherTest.typeVariant ? false : Intrinsics.areEqual(this.deviceId, otherTest.deviceId);
       }
    }
 

@@ -54,37 +54,37 @@ public final class Bes2BbpTwoFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BB
 
    @Nullable
    @Override
-   public Object restartAfterProgramming(@NotNull Continuation<? super Unit> var1) {
+   public Object restartAfterProgramming(@NotNull Continuation<? super Unit> $completion) {
       Bes2BbpTwoFlashAdapter.restartAfterProgramming$1 $continuation;
       label57: {
-         if (var1 instanceof Bes2BbpTwoFlashAdapter.restartAfterProgramming$1) {
-            $continuation = (Bes2BbpTwoFlashAdapter.restartAfterProgramming$1)var1;
+         if ($completion instanceof Bes2BbpTwoFlashAdapter.restartAfterProgramming$1) {
+            $continuation = (Bes2BbpTwoFlashAdapter.restartAfterProgramming$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label57;
             }
          }
 
-         $continuation = new Bes2BbpTwoFlashAdapter.restartAfterProgramming$1(this, var1);
+         $continuation = new Bes2BbpTwoFlashAdapter.restartAfterProgramming$1(this, $completion);
       }
 
-      Object var4;
+      Object coroutineSuspended;
       label66: {
          label46: {
             label45: {
                Object $result = $continuation.result;
-               var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
                      LOGGER.info("BBP1 - Hard reset");
-                     Bes2GatewayPriorityView var10000 = this.getGateway();
-                     Bes2UdsDataPoint.ICallable var10001 = Bes2Uds.BBP1.INSTANCE.getHardReset();
-                     Unit var10002 = Unit.INSTANCE;
+                     Bes2GatewayPriorityView bbp1ResetGateway = this.getGateway();
+                     Bes2UdsDataPoint.ICallable bbp1ResetPoint = Bes2Uds.BBP1.INSTANCE.getHardReset();
+                     Unit unitArg = Unit.INSTANCE;
                      $continuation.L$0 = this;
                      $continuation.label = 1;
-                     if (var10000.callPriority(var10001, var10002, $continuation) == var4) {
-                        return var4;
+                     if (bbp1ResetGateway.callPriority(bbp1ResetPoint, unitArg, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -111,41 +111,41 @@ public final class Bes2BbpTwoFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BB
                }
 
                LOGGER.info("BBP2 - Hard reset");
-               Bes2GatewayPriorityView var5 = this.getGateway();
-               Bes2UdsDataPoint.ICallable var8 = Bes2Uds.BBP2.INSTANCE.getHardReset();
-               Unit var11 = Unit.INSTANCE;
+               Bes2GatewayPriorityView bbp2ResetGateway = this.getGateway();
+               Bes2UdsDataPoint.ICallable bbp2ResetPoint = Bes2Uds.BBP2.INSTANCE.getHardReset();
+               Unit unitArg = Unit.INSTANCE;
                $continuation.L$0 = this;
                $continuation.label = 2;
-               if (var5.callPriority(var8, var11, $continuation) == var4) {
-                  return var4;
+               if (bbp2ResetGateway.callPriority(bbp2ResetPoint, unitArg, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
             $continuation.L$0 = this;
             $continuation.label = 3;
-            if (DelayKt.delay(2000L, $continuation) == var4) {
-               return var4;
+            if (DelayKt.delay(2000L, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
          LOGGER.info("BBP1 - Start extended session");
-         Bes2GatewayPriorityView var6 = this.getGateway();
-         Bes2UdsDataPoint.ICallable var9 = Bes2Uds.BBP1.INSTANCE.getEnterSession();
-         UdsSession var12 = UdsSession.EXTENDED_SESSION;
+         Bes2GatewayPriorityView bbp1SessionGateway = this.getGateway();
+         Bes2UdsDataPoint.ICallable bbp1EnterSessionPoint = Bes2Uds.BBP1.INSTANCE.getEnterSession();
+         UdsSession bbp1Session = UdsSession.EXTENDED_SESSION;
          $continuation.L$0 = this;
          $continuation.label = 4;
-         if (var6.callPriority(var9, var12, $continuation) == var4) {
-            return var4;
+         if (bbp1SessionGateway.callPriority(bbp1EnterSessionPoint, bbp1Session, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
       LOGGER.info("BBP2 - Start extended session");
-      Bes2GatewayPriorityView var7 = this.getGateway();
-      Bes2UdsDataPoint.ICallable var10 = Bes2Uds.BBP2.INSTANCE.getEnterSession();
-      UdsSession var13 = UdsSession.EXTENDED_SESSION;
+      Bes2GatewayPriorityView bbp2SessionGateway = this.getGateway();
+      Bes2UdsDataPoint.ICallable bbp2EnterSessionPoint = Bes2Uds.BBP2.INSTANCE.getEnterSession();
+      UdsSession bbp2Session = UdsSession.EXTENDED_SESSION;
       $continuation.L$0 = null;
       $continuation.label = 5;
-      return var7.callPriority(var10, var13, $continuation) == var4 ? var4 : Unit.INSTANCE;
+      return bbp2SessionGateway.callPriority(bbp2EnterSessionPoint, bbp2Session, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    @Metadata(
@@ -191,7 +191,7 @@ public final class Bes2BbpTwoFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BB
    )
    public interface Provider {
       @NotNull
-      Bes2BbpTwoFlashAdapter get(@NotNull Bes2Uds.BBP2 var1);
+      Bes2BbpTwoFlashAdapter get(@NotNull Bes2Uds.BBP2 base);
    }
 
    @DebugMetadata(

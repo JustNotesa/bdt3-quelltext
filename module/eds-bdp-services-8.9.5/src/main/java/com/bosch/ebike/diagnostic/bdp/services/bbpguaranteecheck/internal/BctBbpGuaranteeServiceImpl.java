@@ -204,16 +204,16 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
    private final Boolean calculateIsInGuarantee(BbpDetails bbpDetails, boolean forceInGuaranteeToNull, LocalDate purchasingDate, BatteryUsage batteryUsage) {
       LocalDate chargeCycles;
       try {
-         String var10000 = bbpDetails.getManufacturingDate();
-         LocalDate var12;
-         if (var10000 != null) {
-            String it = var10000;
-            var12 = LocalDate.parse(it, DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.GERMAN));
+         String manufacturingDateString = bbpDetails.getManufacturingDate();
+         LocalDate parsedManufacturingDate;
+         if (manufacturingDateString != null) {
+            String it = manufacturingDateString;
+            parsedManufacturingDate = LocalDate.parse(it, DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.GERMAN));
          } else {
-            var12 = null;
+            parsedManufacturingDate = null;
          }
 
-         chargeCycles = var12;
+         chargeCycles = parsedManufacturingDate;
       } catch (DateTimeParseException e) {
          AbstractService.Companion.getLOGGER().warn(e.toString());
          chargeCycles = (LocalDate)null;
@@ -363,12 +363,12 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
 
       @Nullable
       public final Object invoke(@NotNull BbpDetails p1, boolean p2, @Nullable LocalDate p3, @Nullable BatteryUsage p4, @Nullable Continuation<? super Unit> p5) {
-         BctBbpGuaranteeServiceImpl.doInit$1 var6 = new BctBbpGuaranteeServiceImpl.doInit$1(this.this$0, p5);
-         var6.L$0 = p1;
-         var6.Z$0 = p2;
-         var6.L$1 = p3;
-         var6.L$2 = p4;
-         return var6.invokeSuspend(Unit.INSTANCE);
+         BctBbpGuaranteeServiceImpl.doInit$1 continuation = new BctBbpGuaranteeServiceImpl.doInit$1(this.this$0, p5);
+         continuation.L$0 = p1;
+         continuation.Z$0 = p2;
+         continuation.L$1 = p3;
+         continuation.L$2 = p4;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       // Bruecke wie im Bytecode: invoke(Object…) -> entpackt Boolean
@@ -441,12 +441,12 @@ public final class BctBbpGuaranteeServiceImpl extends AbstractService implements
       public final Object invoke(
          @Nullable Boolean p1, @NotNull BbpDetails p2, @Nullable Integer p3, @Nullable BctStatusInfo p4, @Nullable Continuation<? super Unit> p5
       ) {
-         BctBbpGuaranteeServiceImpl.doInit$2 var6 = new BctBbpGuaranteeServiceImpl.doInit$2(this.this$0, p5);
-         var6.L$0 = p1;
-         var6.L$1 = p2;
-         var6.L$2 = p3;
-         var6.L$3 = p4;
-         return var6.invokeSuspend(Unit.INSTANCE);
+         BctBbpGuaranteeServiceImpl.doInit$2 continuation = new BctBbpGuaranteeServiceImpl.doInit$2(this.this$0, p5);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         continuation.L$3 = p4;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 }

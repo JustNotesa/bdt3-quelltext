@@ -42,8 +42,8 @@ public final class CustomerReportAdditionalInformation {
       this.datapointValues = datapointValues;
    }
 
-   public CustomerReportAdditionalInformation(List var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public CustomerReportAdditionalInformation(List datapointValues, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : datapointValues));
    }
 
    @Nullable
@@ -61,12 +61,12 @@ public final class CustomerReportAdditionalInformation {
       return new CustomerReportAdditionalInformation(datapointValues);
    }
 
-   public static CustomerReportAdditionalInformation copy$default(CustomerReportAdditionalInformation var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.datapointValues;
+   public static CustomerReportAdditionalInformation copy$default(CustomerReportAdditionalInformation instance, List datapointValues, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         datapointValues = instance.datapointValues;
       }
 
-      return var0.copy(var1);
+      return instance.copy(datapointValues);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class CustomerReportAdditionalInformation {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CustomerReportAdditionalInformation var2) ? false : Intrinsics.areEqual(this.datapointValues, var2.datapointValues);
+         return !(other instanceof CustomerReportAdditionalInformation otherAdditionalInformation) ? false : Intrinsics.areEqual(this.datapointValues, otherAdditionalInformation.datapointValues);
       }
    }
 

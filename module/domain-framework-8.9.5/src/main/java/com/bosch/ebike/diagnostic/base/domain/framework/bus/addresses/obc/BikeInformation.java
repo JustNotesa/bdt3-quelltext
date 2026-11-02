@@ -189,37 +189,37 @@ public final class BikeInformation {
    }
 
    public static BikeInformation copy$default(
-      BikeInformation var0, Map var1, BduApplications var2, String var3, UUID var4, String var5, BikeCategoryEnum var6, Semver var7, int var8, Object var9
+      BikeInformation original, Map identificationData, BduApplications applications, String oemBrandIdentifier, UUID bikeId, String oemBikeId, BikeCategoryEnum bikeCategory, Semver bdpVersion, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.identificationData;
+      if ((mask & 1) != 0) {
+         identificationData = original.identificationData;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.applications;
+      if ((mask & 2) != 0) {
+         applications = original.applications;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.oemBrandIdentifier;
+      if ((mask & 4) != 0) {
+         oemBrandIdentifier = original.oemBrandIdentifier;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.bikeId;
+      if ((mask & 8) != 0) {
+         bikeId = original.bikeId;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.oemBikeId;
+      if ((mask & 16) != 0) {
+         oemBikeId = original.oemBikeId;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.bikeCategory;
+      if ((mask & 32) != 0) {
+         bikeCategory = original.bikeCategory;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.bdpVersion;
+      if ((mask & 64) != 0) {
+         bdpVersion = original.bdpVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return original.copy(identificationData, applications, oemBrandIdentifier, bikeId, oemBikeId, bikeCategory, bdpVersion);
    }
 
    @NotNull
@@ -257,20 +257,20 @@ public final class BikeInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeInformation var2)) {
+      } else if (!(other instanceof BikeInformation bikeInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.identificationData, var2.identificationData)) {
+      } else if (!Intrinsics.areEqual(this.identificationData, bikeInformation.identificationData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.applications, var2.applications)) {
+      } else if (!Intrinsics.areEqual(this.applications, bikeInformation.applications)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBrandIdentifier, var2.oemBrandIdentifier)) {
+      } else if (!Intrinsics.areEqual(this.oemBrandIdentifier, bikeInformation.oemBrandIdentifier)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeId, var2.bikeId)) {
+      } else if (!Intrinsics.areEqual(this.bikeId, bikeInformation.bikeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, bikeInformation.oemBikeId)) {
          return false;
       } else {
-         return this.bikeCategory != var2.bikeCategory ? false : Intrinsics.areEqual(this.bdpVersion, var2.bdpVersion);
+         return this.bikeCategory != bikeInformation.bikeCategory ? false : Intrinsics.areEqual(this.bdpVersion, bikeInformation.bdpVersion);
       }
    }
 }

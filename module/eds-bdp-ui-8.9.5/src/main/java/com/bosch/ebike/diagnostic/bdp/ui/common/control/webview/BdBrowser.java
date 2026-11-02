@@ -5,9 +5,9 @@ import com.bosch.ebike.diagnostic.common.common.either.Either;
 import javafx.geometry.Dimension2D;
 
 public interface BdBrowser {
-   Either<ErrorMessage, Object> executeScript(String var1);
+   Either<ErrorMessage, Object> executeScript(String js);
 
-   <T> Either<ErrorMessage, T> requestObjectJs(String var1, Class<T> var2);
+   <T> Either<ErrorMessage, T> requestObjectJs(String js, Class<T> clazz);
 
    default Either<ErrorMessage, Double> requestRawSizeJs(String js) {
       return this.requestObjectJs(js, Number.class).mapRight(Number::doubleValue);

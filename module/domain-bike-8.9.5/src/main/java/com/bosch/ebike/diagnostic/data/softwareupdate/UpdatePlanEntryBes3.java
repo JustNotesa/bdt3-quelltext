@@ -98,20 +98,22 @@ public final class UpdatePlanEntryBes3 implements IUpdatePlanEntryBes3 {
       return new UpdatePlanEntryBes3(minimumRequiredSoftwareVersion, hardwareSoftwareVersion, productCodeRegex);
    }
 
-   public static UpdatePlanEntryBes3 copy$default(UpdatePlanEntryBes3 var0, Semver var1, Semver var2, Regex var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.minimumRequiredSoftwareVersion;
+   public static UpdatePlanEntryBes3 copy$default(
+      UpdatePlanEntryBes3 self, Semver minimumRequiredSoftwareVersion, Semver hardwareSoftwareVersion, Regex productCodeRegex, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         minimumRequiredSoftwareVersion = self.minimumRequiredSoftwareVersion;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.hardwareSoftwareVersion;
+      if ((mask & 2) != 0) {
+         hardwareSoftwareVersion = self.hardwareSoftwareVersion;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.productCodeRegex;
+      if ((mask & 4) != 0) {
+         productCodeRegex = self.productCodeRegex;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(minimumRequiredSoftwareVersion, hardwareSoftwareVersion, productCodeRegex);
    }
 
    @NotNull
@@ -137,14 +139,14 @@ public final class UpdatePlanEntryBes3 implements IUpdatePlanEntryBes3 {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdatePlanEntryBes3 var2)) {
+      } else if (!(other instanceof UpdatePlanEntryBes3 otherEntryBes3)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minimumRequiredSoftwareVersion, var2.minimumRequiredSoftwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.minimumRequiredSoftwareVersion, otherEntryBes3.minimumRequiredSoftwareVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)
+         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, otherEntryBes3.hardwareSoftwareVersion)
             ? false
-            : Intrinsics.areEqual(this.productCodeRegex, var2.productCodeRegex);
+            : Intrinsics.areEqual(this.productCodeRegex, otherEntryBes3.productCodeRegex);
       }
    }
 }

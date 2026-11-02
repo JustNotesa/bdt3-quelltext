@@ -51,6 +51,6 @@ public class DeleteAllServicesPopup extends BdJavaViewPopup<BdSimplePopupView, B
    }
 
    public interface Provider {
-      DeleteAllServicesPopup get(Consumer<Boolean> var1);
+      DeleteAllServicesPopup get(Consumer<Boolean> consumer);
    }
 }

@@ -81,8 +81,8 @@ public final class UpdateSetControllerApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public UpdateSetControllerApi(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
+   public UpdateSetControllerApi(String basePath, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath));
    }
 
    @NotNull
@@ -98,11 +98,11 @@ public final class UpdateSetControllerApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.UpdateSetJsonApiResponse"
+               successData, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.UpdateSetJsonApiResponse"
             );
-            return (UpdateSetJsonApiResponse)var8;
+            return (UpdateSetJsonApiResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -113,30 +113,30 @@ public final class UpdateSetControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            StringBuilder var9 = new StringBuilder().append("Client error : ").append(localVarError.getStatusCode()).append(' ');
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            StringBuilder clientErrorMessage = new StringBuilder().append("Client error : ").append(localVarError.getStatusCode()).append(' ');
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException(var9.append(var10).toString(), localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException(clientErrorMessage.append(clientErrorText).toString(), localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            StringBuilder var10002 = new StringBuilder().append("Server error : ").append(localVarServerError.getStatusCode()).append(' ');
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            StringBuilder serverErrorMessage = new StringBuilder().append("Server error : ").append(localVarServerError.getStatusCode()).append(' ');
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(var10002.append(var10003).toString(), localVarServerError.getStatusCode(), localVarResponse);
-            throw var10000;
+            serverException = new ServerException(serverErrorMessage.append(serverErrorText).toString(), localVarServerError.getStatusCode(), localVarResponse);
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -164,16 +164,16 @@ public final class UpdateSetControllerApi extends ApiClient {
       localVariableHeaders.put("Accept", "application/vnd.api+json");
       localVariableHeaders.put("Content-Type", "application/json");
       if (acceptLanguage != null) {
-         String var7 = acceptLanguage;
-         String $this$updateSetsPostRequestConfig_u24lambda_u2d0 = var7;
+         String acceptLanguageValue = acceptLanguage;
+         String $this$updateSetsPostRequestConfig_u24lambda_u2d0 = acceptLanguageValue;
          localVariableHeaders.put("Accept-Language", $this$updateSetsPostRequestConfig_u24lambda_u2d0.toString());
       }
 
-      String var10 = userAgent;
-      String $this$updateSetsPostRequestConfig_u24lambda_u2d1 = var10;
+      String userAgentValue = userAgent;
+      String $this$updateSetsPostRequestConfig_u24lambda_u2d1 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$updateSetsPostRequestConfig_u24lambda_u2d1.toString());
-      RequestMethod var11 = RequestMethod.POST;
-      return new RequestConfig<>(var11, "/update-sets", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/update-sets", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public UpdateSetControllerApi() {
@@ -214,10 +214,10 @@ public final class UpdateSetControllerApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = UpdateSetControllerApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = UpdateSetControllerApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -256,13 +256,13 @@ public final class UpdateSetControllerApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

@@ -58,8 +58,8 @@ public final class ServiceBookApplicationUpdateDetailsVersion {
       this.localizedReleaseNotes = localizedReleaseNotes;
    }
 
-   public ServiceBookApplicationUpdateDetailsVersion(Integer var1, Integer var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public ServiceBookApplicationUpdateDetailsVersion(Integer old, Integer new_, String localizedReleaseNotes, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : old), ((mask & 2) != 0 ? null : new_), ((mask & 4) != 0 ? null : localizedReleaseNotes));
    }
 
    @Nullable
@@ -102,21 +102,21 @@ public final class ServiceBookApplicationUpdateDetailsVersion {
    }
 
    public static ServiceBookApplicationUpdateDetailsVersion copy$default(
-      ServiceBookApplicationUpdateDetailsVersion var0, Integer var1, Integer var2, String var3, int var4, Object var5
+      ServiceBookApplicationUpdateDetailsVersion instance, Integer old, Integer new_, String localizedReleaseNotes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.old;
+      if ((mask & 1) != 0) {
+         old = instance.old;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.new_;
+      if ((mask & 2) != 0) {
+         new_ = instance.new_;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.localizedReleaseNotes;
+      if ((mask & 4) != 0) {
+         localizedReleaseNotes = instance.localizedReleaseNotes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return instance.copy(old, new_, localizedReleaseNotes);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class ServiceBookApplicationUpdateDetailsVersion {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServiceBookApplicationUpdateDetailsVersion var2)) {
+      } else if (!(other instanceof ServiceBookApplicationUpdateDetailsVersion otherVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.old, var2.old)) {
+      } else if (!Intrinsics.areEqual(this.old, otherVersion.old)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.new_, var2.new_) ? false : Intrinsics.areEqual(this.localizedReleaseNotes, var2.localizedReleaseNotes);
+         return !Intrinsics.areEqual(this.new_, otherVersion.new_) ? false : Intrinsics.areEqual(this.localizedReleaseNotes, otherVersion.localizedReleaseNotes);
       }
    }
 

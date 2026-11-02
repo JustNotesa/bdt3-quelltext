@@ -149,11 +149,11 @@ public final class ComponentUpdateStatusTileModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateStatusTileModel.subscribeToComponentChanges$1 var3 = new ComponentUpdateStatusTileModel.subscribeToComponentChanges$1(
+         ComponentUpdateStatusTileModel.subscribeToComponentChanges$1 continuation = new ComponentUpdateStatusTileModel.subscribeToComponentChanges$1(
             this.this$0, this.$component, this.$callback, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

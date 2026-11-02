@@ -75,12 +75,12 @@ public final class GetDataPointConstraint<T> extends Method<Unit, Constraint<? s
       return new GetDataPointConstraint<>(dp);
    }
 
-   public static GetDataPointConstraint copy$default(GetDataPointConstraint var0, DataPoint var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.dp;
+   public static GetDataPointConstraint copy$default(GetDataPointConstraint this$0, DataPoint dp, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         dp = this$0.dp;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(dp);
    }
 
    @NotNull
@@ -99,7 +99,7 @@ public final class GetDataPointConstraint<T> extends Method<Unit, Constraint<? s
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof GetDataPointConstraint var2) ? false : Intrinsics.areEqual(this.dp, var2.dp);
+         return !(other instanceof GetDataPointConstraint otherGetDataPointConstraint) ? false : Intrinsics.areEqual(this.dp, otherGetDataPointConstraint.dp);
       }
    }
 }

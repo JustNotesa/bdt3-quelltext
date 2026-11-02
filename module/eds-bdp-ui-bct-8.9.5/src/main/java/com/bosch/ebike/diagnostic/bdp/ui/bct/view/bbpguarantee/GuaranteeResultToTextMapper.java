@@ -45,9 +45,9 @@ public final class GuaranteeResultToTextMapper implements Function1<Boolean, Pai
    public GuaranteeResultToTextMapper(@NotNull BdPropertiesFactory propertiesFactory) {
       super();
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
-      TextProperties var10001 = propertiesFactory.createTextProperties(BctOverviewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026verviewTexts::class.java)");
-      this.bctOverviewTexts = (BctOverviewTexts)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(BctOverviewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026verviewTexts::class.java)");
+      this.bctOverviewTexts = (BctOverviewTexts)textProperties;
    }
 
    @NotNull

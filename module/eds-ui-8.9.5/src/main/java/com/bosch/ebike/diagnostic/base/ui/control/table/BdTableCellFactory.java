@@ -43,6 +43,6 @@ public class BdTableCellFactory<Control extends Node, S, T> extends TableCell<S,
    }
 
    public interface OnItemUpdate<Control extends Node, T> {
-      Pair<Runnable, List<Object>> accept(IndexedCell<T> var1, Control var2, T var3);
+      Pair<Runnable, List<Object>> accept(IndexedCell<T> cell, Control control, T value);
    }
 }

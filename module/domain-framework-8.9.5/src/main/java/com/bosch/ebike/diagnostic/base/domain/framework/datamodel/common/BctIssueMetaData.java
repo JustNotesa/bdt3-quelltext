@@ -47,8 +47,8 @@ public final class BctIssueMetaData extends IssueMetaData {
       this.issueArguments = issueArguments;
    }
 
-   public BctIssueMetaData(String var1, int var2, Object[] var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, ((var4 & 2) != 0 ? 1 : var2), ((var4 & 4) != 0 ? new Object[0] : var3));
+   public BctIssueMetaData(String issueId, int numberOfOccurrences, Object[] issueArguments, int mask, DefaultConstructorMarker marker) {
+      this(issueId, ((mask & 2) != 0 ? 1 : numberOfOccurrences), ((mask & 4) != 0 ? new Object[0] : issueArguments));
    }
 
    @NotNull
@@ -63,8 +63,8 @@ public final class BctIssueMetaData extends IssueMetaData {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{this.getIssueId(), this.getNumberOfOccurrences(), this.issueArguments, this.getBikeGeneration()};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{this.getIssueId(), this.getNumberOfOccurrences(), this.issueArguments, this.getBikeGeneration()};
+      return Objects.hash(hashValues);
    }
 
    @NotNull

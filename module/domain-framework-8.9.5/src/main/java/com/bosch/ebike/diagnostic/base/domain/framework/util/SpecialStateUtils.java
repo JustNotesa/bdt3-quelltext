@@ -48,12 +48,12 @@ public final class SpecialStateUtils {
    public static final ComponentStateWrapper getWorstComponentState(@NotNull Bus bus, @NotNull Diagnosable addressBook) {
       Intrinsics.checkNotNullParameter(bus, "bus");
       Intrinsics.checkNotNullParameter(addressBook, "addressBook");
-      Set var10000 = bus.read(addressBook.getDataPoints().getRuntimeStates());
-      if (var10000 == null) {
-         var10000 = new LinkedHashSet();
+      Set readRuntimeStates = bus.read(addressBook.getDataPoints().getRuntimeStates());
+      if (readRuntimeStates == null) {
+         readRuntimeStates = new LinkedHashSet();
       }
 
-      Set componentRuntimeStates = var10000;
+      Set componentRuntimeStates = readRuntimeStates;
       return getWorstComponentState(componentRuntimeStates);
    }
 

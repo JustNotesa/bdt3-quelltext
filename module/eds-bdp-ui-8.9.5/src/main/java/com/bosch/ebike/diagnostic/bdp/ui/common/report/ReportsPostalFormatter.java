@@ -126,16 +126,16 @@ public final class ReportsPostalFormatter {
          .handle(errorResult -> loadCompanyLogoImage$lambda$0(this, errorResult), it -> loadCompanyLogoImage$lambda$1(path, it));
       Image image = null;
       if (path.element != null) {
-         BdFiles var10000 = this.bdFiles;
-         Path var10001 = path.element;
+         BdFiles files = this.bdFiles;
+         Path logoPath = path.element;
          LinkOption[] ex = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
-         if (var10000.exists(var10001, ex)) {
+         if (files.exists(logoPath, ex)) {
             try {
                this.logger.debug("Load company logo from '{}'", path.element);
-               ImageFactory var5 = this.imageFactory;
-               var10001 = path.element;
+               ImageFactory factory = this.imageFactory;
+               logoPath = path.element;
                Intrinsics.checkNotNull(path.element);
-               image = var5.create(var10001.toUri().toURL().toString(), 300.0, 300.0, true, false);
+               image = factory.create(logoPath.toUri().toURL().toString(), 300.0, 300.0, true, false);
             } catch (MalformedURLException exx) {
                this.logger.warn("Loading Logo failed.", exx);
             }

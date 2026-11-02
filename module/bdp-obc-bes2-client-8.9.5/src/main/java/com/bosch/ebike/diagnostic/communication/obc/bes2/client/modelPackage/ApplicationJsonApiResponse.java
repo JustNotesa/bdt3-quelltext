@@ -57,12 +57,12 @@ public final class ApplicationJsonApiResponse {
       return new ApplicationJsonApiResponse(data);
    }
 
-   public static ApplicationJsonApiResponse copy$default(ApplicationJsonApiResponse var0, ApplicationResponseJsonApiResource var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static ApplicationJsonApiResponse copy$default(ApplicationJsonApiResponse self, ApplicationResponseJsonApiResource data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -86,7 +86,7 @@ public final class ApplicationJsonApiResponse {
          return false;
       }
 
-      ApplicationJsonApiResponse var2 = (ApplicationJsonApiResponse)other;
-      return Intrinsics.areEqual(this.data, var2.data);
+      ApplicationJsonApiResponse otherResponse = (ApplicationJsonApiResponse)other;
+      return Intrinsics.areEqual(this.data, otherResponse.data);
    }
 }

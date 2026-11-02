@@ -41,7 +41,7 @@ public abstract class ControlCollapseBehavior implements ControlCollapse {
       return null != this._collapseProperty ? this._collapseProperty.get() : false;
    }
 
-   protected abstract boolean allowCollapseChangedRequest(boolean var1);
+   protected abstract boolean allowCollapseChangedRequest(boolean collapse);
 
    public void onCollapseChanged(boolean collapse) {
       this.setCollapsed(collapse && this.allowCollapseChangedRequest(collapse));

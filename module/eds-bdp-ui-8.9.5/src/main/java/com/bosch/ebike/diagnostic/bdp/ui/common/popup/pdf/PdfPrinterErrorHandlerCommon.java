@@ -55,9 +55,9 @@ public final class PdfPrinterErrorHandlerCommon {
       Intrinsics.checkNotNullParameter(future, "future");
       Intrinsics.checkNotNullParameter(progressPopupSupplier, "progressPopupSupplier");
       Intrinsics.checkNotNullParameter(errorPopupSupplier, "errorPopupSupplier");
-      Object var10000 = progressPopupSupplier.get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "progressPopupSupplier.get()");
-      BdPopupControl popup = (BdPopupControl)var10000;
+      Object popupValue = progressPopupSupplier.get();
+      Intrinsics.checkNotNullExpressionValue(popupValue, "progressPopupSupplier.get()");
+      BdPopupControl popup = (BdPopupControl)popupValue;
       popup.show();
       future.handle((r, e) -> showProgressPopupAndHandleError$lambda$0(popup, r, e))
          .whenComplete((result, t) -> showProgressPopupAndHandleError$lambda$3(popup, errorPopupSupplier, (Either)result, t));
@@ -74,7 +74,7 @@ public final class PdfPrinterErrorHandlerCommon {
       }
    }
 
-   private static final void showProgressPopupAndHandleError$lambda$3(BdPopupControl $popup, Function $errorPopupSupplier, Either result, Throwable var3) {
+   private static final void showProgressPopupAndHandleError$lambda$3(BdPopupControl $popup, Function $errorPopupSupplier, Either result, Throwable throwable) {
       Intrinsics.checkNotNullParameter($popup, "$popup");
       Intrinsics.checkNotNullParameter($errorPopupSupplier, "$errorPopupSupplier");
       Intrinsics.checkNotNullParameter(result, "result");

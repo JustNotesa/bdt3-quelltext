@@ -26,5 +26,5 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface DiagnosticDetailsSource<T extends DiagnosticOverviewComponent> {
    @NotNull
-   Flow<DiagnosticDetails> getDetailsFlow(@NotNull T var1);
+   Flow<DiagnosticDetails> getDetailsFlow(@NotNull T base);
 }

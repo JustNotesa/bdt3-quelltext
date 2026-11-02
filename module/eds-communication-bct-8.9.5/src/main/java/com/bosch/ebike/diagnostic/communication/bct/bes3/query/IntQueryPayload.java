@@ -112,8 +112,8 @@ public final class IntQueryPayload implements QueryPayload {
          return false;
       }
 
-      int var2 = ((IntQueryPayload)other).unbox$impl();
-      return arg0 == var2;
+      int otherPayload = ((IntQueryPayload)other).unbox$impl();
+      return arg0 == otherPayload;
    }
 
    @Override

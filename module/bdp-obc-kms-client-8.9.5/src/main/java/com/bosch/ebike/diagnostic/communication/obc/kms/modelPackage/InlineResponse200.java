@@ -42,8 +42,8 @@ public final class InlineResponse200 {
       this.certificateChain = certificateChain;
    }
 
-   public InlineResponse200(List var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public InlineResponse200(List certificateChain, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : certificateChain));
    }
 
    @Nullable
@@ -61,12 +61,12 @@ public final class InlineResponse200 {
       return new InlineResponse200(certificateChain);
    }
 
-   public static InlineResponse200 copy$default(InlineResponse200 var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.certificateChain;
+   public static InlineResponse200 copy$default(InlineResponse200 self, List certificateChain, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         certificateChain = self.certificateChain;
       }
 
-      return var0.copy(var1);
+      return self.copy(certificateChain);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class InlineResponse200 {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InlineResponse200 var2) ? false : Intrinsics.areEqual(this.certificateChain, var2.certificateChain);
+         return !(other instanceof InlineResponse200 otherInlineResponse200) ? false : Intrinsics.areEqual(this.certificateChain, otherInlineResponse200.certificateChain);
       }
    }
 

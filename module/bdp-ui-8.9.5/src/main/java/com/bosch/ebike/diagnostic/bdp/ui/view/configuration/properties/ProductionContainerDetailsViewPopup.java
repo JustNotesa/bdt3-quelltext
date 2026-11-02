@@ -27,6 +27,6 @@ public class ProductionContainerDetailsViewPopup extends BdViewPopup<ProductionC
    }
 
    public interface Provider {
-      ProductionContainerDetailsViewPopup get(ProductionContainerData var1, @Assisted @Nullable AbsConfigData var2);
+      ProductionContainerDetailsViewPopup get(ProductionContainerData productionContainerData, @Assisted @Nullable AbsConfigData absConfig);
    }
 }

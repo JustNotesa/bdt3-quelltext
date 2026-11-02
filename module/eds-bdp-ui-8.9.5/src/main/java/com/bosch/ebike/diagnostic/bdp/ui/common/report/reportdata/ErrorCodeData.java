@@ -62,8 +62,8 @@ public final class ErrorCodeData {
       this.additionalData = additionalData;
    }
 
-   public ErrorCodeData(String var1, String var2, String var3, String var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? null : var4));
+   public ErrorCodeData(String code, String title, String description, String additionalData, int mask, DefaultConstructorMarker marker) {
+      this(code, title, description, ((mask & 8) != 0 ? null : additionalData));
    }
 
    @NotNull
@@ -118,24 +118,24 @@ public final class ErrorCodeData {
       return new ErrorCodeData(code, title, description, additionalData);
    }
 
-   public static ErrorCodeData copy$default(ErrorCodeData var0, String var1, String var2, String var3, String var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.code;
+   public static ErrorCodeData copy$default(ErrorCodeData this$0, String code, String title, String description, String additionalData, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         code = this$0.code;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.title;
+      if ((mask & 2) != 0) {
+         title = this$0.title;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.description;
+      if ((mask & 4) != 0) {
+         description = this$0.description;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.additionalData;
+      if ((mask & 8) != 0) {
+         additionalData = this$0.additionalData;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(code, title, description, additionalData);
    }
 
    @NotNull
@@ -164,14 +164,14 @@ public final class ErrorCodeData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ErrorCodeData var2)) {
+      } else if (!(other instanceof ErrorCodeData otherErrorCodeData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.code, var2.code)) {
+      } else if (!Intrinsics.areEqual(this.code, otherErrorCodeData.code)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.title, var2.title)) {
+      } else if (!Intrinsics.areEqual(this.title, otherErrorCodeData.title)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.description, var2.description) ? false : Intrinsics.areEqual(this.additionalData, var2.additionalData);
+         return !Intrinsics.areEqual(this.description, otherErrorCodeData.description) ? false : Intrinsics.areEqual(this.additionalData, otherErrorCodeData.additionalData);
       }
    }
 }

@@ -383,9 +383,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       this.participantData = new BikeFlashParticipantData();
       this._currentUpdate = AbstractService.Companion.state();
       this.selectedInstallationMethod = InstallationMethod.NORMAL;
-      BikeFlashStateMachine var10001 = stateMachineProvider.get(this);
-      Intrinsics.checkNotNullExpressionValue(var10001, "stateMachineProvider[this]");
-      this.stateMachine = var10001;
+      BikeFlashStateMachine stateMachineValue = stateMachineProvider.get(this);
+      Intrinsics.checkNotNullExpressionValue(stateMachineValue, "stateMachineProvider[this]");
+      this.stateMachine = stateMachineValue;
    }
 
    @NotNull
@@ -429,13 +429,13 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter(configArgs, "configArgs");
       AbstractService this_$iv = this;
 
-      Either var5;
+      Either result;
       try {
-         Either var11 = this.createManifest(configArgs.getFilesInManifest())
+         Either rightResult = this.createManifest(configArgs.getFilesInManifest())
             .observeLeft(BikeFlashServiceImpl::uploadConfiguration$lambda$2$lambda$0)
             .andThen(lp$0 -> BikeFlashServiceImpl.uploadConfiguration$lambda$2$lambda$1(this, configArgs, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var11, "createManifest(configArg\u2026g(configArgs, manifest) }");
-         return var11;
+         Intrinsics.checkNotNullExpressionValue(rightResult, "createManifest(configArg\u2026g(configArgs, manifest) }");
+         return rightResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -446,18 +446,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var10 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var5 = var10;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var5 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var5;
+      return result;
    }
 
    @NotNull
@@ -473,20 +473,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter(directArgs, "directArgs");
       AbstractService this_$iv = this;
 
-      Either var7;
+      Either result;
       try {
          this.connectedComponentsAtStart = directArgs.getExpectedComponents();
-         TransferDetails var13 = customDetails;
+         TransferDetails detailsRaw = customDetails;
          if (customDetails == null) {
-            var13 = new IbdBikeUpdateTransferDetails(this.defaultUpdatePlan(this.connectedComponentsAtStart, this.getConnectedComponentsAtStartInApplication()));
+            detailsRaw = new IbdBikeUpdateTransferDetails(this.defaultUpdatePlan(this.connectedComponentsAtStart, this.getConnectedComponentsAtStartInApplication()));
          }
 
-         TransferDetails details = var13;
-         Either var14 = this.createManifest(directArgs.getFilesInManifest())
+         TransferDetails details = detailsRaw;
+         Either rightResult = this.createManifest(directArgs.getFilesInManifest())
             .observeLeft(BikeFlashServiceImpl::uploadAndApplyResources$lambda$6$lambda$3)
             .andThen(lp$0 -> BikeFlashServiceImpl.uploadAndApplyResources$lambda$6$lambda$5(this, details, directArgs, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var14, "createManifest(directArg\u2026      }\n        }\n      }");
-         return var14;
+         Intrinsics.checkNotNullExpressionValue(rightResult, "createManifest(directArg\u2026      }\n        }\n      }");
+         return rightResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -497,18 +497,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var12 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var7 = var12;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var7 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var7;
+      return result;
    }
 
    @NotNull
@@ -517,15 +517,15 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter(configContainers, "configContainers");
       AbstractService this_$iv = this;
 
-      Either var6;
+      Either result;
       try {
          this.connectedComponentsAtStart = configContainers.getExpectedComponents();
          IbdBikeUpdateTransferDetails details = new IbdBikeUpdateTransferDetails(
             this.defaultUpdatePlan(this.connectedComponentsAtStart, this.getConnectedComponentsAtStartInApplication())
          );
-         Either var12 = this.createManifest(SetsKt.emptySet()).andThen(lp$0 -> BikeFlashServiceImpl.uploadConfigurationContainers$lambda$10$lambda$9(configContainers, this, details, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var12, "createManifest(setOf()).\u2026)\n        }\n      }\n    }");
-         return var12;
+         Either rightResult = this.createManifest(SetsKt.emptySet()).andThen(lp$0 -> BikeFlashServiceImpl.uploadConfigurationContainers$lambda$10$lambda$9(configContainers, this, details, lp$0));
+         Intrinsics.checkNotNullExpressionValue(rightResult, "createManifest(setOf()).\u2026)\n        }\n      }\n    }");
+         return rightResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -536,18 +536,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var11 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var6 = var11;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var6 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var6;
+      return result;
    }
 
    @NotNull
@@ -556,12 +556,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter(e, "e");
       AbstractService this_$iv = this;
 
-      Either var5;
+      Either result;
       try {
-         Either var11 = this.createProgress(new IbdBikeUpdateTransferDetails(this.createIdentityUpdatePlan()))
+         Either rightResult = this.createProgress(new IbdBikeUpdateTransferDetails(this.createIdentityUpdatePlan()))
             .mapRight(lp$0 -> BikeFlashServiceImpl.createErrorProgress$lambda$12$lambda$11(this, e, lp$0));
-         Intrinsics.checkNotNullExpressionValue(var11, "createProgress(IbdBikeUp\u2026ER_SYNTHETIC_ERROR)\n    }");
-         var5 = var11;
+         Intrinsics.checkNotNullExpressionValue(rightResult, "createProgress(IbdBikeUp\u2026ER_SYNTHETIC_ERROR)\n    }");
+         result = rightResult;
       } catch (Throwable e$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -572,18 +572,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             Thread.currentThread().interrupt();
             String msg$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-            Either var10 = Either.left(new Interrupted(msg$iv));
-            Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var5 = var10;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var5 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var5;
+      return result;
    }
 
    @NotNull
@@ -591,12 +591,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    public Either<ErrorResult, Unit> clearProgress() {
       AbstractService this_$iv = this;
 
-      Either var7;
+      Either result;
       try {
          this.dispatchEvent(BikeFlashStateMachineEvent.CLEAR_PROGRESS_ISSUED);
-         Either var12 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
-         var7 = var12;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -607,18 +607,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var11 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var7 = var11;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var7 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var7;
+      return result;
    }
 
    @Override
@@ -643,18 +643,18 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          it.getConfiguration().getBikeProductionData(),
          this.createUpdatePlan(it.getConfiguration().getBikeProductionData(), it.getExpectedComponents(), this.getConnectedComponentsAtStartInApplication())
       );
-      Either var4 = this.createProgress(details);
-      Either $this$initializeStateMachineForConfiguringAndFlashing_u24lambda_u2d14 = var4;
+      Either progressResult = this.createProgress(details);
+      Either $this$initializeStateMachineForConfiguringAndFlashing_u24lambda_u2d14 = progressResult;
       if ($this$initializeStateMachineForConfiguringAndFlashing_u24lambda_u2d14.isRight()) {
          byte[] bduCcf = this.createBduBackup(it.getComponentsToConfigure(), it.getConfiguration());
          byte[] basCcf = this.createBasBackup(it.getComponentsToConfigure(), it.getConfiguration());
-         byte[][] var9 = new byte[][]{bduCcf, basCcf};
-         byte[] backup = Bytes.concat(var9);
+         byte[][] backupParts = new byte[][]{bduCcf, basCcf};
+         byte[] backup = Bytes.concat(backupParts);
          this.getParticipantData().setBikeFlashData(new BikeFlashData(manifest, it.getFilesInManifest(), backup, it.getFlags(), it));
          this.dispatchEvent(BikeFlashStateMachineEvent.START_FLASH_PROCESS);
       }
 
-      return var4;
+      return progressResult;
    }
 
    private final UpdatePlan createUpdatePlan(
@@ -662,15 +662,15 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Set<? extends Bes3Component> connectedComponentsAtStart,
       Set<? extends Bes3Component> connectedComponentsAtStartInApplication
    ) {
-      ProductionContainerService var10000 = this.productionContainerService;
-      ConfigurationData var10001 = bikeProductionData.getConfigurationData();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bikeProductionData.configurationData");
-      Object var4 = var10000.getProductionContainerData(var10001)
+      ProductionContainerService productionContainerServiceValue = this.productionContainerService;
+      ConfigurationData configurationDataValue = bikeProductionData.getConfigurationData();
+      Intrinsics.checkNotNullExpressionValue(configurationDataValue, "bikeProductionData.configurationData");
+      Object updatePlanResult = productionContainerServiceValue.getProductionContainerData(configurationDataValue)
          .mapRight(BikeFlashServiceImpl::createUpdatePlan$lambda$15)
          .mapRight(lp$0 -> BikeFlashServiceImpl.createUpdatePlan$lambda$16(this, connectedComponentsAtStart, connectedComponentsAtStartInApplication, bikeProductionData, lp$0))
          .orElseGet(lp$0 -> BikeFlashServiceImpl.createUpdatePlan$lambda$17(this, connectedComponentsAtStart, connectedComponentsAtStartInApplication, lp$0));
-      Intrinsics.checkNotNullExpressionValue(var4, "productionContainerServi\u2026    defaultPlan()\n      }");
-      return (UpdatePlan)var4;
+      Intrinsics.checkNotNullExpressionValue(updatePlanResult, "productionContainerServi\u2026    defaultPlan()\n      }");
+      return (UpdatePlan)updatePlanResult;
    }
 
    private final UpdatePlan defaultUpdatePlan(
@@ -696,57 +696,57 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    }
 
    private final Set<Bes3Component> getConnectedComponentsAtStart() {
-      Object var10000 = this.bike
+      Object componentsResult = this.bike
          .getMessageBusComponentsConnected()
          .mapRight(BikeFlashServiceImpl::getConnectedComponentsAtStart$lambda$18)
          .observeLeft(EitherUtils.log(LOGGER, "Error getting connected components/1"))
          .orElse(SetsKt.emptySet());
-      Intrinsics.checkNotNullExpressionValue(var10000, "bike\n      .getMessageBu\u2026))\n      .orElse(setOf())");
-      return (Set<Bes3Component>)var10000;
+      Intrinsics.checkNotNullExpressionValue(componentsResult, "bike\n      .getMessageBu\u2026))\n      .orElse(setOf())");
+      return (Set<Bes3Component>)componentsResult;
    }
 
    private final Set<Bes3Component> getConnectedComponentsAtStartInApplication() {
-      Object var10000 = this.bike
+      Object componentsResult = this.bike
          .getMessageBusComponentsConnectedInApplication()
          .mapRight(BikeFlashServiceImpl::getConnectedComponentsAtStartInApplication$lambda$19)
          .observeLeft(EitherUtils.log(LOGGER, "Error getting connected components/2"))
          .orElse(SetsKt.emptySet());
-      Intrinsics.checkNotNullExpressionValue(var10000, "bike\n      .getMessageBu\u2026))\n      .orElse(setOf())");
-      return (Set<Bes3Component>)var10000;
+      Intrinsics.checkNotNullExpressionValue(componentsResult, "bike\n      .getMessageBu\u2026))\n      .orElse(setOf())");
+      return (Set<Bes3Component>)componentsResult;
    }
 
    private final byte[] createBduBackup(Set<? extends Bes3Component> componentsToConfigure, CompleteConfiguration completeConfiguration) {
-      Object var3;
+      Object backup;
       if (componentsToConfigure.contains(Bes3Component.Motor.INSTANCE)) {
-         var3 = this.bdu
+         backup = this.bdu
             .getIdentificationData()
             .andThen(lp$0 -> BikeFlashServiceImpl.createBduBackup$lambda$20(this, completeConfiguration, lp$0))
             .observeLeft(EitherUtils.log(LOGGER, "error creating BDU backup configuration"))
             .orElse(new byte[0]);
-         Intrinsics.checkNotNullExpressionValue(var3, "{\n      bdu.getIdentific\u2026rElse(ByteArray(0))\n    }");
-         var3 = var3;
+         Intrinsics.checkNotNullExpressionValue(backup, "{\n      bdu.getIdentific\u2026rElse(ByteArray(0))\n    }");
+         backup = backup;
       } else {
-         var3 = new byte[0];
+         backup = new byte[0];
       }
 
-      return (byte[])var3;
+      return (byte[])backup;
    }
 
    private final byte[] createBasBackup(Set<? extends Bes3Component> componentsToConfigure, CompleteConfiguration configurationConfiguration) {
-      Object var3;
+      Object backup;
       if (componentsToConfigure.contains(Bes3Component.AntiLockBrakeSystem.INSTANCE)) {
-         var3 = this.bas
+         backup = this.bas
             .getIdentificationData()
             .andThen(lp$0 -> BikeFlashServiceImpl.createBasBackup$lambda$21(this, configurationConfiguration, lp$0))
             .observeLeft(EitherUtils.log(LOGGER, "error creating BAS backup configuration"))
             .orElse(new byte[0]);
-         Intrinsics.checkNotNullExpressionValue(var3, "{\n      bas.getIdentific\u2026rElse(ByteArray(0))\n    }");
-         var3 = var3;
+         Intrinsics.checkNotNullExpressionValue(backup, "{\n      bas.getIdentific\u2026rElse(ByteArray(0))\n    }");
+         backup = backup;
       } else {
-         var3 = new byte[0];
+         backup = new byte[0];
       }
 
-      return (byte[])var3;
+      return (byte[])backup;
    }
 
    private final Either<ErrorResult, Bes3BikeUpdate> createProgress(TransferDetails details) {
@@ -758,36 +758,36 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       do {
          prevValue$iv = $this$getUpdateAndGet$iv.getValue();
          Bes3BikeUpdate oldUpdatex = (Bes3BikeUpdate)prevValue$iv;
-         Bes3BikeUpdate var10000;
+         Bes3BikeUpdate updateValue;
          if (oldUpdatex != null) {
             LOGGER.error("Creating progress even though one exists!", new Exception());
-            var10000 = oldUpdatex;
+            updateValue = oldUpdatex;
          } else {
             long timeoutMilliseconds = this.settings.get(Setting.TimeoutUploadConfigurationSeconds).longValue() * 1000;
-            SubscribableProgressWithTimeout var11 = new SubscribableProgressWithTimeout(this.getScope(), new SubscribableProgress(), timeoutMilliseconds);
-            SubscribableProgressWithTimeout p = var11;
+            SubscribableProgressWithTimeout progressWithTimeout = new SubscribableProgressWithTimeout(this.getScope(), new SubscribableProgress(), timeoutMilliseconds);
+            SubscribableProgressWithTimeout p = progressWithTimeout;
             p.init();
             p.subscribeAndReadAborted(lp$0 -> BikeFlashServiceImpl.createProgress$lambda$24$lambda$23$lambda$22(this, lp$0));
-            SubscribableProgressWithTimeout newProgress = var11;
-            var10000 = new Bes3BikeUpdate(newProgress, details, this.determineInstallationMethod(details));
+            SubscribableProgressWithTimeout newProgress = progressWithTimeout;
+            updateValue = new Bes3BikeUpdate(newProgress, details, this.determineInstallationMethod(details));
          }
 
-         nextValue$iv = var10000;
+         nextValue$iv = updateValue;
       } while (!$this$getUpdateAndGet$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
-      Pair var2 = TuplesKt.to(prevValue$iv, nextValue$iv);
-      Bes3BikeUpdate oldUpdatex = (Bes3BikeUpdate)var2.component1();
-      Bes3BikeUpdate newUpdate = (Bes3BikeUpdate)var2.component2();
-      Either var18;
+      Pair updatePair = TuplesKt.to(prevValue$iv, nextValue$iv);
+      Bes3BikeUpdate oldUpdatex = (Bes3BikeUpdate)updatePair.component1();
+      Bes3BikeUpdate newUpdate = (Bes3BikeUpdate)updatePair.component2();
+      Either result;
       if (oldUpdatex != null) {
-         var18 = Either.left(BikeFlashErrors.FlashInProgress.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var18, "{\n      Either.left(FlashInProgress)\n    }");
+         result = Either.left(BikeFlashErrors.FlashInProgress.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(FlashInProgress)\n    }");
       } else {
-         var18 = Either.right(newUpdate);
-         Intrinsics.checkNotNullExpressionValue(var18, "{\n      Either.right(newUpdate)\n    }");
+         result = Either.right(newUpdate);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(newUpdate)\n    }");
       }
 
-      return var18;
+      return result;
    }
 
    private final void dispatchEvent(BikeFlashStateMachineEvent event) {
@@ -826,19 +826,19 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Override
    public void onUpdateStatusChangedAction() {
-      Bes3BikeUpdateProgress var10000 = this.getParticipantData().getUpdateStatus();
-      if (var10000 != null) {
-         Bes3BikeUpdateProgress status = var10000;
+      Bes3BikeUpdateProgress updateStatusValue = this.getParticipantData().getUpdateStatus();
+      if (updateStatusValue != null) {
+         Bes3BikeUpdateProgress status = updateStatusValue;
          if (this.selectedInstallationMethod == InstallationMethod.SHORTEN) {
             this.dispatchEvent(BikeFlashStateMachineEvent.SHORTENED_FLASHING_ACTIVE);
          } else {
-            double var6;
+            double progressRatio;
             switch (BikeFlashServiceImpl.WhenMappings.$EnumSwitchMapping$0[status.getOverallState().ordinal()]) {
                case 1:
-                  var6 = 1.0;
+                  progressRatio = 1.0;
                   break;
                case 2:
-                  var6 = 0.95 * status.getOverallProgress();
+                  progressRatio = 0.95 * status.getOverallProgress();
                   break;
                default:
                   LOGGER.error("Running update interrupted by BRC telling us no update is running: {}", status);
@@ -846,14 +846,14 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                   return;
             }
 
-            double percentProgress = var6;
-            double var7 = BikeFlashStateMachineState.UPDATE_COMPLETE_SYSTEM_WILL_SHUTDOWN.getAbsoluteProgress();
-            Double var10001 = BikeFlashStateMachineState.COMPONENT_UPDATE_ONLINE.getAbsoluteProgress();
-            Intrinsics.checkNotNullExpressionValue(var10001, "COMPONENT_UPDATE_ONLINE.absoluteProgress");
-            double var8 = (var7 - var10001.doubleValue()) * percentProgress;
-            var10001 = BikeFlashStateMachineState.COMPONENT_UPDATE_ONLINE.getAbsoluteProgress();
-            Intrinsics.checkNotNullExpressionValue(var10001, "COMPONENT_UPDATE_ONLINE.absoluteProgress");
-            double partialProgress = var8 + var10001.doubleValue();
+            double percentProgress = progressRatio;
+            double updateCompleteProgress = BikeFlashStateMachineState.UPDATE_COMPLETE_SYSTEM_WILL_SHUTDOWN.getAbsoluteProgress();
+            Double componentOnlineProgress = BikeFlashStateMachineState.COMPONENT_UPDATE_ONLINE.getAbsoluteProgress();
+            Intrinsics.checkNotNullExpressionValue(componentOnlineProgress, "COMPONENT_UPDATE_ONLINE.absoluteProgress");
+            double scaledProgress = (updateCompleteProgress - componentOnlineProgress.doubleValue()) * percentProgress;
+            componentOnlineProgress = BikeFlashStateMachineState.COMPONENT_UPDATE_ONLINE.getAbsoluteProgress();
+            Intrinsics.checkNotNullExpressionValue(componentOnlineProgress, "COMPONENT_UPDATE_ONLINE.absoluteProgress");
+            double partialProgress = scaledProgress + componentOnlineProgress.doubleValue();
             this.setProgress(partialProgress);
             BikeFlashServiceImpl.Companion.access$logUpdateStatus(Companion, status);
             if (status.getOverallState() == Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY) {
@@ -878,10 +878,10 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Override
    public void setCompletedAction() {
-      Bes3BikeUpdate var10000 = this._currentUpdate.getValue();
-      SubscribableProgress var1 = var10000 != null ? var10000.getProgress() : null;
-      if (var1 != null) {
-         var1.setCompleted(true);
+      Bes3BikeUpdate currentUpdate = this._currentUpdate.getValue();
+      SubscribableProgress progress = currentUpdate != null ? currentUpdate.getProgress() : null;
+      if (progress != null) {
+         progress.setCompleted(true);
       }
    }
 
@@ -892,29 +892,29 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Resource p0 = (Resource)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(p0.getId());
+         Collection destination = destination$iv$iv;
+         destination.add(p0.getId());
       }
 
       List manifestContent = (List)destination$iv$iv;
       LOGGER.info("Create manifest with content: '{}'", ManifestUtils.createManifest(manifestContent).getInstallationFilesList());
-      Either var10000 = ManifestUtils.writeInstallationManifestToBytes(manifestContent).andThen(lp$0 -> BikeFlashServiceImpl.createManifest$lambda$26(this, (com.bosch.ebike.diagnostic.common.common.file.Resource.Direct)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "writeInstallationManifes\u2026rResource(manifest)\n    }");
-      return var10000;
+      Either manifestResult = ManifestUtils.writeInstallationManifestToBytes(manifestContent).andThen(lp$0 -> BikeFlashServiceImpl.createManifest$lambda$26(this, (com.bosch.ebike.diagnostic.common.common.file.Resource.Direct)lp$0));
+      Intrinsics.checkNotNullExpressionValue(manifestResult, "writeInstallationManifes\u2026rResource(manifest)\n    }");
+      return manifestResult;
    }
 
    @Override
    public void triggerCreateCcfsAction() {
-      BikeFlashData var10000 = this.getParticipantData().getBikeFlashData();
-      Intrinsics.checkNotNull(var10000);
-      BikeFlashUploadArgs tempData = var10000.getOriginalArgs();
+      BikeFlashData bikeFlashData = this.getParticipantData().getBikeFlashData();
+      Intrinsics.checkNotNull(bikeFlashData);
+      BikeFlashUploadArgs tempData = bikeFlashData.getOriginalArgs();
       if (tempData instanceof BikeFlashUploadArgs.Configuration) {
          Set componentsToConfigure = ((BikeFlashUploadArgs.Configuration)tempData).component2();
          CompleteConfiguration configuration = ((BikeFlashUploadArgs.Configuration)tempData).component3();
-         Either var10001 = this.createConfigurationContainers(new HashSet<>(componentsToConfigure), configuration)
+         Either ccfsResult = this.createConfigurationContainers(new HashSet<>(componentsToConfigure), configuration)
             .observeRight(lp$0 -> BikeFlashServiceImpl.triggerCreateCcfsAction$lambda$27(this, (java.util.Map)lp$0));
-         Intrinsics.checkNotNullExpressionValue(var10001, "createConfigurationConta\u2026List(ccfs.values)\n      }");
-         this.switchState(var10001, "Couldn't create CCFs", BikeFlashStateMachineEvent.CCFS_CREATED);
+         Intrinsics.checkNotNullExpressionValue(ccfsResult, "createConfigurationConta\u2026List(ccfs.values)\n      }");
+         this.switchState(ccfsResult, "Couldn't create CCFs", BikeFlashStateMachineEvent.CCFS_CREATED);
       } else {
          LOGGER.debug("{} is not a Configuration, skipping", tempData.getClass().getSimpleName());
          this.dispatchEvent(BikeFlashStateMachineEvent.CCFS_CREATED);
@@ -936,9 +936,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Override
    public void backupBduConfigAction() {
-      BikeFlashData var10000 = this.getParticipantData().getBikeFlashData();
-      Intrinsics.checkNotNull(var10000);
-      byte[] ccf = var10000.getBackupConfiguration();
+      BikeFlashData bikeFlashData = this.getParticipantData().getBikeFlashData();
+      Intrinsics.checkNotNull(bikeFlashData);
+      byte[] ccf = bikeFlashData.getBackupConfiguration();
       if (ccf != null && ccf.length != 0) {
          KotlinBruecke.BuildersKt_runBlocking$default(null, new BikeFlashServiceImpl.backupBduConfigAction$1(this, ccf, null), 1, null);
       }
@@ -948,61 +948,61 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Nullable
    public final Object partitionAndBackupCcf$eds_domain_bes3(@NotNull byte[] ccf, @NotNull Continuation<? super Unit> $completion) {
-      Object var10000 = this.partitionAndBackupCcf(this.brc.getAvailableConfigurationBackupSlots().getValue().intValue(), ccf, 0, 0, (Continuation) $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.partitionAndBackupCcf(this.brc.getAvailableConfigurationBackupSlots().getValue().intValue(), ccf, 0, 0, (Continuation) $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object partitionAndBackupCcf(int maxSlots, byte[] ccf, int offset, int slotCounter, Continuation<? super Either<ErrorResult, Unit>> var5) {
+   private final Object partitionAndBackupCcf(int maxSlots, byte[] ccf, int offset, int slotCounter, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       BikeFlashServiceImpl.partitionAndBackupCcf$2 $continuation;
       label68: {
-         if (var5 instanceof BikeFlashServiceImpl.partitionAndBackupCcf$2) {
-            $continuation = (BikeFlashServiceImpl.partitionAndBackupCcf$2)var5;
+         if ($completion instanceof BikeFlashServiceImpl.partitionAndBackupCcf$2) {
+            $continuation = (BikeFlashServiceImpl.partitionAndBackupCcf$2)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label68;
             }
          }
 
-         $continuation = new BikeFlashServiceImpl.partitionAndBackupCcf$2(this, var5);
+         $continuation = new BikeFlashServiceImpl.partitionAndBackupCcf$2(this, $completion);
       }
 
-      Either var41;
+      Either result;
       // REKONSTRUIERT aus Bytecode: das Ergebnis eines Suspend-Aufrufs wird erst NACH dem Vergleich
       // mit COROUTINE_SUSPENDED auf Either gecastet. Original:
       // invokestatic/invokespecial ...; dup; aload 25; if_acmpne <offset>; aload 25; areturn;
       // <offset>: checkcast Either (248/387/613). Ein Cast vor dem Vergleich wuerde beim echten
       // Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
-      Object var10005;
-      Object var10006;
-      Object var10007;
+      Object storeResult;
+      Object recursiveResult;
+      Object storeSlotResult;
       label85: {
          label75: {
             Collection destination$iv$iv;
-            Iterator var18;
-            Object var25;
+            Iterator iterator;
+            Object suspended;
             label72: {
                Object $result = $continuation.result;
-               var25 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     Pair var6 = this.getSlice(ccf, offset, slotCounter);
-                     int slot = ((Number)var6.component1()).intValue();
-                     byte[] bytes = (byte[])var6.component2();
-                     Bes3BrcAdapter var36 = this.brc;
+                     Pair slice = this.getSlice(ccf, offset, slotCounter);
+                     int slot = ((Number)slice.component1()).intValue();
+                     byte[] bytes = (byte[])slice.component2();
+                     Bes3BrcAdapter brc = this.brc;
                      $continuation.L$0 = this;
                      $continuation.L$1 = ccf;
                      $continuation.I$0 = maxSlots;
                      $continuation.I$1 = offset;
                      $continuation.I$2 = slotCounter;
                      $continuation.label = 1;
-                     var10005 = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var36, slot, bytes, false, $continuation, 4, null);
-                     if (var10005 == var25) {
-                        return var25;
+                     storeResult = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(brc, slot, bytes, false, $continuation, 4, null);
+                     if (storeResult == suspended) {
+                        return suspended;
                      }
 
-                     var41 = (Either)var10005;
+                     result = (Either)storeResult;
                      break;
                   case 1:
                      slotCounter = $continuation.I$2;
@@ -1011,21 +1011,21 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                      ccf = (byte[])$continuation.L$1;
 
                      ResultKt.throwOnFailure($result);
-                     var41 = (Either)$result;
+                     result = (Either)$result;
                      break;
                   case 2: {
                      ResultKt.throwOnFailure($result);
-                     var41 = (Either)$result;
+                     result = (Either)$result;
                      break label75;
                   }
                   case 3: {
                      int slotx = $continuation.I$0;
-                     Collection var21 = (Collection)$continuation.L$3;
-                     var18 = (Iterator)$continuation.L$2;
+                     Collection destination = (Collection)$continuation.L$3;
+                     iterator = (Iterator)$continuation.L$2;
                      destination$iv$iv = (Collection)$continuation.L$1;
 
                      ResultKt.throwOnFailure($result);
-                     var21.add(((Either)$result).observeRight(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$32$lambda$31$lambda$30(slotx, (Boolean)lp$0)).discard());
+                     destination.add(((Either)$result).observeRight(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$32$lambda$31$lambda$30(slotx, (Boolean)lp$0)).discard());
                      break label72;
                   }
                   default:
@@ -1036,90 +1036,90 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                // effectively final. Der Bytecode faengt genau den Wert des Local-Slots 4
                // ein (iload 4) - die finale Kopie traegt denselben Wert.
                final int slotCounterFinal = slotCounter;
-               var41 = var41.guard(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$28((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$29(slotCounterFinal, (Boolean)lp$0)).discard();
-               Intrinsics.checkNotNullExpressionValue(var41, "brc\n      .storeConfigur\u2026ted!\") }\n      .discard()");
-               Either $this$andThenKt$iv = var41;
+               result = result.guard(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$28((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$29(slotCounterFinal, (Boolean)lp$0)).discard();
+               Intrinsics.checkNotNullExpressionValue(result, "brc\n      .storeConfigur\u2026ted!\") }\n      .discard()");
+               Either $this$andThenKt$iv = result;
                if ($this$andThenKt$iv.isLeft()) {
-                  var41 = $this$andThenKt$iv.coerceLeft();
-                  Intrinsics.checkNotNullExpressionValue(var41, "{\n    this.coerceLeft()\n  }");
-                  return var41;
+                  result = $this$andThenKt$iv.coerceLeft();
+                  Intrinsics.checkNotNullExpressionValue(result, "{\n    this.coerceLeft()\n  }");
+                  return result;
                }
 
-               Unit var38 = (Unit)$this$andThenKt$iv.getRight();
+               Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
                int nextSlot = slotCounter + 1;
                if (ccf.length - offset > 238) {
-                  int var10003 = offset + 238;
+                  int nextOffset = offset + 238;
                   $continuation.L$0 = null;
                   $continuation.L$1 = null;
                   $continuation.label = 2;
-                  var10006 = this.partitionAndBackupCcf(maxSlots, ccf, var10003, nextSlot, $continuation);
-                  if (var10006 == var25) {
-                     return var25;
+                  recursiveResult = this.partitionAndBackupCcf(maxSlots, ccf, nextOffset, nextSlot, $continuation);
+                  if (recursiveResult == suspended) {
+                     return suspended;
                   }
 
-                  var41 = (Either)var10006;
+                  result = (Either)recursiveResult;
                   break label75;
                }
 
                if (nextSlot >= maxSlots) {
-                  var41 = Either.right(Unit.INSTANCE);
+                  result = Either.right(Unit.INSTANCE);
                   break label85;
                }
 
                Iterable $this$map$iv = RangesKt.until((int)nextSlot, (int)maxSlots);
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               var18 = $this$mapTo$iv$iv.iterator();
+               iterator = $this$mapTo$iv$iv.iterator();
             }
 
-            while (var18.hasNext()) {
-               Object item$iv$iv = ((IntIterator)var18).nextInt();
-               Object var32 = item$iv$iv;
-               Collection var33 = destination$iv$iv;
-               Bes3BrcAdapter var39 = this.brc;
-               byte[] var10002 = new byte[0];
+            while (iterator.hasNext()) {
+               Object item$iv$iv = ((IntIterator)iterator).nextInt();
+               Object slotValue = item$iv$iv;
+               Collection slotResults = destination$iv$iv;
+               Bes3BrcAdapter brc = this.brc;
+               byte[] emptyBackup = new byte[0];
                $continuation.L$0 = this;
                $continuation.L$1 = destination$iv$iv;
-               $continuation.L$2 = var18;
-               $continuation.L$3 = var33;
-               $continuation.I$0 = (int)var32;
+               $continuation.L$2 = iterator;
+               $continuation.L$3 = slotResults;
+               $continuation.I$0 = (int)slotValue;
                $continuation.label = 3;
-               var10007 = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(var39, (int)var32, var10002, false, $continuation, 4, null);
-               if (var10007 == var25) {
-                  return var25;
+               storeSlotResult = Bes3BrcAdapter.DefaultImpls.storeConfigurationBackupRecord$default(brc, (int)slotValue, emptyBackup, false, $continuation, 4, null);
+               if (storeSlotResult == suspended) {
+                  return suspended;
                }
 
-               var41 = (Either)var10007;
-               var33.add(var41.observeRight(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$32$lambda$31$lambda$30((int) var32, (Boolean)lp$0)).discard());
+               result = (Either)storeSlotResult;
+               slotResults.add(result.observeRight(lp$0 -> BikeFlashServiceImpl.partitionAndBackupCcf$lambda$32$lambda$31$lambda$30((int) slotValue, (Boolean)lp$0)).discard());
             }
 
-            var41 = KEitherUtilsKt.flattenAsList((Iterable & List)destination$iv$iv).discard();
+            result = KEitherUtilsKt.flattenAsList((Iterable & List)destination$iv$iv).discard();
             break label85;
          }
 
-         Either var42 = var41;
-         Intrinsics.checkNotNullExpressionValue(var41, "if (ccf.size - offset > \u2026her.right(Unit)\n        }");
-         return var42;
+         Either finalResult = result;
+         Intrinsics.checkNotNullExpressionValue(result, "if (ccf.size - offset > \u2026her.right(Unit)\n        }");
+         return finalResult;
       }
 
-      Intrinsics.checkNotNullExpressionValue(var41, "if (ccf.size - offset > \u2026her.right(Unit)\n        }");
-      return var41;
+      Intrinsics.checkNotNullExpressionValue(result, "if (ccf.size - offset > \u2026her.right(Unit)\n        }");
+      return result;
    }
 
    private final Pair<Integer, byte[]> getSlice(byte[] ccf, int offset, int slot) {
       int remaining = ccf.length - offset;
       int bufSize = RangesKt.coerceAtMost(remaining, 238);
-      byte[] var7 = ccf;
-      int var8 = offset + bufSize;
-      byte[] bytes = ArraysKt.copyOfRange((byte[])var7, offset, var8);
+      byte[] source = ccf;
+      int endOffset = offset + bufSize;
+      byte[] bytes = ArraysKt.copyOfRange((byte[])source, offset, endOffset);
       return TuplesKt.to(slot, bytes);
    }
 
    @Override
    public void optionallyDeleteIssuesAction() {
-      BikeFlashData var10000 = this.getParticipantData().getBikeFlashData();
-      Intrinsics.checkNotNull(var10000);
-      if (var10000.getFlags().getDeleteIssuesBeforeFlash()) {
+      BikeFlashData bikeFlashData = this.getParticipantData().getBikeFlashData();
+      Intrinsics.checkNotNull(bikeFlashData);
+      if (bikeFlashData.getFlags().getDeleteIssuesBeforeFlash()) {
          Either $this$handleKt$iv = this.bike.getMessageBusComponentsConnectedInApplication();
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
@@ -1134,8 +1134,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                Bes3Component it = (Bes3Component)item$iv$iv;
-               Collection var14 = destination$iv$iv;
-               var14.add($this$map$iv.getAdapter(it));
+               Collection adaptersDestination = destination$iv$iv;
+               adaptersDestination.add($this$map$iv.getAdapter(it));
             }
 
             List adapters = (List)destination$iv$iv;
@@ -1144,11 +1144,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
-               Bes3ComponentAdapter var27 = (Bes3ComponentAdapter)item$iv$iv;
-               Collection var28 = destination$iv$iv;
-               var28.add(
+               Bes3ComponentAdapter adapter = (Bes3ComponentAdapter)item$iv$iv;
+               Collection futuresDestination = destination$iv$iv;
+               futuresDestination.add(
                   KotlinBruecke.BuildersKt_async$default(
-                     this.getScope(), null, null, new BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1(var27, this, null), 3, null
+                     this.getScope(), null, null, new BikeFlashServiceImpl.optionallyDeleteIssuesAction$2$futures$1$1(adapter, this, null), 3, null
                   )
                );
             }
@@ -1181,52 +1181,52 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       p.subscribeAndReadProgress(lp$0 -> BikeFlashServiceImpl.subscribeToProgress$lambda$39(this, lowProgress, highProgress, lp$0));
    }
 
-   private final Object uploadManifest(Resource manifest, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object uploadManifest(Resource manifest, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       BikeFlashServiceImpl.uploadManifest$1 $continuation;
       label20: {
-         if (var2 instanceof BikeFlashServiceImpl.uploadManifest$1) {
-            $continuation = (BikeFlashServiceImpl.uploadManifest$1)var2;
+         if ($completion instanceof BikeFlashServiceImpl.uploadManifest$1) {
+            $continuation = (BikeFlashServiceImpl.uploadManifest$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new BikeFlashServiceImpl.uploadManifest$1(this, var2);
+         $continuation = new BikeFlashServiceImpl.uploadManifest$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object downloadResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes3BrcAdapter var6 = this.brc;
+            Bes3BrcAdapter brc = this.brc;
             $continuation.label = 1;
-            var10000 = Bes3BrcAdapter.DefaultImpls.downloadSoftwareUpdateManifest$default(var6, manifest, false, $continuation, 2, null);
-            if (var10000 == var5) {
-               return var5;
+            downloadResult = Bes3BrcAdapter.DefaultImpls.downloadSoftwareUpdateManifest$default(brc, manifest, false, $continuation, 2, null);
+            if (downloadResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            downloadResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var7 = ((Either)var10000)
+      Either result = ((Either)downloadResult)
          .observeLeft(EitherUtils.log(LOGGER, "error sending manifest upload command"))
          .guard(lp$0 -> BikeFlashServiceImpl.uploadManifest$lambda$40((com.bosch.ebike.diagnostic.service.bes3.bike.data.DownloadRequestReturn)lp$0), lp$0 -> BikeFlashServiceImpl.uploadManifest$lambda$41((com.bosch.ebike.diagnostic.service.bes3.bike.data.DownloadRequestReturn)lp$0))
          .discard();
-      Intrinsics.checkNotNullExpressionValue(var7, "brc\n      .downloadSoftw\u2026\n      }\n      .discard()");
-      return var7;
+      Intrinsics.checkNotNullExpressionValue(result, "brc\n      .downloadSoftw\u2026\n      }\n      .discard()");
+      return result;
    }
 
    private final void subscribeToUploadStates() {
-      DownloadStatus[] var2 = new DownloadStatus[]{DownloadStatus.DOWNLOADS_PENDING, DownloadStatus.NEVER_DOWNLOADED_OR_CALLED_CANCEL};
-      Set neutralStates = SetsKt.setOf(var2);
+      DownloadStatus[] neutralStatusValues = new DownloadStatus[]{DownloadStatus.DOWNLOADS_PENDING, DownloadStatus.NEVER_DOWNLOADED_OR_CALLED_CANCEL};
+      Set neutralStates = SetsKt.setOf(neutralStatusValues);
       FlowKt.launchIn(
          FlowKt.onEach(this.brc.getSoftwareUpdateDownloadsFinished(), new BikeFlashServiceImpl.subscribeToUploadStates$1(this, neutralStates, null)),
          this.getScope()
@@ -1240,75 +1240,75 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Iterable $this$forEach$iv = fileStatuses;
 
       for (Object element$iv : $this$forEach$iv) {
-         Pair var13 = (Pair)element$iv;
-         String resourceId = (String)var13.component1();
-         Flow it = (Flow)var13.component2();
+         Pair fileStatus = (Pair)element$iv;
+         String resourceId = (String)fileStatus.component1();
+         Flow it = (Flow)fileStatus.component2();
          KotlinBruecke.BuildersKt_launch$default(
             this.getScope(), job, null, new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1(it, resourceId, this, progressPerFile, null), 2, null
          );
       }
    }
 
-   private final Object uploadFirmwares(Resource manifest, Set<? extends Resource> resourcesInManifestForProgressReporting, Continuation<? super Unit> var3) {
+   private final Object uploadFirmwares(Resource manifest, Set<? extends Resource> resourcesInManifestForProgressReporting, Continuation<? super Unit> $completion) {
       BikeFlashServiceImpl.uploadFirmwares$1 $continuation;
       label24: {
-         if (var3 instanceof BikeFlashServiceImpl.uploadFirmwares$1) {
-            $continuation = (BikeFlashServiceImpl.uploadFirmwares$1)var3;
+         if ($completion instanceof BikeFlashServiceImpl.uploadFirmwares$1) {
+            $continuation = (BikeFlashServiceImpl.uploadFirmwares$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label24;
             }
          }
 
-         $continuation = new BikeFlashServiceImpl.uploadFirmwares$1(this, var3);
+         $continuation = new BikeFlashServiceImpl.uploadFirmwares$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       double progressUploadStarted;
-      Object var10000;
+      Object manifestResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             Either mbFileStates = resourcesInManifestForProgressReporting.stream()
                .map(lp$0 -> (Supplier<Either<Object, Object>>) BikeFlashServiceImpl.uploadFirmwares$lambda$45(this, lp$0))
                .collect(EitherUtils.listCollect());
-            Job var15 = this.getParticipantData().getUploadListener();
-            if (var15 == null) {
+            Job uploadListenerValue = this.getParticipantData().getUploadListener();
+            if (uploadListenerValue == null) {
                CompletableJob highProgress = KotlinBruecke.JobKt_Job$default(null, 1, null);
                CompletableJob it = highProgress;
                this.getParticipantData().setUploadListener(it);
-               var15 = highProgress;
+               uploadListenerValue = highProgress;
             }
 
-            Job uploadListener = var15;
+            Job uploadListener = uploadListenerValue;
             Double lowProgress = BikeFlashStateMachineState.FIRMWARE_UPLOAD_STARTED.getAbsoluteProgress();
             Double highProgress = BikeFlashStateMachineState.AFTER_PARALLEL_UPLOAD_AND_SIGNING_JOIN_STATE.getAbsoluteProgress();
-            BikeFlashServiceImpl.Companion var16 = Companion;
+            BikeFlashServiceImpl.Companion companion = Companion;
             Intrinsics.checkNotNullExpressionValue(lowProgress, "lowProgress");
-            double var10001 = lowProgress;
+            double lowProgressValue = lowProgress;
             Intrinsics.checkNotNullExpressionValue(highProgress, "highProgress");
-            progressUploadStarted = var16.interpolate(var10001, highProgress, 0.1);
+            progressUploadStarted = companion.interpolate(lowProgressValue, highProgress, 0.1);
             mbFileStates.handle(EitherUtils.log(LOGGER, "Couldn't get lbtp statuses!", Level.WARN), lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$47(this, uploadListener, progressUploadStarted, highProgress, (java.util.List)lp$0));
             $continuation.L$0 = this;
             $continuation.D$0 = progressUploadStarted;
             $continuation.label = 1;
-            var10000 = this.uploadManifest(manifest, $continuation);
-            if (var10000 == var12) {
-               return var12;
+            manifestResult = this.uploadManifest(manifest, $continuation);
+            if (manifestResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             progressUploadStarted = $continuation.D$0;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            manifestResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      ((Either)var10000).handle(lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$48(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$49(this, progressUploadStarted, (kotlin.Unit)lp$0));
+      ((Either)manifestResult).handle(lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$48(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$49(this, progressUploadStarted, (kotlin.Unit)lp$0));
       return Unit.INSTANCE;
    }
 
@@ -1332,9 +1332,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          .filter(lp$0 -> BikeFlashServiceImpl.createConfigurationContainers$lambda$50(componentsWithCcfs, (com.bosch.ebike.diagnostic.service.bes3.bike.data.Bes3Component)lp$0))
          .map(lp$0 -> BikeFlashServiceImpl.createConfigurationContainers$lambda$52(this, config, (com.bosch.ebike.diagnostic.service.bes3.bike.data.Bes3Component)lp$0))
          .collect(EitherUtils.streamCollectDirect());
-      Either var10000 = result.mapRight(lp$0 -> BikeFlashServiceImpl.createConfigurationContainers$lambda$53((java.util.stream.Stream)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.mapRight {\n      it.toList().toMap()\n    }");
-      return var10000;
+      Either ccfMapResult = result.mapRight(lp$0 -> BikeFlashServiceImpl.createConfigurationContainers$lambda$53((java.util.stream.Stream)lp$0));
+      Intrinsics.checkNotNullExpressionValue(ccfMapResult, "result.mapRight {\n      it.toList().toMap()\n    }");
+      return ccfMapResult;
    }
 
    @Override
@@ -1344,42 +1344,42 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       );
    }
 
-   private final Object uploadConfigurationContainer(Resource configurationContainerResource, Continuation<? super SubscribableProgress> var2) {
+   private final Object uploadConfigurationContainer(Resource configurationContainerResource, Continuation<? super SubscribableProgress> $completion) {
       BikeFlashServiceImpl.uploadConfigurationContainer$1 $continuation;
       label37: {
-         if (var2 instanceof BikeFlashServiceImpl.uploadConfigurationContainer$1) {
-            $continuation = (BikeFlashServiceImpl.uploadConfigurationContainer$1)var2;
+         if ($completion instanceof BikeFlashServiceImpl.uploadConfigurationContainer$1) {
+            $continuation = (BikeFlashServiceImpl.uploadConfigurationContainer$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new BikeFlashServiceImpl.uploadConfigurationContainer$1(this, var2);
+         $continuation = new BikeFlashServiceImpl.uploadConfigurationContainer$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       SubscribableProgress progress;
-      Object var10000;
+      Object downloadResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             progress = new SubscribableProgress();
-            Bes3BrcAdapter var16 = this.brc;
+            Bes3BrcAdapter brc = this.brc;
             $continuation.L$0 = this;
             $continuation.L$1 = progress;
             $continuation.label = 1;
-            var10000 = Bes3BrcAdapter.DefaultImpls.downloadConfigurationContainer$default(var16, configurationContainerResource, false, $continuation, 2, null);
-            if (var10000 == var11) {
-               return var11;
+            downloadResult = Bes3BrcAdapter.DefaultImpls.downloadConfigurationContainer$default(brc, configurationContainerResource, false, $continuation, 2, null);
+            if (downloadResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             progress = (SubscribableProgress)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            downloadResult = $result;
             break;
          case 2:
             progress = (SubscribableProgress)$continuation.L$0;
@@ -1389,7 +1389,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = (Either)var10000;
+      Either result = (Either)downloadResult;
       Either $this$handleKt$iv = result;
       if ($this$handleKt$iv.isLeft()) {
          ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
@@ -1400,31 +1400,31 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          $continuation.L$0 = progress;
          $continuation.L$1 = null;
          $continuation.label = 2;
-         if (this.onDownloadConfigurationContainerComplete(progress, it, $continuation) == var11) {
-            return var11;
+         if (this.onDownloadConfigurationContainerComplete(progress, it, $continuation) == suspended) {
+            return suspended;
          }
       }
 
       return progress;
    }
 
-   private final Object onDownloadConfigurationContainerComplete(SubscribableProgress progress, DownloadRequestReturn success, Continuation<? super Unit> var3) {
+   private final Object onDownloadConfigurationContainerComplete(SubscribableProgress progress, DownloadRequestReturn success, Continuation<? super Unit> $completion) {
       BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1 $continuation;
       label24: {
-         if (var3 instanceof BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1) {
-            $continuation = (BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1)var3;
+         if ($completion instanceof BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1) {
+            $continuation = (BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label24;
             }
          }
 
-         $continuation = new BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1(this, var3);
+         $continuation = new BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object updateResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -1436,20 +1436,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
             LOGGER.info("in transfer of bikeProduction");
             progress.setProgress(0.5);
-            BikeState var7 = this.brc.getConfigurationContainerDownloadsFinished();
+            BikeState downloadsFinishedState = this.brc.getConfigurationContainerDownloadsFinished();
             $continuation.L$0 = this;
             $continuation.L$1 = progress;
             $continuation.label = 1;
-            var10000 = BikeState.DefaultImpls.forceUpdate$default(var7, false, $continuation, 1, null);
-            if (var10000 == var6) {
-               return var6;
+            updateResult = BikeState.DefaultImpls.forceUpdate$default(downloadsFinishedState, false, $continuation, 1, null);
+            if (updateResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             progress = (SubscribableProgress)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            updateResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1459,7 +1459,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       // final. Der Bytecode faengt genau den Wert des Local-Slots 1 ein (aload_1) - die
       // finale Kopie traegt denselben Wert.
       final SubscribableProgress progressFinal = progress;
-      ((Either)var10000)
+      ((Either)updateResult)
          .handle(
             lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$56(progressFinal, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$lambda$57(this, progressFinal, (com.bosch.ebike.diagnostic.service.bes3.bike.data.DownloadStatus)lp$0)
          );
@@ -1471,24 +1471,24 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    }
 
    private final BikeFlashStateMachineEvent onUpdateFirmwareCommandComplete(InstallSoftwareUpdateReturn successState) {
-      BikeFlashStateMachineEvent var10000;
+      BikeFlashStateMachineEvent event;
       if (successState == InstallSoftwareUpdateReturn.NO_CONTAINER_AVAILABLE) {
          LOGGER.info("Installing firmware skipped: firmware already up to date: {}", successState);
-         var10000 = BikeFlashStateMachineEvent.ALL_FIRMWARE_UP_TO_DATE;
+         event = BikeFlashStateMachineEvent.ALL_FIRMWARE_UP_TO_DATE;
       } else if (successState != InstallSoftwareUpdateReturn.INSTALLATION_STARTED) {
          LOGGER.error("UpdateFirmwareCommand failed with: {}", successState);
-         var10000 = BikeFlashStateMachineEvent.ERROR;
+         event = BikeFlashStateMachineEvent.ERROR;
       } else {
          LOGGER.info("Installing firmware command complete: {}", successState);
          if (this.selectedInstallationMethod == InstallationMethod.SHORTEN) {
             LOGGER.info("Shorted flashing is active");
-            var10000 = BikeFlashStateMachineEvent.SHORTENED_FLASHING_ACTIVE;
+            event = BikeFlashStateMachineEvent.SHORTENED_FLASHING_ACTIVE;
          } else {
-            var10000 = BikeFlashStateMachineEvent.STARTED_APPLYING_FIRMWARES;
+            event = BikeFlashStateMachineEvent.STARTED_APPLYING_FIRMWARES;
          }
       }
 
-      return var10000;
+      return event;
    }
 
    @Override
@@ -1505,8 +1505,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    @Override
    public void onErrorAction() {
-      Bes3BikeUpdate var10000 = this._currentUpdate.getValue();
-      SubscribableProgress p = var10000 != null ? var10000.getProgress() : null;
+      Bes3BikeUpdate currentUpdate = this._currentUpdate.getValue();
+      SubscribableProgress p = currentUpdate != null ? currentUpdate.getProgress() : null;
       if (p != null) {
          if (this.getParticipantData().getLastError() != null) {
             p.setAbortedReason(this.getParticipantData().getLastError());
@@ -1515,17 +1515,17 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          }
       }
 
-      Job var2 = this.getParticipantData().getUploadListener();
-      if (var2 != null) {
-         KotlinBruecke.Job_DefaultImpls_cancel$default(var2, null, 1, null);
+      Job uploadListener = this.getParticipantData().getUploadListener();
+      if (uploadListener != null) {
+         KotlinBruecke.Job_DefaultImpls_cancel$default(uploadListener, null, 1, null);
       }
    }
 
    @Override
    public void resetStateAction() {
-      Resource var10000 = this.getParticipantData().getManifest();
-      if (var10000 != null) {
-         Resource it = var10000;
+      Resource manifest = this.getParticipantData().getManifest();
+      if (manifest != null) {
+         Resource it = manifest;
          this.resourceRegistryService.unregisterResource(it);
       }
 
@@ -1538,9 +1538,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          prevValue$iv = $this$update$iv.getValue();
          nextValue$iv = (Bes3BikeUpdate)prevValue$iv;
          if (nextValue$iv != null) {
-            SubscribableProgress var9 = ((Bes3BikeUpdate)nextValue$iv).getProgress();
-            if (var9 != null) {
-               var9.cancel();
+            SubscribableProgress progress = ((Bes3BikeUpdate)nextValue$iv).getProgress();
+            if (progress != null) {
+               progress.cancel();
             }
          }
 
@@ -1558,21 +1558,21 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    }
 
    private final void bumpProgress(double partialProgress) {
-      Bes3BikeUpdate var10000 = this._currentUpdate.getValue();
-      if (var10000 != null) {
-         SubscribableProgress var3 = var10000.getProgress();
-         if (var3 != null) {
-            var3.bumpProgress(partialProgress);
+      Bes3BikeUpdate currentUpdate = this._currentUpdate.getValue();
+      if (currentUpdate != null) {
+         SubscribableProgress progress = currentUpdate.getProgress();
+         if (progress != null) {
+            progress.bumpProgress(partialProgress);
          }
       }
    }
 
    private final Double getProgress() {
-      Bes3BikeUpdate var10000 = this._currentUpdate.getValue();
-      if (var10000 != null) {
-         SubscribableProgress var1 = var10000.getProgress();
-         if (var1 != null) {
-            return var1.getProgress();
+      Bes3BikeUpdate currentUpdate = this._currentUpdate.getValue();
+      if (currentUpdate != null) {
+         SubscribableProgress progress = currentUpdate.getProgress();
+         if (progress != null) {
+            return progress.getProgress();
          }
       }
 
@@ -1580,8 +1580,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    }
 
    private final void setProgress(Double progress) {
-      Bes3BikeUpdate var10000 = this._currentUpdate.getValue();
-      SubscribableProgress p = var10000 != null ? var10000.getProgress() : null;
+      Bes3BikeUpdate currentUpdate = this._currentUpdate.getValue();
+      SubscribableProgress p = currentUpdate != null ? currentUpdate.getProgress() : null;
       if (progress != null && p != null) {
          p.setProgress(progress);
          LOGGER.info("Bike flash progress: {}", progress);
@@ -1596,9 +1596,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    private final InstallationMethod determineInstallationMethod(TransferDetails details) {
       if (details instanceof OemBikeUpdateTransferDetails) {
-         InstallationMethod var10001 = ((OemBikeUpdateTransferDetails)details).getProductionData().getInstallationMethod();
-         Intrinsics.checkNotNullExpressionValue(var10001, "details.productionData.installationMethod");
-         this.selectedInstallationMethod = var10001;
+         InstallationMethod installationMethodValue = ((OemBikeUpdateTransferDetails)details).getProductionData().getInstallationMethod();
+         Intrinsics.checkNotNullExpressionValue(installationMethodValue, "details.productionData.installationMethod");
+         this.selectedInstallationMethod = installationMethodValue;
       }
 
       return this.selectedInstallationMethod;
@@ -1627,19 +1627,19 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($details, "$details");
       Intrinsics.checkNotNullParameter($directArgs, "$directArgs");
-      Either var4 = this$0.createProgress($details);
-      Either $this$uploadAndApplyResources_u24lambda_u2d6_u24lambda_u2d5_u24lambda_u2d4 = var4;
+      Either progressResult = this$0.createProgress($details);
+      Either $this$uploadAndApplyResources_u24lambda_u2d6_u24lambda_u2d5_u24lambda_u2d4 = progressResult;
       if ($this$uploadAndApplyResources_u24lambda_u2d6_u24lambda_u2d5_u24lambda_u2d4.isRight()) {
-         BikeFlashParticipantData var10000 = this$0.getParticipantData();
+         BikeFlashParticipantData participantData = this$0.getParticipantData();
          Intrinsics.checkNotNullExpressionValue(manifest, "manifest");
-         var10000.setBikeFlashData(
+         participantData.setBikeFlashData(
             new BikeFlashData(manifest, $directArgs.getFilesInManifest(), $directArgs.getBrcBackup(), $directArgs.getFlags(), $directArgs)
          );
          this$0.getParticipantData().setConfigurationContainersBeingUploaded(new ArrayList<>($directArgs.getConfigCcfs()));
          this$0.dispatchEvent(BikeFlashStateMachineEvent.START_FLASH_PROCESS);
       }
 
-      return var4;
+      return progressResult;
    }
 
    private static final Either uploadConfigurationContainers$lambda$10$lambda$9(
@@ -1648,30 +1648,30 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       Intrinsics.checkNotNullParameter($configContainers, "$configContainers");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($details, "$details");
-      CompleteConfiguration var10000 = $configContainers.getCompleteConfig();
-      byte[] var13;
-      if (var10000 != null) {
-         CompleteConfiguration it = var10000;
+      CompleteConfiguration completeConfigValue = $configContainers.getCompleteConfig();
+      byte[] backupRaw;
+      if (completeConfigValue != null) {
+         CompleteConfiguration it = completeConfigValue;
          byte[] bduCcf = this$0.createBduBackup($configContainers.getExpectedComponents(), it);
          byte[] basCcf = this$0.createBasBackup($configContainers.getExpectedComponents(), it);
-         byte[][] var11 = new byte[][]{bduCcf, basCcf};
-         var13 = Bytes.concat(var11);
+         byte[][] backupParts = new byte[][]{bduCcf, basCcf};
+         backupRaw = Bytes.concat(backupParts);
       } else {
-         var13 = null;
+         backupRaw = null;
       }
 
-      byte[] backup = var13;
-      Either var5 = this$0.createProgress($details);
-      Either $this$uploadConfigurationContainers_u24lambda_u2d10_u24lambda_u2d9_u24lambda_u2d8 = var5;
+      byte[] backup = backupRaw;
+      Either progressResult = this$0.createProgress($details);
+      Either $this$uploadConfigurationContainers_u24lambda_u2d10_u24lambda_u2d9_u24lambda_u2d8 = progressResult;
       if ($this$uploadConfigurationContainers_u24lambda_u2d10_u24lambda_u2d9_u24lambda_u2d8.isRight()) {
-         BikeFlashParticipantData var14 = this$0.getParticipantData();
+         BikeFlashParticipantData participantData = this$0.getParticipantData();
          Intrinsics.checkNotNullExpressionValue(emptyManifest, "emptyManifest");
-         var14.setBikeFlashData(new BikeFlashData(emptyManifest, SetsKt.emptySet(), backup, $configContainers.getFlags(), $configContainers));
+         participantData.setBikeFlashData(new BikeFlashData(emptyManifest, SetsKt.emptySet(), backup, $configContainers.getFlags(), $configContainers));
          this$0.getParticipantData().setConfigurationContainersBeingUploaded(new ArrayList<>($configContainers.getConfigurationContainers()));
          this$0.dispatchEvent(BikeFlashStateMachineEvent.START_FLASH_PROCESS);
       }
 
-      return var5;
+      return progressResult;
    }
 
    private static final Unit createErrorProgress$lambda$12$lambda$11(BikeFlashServiceImpl this$0, ErrorResult $e, Bes3BikeUpdate it) {
@@ -1739,9 +1739,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($completeConfiguration, "$completeConfiguration");
-      ConfigurationContainerService var10000 = this$0.configurationContainerService;
+      ConfigurationContainerService configurationContainerServiceValue = this$0.configurationContainerService;
       Intrinsics.checkNotNullExpressionValue(identificationData, "identificationData");
-      return var10000.buildConfigurationContainerForBackup(identificationData, $completeConfiguration);
+      return configurationContainerServiceValue.buildConfigurationContainerForBackup(identificationData, $completeConfiguration);
    }
 
    private static final Either createBasBackup$lambda$21(
@@ -1769,9 +1769,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    private static final Either createManifest$lambda$26(BikeFlashServiceImpl this$0, Direct manifest) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       this$0.getParticipantData().setManifest(manifest);
-      ResourceRegistryService var10000 = this$0.resourceRegistryService;
+      ResourceRegistryService resourceRegistryServiceValue = this$0.resourceRegistryService;
       Intrinsics.checkNotNullExpressionValue(manifest, "manifest");
-      return var10000.registerResource(manifest);
+      return resourceRegistryServiceValue.registerResource(manifest);
    }
 
    private static final void triggerCreateCcfsAction$lambda$27(BikeFlashServiceImpl this$0, Map ccfs) {
@@ -1817,15 +1817,15 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    }
 
    private static final boolean uploadManifest$lambda$40(DownloadRequestReturn status) {
-      boolean var10000;
+      boolean accepted;
       if (status == DownloadRequestReturn.NOT_ACCEPTED) {
-         var10000 = false;
+         accepted = false;
       } else {
          LOGGER.info("Manifest uploaded: {}", status);
-         var10000 = true;
+         accepted = true;
       }
 
-      return var10000;
+      return accepted;
    }
 
    private static final ErrorResult uploadManifest$lambda$41(DownloadRequestReturn status) {
@@ -1839,9 +1839,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
 
    private static final Either uploadFirmwares$lambda$45$lambda$44(BikeFlashServiceImpl this$0, Resource $resource) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      LbtpAdapter var10000 = this$0.lbtpAdapter;
+      LbtpAdapter lbtpAdapterValue = this$0.lbtpAdapter;
       Intrinsics.checkNotNullExpressionValue($resource, "resource");
-      return var10000.resourceShouldBePulled($resource).mapRight(lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$45$lambda$44$lambda$43($resource, lp$0));
+      return lbtpAdapterValue.resourceShouldBePulled($resource).mapRight(lp$0 -> BikeFlashServiceImpl.uploadFirmwares$lambda$45$lambda$44$lambda$43($resource, lp$0));
    }
 
    private static final Supplier uploadFirmwares$lambda$45(BikeFlashServiceImpl this$0, Resource resource) {
@@ -1880,24 +1880,24 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($config, "$config");
-      ConfigurationContainerService var10000 = this$0.configurationContainerService;
+      ConfigurationContainerService configurationContainerServiceValue = this$0.configurationContainerService;
       Intrinsics.checkNotNullExpressionValue(identificationData, "identificationData");
-      return var10000.buildConfigurationContainer(identificationData, $config);
+      return configurationContainerServiceValue.buildConfigurationContainer(identificationData, $config);
    }
 
    private static final Either createConfigurationContainers$lambda$52(BikeFlashServiceImpl this$0, CompleteConfiguration $config, Bes3Component component) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($config, "$config");
-      Bes3BaseBikeInformationService var10000 = this$0.bike;
+      Bes3BaseBikeInformationService bikeValue = this$0.bike;
       Intrinsics.checkNotNullExpressionValue(component, "component");
-      Bes3ComponentAdapter adapter = var10000.getAdapter(component);
+      Bes3ComponentAdapter adapter = bikeValue.getAdapter(component);
       return ((Either) Either.right(component)).and(adapter.getIdentificationData().andThen(lp$0 -> BikeFlashServiceImpl.createConfigurationContainers$lambda$52$lambda$51(this$0, $config, (com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.IdentificationData)lp$0)));
    }
 
    private static final Map createConfigurationContainers$lambda$53(Stream it) {
-      List var10000 = it.toList();
-      Intrinsics.checkNotNullExpressionValue(var10000, "it.toList()");
-      return MapsKt.toMap(var10000);
+      List listValue = it.toList();
+      Intrinsics.checkNotNullExpressionValue(listValue, "it.toList()");
+      return MapsKt.toMap(listValue);
    }
 
    private static final void onDownloadConfigurationContainerComplete$lambda$56(SubscribableProgress $progress, ErrorResult e) {
@@ -2080,8 +2080,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          Bes3BikeUpdateComponentProgress bbp2State = status.get(Bes3Component.BatteryTwo.INSTANCE);
          Bes3BikeUpdateComponentProgress basState = status.get(Bes3Component.AntiLockBrakeSystem.INSTANCE);
          Bes3BikeUpdateComponentProgress bcmState = status.get(Bes3Component.ConnectModule.INSTANCE);
-         Logger var10000 = BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl();
-         Object[] var9 = new Object[]{
+         Logger logger = BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl();
+         Object[] logArgs = new Object[]{
             brcState != null ? brcState.getState() : null,
             brcState != null ? brcState.getStep() : null,
             brcState,
@@ -2104,7 +2104,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             bcmState != null ? bcmState.getStep() : null,
             bcmState != null ? bcmState.getErrorMessage() : null
          };
-         var10000.info("BRC: {}: {}, {} | BHU: {}: {}, {} | BDU: {}: {}, {} | BBP: {}: {}, {} | BBP2: {}: {}, {} | BAS: {}: {}, {} | BCM: {}: {}, {}", var9);
+         logger.info("BRC: {}: {}, {} | BHU: {}: {}, {} | BDU: {}: {}, {} | BBP: {}: {}, {} | BBP2: {}: {}, {} | BAS: {}: {}, {} | BCM: {}: {}, {}", logArgs);
       }
 
       public final double interpolate(double low, double high, double fraction) {
@@ -2158,12 +2158,12 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.values().length];
-            var0[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.IBD.ordinal()] = 1;
-            var0[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.OEM.ordinal()] = 2;
-            var0[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.SP.ordinal()] = 3;
-            var0[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.UNKNOWN.ordinal()] = 4;
-            $EnumSwitchMapping$0 = var0;
+            int[] mapping = new int[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.values().length];
+            mapping[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.IBD.ordinal()] = 1;
+            mapping[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.OEM.ordinal()] = 2;
+            mapping[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.SP.ordinal()] = 3;
+            mapping[com.bosch.ebike.diagnostic.domain.systemstate.context.Context.UNKNOWN.ordinal()] = 4;
+            $EnumSwitchMapping$0 = mapping;
          }
       }
    }
@@ -2197,40 +2197,40 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         BikeFlashServiceImpl var2;
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         BikeFlashServiceImpl service;
+         Object commandResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var2 = this.this$0;
-               BikeFlashServiceImpl var4 = this.this$0;
-               BikeFlashData var10001 = this.this$0.getParticipantData().getBikeFlashData();
-               Intrinsics.checkNotNull(var10001);
-               boolean var5 = var10001.getFlags().getForceFlash();
-               Continuation var10002 = this;
-               this.L$0 = var2;
+               service = this.this$0;
+               BikeFlashServiceImpl flashService = this.this$0;
+               BikeFlashData bikeFlashData = this.this$0.getParticipantData().getBikeFlashData();
+               Intrinsics.checkNotNull(bikeFlashData);
+               boolean forceFlash = bikeFlashData.getFlags().getForceFlash();
+               Continuation $completion = this;
+               this.L$0 = service;
                this.label = 1;
-               var10000 = BikeFlashServiceImpl.access$sendUpdateFirmwareCommand(var4, var5, var10002);
-               if (var10000 == var3) {
-                  return var3;
+               commandResult = BikeFlashServiceImpl.access$sendUpdateFirmwareCommand(flashService, forceFlash, $completion);
+               if (commandResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
-               var2 = (BikeFlashServiceImpl)this.L$0;
+               service = (BikeFlashServiceImpl)this.L$0;
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               commandResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Object var6 = ((Either)var10000)
+         Object event = ((Either)commandResult)
             .mapRight(lp$0 -> BikeFlashServiceImpl.applyFirmwaresAction$1.invokeSuspend$lambda$0(this.this$0, (com.bosch.ebike.diagnostic.service.bes3.bike.data.InstallSoftwareUpdateReturn)lp$0))
             .observeLeft(EitherUtils.log(BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl()))
             .orElse(BikeFlashStateMachineEvent.ERROR_SUB1);
-         Intrinsics.checkNotNullExpressionValue(var6, "sendUpdateFirmwareComman\u2026eMachineEvent.ERROR_SUB1)");
-         BikeFlashServiceImpl.access$dispatchEvent(var2, (BikeFlashStateMachineEvent)var6);
+         Intrinsics.checkNotNullExpressionValue(event, "sendUpdateFirmwareComman\u2026eMachineEvent.ERROR_SUB1)");
+         BikeFlashServiceImpl.access$dispatchEvent(service, (BikeFlashStateMachineEvent)event);
          return Unit.INSTANCE;
       }
 
@@ -2281,16 +2281,16 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               BikeFlashServiceImpl var10000 = this.this$0;
-               byte[] var10001 = this.$ccf;
-               Continuation var10002 = this;
+               BikeFlashServiceImpl service = this.this$0;
+               byte[] ccf = this.$ccf;
+               Continuation $completion = this;
                this.label = 1;
-               if (var10000.partitionAndBackupCcf$eds_domain_bes3(var10001, var10002) == var2) {
-                  return var2;
+               if (service.partitionAndBackupCcf$eds_domain_bes3(ccf, $completion) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -2343,8 +2343,8 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var17 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object preconditionsResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -2357,44 +2357,44 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                   return Unit.INSTANCE;
                }
 
-               BikeFlashServiceImpl var19 = this.this$0;
-               Continuation var10001 = this;
+               BikeFlashServiceImpl service = this.this$0;
+               Continuation $completion = this;
                this.label = 1;
-               var10000 = BikeFlashServiceImpl.access$getMissingSoftwareInstallationPreconditions(var19, var10001);
-               if (var10000 == var17) {
-                  return var17;
+               preconditionsResult = BikeFlashServiceImpl.access$getMissingSoftwareInstallationPreconditions(service, $completion);
+               if (preconditionsResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               preconditionsResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either preconditionsOrError = (Either)var10000;
-         var10000 = preconditionsOrError.mapRight(lp$0 -> BikeFlashServiceImpl.checkPreconditionsAction$1.invokeSuspend$lambda$0(this.this$0, (java.util.Set)lp$0)).orElse(Boxing.boxBoolean(false));
-         Intrinsics.checkNotNullExpressionValue(var10000, "preconditionsOrError\n   \u2026\n          .orElse(false)");
-         if ((Boolean)var10000) {
+         Either preconditionsOrError = (Either)preconditionsResult;
+         preconditionsResult = preconditionsOrError.mapRight(lp$0 -> BikeFlashServiceImpl.checkPreconditionsAction$1.invokeSuspend$lambda$0(this.this$0, (java.util.Set)lp$0)).orElse(Boxing.boxBoolean(false));
+         Intrinsics.checkNotNullExpressionValue(preconditionsResult, "preconditionsOrError\n   \u2026\n          .orElse(false)");
+         if ((Boolean)preconditionsResult) {
             Set disconnectedComponents = SetsKt.minus(
                BikeFlashServiceImpl.access$getConnectedComponentsAtStart$p(this.this$0), BikeFlashServiceImpl.access$getConnectedComponentsAtStart(this.this$0)
             );
             if (!disconnectedComponents.isEmpty()) {
-               BikeFlashParticipantData var21 = this.this$0.getParticipantData();
+               BikeFlashParticipantData participantData = this.this$0.getParticipantData();
                Iterable $this$map$iv = disconnectedComponents;
-               BikeFlashParticipantData var14 = var21;
+               BikeFlashParticipantData participantDataValue = participantData;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   Bes3Component p0 = (Bes3Component)item$iv$iv;
-                  Collection var15 = destination$iv$iv;
-                  var15.add(new IbdUpdateComponentIdBes3(p0));
+                  Collection destination = destination$iv$iv;
+                  destination.add(new IbdUpdateComponentIdBes3(p0));
                }
 
-               Set var16 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
-               var14.setLastError(new BikeFlashErrors.ComponentDisconnected(var16));
+               Set disconnectedComponentIds = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+               participantDataValue.setLastError(new BikeFlashErrors.ComponentDisconnected(disconnectedComponentIds));
                BikeFlashServiceImpl.access$dispatchErrorEvent(this.this$0);
             } else {
                BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("Precondition check: fulfilled");
@@ -2464,31 +2464,31 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var10000;
+         Object finalizeResult;
          label28: {
-            Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
-                  long var7;
+                  long waitTimeMs;
                   label24: {
                      ResultKt.throwOnFailure($result);
                      BikeFlashData bikeFlashData = this.this$0.getParticipantData().getBikeFlashData();
                      if (bikeFlashData != null) {
-                        BikeFlashFlags var6 = bikeFlashData.getFlags();
-                        if (var6 != null) {
-                           var7 = var6.getShutdownWaitTimeMs();
+                        BikeFlashFlags flags = bikeFlashData.getFlags();
+                        if (flags != null) {
+                           waitTimeMs = flags.getShutdownWaitTimeMs();
                            break label24;
                         }
                      }
 
-                     var7 = Setting.OemFlashSuccessBikeShutdownWaitMs.getDefaultValue().longValue();
+                     waitTimeMs = Setting.OemFlashSuccessBikeShutdownWaitMs.getDefaultValue().longValue();
                   }
 
-                  long shutdownWaitTimeMs = var7;
-                  Continuation var10001 = this;
+                  long shutdownWaitTimeMs = waitTimeMs;
+                  Continuation delayCompletion = this;
                   this.label = 1;
-                  if (DelayKt.delay(shutdownWaitTimeMs, var10001) == var5) {
-                     return var5;
+                  if (DelayKt.delay(shutdownWaitTimeMs, delayCompletion) == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:
@@ -2496,23 +2496,23 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                   break;
                case 2:
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  finalizeResult = $result;
                   break label28;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Bes3BrcAdapter var8 = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
-            SoftwareUpdateFinalAction var10002 = SoftwareUpdateFinalAction.SHUTDOWN_SYSTEM;
-            Continuation var10004 = this;
+            Bes3BrcAdapter brc = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
+            SoftwareUpdateFinalAction finalAction = SoftwareUpdateFinalAction.SHUTDOWN_SYSTEM;
+            Continuation finalizeCompletion = this;
             this.label = 2;
-            var10000 = Bes3BrcAdapter.DefaultImpls.overwriteSoftwareUpdateFinalizeBehaviour$default(var8, 1, var10002, false, var10004, 4, null);
-            if (var10000 == var5) {
-               return var5;
+            finalizeResult = Bes3BrcAdapter.DefaultImpls.overwriteSoftwareUpdateFinalizeBehaviour$default(brc, 1, finalAction, false, finalizeCompletion, 4, null);
+            if (finalizeResult == suspended) {
+               return suspended;
             }
          }
 
-         ((Either)var10000)
+         ((Either)finalizeResult)
             .guard(
                lp$0 -> BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1.invokeSuspend$lambda$0((Boolean)lp$0),
                lp$0 -> BikeFlashServiceImpl.delayedShutdownAfterSuccessfulUpdateAction$1.invokeSuspend$lambda$1((Boolean)lp$0)
@@ -2594,9 +2594,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeFlashServiceImpl.doInit$1 var3 = new BikeFlashServiceImpl.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeFlashServiceImpl.doInit$1 continuation = new BikeFlashServiceImpl.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -2656,9 +2656,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeFlashServiceImpl.doInit$2 var3 = new BikeFlashServiceImpl.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeFlashServiceImpl.doInit$2 continuation = new BikeFlashServiceImpl.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -2714,9 +2714,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeFlashServiceImpl.doInit$3 var3 = new BikeFlashServiceImpl.doInit$3(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         BikeFlashServiceImpl.doInit$3 continuation = new BikeFlashServiceImpl.doInit$3(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable
@@ -2797,20 +2797,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
             case 0:
                ResultKt.throwOnFailure($result);
                DownloadStatus finished = (DownloadStatus)this.L$0;
-               boolean var10000;
+               boolean keepListening;
                if (finished == DownloadStatus.LAST_DOWNLOAD_SUCCESSFUL) {
                   BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("bikeProduction download finished");
                   this.$progress.setCompleted(true);
-                  var10000 = false;
+                  keepListening = false;
                } else if (finished != null && finished != DownloadStatus.DOWNLOADS_PENDING) {
                   BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("bikeProduction download failed: {}", finished);
                   this.$progress.abort();
-                  var10000 = false;
+                  keepListening = false;
                } else {
-                  var10000 = true;
+                  keepListening = true;
                }
 
-               return Boxing.boxBoolean(var10000);
+               return Boxing.boxBoolean(keepListening);
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -2819,11 +2819,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1 var3 = new BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1(
+         BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1 continuation = new BikeFlashServiceImpl.onDownloadConfigurationContainerComplete$3$1(
             this.$progress, $completion
          );
-         var3.L$0 = value;
-         return var3;
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -2862,13 +2862,13 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object awaitedResults;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.$futures;
-               Continuation var10001 = this;
+               awaitedResults = this.$futures;
+               Continuation $completion = this;
                this.label = 1;
                // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird erst NACH dem
                // Vergleich mit COROUTINE_SUSPENDED gecastet. Original:
@@ -2876,20 +2876,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                // 61: aload 8; 63: areturn; 64: (Resume) aload 1; 68: aload 1;
                // 69: checkcast Iterable - der Cast liegt also NACH dem Vergleich. Ein Cast vor dem
                // Vergleich wuerde beim echten Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
-               var10000 = AwaitKt.awaitAll((Collection)var10000, var10001);
-               if (var10000 == var8) {
-                  return var8;
+               awaitedResults = AwaitKt.awaitAll((Collection)awaitedResults, $completion);
+               if (awaitedResults == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               awaitedResults = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Iterable $this$forEach$iv = (Iterable)var10000;
+         Iterable $this$forEach$iv = (Iterable)awaitedResults;
 
          for (Object element$iv : $this$forEach$iv) {
             Either it = (Either)element$iv;
@@ -2950,31 +2950,31 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object deleteResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.$it;
-               IssueRole var10001 = BikeFlashServiceImpl.Companion.access$toIssueRole(
+               deleteResult = this.$it;
+               IssueRole issueRole = BikeFlashServiceImpl.Companion.access$toIssueRole(
                   BikeFlashServiceImpl.Companion, BikeFlashServiceImpl.access$getSystemStateService$p(this.this$0).getCurrentContext().getValue()
                );
-               Continuation var10002 = this;
+               Continuation $completion = this;
                this.label = 1;
-               var10000 = this.$it.deleteAllIssues(var10001, var10002);
-               if (var10000 == var2) {
-                  return var2;
+               deleteResult = this.$it.deleteAllIssues(issueRole, $completion);
+               if (deleteResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               deleteResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return deleteResult;
       }
 
       @NotNull
@@ -3055,29 +3055,29 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object refreshResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("refreshSoftwareInstallationComponentInformation");
-               Bes3BrcAdapter var3 = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
-               Continuation var10002 = this;
+               Bes3BrcAdapter brc = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
+               Continuation $completion = this;
                this.label = 1;
-               var10000 = Bes3BrcAdapter.DefaultImpls.refreshSoftwareInstallationComponentInformation$default(var3, false, var10002, 1, null);
-               if (var10000 == var2) {
-                  return var2;
+               refreshResult = Bes3BrcAdapter.DefaultImpls.refreshSoftwareInstallationComponentInformation$default(brc, false, $completion, 1, null);
+               if (refreshResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               refreshResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         ((Either)var10000)
+         ((Either)refreshResult)
             .guard(
                lp$0 -> BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1.invokeSuspend$lambda$0((Boolean)lp$0),
                lp$0 -> BikeFlashServiceImpl.refreshSoftwareInstallationComponentInformationAction$1.invokeSuspend$lambda$1((Boolean)lp$0)
@@ -3151,14 +3151,14 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
          String msg;
-         BikeFlashServiceImpl var16;
-         Either var20;
-         Object var10000;
+         BikeFlashServiceImpl service;
+         Either result;
+         Object cancelContainerResult;
          label30: {
-            BikeFlashServiceImpl var9;
+            BikeFlashServiceImpl savedService;
             label33: {
-               Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               Object var14;
+               Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               Object cancelDownloadsResult;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
@@ -3171,68 +3171,68 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                         return Unit.INSTANCE;
                      }
 
-                     var9 = this.this$0;
-                     Bes3BrcAdapter var15 = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
-                     Continuation var10002 = this;
+                     savedService = this.this$0;
+                     Bes3BrcAdapter brc = BikeFlashServiceImpl.access$getBrc$p(this.this$0);
+                     Continuation $completion = this;
                      this.L$0 = msg;
-                     this.L$1 = var9;
+                     this.L$1 = savedService;
                      this.label = 1;
-                     var14 = Bes3BrcAdapter.DefaultImpls.cancelSoftwareUpdateDownloads$default(var15, false, var10002, 1, null);
-                     if (var14 == var10) {
-                        return var10;
+                     cancelDownloadsResult = Bes3BrcAdapter.DefaultImpls.cancelSoftwareUpdateDownloads$default(brc, false, $completion, 1, null);
+                     if (cancelDownloadsResult == suspended) {
+                        return suspended;
                      }
                      break;
                   case 1:
-                     var9 = (BikeFlashServiceImpl)this.L$1;
+                     savedService = (BikeFlashServiceImpl)this.L$1;
                      msg = (String)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var14 = $result;
+                     cancelDownloadsResult = $result;
                      break;
                   case 2:
-                     var9 = (BikeFlashServiceImpl)this.L$1;
+                     savedService = (BikeFlashServiceImpl)this.L$1;
                      msg = (String)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     cancelContainerResult = $result;
                      break label33;
                   default:
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               var16 = var9;
-               var20 = ((Either)var14)
+               service = savedService;
+               result = ((Either)cancelDownloadsResult)
                   .guard(
                      lp$0 -> BikeFlashServiceImpl.resetDownloadsAction$1.invokeSuspend$lambda$0((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.resetDownloadsAction$1.invokeSuspend$lambda$1(msg, (Boolean)lp$0)
                   );
-               Intrinsics.checkNotNullExpressionValue(var20, "brc.cancelSoftwareUpdate\u2026) { BikeFlashError(msg) }");
-               Either $this$andThenKt$iv = var20;
-               BikeFlashServiceImpl var6 = this.this$0;
+               Intrinsics.checkNotNullExpressionValue(result, "brc.cancelSoftwareUpdate\u2026) { BikeFlashError(msg) }");
+               Either $this$andThenKt$iv = result;
+               BikeFlashServiceImpl flashService = this.this$0;
                if ($this$andThenKt$iv.isLeft()) {
-                  var20 = $this$andThenKt$iv.coerceLeft();
-                  Intrinsics.checkNotNullExpressionValue(var20, "{\n    this.coerceLeft()\n  }");
+                  result = $this$andThenKt$iv.coerceLeft();
+                  Intrinsics.checkNotNullExpressionValue(result, "{\n    this.coerceLeft()\n  }");
                   break label30;
                }
 
-               Boolean var19 = (Boolean)$this$andThenKt$iv.getRight();
-               var9 = var9;
-               Bes3BrcAdapter var17 = BikeFlashServiceImpl.access$getBrc$p(var6);
+               Boolean accepted = (Boolean)$this$andThenKt$iv.getRight();
+               savedService = savedService;
+               Bes3BrcAdapter brc2 = BikeFlashServiceImpl.access$getBrc$p(flashService);
                this.L$0 = msg;
-               this.L$1 = var9;
+               this.L$1 = savedService;
                this.label = 2;
-               var10000 = Bes3BrcAdapter.DefaultImpls.cancelConfigurationContainerDownloads$default(var17, false, this, 1, null);
-               if (var10000 == var10) {
-                  return var10;
+               cancelContainerResult = Bes3BrcAdapter.DefaultImpls.cancelConfigurationContainerDownloads$default(brc2, false, this, 1, null);
+               if (cancelContainerResult == suspended) {
+                  return suspended;
                }
             }
 
-            var20 = (Either)var10000;
-            var16 = var9;
+            result = (Either)cancelContainerResult;
+            service = savedService;
          }
 
-         Either var4 = var20.guard(
+         Either finalResult = result.guard(
             lp$0 -> BikeFlashServiceImpl.resetDownloadsAction$1.invokeSuspend$lambda$3((Boolean)lp$0), lp$0 -> BikeFlashServiceImpl.resetDownloadsAction$1.invokeSuspend$lambda$4(msg, (Boolean)lp$0)
          );
-         Intrinsics.checkNotNullExpressionValue(var4, "brc.cancelSoftwareUpdate\u2026) { BikeFlashError(msg) }");
-         BikeFlashServiceImpl.access$switchState(var16, var4, msg, BikeFlashStateMachineEvent.DOWNLOADS_RESET);
+         Intrinsics.checkNotNullExpressionValue(finalResult, "brc.cancelSoftwareUpdate\u2026) { BikeFlashError(msg) }");
+         BikeFlashServiceImpl.access$switchState(service, finalResult, msg, BikeFlashStateMachineEvent.DOWNLOADS_RESET);
          return Unit.INSTANCE;
       }
 
@@ -3300,17 +3300,17 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Flow var10000 = FlowKt.takeWhile(
+               Flow statusFlow = FlowKt.takeWhile(
                   this.$it, new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1(this.$resourceId, this.this$0, this.$progressPerFile, null)
                );
-               Continuation var10001 = this;
+               Continuation $completion = this;
                this.label = 1;
-               if (FlowKt.collect(var10000, var10001) == var2) {
-                  return var2;
+               if (FlowKt.collect(statusFlow, $completion) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -3372,20 +3372,20 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                case 0:
                   ResultKt.throwOnFailure($result);
                   EResourcePullStatus status = (EResourcePullStatus)this.L$0;
-                  boolean var10000;
+                  boolean keepListening;
                   if (status.getErrorneous()) {
                      BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().error("Error uploading file {}: {}", this.$resourceId, status);
                      BikeFlashServiceImpl.access$dispatchErrorEvent(this.this$0);
-                     var10000 = false;
+                     keepListening = false;
                   } else if (status == EResourcePullStatus.SendComplete) {
                      BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("Finished sending file {}", this.$resourceId);
                      BikeFlashServiceImpl.access$bumpProgress(this.this$0, this.$progressPerFile);
-                     var10000 = false;
+                     keepListening = false;
                   } else {
-                     var10000 = true;
+                     keepListening = true;
                   }
 
-                  return Boxing.boxBoolean(var10000);
+                  return Boxing.boxBoolean(keepListening);
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
@@ -3394,11 +3394,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1 var3 = new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1(
+            BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1 continuation = new BikeFlashServiceImpl.setupLbtpStatusSubscriptions$1$1.$1(
                this.$resourceId, this.this$0, this.$progressPerFile, $completion
             );
-            var3.L$0 = value;
-            return var3;
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable
@@ -3473,9 +3473,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeFlashServiceImpl.subscribeToUploadStates$1 var3 = new BikeFlashServiceImpl.subscribeToUploadStates$1(this.this$0, this.$neutralStates, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeFlashServiceImpl.subscribeToUploadStates$1 continuation = new BikeFlashServiceImpl.subscribeToUploadStates$1(this.this$0, this.$neutralStates, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -3574,7 +3574,7 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -3582,11 +3582,11 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                Intrinsics.checkNotNull(data);
                Set firmwares = data.getResources();
                Resource manifest = data.getManifest();
-               BikeFlashServiceImpl var10000 = this.this$0;
-               Continuation var10003 = this;
+               BikeFlashServiceImpl service = this.this$0;
+               Continuation $completion = this;
                this.label = 1;
-               if (BikeFlashServiceImpl.access$uploadFirmwares(var10000, manifest, firmwares, var10003) == var5) {
-                  return var5;
+               if (BikeFlashServiceImpl.access$uploadFirmwares(service, manifest, firmwares, $completion) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -3669,9 +3669,9 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          double progressPerUpload;
-         Object var10000;
+         Object uploadResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -3691,29 +3691,29 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
                Resource nextCcf = (Resource)ccfs.remove(0);
                Double offlineProgress = BikeFlashStateMachineState.COMPONENT_UPDATE_OFFLINE.getAbsoluteProgress();
                Double uploadAndSignProgress = BikeFlashStateMachineState.AFTER_PARALLEL_UPLOAD_AND_SIGNING_JOIN_STATE.getAbsoluteProgress();
-               double var11 = offlineProgress;
+               double offlineProgressValue = offlineProgress;
                Intrinsics.checkNotNullExpressionValue(uploadAndSignProgress, "uploadAndSignProgress");
-               progressPerUpload = (var11 - uploadAndSignProgress) / this.this$0.getParticipantData().getTotalNumberOfConfigurationContainers();
+               progressPerUpload = (offlineProgressValue - uploadAndSignProgress) / this.this$0.getParticipantData().getTotalNumberOfConfigurationContainers();
                BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().info("Uploading CCF: {}", nextCcf);
-               BikeFlashServiceImpl var12 = this.this$0;
-               Continuation var10002 = this;
+               BikeFlashServiceImpl service = this.this$0;
+               Continuation $completion = this;
                this.D$0 = progressPerUpload;
                this.label = 1;
-               var10000 = BikeFlashServiceImpl.access$uploadConfigurationContainer(var12, nextCcf, var10002);
-               if (var10000 == var10) {
-                  return var10;
+               uploadResult = BikeFlashServiceImpl.access$uploadConfigurationContainer(service, nextCcf, $completion);
+               if (uploadResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                progressPerUpload = this.D$0;
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               uploadResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         SubscribableProgress containerProgress = (SubscribableProgress)var10000;
+         SubscribableProgress containerProgress = (SubscribableProgress)uploadResult;
          Double currentProgress = BikeFlashServiceImpl.access$getProgress(this.this$0);
          if (currentProgress == null) {
             BikeFlashServiceImpl.access$getLOGGER$cp$BikeFlashServiceImpl().error("Fatal error in state machine logic: currentProgress was null!");
@@ -3749,10 +3749,10 @@ public final class BikeFlashServiceImpl extends AbstractService implements BikeF
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[Bes3OverallUpdateState.values().length];
-         var0[Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 1;
-         var0[Bes3OverallUpdateState.SYSTEM_UPDATE_RUNNING.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[Bes3OverallUpdateState.values().length];
+         mapping[Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 1;
+         mapping[Bes3OverallUpdateState.SYSTEM_UPDATE_RUNNING.ordinal()] = 2;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

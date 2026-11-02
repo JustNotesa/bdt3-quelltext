@@ -37,6 +37,6 @@ public class ChargerDetectedPopup extends BdJavaViewPopup<BdSimplePopupView, BdS
    }
 
    public interface Provider {
-      ChargerDetectedPopup get(String var1);
+      ChargerDetectedPopup get(String viewId);
    }
 }

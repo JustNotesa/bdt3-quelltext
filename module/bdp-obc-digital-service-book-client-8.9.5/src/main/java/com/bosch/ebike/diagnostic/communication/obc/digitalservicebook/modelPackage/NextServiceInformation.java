@@ -50,8 +50,8 @@ public final class NextServiceInformation {
       this.metersNextService = metersNextService;
    }
 
-   public NextServiceInformation(Long var1, Long var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public NextServiceInformation(Long daysNextService, Long metersNextService, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : daysNextService), ((mask & 2) != 0 ? null : metersNextService));
    }
 
    @Nullable
@@ -81,16 +81,16 @@ public final class NextServiceInformation {
       return new NextServiceInformation(daysNextService, metersNextService);
    }
 
-   public static NextServiceInformation copy$default(NextServiceInformation var0, Long var1, Long var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.daysNextService;
+   public static NextServiceInformation copy$default(NextServiceInformation instance, Long daysNextService, Long metersNextService, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         daysNextService = instance.daysNextService;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.metersNextService;
+      if ((mask & 2) != 0) {
+         metersNextService = instance.metersNextService;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(daysNextService, metersNextService);
    }
 
    @NotNull
@@ -109,10 +109,10 @@ public final class NextServiceInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof NextServiceInformation var2)) {
+      } else if (!(other instanceof NextServiceInformation otherServiceInformation)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.daysNextService, var2.daysNextService) ? false : Intrinsics.areEqual(this.metersNextService, var2.metersNextService);
+         return !Intrinsics.areEqual(this.daysNextService, otherServiceInformation.daysNextService) ? false : Intrinsics.areEqual(this.metersNextService, otherServiceInformation.metersNextService);
       }
    }
 

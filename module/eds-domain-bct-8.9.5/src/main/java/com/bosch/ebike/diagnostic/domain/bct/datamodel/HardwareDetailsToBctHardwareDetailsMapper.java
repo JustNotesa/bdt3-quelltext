@@ -46,72 +46,72 @@ public final class HardwareDetailsToBctHardwareDetailsMapper implements Function
    @NotNull
    public BctHardwareDetails invoke(@NotNull HardwareDetails<?, ?> hardwareDetails) {
       Intrinsics.checkNotNullParameter(hardwareDetails, "hardwareDetails");
-      ListMultimap var10000 = LinkedListMultimap.create();
-      Intrinsics.checkNotNullExpressionValue(var10000, "create()");
-      ListMultimap groups = var10000;
-      var10000 = groups;
-      DetailGroup var10001 = DetailGroup.MANUFACTURE_INFO;
-      BctDetail[] var3 = new BctDetail[5];
-      var3[0] = new BctDetail<>(new BctDetailId.WrappedHardwareDetailId<>(PartNumber.INSTANCE), hardwareDetails.getPartNumber());
-      BctDetailId var10006 = new BctDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE);
-      Object var10007 = hardwareDetails.getProductCode();
-      var3[1] = new BctDetail<>(var10006, var10007 != null ? var10007.toString() : null);
-      var3[2] = new BctDetail<>(new BctDetailId.WrappedHardwareDetailId<>(SerialNumber.INSTANCE), hardwareDetails.getSerialNumber());
-      BctDetail[] var10002 = var3;
-      byte var10003 = 3;
-      BctDetailId var10004 = new BctDetailId.WrappedHardwareDetailId<>(HardwareVersion.INSTANCE);
-      String var10005 = hardwareDetails.getHwVersion();
-      Semver var30;
-      if (var10005 != null) {
-         String var4 = var10005;
-         String p0 = var4;
-         BctDetailId var11 = var10004;
-         byte var10 = 3;
-         BctDetail[] var9 = var3;
-         DetailGroup var8 = var10001;
-         ListMultimap var7 = groups;
-         Semver var12 = SemverUtils.tryParseVersionSafe$default(p0, null, 2, null);
-         var10000 = var7;
-         var10001 = var8;
-         var10002 = var9;
-         var10003 = var10;
-         var10004 = var11;
-         var30 = var12;
+      ListMultimap groupsValue = LinkedListMultimap.create();
+      Intrinsics.checkNotNullExpressionValue(groupsValue, "create()");
+      ListMultimap groups = groupsValue;
+      groupsValue = groups;
+      DetailGroup detailGroup = DetailGroup.MANUFACTURE_INFO;
+      BctDetail[] details = new BctDetail[5];
+      details[0] = new BctDetail<>(new BctDetailId.WrappedHardwareDetailId<>(PartNumber.INSTANCE), hardwareDetails.getPartNumber());
+      BctDetailId productCodeDetailId = new BctDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE);
+      Object productCode = hardwareDetails.getProductCode();
+      details[1] = new BctDetail<>(productCodeDetailId, productCode != null ? productCode.toString() : null);
+      details[2] = new BctDetail<>(new BctDetailId.WrappedHardwareDetailId<>(SerialNumber.INSTANCE), hardwareDetails.getSerialNumber());
+      BctDetail[] detailsValue = details;
+      byte detailIndex = 3;
+      BctDetailId detailId = new BctDetailId.WrappedHardwareDetailId<>(HardwareVersion.INSTANCE);
+      String version = hardwareDetails.getHwVersion();
+      Semver hwVersionSemver;
+      if (version != null) {
+         String hwVersionString = version;
+         String hwVersionToParse = hwVersionString;
+         BctDetailId detailIdCopy = detailId;
+         byte detailIndexCopy = 3;
+         BctDetail[] detailsCopy = details;
+         DetailGroup detailGroupCopy = detailGroup;
+         ListMultimap groupsCopy = groups;
+         Semver parsedHwVersion = SemverUtils.tryParseVersionSafe$default(hwVersionToParse, null, 2, null);
+         groupsValue = groupsCopy;
+         detailGroup = detailGroupCopy;
+         detailsValue = detailsCopy;
+         detailIndex = detailIndexCopy;
+         detailId = detailIdCopy;
+         hwVersionSemver = parsedHwVersion;
       } else {
-         var30 = null;
+         hwVersionSemver = null;
       }
 
-      Semver var13 = var30;
-      BctDetailId var14 = var10004;
-      var10002[var10003] = new BctDetail<>(var14, var13);
-      var10002 = var3;
-      var10003 = 4;
-      var10004 = new BctDetailId.WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE);
-      var10005 = hardwareDetails.getSwVersion();
-      Semver var32;
-      if (var10005 != null) {
-         String var17 = var10005;
-         String var18 = var17;
-         BctDetailId var24 = var10004;
-         byte var23 = 4;
-         BctDetail[] var22 = var3;
-         DetailGroup var21 = var10001;
-         ListMultimap var20 = var10000;
-         Semver var25 = SemverUtils.tryParseVersionSafe$default(var18, null, 2, null);
-         var10000 = var20;
-         var10001 = var21;
-         var10002 = var22;
-         var10003 = var23;
-         var10004 = var24;
-         var32 = var25;
+      Semver hwVersion = hwVersionSemver;
+      BctDetailId hwVersionDetailId = detailId;
+      detailsValue[detailIndex] = new BctDetail<>(hwVersionDetailId, hwVersion);
+      detailsValue = details;
+      detailIndex = 4;
+      detailId = new BctDetailId.WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE);
+      version = hardwareDetails.getSwVersion();
+      Semver swVersionSemver;
+      if (version != null) {
+         String swVersionString = version;
+         String swVersionToParse = swVersionString;
+         BctDetailId swDetailIdCopy = detailId;
+         byte swDetailIndexCopy = 4;
+         BctDetail[] swDetailsCopy = details;
+         DetailGroup swDetailGroupCopy = detailGroup;
+         ListMultimap swGroupsCopy = groupsValue;
+         Semver parsedSwVersion = SemverUtils.tryParseVersionSafe$default(swVersionToParse, null, 2, null);
+         groupsValue = swGroupsCopy;
+         detailGroup = swDetailGroupCopy;
+         detailsValue = swDetailsCopy;
+         detailIndex = swDetailIndexCopy;
+         detailId = swDetailIdCopy;
+         swVersionSemver = parsedSwVersion;
       } else {
-         var32 = null;
+         swVersionSemver = null;
       }
 
-      Semver var15 = var32;
-      BctDetailId var16 = var10004;
-      var10002[var10003] = new BctDetail<>(var16, var15);
-      var10000.putAll(var10001, CollectionsKt.listOf(var3));
+      Semver swVersion = swVersionSemver;
+      BctDetailId swVersionDetailId = detailId;
+      detailsValue[detailIndex] = new BctDetail<>(swVersionDetailId, swVersion);
+      groupsValue.putAll(detailGroup, CollectionsKt.listOf(details));
       return new BctHardwareDetails(groups);
    }
 }

@@ -52,10 +52,10 @@ public final class UpdateSetsResponseAttributesSoftware {
       this.firmware = firmware;
    }
 
-   public UpdateSetsResponseAttributesSoftware(List var1, List var2, int var3, DefaultConstructorMarker var4) {
+   public UpdateSetsResponseAttributesSoftware(List bootloader, List firmware, int mask, DefaultConstructorMarker marker) {
       this(
-         (List)((var3 & 1) != 0 ? null : var1),
-         (List)((var3 & 2) != 0 ? null : var2)
+         (List)((mask & 1) != 0 ? null : bootloader),
+         (List)((mask & 2) != 0 ? null : firmware)
       );
    }
 
@@ -87,16 +87,16 @@ public final class UpdateSetsResponseAttributesSoftware {
       return new UpdateSetsResponseAttributesSoftware(bootloader, firmware);
    }
 
-   public static UpdateSetsResponseAttributesSoftware copy$default(UpdateSetsResponseAttributesSoftware var0, List var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.bootloader;
+   public static UpdateSetsResponseAttributesSoftware copy$default(UpdateSetsResponseAttributesSoftware self, List bootloader, List firmware, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         bootloader = self.bootloader;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.firmware;
+      if ((mask & 2) != 0) {
+         firmware = self.firmware;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(bootloader, firmware);
    }
 
    @NotNull
@@ -115,10 +115,10 @@ public final class UpdateSetsResponseAttributesSoftware {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsResponseAttributesSoftware var2)) {
+      } else if (!(other instanceof UpdateSetsResponseAttributesSoftware otherUpdateSetsResponseAttributesSoftware)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bootloader, var2.bootloader) ? false : Intrinsics.areEqual(this.firmware, var2.firmware);
+         return !Intrinsics.areEqual(this.bootloader, otherUpdateSetsResponseAttributesSoftware.bootloader) ? false : Intrinsics.areEqual(this.firmware, otherUpdateSetsResponseAttributesSoftware.firmware);
       }
    }
 

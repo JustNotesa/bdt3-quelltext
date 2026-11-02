@@ -33,6 +33,6 @@ public class ConfigurationImportViewPopup extends BdViewPopup<ConfigurationImpor
    }
 
    public interface Provider {
-      ConfigurationImportViewPopup get(Consumer<Void> var1);
+      ConfigurationImportViewPopup get(Consumer<Void> listener);
    }
 }

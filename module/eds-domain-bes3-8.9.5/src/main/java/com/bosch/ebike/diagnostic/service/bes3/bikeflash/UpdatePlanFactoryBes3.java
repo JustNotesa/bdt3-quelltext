@@ -61,61 +61,61 @@ public final class UpdatePlanFactoryBes3 {
       Intrinsics.checkNotNullParameter(coreComponents, "coreComponents");
       Intrinsics.checkNotNullParameter(blacklistedComponents, "blacklistedComponents");
       Iterable $this$map$iv = componentsAtStart;
-      Factory var14 = Factory.INSTANCE;
+      Factory factory = Factory.INSTANCE;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         var15.add(new IbdUpdateComponentIdBes3(p0));
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(p0));
       }
 
-      Set var10001 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      Set componentsAtStartIdsRaw = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
       $this$map$iv = componentsAtStartInApplication;
-      Set var49 = var10001;
-      var14 = var14;
+      Set componentsAtStartIds = componentsAtStartIdsRaw;
+      factory = factory;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var40 = (Bes3Component)item$iv$iv;
-         Collection var16 = destination$iv$iv;
-         var16.add(new IbdUpdateComponentIdBes3(var40));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      List var52 = (List)destination$iv$iv;
-      Set var10002 = CollectionsKt.toSet(var52);
+      List componentsAtStartInApplicationList = (List)destination$iv$iv;
+      Set componentsAtStartInApplicationIdsRaw = CollectionsKt.toSet(componentsAtStartInApplicationList);
       $this$map$iv = coreComponents;
-      Set var53 = var10002;
-      var49 = var49;
-      var14 = var14;
+      Set componentsAtStartInApplicationIds = componentsAtStartInApplicationIdsRaw;
+      componentsAtStartIds = componentsAtStartIds;
+      factory = factory;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var41 = (Bes3Component)item$iv$iv;
-         Collection var17 = destination$iv$iv;
-         var17.add(new IbdUpdateComponentIdBes3(var41));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      List var55 = (List)destination$iv$iv;
+      List coreComponentIds = (List)destination$iv$iv;
       $this$map$iv = blacklistedComponents;
-      var55 = var55;
-      Set var54 = var53;
-      var49 = var49;
-      var14 = var14;
+      coreComponentIds = coreComponentIds;
+      Set componentsAtStartInApplicationIdsCopy = componentsAtStartInApplicationIds;
+      componentsAtStartIds = componentsAtStartIds;
+      factory = factory;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var42 = (Bes3Component)item$iv$iv;
-         Collection var18 = destination$iv$iv;
-         var18.add(new IbdUpdateComponentIdBes3(var42));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      List var57 = (List)destination$iv$iv;
-      return var14.constructIbd(var49, var54, var55, var57);
+      List blacklistedComponentIds = (List)destination$iv$iv;
+      return factory.constructIbd(componentsAtStartIds, componentsAtStartInApplicationIdsCopy, coreComponentIds, blacklistedComponentIds);
    }
 
    @NotNull
@@ -137,76 +137,76 @@ public final class UpdatePlanFactoryBes3 {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component it = (Bes3Component)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         var15.add(new IbdUpdateComponentIdBes3(it));
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(it));
       }
 
-      Set var10000 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      Set componentsAtStartIdsRaw = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
       $this$map$iv = componentsAtStartInApplication;
-      Set var61 = var10000;
+      Set componentsAtStartIds = componentsAtStartIdsRaw;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var53 = (Bes3Component)item$iv$iv;
-         Collection var16 = destination$iv$iv;
-         var16.add(new IbdUpdateComponentIdBes3(var53));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      Set var10001 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      Set componentsAtStartInApplicationIdsRaw = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
       $this$map$iv = coreComponents;
-      Set var65 = var10001;
-      var61 = var61;
+      Set componentsAtStartInApplicationIds = componentsAtStartInApplicationIdsRaw;
+      componentsAtStartIds = componentsAtStartIds;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var54 = (Bes3Component)item$iv$iv;
-         Collection var17 = destination$iv$iv;
-         var17.add(new IbdUpdateComponentIdBes3(var54));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      List var68 = (List)destination$iv$iv;
+      List coreComponentIds = (List)destination$iv$iv;
       $this$map$iv = blacklistedComponents;
-      var68 = var68;
-      var65 = var65;
-      var61 = var61;
+      coreComponentIds = coreComponentIds;
+      componentsAtStartInApplicationIds = componentsAtStartInApplicationIds;
+      componentsAtStartIds = componentsAtStartIds;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Bes3Component var55 = (Bes3Component)item$iv$iv;
-         Collection var18 = destination$iv$iv;
-         var18.add(new IbdUpdateComponentIdBes3(var55));
+         Bes3Component component = (Bes3Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(new IbdUpdateComponentIdBes3(component));
       }
 
-      List var71 = (List)destination$iv$iv;
+      List blacklistedComponentIds = (List)destination$iv$iv;
       $this$map$iv = firmwares;
-      var71 = var71;
-      var68 = var68;
-      var65 = var65;
-      var61 = var61;
+      blacklistedComponentIds = blacklistedComponentIds;
+      coreComponentIds = coreComponentIds;
+      componentsAtStartInApplicationIds = componentsAtStartInApplicationIds;
+      componentsAtStartIds = componentsAtStartIds;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Firmware var56 = (Firmware)item$iv$iv;
-         Collection var19 = destination$iv$iv;
-         var19.add(
+         Firmware firmware = (Firmware)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(
             new UpdatePlanEntryBes3(
-               new Semver(var56.getMinimumRequiredOemSoftwareVersion()),
-               new Semver(var56.getHardwareSoftwareVersion()),
-               new Regex(Bike.convertProductCodeToRegex(var56.getProductCode()))
+               new Semver(firmware.getMinimumRequiredOemSoftwareVersion()),
+               new Semver(firmware.getHardwareSoftwareVersion()),
+               new Regex(Bike.convertProductCodeToRegex(firmware.getProductCode()))
             )
          );
       }
 
-      List var73 = (List)destination$iv$iv;
-      List var20 = var73;
-      List var21 = var71;
-      List var22 = var68;
-      Set var23 = var65;
-      Set var24 = var61;
-      return new UpdatePlan(var24, var23, var22, var21, var20);
+      List updatePlanEntries = (List)destination$iv$iv;
+      List updatePlanEntriesCopy = updatePlanEntries;
+      List blacklistedComponentIdsCopy = blacklistedComponentIds;
+      List coreComponentIdsCopy = coreComponentIds;
+      Set componentsAtStartInApplicationIdsCopy = componentsAtStartInApplicationIds;
+      Set componentsAtStartIdsCopy = componentsAtStartIds;
+      return new UpdatePlan(componentsAtStartIdsCopy, componentsAtStartInApplicationIdsCopy, coreComponentIdsCopy, blacklistedComponentIdsCopy, updatePlanEntriesCopy);
    }
 }

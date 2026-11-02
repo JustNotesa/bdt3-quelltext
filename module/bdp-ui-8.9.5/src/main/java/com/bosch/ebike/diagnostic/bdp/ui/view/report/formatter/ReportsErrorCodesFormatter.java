@@ -116,8 +116,8 @@ public final class ReportsErrorCodesFormatter {
          issueAdditionalDataBuilder = new StringBuilder();
          issueAdditionalDataBuilder.append(this.sharedTexts.lastOccurrenceLabel().get() + " ");
          if (issue.getLastOccurrence() != null) {
-            Instant var10000 = issue.getLastOccurrence();
-            if (var10000 != null ? !var10000.isBefore(YEAR_2000) : true) {
+            Instant lastOccurrence = issue.getLastOccurrence();
+            if (lastOccurrence != null ? !lastOccurrence.isBefore(YEAR_2000) : true) {
                ZonedDateTime dateTime = ZonedDateTime.ofInstant(issue.getLastOccurrence(), ZoneId.systemDefault());
                issueAdditionalDataBuilder.append(this.bdFormatter.localizeDateAndTime(dateTime, FormatStyle.SHORT).get() + "\n");
                break label35;
@@ -129,21 +129,21 @@ public final class ReportsErrorCodesFormatter {
 
       issueAdditionalDataBuilder.append(this.reportsViewTexts.dealerComponentErrorTableOccurenceCounter().get() + " " + issue.getNoOccurrences());
       if (issue instanceof BikeComponentIssue && (context == Context.OEM || context == Context.SP)) {
-         CharSequence var5 = ((BikeComponentIssue)issue).getMetaData().getSnapshot();
-         CharSequence var8;
-         if (StringsKt.isBlank(var5)) {
-            var8 = "-";
+         CharSequence snapshot = ((BikeComponentIssue)issue).getMetaData().getSnapshot();
+         CharSequence snapshotDataContentRaw;
+         if (StringsKt.isBlank(snapshot)) {
+            snapshotDataContentRaw = "-";
          } else {
-            var8 = var5;
+            snapshotDataContentRaw = snapshot;
          }
 
-         String snapshotDataContent = (String)var8;
+         String snapshotDataContent = (String)snapshotDataContentRaw;
          issueAdditionalDataBuilder.append("\n" + this.reportsViewTexts.snapshotDataLabel().get() + "\u00a0" + snapshotDataContent);
       }
 
-      String var9 = issueAdditionalDataBuilder.toString();
-      Intrinsics.checkNotNullExpressionValue(var9, "issueAdditionalDataBuilder.toString()");
-      return var9;
+      String additionalData = issueAdditionalDataBuilder.toString();
+      Intrinsics.checkNotNullExpressionValue(additionalData, "issueAdditionalDataBuilder.toString()");
+      return additionalData;
    }
 
    public static final Instant access$getYEAR_2000$cp() {
@@ -151,9 +151,9 @@ public final class ReportsErrorCodesFormatter {
    }
 
    static {
-      Instant var10000 = Instant.ofEpochSecond(946684800L);
-      Intrinsics.checkNotNullExpressionValue(var10000, "ofEpochSecond(946684800)");
-      YEAR_2000 = var10000;
+      Instant year2000Value = Instant.ofEpochSecond(946684800L);
+      Intrinsics.checkNotNullExpressionValue(year2000Value, "ofEpochSecond(946684800)");
+      YEAR_2000 = year2000Value;
    }
 
    @Metadata(

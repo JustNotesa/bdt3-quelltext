@@ -226,8 +226,8 @@ public final class HelpModel extends BdModel {
          Path legalNotesPath = Path.of(path + "/licenses.html");
          InputStream legalNotesResourceInputStream = this.getClass().getResourceAsStream("/licenses/licenses.html");
          if (legalNotesResourceInputStream != null) {
-            CopyOption[] var4 = new CopyOption[]{StandardCopyOption.REPLACE_EXISTING};
-            Files.copy(legalNotesResourceInputStream, legalNotesPath, var4);
+            CopyOption[] copyOptions = new CopyOption[]{StandardCopyOption.REPLACE_EXISTING};
+            Files.copy(legalNotesResourceInputStream, legalNotesPath, copyOptions);
             this.browserStarter.browseTo(legalNotesPath.toUri());
             LOGGER.info("Show HTML page '{}'", legalNotesPath);
          } else {
@@ -315,17 +315,17 @@ public final class HelpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = HelpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new HelpModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = HelpModel.access$getJavaFx(this.this$0);
+               Function2 block = new HelpModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return (Continuation<Unit>)(Object)suspended;
                }
                break;
             case 1:
@@ -341,9 +341,9 @@ public final class HelpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HelpModel.startSubscriptions$1 var3 = new HelpModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         HelpModel.startSubscriptions$1 continuation = new HelpModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -434,17 +434,17 @@ public final class HelpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = HelpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new HelpModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = HelpModel.access$getJavaFx(this.this$0);
+               Function2 block = new HelpModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return (Continuation<Unit>)(Object)suspended;
                }
                break;
             case 1:
@@ -460,9 +460,9 @@ public final class HelpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HelpModel.startSubscriptions$2 var3 = new HelpModel.startSubscriptions$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         HelpModel.startSubscriptions$2 continuation = new HelpModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -553,17 +553,17 @@ public final class HelpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = HelpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new HelpModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = HelpModel.access$getJavaFx(this.this$0);
+               Function2 block = new HelpModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return (Continuation<Unit>)(Object)suspended;
                }
                break;
             case 1:
@@ -579,9 +579,9 @@ public final class HelpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HelpModel.startSubscriptions$3 var3 = new HelpModel.startSubscriptions$3(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         HelpModel.startSubscriptions$3 continuation = new HelpModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -672,17 +672,17 @@ public final class HelpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = HelpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new HelpModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = HelpModel.access$getJavaFx(this.this$0);
+               Function2 block = new HelpModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return (Continuation<Unit>)(Object)suspended;
                }
                break;
             case 1:
@@ -698,9 +698,9 @@ public final class HelpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HelpModel.startSubscriptions$4 var3 = new HelpModel.startSubscriptions$4(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         HelpModel.startSubscriptions$4 continuation = new HelpModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -791,17 +791,17 @@ public final class HelpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = HelpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new HelpModel.startSubscriptions$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = HelpModel.access$getJavaFx(this.this$0);
+               Function2 block = new HelpModel.startSubscriptions$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return (Continuation<Unit>)(Object)suspended;
                }
                break;
             case 1:
@@ -817,9 +817,9 @@ public final class HelpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HelpModel.startSubscriptions$5 var3 = new HelpModel.startSubscriptions$5(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         HelpModel.startSubscriptions$5 continuation = new HelpModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

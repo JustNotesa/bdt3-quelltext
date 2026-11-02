@@ -62,11 +62,13 @@ public final class ReleaseSetOemResponse {
       this.attributes = attributes;
    }
 
-   public ReleaseSetOemResponse(UUID var1, ReleaseSetOemResponse.Type var2, ReleaseSetOemResponseAttributes var3, int var4, DefaultConstructorMarker var5) {
+   public ReleaseSetOemResponse(
+      UUID id, ReleaseSetOemResponse.Type type, ReleaseSetOemResponseAttributes attributes, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (UUID)((var4 & 1) != 0 ? null : var1),
-         (ReleaseSetOemResponse.Type)((var4 & 2) != 0 ? null : var2),
-         (ReleaseSetOemResponseAttributes)((var4 & 4) != 0 ? null : var3)
+         (UUID)((mask & 1) != 0 ? null : id),
+         (ReleaseSetOemResponse.Type)((mask & 2) != 0 ? null : type),
+         (ReleaseSetOemResponseAttributes)((mask & 4) != 0 ? null : attributes)
       );
    }
 
@@ -110,21 +112,21 @@ public final class ReleaseSetOemResponse {
    }
 
    public static ReleaseSetOemResponse copy$default(
-      ReleaseSetOemResponse var0, UUID var1, ReleaseSetOemResponse.Type var2, ReleaseSetOemResponseAttributes var3, int var4, Object var5
+      ReleaseSetOemResponse self, UUID id, ReleaseSetOemResponse.Type type, ReleaseSetOemResponseAttributes attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -144,12 +146,12 @@ public final class ReleaseSetOemResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReleaseSetOemResponse var2)) {
+      } else if (!(other instanceof ReleaseSetOemResponse otherReleaseSetOemResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherReleaseSetOemResponse.id)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return this.type != otherReleaseSetOemResponse.type ? false : Intrinsics.areEqual(this.attributes, otherReleaseSetOemResponse.attributes);
       }
    }
 

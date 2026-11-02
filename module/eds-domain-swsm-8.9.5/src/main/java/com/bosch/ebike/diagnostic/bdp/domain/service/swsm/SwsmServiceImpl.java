@@ -132,46 +132,46 @@ public class SwsmServiceImpl extends AbstractService implements SwsmService {
    public Either<ErrorResult, ValidationResult> validateCertificate() {
       AbstractService this_$iv = this;
 
-      Either var10;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         boolean var16;
+         boolean signatureValid;
          label27: {
             Either certificateChainValidationResult = this.swsmDriver.validateChain();
             LOGGER.info("chain validation result of SwSM: {}", certificateChainValidationResult);
             Either certificateSignatureValidationResult = this.swsmDriver.verifySignature();
             LOGGER.info("signature validation result of SwSM: {}", certificateSignatureValidationResult);
             if (certificateChainValidationResult.isRight() && certificateSignatureValidationResult.isRight()) {
-               Object var15 = certificateSignatureValidationResult.getRight();
-               Intrinsics.checkNotNullExpressionValue(var15, "certificateSignatureValidationResult.right");
-               if ((Boolean)var15) {
-                  var16 = true;
+               Object signatureValidValue = certificateSignatureValidationResult.getRight();
+               Intrinsics.checkNotNullExpressionValue(signatureValidValue, "certificateSignatureValidationResult.right");
+               if ((Boolean)signatureValidValue) {
+                  signatureValid = true;
                   break label27;
                }
             }
 
-            var16 = false;
+            signatureValid = false;
          }
 
-         boolean certificateValid = var16;
-         Either var17 = Either.right(certificateValid ? ValidationResult.VALID : ValidationResult.INVALID);
-         Intrinsics.checkNotNullExpressionValue(var17, "right(actual())");
-         var10 = var17;
+         boolean certificateValid = signatureValid;
+         Either validationResult = Either.right(certificateValid ? ValidationResult.VALID : ValidationResult.INVALID);
+         Intrinsics.checkNotNullExpressionValue(validationResult, "right(actual())");
+         result = validationResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var14 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var14, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var10 = var14;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var10 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var10;
+      return result;
    }
 
    @NotNull
@@ -181,9 +181,9 @@ public class SwsmServiceImpl extends AbstractService implements SwsmService {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(SwsmServiceImpl.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(SwsmServiceImpl::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(SwsmServiceImpl.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(SwsmServiceImpl::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

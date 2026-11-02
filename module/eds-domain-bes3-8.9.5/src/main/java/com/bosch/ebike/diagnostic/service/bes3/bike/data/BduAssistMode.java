@@ -134,32 +134,32 @@ public final class BduAssistMode {
       return new BduAssistMode(shortName, longName, configId, configVersion, availableOnBrc, strength);
    }
 
-   public static BduAssistMode copy$default(BduAssistMode var0, String var1, String var2, String var3, int var4, boolean var5, int var6, int var7, Object var8) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.shortName;
+   public static BduAssistMode copy$default(BduAssistMode this$0, String shortName, String longName, String configId, int configVersion, boolean availableOnBrc, int strength, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         shortName = this$0.shortName;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.longName;
+      if ((mask & 2) != 0) {
+         longName = this$0.longName;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.configId;
+      if ((mask & 4) != 0) {
+         configId = this$0.configId;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.configVersion;
+      if ((mask & 8) != 0) {
+         configVersion = this$0.configVersion;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.availableOnBrc;
+      if ((mask & 16) != 0) {
+         availableOnBrc = this$0.availableOnBrc;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.strength;
+      if ((mask & 32) != 0) {
+         strength = this$0.strength;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return this$0.copy(shortName, longName, configId, configVersion, availableOnBrc, strength);
    }
 
    @NotNull
@@ -186,13 +186,13 @@ public final class BduAssistMode {
       result = result * 31 + this.longName.hashCode();
       result = result * 31 + this.configId.hashCode();
       result = result * 31 + Integer.hashCode(this.configVersion);
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.availableOnBrc ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.availableOnBrc ? 1 : 0);
       if (this.availableOnBrc) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + booleanFlag;
       return result * 31 + Integer.hashCode(this.strength);
    }
 
@@ -200,18 +200,18 @@ public final class BduAssistMode {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BduAssistMode var2)) {
+      } else if (!(other instanceof BduAssistMode otherBduAssistMode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shortName, var2.shortName)) {
+      } else if (!Intrinsics.areEqual(this.shortName, otherBduAssistMode.shortName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.longName, var2.longName)) {
+      } else if (!Intrinsics.areEqual(this.longName, otherBduAssistMode.longName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.configId, var2.configId)) {
+      } else if (!Intrinsics.areEqual(this.configId, otherBduAssistMode.configId)) {
          return false;
-      } else if (this.configVersion != var2.configVersion) {
+      } else if (this.configVersion != otherBduAssistMode.configVersion) {
          return false;
       } else {
-         return this.availableOnBrc != var2.availableOnBrc ? false : this.strength == var2.strength;
+         return this.availableOnBrc != otherBduAssistMode.availableOnBrc ? false : this.strength == otherBduAssistMode.strength;
       }
    }
 }

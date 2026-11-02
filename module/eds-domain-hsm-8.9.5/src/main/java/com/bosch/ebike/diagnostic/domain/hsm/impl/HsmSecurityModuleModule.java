@@ -94,8 +94,8 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
       this.priority = priority;
    }
 
-   public HsmSecurityModuleModule(HsmService var1, HsmDriverProvider var2, StateFlow var3, int var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? 1000 : var4));
+   public HsmSecurityModuleModule(HsmService hsmService, HsmDriverProvider driverProvider, StateFlow isAvailable, int priority, int mask, DefaultConstructorMarker marker) {
+      this(hsmService, driverProvider, isAvailable, ((mask & 8) != 0 ? 1000 : priority));
    }
 
    @NotNull
@@ -112,12 +112,12 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
    @NotNull
    @Override
    public Either<ErrorResult, SecurityModuleDriver> get() {
-      Either var10000 = this.driverProvider.get(null);
-      Function1 var1 = HsmSecurityModuleModule.get$1.INSTANCE;
-      var10000 = var10000.<Object>andThen(new HsmSecurityModuleModule.sam$java_util_function_Function$0(var1))
+      Either driverResult = this.driverProvider.get(null);
+      Function1 withBaseSession = HsmSecurityModuleModule.get$1.INSTANCE;
+      driverResult = driverResult.<Object>andThen(new HsmSecurityModuleModule.sam$java_util_function_Function$0(withBaseSession))
          .mapRight(new HsmSecurityModuleModule.sam$java_util_function_Function$0(HsmSecurityModuleModule.get$2.INSTANCE));
-      Intrinsics.checkNotNullExpressionValue(var10000, "driverProvider.get(null)\u2026ssion() }.mapRight { it }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(driverResult, "driverProvider.get(null)\u2026ssion() }.mapRight { it }");
+      return driverResult;
    }
 
    @Override
@@ -253,10 +253,10 @@ public final class HsmSecurityModuleModule implements SecurityModuleModule {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.hsm.Dongle.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.hsm.Dongle.OEM.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.hsm.Dongle.SP.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.domain.hsm.Dongle.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.hsm.Dongle.OEM.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.hsm.Dongle.SP.ordinal()] = 2;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

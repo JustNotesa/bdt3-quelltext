@@ -95,20 +95,20 @@ public final class Bes2FlashBlock {
       return new Bes2FlashBlock(address, data, size);
    }
 
-   public static Bes2FlashBlock copy$default(Bes2FlashBlock var0, byte[] var1, byte[] var2, int var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.address;
+   public static Bes2FlashBlock copy$default(Bes2FlashBlock this$0, byte[] address, byte[] data, int size, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         address = this$0.address;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.data;
+      if ((mask & 2) != 0) {
+         data = this$0.data;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.size;
+      if ((mask & 4) != 0) {
+         size = this$0.size;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(address, data, size);
    }
 
    @NotNull
@@ -128,12 +128,12 @@ public final class Bes2FlashBlock {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2FlashBlock var2)) {
+      } else if (!(other instanceof Bes2FlashBlock otherBes2FlashBlock)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.address, var2.address)) {
+      } else if (!Intrinsics.areEqual(this.address, otherBes2FlashBlock.address)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.data, var2.data) ? false : this.size == var2.size;
+         return !Intrinsics.areEqual(this.data, otherBes2FlashBlock.data) ? false : this.size == otherBes2FlashBlock.size;
       }
    }
 }

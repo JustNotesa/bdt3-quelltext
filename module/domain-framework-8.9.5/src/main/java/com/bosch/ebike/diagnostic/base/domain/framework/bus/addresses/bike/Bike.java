@@ -155,20 +155,20 @@ public final class Bike extends AddressBook {
    @NotNull
    public static final DateDDMMYYYY getNowAsDateDDMMYYYY() {
       SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy");
-      DateDDMMYYYY var10000 = DateDDMMYYYY.newBuilder().setValue(dateFormat.format(new Date())).build();
-      Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(da\u2026t.format(Date())).build()");
-      return var10000;
+      DateDDMMYYYY dateDDMMYYYY = DateDDMMYYYY.newBuilder().setValue(dateFormat.format(new Date())).build();
+      Intrinsics.checkNotNullExpressionValue(dateDDMMYYYY, "newBuilder().setValue(da\u2026t.format(Date())).build()");
+      return dateDDMMYYYY;
    }
 
    @JvmStatic
    @NotNull
    public static final String convertProductCodeToRegex(@Nullable String productCode) {
       if (productCode != null) {
-         String var10000 = KotlinBruecke.StringsKt_replace$default(productCode, "X", ".", false, 4, null);
-         if (var10000 != null) {
-            var10000 = KotlinBruecke.StringsKt_replace$default(var10000, "x", ".", false, 4, null);
-            if (var10000 != null) {
-               return var10000;
+         String regexPattern = KotlinBruecke.StringsKt_replace$default(productCode, "X", ".", false, 4, null);
+         if (regexPattern != null) {
+            regexPattern = KotlinBruecke.StringsKt_replace$default(regexPattern, "x", ".", false, 4, null);
+            if (regexPattern != null) {
+               return regexPattern;
             }
          }
       }
@@ -178,38 +178,38 @@ public final class Bike extends AddressBook {
 
    @JvmStatic
    public static final boolean hasMultiPurposePort(@Nullable String productCode) {
-      boolean var10000;
+      boolean hasMpp;
       if (productCode != null) {
          String it = productCode;
-         var10000 = mppDriveUnitApplicationRegex.matches(it);
+         hasMpp = mppDriveUnitApplicationRegex.matches(it);
       } else {
-         var10000 = false;
+         hasMpp = false;
       }
 
-      return var10000;
+      return hasMpp;
    }
 
    @JvmStatic
    public static final boolean hasNoHighPowerPort(@Nullable String productCode) {
-      boolean var10000;
+      boolean hasNoHpp;
       if (productCode != null) {
          String it = productCode;
-         var10000 = driveUnitWithoutHppRegex.matches(it);
+         hasNoHpp = driveUnitWithoutHppRegex.matches(it);
       } else {
-         var10000 = false;
+         hasNoHpp = false;
       }
 
-      return var10000;
+      return hasNoHpp;
    }
 
    public final short getChecksum(@NotNull String data) {
       Intrinsics.checkNotNullParameter(data, "data");
-      String var2 = data;
-      Charset var10001 = StandardCharsets.UTF_8;
+      String dataString = data;
+      Charset charset = StandardCharsets.UTF_8;
       Intrinsics.checkNotNullExpressionValue(StandardCharsets.UTF_8, "UTF_8");
-      byte[] var3 = var2.getBytes(var10001);
-      Intrinsics.checkNotNullExpressionValue(var3, "this as java.lang.String).getBytes(charset)");
-      return this.getChecksum(var3);
+      byte[] bytes = dataString.getBytes(charset);
+      Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+      return this.getChecksum(bytes);
    }
 
    public final short getChecksum(short data) {
@@ -235,52 +235,52 @@ public final class Bike extends AddressBook {
 
    @Nullable
    public final Short calculateRearWheelCircumferenceChecksum(@Nullable Double data) {
-      Short var10000;
+      Short checksum;
       if (data != null) {
          double it = data.doubleValue();
-         var10000 = INSTANCE.getChecksum((short)(10 * it));
+         checksum = INSTANCE.getChecksum((short)(10 * it));
       } else {
-         var10000 = null;
+         checksum = null;
       }
 
-      return var10000;
+      return checksum;
    }
 
    @Nullable
    public final Short calculateFrontWheelCircumferenceChecksum(@Nullable Double data) {
-      Short var10000;
+      Short checksum;
       if (data != null) {
          double it = data.doubleValue();
-         var10000 = INSTANCE.getChecksum((short)(10 * it));
+         checksum = INSTANCE.getChecksum((short)(10 * it));
       } else {
-         var10000 = null;
+         checksum = null;
       }
 
-      return var10000;
+      return checksum;
    }
 
    @Nullable
    public final Short calculateBikeCategoryChecksum(@Nullable BikeCategoryEnum data) {
-      Short var10000;
+      Short checksum;
       if (data != null) {
-         var10000 = INSTANCE.getChecksum(data.ordinal());
+         checksum = INSTANCE.getChecksum(data.ordinal());
       } else {
-         var10000 = null;
+         checksum = null;
       }
 
-      return var10000;
+      return checksum;
    }
 
    @NotNull
    public final Bike.BikeMethods getMethods() {
-      Lazy var1 = Methods$delegate;
-      return (Bike.BikeMethods)var1.getValue();
+      Lazy methodsDelegate = Methods$delegate;
+      return (Bike.BikeMethods)methodsDelegate.getValue();
    }
 
    @NotNull
    public final Bike.BikeDataPoints getDataPoints() {
-      Lazy var1 = DataPoints$delegate;
-      return (Bike.BikeDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = DataPoints$delegate;
+      return (Bike.BikeDataPoints)dataPointsDelegate.getValue();
    }
 
    @Metadata(
@@ -686,18 +686,18 @@ public final class Bike extends AddressBook {
             Map $this$getOrPut$iv = Bike.BikeMethods.access$getBatteryGetMethods$cp();
             Object key$iv = id;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
-            Object var8;
+            Object result;
             if (value$iv == null) {
-               URI var10000 = Bike.INSTANCE.getMethods().getGetBatteries().getBaseAddress().resolve("Get/" + id + "/");
-               Intrinsics.checkNotNullExpressionValue(var10000, "Methods.GetBatteries.bas\u2026dress.resolve(\"Get/$id/\")");
-               Object answer$iv = var10000;
+               URI batteryUri = Bike.INSTANCE.getMethods().getGetBatteries().getBaseAddress().resolve("Get/" + id + "/");
+               Intrinsics.checkNotNullExpressionValue(batteryUri, "Methods.GetBatteries.bas\u2026dress.resolve(\"Get/$id/\")");
+               Object answer$iv = batteryUri;
                $this$getOrPut$iv.put(key$iv, answer$iv);
-               var8 = answer$iv;
+               result = answer$iv;
             } else {
-               var8 = value$iv;
+               result = value$iv;
             }
 
-            return (URI)var8;
+            return (URI)result;
          }
 
          public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -1104,12 +1104,12 @@ public final class Bike extends AddressBook {
             return new Bike.Errors.ComponentDisconnected(c);
          }
 
-         public static Bike.Errors.ComponentDisconnected copy$default(Bike.Errors.ComponentDisconnected var0, Product var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.c;
+         public static Bike.Errors.ComponentDisconnected copy$default(Bike.Errors.ComponentDisconnected this$0, Product c, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               c = this$0.c;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(c);
          }
 
          @NotNull
@@ -1128,7 +1128,7 @@ public final class Bike extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Bike.Errors.ComponentDisconnected var2) ? false : Intrinsics.areEqual(this.c, var2.c);
+               return !(other instanceof Bike.Errors.ComponentDisconnected otherComponentDisconnected) ? false : Intrinsics.areEqual(this.c, otherComponentDisconnected.c);
             }
          }
       }

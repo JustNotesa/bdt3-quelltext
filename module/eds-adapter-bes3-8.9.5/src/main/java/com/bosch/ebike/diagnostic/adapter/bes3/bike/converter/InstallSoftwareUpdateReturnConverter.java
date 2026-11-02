@@ -57,19 +57,19 @@ public final class InstallSoftwareUpdateReturnConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.INSTALLATION_STARTED.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.NO_CONTAINER_AVAILABLE.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.HARDWARE_SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.BOOTLOADER_SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 5;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_INSTALLATION_STATE_PRECONDITIONS_UNFULFILLED.ordinal()] = 6;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.CONTAINER_NOT_READABLE.ordinal()] = 7;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_UPDATE_COMPONENT_INFORMATION_NOT_READY.ordinal()] = 8;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.UPDATE_PLAN_INCONSISTENT.ordinal()] = 9;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_UPDATE_COMPONENT_INFO_NOT_RECENTLY_UPDATED.ordinal()] = 10;
-         var0[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.UNRECOGNIZED.ordinal()] = 11;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.values().length];
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.INSTALLATION_STARTED.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.NO_CONTAINER_AVAILABLE.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.HARDWARE_SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 4;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.BOOTLOADER_SOFTWARE_VERSION_CHECK_FAILED.ordinal()] = 5;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_INSTALLATION_STATE_PRECONDITIONS_UNFULFILLED.ordinal()] = 6;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.CONTAINER_NOT_READABLE.ordinal()] = 7;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_UPDATE_COMPONENT_INFORMATION_NOT_READY.ordinal()] = 8;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.UPDATE_PLAN_INCONSISTENT.ordinal()] = 9;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.SOFTWARE_UPDATE_COMPONENT_INFO_NOT_RECENTLY_UPDATED.ordinal()] = 10;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumType.InstallSoftwareUpdateReturnEnum.UNRECOGNIZED.ordinal()] = 11;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

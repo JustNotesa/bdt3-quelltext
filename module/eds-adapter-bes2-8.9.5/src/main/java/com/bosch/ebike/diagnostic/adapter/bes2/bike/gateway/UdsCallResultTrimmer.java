@@ -35,17 +35,17 @@ public final class UdsCallResultTrimmer {
    public final byte[] trimAnswer(@NotNull Bes2UdsDataPoint.ICallable<?, ?> dp, @NotNull byte[] data) {
       Intrinsics.checkNotNullParameter(dp, "dp");
       Intrinsics.checkNotNullParameter(data, "data");
-      byte[] var10000;
+      byte[] trimmedAnswer;
       if (Intrinsics.areEqual(dp, Bes2Uds.BUI.INSTANCE.getCanInterfaceControl())) {
-         byte[] var3 = new byte[]{data[data.length - 1]};
-         var10000 = var3;
+         byte[] lastByteOnly = new byte[]{data[data.length - 1]};
+         trimmedAnswer = lastByteOnly;
       } else {
-         byte[] var6 = data;
-         int var4 = dp.getResponseHeaderSize();
-         int var5 = data.length;
-         var10000 = ArraysKt.copyOfRange((byte[])var6, var4, var5);
+         byte[] responseData = data;
+         int responseHeaderSize = dp.getResponseHeaderSize();
+         int dataLength = data.length;
+         trimmedAnswer = ArraysKt.copyOfRange((byte[])responseData, responseHeaderSize, dataLength);
       }
 
-      return var10000;
+      return trimmedAnswer;
    }
 }

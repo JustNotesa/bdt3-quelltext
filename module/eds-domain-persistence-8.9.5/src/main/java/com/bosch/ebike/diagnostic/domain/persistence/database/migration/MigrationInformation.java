@@ -53,10 +53,10 @@ public final class MigrationInformation {
    @NotNull
    public final MigrationInformation merge(@NotNull MigrationInformation other) {
       Intrinsics.checkNotNullParameter(other, "other");
-      int var10002 = Math.max(this.version, other.version);
-      SetView var10003 = Sets.union(this.migratedClasses, other.migratedClasses);
-      Intrinsics.checkNotNullExpressionValue(var10003, "union(migratedClasses, other.migratedClasses)");
-      return new MigrationInformation(var10002, var10003);
+      int mergedVersion = Math.max(this.version, other.version);
+      SetView mergedClasses = Sets.union(this.migratedClasses, other.migratedClasses);
+      Intrinsics.checkNotNullExpressionValue(mergedClasses, "union(migratedClasses, other.migratedClasses)");
+      return new MigrationInformation(mergedVersion, mergedClasses);
    }
 
    @NotNull

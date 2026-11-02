@@ -57,12 +57,12 @@ public final class DateTimeContainerRequestBody {
       return new DateTimeContainerRequestBody(brc);
    }
 
-   public static DateTimeContainerRequestBody copy$default(DateTimeContainerRequestBody var0, DateTimeContainerRequestBodyBrc var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.brc;
+   public static DateTimeContainerRequestBody copy$default(DateTimeContainerRequestBody requestBody, DateTimeContainerRequestBodyBrc brc, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         brc = requestBody.brc;
       }
 
-      return var0.copy(var1);
+      return requestBody.copy(brc);
    }
 
    @NotNull
@@ -81,7 +81,7 @@ public final class DateTimeContainerRequestBody {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof DateTimeContainerRequestBody var2) ? false : Intrinsics.areEqual(this.brc, var2.brc);
+         return !(other instanceof DateTimeContainerRequestBody otherBody) ? false : Intrinsics.areEqual(this.brc, otherBody.brc);
       }
    }
 }

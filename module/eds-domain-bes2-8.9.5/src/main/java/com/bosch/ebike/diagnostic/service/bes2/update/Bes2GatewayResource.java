@@ -28,5 +28,5 @@ public interface Bes2GatewayResource {
    Either<ErrorResult, Object> lockExclusive();
 
    @NotNull
-   Either<ErrorResult, Unit> unlockExclusive(@NotNull Object var1);
+   Either<ErrorResult, Unit> unlockExclusive(@NotNull Object stamp);
 }

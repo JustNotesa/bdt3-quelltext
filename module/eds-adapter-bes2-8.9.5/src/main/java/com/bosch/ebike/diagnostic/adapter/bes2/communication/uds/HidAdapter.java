@@ -3,15 +3,15 @@ package com.bosch.ebike.diagnostic.adapter.bes2.communication.uds;
 public interface HidAdapter {
    int HID_MESSAGE_BYTE_ARRAY_LENGTH = 64;
 
-   int initHidDevice(short var1, short var2) throws UnsatisfiedLinkError;
+   int initHidDevice(short vendorId, short productId) throws UnsatisfiedLinkError;
 
-   byte[] sendRequest(byte var1, byte[] var2, long var3, long var5);
+   byte[] sendRequest(byte reportId, byte[] data, long waitTimeBetweenWriteRead, long readTimeout);
 
-   byte[] readResponse(long var1);
+   byte[] readResponse(long readTimeout);
 
-   boolean writeRequest(byte var1, byte[] var2, boolean var3);
+   boolean writeRequest(byte reportId, byte[] data, boolean clearResponseBuffer);
 
    void closeHidDevice();
 
-   void setMinimumMessageInterval(long var1);
+   void setMinimumMessageInterval(long delay);
 }

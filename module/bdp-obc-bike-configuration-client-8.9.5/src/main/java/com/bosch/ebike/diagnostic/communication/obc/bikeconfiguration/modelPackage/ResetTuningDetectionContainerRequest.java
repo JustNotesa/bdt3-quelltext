@@ -51,8 +51,8 @@ public final class ResetTuningDetectionContainerRequest {
       this.bikeId = bikeId;
    }
 
-   public ResetTuningDetectionContainerRequest(BikeComponent var1, UUID var2, int var3, DefaultConstructorMarker var4) {
-      this(var1, ((var3 & 2) != 0 ? null : var2));
+   public ResetTuningDetectionContainerRequest(BikeComponent component, UUID bikeId, int mask, DefaultConstructorMarker marker) {
+      this(component, ((mask & 2) != 0 ? null : bikeId));
    }
 
    @NotNull
@@ -84,17 +84,17 @@ public final class ResetTuningDetectionContainerRequest {
    }
 
    public static ResetTuningDetectionContainerRequest copy$default(
-      ResetTuningDetectionContainerRequest var0, BikeComponent var1, UUID var2, int var3, Object var4
+      ResetTuningDetectionContainerRequest request, BikeComponent component, UUID bikeId, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.component;
+      if ((mask & 1) != 0) {
+         component = request.component;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.bikeId;
+      if ((mask & 2) != 0) {
+         bikeId = request.bikeId;
       }
 
-      return var0.copy(var1, var2);
+      return request.copy(component, bikeId);
    }
 
    @NotNull
@@ -113,10 +113,10 @@ public final class ResetTuningDetectionContainerRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ResetTuningDetectionContainerRequest var2)) {
+      } else if (!(other instanceof ResetTuningDetectionContainerRequest otherRequest)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.component, var2.component) ? false : Intrinsics.areEqual(this.bikeId, var2.bikeId);
+         return !Intrinsics.areEqual(this.component, otherRequest.component) ? false : Intrinsics.areEqual(this.bikeId, otherRequest.bikeId);
       }
    }
 }

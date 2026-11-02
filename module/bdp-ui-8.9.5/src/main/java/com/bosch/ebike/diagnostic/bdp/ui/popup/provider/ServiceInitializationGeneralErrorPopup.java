@@ -50,7 +50,7 @@ public class ServiceInitializationGeneralErrorPopup extends BdJavaViewPopup<BdSi
    }
 
    public interface Provider {
-      ServiceInitializationGeneralErrorPopup get(String var1, ErrorResult var2);
+      ServiceInitializationGeneralErrorPopup get(String className, ErrorResult error);
    }
 
    @Bundle(tag = "diagnostic", prefix = "ServiceError")

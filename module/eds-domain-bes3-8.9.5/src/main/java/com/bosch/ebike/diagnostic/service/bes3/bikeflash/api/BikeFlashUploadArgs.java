@@ -179,25 +179,25 @@ public abstract sealed class BikeFlashUploadArgs
       }
 
       public static BikeFlashUploadArgs.Configuration copy$default(
-         BikeFlashUploadArgs.Configuration var0, Set var1, Set var2, CompleteConfiguration var3, BikeFlashFlags var4, int var5, Object var6
+         BikeFlashUploadArgs.Configuration this$0, Set filesInManifest, Set componentsToConfigure, CompleteConfiguration configuration, BikeFlashFlags flags, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.filesInManifest;
+         if ((mask & 1) != 0) {
+            filesInManifest = this$0.filesInManifest;
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.componentsToConfigure;
+         if ((mask & 2) != 0) {
+            componentsToConfigure = this$0.componentsToConfigure;
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.configuration;
+         if ((mask & 4) != 0) {
+            configuration = this$0.configuration;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.flags;
+         if ((mask & 8) != 0) {
+            flags = this$0.flags;
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return this$0.copy(filesInManifest, componentsToConfigure, configuration, flags);
       }
 
       @NotNull
@@ -226,14 +226,14 @@ public abstract sealed class BikeFlashUploadArgs
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeFlashUploadArgs.Configuration var2)) {
+         } else if (!(other instanceof BikeFlashUploadArgs.Configuration otherConfiguration)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.filesInManifest, var2.filesInManifest)) {
+         } else if (!Intrinsics.areEqual(this.filesInManifest, otherConfiguration.filesInManifest)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.componentsToConfigure, var2.componentsToConfigure)) {
+         } else if (!Intrinsics.areEqual(this.componentsToConfigure, otherConfiguration.componentsToConfigure)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.configuration, var2.configuration) ? false : Intrinsics.areEqual(this.flags, var2.flags);
+            return !Intrinsics.areEqual(this.configuration, otherConfiguration.configuration) ? false : Intrinsics.areEqual(this.flags, otherConfiguration.flags);
          }
       }
    }
@@ -384,25 +384,25 @@ public abstract sealed class BikeFlashUploadArgs
       }
 
       public static BikeFlashUploadArgs.ConfigurationContainers copy$default(
-         BikeFlashUploadArgs.ConfigurationContainers var0, Set var1, Set var2, CompleteConfiguration var3, BikeFlashFlags var4, int var5, Object var6
+         BikeFlashUploadArgs.ConfigurationContainers this$0, Set expectedComponents, Set configurationContainers, CompleteConfiguration completeConfig, BikeFlashFlags flags, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.getExpectedComponents();
+         if ((mask & 1) != 0) {
+            expectedComponents = this$0.getExpectedComponents();
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.configurationContainers;
+         if ((mask & 2) != 0) {
+            configurationContainers = this$0.configurationContainers;
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.completeConfig;
+         if ((mask & 4) != 0) {
+            completeConfig = this$0.completeConfig;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.flags;
+         if ((mask & 8) != 0) {
+            flags = this$0.flags;
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return this$0.copy(expectedComponents, configurationContainers, completeConfig, flags);
       }
 
       @NotNull
@@ -431,14 +431,14 @@ public abstract sealed class BikeFlashUploadArgs
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeFlashUploadArgs.ConfigurationContainers var2)) {
+         } else if (!(other instanceof BikeFlashUploadArgs.ConfigurationContainers otherConfigurationContainers)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getExpectedComponents(), var2.getExpectedComponents())) {
+         } else if (!Intrinsics.areEqual(this.getExpectedComponents(), otherConfigurationContainers.getExpectedComponents())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.configurationContainers, var2.configurationContainers)) {
+         } else if (!Intrinsics.areEqual(this.configurationContainers, otherConfigurationContainers.configurationContainers)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.completeConfig, var2.completeConfig) ? false : Intrinsics.areEqual(this.flags, var2.flags);
+            return !Intrinsics.areEqual(this.completeConfig, otherConfigurationContainers.completeConfig) ? false : Intrinsics.areEqual(this.flags, otherConfigurationContainers.flags);
          }
       }
    }
@@ -614,29 +614,29 @@ public abstract sealed class BikeFlashUploadArgs
       }
 
       public static BikeFlashUploadArgs.Direct copy$default(
-         BikeFlashUploadArgs.Direct var0, Set var1, Set var2, Set var3, byte[] var4, BikeFlashFlags var5, int var6, Object var7
+         BikeFlashUploadArgs.Direct this$0, Set expectedComponents, Set filesInManifest, Set configCcfs, byte[] brcBackup, BikeFlashFlags flags, int mask, Object marker
       ) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.getExpectedComponents();
+         if ((mask & 1) != 0) {
+            expectedComponents = this$0.getExpectedComponents();
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.filesInManifest;
+         if ((mask & 2) != 0) {
+            filesInManifest = this$0.filesInManifest;
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.configCcfs;
+         if ((mask & 4) != 0) {
+            configCcfs = this$0.configCcfs;
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.brcBackup;
+         if ((mask & 8) != 0) {
+            brcBackup = this$0.brcBackup;
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.flags;
+         if ((mask & 16) != 0) {
+            flags = this$0.flags;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5);
+         return this$0.copy(expectedComponents, filesInManifest, configCcfs, brcBackup, flags);
       }
 
       @NotNull
@@ -668,16 +668,16 @@ public abstract sealed class BikeFlashUploadArgs
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeFlashUploadArgs.Direct var2)) {
+         } else if (!(other instanceof BikeFlashUploadArgs.Direct otherDirect)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getExpectedComponents(), var2.getExpectedComponents())) {
+         } else if (!Intrinsics.areEqual(this.getExpectedComponents(), otherDirect.getExpectedComponents())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.filesInManifest, var2.filesInManifest)) {
+         } else if (!Intrinsics.areEqual(this.filesInManifest, otherDirect.filesInManifest)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.configCcfs, var2.configCcfs)) {
+         } else if (!Intrinsics.areEqual(this.configCcfs, otherDirect.configCcfs)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.brcBackup, var2.brcBackup) ? false : Intrinsics.areEqual(this.flags, var2.flags);
+            return !Intrinsics.areEqual(this.brcBackup, otherDirect.brcBackup) ? false : Intrinsics.areEqual(this.flags, otherDirect.flags);
          }
       }
    }

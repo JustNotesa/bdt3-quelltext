@@ -74,16 +74,16 @@ public final class BrandDto {
       return new BrandDto(id, name);
    }
 
-   public static BrandDto copy$default(BrandDto var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.id;
+   public static BrandDto copy$default(BrandDto self, String id, String name, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = self.name;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(id, name);
    }
 
    @NotNull
@@ -102,10 +102,10 @@ public final class BrandDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BrandDto var2)) {
+      } else if (!(other instanceof BrandDto otherBrandDto)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.name, var2.name);
+         return !Intrinsics.areEqual(this.id, otherBrandDto.id) ? false : Intrinsics.areEqual(this.name, otherBrandDto.name);
       }
    }
 }

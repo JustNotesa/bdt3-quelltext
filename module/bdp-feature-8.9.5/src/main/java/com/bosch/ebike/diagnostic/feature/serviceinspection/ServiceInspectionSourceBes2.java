@@ -132,25 +132,25 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
    @NotNull
    public final InspectionCategoryType getCategoryType$bdp_feature(@NotNull Bes2Component it) {
       Intrinsics.checkNotNullParameter(it, "it");
-      Bes2Component var2 = it;
-      InspectionCategoryType var10000;
-      if (Intrinsics.areEqual(var2, BatteryOne.INSTANCE)) {
-         var10000 = InspectionCategoryType.BATTERY;
-      } else if (Intrinsics.areEqual(var2, BatteryTwo.INSTANCE)) {
-         var10000 = InspectionCategoryType.BATTERY;
-      } else if (Intrinsics.areEqual(var2, Display.INSTANCE)) {
-         var10000 = InspectionCategoryType.HEAD_UNIT;
-      } else if (Intrinsics.areEqual(var2, Motor.INSTANCE)) {
-         var10000 = InspectionCategoryType.DRIVE_UNIT;
+      Bes2Component component = it;
+      InspectionCategoryType categoryType;
+      if (Intrinsics.areEqual(component, BatteryOne.INSTANCE)) {
+         categoryType = InspectionCategoryType.BATTERY;
+      } else if (Intrinsics.areEqual(component, BatteryTwo.INSTANCE)) {
+         categoryType = InspectionCategoryType.BATTERY;
+      } else if (Intrinsics.areEqual(component, Display.INSTANCE)) {
+         categoryType = InspectionCategoryType.HEAD_UNIT;
+      } else if (Intrinsics.areEqual(component, Motor.INSTANCE)) {
+         categoryType = InspectionCategoryType.DRIVE_UNIT;
       } else {
-         if (!Intrinsics.areEqual(var2, ABS.INSTANCE)) {
+         if (!Intrinsics.areEqual(component, ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = InspectionCategoryType.ABS;
+         categoryType = InspectionCategoryType.ABS;
       }
 
-      return var10000;
+      return categoryType;
    }
 
    @Override
@@ -219,10 +219,10 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
 
       @Nullable
       public final Object invoke(@NotNull String p1, @NotNull String p2, @Nullable Continuation<? super BikeIdentifier.Bes2BikeIdentifier> p3) {
-         ServiceInspectionSourceBes2.getBikeIdentifier$1 var4 = new ServiceInspectionSourceBes2.getBikeIdentifier$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ServiceInspectionSourceBes2.getBikeIdentifier$1 lambda = new ServiceInspectionSourceBes2.getBikeIdentifier$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -277,23 +277,23 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
                ResultKt.throwOnFailure($result);
                boolean conn = this.Z$0;
                ProductName productName = (ProductName)this.L$0;
-               InspectionCategory var10000;
+               InspectionCategory inspectionCategory;
                if (conn) {
 
-                  InspectionCategoryType var10002 = this.$category;
-                  TYPE_VARIANT var10003 = this.$infoService.getTypeVariant().getValue();
-                  if (var10003 == null) {
-                     var10003 = this.$fallbackTypeVariant;
+                  InspectionCategoryType category = this.$category;
+                  TYPE_VARIANT typeVariant = this.$infoService.getTypeVariant().getValue();
+                  if (typeVariant == null) {
+                     typeVariant = this.$fallbackTypeVariant;
                   }
 
-                  var10000 = new InspectionCategory(
-                     var10002, var10003, this.$infoService.getSerialNumber().getValue(), productName.toInspectionCategoryName()
+                  inspectionCategory = new InspectionCategory(
+                     category, typeVariant, this.$infoService.getSerialNumber().getValue(), productName.toInspectionCategoryName()
                   );
                } else {
-                  var10000 = (InspectionCategory)null;
+                  inspectionCategory = (InspectionCategory)null;
                }
 
-               return var10000;
+               return inspectionCategory;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -301,12 +301,12 @@ public final class ServiceInspectionSourceBes2 extends Bes2CombiningBikeService 
 
       @Nullable
       public final Object invoke(boolean p1, @NotNull ProductName p2, @Nullable Continuation<? super InspectionCategory> p3) {
-         ServiceInspectionSourceBes2.toServiceInspectionComponent$1 var4 = new ServiceInspectionSourceBes2.toServiceInspectionComponent$1(
+         ServiceInspectionSourceBes2.toServiceInspectionComponent$1 lambda = new ServiceInspectionSourceBes2.toServiceInspectionComponent$1(
             this.$category, this.$infoService, this.$fallbackTypeVariant, p3
          );
-         var4.Z$0 = p1;
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         lambda.Z$0 = p1;
+         lambda.L$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override

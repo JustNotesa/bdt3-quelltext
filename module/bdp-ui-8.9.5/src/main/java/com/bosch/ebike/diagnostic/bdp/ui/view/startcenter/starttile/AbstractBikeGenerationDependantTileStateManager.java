@@ -105,11 +105,11 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       Intrinsics.checkNotNullParameter(settings, "settings");
       this.generationService = generationService;
       this.settings = settings;
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(
          AbstractBikeGenerationDependantTileStateManager.BikeGenerationStartTileTextProperties.class
       );
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.bikeGenerationStartTileTexts = (AbstractBikeGenerationDependantTileStateManager.BikeGenerationStartTileTextProperties)var10001;
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.bikeGenerationStartTileTexts = (AbstractBikeGenerationDependantTileStateManager.BikeGenerationStartTileTextProperties)textProperties;
    }
 
    @Override
@@ -180,38 +180,38 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    private final TileState handleIbdState(States states, BikeGeneration bikeGeneration) {
-      Pair var3 = TuplesKt.to(states, bikeGeneration);
-      return Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_IBD, BikeGeneration.BES2))
+      Pair stateAndGeneration = TuplesKt.to(states, bikeGeneration);
+      return Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_IBD, BikeGeneration.BES2))
          ? TileState.VISIBLE
          : (
-            Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_IBD, BikeGeneration.BES3))
+            Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_IBD, BikeGeneration.BES3))
                ? TileState.VISIBLE
                : (
-                  Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.BES2))
+                  Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.BES2))
                      ? TileState.LOGIN_BES2
                      : (
-                        Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.NONE))
+                        Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.NONE))
                            ? this.bes2Workaround()
                            : (
-                              Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.BES3))
+                              Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_IBD, BikeGeneration.BES3))
                                  ? TileState.LOGIN
                                  : (
-                                    Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.BES2))
+                                    Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.BES2))
                                        ? TileState.LOGIN_BES2
                                        : (
-                                          Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.NONE))
+                                          Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.NONE))
                                              ? this.bes2Workaround()
                                              : (
-                                                Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.BES3))
+                                                Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_IBD, BikeGeneration.BES3))
                                                    ? TileState.LOGIN
                                                    : (
-                                                      Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.BES2))
+                                                      Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.BES2))
                                                          ? TileState.LOGIN_BES2
                                                          : (
-                                                            Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.NONE))
+                                                            Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.NONE))
                                                                ? this.bes2Workaround()
                                                                : (
-                                                                  Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.BES3))
+                                                                  Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_IBD, BikeGeneration.BES3))
                                                                      ? TileState.LOGIN
                                                                      : this.getConnectionProblemState(bikeGeneration)
                                                                )
@@ -227,64 +227,64 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    private final TileState handleOemAdminAndSpState(States states, BikeGeneration bikeGeneration) {
-      Pair var3 = TuplesKt.to(states, bikeGeneration);
-      return Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_OEM, BikeGeneration.BES3))
+      Pair stateAndGeneration = TuplesKt.to(states, bikeGeneration);
+      return Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_OEM, BikeGeneration.BES3))
          ? TileState.VISIBLE
          : (
-            Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.BES3))
+            Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.BES3))
                ? TileState.VISIBLE
                : (
-                  Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.BES3))
+                  Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.BES3))
                      ? TileState.VISIBLE
                      : (
-                        Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.BES3))
+                        Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.BES3))
                            ? TileState.VISIBLE
                            : (
-                              Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_OEM, BikeGeneration.BES2))
+                              Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_OEM, BikeGeneration.BES2))
                                  ? TileState.VISIBLE
                                  : (
-                                    Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.BES2))
+                                    Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.BES2))
                                        ? TileState.LOGIN_BES2
                                        : (
-                                          Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.NONE))
+                                          Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_OEM, BikeGeneration.NONE))
                                              ? this.bes2Workaround()
                                              : (
-                                                Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.BES2))
+                                                Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.BES2))
                                                    ? TileState.LOGIN_BES2
                                                    : (
-                                                      Intrinsics.areEqual(var3, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.NONE))
+                                                      Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGIN_FAILED_OEM, BikeGeneration.NONE))
                                                          ? this.bes2Workaround()
                                                          : (
-                                                            Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.BES2))
+                                                            Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.BES2))
                                                                ? TileState.LOGIN_BES2
                                                                : (
-                                                                  Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.NONE))
+                                                                  Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_OEM, BikeGeneration.NONE))
                                                                      ? this.bes2Workaround()
                                                                      : (
-                                                                        Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_SP, BikeGeneration.BES2))
+                                                                        Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_SP, BikeGeneration.BES2))
                                                                            ? TileState.VISIBLE
                                                                            : (
-                                                                              Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_SP, BikeGeneration.BES3))
+                                                                              Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_SP, BikeGeneration.BES3))
                                                                                  ? TileState.VISIBLE
                                                                                  : (
                                                                                     Intrinsics.areEqual(
-                                                                                          var3, TuplesKt.to(States.LOGGED_OUT_SP, BikeGeneration.BES3)
+                                                                                          stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_SP, BikeGeneration.BES3)
                                                                                        )
                                                                                        ? TileState.VISIBLE
                                                                                        : (
                                                                                           Intrinsics.areEqual(
-                                                                                                var3, TuplesKt.to(States.LOGGED_OUT_SP, BikeGeneration.BES2)
+                                                                                                stateAndGeneration, TuplesKt.to(States.LOGGED_OUT_SP, BikeGeneration.BES2)
                                                                                              )
                                                                                              ? TileState.LOGIN_BES2
                                                                                              : (
                                                                                                 Intrinsics.areEqual(
-                                                                                                      var3,
+                                                                                                      stateAndGeneration,
                                                                                                       TuplesKt.to(States.LOGGED_OUT_SP, BikeGeneration.NONE)
                                                                                                    )
                                                                                                    ? this.bes2Workaround()
                                                                                                    : (
                                                                                                       Intrinsics.areEqual(
-                                                                                                            var3,
+                                                                                                            stateAndGeneration,
                                                                                                             TuplesKt.to(
                                                                                                                States.LOGIN_FAILED_SP, BikeGeneration.BES3
                                                                                                             )
@@ -292,7 +292,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
                                                                                                          ? TileState.VISIBLE
                                                                                                          : (
                                                                                                             Intrinsics.areEqual(
-                                                                                                                  var3,
+                                                                                                                  stateAndGeneration,
                                                                                                                   TuplesKt.to(
                                                                                                                      States.LOGIN_FAILED_SP,
                                                                                                                      BikeGeneration.BES2
@@ -301,7 +301,7 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
                                                                                                                ? TileState.LOGIN_BES2
                                                                                                                : (
                                                                                                                   Intrinsics.areEqual(
-                                                                                                                        var3,
+                                                                                                                        stateAndGeneration,
                                                                                                                         TuplesKt.to(
                                                                                                                            States.LOGIN_FAILED_SP,
                                                                                                                            BikeGeneration.NONE
@@ -336,29 +336,29 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
          return TileState.INVISIBLE;
       }
 
-      Pair var3 = TuplesKt.to(states, bikeGeneration);
-      return Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_OEM_WORKER, BikeGeneration.BES2))
+      Pair stateAndGeneration = TuplesKt.to(states, bikeGeneration);
+      return Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_OEM_WORKER, BikeGeneration.BES2))
          ? TileState.VISIBLE
          : (
-            Intrinsics.areEqual(var3, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.BES2))
+            Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.BES2))
                ? TileState.LOGIN_BES2_DISABLED
                : (
-                  Intrinsics.areEqual(var3, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.NONE))
+                  Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.NONE))
                      ? this.bes2DisabledWorkaround()
                      : (
-                        Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.BES2))
+                        Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.BES2))
                            ? TileState.LOGIN_BES2_DISABLED
                            : (
-                              Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.NONE))
+                              Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.NONE))
                                  ? this.bes2DisabledWorkaround()
                                  : (
-                                    Intrinsics.areEqual(var3, TuplesKt.to(States.LOGGED_IN_OEM_WORKER, BikeGeneration.BES3))
+                                    Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.LOGGED_IN_OEM_WORKER, BikeGeneration.BES3))
                                        ? TileState.VISIBLE
                                        : (
-                                          Intrinsics.areEqual(var3, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.BES3))
+                                          Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.ROLE_UNKNOWN_OEM_WORKER_NO_DONGLE, BikeGeneration.BES3))
                                              ? TileState.VISIBLE
                                              : (
-                                                Intrinsics.areEqual(var3, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.BES3))
+                                                Intrinsics.areEqual(stateAndGeneration, TuplesKt.to(States.OFFLINE_MODE_WORKER, BikeGeneration.BES3))
                                                    ? TileState.VISIBLE
                                                    : this.getConnectionProblemState(bikeGeneration)
                                              )
@@ -379,8 +379,8 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    private final TileState getConnectionProblemState(BikeGeneration bikeGeneration) {
-      BikeGeneration[] var2 = new BikeGeneration[]{BikeGeneration.BES2, BikeGeneration.BES3};
-      return !CollectionsKt.listOf(var2).contains(bikeGeneration) ? TileState.ANALYZE_CONNECTION_PROBLEM : TileState.INVISIBLE;
+      BikeGeneration[] knownGenerations = new BikeGeneration[]{BikeGeneration.BES2, BikeGeneration.BES3};
+      return !CollectionsKt.listOf(knownGenerations).contains(bikeGeneration) ? TileState.ANALYZE_CONNECTION_PROBLEM : TileState.INVISIBLE;
    }
 
    private final BikeGeneration getBikeGenerationFilteredByFeatureFlag(BikeGeneration bikeGeneration) {
@@ -391,28 +391,28 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    private final Object doUpdateTileState(BikeGeneration bikeGeneration, States state, Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(bikeGeneration, state), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(bikeGeneration, state), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    static Object doUpdateTileState$default(
-      AbstractBikeGenerationDependantTileStateManager var0, BikeGeneration var1, States var2, Continuation var3, int var4, Object var5
+      AbstractBikeGenerationDependantTileStateManager instance, BikeGeneration bikeGeneration, States state, Continuation completion, int mask, Object marker
    ) {
-      if (var5 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: doUpdateTileState");
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.getUiParticipantMixin().getBus().read(CurrentState.INSTANCE);
+      if ((mask & 2) != 0) {
+         state = instance.getUiParticipantMixin().getBus().read(CurrentState.INSTANCE);
       }
 
-      return var0.doUpdateTileState(var1, var2, var3);
+      return instance.doUpdateTileState(bikeGeneration, state, completion);
    }
 
    @Nullable
    protected final Object doUpdateTileState(@NotNull Continuation<? super Unit> $completion) {
-      Object var10000 = doUpdateTileState$default(this, this.generationService.getGeneration().getValue(), null, $completion, 2, null);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = doUpdateTileState$default(this, this.generationService.getGeneration().getValue(), null, $completion, 2, null);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    @Nullable
@@ -422,8 +422,8 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
    }
 
    static Object doUpdateTileState$suspendImpl(AbstractBikeGenerationDependantTileStateManager $this, States state, Continuation $completion) {
-      Object var10000 = $this.doUpdateTileState($this.generationService.getGeneration().getValue(), state, $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = $this.doUpdateTileState($this.generationService.getGeneration().getValue(), state, $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    @NotNull
@@ -502,17 +502,17 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Short it = (Short)this.L$0;
                AbstractBikeGenerationDependantTileStateManager.access$setBes2Pid$p(this.this$0, it);
-               AbstractBikeGenerationDependantTileStateManager var10000 = this.this$0;
-               Continuation var10001 = this;
+               AbstractBikeGenerationDependantTileStateManager manager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.doUpdateTileState(var10001) == var3) {
-                  return var3;
+               if (manager.doUpdateTileState(continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -528,9 +528,9 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractBikeGenerationDependantTileStateManager.doInit$1 var3 = new AbstractBikeGenerationDependantTileStateManager.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         AbstractBikeGenerationDependantTileStateManager.doInit$1 continuation = new AbstractBikeGenerationDependantTileStateManager.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -568,16 +568,16 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeGeneration it = (BikeGeneration)this.L$0;
-               AbstractBikeGenerationDependantTileStateManager var10000 = this.this$0;
-               Continuation var10003 = this;
+               AbstractBikeGenerationDependantTileStateManager manager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractBikeGenerationDependantTileStateManager.doUpdateTileState$default(var10000, it, null, var10003, 2, null) == var3) {
-                  return var3;
+               if (AbstractBikeGenerationDependantTileStateManager.doUpdateTileState$default(manager, it, null, continuation, 2, null) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -593,9 +593,9 @@ public abstract class AbstractBikeGenerationDependantTileStateManager extends Ab
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractBikeGenerationDependantTileStateManager.doInit$2 var3 = new AbstractBikeGenerationDependantTileStateManager.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         AbstractBikeGenerationDependantTileStateManager.doInit$2 continuation = new AbstractBikeGenerationDependantTileStateManager.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

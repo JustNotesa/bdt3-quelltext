@@ -186,6 +186,6 @@ public class ProductionDataController extends ConfigurationDetailsController {
    }
 
    public interface Factory {
-      ProductionDataController get(ProductionDataTileViewModel var1);
+      ProductionDataController get(ProductionDataTileViewModel model);
    }
 }

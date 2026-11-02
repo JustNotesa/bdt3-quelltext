@@ -255,68 +255,68 @@ public final class ExternalFile {
    }
 
    public ExternalFile(
-      String var1,
-      String var2,
-      Boolean var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      ExternalFile.Category var12,
-      ExternalFile.Connector var13,
-      String var14,
-      String var15,
-      String var16,
-      ExternalFile.ConversionStatus var17,
-      String var18,
-      String var19,
-      String var20,
-      String var21,
-      String var22,
-      String var23,
-      ExternalFile.Origin var24,
-      String var25,
-      Double var26,
-      String var27,
-      String var28,
-      Double var29,
-      int var30,
-      DefaultConstructorMarker var31
+      String id,
+      String ownerId,
+      Boolean isDeleted,
+      String name,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String lastViewedDate,
+      String lastReferencedDate,
+      ExternalFile.Category category,
+      ExternalFile.Connector connector,
+      String contentVersionId,
+      String conversionJobId,
+      String conversionMessage,
+      ExternalFile.ConversionStatus conversionStatus,
+      String description,
+      String fileExtension,
+      String fileUrlExpiration,
+      String fileUrl,
+      String lastUploadDatetime,
+      String mimeType,
+      ExternalFile.Origin origin,
+      String originalFileName,
+      Double propertySize,
+      String sourceContentDocumentId,
+      String storageReferenceId,
+      Double uploadTries,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var30 & 1) != 0 ? null : var1),
-         (String)((var30 & 2) != 0 ? null : var2),
-         (Boolean)((var30 & 4) != 0 ? null : var3),
-         (String)((var30 & 8) != 0 ? null : var4),
-         (String)((var30 & 16) != 0 ? null : var5),
-         (String)((var30 & 32) != 0 ? null : var6),
-         (String)((var30 & 64) != 0 ? null : var7),
-         (String)((var30 & 128) != 0 ? null : var8),
-         (String)((var30 & 256) != 0 ? null : var9),
-         (String)((var30 & 512) != 0 ? null : var10),
-         (String)((var30 & 1024) != 0 ? null : var11),
-         (ExternalFile.Category)((var30 & 2048) != 0 ? null : var12),
-         (ExternalFile.Connector)((var30 & 4096) != 0 ? null : var13),
-         (String)((var30 & 8192) != 0 ? null : var14),
-         (String)((var30 & 16384) != 0 ? null : var15),
-         (String)((var30 & 32768) != 0 ? null : var16),
-         (ExternalFile.ConversionStatus)((var30 & 65536) != 0 ? null : var17),
-         (String)((var30 & 131072) != 0 ? null : var18),
-         (String)((var30 & 262144) != 0 ? null : var19),
-         (String)((var30 & 524288) != 0 ? null : var20),
-         (String)((var30 & 1048576) != 0 ? null : var21),
-         (String)((var30 & 2097152) != 0 ? null : var22),
-         (String)((var30 & 4194304) != 0 ? null : var23),
-         (ExternalFile.Origin)((var30 & 8388608) != 0 ? null : var24),
-         (String)((var30 & 16777216) != 0 ? null : var25),
-         (Double)((var30 & 33554432) != 0 ? null : var26),
-         (String)((var30 & 67108864) != 0 ? null : var27),
-         (String)((var30 & 134217728) != 0 ? null : var28),
-         (Double)((var30 & 268435456) != 0 ? null : var29)
+         (String)((mask & 1) != 0 ? null : id),
+         (String)((mask & 2) != 0 ? null : ownerId),
+         (Boolean)((mask & 4) != 0 ? null : isDeleted),
+         (String)((mask & 8) != 0 ? null : name),
+         (String)((mask & 16) != 0 ? null : createdDate),
+         (String)((mask & 32) != 0 ? null : createdById),
+         (String)((mask & 64) != 0 ? null : lastModifiedDate),
+         (String)((mask & 128) != 0 ? null : lastModifiedById),
+         (String)((mask & 256) != 0 ? null : systemModstamp),
+         (String)((mask & 512) != 0 ? null : lastViewedDate),
+         (String)((mask & 1024) != 0 ? null : lastReferencedDate),
+         (ExternalFile.Category)((mask & 2048) != 0 ? null : category),
+         (ExternalFile.Connector)((mask & 4096) != 0 ? null : connector),
+         (String)((mask & 8192) != 0 ? null : contentVersionId),
+         (String)((mask & 16384) != 0 ? null : conversionJobId),
+         (String)((mask & 32768) != 0 ? null : conversionMessage),
+         (ExternalFile.ConversionStatus)((mask & 65536) != 0 ? null : conversionStatus),
+         (String)((mask & 131072) != 0 ? null : description),
+         (String)((mask & 262144) != 0 ? null : fileExtension),
+         (String)((mask & 524288) != 0 ? null : fileUrlExpiration),
+         (String)((mask & 1048576) != 0 ? null : fileUrl),
+         (String)((mask & 2097152) != 0 ? null : lastUploadDatetime),
+         (String)((mask & 4194304) != 0 ? null : mimeType),
+         (ExternalFile.Origin)((mask & 8388608) != 0 ? null : origin),
+         (String)((mask & 16777216) != 0 ? null : originalFileName),
+         (Double)((mask & 33554432) != 0 ? null : propertySize),
+         (String)((mask & 67108864) != 0 ? null : sourceContentDocumentId),
+         (String)((mask & 134217728) != 0 ? null : storageReferenceId),
+         (Double)((mask & 268435456) != 0 ? null : uploadTries)
       );
    }
 
@@ -676,185 +676,185 @@ public final class ExternalFile {
    }
 
    public static ExternalFile copy$default(
-      ExternalFile var0,
-      String var1,
-      String var2,
-      Boolean var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      ExternalFile.Category var12,
-      ExternalFile.Connector var13,
-      String var14,
-      String var15,
-      String var16,
-      ExternalFile.ConversionStatus var17,
-      String var18,
-      String var19,
-      String var20,
-      String var21,
-      String var22,
-      String var23,
-      ExternalFile.Origin var24,
-      String var25,
-      Double var26,
-      String var27,
-      String var28,
-      Double var29,
-      int var30,
-      Object var31
+      ExternalFile self,
+      String id,
+      String ownerId,
+      Boolean isDeleted,
+      String name,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String lastViewedDate,
+      String lastReferencedDate,
+      ExternalFile.Category category,
+      ExternalFile.Connector connector,
+      String contentVersionId,
+      String conversionJobId,
+      String conversionMessage,
+      ExternalFile.ConversionStatus conversionStatus,
+      String description,
+      String fileExtension,
+      String fileUrlExpiration,
+      String fileUrl,
+      String lastUploadDatetime,
+      String mimeType,
+      ExternalFile.Origin origin,
+      String originalFileName,
+      Double propertySize,
+      String sourceContentDocumentId,
+      String storageReferenceId,
+      Double uploadTries,
+      int mask,
+      Object marker
    ) {
-      if ((var30 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var30 & 2) != 0) {
-         var2 = var0.ownerId;
+      if ((mask & 2) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var30 & 4) != 0) {
-         var3 = var0.isDeleted;
+      if ((mask & 4) != 0) {
+         isDeleted = self.isDeleted;
       }
 
-      if ((var30 & 8) != 0) {
-         var4 = var0.name;
+      if ((mask & 8) != 0) {
+         name = self.name;
       }
 
-      if ((var30 & 16) != 0) {
-         var5 = var0.createdDate;
+      if ((mask & 16) != 0) {
+         createdDate = self.createdDate;
       }
 
-      if ((var30 & 32) != 0) {
-         var6 = var0.createdById;
+      if ((mask & 32) != 0) {
+         createdById = self.createdById;
       }
 
-      if ((var30 & 64) != 0) {
-         var7 = var0.lastModifiedDate;
+      if ((mask & 64) != 0) {
+         lastModifiedDate = self.lastModifiedDate;
       }
 
-      if ((var30 & 128) != 0) {
-         var8 = var0.lastModifiedById;
+      if ((mask & 128) != 0) {
+         lastModifiedById = self.lastModifiedById;
       }
 
-      if ((var30 & 256) != 0) {
-         var9 = var0.systemModstamp;
+      if ((mask & 256) != 0) {
+         systemModstamp = self.systemModstamp;
       }
 
-      if ((var30 & 512) != 0) {
-         var10 = var0.lastViewedDate;
+      if ((mask & 512) != 0) {
+         lastViewedDate = self.lastViewedDate;
       }
 
-      if ((var30 & 1024) != 0) {
-         var11 = var0.lastReferencedDate;
+      if ((mask & 1024) != 0) {
+         lastReferencedDate = self.lastReferencedDate;
       }
 
-      if ((var30 & 2048) != 0) {
-         var12 = var0.category;
+      if ((mask & 2048) != 0) {
+         category = self.category;
       }
 
-      if ((var30 & 4096) != 0) {
-         var13 = var0.connector;
+      if ((mask & 4096) != 0) {
+         connector = self.connector;
       }
 
-      if ((var30 & 8192) != 0) {
-         var14 = var0.contentVersionId;
+      if ((mask & 8192) != 0) {
+         contentVersionId = self.contentVersionId;
       }
 
-      if ((var30 & 16384) != 0) {
-         var15 = var0.conversionJobId;
+      if ((mask & 16384) != 0) {
+         conversionJobId = self.conversionJobId;
       }
 
-      if ((var30 & 32768) != 0) {
-         var16 = var0.conversionMessage;
+      if ((mask & 32768) != 0) {
+         conversionMessage = self.conversionMessage;
       }
 
-      if ((var30 & 65536) != 0) {
-         var17 = var0.conversionStatus;
+      if ((mask & 65536) != 0) {
+         conversionStatus = self.conversionStatus;
       }
 
-      if ((var30 & 131072) != 0) {
-         var18 = var0.description;
+      if ((mask & 131072) != 0) {
+         description = self.description;
       }
 
-      if ((var30 & 262144) != 0) {
-         var19 = var0.fileExtension;
+      if ((mask & 262144) != 0) {
+         fileExtension = self.fileExtension;
       }
 
-      if ((var30 & 524288) != 0) {
-         var20 = var0.fileUrlExpiration;
+      if ((mask & 524288) != 0) {
+         fileUrlExpiration = self.fileUrlExpiration;
       }
 
-      if ((var30 & 1048576) != 0) {
-         var21 = var0.fileUrl;
+      if ((mask & 1048576) != 0) {
+         fileUrl = self.fileUrl;
       }
 
-      if ((var30 & 2097152) != 0) {
-         var22 = var0.lastUploadDatetime;
+      if ((mask & 2097152) != 0) {
+         lastUploadDatetime = self.lastUploadDatetime;
       }
 
-      if ((var30 & 4194304) != 0) {
-         var23 = var0.mimeType;
+      if ((mask & 4194304) != 0) {
+         mimeType = self.mimeType;
       }
 
-      if ((var30 & 8388608) != 0) {
-         var24 = var0.origin;
+      if ((mask & 8388608) != 0) {
+         origin = self.origin;
       }
 
-      if ((var30 & 16777216) != 0) {
-         var25 = var0.originalFileName;
+      if ((mask & 16777216) != 0) {
+         originalFileName = self.originalFileName;
       }
 
-      if ((var30 & 33554432) != 0) {
-         var26 = var0.propertySize;
+      if ((mask & 33554432) != 0) {
+         propertySize = self.propertySize;
       }
 
-      if ((var30 & 67108864) != 0) {
-         var27 = var0.sourceContentDocumentId;
+      if ((mask & 67108864) != 0) {
+         sourceContentDocumentId = self.sourceContentDocumentId;
       }
 
-      if ((var30 & 134217728) != 0) {
-         var28 = var0.storageReferenceId;
+      if ((mask & 134217728) != 0) {
+         storageReferenceId = self.storageReferenceId;
       }
 
-      if ((var30 & 268435456) != 0) {
-         var29 = var0.uploadTries;
+      if ((mask & 268435456) != 0) {
+         uploadTries = self.uploadTries;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29
+      return self.copy(
+         id,
+         ownerId,
+         isDeleted,
+         name,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         lastViewedDate,
+         lastReferencedDate,
+         category,
+         connector,
+         contentVersionId,
+         conversionJobId,
+         conversionMessage,
+         conversionStatus,
+         description,
+         fileExtension,
+         fileUrlExpiration,
+         fileUrl,
+         lastUploadDatetime,
+         mimeType,
+         origin,
+         originalFileName,
+         propertySize,
+         sourceContentDocumentId,
+         storageReferenceId,
+         uploadTries
       );
    }
 
@@ -959,66 +959,66 @@ public final class ExternalFile {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExternalFile var2)) {
+      } else if (!(other instanceof ExternalFile otherExternalFile)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherExternalFile.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherExternalFile.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherExternalFile.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherExternalFile.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherExternalFile.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherExternalFile.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherExternalFile.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherExternalFile.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherExternalFile.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherExternalFile.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherExternalFile.lastReferencedDate)) {
          return false;
-      } else if (this.category != var2.category) {
+      } else if (this.category != otherExternalFile.category) {
          return false;
-      } else if (this.connector != var2.connector) {
+      } else if (this.connector != otherExternalFile.connector) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contentVersionId, var2.contentVersionId)) {
+      } else if (!Intrinsics.areEqual(this.contentVersionId, otherExternalFile.contentVersionId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.conversionJobId, var2.conversionJobId)) {
+      } else if (!Intrinsics.areEqual(this.conversionJobId, otherExternalFile.conversionJobId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.conversionMessage, var2.conversionMessage)) {
+      } else if (!Intrinsics.areEqual(this.conversionMessage, otherExternalFile.conversionMessage)) {
          return false;
-      } else if (this.conversionStatus != var2.conversionStatus) {
+      } else if (this.conversionStatus != otherExternalFile.conversionStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherExternalFile.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileExtension, var2.fileExtension)) {
+      } else if (!Intrinsics.areEqual(this.fileExtension, otherExternalFile.fileExtension)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileUrlExpiration, var2.fileUrlExpiration)) {
+      } else if (!Intrinsics.areEqual(this.fileUrlExpiration, otherExternalFile.fileUrlExpiration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileUrl, var2.fileUrl)) {
+      } else if (!Intrinsics.areEqual(this.fileUrl, otherExternalFile.fileUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastUploadDatetime, var2.lastUploadDatetime)) {
+      } else if (!Intrinsics.areEqual(this.lastUploadDatetime, otherExternalFile.lastUploadDatetime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mimeType, var2.mimeType)) {
+      } else if (!Intrinsics.areEqual(this.mimeType, otherExternalFile.mimeType)) {
          return false;
-      } else if (this.origin != var2.origin) {
+      } else if (this.origin != otherExternalFile.origin) {
          return false;
-      } else if (!Intrinsics.areEqual(this.originalFileName, var2.originalFileName)) {
+      } else if (!Intrinsics.areEqual(this.originalFileName, otherExternalFile.originalFileName)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.propertySize, (Object)var2.propertySize)) {
+      } else if (!Intrinsics.areEqual((Object)this.propertySize, (Object)otherExternalFile.propertySize)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.sourceContentDocumentId, var2.sourceContentDocumentId)) {
+      } else if (!Intrinsics.areEqual(this.sourceContentDocumentId, otherExternalFile.sourceContentDocumentId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.storageReferenceId, var2.storageReferenceId)
+         return !Intrinsics.areEqual(this.storageReferenceId, otherExternalFile.storageReferenceId)
             ? false
-            : Intrinsics.areEqual((Object)this.uploadTries, (Object)var2.uploadTries);
+            : Intrinsics.areEqual((Object)this.uploadTries, (Object)otherExternalFile.uploadTries);
       }
    }
 

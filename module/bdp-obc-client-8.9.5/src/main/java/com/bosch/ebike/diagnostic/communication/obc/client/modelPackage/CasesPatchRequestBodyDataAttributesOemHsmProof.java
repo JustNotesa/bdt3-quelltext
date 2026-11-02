@@ -82,17 +82,17 @@ public final class CasesPatchRequestBodyDataAttributesOemHsmProof {
    }
 
    public static CasesPatchRequestBodyDataAttributesOemHsmProof copy$default(
-      CasesPatchRequestBodyDataAttributesOemHsmProof var0, String var1, List var2, int var3, Object var4
+      CasesPatchRequestBodyDataAttributesOemHsmProof self, String signature, List certificateChain, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.signature;
+      if ((mask & 1) != 0) {
+         signature = self.signature;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificateChain;
+      if ((mask & 2) != 0) {
+         certificateChain = self.certificateChain;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(signature, certificateChain);
    }
 
    @NotNull
@@ -111,10 +111,12 @@ public final class CasesPatchRequestBodyDataAttributesOemHsmProof {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPatchRequestBodyDataAttributesOemHsmProof var2)) {
+      } else if (!(other instanceof CasesPatchRequestBodyDataAttributesOemHsmProof otherCasesPatchRequestBodyDataAttributesOemHsmProof)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.signature, var2.signature) ? false : Intrinsics.areEqual(this.certificateChain, var2.certificateChain);
+         return !Intrinsics.areEqual(this.signature, otherCasesPatchRequestBodyDataAttributesOemHsmProof.signature)
+            ? false
+            : Intrinsics.areEqual(this.certificateChain, otherCasesPatchRequestBodyDataAttributesOemHsmProof.certificateChain);
       }
    }
 }

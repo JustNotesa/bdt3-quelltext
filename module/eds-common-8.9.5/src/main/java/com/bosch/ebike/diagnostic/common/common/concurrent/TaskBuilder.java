@@ -16,47 +16,47 @@ public interface TaskBuilder<T> extends TaskStarter<T> {
       return this.background(taskContext -> subTask.run());
    }
 
-   TaskBuilder<Void> background(ContextThrowingRunnable var1);
+   TaskBuilder<Void> background(ContextThrowingRunnable subTask);
 
    default <R> TaskBuilder<R> backgroundCompute(ThrowingSupplier<R> subTask) {
       return this.backgroundCompute(taskContext -> subTask.get());
    }
 
-   <R> TaskBuilder<R> backgroundCompute(ContextThrowingSupplier<R> var1);
+   <R> TaskBuilder<R> backgroundCompute(ContextThrowingSupplier<R> subTask);
 
    default <R> TaskBuilder<R> backgroundMap(ThrowingFunction<T, R> subTask) {
       return this.backgroundMap((taskContext, t) -> subTask.apply(t));
    }
 
-   <R> TaskBuilder<R> backgroundMap(ContextThrowingFunction<T, R> var1);
+   <R> TaskBuilder<R> backgroundMap(ContextThrowingFunction<T, R> subTask);
 
    default TaskBuilder<Void> backgroundAccept(ThrowingConsumer<T> subTask) {
       return this.backgroundAccept((taskContext, t) -> subTask.accept(t));
    }
 
-   TaskBuilder<Void> backgroundAccept(ContextThrowingConsumer<T> var1);
+   TaskBuilder<Void> backgroundAccept(ContextThrowingConsumer<T> subTask);
 
-   TaskBuilder<T> onStart(Runnable var1);
+   TaskBuilder<T> onStart(Runnable action);
 
-   TaskBuilder<T> onStartUI(Runnable var1);
+   TaskBuilder<T> onStartUI(Runnable action);
 
-   TaskBuilder<T> onDone(Runnable var1);
+   TaskBuilder<T> onDone(Runnable action);
 
-   TaskBuilder<T> onDoneUI(Runnable var1);
+   TaskBuilder<T> onDoneUI(Runnable action);
 
-   TaskBuilder<T> onFailure(Consumer<Throwable> var1);
+   TaskBuilder<T> onFailure(Consumer<Throwable> consumer);
 
-   TaskBuilder<T> onFailureUI(Consumer<Throwable> var1);
+   TaskBuilder<T> onFailureUI(Consumer<Throwable> consumer);
 
-   TaskBuilder<T> onCancel(Runnable var1);
+   TaskBuilder<T> onCancel(Runnable action);
 
-   TaskBuilder<T> onCancelUI(Runnable var1);
+   TaskBuilder<T> onCancelUI(Runnable action);
 
-   TaskBuilder<T> onProgress(IntConsumer var1);
+   TaskBuilder<T> onProgress(IntConsumer progressListener);
 
-   TaskBuilder<T> onProgressUI(IntConsumer var1);
+   TaskBuilder<T> onProgressUI(IntConsumer progressListener);
 
-   TaskBuilder<T> onPublish(Consumer<?> var1);
+   TaskBuilder<T> onPublish(Consumer<?> publisher);
 
-   TaskBuilder<T> onPublishUI(Consumer<?> var1);
+   TaskBuilder<T> onPublishUI(Consumer<?> publisher);
 }

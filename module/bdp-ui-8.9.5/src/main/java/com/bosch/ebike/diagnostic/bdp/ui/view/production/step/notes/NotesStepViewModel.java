@@ -60,6 +60,6 @@ public class NotesStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      NotesStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      NotesStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

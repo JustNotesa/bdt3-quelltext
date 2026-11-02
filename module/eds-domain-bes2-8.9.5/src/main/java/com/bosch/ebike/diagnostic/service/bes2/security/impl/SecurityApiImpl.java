@@ -78,35 +78,35 @@ public final class SecurityApiImpl implements SecurityApi {
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(seed, "seed");
       Intrinsics.checkNotNullParameter(obcDevice, "obcDevice");
-      Either var10000;
+      Either result;
       switch (SecurityApiImpl.WhenMappings.$EnumSwitchMapping$0[level.ordinal()]) {
          case 1:
-            Bus var5 = this.bus;
-            Method var6 = Bes2ChallengeL0.INSTANCE;
-            Object var7 = this.getHardwareSm(seed)
+            Bus level0Bus = this.bus;
+            Method level0Method = Bes2ChallengeL0.INSTANCE;
+            Object level0ChallengeArgs = this.getHardwareSm(seed)
                .mapRight(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$0(obcDevice, seed, (kotlin.Pair)lp$0))
                .orElse(new Bes2ChallengeArgs(obcDevice, seed, null, null, 12, null));
-            Intrinsics.checkNotNullExpressionValue(var7, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
-            var10000 = var5.rpcSync(var6, var7);
+            Intrinsics.checkNotNullExpressionValue(level0ChallengeArgs, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
+            result = level0Bus.rpcSync(level0Method, level0ChallengeArgs);
             break;
          case 2:
-            Bus var4 = this.bus;
-            Method var10001 = Bes2ChallengeL1.INSTANCE;
-            Object var10002 = this.getHardwareSm(seed)
+            Bus level1Bus = this.bus;
+            Method level1Method = Bes2ChallengeL1.INSTANCE;
+            Object level1ChallengeArgs = this.getHardwareSm(seed)
                .mapRight(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$1(obcDevice, seed, (kotlin.Pair)lp$0))
                .orElse(new Bes2ChallengeArgs(obcDevice, seed, null, null, 12, null));
-            Intrinsics.checkNotNullExpressionValue(var10002, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
-            var10000 = var4.rpcSync(var10001, var10002);
+            Intrinsics.checkNotNullExpressionValue(level1ChallengeArgs, "getHardwareSm(seed)\n    \u2026ngeArgs(obcDevice, seed))");
+            result = level1Bus.rpcSync(level1Method, level1ChallengeArgs);
             break;
          case 3:
-            var10000 = this.getHardwareSm(seed).andThen(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$2(this, obcDevice, seed, (kotlin.Pair)lp$0));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n        getHardwareSm(\u2026econd))\n        }\n      }");
+            result = this.getHardwareSm(seed).andThen(lp$0 -> SecurityApiImpl.getKeyForSeed$lambda$2(this, obcDevice, seed, (kotlin.Pair)lp$0));
+            Intrinsics.checkNotNullExpressionValue(result, "{\n        getHardwareSm(\u2026econd))\n        }\n      }");
             break;
          default:
             throw new NoWhenBranchMatchedException();
       }
 
-      return var10000;
+      return result;
    }
 
    // $VF: Extended synchronized range to monitorexit
@@ -138,19 +138,19 @@ public final class SecurityApiImpl implements SecurityApi {
    private static final Either getHardwareSm$lambda$5$lambda$4(SecurityApiImpl this$0, byte[] $seed, SecurityModuleDriver driver) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($seed, "$seed");
-      var var3 = driver;
-      Throwable var4 = null;
+      var driverResource = driver;
+      Throwable driverResourceThrowable = null;
 
       try {
-         SecurityModuleDriver it = (SecurityModuleDriver)var3;
-         SecurityModuleProofUtil var10000 = this$0.smProofUtil;
+         SecurityModuleDriver it = (SecurityModuleDriver)driverResource;
+         SecurityModuleProofUtil smProofUtil = this$0.smProofUtil;
          Intrinsics.checkNotNullExpressionValue(it, "it");
-         return var10000.getSignatureAndChain(it, $seed);
-      } catch (Throwable var9) {
-         var4 = var9;
-         throw var9;
+         return smProofUtil.getSignatureAndChain(it, $seed);
+      } catch (Throwable caughtThrowable) {
+         driverResourceThrowable = caughtThrowable;
+         throw caughtThrowable;
       } finally {
-         AutoCloseableKt.closeFinally(var3, var4);
+         AutoCloseableKt.closeFinally(driverResource, driverResourceThrowable);
       }
    }
 
@@ -160,11 +160,11 @@ public final class SecurityApiImpl implements SecurityApi {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL0.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL1.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL2.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL0.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL1.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.security.api.AccessLevel.LEVEL2.ordinal()] = 3;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

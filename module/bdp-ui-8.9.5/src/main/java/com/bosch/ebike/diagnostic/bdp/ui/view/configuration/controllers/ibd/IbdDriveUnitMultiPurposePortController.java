@@ -96,6 +96,6 @@ public class IbdDriveUnitMultiPurposePortController extends WorkshopConfiguratio
    }
 
    public interface Factory {
-      IbdDriveUnitMultiPurposePortController get(DriveUnitTileViewModel var1);
+      IbdDriveUnitMultiPurposePortController get(DriveUnitTileViewModel model);
    }
 }

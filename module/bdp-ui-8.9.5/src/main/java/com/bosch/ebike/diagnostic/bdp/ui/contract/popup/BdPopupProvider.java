@@ -57,43 +57,43 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public interface BdPopupProvider {
-   BdPopupControl<Void> getMigrationProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getMigrationProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getConfigurationProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getConfigurationProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getUpdateRequestProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getUpdateRequestProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getServiceBookRequestProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getServiceBookRequestProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getLogEntryProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getLogEntryProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getPdfPrintProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getPdfPrintProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getChangeRequestProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getChangeRequestProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getLoadingSupportModesProgressSpinner(ProgressSpinnerTexts var1, SubscribableProgress var2);
+   BdPopupControl<Void> getLoadingSupportModesProgressSpinner(ProgressSpinnerTexts texts, SubscribableProgress progressToWaitFor);
 
-   BdPopupControl<Void> getMultipleDevicesConnected(MultipleDevicesConnected var1);
+   BdPopupControl<Void> getMultipleDevicesConnected(MultipleDevicesConnected multipleDevicesConnected);
 
    BdPopupControl<Void> getBoschServerDownPopup();
 
    BdPopupControl<Void> getExpiredLicenseOffline();
 
-   BdPopupControl<Void> getChargerDetected(String var1);
+   BdPopupControl<Void> getChargerDetected(String viewId);
 
-   BdPopupControl<Void> getServiceCharge(String var1);
+   BdPopupControl<Void> getServiceCharge(String viewId);
 
    BdPopupControl<Void> getIbdPleaseProvideDongle();
 
-   BdPopupControl<Void> getIbdLoginFailed(Runnable var1, String var2);
+   BdPopupControl<Void> getIbdLoginFailed(Runnable logoutAction, String userMail);
 
    BdPopupControl<Void> getIbdPleaseAssignLicense();
 
-   BdPopupControl<BdButtons> getLoginPopup(Consumer<BdButtons> var1, LoginRole var2, @Nullable Runnable var3);
+   BdPopupControl<BdButtons> getLoginPopup(Consumer<BdButtons> consumer, LoginRole role, @Nullable Runnable loginFailedCallback);
 
-   BdPopupControl<Void> getOemLoginFailed(Runnable var1);
+   BdPopupControl<Void> getOemLoginFailed(Runnable logoutAction);
 
-   BdPopupControl<Void> getSpLoginFailed(Runnable var1);
+   BdPopupControl<Void> getSpLoginFailed(Runnable logoutAction);
 
    BdPopupControl<Void> getMultipleDongles();
 
@@ -101,15 +101,15 @@ public interface BdPopupProvider {
 
    BdPopupControl<Void> getDeepSleepPopup();
 
-   BdPopupControl<Boolean> getTimeSynchronization(Consumer<Boolean> var1, ObjectProperty<TimeSyncPhase> var2);
+   BdPopupControl<Boolean> getTimeSynchronization(Consumer<Boolean> consumer, ObjectProperty<TimeSyncPhase> phaseProperty);
 
-   BdPopupControl<Boolean> getComponentUpdate(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getComponentUpdate(Consumer<Boolean> consumer);
 
    BdPopupControl<Void> getProductionData();
 
-   BdPopupControl<Boolean> getProxySettings(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getProxySettings(Consumer<Boolean> consumer);
 
-   BdPopupControl<Void> getBikeTransfer(Bes3BikeUpdate var1);
+   BdPopupControl<Void> getBikeTransfer(Bes3BikeUpdate update);
 
    BdPopupControl<Void> getHelpView();
 
@@ -119,148 +119,148 @@ public interface BdPopupProvider {
 
    BdPopupControl<Void> getTicketing();
 
-   BdPopupControl<Boolean> getConfirmation(BooleanProperty var1, Consumer<Boolean> var2, String var3, String var4);
+   BdPopupControl<Boolean> getConfirmation(BooleanProperty dontAskAgainProperty, Consumer<Boolean> consumer, String localizedType, String localizedName);
 
    BdPopupControl<ConfigurationEditResult> getConfigurationOverview(
-      Consumer<ConfigurationEditResult> var1,
-      ConfigurationDetails var2,
-      ProductionContainerData var3,
-      ConfigurationEditInitialAction var4,
-      @Nullable LimitedViewInfo var5
+      Consumer<ConfigurationEditResult> consumer,
+      ConfigurationDetails configToEdit,
+      ProductionContainerData accompaningContainer,
+      ConfigurationEditInitialAction initialAction,
+      @Nullable LimitedViewInfo limitedViewInfo
    );
 
-   BdPopupControl<Boolean> getAbsConfirmation(Consumer<Boolean> var1, ConfigurationData var2);
+   BdPopupControl<Boolean> getAbsConfirmation(Consumer<Boolean> consumer, ConfigurationData data);
 
-   BdPopupControl<BikeProductionData> getProduction(Consumer<BikeProductionData> var1, ConfigurationBrowserModel var2, ConfigurationDetails var3, boolean var4);
+   BdPopupControl<BikeProductionData> getProduction(Consumer<BikeProductionData> consumer, ConfigurationBrowserModel model, ConfigurationDetails configurationDetails, boolean editWithoutContainer);
 
-   BdPopupControl<CompletableFuture<CertificateRenewalResult>> getCertificateRenewal(Consumer<CompletableFuture<CertificateRenewalResult>> var1);
+   BdPopupControl<CompletableFuture<CertificateRenewalResult>> getCertificateRenewal(Consumer<CompletableFuture<CertificateRenewalResult>> consumer);
 
-   BdPopupControl<Boolean> getCertificateRenewalProgress(ObjectProperty<LicenseRenewState> var1, Runnable var2, Consumer<Boolean> var3);
+   BdPopupControl<Boolean> getCertificateRenewalProgress(ObjectProperty<LicenseRenewState> licenseRenewState, Runnable retryAction, Consumer<Boolean> consumer);
 
    BdPopupControl<Void> getConfigurationImport();
 
-   BdPopupControl<Void> getModuleError(String var1, StringBinding var2);
+   BdPopupControl<Void> getModuleError(String id, StringBinding errorText);
 
-   BdPopupControl<Boolean> getBulkOperationRetry(Consumer<Boolean> var1, Boolean var2, StringExpression var3);
+   BdPopupControl<Boolean> getBulkOperationRetry(Consumer<Boolean> consumer, Boolean isError, StringExpression description);
 
-   BdPopupControl<Boolean> getBpcImportFailed(Consumer<Boolean> var1, String var2, String var3);
+   BdPopupControl<Boolean> getBpcImportFailed(Consumer<Boolean> consumer, String heading, String description);
 
-   BdPopupControl<Boolean> getLimitedConfigurationConfirm(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getLimitedConfigurationConfirm(Consumer<Boolean> consumer);
 
-   BdPopupControl<Boolean> getConfigurationExportError(Consumer<Boolean> var1, StringBinding var2, StringExpression var3);
+   BdPopupControl<Boolean> getConfigurationExportError(Consumer<Boolean> consumer, StringBinding heading, StringExpression description);
 
-   BdPopupControl<Boolean> getResetRideStatistics(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getResetRideStatistics(Consumer<Boolean> consumer);
 
    BdPopupControl<Void> getLoginErrorOccurred();
 
-   BdPopupControl<Boolean> getDiscardConfiguration(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getDiscardConfiguration(Consumer<Boolean> consumer);
 
-   BdPopupControl<Void> getDuplicateConfiguration(String var1, Runnable var2);
+   BdPopupControl<Void> getDuplicateConfiguration(String name, Runnable action);
 
-   BdPopupControl<Void> getBikeConfigurationDiscardPopup(Runnable var1);
+   BdPopupControl<Void> getBikeConfigurationDiscardPopup(Runnable discardAction);
 
    BdPopupControl<Void> getRenewDonglePopup();
 
-   BdPopupControl<Void> getHsmValidationErrorPopup(ValidationResult var1, Boolean var2, StringBinding var3, Runnable var4);
+   BdPopupControl<Void> getHsmValidationErrorPopup(ValidationResult error, Boolean isLoggedIn, StringBinding dongleValidationMessage, Runnable logout);
 
    BdPopupControl<Void> getActuatorTestExecutionError();
 
-   BdPopupControl<Void> getActuatorTestErrorHint(StringProperty var1);
+   BdPopupControl<Void> getActuatorTestErrorHint(StringProperty errorHintText);
 
    BdPopupControl<Void> getConfigurationNameAlreadyExists();
 
-   BdPopupControl<Void> getConfigurationWasDeletedBySomeoneElse(Runnable var1);
+   BdPopupControl<Void> getConfigurationWasDeletedBySomeoneElse(Runnable onOk);
 
    BdPopupControl<Void> getMissingBes2Tool();
 
-   BdPopupControl<Boolean> getCloseToolConfirmation(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getCloseToolConfirmation(Consumer<Boolean> consumer);
 
    BdPopupControl<Void> getConfigurationChange();
 
    BdPopupControl<Void> getContainerImport();
 
-   BdPopupControl<ProductionConfiguration> getConfigurationBrowser(Consumer<ProductionConfiguration> var1, ConfigurationBrowserPopupConfiguration var2);
+   BdPopupControl<ProductionConfiguration> getConfigurationBrowser(Consumer<ProductionConfiguration> consumer, ConfigurationBrowserPopupConfiguration configuration);
 
    BdPopupControl<Void> getForceFlashRunnableSimplePopup();
 
    BdPopupControl<Void> getForceFlashBlRunnableSimplePopup();
 
-   BdPopupControl<Void> getServiceInitializationGeneralError(String var1, ErrorResult var2);
+   BdPopupControl<Void> getServiceInitializationGeneralError(String className, ErrorResult error);
 
-   BdPopupControl<Void> getServiceInitializationDbError(String var1, ErrorResult var2);
+   BdPopupControl<Void> getServiceInitializationDbError(String dbPath, ErrorResult error);
 
    BdPopupControl<Void> getMigrationComplete();
 
-   BdPopupControl<Void> getMigrationFailed(ErrorResult var1);
+   BdPopupControl<Void> getMigrationFailed(ErrorResult error);
 
-   BdPopupControl<Void> getMigrationNeeded(Runnable var1, String var2);
+   BdPopupControl<Void> getMigrationNeeded(Runnable migrateAction, String dbPath);
 
-   BdPopupControl<Void> getBdpUpgradeNeeded(ErrorResult var1);
+   BdPopupControl<Void> getBdpUpgradeNeeded(ErrorResult error);
 
-   BdPopupControl<Boolean> getSubmittingAttachment(String var1, Consumer<Boolean> var2);
+   BdPopupControl<Boolean> getSubmittingAttachment(String zipFileName, Consumer<Boolean> consumer);
 
-   BdPopupControl<Void> getSubmitAttachmentSuccessful(String var1, ObjectProperty<Runnable> var2, Consumer<Void> var3);
+   BdPopupControl<Void> getSubmitAttachmentSuccessful(String fileName, ObjectProperty<Runnable> linkActionProperty, Consumer<Void> consumer);
 
-   BdPopupControl<Boolean> getSubmitAttachmentFailed(String var1, Consumer<Boolean> var2);
+   BdPopupControl<Boolean> getSubmitAttachmentFailed(String fileName, Consumer<Boolean> consumer);
 
-   BdPopupControl<Void> getErrorDialog(ErrorDialogType var1);
+   BdPopupControl<Void> getErrorDialog(ErrorDialogType type);
 
-   BdPopupControl<Void> getLogEntryUploadErrorPopup(int var1, Runnable var2);
+   BdPopupControl<Void> getLogEntryUploadErrorPopup(int unexportedCloudEntries, Runnable proceedAction);
 
    BdPopupControl<Void> getUpdateRequest();
 
-   BdPopupControl<Pair<Boolean, String>> getServiceCaseCreate(String var1, UseCase var2, Consumer<Pair<Boolean, String>> var3);
+   BdPopupControl<Pair<Boolean, String>> getServiceCaseCreate(String fileName, UseCase useCase, Consumer<Pair<Boolean, String>> consumer);
 
    BdPopupControl<DifferenceDecision> getConfigurationChanged(
-      List<DataComparer.BdDetailChanged<?>> var1, List<DataComparer.BdDetailChanged<?>> var2, Consumer<DifferenceDecision> var3
+      List<DataComparer.BdDetailChanged<?>> ownDiff, List<DataComparer.BdDetailChanged<?>> newDiff, Consumer<DifferenceDecision> consumer
    );
 
-   BdPopupControl<Boolean> getTicketDetailsIntegration(String var1, OemDownloadConfigurationResult var2);
+   BdPopupControl<Boolean> getTicketDetailsIntegration(String caseId, OemDownloadConfigurationResult dataFromCloud);
 
-   BdPopupControl<Boolean> getBikeConfigurationTransfer(Consumer<Boolean> var1, BikeConfigurationData var2, List<DataComparer.BdDetailChanged<?>> var3);
+   BdPopupControl<Boolean> getBikeConfigurationTransfer(Consumer<Boolean> consumer, BikeConfigurationData bikeConfigurationData, List<DataComparer.BdDetailChanged<?>> configurationChanges);
 
    BdPopupControl<Void> getBcmRestartResetInformationPopup();
 
    BdPopupControl<Void> getMissingTeamViewer();
 
-   BdPopupControl<Void> getPdfPrinterError(ErrorResult var1);
+   BdPopupControl<Void> getPdfPrinterError(ErrorResult errorResult);
 
-   BdPopupControl<Void> getLogLocationPopup(Runnable var1, boolean var2);
+   BdPopupControl<Void> getLogLocationPopup(Runnable onSaveCallback, boolean isToolShutdown);
 
-   BdPopupControl<List<ProductionConfiguration>> getConfigurationDeletePopup(List<ProductionConfiguration> var1, Consumer<List<ProductionConfiguration>> var2);
+   BdPopupControl<List<ProductionConfiguration>> getConfigurationDeletePopup(List<ProductionConfiguration> configs, Consumer<List<ProductionConfiguration>> consumer);
 
-   BdPopupControl<Void> getComponentTestReportPreviewPopup(String var1);
+   BdPopupControl<Void> getComponentTestReportPreviewPopup(String json);
 
-   BdPopupControl<Boolean> getProductionWssTestPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getProductionWssTestPopup(Consumer<Boolean> isTestSuccess);
 
-   BdPopupControl<List<String>> getBluetoothAddressPopup(List<String> var1, Consumer<List<String>> var2);
+   BdPopupControl<List<String>> getBluetoothAddressPopup(List<String> macAddresses, Consumer<List<String>> consumer);
 
-   BdPopupControl<Boolean> getEnterServicesPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getEnterServicesPopup(Consumer<Boolean> consumer);
 
-   BdPopupControl<Boolean> getDiscardServicesPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getDiscardServicesPopup(Consumer<Boolean> consumer);
 
-   BdPopupControl<Boolean> getDeleteServicePopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getDeleteServicePopup(Consumer<Boolean> consumer);
 
-   BdPopupControl<Boolean> getDeleteAllServicesPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getDeleteAllServicesPopup(Consumer<Boolean> consumer);
 
    BdPopupControl<Void> getResolveIssuePopup();
 
    BdPopupControl<Void> getServiceBookErrorPopup();
 
    BdPopupControl<Void> getUnsavedServicesPopup(
-      Consumer<Void> var1,
-      @NotNull ObservableList<ServiceBookEntry> var2,
-      boolean var3,
-      boolean var4,
-      @NotNull Function<ServiceBookEntry, Runnable> var5,
-      @NotNull Consumer<List<ServiceBookEntry>> var6,
-      @NotNull Consumer<List<ServiceBookEntry>> var7,
-      Runnable var8,
-      Runnable var9
+      Consumer<Void> consumer,
+      @NotNull ObservableList<ServiceBookEntry> unsavedServices,
+      boolean consentWasConfirmed,
+      boolean hasIdConflict,
+      @NotNull Function<ServiceBookEntry, Runnable> showPdfActionSupplier,
+      @NotNull Consumer<List<ServiceBookEntry>> onDiscardAll,
+      @NotNull Consumer<List<ServiceBookEntry>> onEnterConfirmed,
+      Runnable onPopupCancelled,
+      Runnable onPopupClosed
    );
 
    BdPopupControl<ConfigurationMovingUserChoice> getConfigurationConfirmPopup(
-      Consumer<ConfigurationMovingUserChoice> var1, CompletableFuture<ConfigurationMovingUserChoice> var2, ConfigurationData var3
+      Consumer<ConfigurationMovingUserChoice> consumer, CompletableFuture<ConfigurationMovingUserChoice> future, ConfigurationData data
    );
 
    BdPopupControl<Void> getBikeLockResetPopup();
@@ -268,36 +268,36 @@ public interface BdPopupProvider {
    BdPopupControl<Void> getManipulationResetPopup();
 
    BdPopupControl<Boolean> getUploadChangeViewPopup(
-      Consumer<Boolean> var1, String var2, List<DataComparer.BdDetailChanged<?>> var3, Supplier<SubscribableProgress> var4
+      Consumer<Boolean> consumer, String serviceCaseId, List<DataComparer.BdDetailChanged<?>> configurationChangeList, Supplier<SubscribableProgress> uploadAction
    );
 
-   BdPopupControl<Set<AssistMode>> getAssistModeTransferSummaryPopup(List<AssistMode> var1, List<AssistMode> var2, Consumer<Set<AssistMode>> var3);
+   BdPopupControl<Set<AssistMode>> getAssistModeTransferSummaryPopup(List<AssistMode> installableAssistModesFromOBC, List<AssistMode> removableAssistModesOnBike, Consumer<Set<AssistMode>> modisToTransfer);
 
-   BdPopupControl<Void> getSimpleIconDialogPopup(BdIcon var1);
+   BdPopupControl<Void> getSimpleIconDialogPopup(BdIcon icon);
 
-   BdPopupControl<Void> getToolUpdateManagerPopup(Consumer<Void> var1);
+   BdPopupControl<Void> getToolUpdateManagerPopup(Consumer<Void> consumer);
 
-   BdPopupControl<Boolean> getContainerDeleteViewPopup(ConfigurationTreeItem var1, Consumer<Boolean> var2, Consumer<Window> var3);
+   BdPopupControl<Boolean> getContainerDeleteViewPopup(ConfigurationTreeItem item, Consumer<Boolean> listener, Consumer<Window> exportAction);
 
-   BdPopupControl<Void> getProductionContainerDetailsViewPopup(ProductionContainerData var1, @Nullable AbsConfigData var2);
+   BdPopupControl<Void> getProductionContainerDetailsViewPopup(ProductionContainerData productionContainer, @Nullable AbsConfigData absConfig);
 
-   BdPopupControl<Void> getSpeedIndicatorPopup(EventHandler<ActionEvent> var1, StringProperty var2, BooleanProperty var3);
+   BdPopupControl<Void> getSpeedIndicatorPopup(EventHandler<ActionEvent> onClose, StringProperty speedText, BooleanProperty testSuccessful);
 
    BdPopupControl<Void> getUsbMissmatchPopup();
 
-   BdPopupControl<Boolean> getDeleteBleDeviceConfirmation(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getDeleteBleDeviceConfirmation(Consumer<Boolean> isConfirmed);
 
-   BdPopupControl<Boolean> getResetTestResultsPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getResetTestResultsPopup(Consumer<Boolean> isConfirmed);
 
    BdPopupControl<Void> getResetTestResultsSuccessPopup();
 
-   BdPopupControl<Boolean> getResetServiceInspectionResultsPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getResetServiceInspectionResultsPopup(Consumer<Boolean> isConfirmed);
 
    BdPopupControl<Void> getResetServiceInspectionResultsSuccessPopup();
 
-   BdPopupControl<Boolean> getBluetoothPairingPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getBluetoothPairingPopup(Consumer<Boolean> consumer);
 
-   BdPopupControl<String> getRejectChangePopup(Consumer<String> var1);
+   BdPopupControl<String> getRejectChangePopup(Consumer<String> onDone);
 
    BdPopupControl<Void> getBluetoothGuidePopup();
 
@@ -307,11 +307,11 @@ public interface BdPopupProvider {
 
    BdPopupControl<Void> getBoschDevNodeCleanServiceStartFailedPopup();
 
-   BdPopupControl<Boolean> getBes2ApplicationTransferPopup(Consumer<Boolean> var1, Bes2DuApplication var2, Bes2DuApplication var3);
+   BdPopupControl<Boolean> getBes2ApplicationTransferPopup(Consumer<Boolean> isConfirmed, Bes2DuApplication installable, Bes2DuApplication removable);
 
    BdPopupControl<Void> getBui330ReconnectPopup();
 
-   BdPopupControl<Unit> getFileDownloadPopup(SubscribableProgress var1);
+   BdPopupControl<Unit> getFileDownloadPopup(SubscribableProgress progress);
 
-   BdPopupControl<Void> getBes2BikeTransferPopup(SubscribableProgress var1, BikeTransferDetails var2);
+   BdPopupControl<Void> getBes2BikeTransferPopup(SubscribableProgress progress, BikeTransferDetails bikeTransferDetails);
 }

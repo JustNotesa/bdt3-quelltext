@@ -56,11 +56,11 @@ public final class ConfigurationManagementTileStateManager extends AbstractDatab
       Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
       this.isVisibleProperty = new SimpleBooleanProperty();
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(
          ConfigurationManagementTileStateManager.ConfigurationManagementTileTextProperties.class
       );
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.configurationManagementTileTextProperties = (ConfigurationManagementTileStateManager.ConfigurationManagementTileTextProperties)var10001;
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.configurationManagementTileTextProperties = (ConfigurationManagementTileStateManager.ConfigurationManagementTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.configurationManagementTileTextProperties.configMgmt());
       this.getStartTileProperty().iconProperty().set(BdIcon.DIRECTORY);
       this.getStartTileProperty().iconFillProperty().set(BdColor.VIOLET_TO_DARK_BLUE.get());

@@ -402,6 +402,6 @@ public class BikeFlashStateMachine {
    }
 
    public interface Provider {
-      BikeFlashStateMachine get(BikeFlashStateMachineListener var1);
+      BikeFlashStateMachine get(BikeFlashStateMachineListener listener);
    }
 }

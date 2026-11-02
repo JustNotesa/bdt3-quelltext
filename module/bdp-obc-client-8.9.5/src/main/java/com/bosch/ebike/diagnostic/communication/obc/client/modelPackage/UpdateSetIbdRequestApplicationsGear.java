@@ -70,16 +70,18 @@ public final class UpdateSetIbdRequestApplicationsGear {
       return new UpdateSetIbdRequestApplicationsGear(id, version);
    }
 
-   public static UpdateSetIbdRequestApplicationsGear copy$default(UpdateSetIbdRequestApplicationsGear var0, String var1, int var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.id;
+   public static UpdateSetIbdRequestApplicationsGear copy$default(
+      UpdateSetIbdRequestApplicationsGear self, String id, int version, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = self.version;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(id, version);
    }
 
    @NotNull
@@ -98,10 +100,12 @@ public final class UpdateSetIbdRequestApplicationsGear {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetIbdRequestApplicationsGear var2)) {
+      } else if (!(other instanceof UpdateSetIbdRequestApplicationsGear otherUpdateSetIbdRequestApplicationsGear)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : this.version == var2.version;
+         return !Intrinsics.areEqual(this.id, otherUpdateSetIbdRequestApplicationsGear.id)
+            ? false
+            : this.version == otherUpdateSetIbdRequestApplicationsGear.version;
       }
    }
 }

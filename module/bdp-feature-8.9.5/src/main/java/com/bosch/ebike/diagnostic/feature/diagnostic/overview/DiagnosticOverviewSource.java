@@ -35,7 +35,7 @@ public interface DiagnosticOverviewSource<T extends DiagnosticOverviewComponentI
    Flow<List<DiagnosticOverviewComponent>> getConfiguredComponents();
 
    @NotNull
-   Flow<DiagnosticOverviewComponent> getOverviewFlow(@NotNull T var1);
+   Flow<DiagnosticOverviewComponent> getOverviewFlow(@NotNull T base);
 
    @NotNull
    Flow<Long> getOdometer();

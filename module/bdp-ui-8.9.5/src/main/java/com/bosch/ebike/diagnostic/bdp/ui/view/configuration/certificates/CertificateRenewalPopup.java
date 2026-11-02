@@ -18,6 +18,6 @@ public class CertificateRenewalPopup extends BdJavaViewPopup<CertificateRenewalV
    }
 
    public interface Provider {
-      CertificateRenewalPopup get(Consumer<CompletableFuture<CertificateRenewalResult>> var1);
+      CertificateRenewalPopup get(Consumer<CompletableFuture<CertificateRenewalResult>> consumer);
    }
 }

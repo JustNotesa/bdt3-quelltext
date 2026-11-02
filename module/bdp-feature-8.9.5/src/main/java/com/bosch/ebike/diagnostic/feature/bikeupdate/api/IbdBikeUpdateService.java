@@ -141,12 +141,12 @@ public final class IbdBikeUpdateService extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] generationMapping = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         generationMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = generationMapping;
       }
    }
 
@@ -205,26 +205,26 @@ public final class IbdBikeUpdateService extends AbstractService {
 
    @NotNull
    public final Either<ComponentUpdateCheckStatus, ? extends List<IbdUpdateReleaseSetInfo>> getUpdateCheckStatusNow() {
-      ReleaseSetService var10000 = this.getReleaseSetService(this.generation.getGeneration().getValue());
-      if (var10000 != null) {
-         StateFlow var1 = var10000.getAvailableReleaseSets();
-         if (var1 != null) {
-            Either var2 = (Either)var1.getValue();
-            if (var2 != null) {
-               return var2;
+      ReleaseSetService releaseSetService = this.getReleaseSetService(this.generation.getGeneration().getValue());
+      if (releaseSetService != null) {
+         StateFlow availableReleaseSets = releaseSetService.getAvailableReleaseSets();
+         if (availableReleaseSets != null) {
+            Either updateCheckStatus = (Either)availableReleaseSets.getValue();
+            if (updateCheckStatus != null) {
+               return updateCheckStatus;
             }
          }
       }
 
-      Either var3 = Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED);
-      Intrinsics.checkNotNullExpressionValue(var3, "left(\n      ComponentUpd\u2026Status.NO_BIKE_CONNECTED)");
-      return var3;
+      Either noBikeConnected = Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED);
+      Intrinsics.checkNotNullExpressionValue(noBikeConnected, "left(\n      ComponentUpd\u2026Status.NO_BIKE_CONNECTED)");
+      return noBikeConnected;
    }
 
    public final void triggerUpdateCheck() {
-      ReleaseSetService var10000 = this.getReleaseSetService(this.generation.getGeneration().getValue());
-      if (var10000 != null) {
-         var10000.triggerUpdateCheck();
+      ReleaseSetService releaseSetService = this.getReleaseSetService(this.generation.getGeneration().getValue());
+      if (releaseSetService != null) {
+         releaseSetService.triggerUpdateCheck();
       }
    }
 
@@ -248,14 +248,14 @@ public final class IbdBikeUpdateService extends AbstractService {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Entry entry = (Entry)item$iv$iv;
-         Collection var12 = destination$iv$iv;
+         Collection destination = destination$iv$iv;
          ArrayList componentDownloadProgresses = new ArrayList();
          ((List<IbdVersionInfo>)entry.getValue())
             .stream()
             .map(this::downloadArtifact)
             .collect(EitherUtils.listCollectDirect())
             .handle(($a0) -> downloadComponentArtefacts$lambda$3$lambda$1(entry, componentDownloadProgresses, (ErrorResult)$a0), ($a0) -> downloadComponentArtefacts$lambda$3$lambda$2(entry, componentDownloadProgresses, (List)$a0));
-         var12.add(new Pair<>(entry.getKey(), componentDownloadProgresses));
+         destination.add(new Pair<>(entry.getKey(), componentDownloadProgresses));
       }
 
       return MapsKt.toMap(destination$iv$iv);
@@ -263,63 +263,63 @@ public final class IbdBikeUpdateService extends AbstractService {
 
    private final Either<ErrorResult, DownloadProgress> downloadArtifact(IbdVersionInfo artifact) {
       try {
-         String var25 = artifact.getDownloadUrl();
-         if (var25 == null) {
-            Either var31 = Either.left(InvalidArgument.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var31, "left(ErrorResult.InvalidArgument)");
-            return var31;
+         String urlString = artifact.getDownloadUrl();
+         if (urlString == null) {
+            Either invalidArgumentResult = Either.left(InvalidArgument.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(invalidArgumentResult, "left(ErrorResult.InvalidArgument)");
+            return invalidArgumentResult;
          }
 
-         String downloadUrl = var25;
+         String downloadUrl = urlString;
          URI url = new URI(downloadUrl);
          if (Intrinsics.areEqual("https://fota.internetkurort.de/bdu/bdu-3600-hw1.0.0-bl1.0.0-sw1.0.0.img", url.toString())) {
             Path file = Files.createTempFile("", ".ccf");
-            byte[] var15 = new byte[]{-85, -83, 29, -22};
-            Files.write(file, var15);
+            byte[] placeholderBytes = new byte[]{-85, -83, 29, -22};
+            Files.write(file, placeholderBytes);
             Intrinsics.checkNotNullExpressionValue(file, "file");
             DownloadProgress result = new DownloadProgress(new SimpleDownloadArtifact(file), artifact.getVersion());
             result.setProgress(1.0);
             result.setCompleted(true);
-            Either var30 = Either.right(result);
-            Intrinsics.checkNotNullExpressionValue(var30, "right(result)");
-            return var30;
+            Either completedResult = Either.right(result);
+            Intrinsics.checkNotNullExpressionValue(completedResult, "right(result)");
+            return completedResult;
          }
 
-         List var27;
+         List pathSegments;
          label40: {
-            var25 = url.getPath();
-            Intrinsics.checkNotNullExpressionValue(var25, "url.path");
-            CharSequence fileName = var25;
+            urlString = url.getPath();
+            Intrinsics.checkNotNullExpressionValue(urlString, "url.path");
+            CharSequence fileName = urlString;
             Regex filePath = new Regex("/");
             byte r1 = 0;
-            List var12 = filePath.split(fileName, r1);
-            if (!var12.isEmpty()) {
-               ListIterator iterator$iv = var12.listIterator(var12.size());
+            List splitSegments = filePath.split(fileName, r1);
+            if (!splitSegments.isEmpty()) {
+               ListIterator iterator$iv = splitSegments.listIterator(splitSegments.size());
 
                while (iterator$iv.hasPrevious()) {
                   String it = (String)iterator$iv.previous();
                   if (it.length() != 0) {
-                     var27 = CollectionsKt.take(var12, iterator$iv.nextIndex() + 1);
+                     pathSegments = CollectionsKt.take(splitSegments, iterator$iv.nextIndex() + 1);
                      break label40;
                   }
                }
             }
 
-            var27 = CollectionsKt.emptyList();
+            pathSegments = CollectionsKt.emptyList();
          }
 
-         Collection var13 = var27;
-         Collection thisCollection$iv = var13;
+         Collection segmentsCollection = pathSegments;
+         Collection thisCollection$iv = segmentsCollection;
          String[] segments = (String[])thisCollection$iv.toArray(new String[0]);
          String fileName = segments[segments.length - 2] + "_" + segments[segments.length - 1];
-         Path var28 = this.commonFileSystem.getTemp().resolve(fileName);
-         Intrinsics.checkNotNullExpressionValue(var28, "commonFileSystem.temp.resolve(fileName)");
-         Path filePath = var28;
-         IbdVersionInfo var23 = artifact;
-         DownloadProgress r1 = var23 instanceof Bes2ComponentFirmware
+         Path tempFilePath = this.commonFileSystem.getTemp().resolve(fileName);
+         Intrinsics.checkNotNullExpressionValue(tempFilePath, "commonFileSystem.temp.resolve(fileName)");
+         Path filePath = tempFilePath;
+         IbdVersionInfo versionInfo = artifact;
+         DownloadProgress r1 = versionInfo instanceof Bes2ComponentFirmware
             ? new DownloadProgress(new Bes2UpdateDownloadArtifact(filePath, artifact), artifact.getVersion())
             : (
-               var23 instanceof Bes2DuApplication
+               versionInfo instanceof Bes2DuApplication
                   ? new DownloadProgress(new Bes2UpdateDownloadArtifact(filePath, artifact), artifact.getVersion())
                   : new DownloadProgress(new SimpleDownloadArtifact(filePath), artifact.getVersion())
             );
@@ -334,23 +334,23 @@ public final class IbdBikeUpdateService extends AbstractService {
                null
             );
          r1.setCancelAction(() -> downloadArtifact$lambda$8(call));
-         Either var29 = Either.right(r1);
-         Intrinsics.checkNotNullExpressionValue(var29, "right(r1)");
-         return var29;
+         Either downloadProgressResult = Either.right(r1);
+         Intrinsics.checkNotNullExpressionValue(downloadProgressResult, "right(r1)");
+         return downloadProgressResult;
       } catch (Exception e) {
          AbstractService.Companion.getLOGGER().error("Error downloading file: {}", artifact, e);
-         Either var10000 = Either.left(new IbdBikeUpdateService.HttpError(e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(HttpError(e.message))");
-         return var10000;
+         Either httpErrorResult = Either.left(new IbdBikeUpdateService.HttpError(e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(httpErrorResult, "left(HttpError(e.message))");
+         return httpErrorResult;
       }
    }
 
    public final void reportInstallationResult(@NotNull BikeUpdateInstallationReport report) {
       Intrinsics.checkNotNullParameter(report, "report");
-      BikeUpdateInstallationReport var2 = report;
-      if (var2 instanceof BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport) {
+      BikeUpdateInstallationReport installationReport = report;
+      if (installationReport instanceof BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport) {
          this.ibdBikeUpdateServiceBes2.reportInstallationResult((BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport)report);
-      } else if (var2 instanceof BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport) {
+      } else if (installationReport instanceof BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport) {
          this.ibdBikeUpdateServiceBes3.reportInstallationResult((BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport)report);
       }
    }
@@ -371,172 +371,172 @@ public final class IbdBikeUpdateService extends AbstractService {
       IbdUpdateReleaseSetInfo updateSet,
       BikeUpdateProgress softwareUpdateStatus,
       BikeUpdateResult overallState,
-      Continuation<? super Either<ErrorResult, Unit>> var4
+      Continuation<? super Either<ErrorResult, Unit>> completion
    ) {
       IbdBikeUpdateService.reportInstallationResult$1 $continuation;
       label67: {
-         if (var4 instanceof IbdBikeUpdateService.reportInstallationResult$1) {
-            $continuation = (IbdBikeUpdateService.reportInstallationResult$1)var4;
+         if (completion instanceof IbdBikeUpdateService.reportInstallationResult$1) {
+            $continuation = (IbdBikeUpdateService.reportInstallationResult$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label67;
             }
          }
 
-         $continuation = new IbdBikeUpdateService.reportInstallationResult$1(this, var4);
+         $continuation = new IbdBikeUpdateService.reportInstallationResult$1(this, completion);
       }
 
-      Either var37;
+      Either eitherResult;
       // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird NICHT sofort auf Either
       // gecastet, sondern zuerst mit COROUTINE_SUSPENDED verglichen (Original-Bytecode:
       // 142 invokevirtual reportInstallationResult; 145: dup; 146: aload 13; 148: if_acmpne 168 -
       // kein checkcast). Der Cast auf Either erfolgt erst danach (Original-Bytecode 168).
-      Object var10010;
+      Object suspendResult;
       label60: {
-         IbdUpdateReleaseSetInfo var7;
+         IbdUpdateReleaseSetInfo releaseSetInfo;
          label59: {
             Object $result = $continuation.result;
-            Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
 
                   try {
-                     var7 = updateSet;
-                     if (!(var7 instanceof IbdUpdateReleaseSetInfoBes2)) {
+                     releaseSetInfo = updateSet;
+                     if (!(releaseSetInfo instanceof IbdUpdateReleaseSetInfoBes2)) {
                         break label59;
                      }
 
-                     IbdBikeUpdateServiceBes2 var34 = this.ibdBikeUpdateServiceBes2;
-                     IbdUpdateReleaseSetInfoBes2 var10001 = (IbdUpdateReleaseSetInfoBes2)updateSet;
+                     IbdBikeUpdateServiceBes2 serviceBes2 = this.ibdBikeUpdateServiceBes2;
+                     IbdUpdateReleaseSetInfoBes2 bes2ReleaseSet = (IbdUpdateReleaseSetInfoBes2)updateSet;
                      $continuation.label = 1;
-                     var10010 = var34.reportInstallationResult(var10001, softwareUpdateStatus, overallState, $continuation);
+                     suspendResult = serviceBes2.reportInstallationResult(bes2ReleaseSet, softwareUpdateStatus, overallState, $continuation);
                   } catch (Throwable e$iv) {
                      if (e$iv instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
                         String msg$iv = "call was interrupted";
                         AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-                        var37 = Either.left(new Interrupted(msg$iv));
-                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                        Either var43 = var37;
-                        return var43;
+                        eitherResult = Either.left(new Interrupted(msg$iv));
+                        Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                        Either interruptedResult = eitherResult;
+                        return interruptedResult;
                      }
 
                      AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-                     var37 = Either.left(new ExceptionThrown(e$iv));
-                     Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                     Either var42 = var37;
-                     return var42;
+                     eitherResult = Either.left(new ExceptionThrown(e$iv));
+                     Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                     Either exceptionResult = eitherResult;
+                     return exceptionResult;
                   }
 
-                  if (var10010 == var13) {
-                     return var13;
+                  if (suspendResult == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:
 
-                  Either var8;
+                  Either resumedResult;
                   try {
                      ResultKt.throwOnFailure($result);
-                     var10010 = $result;
+                     suspendResult = $result;
                      break;
-                  } catch (Throwable var21) {
-                     if (var21 instanceof InterruptedException) {
+                  } catch (Throwable resumeException) {
+                     if (resumeException instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
                         String msg$iv = "call was interrupted";
-                        AbstractService.Companion.getLOGGER().warn(msg$iv, var21);
-                        var37 = Either.left(new Interrupted(msg$iv));
-                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                        var8 = var37;
+                        AbstractService.Companion.getLOGGER().warn(msg$iv, resumeException);
+                        eitherResult = Either.left(new Interrupted(msg$iv));
+                        Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                        resumedResult = eitherResult;
                      } else {
-                        AbstractService.Companion.getLOGGER().error("call threw {}", var21.getClass().getSimpleName(), var21);
-                        var37 = Either.left(new ExceptionThrown(var21));
-                        Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                        var8 = var37;
+                        AbstractService.Companion.getLOGGER().error("call threw {}", resumeException.getClass().getSimpleName(), resumeException);
+                        eitherResult = Either.left(new ExceptionThrown(resumeException));
+                        Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                        resumedResult = eitherResult;
                      }
                   }
 
-                  return var8;
+                  return resumedResult;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
             try {
-               var37 = (Either)var10010;
+               eitherResult = (Either)suspendResult;
                break label60;
-            } catch (Throwable var19) {
-               if (var19 instanceof InterruptedException) {
+            } catch (Throwable castException) {
+               if (castException instanceof InterruptedException) {
                   Thread.currentThread().interrupt();
-                  String var27 = "call was interrupted";
-                  AbstractService.Companion.getLOGGER().warn(var27, var19);
-                  var37 = Either.left(new Interrupted(var27));
-                  Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                  Either var45 = var37;
-                  return var45;
+                  String castInterruptMessage = "call was interrupted";
+                  AbstractService.Companion.getLOGGER().warn(castInterruptMessage, castException);
+                  eitherResult = Either.left(new Interrupted(castInterruptMessage));
+                  Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  Either castInterruptedResult = eitherResult;
+                  return castInterruptedResult;
                }
 
-               AbstractService.Companion.getLOGGER().error("call threw {}", var19.getClass().getSimpleName(), var19);
-               var37 = Either.left(new ExceptionThrown(var19));
-               Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-               Either var44 = var37;
-               return var44;
+               AbstractService.Companion.getLOGGER().error("call threw {}", castException.getClass().getSimpleName(), castException);
+               eitherResult = Either.left(new ExceptionThrown(castException));
+               Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+               Either castExceptionResult = eitherResult;
+               return castExceptionResult;
             }
          }
 
          try {
-            if (!(var7 instanceof IbdUpdateReleaseSetInfoBes3)) {
+            if (!(releaseSetInfo instanceof IbdUpdateReleaseSetInfoBes3)) {
                throw new NoWhenBranchMatchedException();
             }
 
-            var37 = this.ibdBikeUpdateServiceBes3.reportInstallationResult((IbdUpdateReleaseSetInfoBes3)updateSet, overallState);
-         } catch (Throwable var17) {
-            if (var17 instanceof InterruptedException) {
+            eitherResult = this.ibdBikeUpdateServiceBes3.reportInstallationResult((IbdUpdateReleaseSetInfoBes3)updateSet, overallState);
+         } catch (Throwable bes3Exception) {
+            if (bes3Exception instanceof InterruptedException) {
                Thread.currentThread().interrupt();
-               String var28 = "call was interrupted";
-               AbstractService.Companion.getLOGGER().warn(var28, var17);
-               var37 = Either.left(new Interrupted(var28));
-               Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               Either var47 = var37;
-               return var47;
+               String bes3InterruptMessage = "call was interrupted";
+               AbstractService.Companion.getLOGGER().warn(bes3InterruptMessage, bes3Exception);
+               eitherResult = Either.left(new Interrupted(bes3InterruptMessage));
+               Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+               Either bes3InterruptedResult = eitherResult;
+               return bes3InterruptedResult;
             }
 
-            AbstractService.Companion.getLOGGER().error("call threw {}", var17.getClass().getSimpleName(), var17);
-            var37 = Either.left(new ExceptionThrown(var17));
-            Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            Either var46 = var37;
-            return var46;
+            AbstractService.Companion.getLOGGER().error("call threw {}", bes3Exception.getClass().getSimpleName(), bes3Exception);
+            eitherResult = Either.left(new ExceptionThrown(bes3Exception));
+            Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            Either bes3ExceptionResult = eitherResult;
+            return bes3ExceptionResult;
          }
       }
 
-      Either var48;
+      Either finalResult;
       try {
-         var48 = var37;
-      } catch (Throwable var15) {
-         if (var15 instanceof InterruptedException) {
+         finalResult = eitherResult;
+      } catch (Throwable finalException) {
+         if (finalException instanceof InterruptedException) {
             Thread.currentThread().interrupt();
-            String var29 = "call was interrupted";
-            AbstractService.Companion.getLOGGER().warn(var29, var15);
-            var37 = Either.left(new Interrupted(var29));
-            Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var48 = var37;
+            String finalInterruptMessage = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(finalInterruptMessage, finalException);
+            eitherResult = Either.left(new Interrupted(finalInterruptMessage));
+            Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            finalResult = eitherResult;
          } else {
-            AbstractService.Companion.getLOGGER().error("call threw {}", var15.getClass().getSimpleName(), var15);
-            var37 = Either.left(new ExceptionThrown(var15));
-            Intrinsics.checkNotNullExpressionValue(var37, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var48 = var37;
+            AbstractService.Companion.getLOGGER().error("call threw {}", finalException.getClass().getSimpleName(), finalException);
+            eitherResult = Either.left(new ExceptionThrown(finalException));
+            Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            finalResult = eitherResult;
          }
       }
 
-      return var48;
+      return finalResult;
    }
 
    private static final void downloadComponentArtefacts$lambda$3$lambda$1(Entry $entry, ArrayList $componentDownloadProgresses, ErrorResult it) {
       Intrinsics.checkNotNullParameter($entry, "$entry");
       Intrinsics.checkNotNullParameter($componentDownloadProgresses, "$componentDownloadProgresses");
       AbstractService.Companion.getLOGGER().error("Could not start download of update resources for {}:\n{}", $entry.getKey(), it);
-      Path var10004 = Paths.get("");
-      Intrinsics.checkNotNullExpressionValue(var10004, "get(\"\")");
-      DownloadProgress downloadProgress = new DownloadProgress(new SimpleDownloadArtifact(var10004), null);
+      Path emptyPath = Paths.get("");
+      Intrinsics.checkNotNullExpressionValue(emptyPath, "get(\"\")");
+      DownloadProgress downloadProgress = new DownloadProgress(new SimpleDownloadArtifact(emptyPath), null);
       downloadProgress.setAbortedReason(it);
       $componentDownloadProgresses.add(downloadProgress);
    }
@@ -629,12 +629,12 @@ public final class IbdBikeUpdateService extends AbstractService {
          return new IbdBikeUpdateService.DownloadError(error);
       }
 
-      public static IbdBikeUpdateService.DownloadError copy$default(IbdBikeUpdateService.DownloadError var0, ErrorResult var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.error;
+      public static IbdBikeUpdateService.DownloadError copy$default(IbdBikeUpdateService.DownloadError this$0, ErrorResult error, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            error = this$0.error;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(error);
       }
 
       @NotNull
@@ -653,7 +653,7 @@ public final class IbdBikeUpdateService extends AbstractService {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof IbdBikeUpdateService.DownloadError var2) ? false : Intrinsics.areEqual(this.error, var2.error);
+            return !(other instanceof IbdBikeUpdateService.DownloadError otherDownloadError) ? false : Intrinsics.areEqual(this.error, otherDownloadError.error);
          }
       }
    }
@@ -706,12 +706,12 @@ public final class IbdBikeUpdateService extends AbstractService {
          return new IbdBikeUpdateService.HttpError(msg);
       }
 
-      public static IbdBikeUpdateService.HttpError copy$default(IbdBikeUpdateService.HttpError var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.msg;
+      public static IbdBikeUpdateService.HttpError copy$default(IbdBikeUpdateService.HttpError this$0, String msg, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            msg = this$0.msg;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(msg);
       }
 
       @NotNull
@@ -730,7 +730,7 @@ public final class IbdBikeUpdateService extends AbstractService {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof IbdBikeUpdateService.HttpError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !(other instanceof IbdBikeUpdateService.HttpError otherHttpError) ? false : Intrinsics.areEqual(this.msg, otherHttpError.msg);
          }
       }
    }
@@ -795,33 +795,33 @@ public final class IbdBikeUpdateService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         BikeUpdateResult var11;
+         BikeUpdateResult updateFinished;
          label25: {
-            Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            BikeUpdateResult var4;
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            BikeUpdateResult state;
             switch (this.label) {
                case 0: {
                   ResultKt.throwOnFailure($result);
                   BikeUpdateProgress softwareUpdateStatus = (BikeUpdateProgress)this.L$0;
-                  var11 = softwareUpdateStatus.getUpdateFinished();
-                  if (var11 == null) {
-                     var11 = null;
+                  updateFinished = softwareUpdateStatus.getUpdateFinished();
+                  if (updateFinished == null) {
+                     updateFinished = null;
                      break label25;
                   }
 
-                  var4 = var11;
-                  IbdBikeUpdateService var5 = this.this$0;
-                  IbdUpdateReleaseSetInfo var6 = this.$updateSet;
-                  BikeUpdateResult overallState = var4;
-                  this.L$0 = var4;
+                  state = updateFinished;
+                  IbdBikeUpdateService service = this.this$0;
+                  IbdUpdateReleaseSetInfo updateSet = this.$updateSet;
+                  BikeUpdateResult overallState = state;
+                  this.L$0 = state;
                   this.label = 1;
-                  if (IbdBikeUpdateService.access$reportInstallationResult(var5, var6, softwareUpdateStatus, overallState, this) == var9) {
-                     return var9;
+                  if (IbdBikeUpdateService.access$reportInstallationResult(service, updateSet, softwareUpdateStatus, overallState, this) == suspended) {
+                     return suspended;
                   }
                   break;
                }
                case 1: {
-                  var4 = (BikeUpdateResult)this.L$0;
+                  state = (BikeUpdateResult)this.L$0;
                   ResultKt.throwOnFailure($result);
                   break;
                }
@@ -829,19 +829,19 @@ public final class IbdBikeUpdateService extends AbstractService {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            var11 = var4;
+            updateFinished = state;
          }
 
-         BikeUpdateResult softwareUpdateDone = var11;
+         BikeUpdateResult softwareUpdateDone = updateFinished;
          return Boxing.boxBoolean(softwareUpdateDone == null);
       }
 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         IbdBikeUpdateService.reportUpdateWhenComplete$1 var3 = new IbdBikeUpdateService.reportUpdateWhenComplete$1(this.this$0, this.$updateSet, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         IbdBikeUpdateService.reportUpdateWhenComplete$1 continuation = new IbdBikeUpdateService.reportUpdateWhenComplete$1(this.this$0, this.$updateSet, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

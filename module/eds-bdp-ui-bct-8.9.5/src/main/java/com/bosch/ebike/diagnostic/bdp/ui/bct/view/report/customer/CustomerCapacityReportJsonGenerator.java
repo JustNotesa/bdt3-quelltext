@@ -30,15 +30,15 @@ public final class CustomerCapacityReportJsonGenerator extends AbstractCapacityR
       Intrinsics.checkNotNullParameter(reportData, "reportData");
       Report report = this.generateBaseReport(reportData);
       report.addContent(this.generateDealerAndCustomerAddressTableContent(reportData.getDealerInformation(), reportData.getCustomerInformation(), true, true));
-      ComponentReportData var10000 = reportData.getBbpComponentReportData();
-      if (var10000 != null) {
-         ComponentReportData it = var10000;
+      ComponentReportData bbpComponentReportDataRaw = reportData.getBbpComponentReportData();
+      if (bbpComponentReportDataRaw != null) {
+         ComponentReportData it = bbpComponentReportDataRaw;
          report.addContent(this.generateComponentContent(it));
       }
 
-      CapacityTestResultReportUiData var7 = reportData.getCapacityTestResultReportData();
-      if (var7 != null) {
-         CapacityTestResultReportUiData it = var7;
+      CapacityTestResultReportUiData capacityTestResultReportDataRaw = reportData.getCapacityTestResultReportData();
+      if (capacityTestResultReportDataRaw != null) {
+         CapacityTestResultReportUiData it = capacityTestResultReportDataRaw;
          report.addContent(this.generateCapacityTestContent(it));
       }
 

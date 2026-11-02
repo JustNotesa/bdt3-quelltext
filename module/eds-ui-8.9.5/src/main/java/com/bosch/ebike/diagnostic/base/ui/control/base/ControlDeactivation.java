@@ -6,7 +6,7 @@ import javafx.beans.property.StringProperty;
 public interface ControlDeactivation {
    StringProperty deactivationTextProperty();
 
-   void setDeactivationText(String var1);
+   void setDeactivationText(String deactivationText);
 
    String getDeactivationText();
 

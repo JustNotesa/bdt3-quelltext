@@ -61,8 +61,8 @@ public final class EntryDetailsBikeIdChange {
       this.typeVariantBrc = typeVariantBrc;
    }
 
-   public EntryDetailsBikeIdChange(UUID var1, UUID var2, ServiceBookTypeVariantBrc var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public EntryDetailsBikeIdChange(UUID newBikeId, UUID brcBikeId, ServiceBookTypeVariantBrc typeVariantBrc, int mask, DefaultConstructorMarker marker) {
+      this(newBikeId, ((mask & 2) != 0 ? null : brcBikeId), ((mask & 4) != 0 ? null : typeVariantBrc));
    }
 
    @NotNull
@@ -106,21 +106,21 @@ public final class EntryDetailsBikeIdChange {
    }
 
    public static EntryDetailsBikeIdChange copy$default(
-      EntryDetailsBikeIdChange var0, UUID var1, UUID var2, ServiceBookTypeVariantBrc var3, int var4, Object var5
+      EntryDetailsBikeIdChange instance, UUID newBikeId, UUID brcBikeId, ServiceBookTypeVariantBrc typeVariantBrc, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.newBikeId;
+      if ((mask & 1) != 0) {
+         newBikeId = instance.newBikeId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.brcBikeId;
+      if ((mask & 2) != 0) {
+         brcBikeId = instance.brcBikeId;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.typeVariantBrc;
+      if ((mask & 4) != 0) {
+         typeVariantBrc = instance.typeVariantBrc;
       }
 
-      return var0.copy(var1, var2, var3);
+      return instance.copy(newBikeId, brcBikeId, typeVariantBrc);
    }
 
    @NotNull
@@ -140,12 +140,12 @@ public final class EntryDetailsBikeIdChange {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsBikeIdChange var2)) {
+      } else if (!(other instanceof EntryDetailsBikeIdChange otherEntryDetailsBikeIdChange)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.newBikeId, var2.newBikeId)) {
+      } else if (!Intrinsics.areEqual(this.newBikeId, otherEntryDetailsBikeIdChange.newBikeId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.brcBikeId, var2.brcBikeId) ? false : this.typeVariantBrc == var2.typeVariantBrc;
+         return !Intrinsics.areEqual(this.brcBikeId, otherEntryDetailsBikeIdChange.brcBikeId) ? false : this.typeVariantBrc == otherEntryDetailsBikeIdChange.typeVariantBrc;
       }
    }
 }

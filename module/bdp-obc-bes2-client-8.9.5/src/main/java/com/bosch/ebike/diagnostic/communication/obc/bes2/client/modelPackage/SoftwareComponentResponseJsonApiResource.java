@@ -106,26 +106,26 @@ public final class SoftwareComponentResponseJsonApiResource {
    }
 
    public static SoftwareComponentResponseJsonApiResource copy$default(
-      SoftwareComponentResponseJsonApiResource var0,
-      String var1,
-      SoftwareComponentResponseJsonApiResource.Type var2,
-      SoftwareComponentRestModel var3,
-      int var4,
-      Object var5
+      SoftwareComponentResponseJsonApiResource self,
+      String id,
+      SoftwareComponentResponseJsonApiResource.Type type,
+      SoftwareComponentRestModel attributes,
+      int mask,
+      Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -148,11 +148,11 @@ public final class SoftwareComponentResponseJsonApiResource {
       } else if (!(other instanceof SoftwareComponentResponseJsonApiResource)) {
          return false;
       } else {
-         SoftwareComponentResponseJsonApiResource var2 = (SoftwareComponentResponseJsonApiResource)other;
-         if (!Intrinsics.areEqual(this.id, var2.id)) {
+         SoftwareComponentResponseJsonApiResource otherResource = (SoftwareComponentResponseJsonApiResource)other;
+         if (!Intrinsics.areEqual(this.id, otherResource.id)) {
             return false;
          } else {
-            return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+            return this.type != otherResource.type ? false : Intrinsics.areEqual(this.attributes, otherResource.attributes);
          }
       }
    }

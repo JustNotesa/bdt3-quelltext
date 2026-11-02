@@ -83,9 +83,9 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
       this.isVisibleProperty = new SimpleBooleanProperty();
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(BctTileStateManager.BctTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.bctTileTexts = (BctTileStateManager.BctTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(BctTileStateManager.BctTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.bctTileTexts = (BctTileStateManager.BctTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.bctTileTexts.bct());
       this.getStartTileProperty().setIcon(BdIcon.BCT_SYMBOL);
       this.getStartTileProperty().iconFillProperty().set(BdColor.LIGHT_GREEN_TO_DARK_GREEN.get());
@@ -119,32 +119,32 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
    }
 
    private final Object doUpdateTileState(Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(this.getUiParticipantMixin().getBus().read(NumberOfBcts.INSTANCE)), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(this.getUiParticipantMixin().getBus().read(NumberOfBcts.INSTANCE)), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    @Nullable
    @Override
    protected Object doUpdateTileState(@Nullable States state, @NotNull Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(this.getUiParticipantMixin().getBus().read(NumberOfBcts.INSTANCE)), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(this.getUiParticipantMixin().getBus().read(NumberOfBcts.INSTANCE)), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    private final Object doUpdateTileState(Integer numberOfBcts, Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(numberOfBcts), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(numberOfBcts), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    private final TileState getTileState(Integer bctConnectedCount) {
-      TileState var10000;
+      TileState tileState;
       if (this.isVisible().not().get()) {
-         var10000 = TileState.INVISIBLE;
+         tileState = TileState.INVISIBLE;
       } else {
-         byte var2 = 1;
-         var10000 = bctConnectedCount != null && bctConnectedCount == var2 ? TileState.VISIBLE : TileState.ANALYZE_BCT_CONNECTION_PROBLEM;
+         byte singleBctCount = 1;
+         tileState = bctConnectedCount != null && bctConnectedCount == singleBctCount ? TileState.VISIBLE : TileState.ANALYZE_BCT_CONNECTION_PROBLEM;
       }
 
-      return var10000;
+      return tileState;
    }
 
    @NotNull
@@ -217,16 +217,16 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Integer it = (Integer)this.L$0;
-               BctTileStateManager var10000 = this.this$0;
-               Continuation var10002 = this;
+               BctTileStateManager service = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (BctTileStateManager.access$doUpdateTileState(var10000, it, var10002) == var3) {
-                  return var3;
+               if (BctTileStateManager.access$doUpdateTileState(service, it, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -242,9 +242,9 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctTileStateManager.doInit$1 var3 = new BctTileStateManager.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctTileStateManager.doInit$1 continuation = new BctTileStateManager.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -259,9 +259,9 @@ public final class BctTileStateManager extends AbstractStartTileStateManagerBase
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[TileState.values().length];
-         var0[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[TileState.values().length];
+         enumSwitchMapping[TileState.ANALYZE_BCT_CONNECTION_PROBLEM.ordinal()] = 1;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

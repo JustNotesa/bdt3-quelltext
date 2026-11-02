@@ -59,10 +59,10 @@ public final class Serializer {
 
    @NotNull
    public static final Moshi getMoshi() {
-      Lazy var0 = moshi$delegate;
-      Object var10000 = var0.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-moshi>(...)");
-      return (Moshi)var10000;
+      Lazy moshiDelegate = moshi$delegate;
+      Object moshiValue = moshiDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(moshiValue, "<get-moshi>(...)");
+      return (Moshi)moshiValue;
    }
 
    /** @deprecated */
@@ -71,7 +71,7 @@ public final class Serializer {
    }
 
    static {
-      Builder var10000 = new Builder()
+      Builder builder = new Builder()
          .add(new OffsetDateTimeAdapter())
          .add(new LocalDateTimeAdapter())
          .add(new LocalDateAdapter())
@@ -81,8 +81,8 @@ public final class Serializer {
          .add(new KotlinJsonAdapterFactory())
          .add(new BigDecimalAdapter())
          .add(new BigIntegerAdapter());
-      Intrinsics.checkNotNullExpressionValue(var10000, "Builder()\n        .add(O\u2026.add(BigIntegerAdapter())");
-      moshiBuilder = var10000;
+      Intrinsics.checkNotNullExpressionValue(builder, "Builder()\n        .add(O\u2026.add(BigIntegerAdapter())");
+      moshiBuilder = builder;
    }
 
    @Metadata(

@@ -88,11 +88,11 @@ public final class ComponentTestReportDataCollector extends AbstractServiceBookE
       reportData.setSubtitleLabel(this.actuatorTestReportGenerator.getExecutedOnLabel());
       reportData.setSubtitleValue(this.actuatorTestReportGenerator.getExecutedOnValue(serviceBookEntry.getDate(), serviceBookEntry.getOdometer()));
       if (serviceBookEntry.getEntryType() == EntryType.COMPONENT_TEST) {
-         EntryDetails var10000 = serviceBookEntry.getEntryDetails();
+         EntryDetails entryDetailsRaw = serviceBookEntry.getEntryDetails();
          Intrinsics.checkNotNull(
-            var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.ActuatorTestDetails"
+            entryDetailsRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.ActuatorTestDetails"
          );
-         ActuatorTestDetails testResults = (ActuatorTestDetails)var10000;
+         ActuatorTestDetails testResults = (ActuatorTestDetails)entryDetailsRaw;
          this.resultsCollector.addActuatorTestResults(reportData, testResults.getComponentTestResultList());
       }
 

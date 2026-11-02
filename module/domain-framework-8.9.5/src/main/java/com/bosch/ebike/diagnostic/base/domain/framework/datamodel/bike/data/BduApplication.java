@@ -69,16 +69,16 @@ public final class BduApplication {
       return new BduApplication(configId, configVersion);
    }
 
-   public static BduApplication copy$default(BduApplication var0, String var1, int var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.configId;
+   public static BduApplication copy$default(BduApplication this$0, String configId, int configVersion, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         configId = this$0.configId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.configVersion;
+      if ((mask & 2) != 0) {
+         configVersion = this$0.configVersion;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(configId, configVersion);
    }
 
    @NotNull
@@ -97,10 +97,10 @@ public final class BduApplication {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BduApplication var2)) {
+      } else if (!(other instanceof BduApplication otherBduApplication)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.configId, var2.configId) ? false : this.configVersion == var2.configVersion;
+         return !Intrinsics.areEqual(this.configId, otherBduApplication.configId) ? false : this.configVersion == otherBduApplication.configVersion;
       }
    }
 }

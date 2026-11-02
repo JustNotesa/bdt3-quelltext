@@ -100,12 +100,12 @@ public final class CustomerCapacityReportGenerator extends AbstractCapacityRepor
    @Override
    public ComponentReportData generateBbpInfoData(@Nullable BbpDetails bbpDetails) {
       ComponentReportData bbpReportData = this.generateBasicBbpInfoData(bbpDetails);
-      Map var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      Map typeVariant = var10000;
-      String var4 = this.getCapacityReportTexts().swVersion().get();
-      String var5 = bbpDetails != null ? bbpDetails.getSwVersion() : null;
-      typeVariant.put(var4, var5);
+      Map componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      Map typeVariant = componentDataMapRaw;
+      String swVersionKey = this.getCapacityReportTexts().swVersion().get();
+      String swVersion = bbpDetails != null ? bbpDetails.getSwVersion() : null;
+      typeVariant.put(swVersionKey, swVersion);
       TYPE_VARIANT typeVariantx = new BbpTypeVariantProvider().getBbpTypeVariant(bbpDetails != null ? bbpDetails.getProductCode() : null);
       if (typeVariantx != null) {
          bbpReportData.setEncodedComponentImage(this.encodedImageProvider.typeVariantToEncodedImage(typeVariantx));
@@ -117,8 +117,8 @@ public final class CustomerCapacityReportGenerator extends AbstractCapacityRepor
    @NotNull
    @Override
    public String getReportTitle() {
-      String var10000 = this.getCapacityReportTexts().customerReport().get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "capacityReportTexts.customerReport().get()");
-      return var10000;
+      String reportTitle = this.getCapacityReportTexts().customerReport().get();
+      Intrinsics.checkNotNullExpressionValue(reportTitle, "capacityReportTexts.customerReport().get()");
+      return reportTitle;
    }
 }

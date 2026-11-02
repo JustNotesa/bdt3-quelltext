@@ -186,29 +186,29 @@ public final class BdpVersion extends AddressBook {
       }
 
       public static BdpVersion.ArtifactRequest copy$default(
-         BdpVersion.ArtifactRequest var0, String var1, Object var2, BikeGeneration var3, boolean var4, DoubleConsumer var5, int var6, Object var7
+         BdpVersion.ArtifactRequest this$0, String locale, Object roleIdentifier, BikeGeneration bikeGeneration, boolean updatesAllowed, DoubleConsumer onProgress, int mask, Object marker
       ) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.locale;
+         if ((mask & 1) != 0) {
+            locale = this$0.locale;
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.roleIdentifier;
+         if ((mask & 2) != 0) {
+            roleIdentifier = this$0.roleIdentifier;
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.bikeGeneration;
+         if ((mask & 4) != 0) {
+            bikeGeneration = this$0.bikeGeneration;
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.updatesAllowed;
+         if ((mask & 8) != 0) {
+            updatesAllowed = this$0.updatesAllowed;
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.onProgress;
+         if ((mask & 16) != 0) {
+            onProgress = this$0.onProgress;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5);
+         return this$0.copy(locale, roleIdentifier, bikeGeneration, updatesAllowed, onProgress);
       }
 
       @NotNull
@@ -232,13 +232,13 @@ public final class BdpVersion extends AddressBook {
          int result = this.locale.hashCode();
          result = result * 31 + this.roleIdentifier.hashCode();
          result = result * 31 + this.bikeGeneration.hashCode();
-         int var10000 = result * 31;
-         byte var10001 = (byte)(this.updatesAllowed ? 1 : 0);
+         int resultTimes31 = result * 31;
+         byte updatesAllowedFlag = (byte)(this.updatesAllowed ? 1 : 0);
          if (this.updatesAllowed) {
-            var10001 = 1;
+            updatesAllowedFlag = 1;
          }
 
-         result = var10000 + var10001;
+         result = resultTimes31 + updatesAllowedFlag;
          return result * 31 + this.onProgress.hashCode();
       }
 
@@ -246,16 +246,16 @@ public final class BdpVersion extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BdpVersion.ArtifactRequest var2)) {
+         } else if (!(other instanceof BdpVersion.ArtifactRequest otherRequest)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.locale, var2.locale)) {
+         } else if (!Intrinsics.areEqual(this.locale, otherRequest.locale)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.roleIdentifier, var2.roleIdentifier)) {
+         } else if (!Intrinsics.areEqual(this.roleIdentifier, otherRequest.roleIdentifier)) {
             return false;
-         } else if (this.bikeGeneration != var2.bikeGeneration) {
+         } else if (this.bikeGeneration != otherRequest.bikeGeneration) {
             return false;
          } else {
-            return this.updatesAllowed != var2.updatesAllowed ? false : Intrinsics.areEqual(this.onProgress, var2.onProgress);
+            return this.updatesAllowed != otherRequest.updatesAllowed ? false : Intrinsics.areEqual(this.onProgress, otherRequest.onProgress);
          }
       }
    }
@@ -440,29 +440,29 @@ public final class BdpVersion extends AddressBook {
       }
 
       public static BdpVersion.LatestBdpVersionInfo copy$default(
-         BdpVersion.LatestBdpVersionInfo var0, Semver var1, Semver var2, URI var3, long var4, URI var6, int var7, Object var8
+         BdpVersion.LatestBdpVersionInfo this$0, Semver installedVersion, Semver latestVersion, URI downloadUrl, long downloadSize, URI releaseNotesUrl, int mask, Object marker
       ) {
-         if ((var7 & 1) != 0) {
-            var1 = var0.installedVersion;
+         if ((mask & 1) != 0) {
+            installedVersion = this$0.installedVersion;
          }
 
-         if ((var7 & 2) != 0) {
-            var2 = var0.latestVersion;
+         if ((mask & 2) != 0) {
+            latestVersion = this$0.latestVersion;
          }
 
-         if ((var7 & 4) != 0) {
-            var3 = var0.downloadUrl;
+         if ((mask & 4) != 0) {
+            downloadUrl = this$0.downloadUrl;
          }
 
-         if ((var7 & 8) != 0) {
-            var4 = var0.downloadSize;
+         if ((mask & 8) != 0) {
+            downloadSize = this$0.downloadSize;
          }
 
-         if ((var7 & 16) != 0) {
-            var6 = var0.releaseNotesUrl;
+         if ((mask & 16) != 0) {
+            releaseNotesUrl = this$0.releaseNotesUrl;
          }
 
-         return var0.copy(var1, var2, var3, var4, var6);
+         return this$0.copy(installedVersion, latestVersion, downloadUrl, downloadSize, releaseNotesUrl);
       }
 
       @NotNull
@@ -494,16 +494,16 @@ public final class BdpVersion extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BdpVersion.LatestBdpVersionInfo var2)) {
+         } else if (!(other instanceof BdpVersion.LatestBdpVersionInfo otherInfo)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.installedVersion, var2.installedVersion)) {
+         } else if (!Intrinsics.areEqual(this.installedVersion, otherInfo.installedVersion)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.latestVersion, var2.latestVersion)) {
+         } else if (!Intrinsics.areEqual(this.latestVersion, otherInfo.latestVersion)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl)) {
+         } else if (!Intrinsics.areEqual(this.downloadUrl, otherInfo.downloadUrl)) {
             return false;
          } else {
-            return this.downloadSize != var2.downloadSize ? false : Intrinsics.areEqual(this.releaseNotesUrl, var2.releaseNotesUrl);
+            return this.downloadSize != otherInfo.downloadSize ? false : Intrinsics.areEqual(this.releaseNotesUrl, otherInfo.releaseNotesUrl);
          }
       }
    }

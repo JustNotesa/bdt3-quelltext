@@ -111,24 +111,24 @@ public final class ReportHeaderTexts {
       return new ReportHeaderTexts(creationDateLabel, creationDate, toolVersionLabel, toolVersion);
    }
 
-   public static ReportHeaderTexts copy$default(ReportHeaderTexts var0, String var1, String var2, String var3, String var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.creationDateLabel;
+   public static ReportHeaderTexts copy$default(ReportHeaderTexts this$0, String creationDateLabel, String creationDate, String toolVersionLabel, String toolVersion, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         creationDateLabel = this$0.creationDateLabel;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.creationDate;
+      if ((mask & 2) != 0) {
+         creationDate = this$0.creationDate;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.toolVersionLabel;
+      if ((mask & 4) != 0) {
+         toolVersionLabel = this$0.toolVersionLabel;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.toolVersion;
+      if ((mask & 8) != 0) {
+         toolVersion = this$0.toolVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(creationDateLabel, creationDate, toolVersionLabel, toolVersion);
    }
 
    @NotNull
@@ -157,14 +157,14 @@ public final class ReportHeaderTexts {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReportHeaderTexts var2)) {
+      } else if (!(other instanceof ReportHeaderTexts otherReportHeaderTexts)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.creationDateLabel, var2.creationDateLabel)) {
+      } else if (!Intrinsics.areEqual(this.creationDateLabel, otherReportHeaderTexts.creationDateLabel)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.creationDate, var2.creationDate)) {
+      } else if (!Intrinsics.areEqual(this.creationDate, otherReportHeaderTexts.creationDate)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.toolVersionLabel, var2.toolVersionLabel) ? false : Intrinsics.areEqual(this.toolVersion, var2.toolVersion);
+         return !Intrinsics.areEqual(this.toolVersionLabel, otherReportHeaderTexts.toolVersionLabel) ? false : Intrinsics.areEqual(this.toolVersion, otherReportHeaderTexts.toolVersion);
       }
    }
 }

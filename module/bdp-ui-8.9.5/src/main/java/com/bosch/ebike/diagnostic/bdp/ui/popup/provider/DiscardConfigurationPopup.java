@@ -46,6 +46,6 @@ public class DiscardConfigurationPopup extends BdJavaViewPopup<BdSimplePopupView
    }
 
    public interface Provider {
-      DiscardConfigurationPopup get(Consumer<Boolean> var1);
+      DiscardConfigurationPopup get(Consumer<Boolean> consumer);
    }
 }

@@ -137,22 +137,22 @@ public final class CreateApplicationRestModel {
    }
 
    public CreateApplicationRestModel(
-      String var1,
-      String var2,
-      Map var3,
-      String var4,
-      BikeType var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      Boolean var12,
-      int var13,
-      DefaultConstructorMarker var14
+      String hexFile,
+      String version,
+      Map publicDescriptionI18n,
+      String productLine,
+      BikeType bikeType,
+      String eBikeManufacturer,
+      String eBikeModel,
+      String variant,
+      String rsaFile,
+      String fileSegmentSize,
+      String internalDescription,
+      Boolean supportsAbs,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, var5, var6, var7, var8, ((var13 & 256) != 0 ? null : var9), ((var13 & 512) != 0 ? null : var10), ((var13 & 1024) != 0 ? null : var11), ((var13 & 2048) != 0 ? null : var12));
+      this(hexFile, version, publicDescriptionI18n, productLine, bikeType, eBikeManufacturer, eBikeModel, variant, ((mask & 256) != 0 ? null : rsaFile), ((mask & 512) != 0 ? null : fileSegmentSize), ((mask & 1024) != 0 ? null : internalDescription), ((mask & 2048) != 0 ? null : supportsAbs));
    }
 
    @NotNull
@@ -315,78 +315,78 @@ public final class CreateApplicationRestModel {
    }
 
    public static CreateApplicationRestModel copy$default(
-      CreateApplicationRestModel var0,
-      String var1,
-      String var2,
-      Map var3,
-      String var4,
-      BikeType var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      Boolean var12,
-      int var13,
-      Object var14
+      CreateApplicationRestModel self,
+      String hexFile,
+      String version,
+      Map publicDescriptionI18n,
+      String productLine,
+      BikeType bikeType,
+      String eBikeManufacturer,
+      String eBikeModel,
+      String variant,
+      String rsaFile,
+      String fileSegmentSize,
+      String internalDescription,
+      Boolean supportsAbs,
+      int mask,
+      Object marker
    ) {
-      if ((var13 & 1) != 0) {
-         var1 = var0.hexFile;
+      if ((mask & 1) != 0) {
+         hexFile = self.hexFile;
       }
 
-      if ((var13 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = self.version;
       }
 
-      if ((var13 & 4) != 0) {
-         var3 = var0.publicDescriptionI18n;
+      if ((mask & 4) != 0) {
+         publicDescriptionI18n = self.publicDescriptionI18n;
       }
 
-      if ((var13 & 8) != 0) {
-         var4 = var0.productLine;
+      if ((mask & 8) != 0) {
+         productLine = self.productLine;
       }
 
-      if ((var13 & 16) != 0) {
-         var5 = var0.bikeType;
+      if ((mask & 16) != 0) {
+         bikeType = self.bikeType;
       }
 
-      if ((var13 & 32) != 0) {
-         var6 = var0.eBikeManufacturer;
+      if ((mask & 32) != 0) {
+         eBikeManufacturer = self.eBikeManufacturer;
       }
 
-      if ((var13 & 64) != 0) {
-         var7 = var0.eBikeModel;
+      if ((mask & 64) != 0) {
+         eBikeModel = self.eBikeModel;
       }
 
-      if ((var13 & 128) != 0) {
-         var8 = var0.variant;
+      if ((mask & 128) != 0) {
+         variant = self.variant;
       }
 
-      if ((var13 & 256) != 0) {
-         var9 = var0.rsaFile;
+      if ((mask & 256) != 0) {
+         rsaFile = self.rsaFile;
       }
 
-      if ((var13 & 512) != 0) {
-         var10 = var0.fileSegmentSize;
+      if ((mask & 512) != 0) {
+         fileSegmentSize = self.fileSegmentSize;
       }
 
-      if ((var13 & 1024) != 0) {
-         var11 = var0.internalDescription;
+      if ((mask & 1024) != 0) {
+         internalDescription = self.internalDescription;
       }
 
-      if ((var13 & 2048) != 0) {
-         var12 = var0.supportsAbs;
+      if ((mask & 2048) != 0) {
+         supportsAbs = self.supportsAbs;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12);
+      return self.copy(hexFile, version, publicDescriptionI18n, productLine, bikeType, eBikeManufacturer, eBikeModel, variant, rsaFile, fileSegmentSize, internalDescription, supportsAbs);
    }
 
    @NotNull
    @Override
    public String toString() {
-      StringBuilder var1 = new StringBuilder();
-      var1.append("CreateApplicationRestModel(hexFile=")
+      StringBuilder sb = new StringBuilder();
+      sb.append("CreateApplicationRestModel(hexFile=")
          .append(this.hexFile)
          .append(", version=")
          .append(this.version)
@@ -409,8 +409,8 @@ public final class CreateApplicationRestModel {
          .append(", internalDescription=")
          .append(this.internalDescription)
          .append(", supportsAbs=");
-      var1.append(this.supportsAbs).append(')');
-      return var1.toString();
+      sb.append(this.supportsAbs).append(')');
+      return sb.toString();
    }
 
    @Override
@@ -436,29 +436,29 @@ public final class CreateApplicationRestModel {
       } else if (!(other instanceof CreateApplicationRestModel)) {
          return false;
       } else {
-         CreateApplicationRestModel var2 = (CreateApplicationRestModel)other;
-         if (!Intrinsics.areEqual(this.hexFile, var2.hexFile)) {
+         CreateApplicationRestModel otherModel = (CreateApplicationRestModel)other;
+         if (!Intrinsics.areEqual(this.hexFile, otherModel.hexFile)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+         } else if (!Intrinsics.areEqual(this.version, otherModel.version)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.publicDescriptionI18n, var2.publicDescriptionI18n)) {
+         } else if (!Intrinsics.areEqual(this.publicDescriptionI18n, otherModel.publicDescriptionI18n)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.productLine, var2.productLine)) {
+         } else if (!Intrinsics.areEqual(this.productLine, otherModel.productLine)) {
             return false;
-         } else if (this.bikeType != var2.bikeType) {
+         } else if (this.bikeType != otherModel.bikeType) {
             return false;
-         } else if (!Intrinsics.areEqual(this.eBikeManufacturer, var2.eBikeManufacturer)) {
+         } else if (!Intrinsics.areEqual(this.eBikeManufacturer, otherModel.eBikeManufacturer)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.eBikeModel, var2.eBikeModel)) {
+         } else if (!Intrinsics.areEqual(this.eBikeModel, otherModel.eBikeModel)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.variant, var2.variant)) {
+         } else if (!Intrinsics.areEqual(this.variant, otherModel.variant)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.rsaFile, var2.rsaFile)) {
+         } else if (!Intrinsics.areEqual(this.rsaFile, otherModel.rsaFile)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.fileSegmentSize, var2.fileSegmentSize)) {
+         } else if (!Intrinsics.areEqual(this.fileSegmentSize, otherModel.fileSegmentSize)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.internalDescription, var2.internalDescription) ? false : Intrinsics.areEqual(this.supportsAbs, var2.supportsAbs);
+            return !Intrinsics.areEqual(this.internalDescription, otherModel.internalDescription) ? false : Intrinsics.areEqual(this.supportsAbs, otherModel.supportsAbs);
          }
       }
    }

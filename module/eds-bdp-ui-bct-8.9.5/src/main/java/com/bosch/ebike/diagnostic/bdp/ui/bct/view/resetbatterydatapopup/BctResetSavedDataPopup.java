@@ -47,6 +47,6 @@ public class BctResetSavedDataPopup extends BdJavaViewPopup<BdSimplePopupView, B
    }
 
    public interface Provider {
-      BctResetSavedDataPopup get(Consumer<Boolean> var1);
+      BctResetSavedDataPopup get(Consumer<Boolean> consumer);
    }
 }

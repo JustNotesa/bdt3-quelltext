@@ -132,20 +132,20 @@ public final class CryptoInfo {
       return new CryptoInfo(keyId, keyIv, fblSignature);
    }
 
-   public static CryptoInfo copy$default(CryptoInfo var0, String var1, byte[] var2, byte[] var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.keyId;
+   public static CryptoInfo copy$default(CryptoInfo this$0, String keyId, byte[] keyIv, byte[] fblSignature, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         keyId = this$0.keyId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.keyIv;
+      if ((mask & 2) != 0) {
+         keyIv = this$0.keyIv;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.fblSignature;
+      if ((mask & 4) != 0) {
+         fblSignature = this$0.fblSignature;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(keyId, keyIv, fblSignature);
    }
 
    @NotNull

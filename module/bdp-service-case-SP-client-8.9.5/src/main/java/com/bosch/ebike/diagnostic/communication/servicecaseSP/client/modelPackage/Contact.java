@@ -760,204 +760,204 @@ public final class Contact {
    }
 
    public Contact(
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      Boolean var5,
-      String var6,
-      String var7,
-      Contact.Salutation var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Contact.OtherStateCode var17,
-      Contact.OtherCountryCode var18,
-      Double var19,
-      Double var20,
-      Contact.OtherGeocodeAccuracy var21,
-      String var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      Contact.MailingStateCode var28,
-      Contact.MailingCountryCode var29,
-      Double var30,
-      Double var31,
-      Contact.MailingGeocodeAccuracy var32,
-      String var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      String var42,
-      String var43,
-      String var44,
-      Contact.LeadSource var45,
-      LocalDate var46,
-      String var47,
-      String var48,
-      Boolean var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      String var54,
-      String var55,
-      String var56,
-      LocalDate var57,
-      String var58,
-      String var59,
-      String var60,
-      String var61,
-      String var62,
-      String var63,
-      Boolean var64,
-      String var65,
-      String var66,
-      String var67,
-      String var68,
-      Contact.Gender var69,
-      String var70,
-      Contact.Language var71,
-      String var72,
-      String var73,
-      Contact.PortalRoles var74,
-      String var75,
-      String var76,
-      String var77,
-      Contact.ContactConsumerSource var78,
-      Contact.ContactType var79,
-      Boolean var80,
-      Boolean var81,
-      Boolean var82,
-      Contact.JobTitle var83,
-      String var84,
-      String var85,
-      String var86,
-      LocalDate var87,
-      Boolean var88,
-      Contact.ContactStatus var89,
-      String var90,
-      Boolean var91,
-      String var92,
-      String var93,
-      String var94,
-      String var95,
-      Contact.ReasonForInactivity var96,
-      int var97,
-      int var98,
-      int var99,
-      DefaultConstructorMarker var100
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String accountId,
+      Boolean isPersonAccount,
+      String lastName,
+      String firstName,
+      Contact.Salutation salutation,
+      String middleName,
+      String suffix,
+      String name,
+      String otherStreet,
+      String otherCity,
+      String otherState,
+      String otherPostalCode,
+      String otherCountry,
+      Contact.OtherStateCode otherStateCode,
+      Contact.OtherCountryCode otherCountryCode,
+      Double otherLatitude,
+      Double otherLongitude,
+      Contact.OtherGeocodeAccuracy otherGeocodeAccuracy,
+      String otherAddress,
+      String mailingStreet,
+      String mailingCity,
+      String mailingState,
+      String mailingPostalCode,
+      String mailingCountry,
+      Contact.MailingStateCode mailingStateCode,
+      Contact.MailingCountryCode mailingCountryCode,
+      Double mailingLatitude,
+      Double mailingLongitude,
+      Contact.MailingGeocodeAccuracy mailingGeocodeAccuracy,
+      String mailingAddress,
+      String phone,
+      String fax,
+      String mobilePhone,
+      String homePhone,
+      String otherPhone,
+      String assistantPhone,
+      String reportsToId,
+      String email,
+      String title,
+      String department,
+      String assistantName,
+      Contact.LeadSource leadSource,
+      LocalDate birthdate,
+      String description,
+      String ownerId,
+      Boolean hasOptedOutOfEmail,
+      Boolean hasOptedOutOfFax,
+      Boolean doNotCall,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      String lastCURequestDate,
+      String lastCUUpdateDate,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String emailBouncedReason,
+      String emailBouncedDate,
+      Boolean isEmailBounced,
+      String photoUrl,
+      String jigsaw,
+      String jigsawContactId,
+      String extId,
+      Contact.Gender gender,
+      String globalBoschIdEmail,
+      Contact.Language language,
+      String mainBikeDealer,
+      String nameDuplicateSelection,
+      Contact.PortalRoles portalRoles,
+      String termsAndConditionsAcceptedOn,
+      String accountShippingAddress,
+      String ciamFederationId,
+      Contact.ContactConsumerSource contactConsumerSource,
+      Contact.ContactType contactType,
+      Boolean dealerPortalAdmin,
+      Boolean emailNewsletter,
+      Boolean hasWebBasedTraining,
+      Contact.JobTitle jobTitle,
+      String newsletterChangedOn,
+      String obcTransmissionDate,
+      String servicePartnerAccountNumber,
+      LocalDate anonymizeDate,
+      Boolean checkPortalUser,
+      Contact.ContactStatus contactStatus,
+      String dynamicsContactId,
+      Boolean isAnonymized,
+      String lastLogin,
+      String portalIdmRole,
+      String portalUserError,
+      String portalUser,
+      Contact.ReasonForInactivity reasonForInactivity,
+      int mask1,
+      int mask2,
+      int mask3,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var97 & 1) != 0 ? null : var1),
-         (Boolean)((var97 & 2) != 0 ? null : var2),
-         (String)((var97 & 4) != 0 ? null : var3),
-         (String)((var97 & 8) != 0 ? null : var4),
-         (Boolean)((var97 & 16) != 0 ? null : var5),
-         (String)((var97 & 32) != 0 ? null : var6),
-         (String)((var97 & 64) != 0 ? null : var7),
-         (Contact.Salutation)((var97 & 128) != 0 ? null : var8),
-         (String)((var97 & 256) != 0 ? null : var9),
-         (String)((var97 & 512) != 0 ? null : var10),
-         (String)((var97 & 1024) != 0 ? null : var11),
-         (String)((var97 & 2048) != 0 ? null : var12),
-         (String)((var97 & 4096) != 0 ? null : var13),
-         (String)((var97 & 8192) != 0 ? null : var14),
-         (String)((var97 & 16384) != 0 ? null : var15),
-         (String)((var97 & 32768) != 0 ? null : var16),
-         (Contact.OtherStateCode)((var97 & 65536) != 0 ? null : var17),
-         (Contact.OtherCountryCode)((var97 & 131072) != 0 ? null : var18),
-         (Double)((var97 & 262144) != 0 ? null : var19),
-         (Double)((var97 & 524288) != 0 ? null : var20),
-         (Contact.OtherGeocodeAccuracy)((var97 & 1048576) != 0 ? null : var21),
-         (String)((var97 & 2097152) != 0 ? null : var22),
-         (String)((var97 & 4194304) != 0 ? null : var23),
-         (String)((var97 & 8388608) != 0 ? null : var24),
-         (String)((var97 & 16777216) != 0 ? null : var25),
-         (String)((var97 & 33554432) != 0 ? null : var26),
-         (String)((var97 & 67108864) != 0 ? null : var27),
-         (Contact.MailingStateCode)((var97 & 134217728) != 0 ? null : var28),
-         (Contact.MailingCountryCode)((var97 & 268435456) != 0 ? null : var29),
-         (Double)((var97 & 536870912) != 0 ? null : var30),
-         (Double)((var97 & 1073741824) != 0 ? null : var31),
-         (Contact.MailingGeocodeAccuracy)((var97 & -2147483648) != 0 ? null : var32),
-         (String)((var98 & 1) != 0 ? null : var33),
-         (String)((var98 & 2) != 0 ? null : var34),
-         (String)((var98 & 4) != 0 ? null : var35),
-         (String)((var98 & 8) != 0 ? null : var36),
-         (String)((var98 & 16) != 0 ? null : var37),
-         (String)((var98 & 32) != 0 ? null : var38),
-         (String)((var98 & 64) != 0 ? null : var39),
-         (String)((var98 & 128) != 0 ? null : var40),
-         (String)((var98 & 256) != 0 ? null : var41),
-         (String)((var98 & 512) != 0 ? null : var42),
-         (String)((var98 & 1024) != 0 ? null : var43),
-         (String)((var98 & 2048) != 0 ? null : var44),
-         (Contact.LeadSource)((var98 & 4096) != 0 ? null : var45),
-         (LocalDate)((var98 & 8192) != 0 ? null : var46),
-         (String)((var98 & 16384) != 0 ? null : var47),
-         (String)((var98 & 32768) != 0 ? null : var48),
-         (Boolean)((var98 & 65536) != 0 ? null : var49),
-         (Boolean)((var98 & 131072) != 0 ? null : var50),
-         (Boolean)((var98 & 262144) != 0 ? null : var51),
-         (String)((var98 & 524288) != 0 ? null : var52),
-         (String)((var98 & 1048576) != 0 ? null : var53),
-         (String)((var98 & 2097152) != 0 ? null : var54),
-         (String)((var98 & 4194304) != 0 ? null : var55),
-         (String)((var98 & 8388608) != 0 ? null : var56),
-         (LocalDate)((var98 & 16777216) != 0 ? null : var57),
-         (String)((var98 & 33554432) != 0 ? null : var58),
-         (String)((var98 & 67108864) != 0 ? null : var59),
-         (String)((var98 & 134217728) != 0 ? null : var60),
-         (String)((var98 & 268435456) != 0 ? null : var61),
-         (String)((var98 & 536870912) != 0 ? null : var62),
-         (String)((var98 & 1073741824) != 0 ? null : var63),
-         (Boolean)((var98 & -2147483648) != 0 ? null : var64),
-         (String)((var99 & 1) != 0 ? null : var65),
-         (String)((var99 & 2) != 0 ? null : var66),
-         (String)((var99 & 4) != 0 ? null : var67),
-         (String)((var99 & 8) != 0 ? null : var68),
-         (Contact.Gender)((var99 & 16) != 0 ? null : var69),
-         (String)((var99 & 32) != 0 ? null : var70),
-         (Contact.Language)((var99 & 64) != 0 ? null : var71),
-         (String)((var99 & 128) != 0 ? null : var72),
-         (String)((var99 & 256) != 0 ? null : var73),
-         (Contact.PortalRoles)((var99 & 512) != 0 ? null : var74),
-         (String)((var99 & 1024) != 0 ? null : var75),
-         (String)((var99 & 2048) != 0 ? null : var76),
-         (String)((var99 & 4096) != 0 ? null : var77),
-         (Contact.ContactConsumerSource)((var99 & 8192) != 0 ? null : var78),
-         (Contact.ContactType)((var99 & 16384) != 0 ? null : var79),
-         (Boolean)((var99 & 32768) != 0 ? null : var80),
-         (Boolean)((var99 & 65536) != 0 ? null : var81),
-         (Boolean)((var99 & 131072) != 0 ? null : var82),
-         (Contact.JobTitle)((var99 & 262144) != 0 ? null : var83),
-         (String)((var99 & 524288) != 0 ? null : var84),
-         (String)((var99 & 1048576) != 0 ? null : var85),
-         (String)((var99 & 2097152) != 0 ? null : var86),
-         (LocalDate)((var99 & 4194304) != 0 ? null : var87),
-         (Boolean)((var99 & 8388608) != 0 ? null : var88),
-         (Contact.ContactStatus)((var99 & 16777216) != 0 ? null : var89),
-         (String)((var99 & 33554432) != 0 ? null : var90),
-         (Boolean)((var99 & 67108864) != 0 ? null : var91),
-         (String)((var99 & 134217728) != 0 ? null : var92),
-         (String)((var99 & 268435456) != 0 ? null : var93),
-         (String)((var99 & 536870912) != 0 ? null : var94),
-         (String)((var99 & 1073741824) != 0 ? null : var95),
-         (Contact.ReasonForInactivity)((var99 & -2147483648) != 0 ? null : var96)
+         (String)((mask1 & 1) != 0 ? null : id),
+         (Boolean)((mask1 & 2) != 0 ? null : isDeleted),
+         (String)((mask1 & 4) != 0 ? null : masterRecordId),
+         (String)((mask1 & 8) != 0 ? null : accountId),
+         (Boolean)((mask1 & 16) != 0 ? null : isPersonAccount),
+         (String)((mask1 & 32) != 0 ? null : lastName),
+         (String)((mask1 & 64) != 0 ? null : firstName),
+         (Contact.Salutation)((mask1 & 128) != 0 ? null : salutation),
+         (String)((mask1 & 256) != 0 ? null : middleName),
+         (String)((mask1 & 512) != 0 ? null : suffix),
+         (String)((mask1 & 1024) != 0 ? null : name),
+         (String)((mask1 & 2048) != 0 ? null : otherStreet),
+         (String)((mask1 & 4096) != 0 ? null : otherCity),
+         (String)((mask1 & 8192) != 0 ? null : otherState),
+         (String)((mask1 & 16384) != 0 ? null : otherPostalCode),
+         (String)((mask1 & 32768) != 0 ? null : otherCountry),
+         (Contact.OtherStateCode)((mask1 & 65536) != 0 ? null : otherStateCode),
+         (Contact.OtherCountryCode)((mask1 & 131072) != 0 ? null : otherCountryCode),
+         (Double)((mask1 & 262144) != 0 ? null : otherLatitude),
+         (Double)((mask1 & 524288) != 0 ? null : otherLongitude),
+         (Contact.OtherGeocodeAccuracy)((mask1 & 1048576) != 0 ? null : otherGeocodeAccuracy),
+         (String)((mask1 & 2097152) != 0 ? null : otherAddress),
+         (String)((mask1 & 4194304) != 0 ? null : mailingStreet),
+         (String)((mask1 & 8388608) != 0 ? null : mailingCity),
+         (String)((mask1 & 16777216) != 0 ? null : mailingState),
+         (String)((mask1 & 33554432) != 0 ? null : mailingPostalCode),
+         (String)((mask1 & 67108864) != 0 ? null : mailingCountry),
+         (Contact.MailingStateCode)((mask1 & 134217728) != 0 ? null : mailingStateCode),
+         (Contact.MailingCountryCode)((mask1 & 268435456) != 0 ? null : mailingCountryCode),
+         (Double)((mask1 & 536870912) != 0 ? null : mailingLatitude),
+         (Double)((mask1 & 1073741824) != 0 ? null : mailingLongitude),
+         (Contact.MailingGeocodeAccuracy)((mask1 & -2147483648) != 0 ? null : mailingGeocodeAccuracy),
+         (String)((mask2 & 1) != 0 ? null : mailingAddress),
+         (String)((mask2 & 2) != 0 ? null : phone),
+         (String)((mask2 & 4) != 0 ? null : fax),
+         (String)((mask2 & 8) != 0 ? null : mobilePhone),
+         (String)((mask2 & 16) != 0 ? null : homePhone),
+         (String)((mask2 & 32) != 0 ? null : otherPhone),
+         (String)((mask2 & 64) != 0 ? null : assistantPhone),
+         (String)((mask2 & 128) != 0 ? null : reportsToId),
+         (String)((mask2 & 256) != 0 ? null : email),
+         (String)((mask2 & 512) != 0 ? null : title),
+         (String)((mask2 & 1024) != 0 ? null : department),
+         (String)((mask2 & 2048) != 0 ? null : assistantName),
+         (Contact.LeadSource)((mask2 & 4096) != 0 ? null : leadSource),
+         (LocalDate)((mask2 & 8192) != 0 ? null : birthdate),
+         (String)((mask2 & 16384) != 0 ? null : description),
+         (String)((mask2 & 32768) != 0 ? null : ownerId),
+         (Boolean)((mask2 & 65536) != 0 ? null : hasOptedOutOfEmail),
+         (Boolean)((mask2 & 131072) != 0 ? null : hasOptedOutOfFax),
+         (Boolean)((mask2 & 262144) != 0 ? null : doNotCall),
+         (String)((mask2 & 524288) != 0 ? null : createdDate),
+         (String)((mask2 & 1048576) != 0 ? null : createdById),
+         (String)((mask2 & 2097152) != 0 ? null : lastModifiedDate),
+         (String)((mask2 & 4194304) != 0 ? null : lastModifiedById),
+         (String)((mask2 & 8388608) != 0 ? null : systemModstamp),
+         (LocalDate)((mask2 & 16777216) != 0 ? null : lastActivityDate),
+         (String)((mask2 & 33554432) != 0 ? null : lastCURequestDate),
+         (String)((mask2 & 67108864) != 0 ? null : lastCUUpdateDate),
+         (String)((mask2 & 134217728) != 0 ? null : lastViewedDate),
+         (String)((mask2 & 268435456) != 0 ? null : lastReferencedDate),
+         (String)((mask2 & 536870912) != 0 ? null : emailBouncedReason),
+         (String)((mask2 & 1073741824) != 0 ? null : emailBouncedDate),
+         (Boolean)((mask2 & -2147483648) != 0 ? null : isEmailBounced),
+         (String)((mask3 & 1) != 0 ? null : photoUrl),
+         (String)((mask3 & 2) != 0 ? null : jigsaw),
+         (String)((mask3 & 4) != 0 ? null : jigsawContactId),
+         (String)((mask3 & 8) != 0 ? null : extId),
+         (Contact.Gender)((mask3 & 16) != 0 ? null : gender),
+         (String)((mask3 & 32) != 0 ? null : globalBoschIdEmail),
+         (Contact.Language)((mask3 & 64) != 0 ? null : language),
+         (String)((mask3 & 128) != 0 ? null : mainBikeDealer),
+         (String)((mask3 & 256) != 0 ? null : nameDuplicateSelection),
+         (Contact.PortalRoles)((mask3 & 512) != 0 ? null : portalRoles),
+         (String)((mask3 & 1024) != 0 ? null : termsAndConditionsAcceptedOn),
+         (String)((mask3 & 2048) != 0 ? null : accountShippingAddress),
+         (String)((mask3 & 4096) != 0 ? null : ciamFederationId),
+         (Contact.ContactConsumerSource)((mask3 & 8192) != 0 ? null : contactConsumerSource),
+         (Contact.ContactType)((mask3 & 16384) != 0 ? null : contactType),
+         (Boolean)((mask3 & 32768) != 0 ? null : dealerPortalAdmin),
+         (Boolean)((mask3 & 65536) != 0 ? null : emailNewsletter),
+         (Boolean)((mask3 & 131072) != 0 ? null : hasWebBasedTraining),
+         (Contact.JobTitle)((mask3 & 262144) != 0 ? null : jobTitle),
+         (String)((mask3 & 524288) != 0 ? null : newsletterChangedOn),
+         (String)((mask3 & 1048576) != 0 ? null : obcTransmissionDate),
+         (String)((mask3 & 2097152) != 0 ? null : servicePartnerAccountNumber),
+         (LocalDate)((mask3 & 4194304) != 0 ? null : anonymizeDate),
+         (Boolean)((mask3 & 8388608) != 0 ? null : checkPortalUser),
+         (Contact.ContactStatus)((mask3 & 16777216) != 0 ? null : contactStatus),
+         (String)((mask3 & 33554432) != 0 ? null : dynamicsContactId),
+         (Boolean)((mask3 & 67108864) != 0 ? null : isAnonymized),
+         (String)((mask3 & 134217728) != 0 ? null : lastLogin),
+         (String)((mask3 & 268435456) != 0 ? null : portalIdmRole),
+         (String)((mask3 & 536870912) != 0 ? null : portalUserError),
+         (String)((mask3 & 1073741824) != 0 ? null : portalUser),
+         (Contact.ReasonForInactivity)((mask3 & -2147483648) != 0 ? null : reasonForInactivity)
       );
    }
 
@@ -2121,589 +2121,589 @@ public final class Contact {
    }
 
    public static Contact copy$default(
-      Contact var0,
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      Boolean var5,
-      String var6,
-      String var7,
-      Contact.Salutation var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Contact.OtherStateCode var17,
-      Contact.OtherCountryCode var18,
-      Double var19,
-      Double var20,
-      Contact.OtherGeocodeAccuracy var21,
-      String var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      Contact.MailingStateCode var28,
-      Contact.MailingCountryCode var29,
-      Double var30,
-      Double var31,
-      Contact.MailingGeocodeAccuracy var32,
-      String var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      String var42,
-      String var43,
-      String var44,
-      Contact.LeadSource var45,
-      LocalDate var46,
-      String var47,
-      String var48,
-      Boolean var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      String var54,
-      String var55,
-      String var56,
-      LocalDate var57,
-      String var58,
-      String var59,
-      String var60,
-      String var61,
-      String var62,
-      String var63,
-      Boolean var64,
-      String var65,
-      String var66,
-      String var67,
-      String var68,
-      Contact.Gender var69,
-      String var70,
-      Contact.Language var71,
-      String var72,
-      String var73,
-      Contact.PortalRoles var74,
-      String var75,
-      String var76,
-      String var77,
-      Contact.ContactConsumerSource var78,
-      Contact.ContactType var79,
-      Boolean var80,
-      Boolean var81,
-      Boolean var82,
-      Contact.JobTitle var83,
-      String var84,
-      String var85,
-      String var86,
-      LocalDate var87,
-      Boolean var88,
-      Contact.ContactStatus var89,
-      String var90,
-      Boolean var91,
-      String var92,
-      String var93,
-      String var94,
-      String var95,
-      Contact.ReasonForInactivity var96,
-      int var97,
-      int var98,
-      int var99,
-      Object var100
+      Contact source,
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String accountId,
+      Boolean isPersonAccount,
+      String lastName,
+      String firstName,
+      Contact.Salutation salutation,
+      String middleName,
+      String suffix,
+      String name,
+      String otherStreet,
+      String otherCity,
+      String otherState,
+      String otherPostalCode,
+      String otherCountry,
+      Contact.OtherStateCode otherStateCode,
+      Contact.OtherCountryCode otherCountryCode,
+      Double otherLatitude,
+      Double otherLongitude,
+      Contact.OtherGeocodeAccuracy otherGeocodeAccuracy,
+      String otherAddress,
+      String mailingStreet,
+      String mailingCity,
+      String mailingState,
+      String mailingPostalCode,
+      String mailingCountry,
+      Contact.MailingStateCode mailingStateCode,
+      Contact.MailingCountryCode mailingCountryCode,
+      Double mailingLatitude,
+      Double mailingLongitude,
+      Contact.MailingGeocodeAccuracy mailingGeocodeAccuracy,
+      String mailingAddress,
+      String phone,
+      String fax,
+      String mobilePhone,
+      String homePhone,
+      String otherPhone,
+      String assistantPhone,
+      String reportsToId,
+      String email,
+      String title,
+      String department,
+      String assistantName,
+      Contact.LeadSource leadSource,
+      LocalDate birthdate,
+      String description,
+      String ownerId,
+      Boolean hasOptedOutOfEmail,
+      Boolean hasOptedOutOfFax,
+      Boolean doNotCall,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      String lastCURequestDate,
+      String lastCUUpdateDate,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String emailBouncedReason,
+      String emailBouncedDate,
+      Boolean isEmailBounced,
+      String photoUrl,
+      String jigsaw,
+      String jigsawContactId,
+      String extId,
+      Contact.Gender gender,
+      String globalBoschIdEmail,
+      Contact.Language language,
+      String mainBikeDealer,
+      String nameDuplicateSelection,
+      Contact.PortalRoles portalRoles,
+      String termsAndConditionsAcceptedOn,
+      String accountShippingAddress,
+      String ciamFederationId,
+      Contact.ContactConsumerSource contactConsumerSource,
+      Contact.ContactType contactType,
+      Boolean dealerPortalAdmin,
+      Boolean emailNewsletter,
+      Boolean hasWebBasedTraining,
+      Contact.JobTitle jobTitle,
+      String newsletterChangedOn,
+      String obcTransmissionDate,
+      String servicePartnerAccountNumber,
+      LocalDate anonymizeDate,
+      Boolean checkPortalUser,
+      Contact.ContactStatus contactStatus,
+      String dynamicsContactId,
+      Boolean isAnonymized,
+      String lastLogin,
+      String portalIdmRole,
+      String portalUserError,
+      String portalUser,
+      Contact.ReasonForInactivity reasonForInactivity,
+      int mask1,
+      int mask2,
+      int mask3,
+      Object marker
    ) {
-      if ((var97 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask1 & 1) != 0) {
+         id = source.id;
       }
 
-      if ((var97 & 2) != 0) {
-         var2 = var0.isDeleted;
+      if ((mask1 & 2) != 0) {
+         isDeleted = source.isDeleted;
       }
 
-      if ((var97 & 4) != 0) {
-         var3 = var0.masterRecordId;
+      if ((mask1 & 4) != 0) {
+         masterRecordId = source.masterRecordId;
       }
 
-      if ((var97 & 8) != 0) {
-         var4 = var0.accountId;
+      if ((mask1 & 8) != 0) {
+         accountId = source.accountId;
       }
 
-      if ((var97 & 16) != 0) {
-         var5 = var0.isPersonAccount;
+      if ((mask1 & 16) != 0) {
+         isPersonAccount = source.isPersonAccount;
       }
 
-      if ((var97 & 32) != 0) {
-         var6 = var0.lastName;
+      if ((mask1 & 32) != 0) {
+         lastName = source.lastName;
       }
 
-      if ((var97 & 64) != 0) {
-         var7 = var0.firstName;
+      if ((mask1 & 64) != 0) {
+         firstName = source.firstName;
       }
 
-      if ((var97 & 128) != 0) {
-         var8 = var0.salutation;
+      if ((mask1 & 128) != 0) {
+         salutation = source.salutation;
       }
 
-      if ((var97 & 256) != 0) {
-         var9 = var0.middleName;
+      if ((mask1 & 256) != 0) {
+         middleName = source.middleName;
       }
 
-      if ((var97 & 512) != 0) {
-         var10 = var0.suffix;
+      if ((mask1 & 512) != 0) {
+         suffix = source.suffix;
       }
 
-      if ((var97 & 1024) != 0) {
-         var11 = var0.name;
+      if ((mask1 & 1024) != 0) {
+         name = source.name;
       }
 
-      if ((var97 & 2048) != 0) {
-         var12 = var0.otherStreet;
+      if ((mask1 & 2048) != 0) {
+         otherStreet = source.otherStreet;
       }
 
-      if ((var97 & 4096) != 0) {
-         var13 = var0.otherCity;
+      if ((mask1 & 4096) != 0) {
+         otherCity = source.otherCity;
       }
 
-      if ((var97 & 8192) != 0) {
-         var14 = var0.otherState;
+      if ((mask1 & 8192) != 0) {
+         otherState = source.otherState;
       }
 
-      if ((var97 & 16384) != 0) {
-         var15 = var0.otherPostalCode;
+      if ((mask1 & 16384) != 0) {
+         otherPostalCode = source.otherPostalCode;
       }
 
-      if ((var97 & 32768) != 0) {
-         var16 = var0.otherCountry;
+      if ((mask1 & 32768) != 0) {
+         otherCountry = source.otherCountry;
       }
 
-      if ((var97 & 65536) != 0) {
-         var17 = var0.otherStateCode;
+      if ((mask1 & 65536) != 0) {
+         otherStateCode = source.otherStateCode;
       }
 
-      if ((var97 & 131072) != 0) {
-         var18 = var0.otherCountryCode;
+      if ((mask1 & 131072) != 0) {
+         otherCountryCode = source.otherCountryCode;
       }
 
-      if ((var97 & 262144) != 0) {
-         var19 = var0.otherLatitude;
+      if ((mask1 & 262144) != 0) {
+         otherLatitude = source.otherLatitude;
       }
 
-      if ((var97 & 524288) != 0) {
-         var20 = var0.otherLongitude;
+      if ((mask1 & 524288) != 0) {
+         otherLongitude = source.otherLongitude;
       }
 
-      if ((var97 & 1048576) != 0) {
-         var21 = var0.otherGeocodeAccuracy;
+      if ((mask1 & 1048576) != 0) {
+         otherGeocodeAccuracy = source.otherGeocodeAccuracy;
       }
 
-      if ((var97 & 2097152) != 0) {
-         var22 = var0.otherAddress;
+      if ((mask1 & 2097152) != 0) {
+         otherAddress = source.otherAddress;
       }
 
-      if ((var97 & 4194304) != 0) {
-         var23 = var0.mailingStreet;
+      if ((mask1 & 4194304) != 0) {
+         mailingStreet = source.mailingStreet;
       }
 
-      if ((var97 & 8388608) != 0) {
-         var24 = var0.mailingCity;
+      if ((mask1 & 8388608) != 0) {
+         mailingCity = source.mailingCity;
       }
 
-      if ((var97 & 16777216) != 0) {
-         var25 = var0.mailingState;
+      if ((mask1 & 16777216) != 0) {
+         mailingState = source.mailingState;
       }
 
-      if ((var97 & 33554432) != 0) {
-         var26 = var0.mailingPostalCode;
+      if ((mask1 & 33554432) != 0) {
+         mailingPostalCode = source.mailingPostalCode;
       }
 
-      if ((var97 & 67108864) != 0) {
-         var27 = var0.mailingCountry;
+      if ((mask1 & 67108864) != 0) {
+         mailingCountry = source.mailingCountry;
       }
 
-      if ((var97 & 134217728) != 0) {
-         var28 = var0.mailingStateCode;
+      if ((mask1 & 134217728) != 0) {
+         mailingStateCode = source.mailingStateCode;
       }
 
-      if ((var97 & 268435456) != 0) {
-         var29 = var0.mailingCountryCode;
+      if ((mask1 & 268435456) != 0) {
+         mailingCountryCode = source.mailingCountryCode;
       }
 
-      if ((var97 & 536870912) != 0) {
-         var30 = var0.mailingLatitude;
+      if ((mask1 & 536870912) != 0) {
+         mailingLatitude = source.mailingLatitude;
       }
 
-      if ((var97 & 1073741824) != 0) {
-         var31 = var0.mailingLongitude;
+      if ((mask1 & 1073741824) != 0) {
+         mailingLongitude = source.mailingLongitude;
       }
 
-      if ((var97 & -2147483648) != 0) {
-         var32 = var0.mailingGeocodeAccuracy;
+      if ((mask1 & -2147483648) != 0) {
+         mailingGeocodeAccuracy = source.mailingGeocodeAccuracy;
       }
 
-      if ((var98 & 1) != 0) {
-         var33 = var0.mailingAddress;
+      if ((mask2 & 1) != 0) {
+         mailingAddress = source.mailingAddress;
       }
 
-      if ((var98 & 2) != 0) {
-         var34 = var0.phone;
+      if ((mask2 & 2) != 0) {
+         phone = source.phone;
       }
 
-      if ((var98 & 4) != 0) {
-         var35 = var0.fax;
+      if ((mask2 & 4) != 0) {
+         fax = source.fax;
       }
 
-      if ((var98 & 8) != 0) {
-         var36 = var0.mobilePhone;
+      if ((mask2 & 8) != 0) {
+         mobilePhone = source.mobilePhone;
       }
 
-      if ((var98 & 16) != 0) {
-         var37 = var0.homePhone;
+      if ((mask2 & 16) != 0) {
+         homePhone = source.homePhone;
       }
 
-      if ((var98 & 32) != 0) {
-         var38 = var0.otherPhone;
+      if ((mask2 & 32) != 0) {
+         otherPhone = source.otherPhone;
       }
 
-      if ((var98 & 64) != 0) {
-         var39 = var0.assistantPhone;
+      if ((mask2 & 64) != 0) {
+         assistantPhone = source.assistantPhone;
       }
 
-      if ((var98 & 128) != 0) {
-         var40 = var0.reportsToId;
+      if ((mask2 & 128) != 0) {
+         reportsToId = source.reportsToId;
       }
 
-      if ((var98 & 256) != 0) {
-         var41 = var0.email;
+      if ((mask2 & 256) != 0) {
+         email = source.email;
       }
 
-      if ((var98 & 512) != 0) {
-         var42 = var0.title;
+      if ((mask2 & 512) != 0) {
+         title = source.title;
       }
 
-      if ((var98 & 1024) != 0) {
-         var43 = var0.department;
+      if ((mask2 & 1024) != 0) {
+         department = source.department;
       }
 
-      if ((var98 & 2048) != 0) {
-         var44 = var0.assistantName;
+      if ((mask2 & 2048) != 0) {
+         assistantName = source.assistantName;
       }
 
-      if ((var98 & 4096) != 0) {
-         var45 = var0.leadSource;
+      if ((mask2 & 4096) != 0) {
+         leadSource = source.leadSource;
       }
 
-      if ((var98 & 8192) != 0) {
-         var46 = var0.birthdate;
+      if ((mask2 & 8192) != 0) {
+         birthdate = source.birthdate;
       }
 
-      if ((var98 & 16384) != 0) {
-         var47 = var0.description;
+      if ((mask2 & 16384) != 0) {
+         description = source.description;
       }
 
-      if ((var98 & 32768) != 0) {
-         var48 = var0.ownerId;
+      if ((mask2 & 32768) != 0) {
+         ownerId = source.ownerId;
       }
 
-      if ((var98 & 65536) != 0) {
-         var49 = var0.hasOptedOutOfEmail;
+      if ((mask2 & 65536) != 0) {
+         hasOptedOutOfEmail = source.hasOptedOutOfEmail;
       }
 
-      if ((var98 & 131072) != 0) {
-         var50 = var0.hasOptedOutOfFax;
+      if ((mask2 & 131072) != 0) {
+         hasOptedOutOfFax = source.hasOptedOutOfFax;
       }
 
-      if ((var98 & 262144) != 0) {
-         var51 = var0.doNotCall;
+      if ((mask2 & 262144) != 0) {
+         doNotCall = source.doNotCall;
       }
 
-      if ((var98 & 524288) != 0) {
-         var52 = var0.createdDate;
+      if ((mask2 & 524288) != 0) {
+         createdDate = source.createdDate;
       }
 
-      if ((var98 & 1048576) != 0) {
-         var53 = var0.createdById;
+      if ((mask2 & 1048576) != 0) {
+         createdById = source.createdById;
       }
 
-      if ((var98 & 2097152) != 0) {
-         var54 = var0.lastModifiedDate;
+      if ((mask2 & 2097152) != 0) {
+         lastModifiedDate = source.lastModifiedDate;
       }
 
-      if ((var98 & 4194304) != 0) {
-         var55 = var0.lastModifiedById;
+      if ((mask2 & 4194304) != 0) {
+         lastModifiedById = source.lastModifiedById;
       }
 
-      if ((var98 & 8388608) != 0) {
-         var56 = var0.systemModstamp;
+      if ((mask2 & 8388608) != 0) {
+         systemModstamp = source.systemModstamp;
       }
 
-      if ((var98 & 16777216) != 0) {
-         var57 = var0.lastActivityDate;
+      if ((mask2 & 16777216) != 0) {
+         lastActivityDate = source.lastActivityDate;
       }
 
-      if ((var98 & 33554432) != 0) {
-         var58 = var0.lastCURequestDate;
+      if ((mask2 & 33554432) != 0) {
+         lastCURequestDate = source.lastCURequestDate;
       }
 
-      if ((var98 & 67108864) != 0) {
-         var59 = var0.lastCUUpdateDate;
+      if ((mask2 & 67108864) != 0) {
+         lastCUUpdateDate = source.lastCUUpdateDate;
       }
 
-      if ((var98 & 134217728) != 0) {
-         var60 = var0.lastViewedDate;
+      if ((mask2 & 134217728) != 0) {
+         lastViewedDate = source.lastViewedDate;
       }
 
-      if ((var98 & 268435456) != 0) {
-         var61 = var0.lastReferencedDate;
+      if ((mask2 & 268435456) != 0) {
+         lastReferencedDate = source.lastReferencedDate;
       }
 
-      if ((var98 & 536870912) != 0) {
-         var62 = var0.emailBouncedReason;
+      if ((mask2 & 536870912) != 0) {
+         emailBouncedReason = source.emailBouncedReason;
       }
 
-      if ((var98 & 1073741824) != 0) {
-         var63 = var0.emailBouncedDate;
+      if ((mask2 & 1073741824) != 0) {
+         emailBouncedDate = source.emailBouncedDate;
       }
 
-      if ((var98 & -2147483648) != 0) {
-         var64 = var0.isEmailBounced;
+      if ((mask2 & -2147483648) != 0) {
+         isEmailBounced = source.isEmailBounced;
       }
 
-      if ((var99 & 1) != 0) {
-         var65 = var0.photoUrl;
+      if ((mask3 & 1) != 0) {
+         photoUrl = source.photoUrl;
       }
 
-      if ((var99 & 2) != 0) {
-         var66 = var0.jigsaw;
+      if ((mask3 & 2) != 0) {
+         jigsaw = source.jigsaw;
       }
 
-      if ((var99 & 4) != 0) {
-         var67 = var0.jigsawContactId;
+      if ((mask3 & 4) != 0) {
+         jigsawContactId = source.jigsawContactId;
       }
 
-      if ((var99 & 8) != 0) {
-         var68 = var0.extId;
+      if ((mask3 & 8) != 0) {
+         extId = source.extId;
       }
 
-      if ((var99 & 16) != 0) {
-         var69 = var0.gender;
+      if ((mask3 & 16) != 0) {
+         gender = source.gender;
       }
 
-      if ((var99 & 32) != 0) {
-         var70 = var0.globalBoschIdEmail;
+      if ((mask3 & 32) != 0) {
+         globalBoschIdEmail = source.globalBoschIdEmail;
       }
 
-      if ((var99 & 64) != 0) {
-         var71 = var0.language;
+      if ((mask3 & 64) != 0) {
+         language = source.language;
       }
 
-      if ((var99 & 128) != 0) {
-         var72 = var0.mainBikeDealer;
+      if ((mask3 & 128) != 0) {
+         mainBikeDealer = source.mainBikeDealer;
       }
 
-      if ((var99 & 256) != 0) {
-         var73 = var0.nameDuplicateSelection;
+      if ((mask3 & 256) != 0) {
+         nameDuplicateSelection = source.nameDuplicateSelection;
       }
 
-      if ((var99 & 512) != 0) {
-         var74 = var0.portalRoles;
+      if ((mask3 & 512) != 0) {
+         portalRoles = source.portalRoles;
       }
 
-      if ((var99 & 1024) != 0) {
-         var75 = var0.termsAndConditionsAcceptedOn;
+      if ((mask3 & 1024) != 0) {
+         termsAndConditionsAcceptedOn = source.termsAndConditionsAcceptedOn;
       }
 
-      if ((var99 & 2048) != 0) {
-         var76 = var0.accountShippingAddress;
+      if ((mask3 & 2048) != 0) {
+         accountShippingAddress = source.accountShippingAddress;
       }
 
-      if ((var99 & 4096) != 0) {
-         var77 = var0.ciamFederationId;
+      if ((mask3 & 4096) != 0) {
+         ciamFederationId = source.ciamFederationId;
       }
 
-      if ((var99 & 8192) != 0) {
-         var78 = var0.contactConsumerSource;
+      if ((mask3 & 8192) != 0) {
+         contactConsumerSource = source.contactConsumerSource;
       }
 
-      if ((var99 & 16384) != 0) {
-         var79 = var0.contactType;
+      if ((mask3 & 16384) != 0) {
+         contactType = source.contactType;
       }
 
-      if ((var99 & 32768) != 0) {
-         var80 = var0.dealerPortalAdmin;
+      if ((mask3 & 32768) != 0) {
+         dealerPortalAdmin = source.dealerPortalAdmin;
       }
 
-      if ((var99 & 65536) != 0) {
-         var81 = var0.emailNewsletter;
+      if ((mask3 & 65536) != 0) {
+         emailNewsletter = source.emailNewsletter;
       }
 
-      if ((var99 & 131072) != 0) {
-         var82 = var0.hasWebBasedTraining;
+      if ((mask3 & 131072) != 0) {
+         hasWebBasedTraining = source.hasWebBasedTraining;
       }
 
-      if ((var99 & 262144) != 0) {
-         var83 = var0.jobTitle;
+      if ((mask3 & 262144) != 0) {
+         jobTitle = source.jobTitle;
       }
 
-      if ((var99 & 524288) != 0) {
-         var84 = var0.newsletterChangedOn;
+      if ((mask3 & 524288) != 0) {
+         newsletterChangedOn = source.newsletterChangedOn;
       }
 
-      if ((var99 & 1048576) != 0) {
-         var85 = var0.obcTransmissionDate;
+      if ((mask3 & 1048576) != 0) {
+         obcTransmissionDate = source.obcTransmissionDate;
       }
 
-      if ((var99 & 2097152) != 0) {
-         var86 = var0.servicePartnerAccountNumber;
+      if ((mask3 & 2097152) != 0) {
+         servicePartnerAccountNumber = source.servicePartnerAccountNumber;
       }
 
-      if ((var99 & 4194304) != 0) {
-         var87 = var0.anonymizeDate;
+      if ((mask3 & 4194304) != 0) {
+         anonymizeDate = source.anonymizeDate;
       }
 
-      if ((var99 & 8388608) != 0) {
-         var88 = var0.checkPortalUser;
+      if ((mask3 & 8388608) != 0) {
+         checkPortalUser = source.checkPortalUser;
       }
 
-      if ((var99 & 16777216) != 0) {
-         var89 = var0.contactStatus;
+      if ((mask3 & 16777216) != 0) {
+         contactStatus = source.contactStatus;
       }
 
-      if ((var99 & 33554432) != 0) {
-         var90 = var0.dynamicsContactId;
+      if ((mask3 & 33554432) != 0) {
+         dynamicsContactId = source.dynamicsContactId;
       }
 
-      if ((var99 & 67108864) != 0) {
-         var91 = var0.isAnonymized;
+      if ((mask3 & 67108864) != 0) {
+         isAnonymized = source.isAnonymized;
       }
 
-      if ((var99 & 134217728) != 0) {
-         var92 = var0.lastLogin;
+      if ((mask3 & 134217728) != 0) {
+         lastLogin = source.lastLogin;
       }
 
-      if ((var99 & 268435456) != 0) {
-         var93 = var0.portalIdmRole;
+      if ((mask3 & 268435456) != 0) {
+         portalIdmRole = source.portalIdmRole;
       }
 
-      if ((var99 & 536870912) != 0) {
-         var94 = var0.portalUserError;
+      if ((mask3 & 536870912) != 0) {
+         portalUserError = source.portalUserError;
       }
 
-      if ((var99 & 1073741824) != 0) {
-         var95 = var0.portalUser;
+      if ((mask3 & 1073741824) != 0) {
+         portalUser = source.portalUser;
       }
 
-      if ((var99 & -2147483648) != 0) {
-         var96 = var0.reasonForInactivity;
+      if ((mask3 & -2147483648) != 0) {
+         reasonForInactivity = source.reasonForInactivity;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75,
-         var76,
-         var77,
-         var78,
-         var79,
-         var80,
-         var81,
-         var82,
-         var83,
-         var84,
-         var85,
-         var86,
-         var87,
-         var88,
-         var89,
-         var90,
-         var91,
-         var92,
-         var93,
-         var94,
-         var95,
-         var96
+      return source.copy(
+         id,
+         isDeleted,
+         masterRecordId,
+         accountId,
+         isPersonAccount,
+         lastName,
+         firstName,
+         salutation,
+         middleName,
+         suffix,
+         name,
+         otherStreet,
+         otherCity,
+         otherState,
+         otherPostalCode,
+         otherCountry,
+         otherStateCode,
+         otherCountryCode,
+         otherLatitude,
+         otherLongitude,
+         otherGeocodeAccuracy,
+         otherAddress,
+         mailingStreet,
+         mailingCity,
+         mailingState,
+         mailingPostalCode,
+         mailingCountry,
+         mailingStateCode,
+         mailingCountryCode,
+         mailingLatitude,
+         mailingLongitude,
+         mailingGeocodeAccuracy,
+         mailingAddress,
+         phone,
+         fax,
+         mobilePhone,
+         homePhone,
+         otherPhone,
+         assistantPhone,
+         reportsToId,
+         email,
+         title,
+         department,
+         assistantName,
+         leadSource,
+         birthdate,
+         description,
+         ownerId,
+         hasOptedOutOfEmail,
+         hasOptedOutOfFax,
+         doNotCall,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         lastActivityDate,
+         lastCURequestDate,
+         lastCUUpdateDate,
+         lastViewedDate,
+         lastReferencedDate,
+         emailBouncedReason,
+         emailBouncedDate,
+         isEmailBounced,
+         photoUrl,
+         jigsaw,
+         jigsawContactId,
+         extId,
+         gender,
+         globalBoschIdEmail,
+         language,
+         mainBikeDealer,
+         nameDuplicateSelection,
+         portalRoles,
+         termsAndConditionsAcceptedOn,
+         accountShippingAddress,
+         ciamFederationId,
+         contactConsumerSource,
+         contactType,
+         dealerPortalAdmin,
+         emailNewsletter,
+         hasWebBasedTraining,
+         jobTitle,
+         newsletterChangedOn,
+         obcTransmissionDate,
+         servicePartnerAccountNumber,
+         anonymizeDate,
+         checkPortalUser,
+         contactStatus,
+         dynamicsContactId,
+         isAnonymized,
+         lastLogin,
+         portalIdmRole,
+         portalUserError,
+         portalUser,
+         reasonForInactivity
       );
    }
 
@@ -3009,198 +3009,198 @@ public final class Contact {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Contact var2)) {
+      } else if (!(other instanceof Contact otherContact)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherContact.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherContact.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.masterRecordId, var2.masterRecordId)) {
+      } else if (!Intrinsics.areEqual(this.masterRecordId, otherContact.masterRecordId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountId, var2.accountId)) {
+      } else if (!Intrinsics.areEqual(this.accountId, otherContact.accountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isPersonAccount, var2.isPersonAccount)) {
+      } else if (!Intrinsics.areEqual(this.isPersonAccount, otherContact.isPersonAccount)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastName, var2.lastName)) {
+      } else if (!Intrinsics.areEqual(this.lastName, otherContact.lastName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstName, var2.firstName)) {
+      } else if (!Intrinsics.areEqual(this.firstName, otherContact.firstName)) {
          return false;
-      } else if (this.salutation != var2.salutation) {
+      } else if (this.salutation != otherContact.salutation) {
          return false;
-      } else if (!Intrinsics.areEqual(this.middleName, var2.middleName)) {
+      } else if (!Intrinsics.areEqual(this.middleName, otherContact.middleName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suffix, var2.suffix)) {
+      } else if (!Intrinsics.areEqual(this.suffix, otherContact.suffix)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherContact.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherStreet, var2.otherStreet)) {
+      } else if (!Intrinsics.areEqual(this.otherStreet, otherContact.otherStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherCity, var2.otherCity)) {
+      } else if (!Intrinsics.areEqual(this.otherCity, otherContact.otherCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherState, var2.otherState)) {
+      } else if (!Intrinsics.areEqual(this.otherState, otherContact.otherState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherPostalCode, var2.otherPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.otherPostalCode, otherContact.otherPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherCountry, var2.otherCountry)) {
+      } else if (!Intrinsics.areEqual(this.otherCountry, otherContact.otherCountry)) {
          return false;
-      } else if (this.otherStateCode != var2.otherStateCode) {
+      } else if (this.otherStateCode != otherContact.otherStateCode) {
          return false;
-      } else if (this.otherCountryCode != var2.otherCountryCode) {
+      } else if (this.otherCountryCode != otherContact.otherCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.otherLatitude, (Object)var2.otherLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.otherLatitude, (Object)otherContact.otherLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.otherLongitude, (Object)var2.otherLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.otherLongitude, (Object)otherContact.otherLongitude)) {
          return false;
-      } else if (this.otherGeocodeAccuracy != var2.otherGeocodeAccuracy) {
+      } else if (this.otherGeocodeAccuracy != otherContact.otherGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherAddress, var2.otherAddress)) {
+      } else if (!Intrinsics.areEqual(this.otherAddress, otherContact.otherAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingStreet, var2.mailingStreet)) {
+      } else if (!Intrinsics.areEqual(this.mailingStreet, otherContact.mailingStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingCity, var2.mailingCity)) {
+      } else if (!Intrinsics.areEqual(this.mailingCity, otherContact.mailingCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingState, var2.mailingState)) {
+      } else if (!Intrinsics.areEqual(this.mailingState, otherContact.mailingState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingPostalCode, var2.mailingPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.mailingPostalCode, otherContact.mailingPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingCountry, var2.mailingCountry)) {
+      } else if (!Intrinsics.areEqual(this.mailingCountry, otherContact.mailingCountry)) {
          return false;
-      } else if (this.mailingStateCode != var2.mailingStateCode) {
+      } else if (this.mailingStateCode != otherContact.mailingStateCode) {
          return false;
-      } else if (this.mailingCountryCode != var2.mailingCountryCode) {
+      } else if (this.mailingCountryCode != otherContact.mailingCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.mailingLatitude, (Object)var2.mailingLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.mailingLatitude, (Object)otherContact.mailingLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.mailingLongitude, (Object)var2.mailingLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.mailingLongitude, (Object)otherContact.mailingLongitude)) {
          return false;
-      } else if (this.mailingGeocodeAccuracy != var2.mailingGeocodeAccuracy) {
+      } else if (this.mailingGeocodeAccuracy != otherContact.mailingGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mailingAddress, var2.mailingAddress)) {
+      } else if (!Intrinsics.areEqual(this.mailingAddress, otherContact.mailingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phone, var2.phone)) {
+      } else if (!Intrinsics.areEqual(this.phone, otherContact.phone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fax, var2.fax)) {
+      } else if (!Intrinsics.areEqual(this.fax, otherContact.fax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mobilePhone, var2.mobilePhone)) {
+      } else if (!Intrinsics.areEqual(this.mobilePhone, otherContact.mobilePhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.homePhone, var2.homePhone)) {
+      } else if (!Intrinsics.areEqual(this.homePhone, otherContact.homePhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.otherPhone, var2.otherPhone)) {
+      } else if (!Intrinsics.areEqual(this.otherPhone, otherContact.otherPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assistantPhone, var2.assistantPhone)) {
+      } else if (!Intrinsics.areEqual(this.assistantPhone, otherContact.assistantPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.reportsToId, var2.reportsToId)) {
+      } else if (!Intrinsics.areEqual(this.reportsToId, otherContact.reportsToId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+      } else if (!Intrinsics.areEqual(this.email, otherContact.email)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.title, var2.title)) {
+      } else if (!Intrinsics.areEqual(this.title, otherContact.title)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.department, var2.department)) {
+      } else if (!Intrinsics.areEqual(this.department, otherContact.department)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assistantName, var2.assistantName)) {
+      } else if (!Intrinsics.areEqual(this.assistantName, otherContact.assistantName)) {
          return false;
-      } else if (this.leadSource != var2.leadSource) {
+      } else if (this.leadSource != otherContact.leadSource) {
          return false;
-      } else if (!Intrinsics.areEqual(this.birthdate, var2.birthdate)) {
+      } else if (!Intrinsics.areEqual(this.birthdate, otherContact.birthdate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherContact.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherContact.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasOptedOutOfEmail, var2.hasOptedOutOfEmail)) {
+      } else if (!Intrinsics.areEqual(this.hasOptedOutOfEmail, otherContact.hasOptedOutOfEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasOptedOutOfFax, var2.hasOptedOutOfFax)) {
+      } else if (!Intrinsics.areEqual(this.hasOptedOutOfFax, otherContact.hasOptedOutOfFax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.doNotCall, var2.doNotCall)) {
+      } else if (!Intrinsics.areEqual(this.doNotCall, otherContact.doNotCall)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherContact.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherContact.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherContact.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherContact.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherContact.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastActivityDate, var2.lastActivityDate)) {
+      } else if (!Intrinsics.areEqual(this.lastActivityDate, otherContact.lastActivityDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastCURequestDate, var2.lastCURequestDate)) {
+      } else if (!Intrinsics.areEqual(this.lastCURequestDate, otherContact.lastCURequestDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastCUUpdateDate, var2.lastCUUpdateDate)) {
+      } else if (!Intrinsics.areEqual(this.lastCUUpdateDate, otherContact.lastCUUpdateDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherContact.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherContact.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailBouncedReason, var2.emailBouncedReason)) {
+      } else if (!Intrinsics.areEqual(this.emailBouncedReason, otherContact.emailBouncedReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailBouncedDate, var2.emailBouncedDate)) {
+      } else if (!Intrinsics.areEqual(this.emailBouncedDate, otherContact.emailBouncedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isEmailBounced, var2.isEmailBounced)) {
+      } else if (!Intrinsics.areEqual(this.isEmailBounced, otherContact.isEmailBounced)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.photoUrl, var2.photoUrl)) {
+      } else if (!Intrinsics.areEqual(this.photoUrl, otherContact.photoUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsaw, var2.jigsaw)) {
+      } else if (!Intrinsics.areEqual(this.jigsaw, otherContact.jigsaw)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsawContactId, var2.jigsawContactId)) {
+      } else if (!Intrinsics.areEqual(this.jigsawContactId, otherContact.jigsawContactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.extId, var2.extId)) {
+      } else if (!Intrinsics.areEqual(this.extId, otherContact.extId)) {
          return false;
-      } else if (this.gender != var2.gender) {
+      } else if (this.gender != otherContact.gender) {
          return false;
-      } else if (!Intrinsics.areEqual(this.globalBoschIdEmail, var2.globalBoschIdEmail)) {
+      } else if (!Intrinsics.areEqual(this.globalBoschIdEmail, otherContact.globalBoschIdEmail)) {
          return false;
-      } else if (this.language != var2.language) {
+      } else if (this.language != otherContact.language) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mainBikeDealer, var2.mainBikeDealer)) {
+      } else if (!Intrinsics.areEqual(this.mainBikeDealer, otherContact.mainBikeDealer)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nameDuplicateSelection, var2.nameDuplicateSelection)) {
+      } else if (!Intrinsics.areEqual(this.nameDuplicateSelection, otherContact.nameDuplicateSelection)) {
          return false;
-      } else if (this.portalRoles != var2.portalRoles) {
+      } else if (this.portalRoles != otherContact.portalRoles) {
          return false;
-      } else if (!Intrinsics.areEqual(this.termsAndConditionsAcceptedOn, var2.termsAndConditionsAcceptedOn)) {
+      } else if (!Intrinsics.areEqual(this.termsAndConditionsAcceptedOn, otherContact.termsAndConditionsAcceptedOn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountShippingAddress, var2.accountShippingAddress)) {
+      } else if (!Intrinsics.areEqual(this.accountShippingAddress, otherContact.accountShippingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ciamFederationId, var2.ciamFederationId)) {
+      } else if (!Intrinsics.areEqual(this.ciamFederationId, otherContact.ciamFederationId)) {
          return false;
-      } else if (this.contactConsumerSource != var2.contactConsumerSource) {
+      } else if (this.contactConsumerSource != otherContact.contactConsumerSource) {
          return false;
-      } else if (this.contactType != var2.contactType) {
+      } else if (this.contactType != otherContact.contactType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dealerPortalAdmin, var2.dealerPortalAdmin)) {
+      } else if (!Intrinsics.areEqual(this.dealerPortalAdmin, otherContact.dealerPortalAdmin)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailNewsletter, var2.emailNewsletter)) {
+      } else if (!Intrinsics.areEqual(this.emailNewsletter, otherContact.emailNewsletter)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasWebBasedTraining, var2.hasWebBasedTraining)) {
+      } else if (!Intrinsics.areEqual(this.hasWebBasedTraining, otherContact.hasWebBasedTraining)) {
          return false;
-      } else if (this.jobTitle != var2.jobTitle) {
+      } else if (this.jobTitle != otherContact.jobTitle) {
          return false;
-      } else if (!Intrinsics.areEqual(this.newsletterChangedOn, var2.newsletterChangedOn)) {
+      } else if (!Intrinsics.areEqual(this.newsletterChangedOn, otherContact.newsletterChangedOn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.obcTransmissionDate, var2.obcTransmissionDate)) {
+      } else if (!Intrinsics.areEqual(this.obcTransmissionDate, otherContact.obcTransmissionDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumber, var2.servicePartnerAccountNumber)) {
+      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumber, otherContact.servicePartnerAccountNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.anonymizeDate, var2.anonymizeDate)) {
+      } else if (!Intrinsics.areEqual(this.anonymizeDate, otherContact.anonymizeDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.checkPortalUser, var2.checkPortalUser)) {
+      } else if (!Intrinsics.areEqual(this.checkPortalUser, otherContact.checkPortalUser)) {
          return false;
-      } else if (this.contactStatus != var2.contactStatus) {
+      } else if (this.contactStatus != otherContact.contactStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dynamicsContactId, var2.dynamicsContactId)) {
+      } else if (!Intrinsics.areEqual(this.dynamicsContactId, otherContact.dynamicsContactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isAnonymized, var2.isAnonymized)) {
+      } else if (!Intrinsics.areEqual(this.isAnonymized, otherContact.isAnonymized)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastLogin, var2.lastLogin)) {
+      } else if (!Intrinsics.areEqual(this.lastLogin, otherContact.lastLogin)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.portalIdmRole, var2.portalIdmRole)) {
+      } else if (!Intrinsics.areEqual(this.portalIdmRole, otherContact.portalIdmRole)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.portalUserError, var2.portalUserError)) {
+      } else if (!Intrinsics.areEqual(this.portalUserError, otherContact.portalUserError)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.portalUser, var2.portalUser) ? false : this.reasonForInactivity == var2.reasonForInactivity;
+         return !Intrinsics.areEqual(this.portalUser, otherContact.portalUser) ? false : this.reasonForInactivity == otherContact.reasonForInactivity;
       }
    }
 

@@ -156,21 +156,21 @@ public final class Components {
       Map $this$getOrPut$iv = batteries;
       Object key$iv = id;
       Object value$iv = $this$getOrPut$iv.get(key$iv);
-      Object var10000;
+      Object battery;
       if (value$iv == null) {
          Object answer$iv = new Components.Battery(id, Bike.BikeMethods.Companion.GetBattery(id));
          $this$getOrPut$iv.put(key$iv, answer$iv);
-         var10000 = answer$iv;
+         battery = answer$iv;
       } else {
-         var10000 = value$iv;
+         battery = value$iv;
       }
 
-      return (Components.Battery)var10000;
+      return (Components.Battery)battery;
    }
 
    static {
-      Pair[] var0 = new Pair[]{TuplesKt.to(0, Components.PrimaryBattery.INSTANCE)};
-      batteries = MapsKt.mutableMapOf(var0);
+      Pair[] initialEntries = new Pair[]{TuplesKt.to(0, Components.PrimaryBattery.INSTANCE)};
+      batteries = MapsKt.mutableMapOf(initialEntries);
    }
 
    @Metadata(
@@ -218,21 +218,21 @@ public final class Components {
 
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
       private static <T> T init$args$0() {
-         URI var10001 = Bike.INSTANCE.getMethods().getGetAntiLockBrakeSystem();
-         Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetAntiLockBrakeSystem");
-         return (T)(var10001);
+         URI antiLockBrakeSystemUri = Bike.INSTANCE.getMethods().getGetAntiLockBrakeSystem();
+         Intrinsics.checkNotNullExpressionValue(antiLockBrakeSystemUri, "Bike.Methods.GetAntiLockBrakeSystem");
+         return (T)(antiLockBrakeSystemUri);
       }
 
       @NotNull
       public Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.AntiLockBrakeSystem.AntiLockBrakeSystemDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
       public Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods getMethods() {
-         Lazy var1 = Methods$delegate;
-         return (Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods)var1.getValue();
+         Lazy methodsDelegate = Methods$delegate;
+         return (Components.AntiLockBrakeSystem.AntiLockBrakeSystemMethods)methodsDelegate.getValue();
       }
 
       @NotNull
@@ -1243,8 +1243,8 @@ public final class Components {
 
       @NotNull
       public Components.Battery.BatteryDataPoints getDataPoints() {
-         Lazy var1 = this.DataPoints$delegate;
-         return (Components.Battery.BatteryDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = this.DataPoints$delegate;
+         return (Components.Battery.BatteryDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
@@ -2136,15 +2136,15 @@ public final class Components {
 
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
       private static <T> T init$args$1() {
-         URI var10001 = Bike.INSTANCE.getMethods().getGetConnectModule();
-         Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetConnectModule");
-         return (T)(var10001);
+         URI connectModuleUri = Bike.INSTANCE.getMethods().getGetConnectModule();
+         Intrinsics.checkNotNullExpressionValue(connectModuleUri, "Bike.Methods.GetConnectModule");
+         return (T)(connectModuleUri);
       }
 
       @NotNull
       public Components.ConnectModule.ConnectModuleSystemDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.ConnectModule.ConnectModuleSystemDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.ConnectModule.ConnectModuleSystemDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
@@ -2691,9 +2691,9 @@ public final class Components {
 
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
       private static <T> T init$args$2() {
-         URI var10001 = Bike.INSTANCE.getMethods().getGetDriveUnit();
-         Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetDriveUnit");
-         return (T)(var10001);
+         URI driveUnitUri = Bike.INSTANCE.getMethods().getGetDriveUnit();
+         Intrinsics.checkNotNullExpressionValue(driveUnitUri, "Bike.Methods.GetDriveUnit");
+         return (T)(driveUnitUri);
       }
 
       @NotNull
@@ -2713,21 +2713,21 @@ public final class Components {
             result.addValue(ConfigId.newBuilder().build());
          }
 
-         ArrayOf4ActiveAssistModeIdentifier var10000 = result.build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "result.build()");
-         return var10000;
+         ArrayOf4ActiveAssistModeIdentifier assistModeIdentifiers = result.build();
+         Intrinsics.checkNotNullExpressionValue(assistModeIdentifiers, "result.build()");
+         return assistModeIdentifiers;
       }
 
       @NotNull
       public Components.DriveUnit.DriveUnitDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.DriveUnit.DriveUnitDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.DriveUnit.DriveUnitDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
       public Components.DriveUnit.DriveUnitMethods getMethods() {
-         Lazy var1 = Methods$delegate;
-         return (Components.DriveUnit.DriveUnitMethods)var1.getValue();
+         Lazy methodsDelegate = Methods$delegate;
+         return (Components.DriveUnit.DriveUnitMethods)methodsDelegate.getValue();
       }
 
       private static final ConfigId createPaddedAssistModeIdentifierArray$lambda$0(String it) {
@@ -6501,15 +6501,15 @@ public final class Components {
 
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
       private static <T> T init$args$3() {
-         URI var10001 = Bike.INSTANCE.getMethods().getGetHeadUnit();
-         Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetHeadUnit");
-         return (T)(var10001);
+         URI headUnitUri = Bike.INSTANCE.getMethods().getGetHeadUnit();
+         Intrinsics.checkNotNullExpressionValue(headUnitUri, "Bike.Methods.GetHeadUnit");
+         return (T)(headUnitUri);
       }
 
       @NotNull
       public Components.HeadUnit.HeadUnitDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.HeadUnit.HeadUnitDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.HeadUnit.HeadUnitDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
@@ -6792,8 +6792,8 @@ public final class Components {
 
       @NotNull
       public Components.PrimaryBattery.PrimaryBatteryDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.PrimaryBattery.PrimaryBatteryDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.PrimaryBattery.PrimaryBatteryDataPoints)dataPointsDelegate.getValue();
       }
 
       @Metadata(
@@ -7064,9 +7064,9 @@ public final class Components {
 
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
       private static <T> T init$args$4() {
-         URI var10001 = Bike.INSTANCE.getMethods().getGetRemoteControl();
-         Intrinsics.checkNotNullExpressionValue(var10001, "Bike.Methods.GetRemoteControl");
-         return (T)(var10001);
+         URI remoteControlUri = Bike.INSTANCE.getMethods().getGetRemoteControl();
+         Intrinsics.checkNotNullExpressionValue(remoteControlUri, "Bike.Methods.GetRemoteControl");
+         return (T)(remoteControlUri);
       }
 
       @NotNull
@@ -7077,20 +7077,20 @@ public final class Components {
 
       @NotNull
       public Components.RemoteControl.RemoteControlMethods getMethods() {
-         Lazy var1 = Methods$delegate;
-         return (Components.RemoteControl.RemoteControlMethods)var1.getValue();
+         Lazy methodsDelegate = Methods$delegate;
+         return (Components.RemoteControl.RemoteControlMethods)methodsDelegate.getValue();
       }
 
       @NotNull
       public Components.RemoteControl.RemoteControlDataPoints getDataPoints() {
-         Lazy var1 = DataPoints$delegate;
-         return (Components.RemoteControl.RemoteControlDataPoints)var1.getValue();
+         Lazy dataPointsDelegate = DataPoints$delegate;
+         return (Components.RemoteControl.RemoteControlDataPoints)dataPointsDelegate.getValue();
       }
 
       @NotNull
       public final Components.RemoteControl.RemoteControlEvents getEvents() {
-         Lazy var1 = Events$delegate;
-         return (Components.RemoteControl.RemoteControlEvents)var1.getValue();
+         Lazy eventsDelegate = Events$delegate;
+         return (Components.RemoteControl.RemoteControlEvents)eventsDelegate.getValue();
       }
 
       @Metadata(
@@ -7345,33 +7345,33 @@ public final class Components {
          }
 
          public static Components.RemoteControl.MiniRemote copy$default(
-            Components.RemoteControl.MiniRemote var0, boolean var1, int var2, BoschBleDevice var3, byte[] var4, String var5, String var6, int var7, Object var8
+            Components.RemoteControl.MiniRemote original, boolean isConnected, int deviceId, BoschBleDevice diagnosable, byte[] macAddress, String serialNumber, String productCode, int mask, Object marker
          ) {
-            if ((var7 & 1) != 0) {
-               var1 = var0.isConnected;
+            if ((mask & 1) != 0) {
+               isConnected = original.isConnected;
             }
 
-            if ((var7 & 2) != 0) {
-               var2 = var0.deviceId;
+            if ((mask & 2) != 0) {
+               deviceId = original.deviceId;
             }
 
-            if ((var7 & 4) != 0) {
-               var3 = var0.diagnosable;
+            if ((mask & 4) != 0) {
+               diagnosable = original.diagnosable;
             }
 
-            if ((var7 & 8) != 0) {
-               var4 = var0.macAddress;
+            if ((mask & 8) != 0) {
+               macAddress = original.macAddress;
             }
 
-            if ((var7 & 16) != 0) {
-               var5 = var0.serialNumber;
+            if ((mask & 16) != 0) {
+               serialNumber = original.serialNumber;
             }
 
-            if ((var7 & 32) != 0) {
-               var6 = var0.productCode;
+            if ((mask & 32) != 0) {
+               productCode = original.productCode;
             }
 
-            return var0.copy(var1, var2, var3, var4, var5, var6);
+            return original.copy(isConnected, deviceId, diagnosable, macAddress, serialNumber, productCode);
          }
 
          @NotNull

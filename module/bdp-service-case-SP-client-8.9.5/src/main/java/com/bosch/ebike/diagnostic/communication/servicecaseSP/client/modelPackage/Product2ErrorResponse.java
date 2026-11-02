@@ -48,10 +48,10 @@ public final class Product2ErrorResponse {
       this.message = message;
    }
 
-   public Product2ErrorResponse(Boolean var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public Product2ErrorResponse(Boolean success, String message, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (String)((mask & 2) != 0 ? null : message)
       );
    }
 
@@ -80,16 +80,16 @@ public final class Product2ErrorResponse {
       return new Product2ErrorResponse(success, message);
    }
 
-   public static Product2ErrorResponse copy$default(Product2ErrorResponse var0, Boolean var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.success;
+   public static Product2ErrorResponse copy$default(Product2ErrorResponse self, Boolean success, String message, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.message;
+      if ((mask & 2) != 0) {
+         message = self.message;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(success, message);
    }
 
    @NotNull
@@ -108,10 +108,10 @@ public final class Product2ErrorResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Product2ErrorResponse var2)) {
+      } else if (!(other instanceof Product2ErrorResponse otherProduct2ErrorResponse)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.success, var2.success) ? false : Intrinsics.areEqual(this.message, var2.message);
+         return !Intrinsics.areEqual(this.success, otherProduct2ErrorResponse.success) ? false : Intrinsics.areEqual(this.message, otherProduct2ErrorResponse.message);
       }
    }
 

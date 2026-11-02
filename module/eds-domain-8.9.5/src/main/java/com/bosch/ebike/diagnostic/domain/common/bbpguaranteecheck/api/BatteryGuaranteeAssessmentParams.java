@@ -82,20 +82,20 @@ public final class BatteryGuaranteeAssessmentParams {
       return new BatteryGuaranteeAssessmentParams(purchasedWithin, manufacturedWithin, maxNumberOfChargeCycles);
    }
 
-   public static BatteryGuaranteeAssessmentParams copy$default(BatteryGuaranteeAssessmentParams var0, int var1, int var2, int var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.purchasedWithin;
+   public static BatteryGuaranteeAssessmentParams copy$default(BatteryGuaranteeAssessmentParams this$0, int purchasedWithin, int manufacturedWithin, int maxNumberOfChargeCycles, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         purchasedWithin = this$0.purchasedWithin;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.manufacturedWithin;
+      if ((mask & 2) != 0) {
+         manufacturedWithin = this$0.manufacturedWithin;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.maxNumberOfChargeCycles;
+      if ((mask & 4) != 0) {
+         maxNumberOfChargeCycles = this$0.maxNumberOfChargeCycles;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(purchasedWithin, manufacturedWithin, maxNumberOfChargeCycles);
    }
 
    @NotNull
@@ -121,12 +121,14 @@ public final class BatteryGuaranteeAssessmentParams {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BatteryGuaranteeAssessmentParams var2)) {
+      } else if (!(other instanceof BatteryGuaranteeAssessmentParams otherBatteryGuaranteeAssessmentParams)) {
          return false;
-      } else if (this.purchasedWithin != var2.purchasedWithin) {
+      } else if (this.purchasedWithin != otherBatteryGuaranteeAssessmentParams.purchasedWithin) {
          return false;
       } else {
-         return this.manufacturedWithin != var2.manufacturedWithin ? false : this.maxNumberOfChargeCycles == var2.maxNumberOfChargeCycles;
+         return this.manufacturedWithin != otherBatteryGuaranteeAssessmentParams.manufacturedWithin
+            ? false
+            : this.maxNumberOfChargeCycles == otherBatteryGuaranteeAssessmentParams.maxNumberOfChargeCycles;
       }
    }
 }

@@ -55,11 +55,17 @@ public final class ReleaseSetOemResponseAttributesUpdateArtifacts {
       this.softwareVersion = softwareVersion;
    }
 
-   public ReleaseSetOemResponseAttributesUpdateArtifacts(String var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
+   public ReleaseSetOemResponseAttributesUpdateArtifacts(
+      String productCode,
+      String hardwareSoftwareVersion,
+      String softwareVersion,
+      int mask,
+      DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var4 & 1) != 0 ? null : var1),
-         (String)((var4 & 2) != 0 ? null : var2),
-         (String)((var4 & 4) != 0 ? null : var3)
+         (String)((mask & 1) != 0 ? null : productCode),
+         (String)((mask & 2) != 0 ? null : hardwareSoftwareVersion),
+         (String)((mask & 4) != 0 ? null : softwareVersion)
       );
    }
 
@@ -103,21 +109,26 @@ public final class ReleaseSetOemResponseAttributesUpdateArtifacts {
    }
 
    public static ReleaseSetOemResponseAttributesUpdateArtifacts copy$default(
-      ReleaseSetOemResponseAttributesUpdateArtifacts var0, String var1, String var2, String var3, int var4, Object var5
+      ReleaseSetOemResponseAttributesUpdateArtifacts self,
+      String productCode,
+      String hardwareSoftwareVersion,
+      String softwareVersion,
+      int mask,
+      Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.hardwareSoftwareVersion;
+      if ((mask & 2) != 0) {
+         hardwareSoftwareVersion = self.hardwareSoftwareVersion;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.softwareVersion;
+      if ((mask & 4) != 0) {
+         softwareVersion = self.softwareVersion;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(productCode, hardwareSoftwareVersion, softwareVersion);
    }
 
    @NotNull
@@ -143,14 +154,14 @@ public final class ReleaseSetOemResponseAttributesUpdateArtifacts {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReleaseSetOemResponseAttributesUpdateArtifacts var2)) {
+      } else if (!(other instanceof ReleaseSetOemResponseAttributesUpdateArtifacts otherReleaseSetOemResponseAttributesUpdateArtifacts)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherReleaseSetOemResponseAttributesUpdateArtifacts.productCode)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)
+         return !Intrinsics.areEqual(this.hardwareSoftwareVersion, otherReleaseSetOemResponseAttributesUpdateArtifacts.hardwareSoftwareVersion)
             ? false
-            : Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion);
+            : Intrinsics.areEqual(this.softwareVersion, otherReleaseSetOemResponseAttributesUpdateArtifacts.softwareVersion);
       }
    }
 

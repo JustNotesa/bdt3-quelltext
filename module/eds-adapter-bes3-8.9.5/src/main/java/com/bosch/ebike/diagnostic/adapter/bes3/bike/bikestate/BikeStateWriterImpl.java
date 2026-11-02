@@ -114,9 +114,9 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
    @Nullable
    @Override
    public Object write(T newValue, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
-      Continuation var4 = $completion;
-      SafeContinuation var5 = new SafeContinuation(IntrinsicsKt.intercepted(var4));
-      Continuation cont = var5;
+      Continuation uninterceptedContinuation = $completion;
+      SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(uninterceptedContinuation));
+      Continuation cont = safeContinuation;
       Object bikeValue = this.writeTransformer.invoke((T)newValue);
       this.messageBusScheduler
          .receiveRequest(
@@ -130,12 +130,12 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
             )
          )
          .handleLeft(new BikeStateWriterImpl.write$2$2<>(cont));
-      Object var10000 = var5.getOrThrow();
-      if (var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+      Object writeResult = safeContinuation.getOrThrow();
+      if (writeResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
          DebugProbesKt.probeCoroutineSuspended($completion);
       }
 
-      return var10000;
+      return writeResult;
    }
 
    public static final CoroutineContext access$getSingleThreadedScheduler$p(BikeStateWriterImpl $this) {
@@ -209,17 +209,17 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Either writeResult = (Either)this.L$0;
-               CoroutineContext var10000 = BikeStateWriterImpl.access$getSingleThreadedScheduler$p(this.this$0);
-               Function2 var10001 = new BikeStateWriterImpl.write$2$1.$1(this.this$0, writeResult, this.$cont, null);
-               Continuation var10002 = this;
+               CoroutineContext singleThreadedScheduler = BikeStateWriterImpl.access$getSingleThreadedScheduler$p(this.this$0);
+               Function2 block = new BikeStateWriterImpl.write$2$1.$1(this.this$0, writeResult, this.$cont, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(singleThreadedScheduler, block, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -235,9 +235,9 @@ public final class BikeStateWriterImpl<K, T> implements BikeStateWriter<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateWriterImpl.write$2$1 var3 = new BikeStateWriterImpl.write$2$1(this.this$0, this.$cont, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeStateWriterImpl.write$2$1 continuation = new BikeStateWriterImpl.write$2$1(this.this$0, this.$cont, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

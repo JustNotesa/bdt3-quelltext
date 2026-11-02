@@ -45,8 +45,8 @@ public final class BikeInformation {
       this.brandId = brandId;
    }
 
-   public BikeInformation(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public BikeInformation(String oemBikeId, String brandId, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : oemBikeId), ((mask & 2) != 0 ? null : brandId));
    }
 
    @Nullable
@@ -74,16 +74,16 @@ public final class BikeInformation {
       return new BikeInformation(oemBikeId, brandId);
    }
 
-   public static BikeInformation copy$default(BikeInformation var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.oemBikeId;
+   public static BikeInformation copy$default(BikeInformation instance, String oemBikeId, String brandId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         oemBikeId = instance.oemBikeId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.brandId;
+      if ((mask & 2) != 0) {
+         brandId = instance.brandId;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(oemBikeId, brandId);
    }
 
    @NotNull
@@ -102,10 +102,10 @@ public final class BikeInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeInformation var2)) {
+      } else if (!(other instanceof BikeInformation otherBikeInformation)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId) ? false : Intrinsics.areEqual(this.brandId, var2.brandId);
+         return !Intrinsics.areEqual(this.oemBikeId, otherBikeInformation.oemBikeId) ? false : Intrinsics.areEqual(this.brandId, otherBikeInformation.brandId);
       }
    }
 

@@ -22,7 +22,7 @@ public interface BdSpinnerBase<T extends Comparable<T>>
 
    T getValue();
 
-   void setValue(T var1);
+   void setValue(T value);
 
    ReadOnlyBooleanProperty validValueProperty();
 
@@ -32,23 +32,23 @@ public interface BdSpinnerBase<T extends Comparable<T>>
 
    boolean getEditable();
 
-   void setEditable(boolean var1);
+   void setEditable(boolean editable);
 
    BooleanProperty initialIncrementDisabledProperty();
 
    boolean isInitialIncrementDisabled();
 
-   void setInitialIncrementDisabled(boolean var1);
+   void setInitialIncrementDisabled(boolean disable);
 
    BooleanProperty initialDecrementDisabledProperty();
 
    boolean isInitialDecrementDisabled();
 
-   void setInitialDecrementDisabled(boolean var1);
+   void setInitialDecrementDisabled(boolean disable);
 
    ObjectProperty<SpinnerValueFactory<T>> spinnerValueFactoryProperty();
 
-   void setSpinnerValueFactory(BdSpinnerValueFactory<T> var1);
+   void setSpinnerValueFactory(BdSpinnerValueFactory<T> spinnerValueFactory);
 
    BdSpinnerValueFactory<T> getSpinnerValueFactory();
 }

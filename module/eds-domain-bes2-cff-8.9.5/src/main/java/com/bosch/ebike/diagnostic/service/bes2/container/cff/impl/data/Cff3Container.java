@@ -130,12 +130,12 @@ public final class Cff3Container extends AbstractCffContainer {
       @NotNull
       public final List<AbsMetaInfo> getAbsIds(@NotNull Ebike repr) {
          Intrinsics.checkNotNullParameter(repr, "repr");
-         List var10000 = repr.getReply().getParameterReply();
-         Intrinsics.checkNotNullExpressionValue(var10000, "repr.reply.parameterReply");
+         List parameterReplies = repr.getReply().getParameterReply();
+         Intrinsics.checkNotNullExpressionValue(parameterReplies, "repr.reply.parameterReply");
          return SequencesKt.toList(
             SequencesKt.mapNotNull(
                SequencesKt.map(
-                  SequencesKt.filter(CollectionsKt.asSequence(var10000), getAbsIds$1.INSTANCE),
+                  SequencesKt.filter(CollectionsKt.asSequence(parameterReplies), getAbsIds$1.INSTANCE),
                   getAbsIds$2.INSTANCE
                ),
                getAbsIds$3.INSTANCE
@@ -144,9 +144,9 @@ public final class Cff3Container extends AbstractCffContainer {
       }
 
       private final byte[] decodeBase64(String $this$decodeBase64) {
-         byte[] var10000 = Base64.getDecoder().decode($this$decodeBase64);
-         Intrinsics.checkNotNullExpressionValue(var10000, "getDecoder().decode(this)");
-         return var10000;
+         byte[] decodedBytes = Base64.getDecoder().decode($this$decodeBase64);
+         Intrinsics.checkNotNullExpressionValue(decodedBytes, "getDecoder().decode(this)");
+         return decodedBytes;
       }
 
       public static final byte[] access$decodeBase64(Cff3Container.Companion $this, String $receiver) {
@@ -240,39 +240,39 @@ public final class Cff3Container extends AbstractCffContainer {
          }
 
          @Nullable
-         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> var1) {
-            Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-            String parId = (String)var1.component1();
-            DataType it = (DataType)var1.component2();
+         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> parIdAndData) {
+            Intrinsics.checkNotNullParameter(parIdAndData, "<name for destructuring parameter 0>");
+            String parId = (String)parIdAndData.component1();
+            DataType it = (DataType)parIdAndData.component2();
 
-            AbsMetaInfo var4;
+            AbsMetaInfo absMetaInfo;
             try {
-               String var10002 = it.getValue();
-               Intrinsics.checkNotNullExpressionValue(var10002, "it.value");
+               String value = it.getValue();
+               Intrinsics.checkNotNullExpressionValue(value, "it.value");
                Intrinsics.checkNotNullExpressionValue(parId, "parId");
-               byte[] var10004 = it.getKeyIv();
-               Intrinsics.checkNotNullExpressionValue(var10004, "it.keyIv");
-               String var10005 = it.getCrc32();
-               Intrinsics.checkNotNullExpressionValue(var10005, "it.crc32");
-               String var7 = var10005;
+               byte[] keyIv = it.getKeyIv();
+               Intrinsics.checkNotNullExpressionValue(keyIv, "it.keyIv");
+               String crc32 = it.getCrc32();
+               Intrinsics.checkNotNullExpressionValue(crc32, "it.crc32");
+               String crc32WithPrefix = crc32;
                byte e = 2;
-               var10005 = var7.substring(e);
-               Intrinsics.checkNotNullExpressionValue(var10005, "this as java.lang.String).substring(startIndex)");
-               int var9 = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Hex.decodeHex(var10005)).getInt());
-               Cff3Container.Companion var10006 = Cff3Container.Companion;
-               String var10007 = it.getSignatureSalt();
-               Intrinsics.checkNotNullExpressionValue(var10007, "it.signatureSalt");
-               byte[] var10 = Cff3Container.Companion.access$decodeBase64(var10006, var10007);
-               Cff3Container.Companion var11 = Cff3Container.Companion;
-               String var10008 = it.getSignatureValue();
-               Intrinsics.checkNotNullExpressionValue(var10008, "it.signatureValue");
-               var4 = new AbsMetaInfo(var10002, parId, var10004, var9, var10, Cff3Container.Companion.access$decodeBase64(var11, var10008), null);
+               crc32 = crc32WithPrefix.substring(e);
+               Intrinsics.checkNotNullExpressionValue(crc32, "this as java.lang.String).substring(startIndex)");
+               int checksum = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Hex.decodeHex(crc32)).getInt());
+               Cff3Container.Companion companion = Cff3Container.Companion;
+               String signatureSalt = it.getSignatureSalt();
+               Intrinsics.checkNotNullExpressionValue(signatureSalt, "it.signatureSalt");
+               byte[] signatureSaltBytes = Cff3Container.Companion.access$decodeBase64(companion, signatureSalt);
+               Cff3Container.Companion signatureCompanion = Cff3Container.Companion;
+               String signatureValue = it.getSignatureValue();
+               Intrinsics.checkNotNullExpressionValue(signatureValue, "it.signatureValue");
+               absMetaInfo = new AbsMetaInfo(value, parId, keyIv, checksum, signatureSaltBytes, Cff3Container.Companion.access$decodeBase64(signatureCompanion, signatureValue), null);
             } catch (Exception e) {
                Cff3Container.access$getLOGGER$cp().warn("Error parsing {}, ignoring", it, e);
-               var4 = (AbsMetaInfo)null;
+               absMetaInfo = (AbsMetaInfo)null;
             }
 
-            return var4;
+            return absMetaInfo;
          }
       }
    }

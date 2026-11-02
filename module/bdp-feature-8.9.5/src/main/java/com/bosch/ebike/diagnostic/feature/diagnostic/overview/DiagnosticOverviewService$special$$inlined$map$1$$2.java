@@ -39,39 +39,39 @@ public final class DiagnosticOverviewService$special$$inlined$map$1$$2<T> implem
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       DiagnosticOverviewService$special$$inlined$map$1$$2$$1 $continuation;
       label20: {
-         if (var2 instanceof DiagnosticOverviewService$special$$inlined$map$1$$2$$1) {
-            $continuation = (DiagnosticOverviewService$special$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof DiagnosticOverviewService$special$$inlined$map$1$$2$$1) {
+            $continuation = (DiagnosticOverviewService$special$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new DiagnosticOverviewService$special$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new DiagnosticOverviewService$special$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            Iterable var10000 = it;
-            DiagnosticOverviewService.configuredComponents$2$1 var12 = DiagnosticOverviewService.configuredComponents$2$1.INSTANCE;
-            Comparator var10001 = Comparator.comparing(new DiagnosticOverviewService.sam$java_util_function_Function$0(var12));
-            DiagnosticOverviewService.configuredComponents$2$2 var14 = DiagnosticOverviewService.configuredComponents$2$2.INSTANCE;
-            var10001 = var10001.thenComparing(new DiagnosticOverviewService.sam$java_util_function_Function$0(var14));
-            Intrinsics.checkNotNullExpressionValue(var10001, "comparing(DiagnosticOver\u2026wComponent::serialNumber)");
-            List var16 = CollectionsKt.sortedWith(var10000, var10001);
+            Iterable components = it;
+            DiagnosticOverviewService.configuredComponents$2$1 typeReference = DiagnosticOverviewService.configuredComponents$2$1.INSTANCE;
+            Comparator comparator = Comparator.comparing(new DiagnosticOverviewService.sam$java_util_function_Function$0(typeReference));
+            DiagnosticOverviewService.configuredComponents$2$2 serialNumberReference = DiagnosticOverviewService.configuredComponents$2$2.INSTANCE;
+            comparator = comparator.thenComparing(new DiagnosticOverviewService.sam$java_util_function_Function$0(serialNumberReference));
+            Intrinsics.checkNotNullExpressionValue(comparator, "comparing(DiagnosticOver\u2026wComponent::serialNumber)");
+            List sortedComponents = CollectionsKt.sortedWith(components, comparator);
             $continuation.label = 1;
-            if (var9.emit(var16, $continuation) == var5) {
-               return var5;
+            if (collector.emit(sortedComponents, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

@@ -111,5 +111,5 @@ public interface Bes3ComponentAdapter extends IService {
    Either<ErrorResult, IdentificationData> getIdentificationData();
 
    @Nullable
-   Object deleteAllIssues(@NotNull IssueRole var1, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2);
+   Object deleteAllIssues(@NotNull IssueRole issueRole, @NotNull Continuation<? super Either<ErrorResult, Unit>> completion);
 }

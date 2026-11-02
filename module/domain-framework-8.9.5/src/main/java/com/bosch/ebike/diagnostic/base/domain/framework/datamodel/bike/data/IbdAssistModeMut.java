@@ -226,45 +226,45 @@ public final class IbdAssistModeMut {
    }
 
    public static IbdAssistModeMut copy$default(
-      IbdAssistModeMut var0, String var1, int var2, String var3, String var4, int var5, boolean var6, boolean var7, int var8, int var9, int var10, Object var11
+      IbdAssistModeMut this$0, String id, int version, String longName, String shortName, int strength, boolean active, boolean userAdjusted, int distanceDriven, int energyConsumed, int mask, Object marker
    ) {
-      if ((var10 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = this$0.id;
       }
 
-      if ((var10 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = this$0.version;
       }
 
-      if ((var10 & 4) != 0) {
-         var3 = var0.longName;
+      if ((mask & 4) != 0) {
+         longName = this$0.longName;
       }
 
-      if ((var10 & 8) != 0) {
-         var4 = var0.shortName;
+      if ((mask & 8) != 0) {
+         shortName = this$0.shortName;
       }
 
-      if ((var10 & 16) != 0) {
-         var5 = var0.strength;
+      if ((mask & 16) != 0) {
+         strength = this$0.strength;
       }
 
-      if ((var10 & 32) != 0) {
-         var6 = var0.active;
+      if ((mask & 32) != 0) {
+         active = this$0.active;
       }
 
-      if ((var10 & 64) != 0) {
-         var7 = var0.userAdjusted;
+      if ((mask & 64) != 0) {
+         userAdjusted = this$0.userAdjusted;
       }
 
-      if ((var10 & 128) != 0) {
-         var8 = var0.distanceDriven;
+      if ((mask & 128) != 0) {
+         distanceDriven = this$0.distanceDriven;
       }
 
-      if ((var10 & 256) != 0) {
-         var9 = var0.energyConsumed;
+      if ((mask & 256) != 0) {
+         energyConsumed = this$0.energyConsumed;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      return this$0.copy(id, version, longName, shortName, strength, active, userAdjusted, distanceDriven, energyConsumed);
    }
 
    @NotNull
@@ -298,20 +298,20 @@ public final class IbdAssistModeMut {
       result = result * 31 + this.longName.hashCode();
       result = result * 31 + this.shortName.hashCode();
       result = result * 31 + Integer.hashCode(this.strength);
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.active ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.active ? 1 : 0);
       if (this.active) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.userAdjusted ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.userAdjusted ? 1 : 0);
       if (this.userAdjusted) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + booleanFlag;
       result = result * 31 + Integer.hashCode(this.distanceDriven);
       return result * 31 + Integer.hashCode(this.energyConsumed);
    }
@@ -320,24 +320,24 @@ public final class IbdAssistModeMut {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdAssistModeMut var2)) {
+      } else if (!(other instanceof IbdAssistModeMut otherIbdAssistModeMut)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherIbdAssistModeMut.id)) {
          return false;
-      } else if (this.version != var2.version) {
+      } else if (this.version != otherIbdAssistModeMut.version) {
          return false;
-      } else if (!Intrinsics.areEqual(this.longName, var2.longName)) {
+      } else if (!Intrinsics.areEqual(this.longName, otherIbdAssistModeMut.longName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shortName, var2.shortName)) {
+      } else if (!Intrinsics.areEqual(this.shortName, otherIbdAssistModeMut.shortName)) {
          return false;
-      } else if (this.strength != var2.strength) {
+      } else if (this.strength != otherIbdAssistModeMut.strength) {
          return false;
-      } else if (this.active != var2.active) {
+      } else if (this.active != otherIbdAssistModeMut.active) {
          return false;
-      } else if (this.userAdjusted != var2.userAdjusted) {
+      } else if (this.userAdjusted != otherIbdAssistModeMut.userAdjusted) {
          return false;
       } else {
-         return this.distanceDriven != var2.distanceDriven ? false : this.energyConsumed == var2.energyConsumed;
+         return this.distanceDriven != otherIbdAssistModeMut.distanceDriven ? false : this.energyConsumed == otherIbdAssistModeMut.energyConsumed;
       }
    }
 
@@ -370,16 +370,16 @@ public final class IbdAssistModeMut {
       @JvmStatic
       @NotNull
       public final Comparator<IbdAssistModeMut> getComparer() {
-         KProperty1 var1 = (KProperty1)getComparer$1.INSTANCE;
-         Comparator var2 = Comparator.comparingInt((IbdAssistModeMut p0) -> getComparer$lambda$0(var1, p0)).reversed();
-         KProperty1 var3 = (KProperty1)getComparer$2.INSTANCE;
-         Comparator var10000 = var2.thenComparing(
+         KProperty1 strengthProperty = (KProperty1)getComparer$1.INSTANCE;
+         Comparator strengthComparator = Comparator.comparingInt((IbdAssistModeMut p0) -> getComparer$lambda$0(strengthProperty, p0)).reversed();
+         KProperty1 shortNameProperty = (KProperty1)getComparer$2.INSTANCE;
+         Comparator comparator = strengthComparator.thenComparing(
             Comparator.comparing(
-               (IbdAssistModeMut p0) -> getComparer$lambda$1(var3, p0), StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE)
+               (IbdAssistModeMut p0) -> getComparer$lambda$1(shortNameProperty, p0), StringsKt.getCASE_INSENSITIVE_ORDER(StringCompanionObject.INSTANCE)
             )
          );
-         Intrinsics.checkNotNullExpressionValue(var10000, "comparingInt(IbdAssistMo\u2026.CASE_INSENSITIVE_ORDER))");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(comparator, "comparingInt(IbdAssistMo\u2026.CASE_INSENSITIVE_ORDER))");
+         return comparator;
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Kotlin-Property-Referenz IbdAssistModeMut::strength (fehlte im Decompilat)

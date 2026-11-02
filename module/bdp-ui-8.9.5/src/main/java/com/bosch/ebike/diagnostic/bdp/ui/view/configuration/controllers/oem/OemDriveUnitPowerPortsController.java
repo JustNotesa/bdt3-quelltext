@@ -135,6 +135,6 @@ public class OemDriveUnitPowerPortsController extends ConfigurationDetailsContro
    }
 
    public interface Factory {
-      OemDriveUnitPowerPortsController get(DriveUnitTileViewModel var1);
+      OemDriveUnitPowerPortsController get(DriveUnitTileViewModel model);
    }
 }

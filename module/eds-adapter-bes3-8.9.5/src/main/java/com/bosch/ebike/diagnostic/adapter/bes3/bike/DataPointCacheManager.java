@@ -33,10 +33,10 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface DataPointCacheManager {
    @Nullable
-   Object connectedEvent(boolean var1, @NotNull Continuation<? super Unit> var2);
+   Object connectedEvent(boolean newConnected, @NotNull Continuation<? super Unit> $completion);
 
    @Nullable
-   Object mainUseCaseEvent(@NotNull MainUseCase var1, @NotNull Continuation<? super Unit> var2);
+   Object mainUseCaseEvent(@NotNull MainUseCase newUseCase, @NotNull Continuation<? super Unit> $completion);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -57,6 +57,6 @@ public interface DataPointCacheManager {
    )
    interface Factory {
       @NotNull
-      DataPointCacheManager get(@NotNull Function0<? extends List<? extends BikeStateImpl<?, ?>>> var1);
+      DataPointCacheManager get(@NotNull Function0<? extends List<? extends BikeStateImpl<?, ?>>> getAllDataPoints);
    }
 }

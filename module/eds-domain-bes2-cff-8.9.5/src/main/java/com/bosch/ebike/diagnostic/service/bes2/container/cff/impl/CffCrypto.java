@@ -55,9 +55,9 @@ public final class CffCrypto {
       try {
          Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
          cipher.init(2, skey, new IvParameterSpec(keyIv));
-         byte[] var10000 = cipher.doFinal(encrypted);
-         Intrinsics.checkNotNullExpressionValue(var10000, "cipher.doFinal(encrypted)");
-         return var10000;
+         byte[] decryptedBytes = cipher.doFinal(encrypted);
+         Intrinsics.checkNotNullExpressionValue(decryptedBytes, "cipher.doFinal(encrypted)");
+         return decryptedBytes;
       } catch (Throwable $t) {
          throw CffCrypto.<RuntimeException>sneakyThrow($t);
       }
@@ -69,7 +69,7 @@ public final class CffCrypto {
    }
 
    static {
-      byte[] var0 = new byte[]{87, 36, -61, -122, -16, -23, 53, -35, 115, 50, -60, 38, 126, 114, 28, -90};
-      skey = new SecretKeySpec(var0, "AES");
+      byte[] keyBytes = new byte[]{87, 36, -61, -122, -16, -23, 53, -35, 115, 50, -60, 38, 126, 114, 28, -90};
+      skey = new SecretKeySpec(keyBytes, "AES");
    }
 }

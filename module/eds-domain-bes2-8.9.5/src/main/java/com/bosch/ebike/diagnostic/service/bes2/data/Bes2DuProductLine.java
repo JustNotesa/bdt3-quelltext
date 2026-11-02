@@ -90,11 +90,11 @@ public enum Bes2DuProductLine {
 
       @NotNull
       public final Bes2DuProductLine fromId(byte id) {
-         Bes2DuProductLine[] var2 = Bes2DuProductLine.values();
-         int var3 = 0;
+         Bes2DuProductLine[] enumValues = Bes2DuProductLine.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2DuProductLine value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2DuProductLine value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

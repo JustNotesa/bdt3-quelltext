@@ -22,6 +22,6 @@ public class ToolUpdateManagerPopup extends BdViewPopup<ToolUpdateManagerView, T
    }
 
    public interface Provider {
-      ToolUpdateManagerPopup get(Consumer<Void> var1);
+      ToolUpdateManagerPopup get(Consumer<Void> consumer);
    }
 }

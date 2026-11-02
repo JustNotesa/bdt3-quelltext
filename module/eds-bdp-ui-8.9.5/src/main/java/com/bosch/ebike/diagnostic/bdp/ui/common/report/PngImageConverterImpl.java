@@ -37,9 +37,9 @@ public class PngImageConverterImpl implements PngImageConverter {
    private final Logger logger;
 
    public PngImageConverterImpl() {
-      Logger var10001 = LoggerFactory.getLogger(PngImageConverterImpl.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "getLogger(PngImageConverterImpl::class.java)");
-      this.logger = var10001;
+      Logger loggerValue = LoggerFactory.getLogger(PngImageConverterImpl.class);
+      Intrinsics.checkNotNullExpressionValue(loggerValue, "getLogger(PngImageConverterImpl::class.java)");
+      this.logger = loggerValue;
    }
 
    @NotNull

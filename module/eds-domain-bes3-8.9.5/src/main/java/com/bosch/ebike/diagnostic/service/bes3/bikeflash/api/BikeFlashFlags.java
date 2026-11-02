@@ -116,28 +116,28 @@ public final class BikeFlashFlags {
       return new BikeFlashFlags(checkPreconditions, deleteFilesBeforeUpload, deleteIssuesBeforeFlash, forceFlash, shutdownWaitTimeMs);
    }
 
-   public static BikeFlashFlags copy$default(BikeFlashFlags var0, boolean var1, boolean var2, boolean var3, boolean var4, long var5, int var7, Object var8) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.checkPreconditions;
+   public static BikeFlashFlags copy$default(BikeFlashFlags this$0, boolean checkPreconditions, boolean deleteFilesBeforeUpload, boolean deleteIssuesBeforeFlash, boolean forceFlash, long shutdownWaitTimeMs, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         checkPreconditions = this$0.checkPreconditions;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.deleteFilesBeforeUpload;
+      if ((mask & 2) != 0) {
+         deleteFilesBeforeUpload = this$0.deleteFilesBeforeUpload;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.deleteIssuesBeforeFlash;
+      if ((mask & 4) != 0) {
+         deleteIssuesBeforeFlash = this$0.deleteIssuesBeforeFlash;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.forceFlash;
+      if ((mask & 8) != 0) {
+         forceFlash = this$0.forceFlash;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.shutdownWaitTimeMs;
+      if ((mask & 16) != 0) {
+         shutdownWaitTimeMs = this$0.shutdownWaitTimeMs;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(checkPreconditions, deleteFilesBeforeUpload, deleteIssuesBeforeFlash, forceFlash, shutdownWaitTimeMs);
    }
 
    @NotNull
@@ -158,33 +158,33 @@ public final class BikeFlashFlags {
 
    @Override
    public int hashCode() {
-      int var10000 = (int)(this.checkPreconditions ? 1 : 0);
+      int resultTimes31 = (int)(this.checkPreconditions ? 1 : 0);
       if (this.checkPreconditions) {
-         var10000 = 1;
+         resultTimes31 = 1;
       }
 
-      int result = var10000;
-      var10000 = result * 31;
-      byte var10001 = (byte)(this.deleteFilesBeforeUpload ? 1 : 0);
+      int result = resultTimes31;
+      resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.deleteFilesBeforeUpload ? 1 : 0);
       if (this.deleteFilesBeforeUpload) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.deleteIssuesBeforeFlash ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.deleteIssuesBeforeFlash ? 1 : 0);
       if (this.deleteIssuesBeforeFlash) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.forceFlash ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.forceFlash ? 1 : 0);
       if (this.forceFlash) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + booleanFlag;
       return result * 31 + Long.hashCode(this.shutdownWaitTimeMs);
    }
 
@@ -192,16 +192,16 @@ public final class BikeFlashFlags {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeFlashFlags var2)) {
+      } else if (!(other instanceof BikeFlashFlags otherBikeFlashFlags)) {
          return false;
-      } else if (this.checkPreconditions != var2.checkPreconditions) {
+      } else if (this.checkPreconditions != otherBikeFlashFlags.checkPreconditions) {
          return false;
-      } else if (this.deleteFilesBeforeUpload != var2.deleteFilesBeforeUpload) {
+      } else if (this.deleteFilesBeforeUpload != otherBikeFlashFlags.deleteFilesBeforeUpload) {
          return false;
-      } else if (this.deleteIssuesBeforeFlash != var2.deleteIssuesBeforeFlash) {
+      } else if (this.deleteIssuesBeforeFlash != otherBikeFlashFlags.deleteIssuesBeforeFlash) {
          return false;
       } else {
-         return this.forceFlash != var2.forceFlash ? false : this.shutdownWaitTimeMs == var2.shutdownWaitTimeMs;
+         return this.forceFlash != otherBikeFlashFlags.forceFlash ? false : this.shutdownWaitTimeMs == otherBikeFlashFlags.shutdownWaitTimeMs;
       }
    }
 }

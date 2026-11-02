@@ -112,11 +112,11 @@ public final class ApplicationMenuModel extends BdModel {
    }
 
    private final void updateNumberOfApplicationsBes2(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> releaseSetResponse) {
-      IntegerProperty var10000 = this.numberOfAvailableApplications;
-      Object var10001 = releaseSetResponse.mapRight(ApplicationMenuModel::updateNumberOfApplicationsBes2$lambda$3).orElse(CollectionsKt.emptyList());
-      Intrinsics.checkNotNullExpressionValue(var10001, "releaseSetResponse.mapRi\u2026()\n    }.orElse(listOf())");
-      Iterable $this$filter$iv = (Iterable)var10001;
-      IntegerProperty var11 = var10000;
+      IntegerProperty numberOfAvailableApplicationsProperty = this.numberOfAvailableApplications;
+      Object mappedReleaseSets = releaseSetResponse.mapRight(ApplicationMenuModel::updateNumberOfApplicationsBes2$lambda$3).orElse(CollectionsKt.emptyList());
+      Intrinsics.checkNotNullExpressionValue(mappedReleaseSets, "releaseSetResponse.mapRi\u2026()\n    }.orElse(listOf())");
+      Iterable $this$filter$iv = (Iterable)mappedReleaseSets;
+      IntegerProperty applicationCountProperty = numberOfAvailableApplicationsProperty;
       Iterable $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
 
@@ -128,7 +128,7 @@ public final class ApplicationMenuModel extends BdModel {
          }
       }
 
-      var11.setValue(((List)destination$iv$iv).size());
+      applicationCountProperty.setValue(((List)destination$iv$iv).size());
    }
 
    private final void handleComponentUpdateCheck(ComponentUpdateCheck update) {
@@ -244,9 +244,9 @@ public final class ApplicationMenuModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ApplicationMenuModel.startSubscriptions$1 var3 = new ApplicationMenuModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ApplicationMenuModel.startSubscriptions$1 continuation = new ApplicationMenuModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable

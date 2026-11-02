@@ -32,21 +32,21 @@ import org.jetbrains.annotations.Nullable;
 public final class SystemDetailsSourceBes2$special$$inlined$combine$1 implements Flow<List<? extends AssistModeChartData>> {
    final Flow[] $flows$inlined;
 
-   public SystemDetailsSourceBes2$special$$inlined$combine$1(Flow[] var1) {
-      this.$flows$inlined = var1;
+   public SystemDetailsSourceBes2$special$$inlined$combine$1(Flow[] flows) {
+      this.$flows$inlined = flows;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d9 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d9,
          this.$flows$inlined,
          new SystemDetailsSourceBes2$special$$inlined$combine$1$$2(this.$flows$inlined),
          new SystemDetailsSourceBes2$special$$inlined$combine$1$$3(null),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

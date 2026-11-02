@@ -39,9 +39,9 @@ public final class V1BdpInstallationSystemIdentifierAssociateLicenseDataAttribut
       this.systemAlias = systemAlias;
    }
 
-   public V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes(String var1, int var2, DefaultConstructorMarker var3) {
+   public V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes(String systemAlias, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? null : var1)
+         (String)((mask & 1) != 0 ? null : systemAlias)
       );
    }
 
@@ -61,13 +61,13 @@ public final class V1BdpInstallationSystemIdentifierAssociateLicenseDataAttribut
    }
 
    public static V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes copy$default(
-      V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes var0, String var1, int var2, Object var3
+      V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes self, String systemAlias, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.systemAlias;
+      if ((mask & 1) != 0) {
+         systemAlias = self.systemAlias;
       }
 
-      return var0.copy(var1);
+      return self.copy(systemAlias);
    }
 
    @NotNull
@@ -86,9 +86,9 @@ public final class V1BdpInstallationSystemIdentifierAssociateLicenseDataAttribut
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes var2)
+         return !(other instanceof V1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes otherV1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes)
             ? false
-            : Intrinsics.areEqual(this.systemAlias, var2.systemAlias);
+            : Intrinsics.areEqual(this.systemAlias, otherV1BdpInstallationSystemIdentifierAssociateLicenseDataAttributes.systemAlias);
       }
    }
 

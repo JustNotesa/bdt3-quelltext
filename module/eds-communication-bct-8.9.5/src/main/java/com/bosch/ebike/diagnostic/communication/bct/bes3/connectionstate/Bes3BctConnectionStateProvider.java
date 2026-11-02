@@ -20,5 +20,5 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface Bes3BctConnectionStateProvider extends Initializable {
-   void addBctConnectionStateListener(@NotNull Bes3BctConnectionStateListener var1);
+   void addBctConnectionStateListener(@NotNull Bes3BctConnectionStateListener bctConnectionStateListener);
 }

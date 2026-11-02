@@ -25,5 +25,5 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface CffParser {
    @NotNull
-   Either<ErrorResult, CffContainer> parseCff(@NotNull Path var1);
+   Either<ErrorResult, CffContainer> parseCff(@NotNull Path filePath);
 }

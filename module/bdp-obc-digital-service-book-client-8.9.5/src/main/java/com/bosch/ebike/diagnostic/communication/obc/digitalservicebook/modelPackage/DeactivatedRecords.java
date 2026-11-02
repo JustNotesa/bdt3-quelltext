@@ -52,8 +52,8 @@ public final class DeactivatedRecords {
       this.nextDeletionTimestamp = nextDeletionTimestamp;
    }
 
-   public DeactivatedRecords(Integer var1, OffsetDateTime var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public DeactivatedRecords(Integer number, OffsetDateTime nextDeletionTimestamp, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : number), ((mask & 2) != 0 ? null : nextDeletionTimestamp));
    }
 
    @Nullable
@@ -83,16 +83,16 @@ public final class DeactivatedRecords {
       return new DeactivatedRecords(number, nextDeletionTimestamp);
    }
 
-   public static DeactivatedRecords copy$default(DeactivatedRecords var0, Integer var1, OffsetDateTime var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.number;
+   public static DeactivatedRecords copy$default(DeactivatedRecords instance, Integer number, OffsetDateTime nextDeletionTimestamp, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         number = instance.number;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.nextDeletionTimestamp;
+      if ((mask & 2) != 0) {
+         nextDeletionTimestamp = instance.nextDeletionTimestamp;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(number, nextDeletionTimestamp);
    }
 
    @NotNull
@@ -111,10 +111,10 @@ public final class DeactivatedRecords {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DeactivatedRecords var2)) {
+      } else if (!(other instanceof DeactivatedRecords otherRecords)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.number, var2.number) ? false : Intrinsics.areEqual(this.nextDeletionTimestamp, var2.nextDeletionTimestamp);
+         return !Intrinsics.areEqual(this.number, otherRecords.number) ? false : Intrinsics.areEqual(this.nextDeletionTimestamp, otherRecords.nextDeletionTimestamp);
       }
    }
 

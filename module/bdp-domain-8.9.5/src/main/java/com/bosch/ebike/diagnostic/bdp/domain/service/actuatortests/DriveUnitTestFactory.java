@@ -62,12 +62,12 @@ public final class DriveUnitTestFactory extends DiagnosableTestFactory {
    }
 
    private final List<ActuatorTest> getDefaultTests() {
-      TYPE_VARIANT var10000 = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getTypeVariant());
-      if (var10000 == null) {
-         var10000 = TYPE_VARIANT.DRIVE_UNIT_UNKNOWN;
+      TYPE_VARIANT typeVariantValue = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getTypeVariant());
+      if (typeVariantValue == null) {
+         typeVariantValue = TYPE_VARIANT.DRIVE_UNIT_UNKNOWN;
       }
 
-      TYPE_VARIANT typeVariant = var10000;
+      TYPE_VARIANT typeVariant = typeVariantValue;
       DeviceIdentifier deviceId = this.createDeviceIdentifier(DriveUnit.INSTANCE);
       List actuatorTests = new ArrayList();
       if (this.testAvailability.isLightPowerPortAvailable$bdp_domain()) {

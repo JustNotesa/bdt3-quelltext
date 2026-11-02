@@ -16,43 +16,43 @@ import javafx.scene.Node;
 public interface BdButtonBase extends ControlBaseImpl, ControlDeactivationImpl, ControlCollapseImpl, ControlLabelImpl, ControlInfoImpl {
    ObjectProperty<BdButtonBase.ButtonType> typeProperty();
 
-   void setType(BdButtonBase.ButtonType var1);
+   void setType(BdButtonBase.ButtonType type);
 
    BdButtonBase.ButtonType getType();
 
    ObjectProperty<BdIcon> iconProperty();
 
-   void setIcon(BdIcon var1);
+   void setIcon(BdIcon icon);
 
    BdIcon getIcon();
 
    ObjectProperty<BdIcon> iconRightProperty();
 
-   void setIconRight(BdIcon var1);
+   void setIconRight(BdIcon iconRight);
 
    BdIcon getIconRight();
 
    ObjectProperty<Node> graphicProperty();
 
-   void setGraphic(Node var1);
+   void setGraphic(Node graphic);
 
    Node getGraphic();
 
    BooleanProperty preferNoEllipsisProperty();
 
-   void setPreferNoEllipsis(boolean var1);
+   void setPreferNoEllipsis(boolean preferNoEllipsis);
 
    boolean getPreferNoEllipsis();
 
    IntegerProperty maxLinesProperty();
 
-   void setMaxLines(int var1);
+   void setMaxLines(int maxLines);
 
    int getMaxLines();
 
    ObjectProperty<EventHandler<ActionEvent>> onActionProperty();
 
-   void setOnAction(EventHandler<ActionEvent> var1);
+   void setOnAction(EventHandler<ActionEvent> onAction);
 
    EventHandler<ActionEvent> getOnAction();
 

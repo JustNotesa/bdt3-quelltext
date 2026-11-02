@@ -158,40 +158,40 @@ public final class AccountTestDataDto {
    }
 
    public AccountTestDataDto(
-      UUID var1,
-      String var2,
-      String var3,
-      UUID var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      OffsetDateTime var12,
-      int var13,
-      int var14,
-      String var15,
-      int var16,
-      DefaultConstructorMarker var17
+      UUID accountId,
+      String name,
+      String phoneNumber,
+      UUID parentAccountId,
+      String city,
+      String street,
+      String postalCode,
+      String countryCode,
+      String websiteUrl,
+      String stateCode,
+      String type,
+      OffsetDateTime modifiedOn,
+      int maxAmountOfLicenses,
+      int contactsCertifiedForBdp,
+      String emailAddress,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         (String)((var16 & 16384) != 0 ? null : var15)
+         accountId,
+         name,
+         phoneNumber,
+         parentAccountId,
+         city,
+         street,
+         postalCode,
+         countryCode,
+         websiteUrl,
+         stateCode,
+         type,
+         modifiedOn,
+         maxAmountOfLicenses,
+         contactsCertifiedForBdp,
+         (String)((mask & 16384) != 0 ? null : emailAddress)
       );
    }
 
@@ -391,86 +391,86 @@ public final class AccountTestDataDto {
    }
 
    public static AccountTestDataDto copy$default(
-      AccountTestDataDto var0,
-      UUID var1,
-      String var2,
-      String var3,
-      UUID var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      OffsetDateTime var12,
-      int var13,
-      int var14,
-      String var15,
-      int var16,
-      Object var17
+      AccountTestDataDto self,
+      UUID accountId,
+      String name,
+      String phoneNumber,
+      UUID parentAccountId,
+      String city,
+      String street,
+      String postalCode,
+      String countryCode,
+      String websiteUrl,
+      String stateCode,
+      String type,
+      OffsetDateTime modifiedOn,
+      int maxAmountOfLicenses,
+      int contactsCertifiedForBdp,
+      String emailAddress,
+      int mask,
+      Object marker
    ) {
-      if ((var16 & 1) != 0) {
-         var1 = var0.accountId;
+      if ((mask & 1) != 0) {
+         accountId = self.accountId;
       }
 
-      if ((var16 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = self.name;
       }
 
-      if ((var16 & 4) != 0) {
-         var3 = var0.phoneNumber;
+      if ((mask & 4) != 0) {
+         phoneNumber = self.phoneNumber;
       }
 
-      if ((var16 & 8) != 0) {
-         var4 = var0.parentAccountId;
+      if ((mask & 8) != 0) {
+         parentAccountId = self.parentAccountId;
       }
 
-      if ((var16 & 16) != 0) {
-         var5 = var0.city;
+      if ((mask & 16) != 0) {
+         city = self.city;
       }
 
-      if ((var16 & 32) != 0) {
-         var6 = var0.street;
+      if ((mask & 32) != 0) {
+         street = self.street;
       }
 
-      if ((var16 & 64) != 0) {
-         var7 = var0.postalCode;
+      if ((mask & 64) != 0) {
+         postalCode = self.postalCode;
       }
 
-      if ((var16 & 128) != 0) {
-         var8 = var0.countryCode;
+      if ((mask & 128) != 0) {
+         countryCode = self.countryCode;
       }
 
-      if ((var16 & 256) != 0) {
-         var9 = var0.websiteUrl;
+      if ((mask & 256) != 0) {
+         websiteUrl = self.websiteUrl;
       }
 
-      if ((var16 & 512) != 0) {
-         var10 = var0.stateCode;
+      if ((mask & 512) != 0) {
+         stateCode = self.stateCode;
       }
 
-      if ((var16 & 1024) != 0) {
-         var11 = var0.type;
+      if ((mask & 1024) != 0) {
+         type = self.type;
       }
 
-      if ((var16 & 2048) != 0) {
-         var12 = var0.modifiedOn;
+      if ((mask & 2048) != 0) {
+         modifiedOn = self.modifiedOn;
       }
 
-      if ((var16 & 4096) != 0) {
-         var13 = var0.maxAmountOfLicenses;
+      if ((mask & 4096) != 0) {
+         maxAmountOfLicenses = self.maxAmountOfLicenses;
       }
 
-      if ((var16 & 8192) != 0) {
-         var14 = var0.contactsCertifiedForBdp;
+      if ((mask & 8192) != 0) {
+         contactsCertifiedForBdp = self.contactsCertifiedForBdp;
       }
 
-      if ((var16 & 16384) != 0) {
-         var15 = var0.emailAddress;
+      if ((mask & 16384) != 0) {
+         emailAddress = self.emailAddress;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
+      return self.copy(accountId, name, phoneNumber, parentAccountId, city, street, postalCode, countryCode, websiteUrl, stateCode, type, modifiedOn, maxAmountOfLicenses, contactsCertifiedForBdp, emailAddress);
    }
 
    @NotNull
@@ -532,36 +532,36 @@ public final class AccountTestDataDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AccountTestDataDto var2)) {
+      } else if (!(other instanceof AccountTestDataDto otherAccountTestDataDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountId, var2.accountId)) {
+      } else if (!Intrinsics.areEqual(this.accountId, otherAccountTestDataDto.accountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherAccountTestDataDto.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber)) {
+      } else if (!Intrinsics.areEqual(this.phoneNumber, otherAccountTestDataDto.phoneNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentAccountId, var2.parentAccountId)) {
+      } else if (!Intrinsics.areEqual(this.parentAccountId, otherAccountTestDataDto.parentAccountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, otherAccountTestDataDto.city)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, otherAccountTestDataDto.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.postalCode, var2.postalCode)) {
+      } else if (!Intrinsics.areEqual(this.postalCode, otherAccountTestDataDto.postalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.countryCode, var2.countryCode)) {
+      } else if (!Intrinsics.areEqual(this.countryCode, otherAccountTestDataDto.countryCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.websiteUrl, var2.websiteUrl)) {
+      } else if (!Intrinsics.areEqual(this.websiteUrl, otherAccountTestDataDto.websiteUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stateCode, var2.stateCode)) {
+      } else if (!Intrinsics.areEqual(this.stateCode, otherAccountTestDataDto.stateCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.type, var2.type)) {
+      } else if (!Intrinsics.areEqual(this.type, otherAccountTestDataDto.type)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modifiedOn, var2.modifiedOn)) {
+      } else if (!Intrinsics.areEqual(this.modifiedOn, otherAccountTestDataDto.modifiedOn)) {
          return false;
-      } else if (this.maxAmountOfLicenses != var2.maxAmountOfLicenses) {
+      } else if (this.maxAmountOfLicenses != otherAccountTestDataDto.maxAmountOfLicenses) {
          return false;
       } else {
-         return this.contactsCertifiedForBdp != var2.contactsCertifiedForBdp ? false : Intrinsics.areEqual(this.emailAddress, var2.emailAddress);
+         return this.contactsCertifiedForBdp != otherAccountTestDataDto.contactsCertifiedForBdp ? false : Intrinsics.areEqual(this.emailAddress, otherAccountTestDataDto.emailAddress);
       }
    }
 }

@@ -258,11 +258,11 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter(pair, "pair");
       long productionContainerId = ((Number)pair.component1()).longValue();
       IdentificationData versionInfo = (IdentificationData)pair.component2();
-      Either var10000 = this.bus
+      Either result = this.bus
          .rpcSync(GetResourcesForComponent.INSTANCE, new Pair<>(productionContainerId, versionInfo))
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.checkCompatibility$lambda$0(this, versionInfo, lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(Produ\u2026.orElse(listOf())\n      }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(result, "bus\n      .rpcSync(Produ\u2026.orElse(listOf())\n      }");
+      return result;
    }
 
    @NotNull
@@ -283,12 +283,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          .filter(ProductionContainerFlashServiceImpl::getThingsToUpload$isAvailableOnBike__proxy)
          .map(AssistModeData::getIdInProductionContainer)
          .collect(Collectors.toSet());
-      Either var10000 = ((Either)identificationDatas.stream()
+      Either result = ((Either)identificationDatas.stream()
             .map(lp$0 -> (Either<Object, Object>)ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$5(this, productionContainerId, forceFlashMode, blacklistedComponentsConfiguration, assistModeIds, configData, lp$0))
             .collect(EitherUtils.streamCollectDirect()))
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getThingsToUpload$lambda$8((java.util.stream.Stream)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "identificationDatas.stre\u2026 -> pair.second }))\n    }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(result, "identificationDatas.stre\u2026 -> pair.second }))\n    }");
+      return result;
    }
 
    private final Either<List<ErrorResult>, Set<WithResource<? extends HasPath>>> getFirmwareAndBootloaderForComponent(
@@ -300,12 +300,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       boolean forceFlashBootloader = forceFlashMode == ForceFlashMode.BOOTLOADER;
       boolean forceFlashApplication = forceFlashBootloader | forceFlashMode == ForceFlashMode.APPLICATION;
       Firmware firmware = resources.getFirmware().getSelf();
-      WithResource var10000 = resources.getBootloader();
-      Bootloader bootloader = var10000 != null ? (Bootloader)var10000.getSelf() : null;
-      ProductionContainerFlashServiceImpl.Companion var29 = Companion;
-      String var10001 = firmware.getMinimumRequiredBootloaderVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "firmware.minimumRequiredBootloaderVersion");
-      Semver requiredBlVersion = ProductionContainerFlashServiceImpl.Companion.access$trim(var29, var10001);
+      WithResource bootloaderResource = resources.getBootloader();
+      Bootloader bootloader = bootloaderResource != null ? (Bootloader)bootloaderResource.getSelf() : null;
+      ProductionContainerFlashServiceImpl.Companion requiredBlVersionCompanion = Companion;
+      String versionText = firmware.getMinimumRequiredBootloaderVersion();
+      Intrinsics.checkNotNullExpressionValue(versionText, "firmware.minimumRequiredBootloaderVersion");
+      Semver requiredBlVersion = ProductionContainerFlashServiceImpl.Companion.access$trim(requiredBlVersionCompanion, versionText);
       Semver actualBlVersion = ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, versionInfo.getBootloaderVersion());
       boolean needsBlUpdate = requiredBlVersion.compareTo(actualBlVersion) > 0;
       List blErrors = this.validateBootloaderUpdate(bootloader, requiredBlVersion, versionInfo, actualBlVersion);
@@ -314,32 +314,32 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       }
 
       var $this$none$iv = blErrors;
-      boolean var30;
+      boolean noBlockingError;
       if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
-         var30 = true;
+         noBlockingError = true;
       } else {
          Iterator canSelectFirmware = $this$none$iv.iterator();
 
          while (true) {
             if (!canSelectFirmware.hasNext()) {
-               var30 = true;
+               noBlockingError = true;
                break;
             }
 
             Object element$iv = canSelectFirmware.next();
             ErrorResult it = (ErrorResult)element$iv;
             if (it instanceof BlMissing || it instanceof BlIncompatibleBlOutdated || it instanceof BlDowngrade) {
-               var30 = false;
+               noBlockingError = false;
                break;
             }
          }
       }
 
       boolean canSelectBootloader;
-      boolean var31;
+      boolean selectBootloaderRaw;
       label116: {
          label115: {
-            canSelectBootloader = var30;
+            canSelectBootloader = noBlockingError;
             if (canSelectBootloader) {
                if (needsBlUpdate || forceFlashBootloader) {
                   break label115;
@@ -351,62 +351,62 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                }
             }
 
-            var31 = false;
+            selectBootloaderRaw = false;
             break label116;
          }
 
-         var31 = true;
+         selectBootloaderRaw = true;
       }
 
-      boolean selectBootloader = var31;
+      boolean selectBootloader = selectBootloaderRaw;
       Semver effectiveBootloaderVersion = versionInfo.getBootloaderVersion();
       if (selectBootloader) {
-         WithResource var37 = resources.getBootloader();
-         Intrinsics.checkNotNull(var37);
-         newResources.add(var37);
-         ProductionContainerFlashServiceImpl.Companion var32 = Companion;
+         WithResource selectedBootloaderResource = resources.getBootloader();
+         Intrinsics.checkNotNull(selectedBootloaderResource);
+         newResources.add(selectedBootloaderResource);
+         ProductionContainerFlashServiceImpl.Companion bootloaderVersionCompanion = Companion;
          Intrinsics.checkNotNull(bootloader);
-         var10001 = bootloader.getSoftwareVersion();
-         Intrinsics.checkNotNullExpressionValue(var10001, "bootloader!!.softwareVersion");
-         effectiveBootloaderVersion = ProductionContainerFlashServiceImpl.Companion.access$trim(var32, var10001);
+         versionText = bootloader.getSoftwareVersion();
+         Intrinsics.checkNotNullExpressionValue(versionText, "bootloader!!.softwareVersion");
+         effectiveBootloaderVersion = ProductionContainerFlashServiceImpl.Companion.access$trim(bootloaderVersionCompanion, versionText);
       }
 
-      boolean var34;
+      boolean canSelectFirmwareRaw;
       label104: {
          if (!this.isMinReqBlVersionGreaterThanActual(firmware, effectiveBootloaderVersion)) {
-            ProductionContainerFlashServiceImpl.Companion var33 = Companion;
-            var10001 = firmware.getSoftwareVersion();
-            Intrinsics.checkNotNullExpressionValue(var10001, "firmware.softwareVersion");
-            if (ProductionContainerFlashServiceImpl.Companion.access$trim(var33, var10001)
+            ProductionContainerFlashServiceImpl.Companion firmwareVersionCompanion = Companion;
+            versionText = firmware.getSoftwareVersion();
+            Intrinsics.checkNotNullExpressionValue(versionText, "firmware.softwareVersion");
+            if (ProductionContainerFlashServiceImpl.Companion.access$trim(firmwareVersionCompanion, versionText)
                   .compareTo(ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, versionInfo.getSoftwareVersion()))
                >= 0) {
-               var34 = true;
+               canSelectFirmwareRaw = true;
                break label104;
             }
          }
 
-         var34 = false;
+         canSelectFirmwareRaw = false;
       }
 
-      boolean canSelectFirmware = var34;
+      boolean canSelectFirmware = canSelectFirmwareRaw;
       if (this.isMinReqBlVersionGreaterThanActual(firmware, effectiveBootloaderVersion) && canSelectBootloader) {
-         Collection var26 = errors;
-         ProductionContainerFlashServiceImpl.Companion var41 = Companion;
-         String var42 = firmware.getMinimumRequiredBootloaderVersion();
-         Intrinsics.checkNotNullExpressionValue(var42, "firmware.minimumRequiredBootloaderVersion");
-         var26.add(new SwIncompatibleBlOutdated(ProductionContainerFlashServiceImpl.Companion.access$trim(var41, var42)));
+         Collection swIncompatibleBlErrors = errors;
+         ProductionContainerFlashServiceImpl.Companion minReqBlVersionCompanion = Companion;
+         String requiredBlVersionText = firmware.getMinimumRequiredBootloaderVersion();
+         Intrinsics.checkNotNullExpressionValue(requiredBlVersionText, "firmware.minimumRequiredBootloaderVersion");
+         swIncompatibleBlErrors.add(new SwIncompatibleBlOutdated(ProductionContainerFlashServiceImpl.Companion.access$trim(minReqBlVersionCompanion, requiredBlVersionText)));
       } else {
-         ProductionContainerFlashServiceImpl.Companion var35 = Companion;
-         var10001 = firmware.getSoftwareVersion();
-         Intrinsics.checkNotNullExpressionValue(var10001, "firmware.softwareVersion");
-         if (ProductionContainerFlashServiceImpl.Companion.access$trim(var35, var10001)
+         ProductionContainerFlashServiceImpl.Companion swVersionCompanion = Companion;
+         versionText = firmware.getSoftwareVersion();
+         Intrinsics.checkNotNullExpressionValue(versionText, "firmware.softwareVersion");
+         if (ProductionContainerFlashServiceImpl.Companion.access$trim(swVersionCompanion, versionText)
                .compareTo(ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, versionInfo.getSoftwareVersion()))
             < 0) {
-            Collection var25 = errors;
-            ProductionContainerFlashServiceImpl.Companion var10002 = Companion;
-            String var10003 = firmware.getSoftwareVersion();
-            Intrinsics.checkNotNullExpressionValue(var10003, "firmware.softwareVersion");
-            var25.add(new SwDowngrade(ProductionContainerFlashServiceImpl.Companion.access$trim(var10002, var10003)));
+            Collection swDowngradeErrors = errors;
+            ProductionContainerFlashServiceImpl.Companion downgradeVersionCompanion = Companion;
+            String firmwareVersionText = firmware.getSoftwareVersion();
+            Intrinsics.checkNotNullExpressionValue(firmwareVersionText, "firmware.softwareVersion");
+            swDowngradeErrors.add(new SwDowngrade(ProductionContainerFlashServiceImpl.Companion.access$trim(downgradeVersionCompanion, firmwareVersionText)));
          }
       }
 
@@ -416,16 +416,16 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          newResources.add(resources.getFirmware());
       }
 
-      Either var36;
+      Either result;
       if (!errors.isEmpty()) {
-         var36 = Either.left(errors);
-         Intrinsics.checkNotNullExpressionValue(var36, "{\n      Either.left(errors)\n    }");
+         result = Either.left(errors);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(errors)\n    }");
       } else {
-         var36 = Either.right(newResources);
-         Intrinsics.checkNotNullExpressionValue(var36, "{\n      Either.right(newResources)\n    }");
+         result = Either.right(newResources);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(newResources)\n    }");
       }
 
-      return var36;
+      return result;
    }
 
    private final List<ErrorResult> validateBootloaderUpdate(
@@ -435,21 +435,21 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       if (bootloader == null) {
          errors.add(new BlMissing(requiredBlVersion));
       } else if (this.isMinReqBlVersionGreaterThanActual(bootloader, versionInfo)) {
-         Collection var6 = errors;
-         ProductionContainerFlashServiceImpl.Companion var10002 = Companion;
-         String var10003 = bootloader.getMinimumRequiredBootloaderVersion();
-         Intrinsics.checkNotNullExpressionValue(var10003, "bootloader.minimumRequiredBootloaderVersion");
-         var6.add(new BlIncompatibleBlOutdated(ProductionContainerFlashServiceImpl.Companion.access$trim(var10002, var10003)));
+         Collection blIncompatibleErrors = errors;
+         ProductionContainerFlashServiceImpl.Companion blIncompatibleCompanion = Companion;
+         String requiredBlVersionText = bootloader.getMinimumRequiredBootloaderVersion();
+         Intrinsics.checkNotNullExpressionValue(requiredBlVersionText, "bootloader.minimumRequiredBootloaderVersion");
+         blIncompatibleErrors.add(new BlIncompatibleBlOutdated(ProductionContainerFlashServiceImpl.Companion.access$trim(blIncompatibleCompanion, requiredBlVersionText)));
       } else {
-         ProductionContainerFlashServiceImpl.Companion var10000 = Companion;
-         String var10001 = bootloader.getSoftwareVersion();
-         Intrinsics.checkNotNullExpressionValue(var10001, "bootloader.softwareVersion");
-         if (ProductionContainerFlashServiceImpl.Companion.access$trim(var10000, var10001).compareTo(actualBlVersion) < 0) {
-            Collection var7 = errors;
-            ProductionContainerFlashServiceImpl.Companion var8 = Companion;
-            String var9 = bootloader.getSoftwareVersion();
-            Intrinsics.checkNotNullExpressionValue(var9, "bootloader.softwareVersion");
-            var7.add(new BlDowngrade(ProductionContainerFlashServiceImpl.Companion.access$trim(var8, var9)));
+         ProductionContainerFlashServiceImpl.Companion downgradeCompanion = Companion;
+         String bootloaderVersionText = bootloader.getSoftwareVersion();
+         Intrinsics.checkNotNullExpressionValue(bootloaderVersionText, "bootloader.softwareVersion");
+         if (ProductionContainerFlashServiceImpl.Companion.access$trim(downgradeCompanion, bootloaderVersionText).compareTo(actualBlVersion) < 0) {
+            Collection blDowngradeErrors = errors;
+            ProductionContainerFlashServiceImpl.Companion blDowngradeCompanion = Companion;
+            String blDowngradeVersionText = bootloader.getSoftwareVersion();
+            Intrinsics.checkNotNullExpressionValue(blDowngradeVersionText, "bootloader.softwareVersion");
+            blDowngradeErrors.add(new BlDowngrade(ProductionContainerFlashServiceImpl.Companion.access$trim(blDowngradeCompanion, blDowngradeVersionText)));
          }
       }
 
@@ -462,18 +462,18 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Set<String> assistModeIds,
       ConfigurationData configData
    ) {
-      Either var10000;
+      Either result;
       if (!blacklistedComponentsConfiguration.contains(Bes3Component.Motor.INSTANCE)) {
-         var10000 = Either.right(
+         result = Either.right(
             applications.stream().filter(lp$0 -> ProductionContainerFlashServiceImpl.getApplicationsForComponent$lambda$10(this, assistModeIds, configData, lp$0)).collect(Collectors.toSet())
          );
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(app\u2026ollectors.toSet()))\n    }");
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(app\u2026ollectors.toSet()))\n    }");
       } else {
-         var10000 = Either.right(SetsKt.emptySet());
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(setOf())\n    }");
+         result = Either.right(SetsKt.emptySet());
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(setOf())\n    }");
       }
 
-      return var10000;
+      return result;
    }
 
    private final boolean shouldSelectApplication(Set<String> assistModeIds, ConfigurationData configData, WithResource<? extends HasPath> hasPathWithResource) {
@@ -494,9 +494,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final boolean isMinReqSwVersionGreaterThanActual(HasVersions blOrFirmware, Semver swVersion) {
-      String var10000 = blOrFirmware.getMinimumRequiredOemSoftwareVersion();
-      Intrinsics.checkNotNullExpressionValue(var10000, "blOrFirmware.minimumRequiredOemSoftwareVersion");
-      String minReqVers = var10000;
+      String minReqVersRaw = blOrFirmware.getMinimumRequiredOemSoftwareVersion();
+      Intrinsics.checkNotNullExpressionValue(minReqVersRaw, "blOrFirmware.minimumRequiredOemSoftwareVersion");
+      String minReqVers = minReqVersRaw;
       return ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, minReqVers)
             .compareTo(ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, swVersion))
          > 0;
@@ -507,9 +507,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final boolean isMinReqBlVersionGreaterThanActual(HasVersions blOrFirmware, Semver blVersion) {
-      String var10000 = blOrFirmware.getMinimumRequiredBootloaderVersion();
-      Intrinsics.checkNotNullExpressionValue(var10000, "blOrFirmware.minimumRequiredBootloaderVersion");
-      String minReqVers = var10000;
+      String minReqVersRaw = blOrFirmware.getMinimumRequiredBootloaderVersion();
+      Intrinsics.checkNotNullExpressionValue(minReqVersRaw, "blOrFirmware.minimumRequiredBootloaderVersion");
+      String minReqVers = minReqVersRaw;
       return ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, minReqVers)
             .compareTo(ProductionContainerFlashServiceImpl.Companion.access$trim(Companion, blVersion))
          > 0;
@@ -518,13 +518,13 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    @NotNull
    public final UUID getNewOrExistingBikeId() {
       UUID existingId = this.getExistingBikeId();
-      UUID var10000 = existingId;
+      UUID bikeId = existingId;
       if (existingId == null) {
-         var10000 = UUID.randomUUID();
-         Intrinsics.checkNotNullExpressionValue(var10000, "randomUUID()");
+         bikeId = UUID.randomUUID();
+         Intrinsics.checkNotNullExpressionValue(bikeId, "randomUUID()");
       }
 
-      return var10000;
+      return bikeId;
    }
 
    private final UUID getExistingBikeId() {
@@ -548,13 +548,13 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final Either<ErrorResult, CompleteConfiguration> getCompleteConfiguration(BikeProductionData configData, long containerId) {
-      Either var10000 = Either.<ErrorResult, Builder>right(CompleteConfiguration.Companion.newBuilder().configurationContainer(configData))
+      Either result = Either.<ErrorResult, Builder>right(CompleteConfiguration.Companion.newBuilder().configurationContainer(configData))
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getCompleteConfiguration$lambda$11(this, configData, lp$0))
          .and(this.bus.rpcSync(GetProductionContainerData.INSTANCE, containerId))
          .mapRight(ProductionContainerFlashServiceImpl::getCompleteConfiguration$lambda$12)
          .mapRight(Builder::build);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right<ErrorResult, Compl\u2026iguration.Builder::build)");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(result, "right<ErrorResult, Compl\u2026iguration.Builder::build)");
+      return result;
    }
 
    @NotNull
@@ -563,57 +563,57 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter(args, "args");
       BikeProductionData productionData = args.getBikeProductionData();
       if (productionData.isEditWithoutContainer()) {
-         Either var34 = Either.right(new LinkedHashSet());
-         Intrinsics.checkNotNullExpressionValue(var34, "right(mutableSetOf())");
-         return var34;
+         Either emptyResourcesResult = Either.right(new LinkedHashSet());
+         Intrinsics.checkNotNullExpressionValue(emptyResourcesResult, "right(mutableSetOf())");
+         return emptyResourcesResult;
       }
 
       Long containerId = this.bus.read(productionData.getConfigurationData().getParent().getDataPoints().getProductionContainer());
       if (containerId == null) {
          LOGGER.error("No production container exists for this configuration!");
-         Either var10000 = Either.left(InvalidArgument.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ErrorResult.InvalidArgument)");
-         return var10000;
+         Either invalidArgumentResult = Either.left(InvalidArgument.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(invalidArgumentResult, "left(ErrorResult.InvalidArgument)");
+         return invalidArgumentResult;
       }
 
-      long var10001 = containerId;
+      long containerIdValue = containerId;
       Iterable $this$map$iv = args.getComponents();
-      long var17 = var10001;
-      ProductionContainerFlashServiceImpl var16 = this;
+      long productionContainerId = containerIdValue;
+      ProductionContainerFlashServiceImpl self = this;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList();
 
       for (Object element$iv$iv : $this$mapTo$iv$iv) {
-         Pair var12 = (Pair)element$iv$iv;
-         Component c = (Component)var12.component1();
+         Pair componentPair = (Pair)element$iv$iv;
+         Component c = (Component)componentPair.component1();
          if (!productionData.getBlacklistedComponentsFlash().contains(c)) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
 
-      Collection var19 = (List)destination$iv$iv;
-      $this$map$iv = var19;
-      var17 = var17;
-      var16 = var16;
+      Collection componentPairs = (List)destination$iv$iv;
+      $this$map$iv = componentPairs;
+      productionContainerId = productionContainerId;
+      self = self;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Pair var27 = (Pair)item$iv$iv;
-         var19 = destination$iv$iv;
-         Component c = (Component)var27.component1();
-         IdentificationData data = (IdentificationData)var27.component2();
-         var19.add(TuplesKt.to(Bes3BaseBikeInformationService.Companion.toBes3Component(c), data));
+         Pair componentDataPair = (Pair)item$iv$iv;
+         componentPairs = destination$iv$iv;
+         Component c = (Component)componentDataPair.component1();
+         IdentificationData data = (IdentificationData)componentDataPair.component2();
+         componentPairs.add(TuplesKt.to(Bes3BaseBikeInformationService.Companion.toBes3Component(c), data));
       }
 
-      var19 = (List)destination$iv$iv;
-      Collection var10002 = var19;
-      ConfigurationData var10003 = productionData.getConfigurationData();
-      Intrinsics.checkNotNullExpressionValue(var10003, "productionData.configurationData");
-      Either var4 = var16.getThingsToUpload(var17, var10002, var10003, SetsKt.emptySet(), ForceFlashMode.BOOTLOADER)
+      componentPairs = (List)destination$iv$iv;
+      Collection identificationDatas = componentPairs;
+      ConfigurationData configurationData = productionData.getConfigurationData();
+      Intrinsics.checkNotNullExpressionValue(configurationData, "productionData.configurationData");
+      Either result = self.getThingsToUpload(productionContainerId, identificationDatas, configurationData, SetsKt.emptySet(), ForceFlashMode.BOOTLOADER)
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.collectFilesForTransfer$lambda$15((java.util.Map)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var4, "getThingsToUpload(\n     \u2026s.flatten().toSet()\n    }");
-      return var4;
+      Intrinsics.checkNotNullExpressionValue(result, "getThingsToUpload(\n     \u2026s.flatten().toSet()\n    }");
+      return result;
    }
 
    @NotNull
@@ -626,30 +626,30 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             .configurationContainer(productionData)
             .bikeId(this.getExistingBikeId())
             .build();
-         String var6 = this.securityModuleService.getSerialNumber().getValue();
-         if (var6 == null) {
-            Either var8 = Either.left(new ErrorMessage("Serial number of security module is null"));
-            Intrinsics.checkNotNullExpressionValue(var8, "left(\n        ErrorResul\u2026ecurity module is null\"))");
-            return var8;
+         String smSerialNumberRaw = this.securityModuleService.getSerialNumber().getValue();
+         if (smSerialNumberRaw == null) {
+            Either nullSerialNumberResult = Either.left(new ErrorMessage("Serial number of security module is null"));
+            Intrinsics.checkNotNullExpressionValue(nullSerialNumberResult, "left(\n        ErrorResul\u2026ecurity module is null\"))");
+            return nullSerialNumberResult;
          } else {
-            String smSerialNumber = var6;
-            Either var7 = this.getComponentInformations(SetsKt.emptySet()).andThen(lp$0 -> ProductionContainerFlashServiceImpl.startTransfer$lambda$17(this, smSerialNumber, configuration, productionData, lp$0));
-            Intrinsics.checkNotNullExpressionValue(var7, "getComponentInformations\u2026With { setOf() })\n      }");
-            return var7;
+            String smSerialNumber = smSerialNumberRaw;
+            Either componentInformationsResult = this.getComponentInformations(SetsKt.emptySet()).andThen(lp$0 -> ProductionContainerFlashServiceImpl.startTransfer$lambda$17(this, smSerialNumber, configuration, productionData, lp$0));
+            Intrinsics.checkNotNullExpressionValue(componentInformationsResult, "getComponentInformations\u2026With { setOf() })\n      }");
+            return componentInformationsResult;
          }
       } else {
          Long containerId = this.bus.read(productionData.getConfigurationData().getParent().getDataPoints().getProductionContainer());
          if (containerId == null) {
             LOGGER.error("No production container exists for this configuration!");
-            Either var5 = Either.left(InvalidArgument.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var5, "left(ErrorResult.InvalidArgument)");
-            return var5;
+            Either invalidArgumentResult = Either.left(InvalidArgument.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(invalidArgumentResult, "left(ErrorResult.InvalidArgument)");
+            return invalidArgumentResult;
          } else {
-            Either var10000 = this.getFirmwaresAndConfiguration(productionData, containerId)
+            Either result = this.getFirmwaresAndConfiguration(productionData, containerId)
                .andThen(lp$0 -> ProductionContainerFlashServiceImpl.startTransfer$lambda$19(this, productionData, lp$0))
                .observeLeft(EitherUtils.log(LOGGER));
-            Intrinsics.checkNotNullExpressionValue(var10000, "getFirmwaresAndConfigura\u2026(EitherUtils.log(LOGGER))");
-            return var10000;
+            Intrinsics.checkNotNullExpressionValue(result, "getFirmwaresAndConfigura\u2026(EitherUtils.log(LOGGER))");
+            return result;
          }
       }
    }
@@ -666,18 +666,18 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       for (Object item$iv$iv : logEntry) {
          Pair element$iv$iv = (Pair)item$iv$iv;
-         Collection var30 = destination$iv$iv;
-         var30.add((Bes3Component)element$iv$iv.getFirst());
+         Collection componentList = destination$iv$iv;
+         componentList.add((Bes3Component)element$iv$iv.getFirst());
       }
 
-      Set var10000 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
-      Set var10002 = configuration.getBikeProductionData().getBlacklistedComponentsConfiguration();
-      Intrinsics.checkNotNullExpressionValue(var10002, "configuration.bikeProduc\u2026edComponentsConfiguration");
-      Set componentsToConfigure = SetsKt.minus(var10000, CollectionsKt.toSet(this.toBes3Components(var10002)));
-      Iterable var32 = componentResourcesMap.values();
+      Set componentSet = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      Set blacklistedComponents = configuration.getBikeProductionData().getBlacklistedComponentsConfiguration();
+      Intrinsics.checkNotNullExpressionValue(blacklistedComponents, "configuration.bikeProduc\u2026edComponentsConfiguration");
+      Set componentsToConfigure = SetsKt.minus(componentSet, CollectionsKt.toSet(this.toBes3Components(blacklistedComponents)));
+      Iterable componentResources = componentResourcesMap.values();
       var destination$iv$ivx = new ArrayList();
 
-      for (Object element$iv$iv : var32) {
+      for (Object element$iv$iv : componentResources) {
          Set resourcesx = (Set)element$iv$iv;
          Iterable $this$map$iv = resourcesx;
          Iterable withResources = $this$map$iv;
@@ -685,8 +685,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
          for (Object item$iv$iv : withResources) {
             WithResource result = (WithResource)item$iv$iv;
-            Collection var24 = destination$iv$ivxx;
-            var24.add(result.getResource());
+            Collection resourceList = destination$iv$ivxx;
+            resourceList.add(result.getResource());
          }
 
          Iterable resourcesList = (Iterable)destination$iv$ivxx;
@@ -695,22 +695,22 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       resources = CollectionsKt.toSet((Iterable & List)destination$iv$ivx);
       Map $this$map$iv = componentResourcesMap;
-      Map var40 = $this$map$iv;
+      Map componentResourcesMapCopy = $this$map$iv;
       var destination$iv$ivxx = new ArrayList($this$map$iv.size());
 
-      for (Entry item$iv$iv : (Set<Entry>)var40.entrySet()) {
-         Entry var50 = item$iv$iv;
-         Collection var66 = destination$iv$ivxx;
-         Pair componentPair = (Pair)var50.getKey();
-         Set withResources = (Set)var50.getValue();
+      for (Entry item$iv$iv : (Set<Entry>)componentResourcesMapCopy.entrySet()) {
+         Entry componentEntry = item$iv$iv;
+         Collection componentVersionPairs = destination$iv$ivxx;
+         Pair componentPair = (Pair)componentEntry.getKey();
+         Set withResources = (Set)componentEntry.getValue();
          Iterable $this$map$ivx = withResources;
-         Iterable var58 = $this$map$ivx;
+         Iterable withResourcesValues = $this$map$ivx;
          var destination$iv$ivxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
-         for (Object item$iv$ivx : var58) {
+         for (Object item$iv$ivx : withResourcesValues) {
             WithResource it = (WithResource)item$iv$ivx;
-            Collection var27 = destination$iv$ivxxx;
-            var27.add(it.getSelf());
+            Collection hasPathList = destination$iv$ivxxx;
+            hasPathList.add(it.getSelf());
          }
 
          List hasPaths = (List)destination$iv$ivxxx;
@@ -718,25 +718,25 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          Semver bootloader = this.getBootloaderSoftwareVersion(hasPaths);
          Bes3Component component = (Bes3Component)componentPair.component1();
          IdentificationData identificationData = (IdentificationData)componentPair.component2();
-         EffectiveVersions var67;
-         Semver var69 = bootloader;
+         EffectiveVersions effectiveVersionsRaw;
+         Semver effectiveBootloaderVersion = bootloader;
          if (bootloader == null) {
-            var69 = identificationData.getBootloaderVersion();
+            effectiveBootloaderVersion = identificationData.getBootloaderVersion();
          }
 
-         Semver var10003 = firmware;
+         Semver effectiveSoftwareVersion = firmware;
          if (firmware == null) {
-            var10003 = identificationData.getSoftwareVersion();
+            effectiveSoftwareVersion = identificationData.getSoftwareVersion();
          }
 
-         var67 = new EffectiveVersions(var69, var10003);
-         EffectiveVersions result = var67;
-         var66.add(TuplesKt.to(component, result));
+         effectiveVersionsRaw = new EffectiveVersions(effectiveBootloaderVersion, effectiveSoftwareVersion);
+         EffectiveVersions result = effectiveVersionsRaw;
+         componentVersionPairs.add(TuplesKt.to(component, result));
       }
 
       Map componentVersionMap = MapsKt.toMap((Iterable & List)destination$iv$ivxx);
       LogEntry logEntryx = this.manufactureLogEntryFactory.getLogEntry(configuration, componentVersionMap, hsmSerialNumber);
-      Either var68 = this.bikeFlashService
+      Either uploadResult = this.bikeFlashService
          .uploadConfiguration(
             new BikeFlashUploadArgs.Configuration(
                resources,
@@ -746,8 +746,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
             )
          )
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.uploadEverythingAndCreateLogEntry$lambda$25(this, logEntryx, configuration, (com.bosch.ebike.diagnostic.service.bes3.bikeflash.api.Bes3BikeUpdate)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var68, "bikeFlashService\n      .\u2026figuration, p.progress) }");
-      return var68;
+      Intrinsics.checkNotNullExpressionValue(uploadResult, "bikeFlashService\n      .\u2026figuration, p.progress) }");
+      return uploadResult;
    }
 
    private final Semver getFirmwareSoftwareVersion(List<? extends HasPath> resources) {
@@ -767,8 +767,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Firmware it = (Firmware)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
+         Collection semverList = destination$iv$iv;
+         semverList.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
       }
 
       return CollectionsKt.firstOrNull((List<? extends Semver>)destination$iv$iv);
@@ -791,8 +791,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bootloader it = (Bootloader)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
+         Collection semverList = destination$iv$iv;
+         semverList.add(SemverUtils.tryParseVersion(it.getSoftwareVersion()));
       }
 
       return CollectionsKt.firstOrNull((List<? extends Semver>)destination$iv$iv);
@@ -807,8 +807,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          WithResource it = (WithResource)element$iv;
          HasPath data = it.getSelf();
          if (data instanceof AssistMode) {
-            Logger var10000 = LOGGER;
-            Object[] var11 = new Object[]{
+            Logger assistModeLogger = LOGGER;
+            Object[] assistModeLogValues = new Object[]{
                "Application Assist Mode",
                ((AssistMode)data).getProductCode(),
                ((AssistMode)data).getVersion(),
@@ -816,10 +816,10 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((AssistMode)data).getFilename(),
                ((AssistMode)data).getPki()
             };
-            var10000.info(ccfLogFormatter, var11);
+            assistModeLogger.info(ccfLogFormatter, assistModeLogValues);
          } else if (data instanceof Gear) {
-            Logger var17 = LOGGER;
-            Object[] var12 = new Object[]{
+            Logger gearLogger = LOGGER;
+            Object[] gearLogValues = new Object[]{
                "Application Gear",
                ((Gear)data).getProductCode(),
                ((Gear)data).getVersion(),
@@ -827,10 +827,10 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((Gear)data).getFilename(),
                ((Gear)data).getPki()
             };
-            var17.info(ccfLogFormatter, var12);
+            gearLogger.info(ccfLogFormatter, gearLogValues);
          } else if (data instanceof SpeedRegion) {
-            Logger var18 = LOGGER;
-            Object[] var13 = new Object[]{
+            Logger speedRegionLogger = LOGGER;
+            Object[] speedRegionLogValues = new Object[]{
                "Application Speed Region",
                ((SpeedRegion)data).getProductCode(),
                ((SpeedRegion)data).getVersion(),
@@ -838,10 +838,10 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((SpeedRegion)data).getFilename(),
                ((SpeedRegion)data).getPki()
             };
-            var18.info(ccfLogFormatter, var13);
+            speedRegionLogger.info(ccfLogFormatter, speedRegionLogValues);
          } else if (data instanceof Product) {
-            Logger var19 = LOGGER;
-            Object[] var14 = new Object[]{
+            Logger productLogger = LOGGER;
+            Object[] productLogValues = new Object[]{
                "Application Product",
                ((Product)data).getProductCode(),
                ((Product)data).getVersion(),
@@ -849,10 +849,10 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((Product)data).getFilename(),
                ((Product)data).getPki()
             };
-            var19.info(ccfLogFormatter, var14);
+            productLogger.info(ccfLogFormatter, productLogValues);
          } else if (data instanceof Firmware) {
-            Logger var20 = LOGGER;
-            Object[] var15 = new Object[]{
+            Logger firmwareLogger = LOGGER;
+            Object[] firmwareLogValues = new Object[]{
                "Firmware",
                ((Firmware)data).getProductCode(),
                ((Firmware)data).getSoftwareVersion(),
@@ -861,10 +861,10 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((Firmware)data).getFilename(),
                ((Firmware)data).getPki()
             };
-            var20.info(ucfLogFormatter, var15);
+            firmwareLogger.info(ucfLogFormatter, firmwareLogValues);
          } else if (data instanceof Bootloader) {
-            Logger var21 = LOGGER;
-            Object[] var16 = new Object[]{
+            Logger bootloaderLogger = LOGGER;
+            Object[] bootloaderLogValues = new Object[]{
                "Bootloader",
                ((Bootloader)data).getProductCode(),
                ((Bootloader)data).getSoftwareVersion(),
@@ -873,7 +873,7 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
                ((Bootloader)data).getFilename(),
                ((Bootloader)data).getPki()
             };
-            var21.info(ucfLogFormatter, var16);
+            bootloaderLogger.info(ucfLogFormatter, bootloaderLogValues);
          } else {
             LOGGER.info("Manifest Meta Infos: ");
          }
@@ -887,8 +887,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final ManufactureLogEntryFactory.FLASH_RESULT determineFlashResult(CompleteConfiguration configuration) {
-      InstallationMethod var10000 = configuration.getBikeProductionData().getInstallationMethod();
-      return (var10000 == null ? -1 : ProductionContainerFlashServiceImpl.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) == 1
+      InstallationMethod installationMethod = configuration.getBikeProductionData().getInstallationMethod();
+      return (installationMethod == null ? -1 : ProductionContainerFlashServiceImpl.WhenMappings.$EnumSwitchMapping$0[installationMethod.ordinal()]) == 1
          ? ManufactureLogEntryFactory.FLASH_RESULT.TRANSFER_SUCCESS
          : ManufactureLogEntryFactory.FLASH_RESULT.BIKE_SUCCESS;
    }
@@ -902,12 +902,12 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    private final Either<ErrorResult, Pair<Map<Pair<Bes3Component, IdentificationData>, Set<WithResource<? extends HasPath>>>, CompleteConfiguration>> getFirmwaresAndConfiguration(
       BikeProductionData configData, long containerId
    ) {
-      Set var10002 = configData.getBlacklistedComponentsFlash();
-      Intrinsics.checkNotNullExpressionValue(var10002, "configData.blacklistedComponentsFlash");
-      Either versionInfos = this.getComponentInformations(CollectionsKt.toSet(this.toBes3Components(var10002)));
-      Either var10000 = versionInfos.andThen(lp$0 -> ProductionContainerFlashServiceImpl.getFirmwaresAndConfiguration$lambda$31(this, containerId, configData, (java.util.Set)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "versionInfos.andThen { c\u2026Data, containerId))\n    }");
-      return var10000;
+      Set blacklistedComponentsFlash = configData.getBlacklistedComponentsFlash();
+      Intrinsics.checkNotNullExpressionValue(blacklistedComponentsFlash, "configData.blacklistedComponentsFlash");
+      Either versionInfos = this.getComponentInformations(CollectionsKt.toSet(this.toBes3Components(blacklistedComponentsFlash)));
+      Either result = versionInfos.andThen(lp$0 -> ProductionContainerFlashServiceImpl.getFirmwaresAndConfiguration$lambda$31(this, containerId, configData, (java.util.Set)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "versionInfos.andThen { c\u2026Data, containerId))\n    }");
+      return result;
    }
 
    private final List<Bes3Component> toBes3Components(Collection<? extends Component> $this$toBes3Components) {
@@ -917,8 +917,8 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(Bes3BaseBikeInformationService.Companion.toBes3Component(it));
+         Collection bes3ComponentList = destination$iv$iv;
+         bes3ComponentList.add(Bes3BaseBikeInformationService.Companion.toBes3Component(it));
       }
 
       return (List<Bes3Component>)destination$iv$iv;
@@ -932,9 +932,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    }
 
    private final Either<ErrorResult, Set<Bes3Component>> getConnectedComponents(Set<? extends Bes3Component> componentBlacklist) {
-      Either var10000 = this.bes3Bike.getMessageBusComponentsConnected().mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getConnectedComponents$lambda$37(componentBlacklist, lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "bes3Bike.getMessageBusCo\u2026Collectors.toSet())\n    }");
-      return var10000;
+      Either result = this.bes3Bike.getMessageBusComponentsConnected().mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getConnectedComponents$lambda$37(componentBlacklist, lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "bes3Bike.getMessageBusCo\u2026Collectors.toSet())\n    }");
+      return result;
    }
 
    private final void writeManufactureLogEntry(LogEntry logEntry, ManufactureLogEntryFactory.FLASH_RESULT flashResult) {
@@ -949,9 +949,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
    ) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($versionInfo, "$versionInfo");
-      ForceFlashMode var10002 = ForceFlashMode.BOOTLOADER;
+      ForceFlashMode forceFlashMode = ForceFlashMode.BOOTLOADER;
       Intrinsics.checkNotNullExpressionValue(resources, "resources");
-      return this$0.getFirmwareAndBootloaderForComponent($versionInfo, var10002, resources).swap().orElse(CollectionsKt.emptyList());
+      return this$0.getFirmwareAndBootloaderForComponent($versionInfo, forceFlashMode, resources).swap().orElse(CollectionsKt.emptyList());
    }
 
    private static final Boolean getThingsToUpload$isAvailableOnBike__proxy(AssistModeData p0$$this$) {
@@ -976,18 +976,18 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter($forceFlashMode, "$forceFlashMode");
       Intrinsics.checkNotNullParameter($blacklistedComponentsConfiguration, "$blacklistedComponentsConfiguration");
       Intrinsics.checkNotNullParameter($configData, "$configData");
-      IdentificationData var10001 = (IdentificationData)$versionInfo.getSecond();
+      IdentificationData identificationData = (IdentificationData)$versionInfo.getSecond();
       Intrinsics.checkNotNullExpressionValue(resources, "resources");
-      Either var10000 = this$0.getFirmwareAndBootloaderForComponent(var10001, $forceFlashMode, resources)
+      Either result = this$0.getFirmwareAndBootloaderForComponent(identificationData, $forceFlashMode, resources)
          .mapLeft(ProductionContainerFlashServiceImpl::getThingsToUpload$lambda$5$lambda$2$lambda$1);
-      List var10003 = resources.getApplications();
+      List applications = resources.getApplications();
       Intrinsics.checkNotNullExpressionValue($assistModeIds, "assistModeIds");
-      return var10000.and(this$0.getApplicationsForComponent($blacklistedComponentsConfiguration, var10003, $assistModeIds, $configData));
+      return result.and(this$0.getApplicationsForComponent($blacklistedComponentsConfiguration, applications, $assistModeIds, $configData));
    }
 
-   private static final Set getThingsToUpload$lambda$5$lambda$3(Pair var0) {
-      Set a = (Set)var0.component1();
-      Set b = (Set)var0.component2();
+   private static final Set getThingsToUpload$lambda$5$lambda$3(Pair pair) {
+      Set a = (Set)pair.component1();
+      Set b = (Set)pair.component2();
       Intrinsics.checkNotNullExpressionValue(a, "a");
       Intrinsics.checkNotNullExpressionValue(b, "b");
       return SetsKt.plus(a, b);
@@ -1050,9 +1050,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       return this$0.addBikeIdToCompleteConfigurationBuilderIfNeeded(builder, $configData);
    }
 
-   private static final Builder getCompleteConfiguration$lambda$12(Pair var0) {
-      Builder first = (Builder)var0.component1();
-      ProductionContainerData second = (ProductionContainerData)var0.component2();
+   private static final Builder getCompleteConfiguration$lambda$12(Pair pair) {
+      Builder first = (Builder)pair.component1();
+      ProductionContainerData second = (ProductionContainerData)pair.component2();
       Intrinsics.checkNotNullExpressionValue(second, "second");
       return first.productionContainer(second);
    }
@@ -1072,38 +1072,38 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter($smSerialNumber, "$smSerialNumber");
       Intrinsics.checkNotNullParameter($configuration, "$configuration");
       Intrinsics.checkNotNullParameter($productionData, "$productionData");
-      boolean var10003 = $productionData.getForceFlashMode().getBrcForceFlashFlag();
+      boolean forceFlashFlag = $productionData.getForceFlashMode().getBrcForceFlashFlag();
       Intrinsics.checkNotNullExpressionValue(components, "components");
       Iterable $this$associateWith$iv = components;
-      boolean var17 = var10003;
-      CompleteConfiguration var16 = $configuration;
-      String var15 = $smSerialNumber;
-      ProductionContainerFlashServiceImpl var14 = this$0;
+      boolean forceFlashFlagCopy = forceFlashFlag;
+      CompleteConfiguration configurationCopy = $configuration;
+      String smSerialNumberCopy = $smSerialNumber;
+      ProductionContainerFlashServiceImpl self = this$0;
       LinkedHashMap result$iv = new LinkedHashMap(
          RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$iv, 10)), 16)
       );
       Iterable $this$associateWithTo$iv$iv = $this$associateWith$iv;
 
       for (Object element$iv$iv : $this$associateWithTo$iv$iv) {
-         Map var10000 = result$iv;
+         Map componentResourcesMap = result$iv;
          Pair it = (Pair)element$iv$iv;
-         Object var19 = element$iv$iv;
-         Map var18 = var10000;
-         Set var20 = SetsKt.emptySet();
-         var18.put(var19, var20);
+         Object componentKey = element$iv$iv;
+         Map targetMap = componentResourcesMap;
+         Set emptyResources = SetsKt.emptySet();
+         targetMap.put(componentKey, emptyResources);
       }
 
-      Map var21 = result$iv;
-      return var14.uploadEverythingAndCreateLogEntry(var15, var16, var17, var21);
+      Map componentResourcesMapCopy = result$iv;
+      return self.uploadEverythingAndCreateLogEntry(smSerialNumberCopy, configurationCopy, forceFlashFlagCopy, componentResourcesMapCopy);
    }
 
-   private static final Either startTransfer$lambda$19(ProductionContainerFlashServiceImpl this$0, BikeProductionData $productionData, Pair var2) {
+   private static final Either startTransfer$lambda$19(ProductionContainerFlashServiceImpl this$0, BikeProductionData $productionData, Pair pair) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($productionData, "$productionData");
-      Map firmwaresAndResources = (Map)var2.component1();
-      CompleteConfiguration configuration = (CompleteConfiguration)var2.component2();
+      Map firmwaresAndResources = (Map)pair.component1();
+      CompleteConfiguration configuration = (CompleteConfiguration)pair.component2();
       Map serialNumber = firmwaresAndResources;
-      ProductionContainerFlashServiceImpl var14 = this$0;
+      ProductionContainerFlashServiceImpl self = this$0;
       Map $this$flatMapTo$iv$iv = serialNumber;
       var destination$iv$iv = new ArrayList();
 
@@ -1113,19 +1113,19 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
-      var14.logManifestMetaInformationToLogger(CollectionsKt.toSet(destination$iv$iv));
+      self.logManifestMetaInformationToLogger(CollectionsKt.toSet(destination$iv$iv));
       String serialNumberx = this$0.securityModuleService.getSerialNumber().getValue();
-      Either var10000;
+      Either result;
       if (serialNumberx != null) {
-         var10000 = this$0.uploadEverythingAndCreateLogEntry(
+         result = this$0.uploadEverythingAndCreateLogEntry(
             serialNumberx, configuration, $productionData.getForceFlashMode().getBrcForceFlashFlag(), firmwaresAndResources
          );
       } else {
-         var10000 = Either.left(new ErrorMessage("Serial number of security module is null"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n        Either.left(Er\u2026module is null\"))\n      }");
+         result = Either.left(new ErrorMessage("Serial number of security module is null"));
+         Intrinsics.checkNotNullExpressionValue(result, "{\n        Either.left(Er\u2026module is null\"))\n      }");
       }
 
-      return var10000;
+      return result;
    }
 
    private static final SubscribableProgress uploadEverythingAndCreateLogEntry$lambda$25(
@@ -1171,15 +1171,15 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($configData, "$configData");
       Intrinsics.checkNotNullExpressionValue(components, "components");
-      Collection var10002 = components;
-      ConfigurationData var10003 = $configData.getConfigurationData();
-      Intrinsics.checkNotNullExpressionValue(var10003, "configData.configurationData");
-      Set var10005 = $configData.getBlacklistedComponentsConfiguration();
-      Intrinsics.checkNotNullExpressionValue(var10005, "configData.blacklistedComponentsConfiguration");
-      Collection var10004 = this$0.toBes3Components(var10005);
-      ForceFlashMode var5 = $configData.getForceFlashMode();
-      Intrinsics.checkNotNullExpressionValue(var5, "configData.forceFlashMode");
-      return this$0.getThingsToUpload($containerId, var10002, var10003, var10004, var5).and(this$0.getCompleteConfiguration($configData, $containerId));
+      Collection identificationDatas = components;
+      ConfigurationData configurationData = $configData.getConfigurationData();
+      Intrinsics.checkNotNullExpressionValue(configurationData, "configData.configurationData");
+      Set blacklistedComponents = $configData.getBlacklistedComponentsConfiguration();
+      Intrinsics.checkNotNullExpressionValue(blacklistedComponents, "configData.blacklistedComponentsConfiguration");
+      Collection blacklistedBes3Components = this$0.toBes3Components(blacklistedComponents);
+      ForceFlashMode forceFlashMode = $configData.getForceFlashMode();
+      Intrinsics.checkNotNullExpressionValue(forceFlashMode, "configData.forceFlashMode");
+      return this$0.getThingsToUpload($containerId, identificationDatas, configurationData, blacklistedBes3Components, forceFlashMode).and(this$0.getCompleteConfiguration($configData, $containerId));
    }
 
    private static final Pair getComponentInformations$lambda$35$lambda$34$lambda$33(Bes3Component $c, IdentificationData it) {
@@ -1188,9 +1188,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
 
    private static final Either getComponentInformations$lambda$35$lambda$34(ProductionContainerFlashServiceImpl this$0, Bes3Component c) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Bes3BusBikeInformationService var10000 = this$0.bes3Bike;
+      Bes3BusBikeInformationService bes3BikeValue = this$0.bes3Bike;
       Intrinsics.checkNotNullExpressionValue(c, "c");
-      return var10000.getAdapter(c)
+      return bes3BikeValue.getAdapter(c)
          .getIdentificationData()
          .mapRight(lp$0 -> ProductionContainerFlashServiceImpl.getComponentInformations$lambda$35$lambda$34$lambda$33(c, lp$0));
    }
@@ -1243,9 +1243,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       }
 
       private final Semver trim(Semver $this$trim) {
-         Semver var10000 = $this$trim.withClearedSuffixAndBuild();
-         Intrinsics.checkNotNullExpressionValue(var10000, "withClearedSuffixAndBuild()");
-         return var10000;
+         Semver trimmedVersion = $this$trim.withClearedSuffixAndBuild();
+         Intrinsics.checkNotNullExpressionValue(trimmedVersion, "withClearedSuffixAndBuild()");
+         return trimmedVersion;
       }
 
       public static final Semver access$trim(ProductionContainerFlashServiceImpl.Companion $this, String $receiver) {
@@ -1307,9 +1307,9 @@ public final class ProductionContainerFlashServiceImpl extends AbstractService i
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.SHORTEN.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.base.domain.framework.datamodel.db.configuration.InstallationMethod.SHORTEN.ordinal()] = 1;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

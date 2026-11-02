@@ -46,6 +46,6 @@ public class UploadChangeViewPopup extends BdViewPopup<UploadChangeView, UploadC
    }
 
    public interface Provider {
-      UploadChangeViewPopup get(Consumer<Boolean> var1, String var2, List<DataComparer.BdDetailChanged<?>> var3, Supplier<SubscribableProgress> var4);
+      UploadChangeViewPopup get(Consumer<Boolean> onDone, String serviceCaseId, List<DataComparer.BdDetailChanged<?>> configurationChangeList, Supplier<SubscribableProgress> uploadAction);
    }
 }

@@ -44,35 +44,35 @@ public abstract class Either<LEFT, RIGHT> {
 
    public abstract boolean isRight();
 
-   public abstract void handle(Consumer<LEFT> var1, Consumer<RIGHT> var2);
+   public abstract void handle(Consumer<LEFT> onLeft, Consumer<RIGHT> onRight);
 
-   public abstract <L, R> Either<L, R> map(Function<LEFT, L> var1, Function<RIGHT, R> var2);
+   public abstract <L, R> Either<L, R> map(Function<LEFT, L> fLeft, Function<RIGHT, R> fRight);
 
-   public abstract void handleLeft(Consumer<LEFT> var1);
+   public abstract void handleLeft(Consumer<LEFT> onLeft);
 
-   public abstract void handleRight(Consumer<RIGHT> var1);
+   public abstract void handleRight(Consumer<RIGHT> onRight);
 
-   public abstract <L> Either<L, RIGHT> mapLeft(Function<LEFT, L> var1);
+   public abstract <L> Either<L, RIGHT> mapLeft(Function<LEFT, L> fLeft);
 
-   public abstract <R> Either<LEFT, R> mapRight(Function<RIGHT, R> var1);
+   public abstract <R> Either<LEFT, R> mapRight(Function<RIGHT, R> fRight);
 
-   public abstract <R> Either<LEFT, R> andThen(Function<RIGHT, Either<LEFT, R>> var1);
+   public abstract <R> Either<LEFT, R> andThen(Function<RIGHT, Either<LEFT, R>> f);
 
    public <R> CompletableFuture<Either<LEFT, R>> andThenAsync(Function<RIGHT, CompletableFuture<Either<LEFT, R>>> f) {
       return (CompletableFuture<Either<LEFT, R>>)(CompletableFuture)KEitherUtils.flatten((Either)this.mapRight((Function)f));
    }
 
-   public abstract <R> Either<LEFT, RIGHT> also(Function<RIGHT, Either<LEFT, R>> var1);
+   public abstract <R> Either<LEFT, RIGHT> also(Function<RIGHT, Either<LEFT, R>> f);
 
-   public abstract RIGHT orElse(RIGHT var1);
+   public abstract RIGHT orElse(RIGHT defaultValue);
 
-   public abstract RIGHT orElseGet(Function<LEFT, RIGHT> var1);
+   public abstract RIGHT orElseGet(Function<LEFT, RIGHT> defaultValue);
 
-   public abstract Either<LEFT, RIGHT> orElseTry(Either<LEFT, RIGHT> var1);
+   public abstract Either<LEFT, RIGHT> orElseTry(Either<LEFT, RIGHT> nextTry);
 
-   public abstract Either<LEFT, RIGHT> orElseTry(Supplier<Either<LEFT, RIGHT>> var1);
+   public abstract Either<LEFT, RIGHT> orElseTry(Supplier<Either<LEFT, RIGHT>> nextTry);
 
-   public abstract CompletableFuture<Either<LEFT, RIGHT>> orElseTryAsync(Function<LEFT, CompletableFuture<Either<LEFT, RIGHT>>> var1);
+   public abstract CompletableFuture<Either<LEFT, RIGHT>> orElseTryAsync(Function<LEFT, CompletableFuture<Either<LEFT, RIGHT>>> nextTry);
 
    public abstract Either<RIGHT, LEFT> swap();
 

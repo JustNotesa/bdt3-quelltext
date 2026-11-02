@@ -90,6 +90,6 @@ public class ServiceCaseDialogPopup extends BdJavaViewPopup<ServiceCaseDialogVie
    }
 
    public interface Provider {
-      ServiceCaseDialogPopup get(String var1, UseCase var2, Consumer<Pair<Boolean, String>> var3);
+      ServiceCaseDialogPopup get(String fileName, UseCase useCase, Consumer<Pair<Boolean, String>> consumer);
    }
 }

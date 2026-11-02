@@ -215,16 +215,16 @@ public final class LoginStateModel extends BdModel {
 
    @NotNull
    public final BooleanExpression isOnlineIbd() {
-      BooleanBinding var10000 = this.isIbd.and(this.isLoggedIn);
-      Intrinsics.checkNotNullExpressionValue(var10000, "isIbd.and(isLoggedIn)");
-      return var10000;
+      BooleanBinding onlineIbdBinding = this.isIbd.and(this.isLoggedIn);
+      Intrinsics.checkNotNullExpressionValue(onlineIbdBinding, "isIbd.and(isLoggedIn)");
+      return onlineIbdBinding;
    }
 
    @NotNull
    public final BooleanExpression mayViewOrEdit() {
-      BooleanBinding var10000 = this.isOnlineIbd().and(this.mayUseGeneralProfile);
-      Intrinsics.checkNotNullExpressionValue(var10000, "isOnlineIbd().and(mayUseGeneralProfile)");
-      return var10000;
+      BooleanBinding mayViewOrEditBinding = this.isOnlineIbd().and(this.mayUseGeneralProfile);
+      Intrinsics.checkNotNullExpressionValue(mayViewOrEditBinding, "isOnlineIbd().and(mayUseGeneralProfile)");
+      return mayViewOrEditBinding;
    }
 
    @Nullable
@@ -270,17 +270,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -296,9 +296,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$1 var3 = new LoginStateModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$1 continuation = new LoginStateModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -389,17 +389,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Context context = (Context)this.L$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$2.$1(this.this$0, context, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$2.$1(this.this$0, context, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -415,9 +415,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$2 var3 = new LoginStateModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$2 continuation = new LoginStateModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -508,17 +508,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -534,9 +534,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$3 var3 = new LoginStateModel.startSubscriptions$3(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$3 continuation = new LoginStateModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -627,17 +627,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                UserProfileData it = (UserProfileData)this.L$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -653,9 +653,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$4 var3 = new LoginStateModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$4 continuation = new LoginStateModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -746,17 +746,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                String it = (String)this.L$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -772,9 +772,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$5 var3 = new LoginStateModel.startSubscriptions$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$5 continuation = new LoginStateModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -865,17 +865,17 @@ public final class LoginStateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = LoginStateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new LoginStateModel.startSubscriptions$6.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = LoginStateModel.access$getJavaFx(this.this$0);
+               Function2 block = new LoginStateModel.startSubscriptions$6.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -891,9 +891,9 @@ public final class LoginStateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LoginStateModel.startSubscriptions$6 var3 = new LoginStateModel.startSubscriptions$6(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         LoginStateModel.startSubscriptions$6 continuation = new LoginStateModel.startSubscriptions$6(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

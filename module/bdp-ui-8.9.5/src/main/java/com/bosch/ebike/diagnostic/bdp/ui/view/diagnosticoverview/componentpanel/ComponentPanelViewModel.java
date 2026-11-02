@@ -245,6 +245,6 @@ public class ComponentPanelViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      ComponentPanelViewModel get(DiagnosticOverviewComponent var1);
+      ComponentPanelViewModel get(DiagnosticOverviewComponent diagnosable);
    }
 }

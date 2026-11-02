@@ -48,17 +48,17 @@ public final class SemverUtils {
    public static final Semver tryParseVersionSafe(@NotNull String versionStr, @NotNull Semver fallback) {
       Intrinsics.checkNotNullParameter(versionStr, "versionStr");
       Intrinsics.checkNotNullParameter(fallback, "fallback");
-      Semver var10000 = tryParseVersion(versionStr, fallback);
-      Intrinsics.checkNotNull(var10000);
-      return var10000;
+      Semver result = tryParseVersion(versionStr, fallback);
+      Intrinsics.checkNotNull(result);
+      return result;
    }
 
-   public static Semver tryParseVersionSafe$default(String var0, Semver var1, int var2, Object var3) {
-      if ((var2 & 2) != 0) {
-         var1 = new Semver("0.0.0");
+   public static Semver tryParseVersionSafe$default(String versionStr, Semver fallback, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         fallback = new Semver("0.0.0");
       }
 
-      return tryParseVersionSafe(var0, var1);
+      return tryParseVersionSafe(versionStr, fallback);
    }
 
    @JvmStatic

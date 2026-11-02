@@ -234,7 +234,7 @@ public final class BrcLcdTestController {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          FlowCollector $this$flow;
          switch (this.label) {
             case 0:
@@ -244,11 +244,11 @@ public final class BrcLcdTestController {
             case 1:
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
-               Continuation var10001 = this;
+               Continuation continuation = this;
                this.L$0 = $this$flow;
                this.label = 2;
-               if (DelayKt.delay(5000L, var10001) == var3) {
-                  return var3;
+               if (DelayKt.delay(5000L, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 2:
@@ -259,30 +259,30 @@ public final class BrcLcdTestController {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Continuation var5;
+         Continuation delayContinuation;
          do {
-            Unit var4 = Unit.INSTANCE;
-            Continuation var10002 = this;
+            Unit unitValue = Unit.INSTANCE;
+            Continuation emitContinuation = this;
             this.L$0 = $this$flow;
             this.label = 1;
-            if ($this$flow.emit(var4, var10002) == var3) {
-               return var3;
+            if ($this$flow.emit(unitValue, emitContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            var5 = this;
+            delayContinuation = this;
             this.L$0 = $this$flow;
             this.label = 2;
-         } while (DelayKt.delay(5000L, var5) != var3);
+         } while (DelayKt.delay(5000L, delayContinuation) != coroutineSuspended);
 
-         return var3;
+         return coroutineSuspended;
       }
 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcLcdTestController.timerFlow$1 var3 = new BrcLcdTestController.timerFlow$1($completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BrcLcdTestController.timerFlow$1 continuation = new BrcLcdTestController.timerFlow$1($completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

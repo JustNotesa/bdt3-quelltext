@@ -43,6 +43,6 @@ public class LogEntryUploadErrorPopup extends BdJavaViewPopup<BdSimplePopupView,
    }
 
    public interface Provider {
-      LogEntryUploadErrorPopup get(int var1, Runnable var2);
+      LogEntryUploadErrorPopup get(int unexportedCloudEntries, Runnable proceedAction);
    }
 }

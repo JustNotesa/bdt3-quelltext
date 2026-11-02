@@ -25,10 +25,10 @@ import org.jetbrains.annotations.NotNull;
 public final class CommonFileSystem {
    @NotNull
    public final Path getTemp() {
-      String var10000 = System.getenv("temp");
-      Intrinsics.checkNotNullExpressionValue(var10000, "getenv(\"temp\")");
-      Path var1 = Paths.get(var10000);
-      Intrinsics.checkNotNullExpressionValue(var1, "get(path)");
-      return var1;
+      String tempValue = System.getenv("temp");
+      Intrinsics.checkNotNullExpressionValue(tempValue, "getenv(\"temp\")");
+      Path tempPath = Paths.get(tempValue);
+      Intrinsics.checkNotNullExpressionValue(tempPath, "get(path)");
+      return tempPath;
    }
 }

@@ -103,27 +103,27 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
 
    @NotNull
    public final List<IbdUpdateComponentId> getUpdatableComponents() {
-      List var10000;
+      List updatableComponents;
       if (this.getDisplay().isUpdatable()) {
-         IbdUpdateComponentIdBes2[] var1 = new IbdUpdateComponentIdBes2[]{
+         IbdUpdateComponentIdBes2[] componentIdsWithDisplay = new IbdUpdateComponentIdBes2[]{
             new IbdUpdateComponentIdBes2(Display.INSTANCE),
             new IbdUpdateComponentIdBes2(BatteryOne.INSTANCE),
             new IbdUpdateComponentIdBes2(BatteryTwo.INSTANCE),
             new IbdUpdateComponentIdBes2(Motor.INSTANCE),
             new IbdUpdateComponentIdBes2(ABS.INSTANCE)
          };
-         var10000 = CollectionsKt.listOf(var1);
+         updatableComponents = CollectionsKt.listOf(componentIdsWithDisplay);
       } else {
-         IbdUpdateComponentIdBes2[] var2 = new IbdUpdateComponentIdBes2[]{
+         IbdUpdateComponentIdBes2[] componentIdsWithoutDisplay = new IbdUpdateComponentIdBes2[]{
             new IbdUpdateComponentIdBes2(BatteryOne.INSTANCE),
             new IbdUpdateComponentIdBes2(BatteryTwo.INSTANCE),
             new IbdUpdateComponentIdBes2(Motor.INSTANCE),
             new IbdUpdateComponentIdBes2(ABS.INSTANCE)
          };
-         var10000 = CollectionsKt.listOf(var2);
+         updatableComponents = CollectionsKt.listOf(componentIdsWithoutDisplay);
       }
 
-      return var10000;
+      return updatableComponents;
    }
 
    @NotNull
@@ -134,8 +134,8 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2Component it = (Bes2Component)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes2(it));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes2(it));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -156,15 +156,15 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
    public final BikeUpdateComponentInfo getComponentInfosNow(@NotNull IbdUpdateComponentIdBes2 component) {
       Intrinsics.checkNotNullParameter(component, "component");
       Bes2ComponentInformationService informationService = this.getInformationService(component.getBase());
-      BikeUpdateComponentInfoBes2 var10000;
-      EConnectedState var10002 = (EConnectedState)informationService.getConnectedState().getValue();
-      TYPE_VARIANT var10003 = (TYPE_VARIANT)informationService.getTypeVariant().getValue();
-      if (var10003 == null) {
-         var10003 = this.getFallbackTypeVariant(component.getBase());
+      BikeUpdateComponentInfoBes2 componentInfo;
+      EConnectedState connectedState = (EConnectedState)informationService.getConnectedState().getValue();
+      TYPE_VARIANT typeVariant = (TYPE_VARIANT)informationService.getTypeVariant().getValue();
+      if (typeVariant == null) {
+         typeVariant = this.getFallbackTypeVariant(component.getBase());
       }
 
-      var10000 = new BikeUpdateComponentInfoBes2(var10002, var10003);
-      return var10000;
+      componentInfo = new BikeUpdateComponentInfoBes2(connectedState, typeVariant);
+      return componentInfo;
    }
 
    @NotNull
@@ -175,8 +175,8 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2Component it = (Bes2Component)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes2(it));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes2(it));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -185,9 +185,9 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
    @NotNull
    public final TYPE getFallbackType(@NotNull IbdUpdateComponentIdBes2 component) {
       Intrinsics.checkNotNullParameter(component, "component");
-      TYPE var10000 = this.getFallbackTypeVariant(component.getBase()).getType();
-      Intrinsics.checkNotNullExpressionValue(var10000, "getFallbackTypeVariant(component.base).type");
-      return var10000;
+      TYPE fallbackType = this.getFallbackTypeVariant(component.getBase()).getType();
+      Intrinsics.checkNotNullExpressionValue(fallbackType, "getFallbackTypeVariant(component.base).type");
+      return fallbackType;
    }
 
    public static final TYPE_VARIANT access$getFallbackTypeVariant(BikeUpdateBikeInformationServiceBes2 $this, Bes2Component comp) {
@@ -241,14 +241,14 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
                ResultKt.throwOnFailure($result);
                EConnectedState connectedState = (EConnectedState)this.L$0;
                TYPE_VARIANT typeVariant = (TYPE_VARIANT)this.L$1;
-               BikeUpdateComponentInfoBes2 var10000;
-               TYPE_VARIANT var10003 = typeVariant;
+               BikeUpdateComponentInfoBes2 componentInfo;
+               TYPE_VARIANT typeVariantOrFallback = typeVariant;
                if (typeVariant == null) {
-                  var10003 = BikeUpdateBikeInformationServiceBes2.access$getFallbackTypeVariant(this.this$0, this.$component.getBase());
+                  typeVariantOrFallback = BikeUpdateBikeInformationServiceBes2.access$getFallbackTypeVariant(this.this$0, this.$component.getBase());
                }
 
-               var10000 = new BikeUpdateComponentInfoBes2(connectedState, var10003);
-               return var10000;
+               componentInfo = new BikeUpdateComponentInfoBes2(connectedState, typeVariantOrFallback);
+               return componentInfo;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -256,12 +256,12 @@ public final class BikeUpdateBikeInformationServiceBes2 extends Bes2CombiningBik
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable TYPE_VARIANT p2, @Nullable Continuation<? super BikeUpdateComponentInfoBes2> p3) {
-         BikeUpdateBikeInformationServiceBes2.getComponentInfos$1 var4 = new BikeUpdateBikeInformationServiceBes2.getComponentInfos$1(
+         BikeUpdateBikeInformationServiceBes2.getComponentInfos$1 lambda = new BikeUpdateBikeInformationServiceBes2.getComponentInfos$1(
             this.this$0, this.$component, p3
          );
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 }

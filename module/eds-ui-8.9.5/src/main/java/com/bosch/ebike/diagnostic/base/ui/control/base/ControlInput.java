@@ -8,7 +8,7 @@ import javafx.beans.property.StringProperty;
 public interface ControlInput {
    StringProperty placeholderTextProperty();
 
-   void setPlaceholderText(String var1);
+   void setPlaceholderText(String placeholderText);
 
    String getPlaceholderText();
 
@@ -28,7 +28,7 @@ public interface ControlInput {
 
    StringProperty specificationTextProperty();
 
-   void setSpecificationText(String var1);
+   void setSpecificationText(String specificationText);
 
    String getSpecificationText();
 

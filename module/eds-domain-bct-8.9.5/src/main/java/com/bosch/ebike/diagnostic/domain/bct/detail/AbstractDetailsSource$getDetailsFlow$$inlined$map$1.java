@@ -33,17 +33,17 @@ public final class AbstractDetailsSource$getDetailsFlow$$inlined$map$1 implement
    final Flow $this_unsafeTransform$inlined;
    final Function1 callee$inlined;
 
-   public AbstractDetailsSource$getDetailsFlow$$inlined$map$1(Flow var1, Function1 var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.callee$inlined = var2;
+   public AbstractDetailsSource$getDetailsFlow$$inlined$map$1(Flow source, Function1 transform) {
+      this.$this_unsafeTransform$inlined = source;
+      this.callee$inlined = transform;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new AbstractDetailsSource$getDetailsFlow$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.callee$inlined), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

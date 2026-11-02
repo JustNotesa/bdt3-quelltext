@@ -65,14 +65,14 @@ public enum Bes3BikeLightConfigurationEnum {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[Bes3BikeLightConfigurationEnum.values().length];
-         var0[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
-         var0[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
-         var0[Bes3BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
-         var0[Bes3BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
-         var0[Bes3BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
-         var0[Bes3BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[Bes3BikeLightConfigurationEnum.values().length];
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
+         enumSwitchMapping[Bes3BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -121,14 +121,14 @@ public enum Bes3BikeLightConfigurationEnum {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
-            var0[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
-            $EnumSwitchMapping$0 = var0;
+            int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.values().length];
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF.ordinal()] = 1;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ALWAYS_ON.ordinal()] = 2;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_ON_AFTER_STARTUP.ordinal()] = 3;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.LIGHT_OFF_AFTER_STARTUP.ordinal()] = 4;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 5;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeLightConfigurationEnumType.BikeLightConfigurationEnum.UNRECOGNIZED.ordinal()] = 6;
+            $EnumSwitchMapping$0 = enumSwitchMapping;
          }
       }
    }

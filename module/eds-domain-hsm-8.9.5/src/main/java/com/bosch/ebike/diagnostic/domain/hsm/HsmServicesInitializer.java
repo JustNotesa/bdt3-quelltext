@@ -31,7 +31,7 @@ public final class HsmServicesInitializer extends ServicesInitializer {
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(HsmService hsmService, HsmParticipant hsmParticipant) {
-      Initializable[] var3 = new Initializable[]{hsmService, hsmParticipant};
-      return (T)(CollectionsKt.listOf(var3));
+      Initializable[] initializables = new Initializable[]{hsmService, hsmParticipant};
+      return (T)(CollectionsKt.listOf(initializables));
    }
 }

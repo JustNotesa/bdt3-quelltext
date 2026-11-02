@@ -104,16 +104,16 @@ public final class Cff2Container extends AbstractCffContainer {
    @NotNull
    @Override
    public List<CffFirmwareInfo> getAllFirmwareData() {
-      List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
-      Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
-      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFirmwareData$$inlined$filterIsInstance$1.INSTANCE);
+      List ebikeDataOrReplyOrRequest = this.repr.getEbikeDataOrReplyOrRequest();
+      Intrinsics.checkNotNullExpressionValue(ebikeDataOrReplyOrRequest, "repr.ebikeDataOrReplyOrRequest");
+      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ebikeDataOrReplyOrRequest);
+      Sequence replySequence = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFirmwareData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
-         var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+         replySequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
       return SequencesKt.toList(
          SequencesKt.map(
-            SequencesKt.filter(SequencesKt.flatMapIterable(var3, Cff2Container.getAllFirmwareData$1.INSTANCE), Cff2Container.getAllFirmwareData$2.INSTANCE),
+            SequencesKt.filter(SequencesKt.flatMapIterable(replySequence, Cff2Container.getAllFirmwareData$1.INSTANCE), Cff2Container.getAllFirmwareData$2.INSTANCE),
             new Cff2Container.getAllFirmwareData$3(this)
          )
       );
@@ -122,17 +122,17 @@ public final class Cff2Container extends AbstractCffContainer {
    @NotNull
    @Override
    public List<CffFirmwareInfo> getAllFlashDriverData() {
-      List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
-      Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
-      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFlashDriverData$$inlined$filterIsInstance$1.INSTANCE);
+      List ebikeDataOrReplyOrRequest = this.repr.getEbikeDataOrReplyOrRequest();
+      Intrinsics.checkNotNullExpressionValue(ebikeDataOrReplyOrRequest, "repr.ebikeDataOrReplyOrRequest");
+      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ebikeDataOrReplyOrRequest);
+      Sequence replySequence = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllFlashDriverData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
-         var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+         replySequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
       return SequencesKt.toList(
          SequencesKt.map(
             SequencesKt.filter(
-               SequencesKt.flatMapIterable(var3, Cff2Container.getAllFlashDriverData$1.INSTANCE), Cff2Container.getAllFlashDriverData$2.INSTANCE
+               SequencesKt.flatMapIterable(replySequence, Cff2Container.getAllFlashDriverData$1.INSTANCE), Cff2Container.getAllFlashDriverData$2.INSTANCE
             ),
             new Cff2Container.getAllFlashDriverData$3(this)
          )
@@ -142,41 +142,41 @@ public final class Cff2Container extends AbstractCffContainer {
    @NotNull
    @Override
    public List<CffApplicationInfo> getAllApplicationData() {
-      List var10000 = this.repr.getEbikeDataOrReplyOrRequest();
-      Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
-      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-      Sequence var3 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllApplicationData$$inlined$filterIsInstance$1.INSTANCE);
+      List ebikeDataOrReplyOrRequest = this.repr.getEbikeDataOrReplyOrRequest();
+      Intrinsics.checkNotNullExpressionValue(ebikeDataOrReplyOrRequest, "repr.ebikeDataOrReplyOrRequest");
+      Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ebikeDataOrReplyOrRequest);
+      Sequence replySequence = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$getAllApplicationData$$inlined$filterIsInstance$1.INSTANCE);
       Intrinsics.checkNotNull(
-         var3, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+         replySequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
       return SequencesKt.toList(
-         SequencesKt.map(SequencesKt.flatMapIterable(var3, Cff2Container.getAllApplicationData$1.INSTANCE), new Cff2Container.getAllApplicationData$2(this))
+         SequencesKt.map(SequencesKt.flatMapIterable(replySequence, Cff2Container.getAllApplicationData$1.INSTANCE), new Cff2Container.getAllApplicationData$2(this))
       );
    }
 
    private final CffFirmwareInfo toBinaryInfo(ExecutableReplyType it) {
-      String var10000 = it.getData().getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "it.data.value");
-      Semver var10001 = this.toSemver(it.getSwMinRequiredVersion());
-      Semver var10002 = this.toSemver(it.getSwVersion());
-      Cff2Container.Companion var10003 = Companion;
-      String var10004 = it.getData().getCrc32();
-      Intrinsics.checkNotNullExpressionValue(var10004, "it.data.crc32");
-      int var123 = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(var10003, var10004, 4)).getInt());
-      Boolean var125 = it.getData().isFblEncryption();
-      Intrinsics.checkNotNullExpressionValue(var125, "it.data.isFblEncryption");
-      boolean var126 = var125;
-      CharSequence var10005 = it.getData().getFblBlockSizes();
-      Intrinsics.checkNotNullExpressionValue(var10005, "it.data.fblBlockSizes");
-      var10005 = var10005;
+      String dataValue = it.getData().getValue();
+      Intrinsics.checkNotNullExpressionValue(dataValue, "it.data.value");
+      Semver minRequiredVersion = this.toSemver(it.getSwMinRequiredVersion());
+      Semver swVersion = this.toSemver(it.getSwVersion());
+      Cff2Container.Companion companion = Companion;
+      String crc32 = it.getData().getCrc32();
+      Intrinsics.checkNotNullExpressionValue(crc32, "it.data.crc32");
+      int crc32Checksum = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(companion, crc32, 4)).getInt());
+      Boolean fblEncryption = it.getData().isFblEncryption();
+      Intrinsics.checkNotNullExpressionValue(fblEncryption, "it.data.isFblEncryption");
+      boolean isFblEncryption = fblEncryption;
+      CharSequence fblBlockSizes = it.getData().getFblBlockSizes();
+      Intrinsics.checkNotNullExpressionValue(fblBlockSizes, "it.data.fblBlockSizes");
+      fblBlockSizes = fblBlockSizes;
       String[] $this$filter$iv = new String[]{","};
-      Iterable var38 = KotlinBruecke.StringsKt_split$default(var10005, $this$filter$iv, false, 0, 6, null);
-      boolean var19 = var126;
-      int var18 = var123;
-      Semver var17 = var10002;
-      Semver var16 = var10001;
-      String var15 = var10000;
-      Iterable $this$filterTo$iv$iv = var38;
+      Iterable blockSizesParts = KotlinBruecke.StringsKt_split$default(fblBlockSizes, $this$filter$iv, false, 0, 6, null);
+      boolean encryptedValue = isFblEncryption;
+      int checksumValue = crc32Checksum;
+      Semver swVersionValue = swVersion;
+      Semver minRequiredVersionValue = minRequiredVersion;
+      String fileNameValue = dataValue;
+      Iterable $this$filterTo$iv$iv = blockSizesParts;
       var destination$iv$iv = new ArrayList();
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
@@ -186,136 +186,136 @@ public final class Cff2Container extends AbstractCffContainer {
          }
       }
 
-      List var20 = (List)destination$iv$iv;
-      Iterable var39 = var20;
-      var19 = var19;
-      var18 = var18;
-      var17 = var17;
-      var16 = var16;
-      var15 = var15;
-      $this$filterTo$iv$iv = var39;
-      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var39, 10));
+      List blockSizesValue = (List)destination$iv$iv;
+      Iterable nonEmptyBlockSizes = blockSizesValue;
+      encryptedValue = encryptedValue;
+      checksumValue = checksumValue;
+      swVersionValue = swVersionValue;
+      minRequiredVersionValue = minRequiredVersionValue;
+      fileNameValue = fileNameValue;
+      $this$filterTo$iv$iv = nonEmptyBlockSizes;
+      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(nonEmptyBlockSizes, 10));
 
       for (Object item$iv$iv : $this$filterTo$iv$iv) {
-         String var68 = (String)item$iv$iv;
-         var20 = destination$iv$iv;
-         var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Companion, var68, 4)).getInt());
+         String blockSizeHex = (String)item$iv$iv;
+         blockSizesValue = destination$iv$iv;
+         blockSizesValue.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Companion, blockSizeHex, 4)).getInt());
       }
 
-      int var124;
-      boolean var127;
-      List var129;
-      byte[] var134;
-      String var10006;
-      byte[] var10007;
+      int checksumFromBlock;
+      boolean encryptedFromBlock;
+      List blockSizesFromBlock;
+      byte[] fblSignature;
+      String keyId;
+      byte[] keyIv;
       label73: {
-         var20 = (List)destination$iv$iv;
-         var10000 = var15;
-         var10001 = var16;
-         var10002 = var17;
-         var124 = var18;
-         var127 = var19;
-         var129 = var20;
-         var10006 = it.getData().getKeyId();
-         Intrinsics.checkNotNullExpressionValue(var10006, "it.data.keyId");
-         var10007 = it.getData().getKeyIv();
-         Intrinsics.checkNotNullExpressionValue(var10007, "it.data.keyIv");
-         String var10008 = it.getData().getFblSignatureValue();
-         if (var10008 != null) {
-            CharSequence var132 = var10008;
-            String[] var46 = new String[]{","};
-            List var133 = KotlinBruecke.StringsKt_split$default(var132, var46, false, 0, 6, null);
-            if (var133 != null) {
-               Iterable var50 = var133;
-               byte[] var24 = var10007;
-               String var23 = var10006;
-               var20 = var20;
-               var19 = var19;
-               var18 = var18;
-               var17 = var17;
-               var16 = var16;
-               var15 = var15;
-               Iterable var59 = var50;
+         blockSizesValue = (List)destination$iv$iv;
+         dataValue = fileNameValue;
+         minRequiredVersion = minRequiredVersionValue;
+         swVersion = swVersionValue;
+         checksumFromBlock = checksumValue;
+         encryptedFromBlock = encryptedValue;
+         blockSizesFromBlock = blockSizesValue;
+         keyId = it.getData().getKeyId();
+         Intrinsics.checkNotNullExpressionValue(keyId, "it.data.keyId");
+         keyIv = it.getData().getKeyIv();
+         Intrinsics.checkNotNullExpressionValue(keyIv, "it.data.keyIv");
+         String fblSignatureValue = it.getData().getFblSignatureValue();
+         if (fblSignatureValue != null) {
+            CharSequence fblSignatureText = fblSignatureValue;
+            String[] signatureSeparators = new String[]{","};
+            List fblSignatureParts = KotlinBruecke.StringsKt_split$default(fblSignatureText, signatureSeparators, false, 0, 6, null);
+            if (fblSignatureParts != null) {
+               Iterable signaturePartsIterable = fblSignatureParts;
+               byte[] signatureKeyIv = keyIv;
+               String signatureKeyId = keyId;
+               blockSizesValue = blockSizesValue;
+               encryptedValue = encryptedValue;
+               checksumValue = checksumValue;
+               swVersionValue = swVersionValue;
+               minRequiredVersionValue = minRequiredVersionValue;
+               fileNameValue = fileNameValue;
+               Iterable signaturePartsToFilter = signaturePartsIterable;
                var destination$iv$ivx = new ArrayList();
 
-               for (Object element$iv$iv : var59) {
+               for (Object element$iv$iv : signaturePartsToFilter) {
                   String itx = (String)element$iv$iv;
                   if (itx.length() > 0) {
                      destination$iv$ivx.add(element$iv$iv);
                   }
                }
 
-               Collection var25 = (List)destination$iv$ivx;
-               Iterable var55 = var25;
-               var24 = var24;
-               var23 = var23;
-               var20 = var20;
-               var19 = var19;
-               var18 = var18;
-               var17 = var17;
-               var16 = var16;
-               var15 = var15;
-               Iterable var65 = var55;
-               var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var55, 10));
+               Collection signatureBytes = (List)destination$iv$ivx;
+               Iterable nonEmptySignatureParts = signatureBytes;
+               signatureKeyIv = signatureKeyIv;
+               signatureKeyId = signatureKeyId;
+               blockSizesValue = blockSizesValue;
+               encryptedValue = encryptedValue;
+               checksumValue = checksumValue;
+               swVersionValue = swVersionValue;
+               minRequiredVersionValue = minRequiredVersionValue;
+               fileNameValue = fileNameValue;
+               Iterable signaturePartsToDecode = nonEmptySignatureParts;
+               var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(nonEmptySignatureParts, 10));
 
-               for (Object item$iv$iv : var65) {
-                  String var80 = (String)item$iv$iv;
-                  var25 = destination$iv$ivxx;
-                  var25.add(Cff2Container.Companion.access$decodeHex(Companion, var80, 1)[0]);
+               for (Object item$iv$iv : signaturePartsToDecode) {
+                  String signatureHex = (String)item$iv$iv;
+                  signatureBytes = destination$iv$ivxx;
+                  signatureBytes.add(Cff2Container.Companion.access$decodeHex(Companion, signatureHex, 1)[0]);
                }
 
-               var25 = (List)destination$iv$ivxx;
-               var10000 = var15;
-               var10001 = var16;
-               var10002 = var17;
-               var124 = var18;
-               var127 = var19;
-               var129 = var20;
-               var10006 = var23;
-               var10007 = var24;
-               var134 = CollectionsKt.toByteArray(var25);
+               signatureBytes = (List)destination$iv$ivxx;
+               dataValue = fileNameValue;
+               minRequiredVersion = minRequiredVersionValue;
+               swVersion = swVersionValue;
+               checksumFromBlock = checksumValue;
+               encryptedFromBlock = encryptedValue;
+               blockSizesFromBlock = blockSizesValue;
+               keyId = signatureKeyId;
+               keyIv = signatureKeyIv;
+               fblSignature = CollectionsKt.toByteArray(signatureBytes);
                break label73;
             }
          }
 
-         var134 = null;
+         fblSignature = null;
       }
 
-      byte[] var26 = var134;
-      byte[] var27 = var10007;
-      String var28 = var10006;
-      CryptoInfo var130 = new CryptoInfo(var28, var27, var26);
-      List var131 = it.getComponentCompatibility();
-      Intrinsics.checkNotNullExpressionValue(var131, "it.componentCompatibility");
-      Iterable var40 = var131;
-      CryptoInfo var21 = var130;
-      var20 = var129;
-      var19 = var127;
-      var18 = var124;
-      var17 = var10002;
-      var16 = var10001;
-      var15 = var10000;
-      $this$filterTo$iv$iv = var40;
-      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var40, 10));
+      byte[] cryptoFblSignature = fblSignature;
+      byte[] cryptoKeyIv = keyIv;
+      String cryptoKeyId = keyId;
+      CryptoInfo cryptoInfo = new CryptoInfo(cryptoKeyId, cryptoKeyIv, cryptoFblSignature);
+      List componentCompatibility = it.getComponentCompatibility();
+      Intrinsics.checkNotNullExpressionValue(componentCompatibility, "it.componentCompatibility");
+      Iterable componentCompatibilitySource = componentCompatibility;
+      CryptoInfo cryptoInfoValue = cryptoInfo;
+      blockSizesValue = blockSizesFromBlock;
+      encryptedValue = encryptedFromBlock;
+      checksumValue = checksumFromBlock;
+      swVersionValue = swVersion;
+      minRequiredVersionValue = minRequiredVersion;
+      fileNameValue = dataValue;
+      $this$filterTo$iv$iv = componentCompatibilitySource;
+      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(componentCompatibilitySource, 10));
 
       for (Object item$iv$iv : $this$filterTo$iv$iv) {
-         ComponentCompatibilityType var71 = (ComponentCompatibilityType)item$iv$iv;
-         Collection var22 = destination$iv$iv;
-         String var121 = var71.getHwType();
-         Intrinsics.checkNotNullExpressionValue(var121, "c.hwType");
-         var22.add(this.toComponentType(var121));
+         ComponentCompatibilityType compatibility = (ComponentCompatibilityType)item$iv$iv;
+         Collection mappedComponentTypes = destination$iv$iv;
+         String hwType = compatibility.getHwType();
+         Intrinsics.checkNotNullExpressionValue(hwType, "c.hwType");
+         mappedComponentTypes.add(this.toComponentType(hwType));
       }
 
-      List var113 = (List)destination$iv$iv;
-      Iterable var41 = var113;
-      var21 = var21;
-      var20 = var20;
-      var19 = var19;
-      var18 = var18;
-      var17 = var17;
-      var16 = var16;
-      var15 = var15;
-      $this$filterTo$iv$iv = var41;
+      List componentTypes = (List)destination$iv$iv;
+      Iterable componentTypesSource = componentTypes;
+      cryptoInfoValue = cryptoInfoValue;
+      blockSizesValue = blockSizesValue;
+      encryptedValue = encryptedValue;
+      checksumValue = checksumValue;
+      swVersionValue = swVersionValue;
+      minRequiredVersionValue = minRequiredVersionValue;
+      fileNameValue = fileNameValue;
+      $this$filterTo$iv$iv = componentTypesSource;
       destination$iv$iv = new ArrayList();
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
@@ -325,17 +325,17 @@ public final class Cff2Container extends AbstractCffContainer {
          }
       }
 
-      var113 = (List)destination$iv$iv;
-      Object var29 = null;
-      List var30 = var113;
-      CryptoInfo var31 = var21;
-      List var32 = var20;
-      boolean var33 = var19;
-      int var34 = var18;
-      Semver var35 = var17;
-      Semver var36 = var16;
-      String var37 = var15;
-      return new CffFirmwareInfo(var37, var36, var35, var34, var33, var32, var31, var30, (DefaultConstructorMarker)var29);
+      componentTypes = (List)destination$iv$iv;
+      Object defaultConstructorMarker = null;
+      List compatibilities = componentTypes;
+      CryptoInfo firmwareCryptoInfo = cryptoInfoValue;
+      List blockSizes = blockSizesValue;
+      boolean isEncrypted = encryptedValue;
+      int checksum = checksumValue;
+      Semver softwareVersion = swVersionValue;
+      Semver minimumRequiredSoftwareVersion = minRequiredVersionValue;
+      String fileName = fileNameValue;
+      return new CffFirmwareInfo(fileName, minimumRequiredSoftwareVersion, softwareVersion, checksum, isEncrypted, blockSizes, firmwareCryptoInfo, compatibilities, (DefaultConstructorMarker)defaultConstructorMarker);
    }
 
    private final Semver toSemver(String value) {
@@ -397,18 +397,18 @@ public final class Cff2Container extends AbstractCffContainer {
       @NotNull
       public final List<AbsMetaInfo> getAbsIds(@NotNull Ebike repr) {
          Intrinsics.checkNotNullParameter(repr, "repr");
-         List var10000 = repr.getEbikeDataOrReplyOrRequest();
-         Intrinsics.checkNotNullExpressionValue(var10000, "repr.ebikeDataOrReplyOrRequest");
-         Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(var10000);
-         Sequence var4 = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$Companion$getAbsIds$$inlined$filterIsInstance$1.INSTANCE);
+         List ebikeDataOrReplyOrRequest = repr.getEbikeDataOrReplyOrRequest();
+         Intrinsics.checkNotNullExpressionValue(ebikeDataOrReplyOrRequest, "repr.ebikeDataOrReplyOrRequest");
+         Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ebikeDataOrReplyOrRequest);
+         Sequence replySequence = SequencesKt.filter($this$filterIsInstance$iv, Cff2Container$Companion$getAbsIds$$inlined$filterIsInstance$1.INSTANCE);
          Intrinsics.checkNotNull(
-            var4, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+            replySequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
          );
          return SequencesKt.toList(
             SequencesKt.mapNotNull(
                SequencesKt.map(
                   SequencesKt.filter(
-                     SequencesKt.flatMapIterable(var4, getAbsIds$1.INSTANCE), getAbsIds$2.INSTANCE
+                     SequencesKt.flatMapIterable(replySequence, getAbsIds$1.INSTANCE), getAbsIds$2.INSTANCE
                   ),
                   getAbsIds$3.INSTANCE
                ),
@@ -418,9 +418,9 @@ public final class Cff2Container extends AbstractCffContainer {
       }
 
       private final byte[] decodeBase64(String $this$decodeBase64) {
-         byte[] var10000 = Base64.getDecoder().decode($this$decodeBase64);
-         Intrinsics.checkNotNullExpressionValue(var10000, "getDecoder().decode(this)");
-         return var10000;
+         byte[] decodedBytes = Base64.getDecoder().decode($this$decodeBase64);
+         Intrinsics.checkNotNullExpressionValue(decodedBytes, "getDecoder().decode(this)");
+         return decodedBytes;
       }
 
       @SuppressWarnings("unchecked")
@@ -429,17 +429,17 @@ public final class Cff2Container extends AbstractCffContainer {
       }
 
       private final byte[] decodeHex(String $this$decodeHex, int len) {
-         String var10000 = $this$decodeHex.substring(2);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).substring(startIndex)");
-         byte[] var3;
+         String hexWithoutPrefix = $this$decodeHex.substring(2);
+         Intrinsics.checkNotNullExpressionValue(hexWithoutPrefix, "this as java.lang.String).substring(startIndex)");
+         byte[] decodedBytes;
          try {
-            var3 = Hex.decodeHex(StringsKt.padStart(var10000, 2 * len, '0'));
+            decodedBytes = Hex.decodeHex(StringsKt.padStart(hexWithoutPrefix, 2 * len, '0'));
          } catch (org.apache.commons.codec.DecoderException $e) {
             // Kotlin: geprüfte Ausnahme unverändert weiterwerfen
             throw Cff2Container.Companion.<RuntimeException>sneakyThrow($e);
          }
-         Intrinsics.checkNotNullExpressionValue(var3, "decodeHex(substring(2).padStart(2 * len, '0'))");
-         return var3;
+         Intrinsics.checkNotNullExpressionValue(decodedBytes, "decodeHex(substring(2).padStart(2 * len, '0'))");
+         return decodedBytes;
       }
 
       public static final byte[] access$decodeHex(Cff2Container.Companion $this, String $receiver, int len) {
@@ -480,9 +480,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
          public final List<ParameterReplyType> invoke(@NotNull ReplyType it) {
             Intrinsics.checkNotNullParameter(it, "it");
-            List var10000 = it.getParameterReply();
-            Intrinsics.checkNotNullExpressionValue(var10000, "it.parameterReply");
-            return var10000;
+            List parameterReplies = it.getParameterReply();
+            Intrinsics.checkNotNullExpressionValue(parameterReplies, "it.parameterReply");
+            return parameterReplies;
          }
       }
 
@@ -569,36 +569,36 @@ public final class Cff2Container extends AbstractCffContainer {
          }
 
          @Nullable
-         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> var1) {
-            Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-            String parId = (String)var1.component1();
-            DataType it = (DataType)var1.component2();
+         public final AbsMetaInfo invoke(@NotNull Pair<? extends String, ? extends DataType> parIdAndData) {
+            Intrinsics.checkNotNullParameter(parIdAndData, "<name for destructuring parameter 0>");
+            String parId = (String)parIdAndData.component1();
+            DataType it = (DataType)parIdAndData.component2();
 
-            AbsMetaInfo var4;
+            AbsMetaInfo absMetaInfo;
             try {
-               String var10002 = it.getValue();
-               Intrinsics.checkNotNullExpressionValue(var10002, "it.value");
+               String value = it.getValue();
+               Intrinsics.checkNotNullExpressionValue(value, "it.value");
                Intrinsics.checkNotNullExpressionValue(parId, "parId");
-               byte[] var10004 = it.getKeyIv();
-               Intrinsics.checkNotNullExpressionValue(var10004, "it.keyIv");
-               Cff2Container.Companion var10005 = Cff2Container.Companion;
-               String var10006 = it.getCrc32();
-               Intrinsics.checkNotNullExpressionValue(var10006, "it.crc32");
-               int var7 = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(var10005, var10006, 4)).getInt());
-               Cff2Container.Companion var8 = Cff2Container.Companion;
-               String var10007 = it.getSignatureSalt();
-               Intrinsics.checkNotNullExpressionValue(var10007, "it.signatureSalt");
-               byte[] var9 = Cff2Container.Companion.access$decodeBase64(var8, var10007);
-               Cff2Container.Companion var10 = Cff2Container.Companion;
-               String var10008 = it.getSignatureValue();
-               Intrinsics.checkNotNullExpressionValue(var10008, "it.signatureValue");
-               var4 = new AbsMetaInfo(var10002, parId, var10004, var7, var9, Cff2Container.Companion.access$decodeBase64(var10, var10008), null);
+               byte[] keyIv = it.getKeyIv();
+               Intrinsics.checkNotNullExpressionValue(keyIv, "it.keyIv");
+               Cff2Container.Companion companion = Cff2Container.Companion;
+               String crc32 = it.getCrc32();
+               Intrinsics.checkNotNullExpressionValue(crc32, "it.crc32");
+               int checksum = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(companion, crc32, 4)).getInt());
+               Cff2Container.Companion saltCompanion = Cff2Container.Companion;
+               String signatureSalt = it.getSignatureSalt();
+               Intrinsics.checkNotNullExpressionValue(signatureSalt, "it.signatureSalt");
+               byte[] signatureSaltBytes = Cff2Container.Companion.access$decodeBase64(saltCompanion, signatureSalt);
+               Cff2Container.Companion signatureCompanion = Cff2Container.Companion;
+               String signatureValue = it.getSignatureValue();
+               Intrinsics.checkNotNullExpressionValue(signatureValue, "it.signatureValue");
+               absMetaInfo = new AbsMetaInfo(value, parId, keyIv, checksum, signatureSaltBytes, Cff2Container.Companion.access$decodeBase64(signatureCompanion, signatureValue), null);
             } catch (Exception e) {
                Cff2Container.access$getLOGGER$cp().warn("Error parsing {}, ignoring", it, e);
-               var4 = (AbsMetaInfo)null;
+               absMetaInfo = (AbsMetaInfo)null;
             }
 
-            return var4;
+            return absMetaInfo;
          }
       }
    }
@@ -629,9 +629,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
       public final List<DuParameterReplyType> invoke(@NotNull ReplyType it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         List var10000 = it.getDuParameterReply();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.duParameterReply");
-         return var10000;
+         List duParameterReplies = it.getDuParameterReply();
+         Intrinsics.checkNotNullExpressionValue(duParameterReplies, "it.duParameterReply");
+         return duParameterReplies;
       }
    }
 
@@ -659,28 +659,28 @@ public final class Cff2Container extends AbstractCffContainer {
 
       @NotNull
       public final CffApplicationInfo invoke(DuParameterReplyType it) {
-         String var10000 = it.getData().getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.data.value");
-         Semver var10001 = Cff2Container.access$toSemver(this.this$0, it.getParMinRequiredVersion());
-         Semver var10002 = Cff2Container.access$toSemver(this.this$0, it.getParVersion());
-         Cff2Container.Companion var10003 = Cff2Container.Companion;
-         String var10004 = it.getData().getCrc32();
-         Intrinsics.checkNotNullExpressionValue(var10004, "it.data.crc32");
-         int var90 = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(var10003, var10004, 4)).getInt());
-         Boolean var92 = it.getData().isFblEncryption();
-         Intrinsics.checkNotNullExpressionValue(var92, "it.data.isFblEncryption");
-         boolean var93 = var92;
-         CharSequence var10005 = it.getData().getFblBlockSizes();
-         Intrinsics.checkNotNullExpressionValue(var10005, "it.data.fblBlockSizes");
-         var10005 = var10005;
+         String dataValue = it.getData().getValue();
+         Intrinsics.checkNotNullExpressionValue(dataValue, "it.data.value");
+         Semver minRequiredVersion = Cff2Container.access$toSemver(this.this$0, it.getParMinRequiredVersion());
+         Semver swVersion = Cff2Container.access$toSemver(this.this$0, it.getParVersion());
+         Cff2Container.Companion companion = Cff2Container.Companion;
+         String crc32 = it.getData().getCrc32();
+         Intrinsics.checkNotNullExpressionValue(crc32, "it.data.crc32");
+         int crc32Checksum = KotlinBruecke.UInt_constructor$impl(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(companion, crc32, 4)).getInt());
+         Boolean fblEncryption = it.getData().isFblEncryption();
+         Intrinsics.checkNotNullExpressionValue(fblEncryption, "it.data.isFblEncryption");
+         boolean isFblEncryption = fblEncryption;
+         CharSequence fblBlockSizes = it.getData().getFblBlockSizes();
+         Intrinsics.checkNotNullExpressionValue(fblBlockSizes, "it.data.fblBlockSizes");
+         fblBlockSizes = fblBlockSizes;
          String[] $this$map$iv = new String[]{","};
-         Iterable var37 = KotlinBruecke.StringsKt_split$default(var10005, $this$map$iv, false, 0, 6, null);
-         boolean var19 = var93;
-         int var18 = var90;
-         Semver var17 = var10002;
-         Semver var16 = var10001;
-         String var15 = var10000;
-         Iterable $this$mapTo$iv$iv = var37;
+         Iterable blockSizesParts = KotlinBruecke.StringsKt_split$default(fblBlockSizes, $this$map$iv, false, 0, 6, null);
+         boolean encryptedValue = isFblEncryption;
+         int checksumValue = crc32Checksum;
+         Semver swVersionValue = swVersion;
+         Semver minRequiredVersionValue = minRequiredVersion;
+         String fileNameValue = dataValue;
+         Iterable $this$mapTo$iv$iv = blockSizesParts;
          var destination$iv$iv = new ArrayList();
 
          for (Object element$iv$iv : $this$mapTo$iv$iv) {
@@ -690,121 +690,121 @@ public final class Cff2Container extends AbstractCffContainer {
             }
          }
 
-         List var20 = (List)destination$iv$iv;
-         Iterable var38 = var20;
-         var19 = var19;
-         var18 = var18;
-         var17 = var17;
-         var16 = var16;
-         var15 = var15;
-         $this$mapTo$iv$iv = var38;
-         destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var38, 10));
+         List blockSizesValue = (List)destination$iv$iv;
+         Iterable nonEmptyBlockSizes = blockSizesValue;
+         encryptedValue = encryptedValue;
+         checksumValue = checksumValue;
+         swVersionValue = swVersionValue;
+         minRequiredVersionValue = minRequiredVersionValue;
+         fileNameValue = fileNameValue;
+         $this$mapTo$iv$iv = nonEmptyBlockSizes;
+         destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(nonEmptyBlockSizes, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            String var55 = (String)item$iv$iv;
-            var20 = destination$iv$iv;
-            var20.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, var55, 4)).getInt());
+            String blockSizeHex = (String)item$iv$iv;
+            blockSizesValue = destination$iv$iv;
+            blockSizesValue.add(ByteBuffer.wrap(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, blockSizeHex, 4)).getInt());
          }
 
-         int var91;
-         boolean var94;
-         List var96;
-         byte[] var100;
-         String var10006;
-         byte[] var10007;
+         int checksumFromBlock;
+         boolean encryptedFromBlock;
+         List blockSizesFromBlock;
+         byte[] fblSignature;
+         String keyId;
+         byte[] keyIv;
          label50: {
-            var20 = (List)destination$iv$iv;
-            var10000 = var15;
-            var10001 = var16;
-            var10002 = var17;
-            var91 = var18;
-            var94 = var19;
-            var96 = var20;
-            var10006 = it.getData().getKeyId();
-            Intrinsics.checkNotNullExpressionValue(var10006, "it.data.keyId");
-            var10007 = it.getData().getKeyIv();
-            Intrinsics.checkNotNullExpressionValue(var10007, "it.data.keyIv");
-            String var39 = it.getData().getFblSignatureValue();
-            if (var39 != null) {
-               CharSequence var10008 = var39;
-               String[] var43 = new String[]{","};
-               List var41 = KotlinBruecke.StringsKt_split$default(var10008, var43, false, 0, 6, null);
-               if (var41 != null) {
-                  Iterable var45 = var41;
-                  byte[] var22 = var10007;
-                  String var21 = var10006;
-                  var20 = var20;
-                  var19 = var19;
-                  var18 = var18;
-                  var17 = var17;
-                  var16 = var16;
-                  var15 = var15;
-                  Iterable var50 = var45;
+            blockSizesValue = (List)destination$iv$iv;
+            dataValue = fileNameValue;
+            minRequiredVersion = minRequiredVersionValue;
+            swVersion = swVersionValue;
+            checksumFromBlock = checksumValue;
+            encryptedFromBlock = encryptedValue;
+            blockSizesFromBlock = blockSizesValue;
+            keyId = it.getData().getKeyId();
+            Intrinsics.checkNotNullExpressionValue(keyId, "it.data.keyId");
+            keyIv = it.getData().getKeyIv();
+            Intrinsics.checkNotNullExpressionValue(keyIv, "it.data.keyIv");
+            String fblSignatureValue = it.getData().getFblSignatureValue();
+            if (fblSignatureValue != null) {
+               CharSequence fblSignatureText = fblSignatureValue;
+               String[] signatureSeparators = new String[]{","};
+               List fblSignatureParts = KotlinBruecke.StringsKt_split$default(fblSignatureText, signatureSeparators, false, 0, 6, null);
+               if (fblSignatureParts != null) {
+                  Iterable signaturePartsIterable = fblSignatureParts;
+                  byte[] signatureKeyIv = keyIv;
+                  String signatureKeyId = keyId;
+                  blockSizesValue = blockSizesValue;
+                  encryptedValue = encryptedValue;
+                  checksumValue = checksumValue;
+                  swVersionValue = swVersionValue;
+                  minRequiredVersionValue = minRequiredVersionValue;
+                  fileNameValue = fileNameValue;
+                  Iterable signaturePartsToFilter = signaturePartsIterable;
                   var destination$iv$ivx = new ArrayList();
 
-                  for (Object element$iv$iv : var50) {
+                  for (Object element$iv$iv : signaturePartsToFilter) {
                      String itx = (String)element$iv$iv;
                      if (itx.length() > 0) {
                         destination$iv$ivx.add(element$iv$iv);
                      }
                   }
 
-                  Collection var23 = (List)destination$iv$ivx;
-                  Iterable var48 = var23;
-                  var22 = var22;
-                  var21 = var21;
-                  var20 = var20;
-                  var19 = var19;
-                  var18 = var18;
-                  var17 = var17;
-                  var16 = var16;
-                  var15 = var15;
-                  Iterable var54 = var48;
-                  var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var48, 10));
+                  Collection signatureBytes = (List)destination$iv$ivx;
+                  Iterable nonEmptySignatureParts = signatureBytes;
+                  signatureKeyIv = signatureKeyIv;
+                  signatureKeyId = signatureKeyId;
+                  blockSizesValue = blockSizesValue;
+                  encryptedValue = encryptedValue;
+                  checksumValue = checksumValue;
+                  swVersionValue = swVersionValue;
+                  minRequiredVersionValue = minRequiredVersionValue;
+                  fileNameValue = fileNameValue;
+                  Iterable signaturePartsToDecode = nonEmptySignatureParts;
+                  var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(nonEmptySignatureParts, 10));
 
-                  for (Object item$iv$iv : var54) {
-                     String var63 = (String)item$iv$iv;
-                     var23 = destination$iv$ivxx;
-                     var23.add(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, var63, 1)[0]);
+                  for (Object item$iv$iv : signaturePartsToDecode) {
+                     String signatureHex = (String)item$iv$iv;
+                     signatureBytes = destination$iv$ivxx;
+                     signatureBytes.add(Cff2Container.Companion.access$decodeHex(Cff2Container.Companion, signatureHex, 1)[0]);
                   }
 
-                  var23 = (List)destination$iv$ivxx;
-                  var10000 = var15;
-                  var10001 = var16;
-                  var10002 = var17;
-                  var91 = var18;
-                  var94 = var19;
-                  var96 = var20;
-                  var10006 = var21;
-                  var10007 = var22;
-                  var100 = CollectionsKt.toByteArray(var23);
+                  signatureBytes = (List)destination$iv$ivxx;
+                  dataValue = fileNameValue;
+                  minRequiredVersion = minRequiredVersionValue;
+                  swVersion = swVersionValue;
+                  checksumFromBlock = checksumValue;
+                  encryptedFromBlock = encryptedValue;
+                  blockSizesFromBlock = blockSizesValue;
+                  keyId = signatureKeyId;
+                  keyIv = signatureKeyIv;
+                  fblSignature = CollectionsKt.toByteArray(signatureBytes);
                   break label50;
                }
             }
 
-            var100 = null;
+            fblSignature = null;
          }
 
-         byte[] var24 = var100;
-         byte[] var25 = var10007;
-         String var26 = var10006;
-         CryptoInfo var97 = new CryptoInfo(var26, var25, var24);
-         String var98 = it.getParProductLine();
-         Intrinsics.checkNotNullExpressionValue(var98, "it.parProductLine");
-         Bes2DuProductLine var99 = Bes2DuProductLine.valueOf(var98);
-         String var101 = it.getParId();
-         Intrinsics.checkNotNullExpressionValue(var101, "it.parId");
-         Object var27 = null;
-         String var28 = var101;
-         Bes2DuProductLine var29 = var99;
-         CryptoInfo var30 = var97;
-         List var31 = var96;
-         boolean var32 = var94;
-         int var33 = var91;
-         Semver var34 = var10002;
-         Semver var35 = var10001;
-         String var36 = var10000;
-         return new CffApplicationInfo(var36, var35, var34, var33, var32, var31, var30, var29, var28, (DefaultConstructorMarker)var27);
+         byte[] cryptoFblSignature = fblSignature;
+         byte[] cryptoKeyIv = keyIv;
+         String cryptoKeyId = keyId;
+         CryptoInfo cryptoInfo = new CryptoInfo(cryptoKeyId, cryptoKeyIv, cryptoFblSignature);
+         String productLineName = it.getParProductLine();
+         Intrinsics.checkNotNullExpressionValue(productLineName, "it.parProductLine");
+         Bes2DuProductLine duProductLine = Bes2DuProductLine.valueOf(productLineName);
+         String parId = it.getParId();
+         Intrinsics.checkNotNullExpressionValue(parId, "it.parId");
+         Object defaultConstructorMarker = null;
+         String parameterId = parId;
+         Bes2DuProductLine productLine = duProductLine;
+         CryptoInfo firmwareCryptoInfo = cryptoInfo;
+         List blockSizes = blockSizesFromBlock;
+         boolean isEncrypted = encryptedFromBlock;
+         int checksum = checksumFromBlock;
+         Semver softwareVersion = swVersion;
+         Semver minimumRequiredSoftwareVersion = minRequiredVersion;
+         String fileName = dataValue;
+         return new CffApplicationInfo(fileName, minimumRequiredSoftwareVersion, softwareVersion, checksum, isEncrypted, blockSizes, firmwareCryptoInfo, productLine, parameterId, (DefaultConstructorMarker)defaultConstructorMarker);
       }
    }
 
@@ -834,9 +834,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
       public final List<ExecutableReplyType> invoke(@NotNull ReplyType it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         List var10000 = it.getExecutableReply();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.executableReply");
-         return var10000;
+         List executableReplies = it.getExecutableReply();
+         Intrinsics.checkNotNullExpressionValue(executableReplies, "it.executableReply");
+         return executableReplies;
       }
    }
 
@@ -892,9 +892,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
       @NotNull
       public final CffFirmwareInfo invoke(ExecutableReplyType it) {
-         Cff2Container var10000 = this.this$0;
+         Cff2Container container = this.this$0;
          Intrinsics.checkNotNullExpressionValue(it, "it");
-         return Cff2Container.access$toBinaryInfo(var10000, it);
+         return Cff2Container.access$toBinaryInfo(container, it);
       }
    }
 
@@ -924,9 +924,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
       public final List<ExecutableReplyType> invoke(@NotNull ReplyType it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         List var10000 = it.getExecutableReply();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.executableReply");
-         return var10000;
+         List executableReplies = it.getExecutableReply();
+         Intrinsics.checkNotNullExpressionValue(executableReplies, "it.executableReply");
+         return executableReplies;
       }
    }
 
@@ -982,9 +982,9 @@ public final class Cff2Container extends AbstractCffContainer {
 
       @NotNull
       public final CffFirmwareInfo invoke(ExecutableReplyType it) {
-         Cff2Container var10000 = this.this$0;
+         Cff2Container container = this.this$0;
          Intrinsics.checkNotNullExpressionValue(it, "it");
-         return Cff2Container.access$toBinaryInfo(var10000, it);
+         return Cff2Container.access$toBinaryInfo(container, it);
       }
    }
 }

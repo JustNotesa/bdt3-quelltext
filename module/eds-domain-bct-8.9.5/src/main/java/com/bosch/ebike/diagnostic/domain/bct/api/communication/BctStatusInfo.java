@@ -84,8 +84,8 @@ public final class BctStatusInfo {
       this.optionalErrorText = optionalErrorText;
    }
 
-   public BctStatusInfo(BctGeneralStatus var1, BctOperationStatus var2, BctProtocolError var3, String var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? "" : var4));
+   public BctStatusInfo(BctGeneralStatus generalStatus, BctOperationStatus operationStatus, BctProtocolError bctProtocolError, String optionalErrorText, int mask, DefaultConstructorMarker marker) {
+      this(generalStatus, operationStatus, bctProtocolError, ((mask & 8) != 0 ? "" : optionalErrorText));
    }
 
    @NotNull
@@ -149,25 +149,25 @@ public final class BctStatusInfo {
    }
 
    public static BctStatusInfo copy$default(
-      BctStatusInfo var0, BctGeneralStatus var1, BctOperationStatus var2, BctProtocolError var3, String var4, int var5, Object var6
+      BctStatusInfo this$0, BctGeneralStatus generalStatus, BctOperationStatus operationStatus, BctProtocolError bctProtocolError, String optionalErrorText, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.generalStatus;
+      if ((mask & 1) != 0) {
+         generalStatus = this$0.generalStatus;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.operationStatus;
+      if ((mask & 2) != 0) {
+         operationStatus = this$0.operationStatus;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.bctProtocolError;
+      if ((mask & 4) != 0) {
+         bctProtocolError = this$0.bctProtocolError;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.optionalErrorText;
+      if ((mask & 8) != 0) {
+         optionalErrorText = this$0.optionalErrorText;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(generalStatus, operationStatus, bctProtocolError, optionalErrorText);
    }
 
    @NotNull
@@ -196,14 +196,14 @@ public final class BctStatusInfo {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BctStatusInfo var2)) {
+      } else if (!(other instanceof BctStatusInfo otherBctStatusInfo)) {
          return false;
-      } else if (this.generalStatus != var2.generalStatus) {
+      } else if (this.generalStatus != otherBctStatusInfo.generalStatus) {
          return false;
-      } else if (this.operationStatus != var2.operationStatus) {
+      } else if (this.operationStatus != otherBctStatusInfo.operationStatus) {
          return false;
       } else {
-         return this.bctProtocolError != var2.bctProtocolError ? false : Intrinsics.areEqual(this.optionalErrorText, var2.optionalErrorText);
+         return this.bctProtocolError != otherBctStatusInfo.bctProtocolError ? false : Intrinsics.areEqual(this.optionalErrorText, otherBctStatusInfo.optionalErrorText);
       }
    }
 

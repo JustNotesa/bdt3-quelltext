@@ -47,10 +47,10 @@ public final class GetOrRenewCertificateRequestBodyDataAttributes {
       this.systemIdentifier = systemIdentifier;
    }
 
-   public GetOrRenewCertificateRequestBodyDataAttributes(String var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public GetOrRenewCertificateRequestBodyDataAttributes(String signingRequest, String systemIdentifier, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : signingRequest),
+         (String)((mask & 2) != 0 ? null : systemIdentifier)
       );
    }
 
@@ -82,17 +82,17 @@ public final class GetOrRenewCertificateRequestBodyDataAttributes {
    }
 
    public static GetOrRenewCertificateRequestBodyDataAttributes copy$default(
-      GetOrRenewCertificateRequestBodyDataAttributes var0, String var1, String var2, int var3, Object var4
+      GetOrRenewCertificateRequestBodyDataAttributes self, String signingRequest, String systemIdentifier, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.signingRequest;
+      if ((mask & 1) != 0) {
+         signingRequest = self.signingRequest;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.systemIdentifier;
+      if ((mask & 2) != 0) {
+         systemIdentifier = self.systemIdentifier;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(signingRequest, systemIdentifier);
    }
 
    @NotNull
@@ -111,10 +111,10 @@ public final class GetOrRenewCertificateRequestBodyDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GetOrRenewCertificateRequestBodyDataAttributes var2)) {
+      } else if (!(other instanceof GetOrRenewCertificateRequestBodyDataAttributes otherGetOrRenewCertificateRequestBodyDataAttributes)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.signingRequest, var2.signingRequest) ? false : Intrinsics.areEqual(this.systemIdentifier, var2.systemIdentifier);
+         return !Intrinsics.areEqual(this.signingRequest, otherGetOrRenewCertificateRequestBodyDataAttributes.signingRequest) ? false : Intrinsics.areEqual(this.systemIdentifier, otherGetOrRenewCertificateRequestBodyDataAttributes.systemIdentifier);
       }
    }
 

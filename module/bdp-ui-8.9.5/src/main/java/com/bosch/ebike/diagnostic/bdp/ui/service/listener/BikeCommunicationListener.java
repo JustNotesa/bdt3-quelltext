@@ -103,9 +103,9 @@ public final class BikeCommunicationListener extends AbstractUiService {
       this.bikeCommunicationStateService = bikeCommunicationStateService;
       this.settings = settings;
       this.remainingRequestsProperty = new SimpleIntegerProperty();
-      BdProperties var10001 = propertiesFactory.create(BikeCommunicationViewPopupTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026ewPopupTexts::class.java)");
-      this.bikeCommunicationViewPopupTexts = (BikeCommunicationViewPopupTexts)var10001;
+      BdProperties popupTexts = propertiesFactory.create(BikeCommunicationViewPopupTexts.class);
+      Intrinsics.checkNotNullExpressionValue(popupTexts, "propertiesFactory.create\u2026ewPopupTexts::class.java)");
+      this.bikeCommunicationViewPopupTexts = (BikeCommunicationViewPopupTexts)popupTexts;
    }
 
    @Override
@@ -113,8 +113,8 @@ public final class BikeCommunicationListener extends AbstractUiService {
       Flow $this$map$iv = this.bikeCommunicationStateService.getCommunicationState();
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       Flow openRequests = FlowKt.flowOn(new BikeCommunicationListener$doInit$$inlined$map$1($this$unsafeTransform$iv$iv), this.getDefault());
-      Flow var9 = this.bikeCommunicationStateService.getCommunicationState();
-      Flow $this$unsafeTransform$iv$ivx = var9;
+      Flow showPopupFlow = this.bikeCommunicationStateService.getCommunicationState();
+      Flow $this$unsafeTransform$iv$ivx = showPopupFlow;
       $this$map$iv = FlowKt.flowOn(
          FlowKt.distinctUntilChanged(
             new BikeCommunicationListener$doInit$$inlined$map$2($this$unsafeTransform$iv$ivx), BikeCommunicationListener.doInit$showPopup$2.INSTANCE
@@ -131,28 +131,28 @@ public final class BikeCommunicationListener extends AbstractUiService {
       );
    }
 
-   private final Object showOrHidePopup(CommunicationState info, boolean showPopup, Continuation<? super Unit> var3) {
+   private final Object showOrHidePopup(CommunicationState info, boolean showPopup, Continuation<? super Unit> completion) {
       BikeCommunicationListener.showOrHidePopup$1 $continuation;
       label56: {
-         if (var3 instanceof BikeCommunicationListener.showOrHidePopup$1) {
-            $continuation = (BikeCommunicationListener.showOrHidePopup$1)var3;
+         if (completion instanceof BikeCommunicationListener.showOrHidePopup$1) {
+            $continuation = (BikeCommunicationListener.showOrHidePopup$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label56;
             }
          }
 
-         $continuation = new BikeCommunicationListener.showOrHidePopup$1(this, var3);
+         $continuation = new BikeCommunicationListener.showOrHidePopup$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Logger var10000 = AbstractService.Companion.getLOGGER();
+            Logger logger = AbstractService.Companion.getLOGGER();
             Object[] p = new Object[]{info, Boxing.boxBoolean(showPopup), Boxing.boxBoolean(this.popup == null)};
-            var10000.info("Bike communication popup state change: {} | {} | {}", p);
+            logger.info("Bike communication popup state change: {} | {} | {}", p);
             if (showPopup && this.popup == null) {
                BdPopupControl px = this.popupProvider.getCommunication(this.remainingRequestsProperty, this.bikeCommunicationViewPopupTexts.header());
                this.popup = px;
@@ -164,13 +164,13 @@ public final class BikeCommunicationListener extends AbstractUiService {
                return Unit.INSTANCE;
             }
 
-            long var9 = this.settings.get(Setting.BikeInitializationPopupHideDelay).longValue();
+            long hideDelay = this.settings.get(Setting.BikeInitializationPopupHideDelay).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = info;
             $continuation.Z$0 = showPopup;
             $continuation.label = 1;
-            if (DelayKt.delay(var9, $continuation) == var7) {
-               return var7;
+            if (DelayKt.delay(hideDelay, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -244,9 +244,9 @@ public final class BikeCommunicationListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeCommunicationListener.doInit$1 var3 = new BikeCommunicationListener.doInit$1(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return (Continuation<Unit>)(Object)var3;
+         BikeCommunicationListener.doInit$1 continuation = new BikeCommunicationListener.doInit$1(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -297,18 +297,18 @@ public final class BikeCommunicationListener extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Pair var2 = (Pair)this.L$0;
-               CommunicationState info = (CommunicationState)var2.component1();
-               boolean showPopup = (Boolean)var2.component2();
-               BikeCommunicationListener var10000 = this.this$0;
-               Continuation var10003 = this;
+               Pair pair = (Pair)this.L$0;
+               CommunicationState info = (CommunicationState)pair.component1();
+               boolean showPopup = (Boolean)pair.component2();
+               BikeCommunicationListener listener = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (BikeCommunicationListener.access$showOrHidePopup(var10000, info, showPopup, var10003) == var5) {
-                  return var5;
+               if (BikeCommunicationListener.access$showOrHidePopup(listener, info, showPopup, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -324,9 +324,9 @@ public final class BikeCommunicationListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeCommunicationListener.doInit$2 var3 = new BikeCommunicationListener.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BikeCommunicationListener.doInit$2 continuation = new BikeCommunicationListener.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -361,11 +361,11 @@ public final class BikeCommunicationListener extends AbstractUiService {
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<? extends CommunicationState, ? extends Boolean> var1, @NotNull Pair<? extends CommunicationState, ? extends Boolean> var2) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         Intrinsics.checkNotNullParameter(var2, "<name for destructuring parameter 1>");
-         boolean showPopup1 = (Boolean)var1.component2();
-         boolean showPopup2 = (Boolean)var2.component2();
+      public final Boolean invoke(@NotNull Pair<? extends CommunicationState, ? extends Boolean> previous, @NotNull Pair<? extends CommunicationState, ? extends Boolean> current) {
+         Intrinsics.checkNotNullParameter(previous, "<name for destructuring parameter 0>");
+         Intrinsics.checkNotNullParameter(current, "<name for destructuring parameter 1>");
+         boolean showPopup1 = (Boolean)previous.component2();
+         boolean showPopup2 = (Boolean)current.component2();
          return showPopup1 == showPopup2;
       }
    }

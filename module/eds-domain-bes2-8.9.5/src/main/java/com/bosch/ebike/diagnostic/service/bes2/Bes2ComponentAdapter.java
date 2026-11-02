@@ -105,5 +105,5 @@ public interface Bes2ComponentAdapter extends IService {
    StateFlow<List<BikeComponentIssue>> getIssues();
 
    @Nullable
-   Object clearAndReadErrorMemory(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1);
+   Object clearAndReadErrorMemory(@NotNull Continuation<? super Either<ErrorResult, Unit>> completion);
 }

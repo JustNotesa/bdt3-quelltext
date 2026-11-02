@@ -6,7 +6,7 @@ import javafx.beans.property.ObjectProperty;
 public interface ControlBase {
    ObjectProperty<BdBackgroundType> backgroundTypeProperty();
 
-   void setBackgroundType(BdBackgroundType var1);
+   void setBackgroundType(BdBackgroundType backgroundType);
 
    BdBackgroundType getBackgroundType();
 }

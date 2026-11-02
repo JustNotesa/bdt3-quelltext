@@ -1287,351 +1287,351 @@ public final class Case {
    }
 
    public Case(
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Case.Type var17,
-      String var18,
-      Case.Status var19,
-      Case.Reason var20,
-      Case.Origin var21,
-      Case.Language var22,
-      String var23,
-      Case.Priority var24,
-      String var25,
-      Boolean var26,
-      String var27,
-      Boolean var28,
-      String var29,
-      Boolean var30,
-      String var31,
-      String var32,
-      Boolean var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      String var42,
-      String var43,
-      String var44,
-      String var45,
-      String var46,
-      String var47,
-      String var48,
-      String var49,
-      String var50,
-      Case.BicycleBrand var51,
-      Double var52,
-      String var53,
-      Boolean var54,
-      String var55,
-      Case.CaseResolution var56,
-      String var57,
-      Boolean var58,
-      Case.Country var59,
-      String var60,
-      String var61,
-      Case.DaveIncident var62,
-      String var63,
-      Case.DaveSentiment var64,
-      Case.DaveSource var65,
-      String var66,
-      LocalDate var67,
-      Case.EBikeClass var68,
-      String var69,
-      Case.GenesysAccountCodes var70,
-      String var71,
-      String var72,
-      String var73,
-      Boolean var74,
-      Boolean var75,
-      Case.CustomLanguage var76,
-      String var77,
-      Boolean var78,
-      String var79,
-      Double var80,
-      Double var81,
-      Double var82,
-      String var83,
-      String var84,
-      Boolean var85,
-      LocalDate var86,
-      Case.Region var87,
-      Double var88,
-      Boolean var89,
-      Boolean var90,
-      Case.ReplacementSubType var91,
-      String var92,
-      Boolean var93,
-      Boolean var94,
-      Case.SupportQueue var95,
-      Boolean var96,
-      Case.SupportType var97,
-      Boolean var98,
-      Boolean var99,
-      Case.WaitingReason var100,
-      String var101,
-      Case.DetailAnalysisType var102,
-      Boolean var103,
-      String var104,
-      String var105,
-      Boolean var106,
-      Boolean var107,
-      String var108,
-      String var109,
-      Boolean var110,
-      Double var111,
-      Double var112,
-      Double var113,
-      String var114,
-      Boolean var115,
-      String var116,
-      String var117,
-      Case.Browser var118,
-      String var119,
-      String var120,
-      String var121,
-      String var122,
-      String var123,
-      String var124,
-      String var125,
-      LocalDate var126,
-      String var127,
-      String var128,
-      String var129,
-      String var130,
-      Boolean var131,
-      Boolean var132,
-      Boolean var133,
-      String var134,
-      Double var135,
-      String var136,
-      String var137,
-      Case.PhoneOs var138,
-      String var139,
-      String var140,
-      LocalDate var141,
-      Boolean var142,
-      Case.ReplacementDecision var143,
-      String var144,
-      Boolean var145,
-      Boolean var146,
-      String var147,
-      String var148,
-      String var149,
-      String var150,
-      String var151,
-      String var152,
-      String var153,
-      Double var154,
-      Double var155,
-      Double var156,
-      Double var157,
-      Double var158,
-      Double var159,
-      Double var160,
-      String var161,
-      String var162,
-      LocalDate var163,
-      String var164,
-      Boolean var165,
-      List var166,
-      List var167,
-      List var168,
-      int var169,
-      int var170,
-      int var171,
-      int var172,
-      int var173,
-      int var174,
-      DefaultConstructorMarker var175
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String caseNumber,
+      String contactId,
+      String accountId,
+      String assetId,
+      String productId,
+      String entitlementId,
+      String sourceId,
+      String businessHoursId,
+      String parentId,
+      String suppliedName,
+      String suppliedEmail,
+      String suppliedPhone,
+      String suppliedCompany,
+      Case.Type type,
+      String recordTypeId,
+      Case.Status status,
+      Case.Reason reason,
+      Case.Origin origin,
+      Case.Language language,
+      String subject,
+      Case.Priority priority,
+      String description,
+      Boolean isClosed,
+      String closedDate,
+      Boolean isEscalated,
+      String ownerId,
+      Boolean isClosedOnCreate,
+      String slaStartDate,
+      String slaExitDate,
+      Boolean isStopped,
+      String stopStartDate,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String contactPhone,
+      String contactMobile,
+      String contactEmail,
+      String contactFax,
+      String comments,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String serviceContractId,
+      String milestoneStatus,
+      String accountCaseRecordType,
+      String additionalComments,
+      Case.BicycleBrand bicycleBrand,
+      Double callWaitTime,
+      String callerPhoneNumber,
+      Boolean canOverrideLogisticDecision,
+      String caseClassification,
+      Case.CaseResolution caseResolution,
+      String caseStatusUpdateDateTime,
+      Boolean consumerReplacementDecisionCompleted,
+      Case.Country country,
+      String daveAgent,
+      String daveCreatedDate,
+      Case.DaveIncident daveIncident,
+      String daveInternalComments,
+      Case.DaveSentiment daveSentiment,
+      Case.DaveSource daveSource,
+      String decisionReason,
+      LocalDate dueDate,
+      Case.EBikeClass eBikeClass,
+      String firstAssignedQueue,
+      Case.GenesysAccountCodes genesysAccountCodes,
+      String genesysQueue,
+      String initialQueueOwner,
+      String interactionId,
+      Boolean isCrossChecked,
+      Boolean isPickupRequired,
+      Case.CustomLanguage customLanguage,
+      String lastAssignedQueue,
+      Boolean logisticDecisionProposalUnconfirmed,
+      String mediaType,
+      Double numberOfInboundRequests,
+      Double numberOfOutboundCalls,
+      Double numberOfOutboundRequests,
+      String outboundEmail,
+      String overRuleReason,
+      Boolean pickUpDecision,
+      LocalDate purchaseDate,
+      Case.Region region,
+      Double reopenCounter,
+      Boolean replacementAccepted,
+      Boolean replacementProposalDeclined,
+      Case.ReplacementSubType replacementSubType,
+      String resubmissionAt,
+      Boolean resubmissionTriggerCheck,
+      Boolean sendNotification,
+      Case.SupportQueue supportQueue,
+      Boolean supportRequested,
+      Case.SupportType supportType,
+      Boolean supportWithCaseHandover,
+      Boolean supportWithInformationRequest,
+      Case.WaitingReason waitingReason,
+      String accountRegion,
+      Case.DetailAnalysisType detailAnalysisType,
+      Boolean displayWorkOrderSection,
+      String location,
+      String pDFButlerDocAlternativeName,
+      Boolean relevantForDetailAnalysis,
+      Boolean thirdLevelSupportRequest,
+      String daveCaseRefId,
+      String appVersion,
+      Boolean assetCrossCheck,
+      Double averageNetCaseHandlingTime,
+      Double averageRequestHandlingTime,
+      Double averageRequestIdleTime,
+      String bicycleBrandIbd,
+      Boolean bikeComponents,
+      String boschSystemId,
+      String browserVersion,
+      Case.Browser browser,
+      String caseReOpenedTime,
+      String caseReopenDateTime,
+      String companyName,
+      String componentBattery,
+      String componentDriveUnit,
+      String customShippingAddress,
+      String customShippingRecipient,
+      LocalDate dateOfCreation,
+      String displaySwVersion,
+      String display,
+      String hubFirmwareVersion,
+      String hubSerialNumber,
+      Boolean isApprovedBySecondLevel,
+      Boolean isInApproval,
+      Boolean isProductHierarchyBased,
+      String issueClassificationIbd,
+      Double netCaseHandlingTime,
+      String osVersion,
+      String phoneModel,
+      Case.PhoneOs phoneOs,
+      String productFamilyIbd,
+      String productIbd,
+      LocalDate purchaseDateIbd,
+      Boolean relevantForSecondCheck,
+      Case.ReplacementDecision replacementDecision,
+      String secondCheckComment,
+      Boolean secondCheckManual,
+      Boolean secondCheckSystem,
+      String serialNumberIbd,
+      String serialNumber,
+      String shippingCity,
+      String shippingCountry,
+      String shippingStreet,
+      String shippingZipPostalCode,
+      String statusChangedTime,
+      Double timeInStatusNew,
+      Double timeInStatusOpen,
+      Double timeInStatusWaiting,
+      Double timeInStatusWorking,
+      Double totalAgentHandlingTime,
+      Double totalCaseHandlingTime,
+      Double totalCaseIdleTime,
+      String userId,
+      String warrantyStatus,
+      LocalDate anonymizeDate,
+      String connectedServices,
+      Boolean isAnonymized,
+      List transactionId,
+      List attachments,
+      List externalFileJunctions,
+      int mask1,
+      int mask2,
+      int mask3,
+      int mask4,
+      int mask5,
+      int mask6,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var169 & 1) != 0 ? null : var1),
-         (Boolean)((var169 & 2) != 0 ? null : var2),
-         (String)((var169 & 4) != 0 ? null : var3),
-         (String)((var169 & 8) != 0 ? null : var4),
-         (String)((var169 & 16) != 0 ? null : var5),
-         (String)((var169 & 32) != 0 ? null : var6),
-         (String)((var169 & 64) != 0 ? null : var7),
-         (String)((var169 & 128) != 0 ? null : var8),
-         (String)((var169 & 256) != 0 ? null : var9),
-         (String)((var169 & 512) != 0 ? null : var10),
-         (String)((var169 & 1024) != 0 ? null : var11),
-         (String)((var169 & 2048) != 0 ? null : var12),
-         (String)((var169 & 4096) != 0 ? null : var13),
-         (String)((var169 & 8192) != 0 ? null : var14),
-         (String)((var169 & 16384) != 0 ? null : var15),
-         (String)((var169 & 32768) != 0 ? null : var16),
-         (Case.Type)((var169 & 65536) != 0 ? null : var17),
-         (String)((var169 & 131072) != 0 ? null : var18),
-         (Case.Status)((var169 & 262144) != 0 ? null : var19),
-         (Case.Reason)((var169 & 524288) != 0 ? null : var20),
-         (Case.Origin)((var169 & 1048576) != 0 ? null : var21),
-         (Case.Language)((var169 & 2097152) != 0 ? null : var22),
-         (String)((var169 & 4194304) != 0 ? null : var23),
-         (Case.Priority)((var169 & 8388608) != 0 ? null : var24),
-         (String)((var169 & 16777216) != 0 ? null : var25),
-         (Boolean)((var169 & 33554432) != 0 ? null : var26),
-         (String)((var169 & 67108864) != 0 ? null : var27),
-         (Boolean)((var169 & 134217728) != 0 ? null : var28),
-         (String)((var169 & 268435456) != 0 ? null : var29),
-         (Boolean)((var169 & 536870912) != 0 ? null : var30),
-         (String)((var169 & 1073741824) != 0 ? null : var31),
-         (String)((var169 & -2147483648) != 0 ? null : var32),
-         (Boolean)((var170 & 1) != 0 ? null : var33),
-         (String)((var170 & 2) != 0 ? null : var34),
-         (String)((var170 & 4) != 0 ? null : var35),
-         (String)((var170 & 8) != 0 ? null : var36),
-         (String)((var170 & 16) != 0 ? null : var37),
-         (String)((var170 & 32) != 0 ? null : var38),
-         (String)((var170 & 64) != 0 ? null : var39),
-         (String)((var170 & 128) != 0 ? null : var40),
-         (String)((var170 & 256) != 0 ? null : var41),
-         (String)((var170 & 512) != 0 ? null : var42),
-         (String)((var170 & 1024) != 0 ? null : var43),
-         (String)((var170 & 2048) != 0 ? null : var44),
-         (String)((var170 & 4096) != 0 ? null : var45),
-         (String)((var170 & 8192) != 0 ? null : var46),
-         (String)((var170 & 16384) != 0 ? null : var47),
-         (String)((var170 & 32768) != 0 ? null : var48),
-         (String)((var170 & 65536) != 0 ? null : var49),
-         (String)((var170 & 131072) != 0 ? null : var50),
-         (Case.BicycleBrand)((var170 & 262144) != 0 ? null : var51),
-         (Double)((var170 & 524288) != 0 ? null : var52),
-         (String)((var170 & 1048576) != 0 ? null : var53),
-         (Boolean)((var170 & 2097152) != 0 ? null : var54),
-         (String)((var170 & 4194304) != 0 ? null : var55),
-         (Case.CaseResolution)((var170 & 8388608) != 0 ? null : var56),
-         (String)((var170 & 16777216) != 0 ? null : var57),
-         (Boolean)((var170 & 33554432) != 0 ? null : var58),
-         (Case.Country)((var170 & 67108864) != 0 ? null : var59),
-         (String)((var170 & 134217728) != 0 ? null : var60),
-         (String)((var170 & 268435456) != 0 ? null : var61),
-         (Case.DaveIncident)((var170 & 536870912) != 0 ? null : var62),
-         (String)((var170 & 1073741824) != 0 ? null : var63),
-         (Case.DaveSentiment)((var170 & -2147483648) != 0 ? null : var64),
-         (Case.DaveSource)((var171 & 1) != 0 ? null : var65),
-         (String)((var171 & 2) != 0 ? null : var66),
-         (LocalDate)((var171 & 4) != 0 ? null : var67),
-         (Case.EBikeClass)((var171 & 8) != 0 ? null : var68),
-         (String)((var171 & 16) != 0 ? null : var69),
-         (Case.GenesysAccountCodes)((var171 & 32) != 0 ? null : var70),
-         (String)((var171 & 64) != 0 ? null : var71),
-         (String)((var171 & 128) != 0 ? null : var72),
-         (String)((var171 & 256) != 0 ? null : var73),
-         (Boolean)((var171 & 512) != 0 ? null : var74),
-         (Boolean)((var171 & 1024) != 0 ? null : var75),
-         (Case.CustomLanguage)((var171 & 2048) != 0 ? null : var76),
-         (String)((var171 & 4096) != 0 ? null : var77),
-         (Boolean)((var171 & 8192) != 0 ? null : var78),
-         (String)((var171 & 16384) != 0 ? null : var79),
-         (Double)((var171 & 32768) != 0 ? null : var80),
-         (Double)((var171 & 65536) != 0 ? null : var81),
-         (Double)((var171 & 131072) != 0 ? null : var82),
-         (String)((var171 & 262144) != 0 ? null : var83),
-         (String)((var171 & 524288) != 0 ? null : var84),
-         (Boolean)((var171 & 1048576) != 0 ? null : var85),
-         (LocalDate)((var171 & 2097152) != 0 ? null : var86),
-         (Case.Region)((var171 & 4194304) != 0 ? null : var87),
-         (Double)((var171 & 8388608) != 0 ? null : var88),
-         (Boolean)((var171 & 16777216) != 0 ? null : var89),
-         (Boolean)((var171 & 33554432) != 0 ? null : var90),
-         (Case.ReplacementSubType)((var171 & 67108864) != 0 ? null : var91),
-         (String)((var171 & 134217728) != 0 ? null : var92),
-         (Boolean)((var171 & 268435456) != 0 ? null : var93),
-         (Boolean)((var171 & 536870912) != 0 ? null : var94),
-         (Case.SupportQueue)((var171 & 1073741824) != 0 ? null : var95),
-         (Boolean)((var171 & -2147483648) != 0 ? null : var96),
-         (Case.SupportType)((var172 & 1) != 0 ? null : var97),
-         (Boolean)((var172 & 2) != 0 ? null : var98),
-         (Boolean)((var172 & 4) != 0 ? null : var99),
-         (Case.WaitingReason)((var172 & 8) != 0 ? null : var100),
-         (String)((var172 & 16) != 0 ? null : var101),
-         (Case.DetailAnalysisType)((var172 & 32) != 0 ? null : var102),
-         (Boolean)((var172 & 64) != 0 ? null : var103),
-         (String)((var172 & 128) != 0 ? null : var104),
-         (String)((var172 & 256) != 0 ? null : var105),
-         (Boolean)((var172 & 512) != 0 ? null : var106),
-         (Boolean)((var172 & 1024) != 0 ? null : var107),
-         (String)((var172 & 2048) != 0 ? null : var108),
-         (String)((var172 & 4096) != 0 ? null : var109),
-         (Boolean)((var172 & 8192) != 0 ? null : var110),
-         (Double)((var172 & 16384) != 0 ? null : var111),
-         (Double)((var172 & 32768) != 0 ? null : var112),
-         (Double)((var172 & 65536) != 0 ? null : var113),
-         (String)((var172 & 131072) != 0 ? null : var114),
-         (Boolean)((var172 & 262144) != 0 ? null : var115),
-         (String)((var172 & 524288) != 0 ? null : var116),
-         (String)((var172 & 1048576) != 0 ? null : var117),
-         (Case.Browser)((var172 & 2097152) != 0 ? null : var118),
-         (String)((var172 & 4194304) != 0 ? null : var119),
-         (String)((var172 & 8388608) != 0 ? null : var120),
-         (String)((var172 & 16777216) != 0 ? null : var121),
-         (String)((var172 & 33554432) != 0 ? null : var122),
-         (String)((var172 & 67108864) != 0 ? null : var123),
-         (String)((var172 & 134217728) != 0 ? null : var124),
-         (String)((var172 & 268435456) != 0 ? null : var125),
-         (LocalDate)((var172 & 536870912) != 0 ? null : var126),
-         (String)((var172 & 1073741824) != 0 ? null : var127),
-         (String)((var172 & -2147483648) != 0 ? null : var128),
-         (String)((var173 & 1) != 0 ? null : var129),
-         (String)((var173 & 2) != 0 ? null : var130),
-         (Boolean)((var173 & 4) != 0 ? null : var131),
-         (Boolean)((var173 & 8) != 0 ? null : var132),
-         (Boolean)((var173 & 16) != 0 ? null : var133),
-         (String)((var173 & 32) != 0 ? null : var134),
-         (Double)((var173 & 64) != 0 ? null : var135),
-         (String)((var173 & 128) != 0 ? null : var136),
-         (String)((var173 & 256) != 0 ? null : var137),
-         (Case.PhoneOs)((var173 & 512) != 0 ? null : var138),
-         (String)((var173 & 1024) != 0 ? null : var139),
-         (String)((var173 & 2048) != 0 ? null : var140),
-         (LocalDate)((var173 & 4096) != 0 ? null : var141),
-         (Boolean)((var173 & 8192) != 0 ? null : var142),
-         (Case.ReplacementDecision)((var173 & 16384) != 0 ? null : var143),
-         (String)((var173 & 32768) != 0 ? null : var144),
-         (Boolean)((var173 & 65536) != 0 ? null : var145),
-         (Boolean)((var173 & 131072) != 0 ? null : var146),
-         (String)((var173 & 262144) != 0 ? null : var147),
-         (String)((var173 & 524288) != 0 ? null : var148),
-         (String)((var173 & 1048576) != 0 ? null : var149),
-         (String)((var173 & 2097152) != 0 ? null : var150),
-         (String)((var173 & 4194304) != 0 ? null : var151),
-         (String)((var173 & 8388608) != 0 ? null : var152),
-         (String)((var173 & 16777216) != 0 ? null : var153),
-         (Double)((var173 & 33554432) != 0 ? null : var154),
-         (Double)((var173 & 67108864) != 0 ? null : var155),
-         (Double)((var173 & 134217728) != 0 ? null : var156),
-         (Double)((var173 & 268435456) != 0 ? null : var157),
-         (Double)((var173 & 536870912) != 0 ? null : var158),
-         (Double)((var173 & 1073741824) != 0 ? null : var159),
-         (Double)((var173 & -2147483648) != 0 ? null : var160),
-         (String)((var174 & 1) != 0 ? null : var161),
-         (String)((var174 & 2) != 0 ? null : var162),
-         (LocalDate)((var174 & 4) != 0 ? null : var163),
-         (String)((var174 & 8) != 0 ? null : var164),
-         (Boolean)((var174 & 16) != 0 ? null : var165),
-         (List)((var174 & 32) != 0 ? null : var166),
-         (List)((var174 & 64) != 0 ? null : var167),
-         (List)((var174 & 128) != 0 ? null : var168)
+         (String)((mask1 & 1) != 0 ? null : id),
+         (Boolean)((mask1 & 2) != 0 ? null : isDeleted),
+         (String)((mask1 & 4) != 0 ? null : masterRecordId),
+         (String)((mask1 & 8) != 0 ? null : caseNumber),
+         (String)((mask1 & 16) != 0 ? null : contactId),
+         (String)((mask1 & 32) != 0 ? null : accountId),
+         (String)((mask1 & 64) != 0 ? null : assetId),
+         (String)((mask1 & 128) != 0 ? null : productId),
+         (String)((mask1 & 256) != 0 ? null : entitlementId),
+         (String)((mask1 & 512) != 0 ? null : sourceId),
+         (String)((mask1 & 1024) != 0 ? null : businessHoursId),
+         (String)((mask1 & 2048) != 0 ? null : parentId),
+         (String)((mask1 & 4096) != 0 ? null : suppliedName),
+         (String)((mask1 & 8192) != 0 ? null : suppliedEmail),
+         (String)((mask1 & 16384) != 0 ? null : suppliedPhone),
+         (String)((mask1 & 32768) != 0 ? null : suppliedCompany),
+         (Case.Type)((mask1 & 65536) != 0 ? null : type),
+         (String)((mask1 & 131072) != 0 ? null : recordTypeId),
+         (Case.Status)((mask1 & 262144) != 0 ? null : status),
+         (Case.Reason)((mask1 & 524288) != 0 ? null : reason),
+         (Case.Origin)((mask1 & 1048576) != 0 ? null : origin),
+         (Case.Language)((mask1 & 2097152) != 0 ? null : language),
+         (String)((mask1 & 4194304) != 0 ? null : subject),
+         (Case.Priority)((mask1 & 8388608) != 0 ? null : priority),
+         (String)((mask1 & 16777216) != 0 ? null : description),
+         (Boolean)((mask1 & 33554432) != 0 ? null : isClosed),
+         (String)((mask1 & 67108864) != 0 ? null : closedDate),
+         (Boolean)((mask1 & 134217728) != 0 ? null : isEscalated),
+         (String)((mask1 & 268435456) != 0 ? null : ownerId),
+         (Boolean)((mask1 & 536870912) != 0 ? null : isClosedOnCreate),
+         (String)((mask1 & 1073741824) != 0 ? null : slaStartDate),
+         (String)((mask1 & -2147483648) != 0 ? null : slaExitDate),
+         (Boolean)((mask2 & 1) != 0 ? null : isStopped),
+         (String)((mask2 & 2) != 0 ? null : stopStartDate),
+         (String)((mask2 & 4) != 0 ? null : createdDate),
+         (String)((mask2 & 8) != 0 ? null : createdById),
+         (String)((mask2 & 16) != 0 ? null : lastModifiedDate),
+         (String)((mask2 & 32) != 0 ? null : lastModifiedById),
+         (String)((mask2 & 64) != 0 ? null : systemModstamp),
+         (String)((mask2 & 128) != 0 ? null : contactPhone),
+         (String)((mask2 & 256) != 0 ? null : contactMobile),
+         (String)((mask2 & 512) != 0 ? null : contactEmail),
+         (String)((mask2 & 1024) != 0 ? null : contactFax),
+         (String)((mask2 & 2048) != 0 ? null : comments),
+         (String)((mask2 & 4096) != 0 ? null : lastViewedDate),
+         (String)((mask2 & 8192) != 0 ? null : lastReferencedDate),
+         (String)((mask2 & 16384) != 0 ? null : serviceContractId),
+         (String)((mask2 & 32768) != 0 ? null : milestoneStatus),
+         (String)((mask2 & 65536) != 0 ? null : accountCaseRecordType),
+         (String)((mask2 & 131072) != 0 ? null : additionalComments),
+         (Case.BicycleBrand)((mask2 & 262144) != 0 ? null : bicycleBrand),
+         (Double)((mask2 & 524288) != 0 ? null : callWaitTime),
+         (String)((mask2 & 1048576) != 0 ? null : callerPhoneNumber),
+         (Boolean)((mask2 & 2097152) != 0 ? null : canOverrideLogisticDecision),
+         (String)((mask2 & 4194304) != 0 ? null : caseClassification),
+         (Case.CaseResolution)((mask2 & 8388608) != 0 ? null : caseResolution),
+         (String)((mask2 & 16777216) != 0 ? null : caseStatusUpdateDateTime),
+         (Boolean)((mask2 & 33554432) != 0 ? null : consumerReplacementDecisionCompleted),
+         (Case.Country)((mask2 & 67108864) != 0 ? null : country),
+         (String)((mask2 & 134217728) != 0 ? null : daveAgent),
+         (String)((mask2 & 268435456) != 0 ? null : daveCreatedDate),
+         (Case.DaveIncident)((mask2 & 536870912) != 0 ? null : daveIncident),
+         (String)((mask2 & 1073741824) != 0 ? null : daveInternalComments),
+         (Case.DaveSentiment)((mask2 & -2147483648) != 0 ? null : daveSentiment),
+         (Case.DaveSource)((mask3 & 1) != 0 ? null : daveSource),
+         (String)((mask3 & 2) != 0 ? null : decisionReason),
+         (LocalDate)((mask3 & 4) != 0 ? null : dueDate),
+         (Case.EBikeClass)((mask3 & 8) != 0 ? null : eBikeClass),
+         (String)((mask3 & 16) != 0 ? null : firstAssignedQueue),
+         (Case.GenesysAccountCodes)((mask3 & 32) != 0 ? null : genesysAccountCodes),
+         (String)((mask3 & 64) != 0 ? null : genesysQueue),
+         (String)((mask3 & 128) != 0 ? null : initialQueueOwner),
+         (String)((mask3 & 256) != 0 ? null : interactionId),
+         (Boolean)((mask3 & 512) != 0 ? null : isCrossChecked),
+         (Boolean)((mask3 & 1024) != 0 ? null : isPickupRequired),
+         (Case.CustomLanguage)((mask3 & 2048) != 0 ? null : customLanguage),
+         (String)((mask3 & 4096) != 0 ? null : lastAssignedQueue),
+         (Boolean)((mask3 & 8192) != 0 ? null : logisticDecisionProposalUnconfirmed),
+         (String)((mask3 & 16384) != 0 ? null : mediaType),
+         (Double)((mask3 & 32768) != 0 ? null : numberOfInboundRequests),
+         (Double)((mask3 & 65536) != 0 ? null : numberOfOutboundCalls),
+         (Double)((mask3 & 131072) != 0 ? null : numberOfOutboundRequests),
+         (String)((mask3 & 262144) != 0 ? null : outboundEmail),
+         (String)((mask3 & 524288) != 0 ? null : overRuleReason),
+         (Boolean)((mask3 & 1048576) != 0 ? null : pickUpDecision),
+         (LocalDate)((mask3 & 2097152) != 0 ? null : purchaseDate),
+         (Case.Region)((mask3 & 4194304) != 0 ? null : region),
+         (Double)((mask3 & 8388608) != 0 ? null : reopenCounter),
+         (Boolean)((mask3 & 16777216) != 0 ? null : replacementAccepted),
+         (Boolean)((mask3 & 33554432) != 0 ? null : replacementProposalDeclined),
+         (Case.ReplacementSubType)((mask3 & 67108864) != 0 ? null : replacementSubType),
+         (String)((mask3 & 134217728) != 0 ? null : resubmissionAt),
+         (Boolean)((mask3 & 268435456) != 0 ? null : resubmissionTriggerCheck),
+         (Boolean)((mask3 & 536870912) != 0 ? null : sendNotification),
+         (Case.SupportQueue)((mask3 & 1073741824) != 0 ? null : supportQueue),
+         (Boolean)((mask3 & -2147483648) != 0 ? null : supportRequested),
+         (Case.SupportType)((mask4 & 1) != 0 ? null : supportType),
+         (Boolean)((mask4 & 2) != 0 ? null : supportWithCaseHandover),
+         (Boolean)((mask4 & 4) != 0 ? null : supportWithInformationRequest),
+         (Case.WaitingReason)((mask4 & 8) != 0 ? null : waitingReason),
+         (String)((mask4 & 16) != 0 ? null : accountRegion),
+         (Case.DetailAnalysisType)((mask4 & 32) != 0 ? null : detailAnalysisType),
+         (Boolean)((mask4 & 64) != 0 ? null : displayWorkOrderSection),
+         (String)((mask4 & 128) != 0 ? null : location),
+         (String)((mask4 & 256) != 0 ? null : pDFButlerDocAlternativeName),
+         (Boolean)((mask4 & 512) != 0 ? null : relevantForDetailAnalysis),
+         (Boolean)((mask4 & 1024) != 0 ? null : thirdLevelSupportRequest),
+         (String)((mask4 & 2048) != 0 ? null : daveCaseRefId),
+         (String)((mask4 & 4096) != 0 ? null : appVersion),
+         (Boolean)((mask4 & 8192) != 0 ? null : assetCrossCheck),
+         (Double)((mask4 & 16384) != 0 ? null : averageNetCaseHandlingTime),
+         (Double)((mask4 & 32768) != 0 ? null : averageRequestHandlingTime),
+         (Double)((mask4 & 65536) != 0 ? null : averageRequestIdleTime),
+         (String)((mask4 & 131072) != 0 ? null : bicycleBrandIbd),
+         (Boolean)((mask4 & 262144) != 0 ? null : bikeComponents),
+         (String)((mask4 & 524288) != 0 ? null : boschSystemId),
+         (String)((mask4 & 1048576) != 0 ? null : browserVersion),
+         (Case.Browser)((mask4 & 2097152) != 0 ? null : browser),
+         (String)((mask4 & 4194304) != 0 ? null : caseReOpenedTime),
+         (String)((mask4 & 8388608) != 0 ? null : caseReopenDateTime),
+         (String)((mask4 & 16777216) != 0 ? null : companyName),
+         (String)((mask4 & 33554432) != 0 ? null : componentBattery),
+         (String)((mask4 & 67108864) != 0 ? null : componentDriveUnit),
+         (String)((mask4 & 134217728) != 0 ? null : customShippingAddress),
+         (String)((mask4 & 268435456) != 0 ? null : customShippingRecipient),
+         (LocalDate)((mask4 & 536870912) != 0 ? null : dateOfCreation),
+         (String)((mask4 & 1073741824) != 0 ? null : displaySwVersion),
+         (String)((mask4 & -2147483648) != 0 ? null : display),
+         (String)((mask5 & 1) != 0 ? null : hubFirmwareVersion),
+         (String)((mask5 & 2) != 0 ? null : hubSerialNumber),
+         (Boolean)((mask5 & 4) != 0 ? null : isApprovedBySecondLevel),
+         (Boolean)((mask5 & 8) != 0 ? null : isInApproval),
+         (Boolean)((mask5 & 16) != 0 ? null : isProductHierarchyBased),
+         (String)((mask5 & 32) != 0 ? null : issueClassificationIbd),
+         (Double)((mask5 & 64) != 0 ? null : netCaseHandlingTime),
+         (String)((mask5 & 128) != 0 ? null : osVersion),
+         (String)((mask5 & 256) != 0 ? null : phoneModel),
+         (Case.PhoneOs)((mask5 & 512) != 0 ? null : phoneOs),
+         (String)((mask5 & 1024) != 0 ? null : productFamilyIbd),
+         (String)((mask5 & 2048) != 0 ? null : productIbd),
+         (LocalDate)((mask5 & 4096) != 0 ? null : purchaseDateIbd),
+         (Boolean)((mask5 & 8192) != 0 ? null : relevantForSecondCheck),
+         (Case.ReplacementDecision)((mask5 & 16384) != 0 ? null : replacementDecision),
+         (String)((mask5 & 32768) != 0 ? null : secondCheckComment),
+         (Boolean)((mask5 & 65536) != 0 ? null : secondCheckManual),
+         (Boolean)((mask5 & 131072) != 0 ? null : secondCheckSystem),
+         (String)((mask5 & 262144) != 0 ? null : serialNumberIbd),
+         (String)((mask5 & 524288) != 0 ? null : serialNumber),
+         (String)((mask5 & 1048576) != 0 ? null : shippingCity),
+         (String)((mask5 & 2097152) != 0 ? null : shippingCountry),
+         (String)((mask5 & 4194304) != 0 ? null : shippingStreet),
+         (String)((mask5 & 8388608) != 0 ? null : shippingZipPostalCode),
+         (String)((mask5 & 16777216) != 0 ? null : statusChangedTime),
+         (Double)((mask5 & 33554432) != 0 ? null : timeInStatusNew),
+         (Double)((mask5 & 67108864) != 0 ? null : timeInStatusOpen),
+         (Double)((mask5 & 134217728) != 0 ? null : timeInStatusWaiting),
+         (Double)((mask5 & 268435456) != 0 ? null : timeInStatusWorking),
+         (Double)((mask5 & 536870912) != 0 ? null : totalAgentHandlingTime),
+         (Double)((mask5 & 1073741824) != 0 ? null : totalCaseHandlingTime),
+         (Double)((mask5 & -2147483648) != 0 ? null : totalCaseIdleTime),
+         (String)((mask6 & 1) != 0 ? null : userId),
+         (String)((mask6 & 2) != 0 ? null : warrantyStatus),
+         (LocalDate)((mask6 & 4) != 0 ? null : anonymizeDate),
+         (String)((mask6 & 8) != 0 ? null : connectedServices),
+         (Boolean)((mask6 & 16) != 0 ? null : isAnonymized),
+         (List)((mask6 & 32) != 0 ? null : transactionId),
+         (List)((mask6 & 64) != 0 ? null : attachments),
+         (List)((mask6 & 128) != 0 ? null : externalFileJunctions)
       );
    }
 
@@ -3659,1024 +3659,1024 @@ public final class Case {
    }
 
    public static Case copy$default(
-      Case var0,
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Case.Type var17,
-      String var18,
-      Case.Status var19,
-      Case.Reason var20,
-      Case.Origin var21,
-      Case.Language var22,
-      String var23,
-      Case.Priority var24,
-      String var25,
-      Boolean var26,
-      String var27,
-      Boolean var28,
-      String var29,
-      Boolean var30,
-      String var31,
-      String var32,
-      Boolean var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      String var42,
-      String var43,
-      String var44,
-      String var45,
-      String var46,
-      String var47,
-      String var48,
-      String var49,
-      String var50,
-      Case.BicycleBrand var51,
-      Double var52,
-      String var53,
-      Boolean var54,
-      String var55,
-      Case.CaseResolution var56,
-      String var57,
-      Boolean var58,
-      Case.Country var59,
-      String var60,
-      String var61,
-      Case.DaveIncident var62,
-      String var63,
-      Case.DaveSentiment var64,
-      Case.DaveSource var65,
-      String var66,
-      LocalDate var67,
-      Case.EBikeClass var68,
-      String var69,
-      Case.GenesysAccountCodes var70,
-      String var71,
-      String var72,
-      String var73,
-      Boolean var74,
-      Boolean var75,
-      Case.CustomLanguage var76,
-      String var77,
-      Boolean var78,
-      String var79,
-      Double var80,
-      Double var81,
-      Double var82,
-      String var83,
-      String var84,
-      Boolean var85,
-      LocalDate var86,
-      Case.Region var87,
-      Double var88,
-      Boolean var89,
-      Boolean var90,
-      Case.ReplacementSubType var91,
-      String var92,
-      Boolean var93,
-      Boolean var94,
-      Case.SupportQueue var95,
-      Boolean var96,
-      Case.SupportType var97,
-      Boolean var98,
-      Boolean var99,
-      Case.WaitingReason var100,
-      String var101,
-      Case.DetailAnalysisType var102,
-      Boolean var103,
-      String var104,
-      String var105,
-      Boolean var106,
-      Boolean var107,
-      String var108,
-      String var109,
-      Boolean var110,
-      Double var111,
-      Double var112,
-      Double var113,
-      String var114,
-      Boolean var115,
-      String var116,
-      String var117,
-      Case.Browser var118,
-      String var119,
-      String var120,
-      String var121,
-      String var122,
-      String var123,
-      String var124,
-      String var125,
-      LocalDate var126,
-      String var127,
-      String var128,
-      String var129,
-      String var130,
-      Boolean var131,
-      Boolean var132,
-      Boolean var133,
-      String var134,
-      Double var135,
-      String var136,
-      String var137,
-      Case.PhoneOs var138,
-      String var139,
-      String var140,
-      LocalDate var141,
-      Boolean var142,
-      Case.ReplacementDecision var143,
-      String var144,
-      Boolean var145,
-      Boolean var146,
-      String var147,
-      String var148,
-      String var149,
-      String var150,
-      String var151,
-      String var152,
-      String var153,
-      Double var154,
-      Double var155,
-      Double var156,
-      Double var157,
-      Double var158,
-      Double var159,
-      Double var160,
-      String var161,
-      String var162,
-      LocalDate var163,
-      String var164,
-      Boolean var165,
-      List var166,
-      List var167,
-      List var168,
-      int var169,
-      int var170,
-      int var171,
-      int var172,
-      int var173,
-      int var174,
-      Object var175
+      Case source,
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String caseNumber,
+      String contactId,
+      String accountId,
+      String assetId,
+      String productId,
+      String entitlementId,
+      String sourceId,
+      String businessHoursId,
+      String parentId,
+      String suppliedName,
+      String suppliedEmail,
+      String suppliedPhone,
+      String suppliedCompany,
+      Case.Type type,
+      String recordTypeId,
+      Case.Status status,
+      Case.Reason reason,
+      Case.Origin origin,
+      Case.Language language,
+      String subject,
+      Case.Priority priority,
+      String description,
+      Boolean isClosed,
+      String closedDate,
+      Boolean isEscalated,
+      String ownerId,
+      Boolean isClosedOnCreate,
+      String slaStartDate,
+      String slaExitDate,
+      Boolean isStopped,
+      String stopStartDate,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String contactPhone,
+      String contactMobile,
+      String contactEmail,
+      String contactFax,
+      String comments,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String serviceContractId,
+      String milestoneStatus,
+      String accountCaseRecordType,
+      String additionalComments,
+      Case.BicycleBrand bicycleBrand,
+      Double callWaitTime,
+      String callerPhoneNumber,
+      Boolean canOverrideLogisticDecision,
+      String caseClassification,
+      Case.CaseResolution caseResolution,
+      String caseStatusUpdateDateTime,
+      Boolean consumerReplacementDecisionCompleted,
+      Case.Country country,
+      String daveAgent,
+      String daveCreatedDate,
+      Case.DaveIncident daveIncident,
+      String daveInternalComments,
+      Case.DaveSentiment daveSentiment,
+      Case.DaveSource daveSource,
+      String decisionReason,
+      LocalDate dueDate,
+      Case.EBikeClass eBikeClass,
+      String firstAssignedQueue,
+      Case.GenesysAccountCodes genesysAccountCodes,
+      String genesysQueue,
+      String initialQueueOwner,
+      String interactionId,
+      Boolean isCrossChecked,
+      Boolean isPickupRequired,
+      Case.CustomLanguage customLanguage,
+      String lastAssignedQueue,
+      Boolean logisticDecisionProposalUnconfirmed,
+      String mediaType,
+      Double numberOfInboundRequests,
+      Double numberOfOutboundCalls,
+      Double numberOfOutboundRequests,
+      String outboundEmail,
+      String overRuleReason,
+      Boolean pickUpDecision,
+      LocalDate purchaseDate,
+      Case.Region region,
+      Double reopenCounter,
+      Boolean replacementAccepted,
+      Boolean replacementProposalDeclined,
+      Case.ReplacementSubType replacementSubType,
+      String resubmissionAt,
+      Boolean resubmissionTriggerCheck,
+      Boolean sendNotification,
+      Case.SupportQueue supportQueue,
+      Boolean supportRequested,
+      Case.SupportType supportType,
+      Boolean supportWithCaseHandover,
+      Boolean supportWithInformationRequest,
+      Case.WaitingReason waitingReason,
+      String accountRegion,
+      Case.DetailAnalysisType detailAnalysisType,
+      Boolean displayWorkOrderSection,
+      String location,
+      String pDFButlerDocAlternativeName,
+      Boolean relevantForDetailAnalysis,
+      Boolean thirdLevelSupportRequest,
+      String daveCaseRefId,
+      String appVersion,
+      Boolean assetCrossCheck,
+      Double averageNetCaseHandlingTime,
+      Double averageRequestHandlingTime,
+      Double averageRequestIdleTime,
+      String bicycleBrandIbd,
+      Boolean bikeComponents,
+      String boschSystemId,
+      String browserVersion,
+      Case.Browser browser,
+      String caseReOpenedTime,
+      String caseReopenDateTime,
+      String companyName,
+      String componentBattery,
+      String componentDriveUnit,
+      String customShippingAddress,
+      String customShippingRecipient,
+      LocalDate dateOfCreation,
+      String displaySwVersion,
+      String display,
+      String hubFirmwareVersion,
+      String hubSerialNumber,
+      Boolean isApprovedBySecondLevel,
+      Boolean isInApproval,
+      Boolean isProductHierarchyBased,
+      String issueClassificationIbd,
+      Double netCaseHandlingTime,
+      String osVersion,
+      String phoneModel,
+      Case.PhoneOs phoneOs,
+      String productFamilyIbd,
+      String productIbd,
+      LocalDate purchaseDateIbd,
+      Boolean relevantForSecondCheck,
+      Case.ReplacementDecision replacementDecision,
+      String secondCheckComment,
+      Boolean secondCheckManual,
+      Boolean secondCheckSystem,
+      String serialNumberIbd,
+      String serialNumber,
+      String shippingCity,
+      String shippingCountry,
+      String shippingStreet,
+      String shippingZipPostalCode,
+      String statusChangedTime,
+      Double timeInStatusNew,
+      Double timeInStatusOpen,
+      Double timeInStatusWaiting,
+      Double timeInStatusWorking,
+      Double totalAgentHandlingTime,
+      Double totalCaseHandlingTime,
+      Double totalCaseIdleTime,
+      String userId,
+      String warrantyStatus,
+      LocalDate anonymizeDate,
+      String connectedServices,
+      Boolean isAnonymized,
+      List transactionId,
+      List attachments,
+      List externalFileJunctions,
+      int mask1,
+      int mask2,
+      int mask3,
+      int mask4,
+      int mask5,
+      int mask6,
+      Object marker
    ) {
-      if ((var169 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask1 & 1) != 0) {
+         id = source.id;
       }
 
-      if ((var169 & 2) != 0) {
-         var2 = var0.isDeleted;
+      if ((mask1 & 2) != 0) {
+         isDeleted = source.isDeleted;
       }
 
-      if ((var169 & 4) != 0) {
-         var3 = var0.masterRecordId;
+      if ((mask1 & 4) != 0) {
+         masterRecordId = source.masterRecordId;
       }
 
-      if ((var169 & 8) != 0) {
-         var4 = var0.caseNumber;
+      if ((mask1 & 8) != 0) {
+         caseNumber = source.caseNumber;
       }
 
-      if ((var169 & 16) != 0) {
-         var5 = var0.contactId;
+      if ((mask1 & 16) != 0) {
+         contactId = source.contactId;
       }
 
-      if ((var169 & 32) != 0) {
-         var6 = var0.accountId;
+      if ((mask1 & 32) != 0) {
+         accountId = source.accountId;
       }
 
-      if ((var169 & 64) != 0) {
-         var7 = var0.assetId;
+      if ((mask1 & 64) != 0) {
+         assetId = source.assetId;
       }
 
-      if ((var169 & 128) != 0) {
-         var8 = var0.productId;
+      if ((mask1 & 128) != 0) {
+         productId = source.productId;
       }
 
-      if ((var169 & 256) != 0) {
-         var9 = var0.entitlementId;
+      if ((mask1 & 256) != 0) {
+         entitlementId = source.entitlementId;
       }
 
-      if ((var169 & 512) != 0) {
-         var10 = var0.sourceId;
+      if ((mask1 & 512) != 0) {
+         sourceId = source.sourceId;
       }
 
-      if ((var169 & 1024) != 0) {
-         var11 = var0.businessHoursId;
+      if ((mask1 & 1024) != 0) {
+         businessHoursId = source.businessHoursId;
       }
 
-      if ((var169 & 2048) != 0) {
-         var12 = var0.parentId;
+      if ((mask1 & 2048) != 0) {
+         parentId = source.parentId;
       }
 
-      if ((var169 & 4096) != 0) {
-         var13 = var0.suppliedName;
+      if ((mask1 & 4096) != 0) {
+         suppliedName = source.suppliedName;
       }
 
-      if ((var169 & 8192) != 0) {
-         var14 = var0.suppliedEmail;
+      if ((mask1 & 8192) != 0) {
+         suppliedEmail = source.suppliedEmail;
       }
 
-      if ((var169 & 16384) != 0) {
-         var15 = var0.suppliedPhone;
+      if ((mask1 & 16384) != 0) {
+         suppliedPhone = source.suppliedPhone;
       }
 
-      if ((var169 & 32768) != 0) {
-         var16 = var0.suppliedCompany;
+      if ((mask1 & 32768) != 0) {
+         suppliedCompany = source.suppliedCompany;
       }
 
-      if ((var169 & 65536) != 0) {
-         var17 = var0.type;
+      if ((mask1 & 65536) != 0) {
+         type = source.type;
       }
 
-      if ((var169 & 131072) != 0) {
-         var18 = var0.recordTypeId;
+      if ((mask1 & 131072) != 0) {
+         recordTypeId = source.recordTypeId;
       }
 
-      if ((var169 & 262144) != 0) {
-         var19 = var0.status;
+      if ((mask1 & 262144) != 0) {
+         status = source.status;
       }
 
-      if ((var169 & 524288) != 0) {
-         var20 = var0.reason;
+      if ((mask1 & 524288) != 0) {
+         reason = source.reason;
       }
 
-      if ((var169 & 1048576) != 0) {
-         var21 = var0.origin;
+      if ((mask1 & 1048576) != 0) {
+         origin = source.origin;
       }
 
-      if ((var169 & 2097152) != 0) {
-         var22 = var0.language;
+      if ((mask1 & 2097152) != 0) {
+         language = source.language;
       }
 
-      if ((var169 & 4194304) != 0) {
-         var23 = var0.subject;
+      if ((mask1 & 4194304) != 0) {
+         subject = source.subject;
       }
 
-      if ((var169 & 8388608) != 0) {
-         var24 = var0.priority;
+      if ((mask1 & 8388608) != 0) {
+         priority = source.priority;
       }
 
-      if ((var169 & 16777216) != 0) {
-         var25 = var0.description;
+      if ((mask1 & 16777216) != 0) {
+         description = source.description;
       }
 
-      if ((var169 & 33554432) != 0) {
-         var26 = var0.isClosed;
+      if ((mask1 & 33554432) != 0) {
+         isClosed = source.isClosed;
       }
 
-      if ((var169 & 67108864) != 0) {
-         var27 = var0.closedDate;
+      if ((mask1 & 67108864) != 0) {
+         closedDate = source.closedDate;
       }
 
-      if ((var169 & 134217728) != 0) {
-         var28 = var0.isEscalated;
+      if ((mask1 & 134217728) != 0) {
+         isEscalated = source.isEscalated;
       }
 
-      if ((var169 & 268435456) != 0) {
-         var29 = var0.ownerId;
+      if ((mask1 & 268435456) != 0) {
+         ownerId = source.ownerId;
       }
 
-      if ((var169 & 536870912) != 0) {
-         var30 = var0.isClosedOnCreate;
+      if ((mask1 & 536870912) != 0) {
+         isClosedOnCreate = source.isClosedOnCreate;
       }
 
-      if ((var169 & 1073741824) != 0) {
-         var31 = var0.slaStartDate;
+      if ((mask1 & 1073741824) != 0) {
+         slaStartDate = source.slaStartDate;
       }
 
-      if ((var169 & -2147483648) != 0) {
-         var32 = var0.slaExitDate;
+      if ((mask1 & -2147483648) != 0) {
+         slaExitDate = source.slaExitDate;
       }
 
-      if ((var170 & 1) != 0) {
-         var33 = var0.isStopped;
+      if ((mask2 & 1) != 0) {
+         isStopped = source.isStopped;
       }
 
-      if ((var170 & 2) != 0) {
-         var34 = var0.stopStartDate;
+      if ((mask2 & 2) != 0) {
+         stopStartDate = source.stopStartDate;
       }
 
-      if ((var170 & 4) != 0) {
-         var35 = var0.createdDate;
+      if ((mask2 & 4) != 0) {
+         createdDate = source.createdDate;
       }
 
-      if ((var170 & 8) != 0) {
-         var36 = var0.createdById;
+      if ((mask2 & 8) != 0) {
+         createdById = source.createdById;
       }
 
-      if ((var170 & 16) != 0) {
-         var37 = var0.lastModifiedDate;
+      if ((mask2 & 16) != 0) {
+         lastModifiedDate = source.lastModifiedDate;
       }
 
-      if ((var170 & 32) != 0) {
-         var38 = var0.lastModifiedById;
+      if ((mask2 & 32) != 0) {
+         lastModifiedById = source.lastModifiedById;
       }
 
-      if ((var170 & 64) != 0) {
-         var39 = var0.systemModstamp;
+      if ((mask2 & 64) != 0) {
+         systemModstamp = source.systemModstamp;
       }
 
-      if ((var170 & 128) != 0) {
-         var40 = var0.contactPhone;
+      if ((mask2 & 128) != 0) {
+         contactPhone = source.contactPhone;
       }
 
-      if ((var170 & 256) != 0) {
-         var41 = var0.contactMobile;
+      if ((mask2 & 256) != 0) {
+         contactMobile = source.contactMobile;
       }
 
-      if ((var170 & 512) != 0) {
-         var42 = var0.contactEmail;
+      if ((mask2 & 512) != 0) {
+         contactEmail = source.contactEmail;
       }
 
-      if ((var170 & 1024) != 0) {
-         var43 = var0.contactFax;
+      if ((mask2 & 1024) != 0) {
+         contactFax = source.contactFax;
       }
 
-      if ((var170 & 2048) != 0) {
-         var44 = var0.comments;
+      if ((mask2 & 2048) != 0) {
+         comments = source.comments;
       }
 
-      if ((var170 & 4096) != 0) {
-         var45 = var0.lastViewedDate;
+      if ((mask2 & 4096) != 0) {
+         lastViewedDate = source.lastViewedDate;
       }
 
-      if ((var170 & 8192) != 0) {
-         var46 = var0.lastReferencedDate;
+      if ((mask2 & 8192) != 0) {
+         lastReferencedDate = source.lastReferencedDate;
       }
 
-      if ((var170 & 16384) != 0) {
-         var47 = var0.serviceContractId;
+      if ((mask2 & 16384) != 0) {
+         serviceContractId = source.serviceContractId;
       }
 
-      if ((var170 & 32768) != 0) {
-         var48 = var0.milestoneStatus;
+      if ((mask2 & 32768) != 0) {
+         milestoneStatus = source.milestoneStatus;
       }
 
-      if ((var170 & 65536) != 0) {
-         var49 = var0.accountCaseRecordType;
+      if ((mask2 & 65536) != 0) {
+         accountCaseRecordType = source.accountCaseRecordType;
       }
 
-      if ((var170 & 131072) != 0) {
-         var50 = var0.additionalComments;
+      if ((mask2 & 131072) != 0) {
+         additionalComments = source.additionalComments;
       }
 
-      if ((var170 & 262144) != 0) {
-         var51 = var0.bicycleBrand;
+      if ((mask2 & 262144) != 0) {
+         bicycleBrand = source.bicycleBrand;
       }
 
-      if ((var170 & 524288) != 0) {
-         var52 = var0.callWaitTime;
+      if ((mask2 & 524288) != 0) {
+         callWaitTime = source.callWaitTime;
       }
 
-      if ((var170 & 1048576) != 0) {
-         var53 = var0.callerPhoneNumber;
+      if ((mask2 & 1048576) != 0) {
+         callerPhoneNumber = source.callerPhoneNumber;
       }
 
-      if ((var170 & 2097152) != 0) {
-         var54 = var0.canOverrideLogisticDecision;
+      if ((mask2 & 2097152) != 0) {
+         canOverrideLogisticDecision = source.canOverrideLogisticDecision;
       }
 
-      if ((var170 & 4194304) != 0) {
-         var55 = var0.caseClassification;
+      if ((mask2 & 4194304) != 0) {
+         caseClassification = source.caseClassification;
       }
 
-      if ((var170 & 8388608) != 0) {
-         var56 = var0.caseResolution;
+      if ((mask2 & 8388608) != 0) {
+         caseResolution = source.caseResolution;
       }
 
-      if ((var170 & 16777216) != 0) {
-         var57 = var0.caseStatusUpdateDateTime;
+      if ((mask2 & 16777216) != 0) {
+         caseStatusUpdateDateTime = source.caseStatusUpdateDateTime;
       }
 
-      if ((var170 & 33554432) != 0) {
-         var58 = var0.consumerReplacementDecisionCompleted;
+      if ((mask2 & 33554432) != 0) {
+         consumerReplacementDecisionCompleted = source.consumerReplacementDecisionCompleted;
       }
 
-      if ((var170 & 67108864) != 0) {
-         var59 = var0.country;
+      if ((mask2 & 67108864) != 0) {
+         country = source.country;
       }
 
-      if ((var170 & 134217728) != 0) {
-         var60 = var0.daveAgent;
+      if ((mask2 & 134217728) != 0) {
+         daveAgent = source.daveAgent;
       }
 
-      if ((var170 & 268435456) != 0) {
-         var61 = var0.daveCreatedDate;
+      if ((mask2 & 268435456) != 0) {
+         daveCreatedDate = source.daveCreatedDate;
       }
 
-      if ((var170 & 536870912) != 0) {
-         var62 = var0.daveIncident;
+      if ((mask2 & 536870912) != 0) {
+         daveIncident = source.daveIncident;
       }
 
-      if ((var170 & 1073741824) != 0) {
-         var63 = var0.daveInternalComments;
+      if ((mask2 & 1073741824) != 0) {
+         daveInternalComments = source.daveInternalComments;
       }
 
-      if ((var170 & -2147483648) != 0) {
-         var64 = var0.daveSentiment;
+      if ((mask2 & -2147483648) != 0) {
+         daveSentiment = source.daveSentiment;
       }
 
-      if ((var171 & 1) != 0) {
-         var65 = var0.daveSource;
+      if ((mask3 & 1) != 0) {
+         daveSource = source.daveSource;
       }
 
-      if ((var171 & 2) != 0) {
-         var66 = var0.decisionReason;
+      if ((mask3 & 2) != 0) {
+         decisionReason = source.decisionReason;
       }
 
-      if ((var171 & 4) != 0) {
-         var67 = var0.dueDate;
+      if ((mask3 & 4) != 0) {
+         dueDate = source.dueDate;
       }
 
-      if ((var171 & 8) != 0) {
-         var68 = var0.eBikeClass;
+      if ((mask3 & 8) != 0) {
+         eBikeClass = source.eBikeClass;
       }
 
-      if ((var171 & 16) != 0) {
-         var69 = var0.firstAssignedQueue;
+      if ((mask3 & 16) != 0) {
+         firstAssignedQueue = source.firstAssignedQueue;
       }
 
-      if ((var171 & 32) != 0) {
-         var70 = var0.genesysAccountCodes;
+      if ((mask3 & 32) != 0) {
+         genesysAccountCodes = source.genesysAccountCodes;
       }
 
-      if ((var171 & 64) != 0) {
-         var71 = var0.genesysQueue;
+      if ((mask3 & 64) != 0) {
+         genesysQueue = source.genesysQueue;
       }
 
-      if ((var171 & 128) != 0) {
-         var72 = var0.initialQueueOwner;
+      if ((mask3 & 128) != 0) {
+         initialQueueOwner = source.initialQueueOwner;
       }
 
-      if ((var171 & 256) != 0) {
-         var73 = var0.interactionId;
+      if ((mask3 & 256) != 0) {
+         interactionId = source.interactionId;
       }
 
-      if ((var171 & 512) != 0) {
-         var74 = var0.isCrossChecked;
+      if ((mask3 & 512) != 0) {
+         isCrossChecked = source.isCrossChecked;
       }
 
-      if ((var171 & 1024) != 0) {
-         var75 = var0.isPickupRequired;
+      if ((mask3 & 1024) != 0) {
+         isPickupRequired = source.isPickupRequired;
       }
 
-      if ((var171 & 2048) != 0) {
-         var76 = var0.customLanguage;
+      if ((mask3 & 2048) != 0) {
+         customLanguage = source.customLanguage;
       }
 
-      if ((var171 & 4096) != 0) {
-         var77 = var0.lastAssignedQueue;
+      if ((mask3 & 4096) != 0) {
+         lastAssignedQueue = source.lastAssignedQueue;
       }
 
-      if ((var171 & 8192) != 0) {
-         var78 = var0.logisticDecisionProposalUnconfirmed;
+      if ((mask3 & 8192) != 0) {
+         logisticDecisionProposalUnconfirmed = source.logisticDecisionProposalUnconfirmed;
       }
 
-      if ((var171 & 16384) != 0) {
-         var79 = var0.mediaType;
+      if ((mask3 & 16384) != 0) {
+         mediaType = source.mediaType;
       }
 
-      if ((var171 & 32768) != 0) {
-         var80 = var0.numberOfInboundRequests;
+      if ((mask3 & 32768) != 0) {
+         numberOfInboundRequests = source.numberOfInboundRequests;
       }
 
-      if ((var171 & 65536) != 0) {
-         var81 = var0.numberOfOutboundCalls;
+      if ((mask3 & 65536) != 0) {
+         numberOfOutboundCalls = source.numberOfOutboundCalls;
       }
 
-      if ((var171 & 131072) != 0) {
-         var82 = var0.numberOfOutboundRequests;
+      if ((mask3 & 131072) != 0) {
+         numberOfOutboundRequests = source.numberOfOutboundRequests;
       }
 
-      if ((var171 & 262144) != 0) {
-         var83 = var0.outboundEmail;
+      if ((mask3 & 262144) != 0) {
+         outboundEmail = source.outboundEmail;
       }
 
-      if ((var171 & 524288) != 0) {
-         var84 = var0.overRuleReason;
+      if ((mask3 & 524288) != 0) {
+         overRuleReason = source.overRuleReason;
       }
 
-      if ((var171 & 1048576) != 0) {
-         var85 = var0.pickUpDecision;
+      if ((mask3 & 1048576) != 0) {
+         pickUpDecision = source.pickUpDecision;
       }
 
-      if ((var171 & 2097152) != 0) {
-         var86 = var0.purchaseDate;
+      if ((mask3 & 2097152) != 0) {
+         purchaseDate = source.purchaseDate;
       }
 
-      if ((var171 & 4194304) != 0) {
-         var87 = var0.region;
+      if ((mask3 & 4194304) != 0) {
+         region = source.region;
       }
 
-      if ((var171 & 8388608) != 0) {
-         var88 = var0.reopenCounter;
+      if ((mask3 & 8388608) != 0) {
+         reopenCounter = source.reopenCounter;
       }
 
-      if ((var171 & 16777216) != 0) {
-         var89 = var0.replacementAccepted;
+      if ((mask3 & 16777216) != 0) {
+         replacementAccepted = source.replacementAccepted;
       }
 
-      if ((var171 & 33554432) != 0) {
-         var90 = var0.replacementProposalDeclined;
+      if ((mask3 & 33554432) != 0) {
+         replacementProposalDeclined = source.replacementProposalDeclined;
       }
 
-      if ((var171 & 67108864) != 0) {
-         var91 = var0.replacementSubType;
+      if ((mask3 & 67108864) != 0) {
+         replacementSubType = source.replacementSubType;
       }
 
-      if ((var171 & 134217728) != 0) {
-         var92 = var0.resubmissionAt;
+      if ((mask3 & 134217728) != 0) {
+         resubmissionAt = source.resubmissionAt;
       }
 
-      if ((var171 & 268435456) != 0) {
-         var93 = var0.resubmissionTriggerCheck;
+      if ((mask3 & 268435456) != 0) {
+         resubmissionTriggerCheck = source.resubmissionTriggerCheck;
       }
 
-      if ((var171 & 536870912) != 0) {
-         var94 = var0.sendNotification;
+      if ((mask3 & 536870912) != 0) {
+         sendNotification = source.sendNotification;
       }
 
-      if ((var171 & 1073741824) != 0) {
-         var95 = var0.supportQueue;
+      if ((mask3 & 1073741824) != 0) {
+         supportQueue = source.supportQueue;
       }
 
-      if ((var171 & -2147483648) != 0) {
-         var96 = var0.supportRequested;
+      if ((mask3 & -2147483648) != 0) {
+         supportRequested = source.supportRequested;
       }
 
-      if ((var172 & 1) != 0) {
-         var97 = var0.supportType;
+      if ((mask4 & 1) != 0) {
+         supportType = source.supportType;
       }
 
-      if ((var172 & 2) != 0) {
-         var98 = var0.supportWithCaseHandover;
+      if ((mask4 & 2) != 0) {
+         supportWithCaseHandover = source.supportWithCaseHandover;
       }
 
-      if ((var172 & 4) != 0) {
-         var99 = var0.supportWithInformationRequest;
+      if ((mask4 & 4) != 0) {
+         supportWithInformationRequest = source.supportWithInformationRequest;
       }
 
-      if ((var172 & 8) != 0) {
-         var100 = var0.waitingReason;
+      if ((mask4 & 8) != 0) {
+         waitingReason = source.waitingReason;
       }
 
-      if ((var172 & 16) != 0) {
-         var101 = var0.accountRegion;
+      if ((mask4 & 16) != 0) {
+         accountRegion = source.accountRegion;
       }
 
-      if ((var172 & 32) != 0) {
-         var102 = var0.detailAnalysisType;
+      if ((mask4 & 32) != 0) {
+         detailAnalysisType = source.detailAnalysisType;
       }
 
-      if ((var172 & 64) != 0) {
-         var103 = var0.displayWorkOrderSection;
+      if ((mask4 & 64) != 0) {
+         displayWorkOrderSection = source.displayWorkOrderSection;
       }
 
-      if ((var172 & 128) != 0) {
-         var104 = var0.location;
+      if ((mask4 & 128) != 0) {
+         location = source.location;
       }
 
-      if ((var172 & 256) != 0) {
-         var105 = var0.pDFButlerDocAlternativeName;
+      if ((mask4 & 256) != 0) {
+         pDFButlerDocAlternativeName = source.pDFButlerDocAlternativeName;
       }
 
-      if ((var172 & 512) != 0) {
-         var106 = var0.relevantForDetailAnalysis;
+      if ((mask4 & 512) != 0) {
+         relevantForDetailAnalysis = source.relevantForDetailAnalysis;
       }
 
-      if ((var172 & 1024) != 0) {
-         var107 = var0.thirdLevelSupportRequest;
+      if ((mask4 & 1024) != 0) {
+         thirdLevelSupportRequest = source.thirdLevelSupportRequest;
       }
 
-      if ((var172 & 2048) != 0) {
-         var108 = var0.daveCaseRefId;
+      if ((mask4 & 2048) != 0) {
+         daveCaseRefId = source.daveCaseRefId;
       }
 
-      if ((var172 & 4096) != 0) {
-         var109 = var0.appVersion;
+      if ((mask4 & 4096) != 0) {
+         appVersion = source.appVersion;
       }
 
-      if ((var172 & 8192) != 0) {
-         var110 = var0.assetCrossCheck;
+      if ((mask4 & 8192) != 0) {
+         assetCrossCheck = source.assetCrossCheck;
       }
 
-      if ((var172 & 16384) != 0) {
-         var111 = var0.averageNetCaseHandlingTime;
+      if ((mask4 & 16384) != 0) {
+         averageNetCaseHandlingTime = source.averageNetCaseHandlingTime;
       }
 
-      if ((var172 & 32768) != 0) {
-         var112 = var0.averageRequestHandlingTime;
+      if ((mask4 & 32768) != 0) {
+         averageRequestHandlingTime = source.averageRequestHandlingTime;
       }
 
-      if ((var172 & 65536) != 0) {
-         var113 = var0.averageRequestIdleTime;
+      if ((mask4 & 65536) != 0) {
+         averageRequestIdleTime = source.averageRequestIdleTime;
       }
 
-      if ((var172 & 131072) != 0) {
-         var114 = var0.bicycleBrandIbd;
+      if ((mask4 & 131072) != 0) {
+         bicycleBrandIbd = source.bicycleBrandIbd;
       }
 
-      if ((var172 & 262144) != 0) {
-         var115 = var0.bikeComponents;
+      if ((mask4 & 262144) != 0) {
+         bikeComponents = source.bikeComponents;
       }
 
-      if ((var172 & 524288) != 0) {
-         var116 = var0.boschSystemId;
+      if ((mask4 & 524288) != 0) {
+         boschSystemId = source.boschSystemId;
       }
 
-      if ((var172 & 1048576) != 0) {
-         var117 = var0.browserVersion;
+      if ((mask4 & 1048576) != 0) {
+         browserVersion = source.browserVersion;
       }
 
-      if ((var172 & 2097152) != 0) {
-         var118 = var0.browser;
+      if ((mask4 & 2097152) != 0) {
+         browser = source.browser;
       }
 
-      if ((var172 & 4194304) != 0) {
-         var119 = var0.caseReOpenedTime;
+      if ((mask4 & 4194304) != 0) {
+         caseReOpenedTime = source.caseReOpenedTime;
       }
 
-      if ((var172 & 8388608) != 0) {
-         var120 = var0.caseReopenDateTime;
+      if ((mask4 & 8388608) != 0) {
+         caseReopenDateTime = source.caseReopenDateTime;
       }
 
-      if ((var172 & 16777216) != 0) {
-         var121 = var0.companyName;
+      if ((mask4 & 16777216) != 0) {
+         companyName = source.companyName;
       }
 
-      if ((var172 & 33554432) != 0) {
-         var122 = var0.componentBattery;
+      if ((mask4 & 33554432) != 0) {
+         componentBattery = source.componentBattery;
       }
 
-      if ((var172 & 67108864) != 0) {
-         var123 = var0.componentDriveUnit;
+      if ((mask4 & 67108864) != 0) {
+         componentDriveUnit = source.componentDriveUnit;
       }
 
-      if ((var172 & 134217728) != 0) {
-         var124 = var0.customShippingAddress;
+      if ((mask4 & 134217728) != 0) {
+         customShippingAddress = source.customShippingAddress;
       }
 
-      if ((var172 & 268435456) != 0) {
-         var125 = var0.customShippingRecipient;
+      if ((mask4 & 268435456) != 0) {
+         customShippingRecipient = source.customShippingRecipient;
       }
 
-      if ((var172 & 536870912) != 0) {
-         var126 = var0.dateOfCreation;
+      if ((mask4 & 536870912) != 0) {
+         dateOfCreation = source.dateOfCreation;
       }
 
-      if ((var172 & 1073741824) != 0) {
-         var127 = var0.displaySwVersion;
+      if ((mask4 & 1073741824) != 0) {
+         displaySwVersion = source.displaySwVersion;
       }
 
-      if ((var172 & -2147483648) != 0) {
-         var128 = var0.display;
+      if ((mask4 & -2147483648) != 0) {
+         display = source.display;
       }
 
-      if ((var173 & 1) != 0) {
-         var129 = var0.hubFirmwareVersion;
+      if ((mask5 & 1) != 0) {
+         hubFirmwareVersion = source.hubFirmwareVersion;
       }
 
-      if ((var173 & 2) != 0) {
-         var130 = var0.hubSerialNumber;
+      if ((mask5 & 2) != 0) {
+         hubSerialNumber = source.hubSerialNumber;
       }
 
-      if ((var173 & 4) != 0) {
-         var131 = var0.isApprovedBySecondLevel;
+      if ((mask5 & 4) != 0) {
+         isApprovedBySecondLevel = source.isApprovedBySecondLevel;
       }
 
-      if ((var173 & 8) != 0) {
-         var132 = var0.isInApproval;
+      if ((mask5 & 8) != 0) {
+         isInApproval = source.isInApproval;
       }
 
-      if ((var173 & 16) != 0) {
-         var133 = var0.isProductHierarchyBased;
+      if ((mask5 & 16) != 0) {
+         isProductHierarchyBased = source.isProductHierarchyBased;
       }
 
-      if ((var173 & 32) != 0) {
-         var134 = var0.issueClassificationIbd;
+      if ((mask5 & 32) != 0) {
+         issueClassificationIbd = source.issueClassificationIbd;
       }
 
-      if ((var173 & 64) != 0) {
-         var135 = var0.netCaseHandlingTime;
+      if ((mask5 & 64) != 0) {
+         netCaseHandlingTime = source.netCaseHandlingTime;
       }
 
-      if ((var173 & 128) != 0) {
-         var136 = var0.osVersion;
+      if ((mask5 & 128) != 0) {
+         osVersion = source.osVersion;
       }
 
-      if ((var173 & 256) != 0) {
-         var137 = var0.phoneModel;
+      if ((mask5 & 256) != 0) {
+         phoneModel = source.phoneModel;
       }
 
-      if ((var173 & 512) != 0) {
-         var138 = var0.phoneOs;
+      if ((mask5 & 512) != 0) {
+         phoneOs = source.phoneOs;
       }
 
-      if ((var173 & 1024) != 0) {
-         var139 = var0.productFamilyIbd;
+      if ((mask5 & 1024) != 0) {
+         productFamilyIbd = source.productFamilyIbd;
       }
 
-      if ((var173 & 2048) != 0) {
-         var140 = var0.productIbd;
+      if ((mask5 & 2048) != 0) {
+         productIbd = source.productIbd;
       }
 
-      if ((var173 & 4096) != 0) {
-         var141 = var0.purchaseDateIbd;
+      if ((mask5 & 4096) != 0) {
+         purchaseDateIbd = source.purchaseDateIbd;
       }
 
-      if ((var173 & 8192) != 0) {
-         var142 = var0.relevantForSecondCheck;
+      if ((mask5 & 8192) != 0) {
+         relevantForSecondCheck = source.relevantForSecondCheck;
       }
 
-      if ((var173 & 16384) != 0) {
-         var143 = var0.replacementDecision;
+      if ((mask5 & 16384) != 0) {
+         replacementDecision = source.replacementDecision;
       }
 
-      if ((var173 & 32768) != 0) {
-         var144 = var0.secondCheckComment;
+      if ((mask5 & 32768) != 0) {
+         secondCheckComment = source.secondCheckComment;
       }
 
-      if ((var173 & 65536) != 0) {
-         var145 = var0.secondCheckManual;
+      if ((mask5 & 65536) != 0) {
+         secondCheckManual = source.secondCheckManual;
       }
 
-      if ((var173 & 131072) != 0) {
-         var146 = var0.secondCheckSystem;
+      if ((mask5 & 131072) != 0) {
+         secondCheckSystem = source.secondCheckSystem;
       }
 
-      if ((var173 & 262144) != 0) {
-         var147 = var0.serialNumberIbd;
+      if ((mask5 & 262144) != 0) {
+         serialNumberIbd = source.serialNumberIbd;
       }
 
-      if ((var173 & 524288) != 0) {
-         var148 = var0.serialNumber;
+      if ((mask5 & 524288) != 0) {
+         serialNumber = source.serialNumber;
       }
 
-      if ((var173 & 1048576) != 0) {
-         var149 = var0.shippingCity;
+      if ((mask5 & 1048576) != 0) {
+         shippingCity = source.shippingCity;
       }
 
-      if ((var173 & 2097152) != 0) {
-         var150 = var0.shippingCountry;
+      if ((mask5 & 2097152) != 0) {
+         shippingCountry = source.shippingCountry;
       }
 
-      if ((var173 & 4194304) != 0) {
-         var151 = var0.shippingStreet;
+      if ((mask5 & 4194304) != 0) {
+         shippingStreet = source.shippingStreet;
       }
 
-      if ((var173 & 8388608) != 0) {
-         var152 = var0.shippingZipPostalCode;
+      if ((mask5 & 8388608) != 0) {
+         shippingZipPostalCode = source.shippingZipPostalCode;
       }
 
-      if ((var173 & 16777216) != 0) {
-         var153 = var0.statusChangedTime;
+      if ((mask5 & 16777216) != 0) {
+         statusChangedTime = source.statusChangedTime;
       }
 
-      if ((var173 & 33554432) != 0) {
-         var154 = var0.timeInStatusNew;
+      if ((mask5 & 33554432) != 0) {
+         timeInStatusNew = source.timeInStatusNew;
       }
 
-      if ((var173 & 67108864) != 0) {
-         var155 = var0.timeInStatusOpen;
+      if ((mask5 & 67108864) != 0) {
+         timeInStatusOpen = source.timeInStatusOpen;
       }
 
-      if ((var173 & 134217728) != 0) {
-         var156 = var0.timeInStatusWaiting;
+      if ((mask5 & 134217728) != 0) {
+         timeInStatusWaiting = source.timeInStatusWaiting;
       }
 
-      if ((var173 & 268435456) != 0) {
-         var157 = var0.timeInStatusWorking;
+      if ((mask5 & 268435456) != 0) {
+         timeInStatusWorking = source.timeInStatusWorking;
       }
 
-      if ((var173 & 536870912) != 0) {
-         var158 = var0.totalAgentHandlingTime;
+      if ((mask5 & 536870912) != 0) {
+         totalAgentHandlingTime = source.totalAgentHandlingTime;
       }
 
-      if ((var173 & 1073741824) != 0) {
-         var159 = var0.totalCaseHandlingTime;
+      if ((mask5 & 1073741824) != 0) {
+         totalCaseHandlingTime = source.totalCaseHandlingTime;
       }
 
-      if ((var173 & -2147483648) != 0) {
-         var160 = var0.totalCaseIdleTime;
+      if ((mask5 & -2147483648) != 0) {
+         totalCaseIdleTime = source.totalCaseIdleTime;
       }
 
-      if ((var174 & 1) != 0) {
-         var161 = var0.userId;
+      if ((mask6 & 1) != 0) {
+         userId = source.userId;
       }
 
-      if ((var174 & 2) != 0) {
-         var162 = var0.warrantyStatus;
+      if ((mask6 & 2) != 0) {
+         warrantyStatus = source.warrantyStatus;
       }
 
-      if ((var174 & 4) != 0) {
-         var163 = var0.anonymizeDate;
+      if ((mask6 & 4) != 0) {
+         anonymizeDate = source.anonymizeDate;
       }
 
-      if ((var174 & 8) != 0) {
-         var164 = var0.connectedServices;
+      if ((mask6 & 8) != 0) {
+         connectedServices = source.connectedServices;
       }
 
-      if ((var174 & 16) != 0) {
-         var165 = var0.isAnonymized;
+      if ((mask6 & 16) != 0) {
+         isAnonymized = source.isAnonymized;
       }
 
-      if ((var174 & 32) != 0) {
-         var166 = var0.transactionId;
+      if ((mask6 & 32) != 0) {
+         transactionId = source.transactionId;
       }
 
-      if ((var174 & 64) != 0) {
-         var167 = var0.attachments;
+      if ((mask6 & 64) != 0) {
+         attachments = source.attachments;
       }
 
-      if ((var174 & 128) != 0) {
-         var168 = var0.externalFileJunctions;
+      if ((mask6 & 128) != 0) {
+         externalFileJunctions = source.externalFileJunctions;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75,
-         var76,
-         var77,
-         var78,
-         var79,
-         var80,
-         var81,
-         var82,
-         var83,
-         var84,
-         var85,
-         var86,
-         var87,
-         var88,
-         var89,
-         var90,
-         var91,
-         var92,
-         var93,
-         var94,
-         var95,
-         var96,
-         var97,
-         var98,
-         var99,
-         var100,
-         var101,
-         var102,
-         var103,
-         var104,
-         var105,
-         var106,
-         var107,
-         var108,
-         var109,
-         var110,
-         var111,
-         var112,
-         var113,
-         var114,
-         var115,
-         var116,
-         var117,
-         var118,
-         var119,
-         var120,
-         var121,
-         var122,
-         var123,
-         var124,
-         var125,
-         var126,
-         var127,
-         var128,
-         var129,
-         var130,
-         var131,
-         var132,
-         var133,
-         var134,
-         var135,
-         var136,
-         var137,
-         var138,
-         var139,
-         var140,
-         var141,
-         var142,
-         var143,
-         var144,
-         var145,
-         var146,
-         var147,
-         var148,
-         var149,
-         var150,
-         var151,
-         var152,
-         var153,
-         var154,
-         var155,
-         var156,
-         var157,
-         var158,
-         var159,
-         var160,
-         var161,
-         var162,
-         var163,
-         var164,
-         var165,
-         var166,
-         var167,
-         var168
+      return source.copy(
+         id,
+         isDeleted,
+         masterRecordId,
+         caseNumber,
+         contactId,
+         accountId,
+         assetId,
+         productId,
+         entitlementId,
+         sourceId,
+         businessHoursId,
+         parentId,
+         suppliedName,
+         suppliedEmail,
+         suppliedPhone,
+         suppliedCompany,
+         type,
+         recordTypeId,
+         status,
+         reason,
+         origin,
+         language,
+         subject,
+         priority,
+         description,
+         isClosed,
+         closedDate,
+         isEscalated,
+         ownerId,
+         isClosedOnCreate,
+         slaStartDate,
+         slaExitDate,
+         isStopped,
+         stopStartDate,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         contactPhone,
+         contactMobile,
+         contactEmail,
+         contactFax,
+         comments,
+         lastViewedDate,
+         lastReferencedDate,
+         serviceContractId,
+         milestoneStatus,
+         accountCaseRecordType,
+         additionalComments,
+         bicycleBrand,
+         callWaitTime,
+         callerPhoneNumber,
+         canOverrideLogisticDecision,
+         caseClassification,
+         caseResolution,
+         caseStatusUpdateDateTime,
+         consumerReplacementDecisionCompleted,
+         country,
+         daveAgent,
+         daveCreatedDate,
+         daveIncident,
+         daveInternalComments,
+         daveSentiment,
+         daveSource,
+         decisionReason,
+         dueDate,
+         eBikeClass,
+         firstAssignedQueue,
+         genesysAccountCodes,
+         genesysQueue,
+         initialQueueOwner,
+         interactionId,
+         isCrossChecked,
+         isPickupRequired,
+         customLanguage,
+         lastAssignedQueue,
+         logisticDecisionProposalUnconfirmed,
+         mediaType,
+         numberOfInboundRequests,
+         numberOfOutboundCalls,
+         numberOfOutboundRequests,
+         outboundEmail,
+         overRuleReason,
+         pickUpDecision,
+         purchaseDate,
+         region,
+         reopenCounter,
+         replacementAccepted,
+         replacementProposalDeclined,
+         replacementSubType,
+         resubmissionAt,
+         resubmissionTriggerCheck,
+         sendNotification,
+         supportQueue,
+         supportRequested,
+         supportType,
+         supportWithCaseHandover,
+         supportWithInformationRequest,
+         waitingReason,
+         accountRegion,
+         detailAnalysisType,
+         displayWorkOrderSection,
+         location,
+         pDFButlerDocAlternativeName,
+         relevantForDetailAnalysis,
+         thirdLevelSupportRequest,
+         daveCaseRefId,
+         appVersion,
+         assetCrossCheck,
+         averageNetCaseHandlingTime,
+         averageRequestHandlingTime,
+         averageRequestIdleTime,
+         bicycleBrandIbd,
+         bikeComponents,
+         boschSystemId,
+         browserVersion,
+         browser,
+         caseReOpenedTime,
+         caseReopenDateTime,
+         companyName,
+         componentBattery,
+         componentDriveUnit,
+         customShippingAddress,
+         customShippingRecipient,
+         dateOfCreation,
+         displaySwVersion,
+         display,
+         hubFirmwareVersion,
+         hubSerialNumber,
+         isApprovedBySecondLevel,
+         isInApproval,
+         isProductHierarchyBased,
+         issueClassificationIbd,
+         netCaseHandlingTime,
+         osVersion,
+         phoneModel,
+         phoneOs,
+         productFamilyIbd,
+         productIbd,
+         purchaseDateIbd,
+         relevantForSecondCheck,
+         replacementDecision,
+         secondCheckComment,
+         secondCheckManual,
+         secondCheckSystem,
+         serialNumberIbd,
+         serialNumber,
+         shippingCity,
+         shippingCountry,
+         shippingStreet,
+         shippingZipPostalCode,
+         statusChangedTime,
+         timeInStatusNew,
+         timeInStatusOpen,
+         timeInStatusWaiting,
+         timeInStatusWorking,
+         totalAgentHandlingTime,
+         totalCaseHandlingTime,
+         totalCaseIdleTime,
+         userId,
+         warrantyStatus,
+         anonymizeDate,
+         connectedServices,
+         isAnonymized,
+         transactionId,
+         attachments,
+         externalFileJunctions
       );
    }
 
@@ -5198,342 +5198,342 @@ public final class Case {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Case var2)) {
+      } else if (!(other instanceof Case otherCase)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherCase.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherCase.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.masterRecordId, var2.masterRecordId)) {
+      } else if (!Intrinsics.areEqual(this.masterRecordId, otherCase.masterRecordId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.caseNumber, var2.caseNumber)) {
+      } else if (!Intrinsics.areEqual(this.caseNumber, otherCase.caseNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactId, var2.contactId)) {
+      } else if (!Intrinsics.areEqual(this.contactId, otherCase.contactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountId, var2.accountId)) {
+      } else if (!Intrinsics.areEqual(this.accountId, otherCase.accountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assetId, var2.assetId)) {
+      } else if (!Intrinsics.areEqual(this.assetId, otherCase.assetId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productId, var2.productId)) {
+      } else if (!Intrinsics.areEqual(this.productId, otherCase.productId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.entitlementId, var2.entitlementId)) {
+      } else if (!Intrinsics.areEqual(this.entitlementId, otherCase.entitlementId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.sourceId, var2.sourceId)) {
+      } else if (!Intrinsics.areEqual(this.sourceId, otherCase.sourceId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.businessHoursId, var2.businessHoursId)) {
+      } else if (!Intrinsics.areEqual(this.businessHoursId, otherCase.businessHoursId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentId, var2.parentId)) {
+      } else if (!Intrinsics.areEqual(this.parentId, otherCase.parentId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suppliedName, var2.suppliedName)) {
+      } else if (!Intrinsics.areEqual(this.suppliedName, otherCase.suppliedName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suppliedEmail, var2.suppliedEmail)) {
+      } else if (!Intrinsics.areEqual(this.suppliedEmail, otherCase.suppliedEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suppliedPhone, var2.suppliedPhone)) {
+      } else if (!Intrinsics.areEqual(this.suppliedPhone, otherCase.suppliedPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suppliedCompany, var2.suppliedCompany)) {
+      } else if (!Intrinsics.areEqual(this.suppliedCompany, otherCase.suppliedCompany)) {
          return false;
-      } else if (this.type != var2.type) {
+      } else if (this.type != otherCase.type) {
          return false;
-      } else if (!Intrinsics.areEqual(this.recordTypeId, var2.recordTypeId)) {
+      } else if (!Intrinsics.areEqual(this.recordTypeId, otherCase.recordTypeId)) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != otherCase.status) {
          return false;
-      } else if (this.reason != var2.reason) {
+      } else if (this.reason != otherCase.reason) {
          return false;
-      } else if (this.origin != var2.origin) {
+      } else if (this.origin != otherCase.origin) {
          return false;
-      } else if (this.language != var2.language) {
+      } else if (this.language != otherCase.language) {
          return false;
-      } else if (!Intrinsics.areEqual(this.subject, var2.subject)) {
+      } else if (!Intrinsics.areEqual(this.subject, otherCase.subject)) {
          return false;
-      } else if (this.priority != var2.priority) {
+      } else if (this.priority != otherCase.priority) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherCase.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isClosed, var2.isClosed)) {
+      } else if (!Intrinsics.areEqual(this.isClosed, otherCase.isClosed)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.closedDate, var2.closedDate)) {
+      } else if (!Intrinsics.areEqual(this.closedDate, otherCase.closedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isEscalated, var2.isEscalated)) {
+      } else if (!Intrinsics.areEqual(this.isEscalated, otherCase.isEscalated)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherCase.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isClosedOnCreate, var2.isClosedOnCreate)) {
+      } else if (!Intrinsics.areEqual(this.isClosedOnCreate, otherCase.isClosedOnCreate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.slaStartDate, var2.slaStartDate)) {
+      } else if (!Intrinsics.areEqual(this.slaStartDate, otherCase.slaStartDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.slaExitDate, var2.slaExitDate)) {
+      } else if (!Intrinsics.areEqual(this.slaExitDate, otherCase.slaExitDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isStopped, var2.isStopped)) {
+      } else if (!Intrinsics.areEqual(this.isStopped, otherCase.isStopped)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stopStartDate, var2.stopStartDate)) {
+      } else if (!Intrinsics.areEqual(this.stopStartDate, otherCase.stopStartDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherCase.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherCase.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherCase.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherCase.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherCase.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactPhone, var2.contactPhone)) {
+      } else if (!Intrinsics.areEqual(this.contactPhone, otherCase.contactPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactMobile, var2.contactMobile)) {
+      } else if (!Intrinsics.areEqual(this.contactMobile, otherCase.contactMobile)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactEmail, var2.contactEmail)) {
+      } else if (!Intrinsics.areEqual(this.contactEmail, otherCase.contactEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactFax, var2.contactFax)) {
+      } else if (!Intrinsics.areEqual(this.contactFax, otherCase.contactFax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.comments, var2.comments)) {
+      } else if (!Intrinsics.areEqual(this.comments, otherCase.comments)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherCase.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherCase.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serviceContractId, var2.serviceContractId)) {
+      } else if (!Intrinsics.areEqual(this.serviceContractId, otherCase.serviceContractId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.milestoneStatus, var2.milestoneStatus)) {
+      } else if (!Intrinsics.areEqual(this.milestoneStatus, otherCase.milestoneStatus)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountCaseRecordType, var2.accountCaseRecordType)) {
+      } else if (!Intrinsics.areEqual(this.accountCaseRecordType, otherCase.accountCaseRecordType)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.additionalComments, var2.additionalComments)) {
+      } else if (!Intrinsics.areEqual(this.additionalComments, otherCase.additionalComments)) {
          return false;
-      } else if (this.bicycleBrand != var2.bicycleBrand) {
+      } else if (this.bicycleBrand != otherCase.bicycleBrand) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.callWaitTime, (Object)var2.callWaitTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.callWaitTime, (Object)otherCase.callWaitTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.callerPhoneNumber, var2.callerPhoneNumber)) {
+      } else if (!Intrinsics.areEqual(this.callerPhoneNumber, otherCase.callerPhoneNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.canOverrideLogisticDecision, var2.canOverrideLogisticDecision)) {
+      } else if (!Intrinsics.areEqual(this.canOverrideLogisticDecision, otherCase.canOverrideLogisticDecision)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.caseClassification, var2.caseClassification)) {
+      } else if (!Intrinsics.areEqual(this.caseClassification, otherCase.caseClassification)) {
          return false;
-      } else if (this.caseResolution != var2.caseResolution) {
+      } else if (this.caseResolution != otherCase.caseResolution) {
          return false;
-      } else if (!Intrinsics.areEqual(this.caseStatusUpdateDateTime, var2.caseStatusUpdateDateTime)) {
+      } else if (!Intrinsics.areEqual(this.caseStatusUpdateDateTime, otherCase.caseStatusUpdateDateTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.consumerReplacementDecisionCompleted, var2.consumerReplacementDecisionCompleted)) {
+      } else if (!Intrinsics.areEqual(this.consumerReplacementDecisionCompleted, otherCase.consumerReplacementDecisionCompleted)) {
          return false;
-      } else if (this.country != var2.country) {
+      } else if (this.country != otherCase.country) {
          return false;
-      } else if (!Intrinsics.areEqual(this.daveAgent, var2.daveAgent)) {
+      } else if (!Intrinsics.areEqual(this.daveAgent, otherCase.daveAgent)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.daveCreatedDate, var2.daveCreatedDate)) {
+      } else if (!Intrinsics.areEqual(this.daveCreatedDate, otherCase.daveCreatedDate)) {
          return false;
-      } else if (this.daveIncident != var2.daveIncident) {
+      } else if (this.daveIncident != otherCase.daveIncident) {
          return false;
-      } else if (!Intrinsics.areEqual(this.daveInternalComments, var2.daveInternalComments)) {
+      } else if (!Intrinsics.areEqual(this.daveInternalComments, otherCase.daveInternalComments)) {
          return false;
-      } else if (this.daveSentiment != var2.daveSentiment) {
+      } else if (this.daveSentiment != otherCase.daveSentiment) {
          return false;
-      } else if (this.daveSource != var2.daveSource) {
+      } else if (this.daveSource != otherCase.daveSource) {
          return false;
-      } else if (!Intrinsics.areEqual(this.decisionReason, var2.decisionReason)) {
+      } else if (!Intrinsics.areEqual(this.decisionReason, otherCase.decisionReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dueDate, var2.dueDate)) {
+      } else if (!Intrinsics.areEqual(this.dueDate, otherCase.dueDate)) {
          return false;
-      } else if (this.eBikeClass != var2.eBikeClass) {
+      } else if (this.eBikeClass != otherCase.eBikeClass) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstAssignedQueue, var2.firstAssignedQueue)) {
+      } else if (!Intrinsics.areEqual(this.firstAssignedQueue, otherCase.firstAssignedQueue)) {
          return false;
-      } else if (this.genesysAccountCodes != var2.genesysAccountCodes) {
+      } else if (this.genesysAccountCodes != otherCase.genesysAccountCodes) {
          return false;
-      } else if (!Intrinsics.areEqual(this.genesysQueue, var2.genesysQueue)) {
+      } else if (!Intrinsics.areEqual(this.genesysQueue, otherCase.genesysQueue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.initialQueueOwner, var2.initialQueueOwner)) {
+      } else if (!Intrinsics.areEqual(this.initialQueueOwner, otherCase.initialQueueOwner)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.interactionId, var2.interactionId)) {
+      } else if (!Intrinsics.areEqual(this.interactionId, otherCase.interactionId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isCrossChecked, var2.isCrossChecked)) {
+      } else if (!Intrinsics.areEqual(this.isCrossChecked, otherCase.isCrossChecked)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isPickupRequired, var2.isPickupRequired)) {
+      } else if (!Intrinsics.areEqual(this.isPickupRequired, otherCase.isPickupRequired)) {
          return false;
-      } else if (this.customLanguage != var2.customLanguage) {
+      } else if (this.customLanguage != otherCase.customLanguage) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastAssignedQueue, var2.lastAssignedQueue)) {
+      } else if (!Intrinsics.areEqual(this.lastAssignedQueue, otherCase.lastAssignedQueue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.logisticDecisionProposalUnconfirmed, var2.logisticDecisionProposalUnconfirmed)) {
+      } else if (!Intrinsics.areEqual(this.logisticDecisionProposalUnconfirmed, otherCase.logisticDecisionProposalUnconfirmed)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mediaType, var2.mediaType)) {
+      } else if (!Intrinsics.areEqual(this.mediaType, otherCase.mediaType)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.numberOfInboundRequests, (Object)var2.numberOfInboundRequests)) {
+      } else if (!Intrinsics.areEqual((Object)this.numberOfInboundRequests, (Object)otherCase.numberOfInboundRequests)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.numberOfOutboundCalls, (Object)var2.numberOfOutboundCalls)) {
+      } else if (!Intrinsics.areEqual((Object)this.numberOfOutboundCalls, (Object)otherCase.numberOfOutboundCalls)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.numberOfOutboundRequests, (Object)var2.numberOfOutboundRequests)) {
+      } else if (!Intrinsics.areEqual((Object)this.numberOfOutboundRequests, (Object)otherCase.numberOfOutboundRequests)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.outboundEmail, var2.outboundEmail)) {
+      } else if (!Intrinsics.areEqual(this.outboundEmail, otherCase.outboundEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.overRuleReason, var2.overRuleReason)) {
+      } else if (!Intrinsics.areEqual(this.overRuleReason, otherCase.overRuleReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.pickUpDecision, var2.pickUpDecision)) {
+      } else if (!Intrinsics.areEqual(this.pickUpDecision, otherCase.pickUpDecision)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchaseDate, var2.purchaseDate)) {
+      } else if (!Intrinsics.areEqual(this.purchaseDate, otherCase.purchaseDate)) {
          return false;
-      } else if (this.region != var2.region) {
+      } else if (this.region != otherCase.region) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.reopenCounter, (Object)var2.reopenCounter)) {
+      } else if (!Intrinsics.areEqual((Object)this.reopenCounter, (Object)otherCase.reopenCounter)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.replacementAccepted, var2.replacementAccepted)) {
+      } else if (!Intrinsics.areEqual(this.replacementAccepted, otherCase.replacementAccepted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.replacementProposalDeclined, var2.replacementProposalDeclined)) {
+      } else if (!Intrinsics.areEqual(this.replacementProposalDeclined, otherCase.replacementProposalDeclined)) {
          return false;
-      } else if (this.replacementSubType != var2.replacementSubType) {
+      } else if (this.replacementSubType != otherCase.replacementSubType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.resubmissionAt, var2.resubmissionAt)) {
+      } else if (!Intrinsics.areEqual(this.resubmissionAt, otherCase.resubmissionAt)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.resubmissionTriggerCheck, var2.resubmissionTriggerCheck)) {
+      } else if (!Intrinsics.areEqual(this.resubmissionTriggerCheck, otherCase.resubmissionTriggerCheck)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.sendNotification, var2.sendNotification)) {
+      } else if (!Intrinsics.areEqual(this.sendNotification, otherCase.sendNotification)) {
          return false;
-      } else if (this.supportQueue != var2.supportQueue) {
+      } else if (this.supportQueue != otherCase.supportQueue) {
          return false;
-      } else if (!Intrinsics.areEqual(this.supportRequested, var2.supportRequested)) {
+      } else if (!Intrinsics.areEqual(this.supportRequested, otherCase.supportRequested)) {
          return false;
-      } else if (this.supportType != var2.supportType) {
+      } else if (this.supportType != otherCase.supportType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.supportWithCaseHandover, var2.supportWithCaseHandover)) {
+      } else if (!Intrinsics.areEqual(this.supportWithCaseHandover, otherCase.supportWithCaseHandover)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.supportWithInformationRequest, var2.supportWithInformationRequest)) {
+      } else if (!Intrinsics.areEqual(this.supportWithInformationRequest, otherCase.supportWithInformationRequest)) {
          return false;
-      } else if (this.waitingReason != var2.waitingReason) {
+      } else if (this.waitingReason != otherCase.waitingReason) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountRegion, var2.accountRegion)) {
+      } else if (!Intrinsics.areEqual(this.accountRegion, otherCase.accountRegion)) {
          return false;
-      } else if (this.detailAnalysisType != var2.detailAnalysisType) {
+      } else if (this.detailAnalysisType != otherCase.detailAnalysisType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.displayWorkOrderSection, var2.displayWorkOrderSection)) {
+      } else if (!Intrinsics.areEqual(this.displayWorkOrderSection, otherCase.displayWorkOrderSection)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.location, var2.location)) {
+      } else if (!Intrinsics.areEqual(this.location, otherCase.location)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.pDFButlerDocAlternativeName, var2.pDFButlerDocAlternativeName)) {
+      } else if (!Intrinsics.areEqual(this.pDFButlerDocAlternativeName, otherCase.pDFButlerDocAlternativeName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.relevantForDetailAnalysis, var2.relevantForDetailAnalysis)) {
+      } else if (!Intrinsics.areEqual(this.relevantForDetailAnalysis, otherCase.relevantForDetailAnalysis)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.thirdLevelSupportRequest, var2.thirdLevelSupportRequest)) {
+      } else if (!Intrinsics.areEqual(this.thirdLevelSupportRequest, otherCase.thirdLevelSupportRequest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.daveCaseRefId, var2.daveCaseRefId)) {
+      } else if (!Intrinsics.areEqual(this.daveCaseRefId, otherCase.daveCaseRefId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.appVersion, var2.appVersion)) {
+      } else if (!Intrinsics.areEqual(this.appVersion, otherCase.appVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assetCrossCheck, var2.assetCrossCheck)) {
+      } else if (!Intrinsics.areEqual(this.assetCrossCheck, otherCase.assetCrossCheck)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.averageNetCaseHandlingTime, (Object)var2.averageNetCaseHandlingTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.averageNetCaseHandlingTime, (Object)otherCase.averageNetCaseHandlingTime)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.averageRequestHandlingTime, (Object)var2.averageRequestHandlingTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.averageRequestHandlingTime, (Object)otherCase.averageRequestHandlingTime)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.averageRequestIdleTime, (Object)var2.averageRequestIdleTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.averageRequestIdleTime, (Object)otherCase.averageRequestIdleTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bicycleBrandIbd, var2.bicycleBrandIbd)) {
+      } else if (!Intrinsics.areEqual(this.bicycleBrandIbd, otherCase.bicycleBrandIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeComponents, var2.bikeComponents)) {
+      } else if (!Intrinsics.areEqual(this.bikeComponents, otherCase.bikeComponents)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.boschSystemId, var2.boschSystemId)) {
+      } else if (!Intrinsics.areEqual(this.boschSystemId, otherCase.boschSystemId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.browserVersion, var2.browserVersion)) {
+      } else if (!Intrinsics.areEqual(this.browserVersion, otherCase.browserVersion)) {
          return false;
-      } else if (this.browser != var2.browser) {
+      } else if (this.browser != otherCase.browser) {
          return false;
-      } else if (!Intrinsics.areEqual(this.caseReOpenedTime, var2.caseReOpenedTime)) {
+      } else if (!Intrinsics.areEqual(this.caseReOpenedTime, otherCase.caseReOpenedTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.caseReopenDateTime, var2.caseReopenDateTime)) {
+      } else if (!Intrinsics.areEqual(this.caseReopenDateTime, otherCase.caseReopenDateTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.companyName, var2.companyName)) {
+      } else if (!Intrinsics.areEqual(this.companyName, otherCase.companyName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.componentBattery, var2.componentBattery)) {
+      } else if (!Intrinsics.areEqual(this.componentBattery, otherCase.componentBattery)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.componentDriveUnit, var2.componentDriveUnit)) {
+      } else if (!Intrinsics.areEqual(this.componentDriveUnit, otherCase.componentDriveUnit)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customShippingAddress, var2.customShippingAddress)) {
+      } else if (!Intrinsics.areEqual(this.customShippingAddress, otherCase.customShippingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customShippingRecipient, var2.customShippingRecipient)) {
+      } else if (!Intrinsics.areEqual(this.customShippingRecipient, otherCase.customShippingRecipient)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dateOfCreation, var2.dateOfCreation)) {
+      } else if (!Intrinsics.areEqual(this.dateOfCreation, otherCase.dateOfCreation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.displaySwVersion, var2.displaySwVersion)) {
+      } else if (!Intrinsics.areEqual(this.displaySwVersion, otherCase.displaySwVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.display, var2.display)) {
+      } else if (!Intrinsics.areEqual(this.display, otherCase.display)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hubFirmwareVersion, var2.hubFirmwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.hubFirmwareVersion, otherCase.hubFirmwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hubSerialNumber, var2.hubSerialNumber)) {
+      } else if (!Intrinsics.areEqual(this.hubSerialNumber, otherCase.hubSerialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isApprovedBySecondLevel, var2.isApprovedBySecondLevel)) {
+      } else if (!Intrinsics.areEqual(this.isApprovedBySecondLevel, otherCase.isApprovedBySecondLevel)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isInApproval, var2.isInApproval)) {
+      } else if (!Intrinsics.areEqual(this.isInApproval, otherCase.isInApproval)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isProductHierarchyBased, var2.isProductHierarchyBased)) {
+      } else if (!Intrinsics.areEqual(this.isProductHierarchyBased, otherCase.isProductHierarchyBased)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.issueClassificationIbd, var2.issueClassificationIbd)) {
+      } else if (!Intrinsics.areEqual(this.issueClassificationIbd, otherCase.issueClassificationIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.netCaseHandlingTime, (Object)var2.netCaseHandlingTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.netCaseHandlingTime, (Object)otherCase.netCaseHandlingTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.osVersion, var2.osVersion)) {
+      } else if (!Intrinsics.areEqual(this.osVersion, otherCase.osVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phoneModel, var2.phoneModel)) {
+      } else if (!Intrinsics.areEqual(this.phoneModel, otherCase.phoneModel)) {
          return false;
-      } else if (this.phoneOs != var2.phoneOs) {
+      } else if (this.phoneOs != otherCase.phoneOs) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productFamilyIbd, var2.productFamilyIbd)) {
+      } else if (!Intrinsics.areEqual(this.productFamilyIbd, otherCase.productFamilyIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productIbd, var2.productIbd)) {
+      } else if (!Intrinsics.areEqual(this.productIbd, otherCase.productIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchaseDateIbd, var2.purchaseDateIbd)) {
+      } else if (!Intrinsics.areEqual(this.purchaseDateIbd, otherCase.purchaseDateIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.relevantForSecondCheck, var2.relevantForSecondCheck)) {
+      } else if (!Intrinsics.areEqual(this.relevantForSecondCheck, otherCase.relevantForSecondCheck)) {
          return false;
-      } else if (this.replacementDecision != var2.replacementDecision) {
+      } else if (this.replacementDecision != otherCase.replacementDecision) {
          return false;
-      } else if (!Intrinsics.areEqual(this.secondCheckComment, var2.secondCheckComment)) {
+      } else if (!Intrinsics.areEqual(this.secondCheckComment, otherCase.secondCheckComment)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.secondCheckManual, var2.secondCheckManual)) {
+      } else if (!Intrinsics.areEqual(this.secondCheckManual, otherCase.secondCheckManual)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.secondCheckSystem, var2.secondCheckSystem)) {
+      } else if (!Intrinsics.areEqual(this.secondCheckSystem, otherCase.secondCheckSystem)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumberIbd, var2.serialNumberIbd)) {
+      } else if (!Intrinsics.areEqual(this.serialNumberIbd, otherCase.serialNumberIbd)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherCase.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingCity, var2.shippingCity)) {
+      } else if (!Intrinsics.areEqual(this.shippingCity, otherCase.shippingCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingCountry, var2.shippingCountry)) {
+      } else if (!Intrinsics.areEqual(this.shippingCountry, otherCase.shippingCountry)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingStreet, var2.shippingStreet)) {
+      } else if (!Intrinsics.areEqual(this.shippingStreet, otherCase.shippingStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingZipPostalCode, var2.shippingZipPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.shippingZipPostalCode, otherCase.shippingZipPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.statusChangedTime, var2.statusChangedTime)) {
+      } else if (!Intrinsics.areEqual(this.statusChangedTime, otherCase.statusChangedTime)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.timeInStatusNew, (Object)var2.timeInStatusNew)) {
+      } else if (!Intrinsics.areEqual((Object)this.timeInStatusNew, (Object)otherCase.timeInStatusNew)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.timeInStatusOpen, (Object)var2.timeInStatusOpen)) {
+      } else if (!Intrinsics.areEqual((Object)this.timeInStatusOpen, (Object)otherCase.timeInStatusOpen)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.timeInStatusWaiting, (Object)var2.timeInStatusWaiting)) {
+      } else if (!Intrinsics.areEqual((Object)this.timeInStatusWaiting, (Object)otherCase.timeInStatusWaiting)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.timeInStatusWorking, (Object)var2.timeInStatusWorking)) {
+      } else if (!Intrinsics.areEqual((Object)this.timeInStatusWorking, (Object)otherCase.timeInStatusWorking)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.totalAgentHandlingTime, (Object)var2.totalAgentHandlingTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.totalAgentHandlingTime, (Object)otherCase.totalAgentHandlingTime)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.totalCaseHandlingTime, (Object)var2.totalCaseHandlingTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.totalCaseHandlingTime, (Object)otherCase.totalCaseHandlingTime)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.totalCaseIdleTime, (Object)var2.totalCaseIdleTime)) {
+      } else if (!Intrinsics.areEqual((Object)this.totalCaseIdleTime, (Object)otherCase.totalCaseIdleTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.userId, var2.userId)) {
+      } else if (!Intrinsics.areEqual(this.userId, otherCase.userId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.warrantyStatus, var2.warrantyStatus)) {
+      } else if (!Intrinsics.areEqual(this.warrantyStatus, otherCase.warrantyStatus)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.anonymizeDate, var2.anonymizeDate)) {
+      } else if (!Intrinsics.areEqual(this.anonymizeDate, otherCase.anonymizeDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.connectedServices, var2.connectedServices)) {
+      } else if (!Intrinsics.areEqual(this.connectedServices, otherCase.connectedServices)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isAnonymized, var2.isAnonymized)) {
+      } else if (!Intrinsics.areEqual(this.isAnonymized, otherCase.isAnonymized)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.transactionId, var2.transactionId)) {
+      } else if (!Intrinsics.areEqual(this.transactionId, otherCase.transactionId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.attachments, var2.attachments) ? false : Intrinsics.areEqual(this.externalFileJunctions, var2.externalFileJunctions);
+         return !Intrinsics.areEqual(this.attachments, otherCase.attachments) ? false : Intrinsics.areEqual(this.externalFileJunctions, otherCase.externalFileJunctions);
       }
    }
 

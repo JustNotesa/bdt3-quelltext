@@ -100,9 +100,9 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBuiFirmware$lambda$1(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
-      return var10000;
+      Either flashDataResult = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBuiFirmware$lambda$1(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
+      Intrinsics.checkNotNullExpressionValue(flashDataResult, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
+      return flashDataResult;
    }
 
    @NotNull
@@ -112,9 +112,9 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBasFirmware$lambda$3(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
-      return var10000;
+      Either flashDataResult = this.getCompatibleFirmware(cff, type).andThen(lp$0 -> Bes2CffParser.getBasFirmware$lambda$3(this, cff, swVersion, allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
+      Intrinsics.checkNotNullExpressionValue(flashDataResult, "getCompatibleFirmware(cf\u2026Data = it))\n      }\n    }");
+      return flashDataResult;
    }
 
    @NotNull
@@ -124,9 +124,9 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(cff, "cff");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
-      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6(this, cff, swVersion, allowSameVersion, type, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
-      return var10000;
+      Either flashDataResult = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6(this, cff, swVersion, allowSameVersion, type, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
+      Intrinsics.checkNotNullExpressionValue(flashDataResult, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
+      return flashDataResult;
    }
 
    @NotNull
@@ -143,25 +143,25 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter(swVersion, "swVersion");
       Intrinsics.checkNotNullParameter(productLine, "productLine");
       Intrinsics.checkNotNullParameter(parameterId, "parameterId");
-      Either var10000 = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9(this, cff, swVersion, allowSameVersion, productLine, parameterId, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
-      return var10000;
+      Either flashDataResult = this.getCompatibleFlashDriver(cff, type).andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9(this, cff, swVersion, allowSameVersion, productLine, parameterId, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
+      Intrinsics.checkNotNullExpressionValue(flashDataResult, "getCompatibleFlashDriver\u2026)\n        }\n      }\n    }");
+      return flashDataResult;
    }
 
    private final Either<ErrorResult, Bes2FlashDataSet> getFlashDataSetWithChecksum(
       CffContainer cff, CffFirmwareInfo info, Semver swVersion, boolean allowSameVersion
    ) {
       if (this.isVersionApplicable(info.getSoftwareVersion(), swVersion, allowSameVersion)) {
-         Either var5 = cff.openContainer(new Bes2CffParser.getFlashDataSetWithChecksum$1(cff, info))
+         Either flashDataSetResult = cff.openContainer(new Bes2CffParser.getFlashDataSetWithChecksum$1(cff, info))
             .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithChecksum$lambda$10(this, info, (byte[])lp$0))
             .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithChecksum$lambda$11(info, (java.util.List)lp$0));
-         Intrinsics.checkNotNullExpressionValue(var5, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
-         return var5;
+         Intrinsics.checkNotNullExpressionValue(flashDataSetResult, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
+         return flashDataSetResult;
       } else {
          LOGGER.info("No newer firmware found");
-         Either var10000 = Either.left(Bes2CffParser.Errors.NoNewerFirmwareFound.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(Errors.NoNewerFirmwareFound)");
-         return var10000;
+         Either leftResult = Either.left(Bes2CffParser.Errors.NoNewerFirmwareFound.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(Errors.NoNewerFirmwareFound)");
+         return leftResult;
       }
    }
 
@@ -169,87 +169,87 @@ public final class Bes2CffParser {
       CffContainer cff, CffBinaryInfo info, Semver swVersion, boolean allowSameVersion
    ) {
       if (this.isVersionApplicable(info.getSoftwareVersion(), swVersion, allowSameVersion)) {
-         Either var5 = cff.openContainer(new Bes2CffParser.getFlashDataSetWithSignature$1(cff, info))
+         Either flashDataSetResult = cff.openContainer(new Bes2CffParser.getFlashDataSetWithSignature$1(cff, info))
             .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithSignature$lambda$12(this, info, (byte[])lp$0))
             .andThen(lp$0 -> Bes2CffParser.getFlashDataSetWithSignature$lambda$13(info, (java.util.List)lp$0));
-         Intrinsics.checkNotNullExpressionValue(var5, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
-         return var5;
+         Intrinsics.checkNotNullExpressionValue(flashDataSetResult, "cff: CffContainer, info:\u2026nfo.isEncrypted))\n      }");
+         return flashDataSetResult;
       } else {
          LOGGER.info("No newer firmware found");
-         Either var10000 = Either.left(Bes2CffParser.Errors.NoNewerFirmwareFound.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(Errors.NoNewerFirmwareFound)");
-         return var10000;
+         Either leftResult = Either.left(Bes2CffParser.Errors.NoNewerFirmwareFound.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(Errors.NoNewerFirmwareFound)");
+         return leftResult;
       }
    }
 
    private final Either<ErrorResult, CffFirmwareInfo> getCompatibleFirmware(CffContainer cff, Bes2ComponentType type) {
       for (CffFirmwareInfo info : cff.getAllFirmwareData()) {
          if (info.isCompatible(type)) {
-            Either var10000 = Either.right(info);
-            Intrinsics.checkNotNullExpressionValue(var10000, "right(info)");
-            return var10000;
+            Either rightResult = Either.right(info);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(info)");
+            return rightResult;
          }
       }
 
       LOGGER.error("No compatible data found");
-      Either var5 = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var5, "left(Errors.NoCompatibleFirmwareFound)");
-      return var5;
+      Either leftResult = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(leftResult, "left(Errors.NoCompatibleFirmwareFound)");
+      return leftResult;
    }
 
    private final Either<ErrorResult, CffFirmwareInfo> getCompatibleFlashDriver(CffContainer cff, Bes2ComponentType type) {
       for (CffFirmwareInfo info : cff.getAllFlashDriverData()) {
          if (info.isCompatible(type)) {
-            Either var10000 = Either.right(info);
-            Intrinsics.checkNotNullExpressionValue(var10000, "right(info)");
-            return var10000;
+            Either rightResult = Either.right(info);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(info)");
+            return rightResult;
          }
       }
 
       LOGGER.error("No compatible data found");
-      Either var5 = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var5, "left(Errors.NoCompatibleFirmwareFound)");
-      return var5;
+      Either leftResult = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(leftResult, "left(Errors.NoCompatibleFirmwareFound)");
+      return leftResult;
    }
 
    private final Either<ErrorResult, CffApplicationInfo> getCompatibleApplication(CffContainer cff, Bes2DuProductLine productLine, String parameterId) {
       for (CffApplicationInfo info : cff.getAllApplicationData()) {
          if (info.getProductLine() == productLine && Intrinsics.areEqual(info.getParameterId(), parameterId)) {
-            Either var10000 = Either.right(info);
-            Intrinsics.checkNotNullExpressionValue(var10000, "right(info)");
-            return var10000;
+            Either rightResult = Either.right(info);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(info)");
+            return rightResult;
          }
       }
 
       LOGGER.error("No compatible data found");
-      Either var6 = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var6, "left(Errors.NoCompatibleFirmwareFound)");
-      return var6;
+      Either leftResult = Either.left(Bes2CffParser.Errors.NoCompatibleFirmwareFound.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(leftResult, "left(Errors.NoCompatibleFirmwareFound)");
+      return leftResult;
    }
 
    private final Either<ErrorResult, List<Bes2FlashBlock>> parseIntelHexBinary(byte[] data, List<Integer> blockSizes) {
       String hexFile = new String(data, Charsets.UTF_8);
 
-      Either var4;
+      Either flashBlocksResult;
       try {
          List flashBlocks = IntelHexReader.readHexFile(hexFile, blockSizes);
-         Either var7 = Either.right(flashBlocks);
-         Intrinsics.checkNotNullExpressionValue(var7, "{\n      val flashBlocks \u2026.right(flashBlocks)\n    }");
-         var4 = var7;
+         Either rightResult = Either.right(flashBlocks);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "{\n      val flashBlocks \u2026.right(flashBlocks)\n    }");
+         flashBlocksResult = rightResult;
       } catch (IOException e) {
          LOGGER.error("Parsing hex firmware date failed", e);
-         Either var10000 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Pa\u2026ExceptionThrown(e))\n    }");
-         var4 = var10000;
+         Either leftResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      LOGGER.error(\"Pa\u2026ExceptionThrown(e))\n    }");
+         flashBlocksResult = leftResult;
       }
 
-      return var4;
+      return flashBlocksResult;
    }
 
    private final Semver softwareVersionCorrected(Semver version) {
-      String var10002 = version.toString();
-      Intrinsics.checkNotNullExpressionValue(var10002, "version.toString()");
-      return new Semver(KotlinBruecke.StringsKt_replace$default(var10002, "+", ".", false, 4, null));
+      String versionText = version.toString();
+      Intrinsics.checkNotNullExpressionValue(versionText, "version.toString()");
+      return new Semver(KotlinBruecke.StringsKt_replace$default(versionText, "+", ".", false, 4, null));
    }
 
    private final boolean isVersionApplicable(Semver cffVersion, Semver swVersion, boolean allowSameVersion) {
@@ -305,16 +305,16 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($type, "$type");
       Intrinsics.checkNotNullParameter($swVersion, "$swVersion");
       Either appData = this$0.getCompatibleFirmware($cff, $type).andThen(lp$0 -> Bes2CffParser.getFirmwareWithFlashDriver$lambda$6$lambda$5$lambda$4(this$0, $cff, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffFirmwareInfo)lp$0));
-      Either var10000;
+      Either flashDataResult;
       if (appData.isRight()) {
-         Object var10003 = appData.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10003, "appData.right");
-         var10000 = Either.right(new Bes2FlashData(fblData, (Bes2FlashDataSet)var10003));
+         Object appDataSetRaw = appData.getRight();
+         Intrinsics.checkNotNullExpressionValue(appDataSetRaw, "appData.right");
+         flashDataResult = Either.right(new Bes2FlashData(fblData, (Bes2FlashDataSet)appDataSetRaw));
       } else {
-         var10000 = Either.left(appData.getLeft());
+         flashDataResult = Either.left(appData.getLeft());
       }
 
-      return var10000;
+      return flashDataResult;
    }
 
    private static final Either getFirmwareWithFlashDriver$lambda$6(
@@ -355,16 +355,16 @@ public final class Bes2CffParser {
       Intrinsics.checkNotNullParameter($swVersion, "$swVersion");
       Either appData = this$0.getCompatibleApplication($cff, $productLine, $parameterId)
          .andThen(lp$0 -> Bes2CffParser.getApplicationWithFlashDriver$lambda$9$lambda$8$lambda$7(this$0, $cff, $swVersion, $allowSameVersion, (com.bosch.ebike.diagnostic.service.bes2.container.cff.CffApplicationInfo)lp$0));
-      Either var10000;
+      Either flashDataResult;
       if (appData.isRight()) {
-         Object var10003 = appData.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10003, "appData.right");
-         var10000 = Either.right(new Bes2FlashData(fblData, (Bes2FlashDataSet)var10003));
+         Object appDataSetRaw = appData.getRight();
+         Intrinsics.checkNotNullExpressionValue(appDataSetRaw, "appData.right");
+         flashDataResult = Either.right(new Bes2FlashData(fblData, (Bes2FlashDataSet)appDataSetRaw));
       } else {
-         var10000 = Either.left(appData.getLeft());
+         flashDataResult = Either.left(appData.getLeft());
       }
 
-      return var10000;
+      return flashDataResult;
    }
 
    private static final Either getApplicationWithFlashDriver$lambda$9(
@@ -395,9 +395,9 @@ public final class Bes2CffParser {
 
    private static final Either getFlashDataSetWithChecksum$lambda$11(CffFirmwareInfo $info, List flashBlocks) {
       Intrinsics.checkNotNullParameter($info, "$info");
-      Semver var10002 = $info.getSoftwareVersion();
+      Semver softwareVersion = $info.getSoftwareVersion();
       Intrinsics.checkNotNullExpressionValue(flashBlocks, "flashBlocks");
-      return Either.right(new Bes2FlashDataSet(var10002, flashBlocks, ByteBuffer.allocate(4).putInt($info.getChecksum$pVg5ArA()).array(), $info.isEncrypted()));
+      return Either.right(new Bes2FlashDataSet(softwareVersion, flashBlocks, ByteBuffer.allocate(4).putInt($info.getChecksum$pVg5ArA()).array(), $info.isEncrypted()));
    }
 
    private static final Either getFlashDataSetWithSignature$lambda$12(Bes2CffParser this$0, CffBinaryInfo $info, byte[] bin) {
@@ -410,12 +410,12 @@ public final class Bes2CffParser {
    private static final Either getFlashDataSetWithSignature$lambda$13(CffBinaryInfo $info, List flashBlocks) {
       Intrinsics.checkNotNullParameter($info, "$info");
       List flashBlocksWithSize = new ArrayList();
-      Iterator var3 = flashBlocks.iterator();
-      int var4 = 0;
+      Iterator iterator = flashBlocks.iterator();
+      int index = 0;
 
-      while (var3.hasNext()) {
-         int n = var4++;
-         Bes2FlashBlock flashBlock = (Bes2FlashBlock)var3.next();
+      while (iterator.hasNext()) {
+         int n = index++;
+         Bes2FlashBlock flashBlock = (Bes2FlashBlock)iterator.next();
          if (n < $info.getBlockSizes().size()) {
             flashBlocksWithSize.add(new Bes2FlashBlock(flashBlock.getAddress(), flashBlock.getData(), $info.getBlockSizes().get(n).intValue()));
          } else {

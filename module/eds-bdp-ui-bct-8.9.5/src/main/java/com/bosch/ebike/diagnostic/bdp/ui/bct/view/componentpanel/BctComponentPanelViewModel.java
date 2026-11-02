@@ -83,23 +83,23 @@ public class BctComponentPanelViewModel implements BdViewModel {
       this.btnExtendedReportProperty.labelTextProperty().bind(this.bctOverviewTexts.extendedReport());
       this.btnExtendedReportProperty.setOnAction(event -> this.reportTypeProperty.set(BctComponentPanelViewModel.ReportType.EXTENDED));
       ListenerHandle.<BctComponentPanelViewModel.ReportType>createReadableFor(this.reportTypeProperty, reportType -> {
-         Parent var10001;
+         Parent reportView;
          if (reportType == null) {
-            var10001 = null;
+            reportView = null;
          } else {
             switch (reportType) {
                case CUSTOMER:
-                  var10001 = this.loadCustomerCapacityReport();
+                  reportView = this.loadCustomerCapacityReport();
                   break;
                case EXTENDED:
-                  var10001 = this.loadExtendedCapacityReport();
+                  reportView = this.loadExtendedCapacityReport();
                   break;
                default:
                   throw new IncompatibleClassChangeError();
             }
          }
 
-         this.reportViewProperty.set(var10001);
+         this.reportViewProperty.set(reportView);
       }).readAndSubscribe();
    }
 
@@ -195,7 +195,7 @@ public class BctComponentPanelViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      BctComponentPanelViewModel get(BctDomainElement var1);
+      BctComponentPanelViewModel get(BctDomainElement selectedDomainElement);
    }
 
    enum ReportType {

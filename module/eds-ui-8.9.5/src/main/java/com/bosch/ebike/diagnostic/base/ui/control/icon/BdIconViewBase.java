@@ -8,7 +8,7 @@ import javafx.scene.text.Font;
 public interface BdIconViewBase {
    ObjectProperty<Paint> fillProperty();
 
-   void setFill(Paint var1);
+   void setFill(Paint fill);
 
    Paint getFill();
 
@@ -18,13 +18,13 @@ public interface BdIconViewBase {
 
    ObjectProperty<BdIcon> iconProperty();
 
-   void setIcon(BdIcon var1);
+   void setIcon(BdIcon icon);
 
    BdIcon getIcon();
 
    DoubleProperty svgRefSizeProperty();
 
-   void setSvgRefSize(double var1);
+   void setSvgRefSize(double svgRefSize);
 
    double getSvgRefSize();
 }

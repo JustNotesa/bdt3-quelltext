@@ -256,18 +256,18 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
             case 0:
                ResultKt.throwOnFailure($result);
                byte[] it = (byte[])this.L$0;
-               MutableStateFlow var10000 = this.this$0.get_serialNumber();
-               String var10001;
+               MutableStateFlow serialNumberFlow = this.this$0.get_serialNumber();
+               String serialNumberText;
                if (it != null) {
                   byte[] itx = it;
-                  MutableStateFlow var5 = var10000;
-                  var10001 = new String(itx, Charsets.US_ASCII);
-                  var10000 = var5;
+                  MutableStateFlow serialNumberFlowCopy = serialNumberFlow;
+                  serialNumberText = new String(itx, Charsets.US_ASCII);
+                  serialNumberFlow = serialNumberFlowCopy;
                } else {
-                  var10001 = null;
+                  serialNumberText = null;
                }
 
-               var10000.setValue(var10001);
+               serialNumberFlow.setValue(serialNumberText);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -277,9 +277,9 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2AbsInformationService.doInit$1 var3 = new Bes2AbsInformationService.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2AbsInformationService.doInit$1 continuation = new Bes2AbsInformationService.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -348,11 +348,11 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public final Object invoke(
          @Nullable Semver p1, @Nullable Boolean p2, @Nullable Boolean p3, @Nullable Continuation<? super Bes2AbsSynchronizationStatus> p4
       ) {
-         Bes2AbsInformationService.doInit$2 var5 = new Bes2AbsInformationService.doInit$2(p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         Bes2AbsInformationService.doInit$2 continuation = new Bes2AbsInformationService.doInit$2(p4);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -400,9 +400,9 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2AbsInformationService.doInit$3 var3 = new Bes2AbsInformationService.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2AbsInformationService.doInit$3 continuation = new Bes2AbsInformationService.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -458,9 +458,9 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2AbsInformationService.doInit$4 var3 = new Bes2AbsInformationService.doInit$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2AbsInformationService.doInit$4 continuation = new Bes2AbsInformationService.doInit$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -514,9 +514,9 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2AbsInformationService.doInit$5 var3 = new Bes2AbsInformationService.doInit$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2AbsInformationService.doInit$5 continuation = new Bes2AbsInformationService.doInit$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -531,9 +531,9 @@ public final class Bes2AbsInformationService extends Bes2ComponentInformationSer
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBA100.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBA100.ordinal()] = 1;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

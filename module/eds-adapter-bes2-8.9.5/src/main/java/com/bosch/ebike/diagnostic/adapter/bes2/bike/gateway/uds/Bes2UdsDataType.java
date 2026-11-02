@@ -745,17 +745,17 @@ public abstract sealed class Bes2UdsDataType<T>
       }
 
       public static Bes2UdsDataType.FixedPoint copy$default(
-         Bes2UdsDataType.FixedPoint var0, Bes2UdsDataType.FixedPointRepr var1, int var2, int var3, Object var4
+         Bes2UdsDataType.FixedPoint this$0, Bes2UdsDataType.FixedPointRepr width, int divisor, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.width;
+         if ((mask & 1) != 0) {
+            width = this$0.width;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.divisor;
+         if ((mask & 2) != 0) {
+            divisor = this$0.divisor;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(width, divisor);
       }
 
       @NotNull
@@ -774,10 +774,10 @@ public abstract sealed class Bes2UdsDataType<T>
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Bes2UdsDataType.FixedPoint var2)) {
+         } else if (!(other instanceof Bes2UdsDataType.FixedPoint otherFixedPoint)) {
             return false;
          } else {
-            return this.width != var2.width ? false : this.divisor == var2.divisor;
+            return this.width != otherFixedPoint.width ? false : this.divisor == otherFixedPoint.divisor;
          }
       }
    }
@@ -1118,8 +1118,8 @@ public abstract sealed class Bes2UdsDataType<T>
          this.size = size;
       }
 
-      public UdsString(Integer var1, int var2, DefaultConstructorMarker var3) {
-         this((var2 & 1) != 0 ? null : var1);
+      public UdsString(Integer size, int mask, DefaultConstructorMarker marker) {
+         this((mask & 1) != 0 ? null : size);
       }
 
       @Nullable
@@ -1137,12 +1137,12 @@ public abstract sealed class Bes2UdsDataType<T>
          return new Bes2UdsDataType.UdsString(size);
       }
 
-      public static Bes2UdsDataType.UdsString copy$default(Bes2UdsDataType.UdsString var0, Integer var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.size;
+      public static Bes2UdsDataType.UdsString copy$default(Bes2UdsDataType.UdsString this$0, Integer size, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            size = this$0.size;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(size);
       }
 
       @NotNull
@@ -1161,7 +1161,7 @@ public abstract sealed class Bes2UdsDataType<T>
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Bes2UdsDataType.UdsString var2) ? false : Intrinsics.areEqual(this.size, var2.size);
+            return !(other instanceof Bes2UdsDataType.UdsString otherUdsString) ? false : Intrinsics.areEqual(this.size, otherUdsString.size);
          }
       }
 

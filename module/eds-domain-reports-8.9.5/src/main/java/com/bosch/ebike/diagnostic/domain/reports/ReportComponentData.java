@@ -187,37 +187,46 @@ public final class ReportComponentData {
    }
 
    public static ReportComponentData copy$default(
-      ReportComponentData var0, TYPE_VARIANT var1, List var2, ProductName var3, List var4, List var5, boolean var6, boolean var7, int var8, Object var9
+      ReportComponentData this$0,
+      TYPE_VARIANT typeVariant,
+      List contentList,
+      ProductName productName,
+      List runtimeStates,
+      List issues,
+      boolean updateAvailable,
+      boolean connected,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.typeVariant;
+      if ((mask & 1) != 0) {
+         typeVariant = this$0.typeVariant;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.contentList;
+      if ((mask & 2) != 0) {
+         contentList = this$0.contentList;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.productName;
+      if ((mask & 4) != 0) {
+         productName = this$0.productName;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.runtimeStates;
+      if ((mask & 8) != 0) {
+         runtimeStates = this$0.runtimeStates;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.issues;
+      if ((mask & 16) != 0) {
+         issues = this$0.issues;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.updateAvailable;
+      if ((mask & 32) != 0) {
+         updateAvailable = this$0.updateAvailable;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.connected;
+      if ((mask & 64) != 0) {
+         connected = this$0.connected;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return this$0.copy(typeVariant, contentList, productName, runtimeStates, issues, updateAvailable, connected);
    }
 
    @NotNull
@@ -247,34 +256,34 @@ public final class ReportComponentData {
       result = result * 31 + this.productName.hashCode();
       result = result * 31 + this.runtimeStates.hashCode();
       result = result * 31 + this.issues.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.updateAvailable ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.updateAvailable ? 1 : 0);
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.connected ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.connected ? 1 : 0);
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReportComponentData var2)) {
+      } else if (!(other instanceof ReportComponentData otherReportComponentData)) {
          return false;
-      } else if (this.typeVariant != var2.typeVariant) {
+      } else if (this.typeVariant != otherReportComponentData.typeVariant) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contentList, var2.contentList)) {
+      } else if (!Intrinsics.areEqual(this.contentList, otherReportComponentData.contentList)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productName, var2.productName)) {
+      } else if (!Intrinsics.areEqual(this.productName, otherReportComponentData.productName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.runtimeStates, var2.runtimeStates)) {
+      } else if (!Intrinsics.areEqual(this.runtimeStates, otherReportComponentData.runtimeStates)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.issues, var2.issues)) {
+      } else if (!Intrinsics.areEqual(this.issues, otherReportComponentData.issues)) {
          return false;
       } else {
-         return this.updateAvailable != var2.updateAvailable ? false : this.connected == var2.connected;
+         return this.updateAvailable != otherReportComponentData.updateAvailable ? false : this.connected == otherReportComponentData.connected;
       }
    }
 }

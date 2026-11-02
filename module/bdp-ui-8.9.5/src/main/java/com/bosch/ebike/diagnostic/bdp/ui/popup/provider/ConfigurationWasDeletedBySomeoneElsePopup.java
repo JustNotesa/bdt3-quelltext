@@ -40,7 +40,7 @@ public class ConfigurationWasDeletedBySomeoneElsePopup extends BdJavaViewPopup<B
    }
 
    public interface Provider {
-      ConfigurationWasDeletedBySomeoneElsePopup get(Runnable var1);
+      ConfigurationWasDeletedBySomeoneElsePopup get(Runnable onOk);
    }
 
    @Bundle(tag = "diagnostic", prefix = "ProductionView")

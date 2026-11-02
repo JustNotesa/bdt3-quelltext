@@ -57,11 +57,11 @@ public final class UpdateSetIbdRequestApplicationsAssistModes {
       this.isActive = isActive;
    }
 
-   public UpdateSetIbdRequestApplicationsAssistModes(String var1, int var2, Boolean var3, int var4, DefaultConstructorMarker var5) {
+   public UpdateSetIbdRequestApplicationsAssistModes(String id, int version, Boolean isActive, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         var2,
-         (Boolean)((var4 & 4) != 0 ? null : var3)
+         id,
+         version,
+         (Boolean)((mask & 4) != 0 ? null : isActive)
       );
    }
 
@@ -102,21 +102,21 @@ public final class UpdateSetIbdRequestApplicationsAssistModes {
    }
 
    public static UpdateSetIbdRequestApplicationsAssistModes copy$default(
-      UpdateSetIbdRequestApplicationsAssistModes var0, String var1, int var2, Boolean var3, int var4, Object var5
+      UpdateSetIbdRequestApplicationsAssistModes self, String id, int version, Boolean isActive, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = self.version;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.isActive;
+      if ((mask & 4) != 0) {
+         isActive = self.isActive;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, version, isActive);
    }
 
    @NotNull
@@ -136,12 +136,14 @@ public final class UpdateSetIbdRequestApplicationsAssistModes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetIbdRequestApplicationsAssistModes var2)) {
+      } else if (!(other instanceof UpdateSetIbdRequestApplicationsAssistModes otherUpdateSetIbdRequestApplicationsAssistModes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherUpdateSetIbdRequestApplicationsAssistModes.id)) {
          return false;
       } else {
-         return this.version != var2.version ? false : Intrinsics.areEqual(this.isActive, var2.isActive);
+         return this.version != otherUpdateSetIbdRequestApplicationsAssistModes.version
+            ? false
+            : Intrinsics.areEqual(this.isActive, otherUpdateSetIbdRequestApplicationsAssistModes.isActive);
       }
    }
 }

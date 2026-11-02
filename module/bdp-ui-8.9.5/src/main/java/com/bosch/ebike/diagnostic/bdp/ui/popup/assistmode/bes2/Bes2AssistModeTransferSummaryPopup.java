@@ -155,7 +155,7 @@ public final class Bes2AssistModeTransferSummaryPopup extends BdViewPopup<Bes2As
    public interface Provider {
       @NotNull
       Bes2AssistModeTransferSummaryPopup get(
-         @NotNull Consumer<Boolean> var1, @Assisted("install") @NotNull Bes2DuApplication var2, @Assisted("remove") @NotNull Bes2DuApplication var3
+         @NotNull Consumer<Boolean> consumer, @Assisted("install") @NotNull Bes2DuApplication installable, @Assisted("remove") @NotNull Bes2DuApplication removable
       );
    }
 }

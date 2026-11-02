@@ -67,12 +67,12 @@ public final class UserProfileDto {
       this.sp = sp;
    }
 
-   public UserProfileDto(boolean var1, IbdDto var2, OemAccountDto var3, SpDto var4, int var5, DefaultConstructorMarker var6) {
+   public UserProfileDto(boolean empty, IbdDto ibd, OemAccountDto oemAccount, SpDto sp, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         (IbdDto)((var5 & 2) != 0 ? null : var2),
-         (OemAccountDto)((var5 & 4) != 0 ? null : var3),
-         (SpDto)((var5 & 8) != 0 ? null : var4)
+         empty,
+         (IbdDto)((mask & 2) != 0 ? null : ibd),
+         (OemAccountDto)((mask & 4) != 0 ? null : oemAccount),
+         (SpDto)((mask & 8) != 0 ? null : sp)
       );
    }
 
@@ -124,24 +124,24 @@ public final class UserProfileDto {
       return new UserProfileDto(empty, ibd, oemAccount, sp);
    }
 
-   public static UserProfileDto copy$default(UserProfileDto var0, boolean var1, IbdDto var2, OemAccountDto var3, SpDto var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.empty;
+   public static UserProfileDto copy$default(UserProfileDto self, boolean empty, IbdDto ibd, OemAccountDto oemAccount, SpDto sp, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         empty = self.empty;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.ibd;
+      if ((mask & 2) != 0) {
+         ibd = self.ibd;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.oemAccount;
+      if ((mask & 4) != 0) {
+         oemAccount = self.oemAccount;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.sp;
+      if ((mask & 8) != 0) {
+         sp = self.sp;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(empty, ibd, oemAccount, sp);
    }
 
    @NotNull
@@ -152,9 +152,9 @@ public final class UserProfileDto {
 
    @Override
    public int hashCode() {
-      int var10000 = this.empty ? 1 : 0;
+      int emptyValue = this.empty ? 1 : 0;
 
-      int result = var10000;
+      int result = emptyValue;
       result = result * 31 + (this.ibd == null ? 0 : this.ibd.hashCode());
       result = result * 31 + (this.oemAccount == null ? 0 : this.oemAccount.hashCode());
       return result * 31 + (this.sp == null ? 0 : this.sp.hashCode());
@@ -164,14 +164,14 @@ public final class UserProfileDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UserProfileDto var2)) {
+      } else if (!(other instanceof UserProfileDto otherUserProfileDto)) {
          return false;
-      } else if (this.empty != var2.empty) {
+      } else if (this.empty != otherUserProfileDto.empty) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ibd, var2.ibd)) {
+      } else if (!Intrinsics.areEqual(this.ibd, otherUserProfileDto.ibd)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.oemAccount, var2.oemAccount) ? false : Intrinsics.areEqual(this.sp, var2.sp);
+         return !Intrinsics.areEqual(this.oemAccount, otherUserProfileDto.oemAccount) ? false : Intrinsics.areEqual(this.sp, otherUserProfileDto.sp);
       }
    }
 }

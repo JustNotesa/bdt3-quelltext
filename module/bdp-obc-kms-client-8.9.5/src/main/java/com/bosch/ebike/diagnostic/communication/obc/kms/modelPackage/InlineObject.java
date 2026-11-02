@@ -70,8 +70,8 @@ public final class InlineObject {
       this.isTestCertificate = isTestCertificate;
    }
 
-   public InlineObject(String var1, InlineObject.TypeOfCertificate var2, String var3, Boolean var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public InlineObject(String signingRequest, InlineObject.TypeOfCertificate typeOfCertificate, String permissionList, Boolean isTestCertificate, int mask, DefaultConstructorMarker marker) {
+      this(signingRequest, typeOfCertificate, ((mask & 4) != 0 ? null : permissionList), ((mask & 8) != 0 ? null : isTestCertificate));
    }
 
    @NotNull
@@ -127,25 +127,25 @@ public final class InlineObject {
    }
 
    public static InlineObject copy$default(
-      InlineObject var0, String var1, InlineObject.TypeOfCertificate var2, String var3, Boolean var4, int var5, Object var6
+      InlineObject self, String signingRequest, InlineObject.TypeOfCertificate typeOfCertificate, String permissionList, Boolean isTestCertificate, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.signingRequest;
+      if ((mask & 1) != 0) {
+         signingRequest = self.signingRequest;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.typeOfCertificate;
+      if ((mask & 2) != 0) {
+         typeOfCertificate = self.typeOfCertificate;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.permissionList;
+      if ((mask & 4) != 0) {
+         permissionList = self.permissionList;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.isTestCertificate;
+      if ((mask & 8) != 0) {
+         isTestCertificate = self.isTestCertificate;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(signingRequest, typeOfCertificate, permissionList, isTestCertificate);
    }
 
    @NotNull
@@ -174,14 +174,14 @@ public final class InlineObject {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InlineObject var2)) {
+      } else if (!(other instanceof InlineObject otherInlineObject)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.signingRequest, var2.signingRequest)) {
+      } else if (!Intrinsics.areEqual(this.signingRequest, otherInlineObject.signingRequest)) {
          return false;
-      } else if (this.typeOfCertificate != var2.typeOfCertificate) {
+      } else if (this.typeOfCertificate != otherInlineObject.typeOfCertificate) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.permissionList, var2.permissionList) ? false : Intrinsics.areEqual(this.isTestCertificate, var2.isTestCertificate);
+         return !Intrinsics.areEqual(this.permissionList, otherInlineObject.permissionList) ? false : Intrinsics.areEqual(this.isTestCertificate, otherInlineObject.isTestCertificate);
       }
    }
 

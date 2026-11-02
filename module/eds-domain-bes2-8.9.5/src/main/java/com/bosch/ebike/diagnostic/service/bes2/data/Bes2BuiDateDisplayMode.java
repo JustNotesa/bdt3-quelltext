@@ -68,11 +68,11 @@ public enum Bes2BuiDateDisplayMode {
 
       @NotNull
       public final Bes2BuiDateDisplayMode fromId(byte id) {
-         Bes2BuiDateDisplayMode[] var2 = Bes2BuiDateDisplayMode.values();
-         int var3 = 0;
+         Bes2BuiDateDisplayMode[] enumValues = Bes2BuiDateDisplayMode.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BuiDateDisplayMode value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BuiDateDisplayMode value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

@@ -65,8 +65,8 @@ public final class BikeUpdateComponentInfoBes3 extends BikeUpdateComponentInfo {
       this.hardwareSoftwareVersion = hardwareSoftwareVersion;
    }
 
-   public BikeUpdateComponentInfoBes3(EConnectedState var1, TYPE_VARIANT var2, String var3, Semver var4, Semver var5, int var6, DefaultConstructorMarker var7) {
-      this(var1, var2, ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+   public BikeUpdateComponentInfoBes3(EConnectedState connectedState, TYPE_VARIANT typeVariant, String productCode, Semver softwareVersion, Semver hardwareSoftwareVersion, int mask, DefaultConstructorMarker marker) {
+      this(connectedState, typeVariant, ((mask & 4) != 0 ? null : productCode), ((mask & 8) != 0 ? null : softwareVersion), ((mask & 16) != 0 ? null : hardwareSoftwareVersion));
    }
 
    @Nullable

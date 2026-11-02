@@ -157,41 +157,41 @@ public final class BctDetails implements HardwareDetails<BctDomain.BctDomainElem
    }
 
    public static BctDetails copy$default(
-      BctDetails var0,
-      BctDomain.BctDomainElement var1,
-      BctDomain.BctProductCode var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      int var7,
-      Object var8
+      BctDetails this$0,
+      BctDomain.BctDomainElement productName,
+      BctDomain.BctProductCode productCode,
+      String partNumber,
+      String serialNumber,
+      String hwVersion,
+      String swVersion,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.getProductName();
+      if ((mask & 1) != 0) {
+         productName = this$0.getProductName();
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.getProductCode();
+      if ((mask & 2) != 0) {
+         productCode = this$0.getProductCode();
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.getPartNumber();
+      if ((mask & 4) != 0) {
+         partNumber = this$0.getPartNumber();
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.getSerialNumber();
+      if ((mask & 8) != 0) {
+         serialNumber = this$0.getSerialNumber();
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.getHwVersion();
+      if ((mask & 16) != 0) {
+         hwVersion = this$0.getHwVersion();
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.getSwVersion();
+      if ((mask & 32) != 0) {
+         swVersion = this$0.getSwVersion();
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return this$0.copy(productName, productCode, partNumber, serialNumber, hwVersion, swVersion);
    }
 
    @NotNull
@@ -226,18 +226,18 @@ public final class BctDetails implements HardwareDetails<BctDomain.BctDomainElem
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BctDetails var2)) {
+      } else if (!(other instanceof BctDetails otherBctDetails)) {
          return false;
-      } else if (this.getProductName() != var2.getProductName()) {
+      } else if (this.getProductName() != otherBctDetails.getProductName()) {
          return false;
-      } else if (this.getProductCode() != var2.getProductCode()) {
+      } else if (this.getProductCode() != otherBctDetails.getProductCode()) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getPartNumber(), var2.getPartNumber())) {
+      } else if (!Intrinsics.areEqual(this.getPartNumber(), otherBctDetails.getPartNumber())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getSerialNumber(), var2.getSerialNumber())) {
+      } else if (!Intrinsics.areEqual(this.getSerialNumber(), otherBctDetails.getSerialNumber())) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.getHwVersion(), var2.getHwVersion()) ? false : Intrinsics.areEqual(this.getSwVersion(), var2.getSwVersion());
+         return !Intrinsics.areEqual(this.getHwVersion(), otherBctDetails.getHwVersion()) ? false : Intrinsics.areEqual(this.getSwVersion(), otherBctDetails.getSwVersion());
       }
    }
 }

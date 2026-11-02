@@ -217,9 +217,9 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SystemStateServiceImpl.doInit$1 var3 = new SystemStateServiceImpl.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SystemStateServiceImpl.doInit$1 continuation = new SystemStateServiceImpl.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -272,9 +272,9 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SystemStateServiceImpl.doInit$2 var3 = new SystemStateServiceImpl.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SystemStateServiceImpl.doInit$2 continuation = new SystemStateServiceImpl.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -327,9 +327,9 @@ public final class SystemStateServiceImpl extends AbstractService implements Sys
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SystemStateServiceImpl.doInit$3 var3 = new SystemStateServiceImpl.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SystemStateServiceImpl.doInit$3 continuation = new SystemStateServiceImpl.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

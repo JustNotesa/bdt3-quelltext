@@ -32,8 +32,8 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface ConfigurationContainerService extends IService {
    @NotNull
-   Either<ErrorResult, Resource> buildConfigurationContainer(@NotNull IdentificationData var1, @NotNull CompleteConfiguration var2);
+   Either<ErrorResult, Resource> buildConfigurationContainer(@NotNull IdentificationData component, @NotNull CompleteConfiguration config);
 
    @NotNull
-   Either<ErrorResult, byte[]> buildConfigurationContainerForBackup(@NotNull IdentificationData var1, @NotNull CompleteConfiguration var2);
+   Either<ErrorResult, byte[]> buildConfigurationContainerForBackup(@NotNull IdentificationData component, @NotNull CompleteConfiguration config);
 }

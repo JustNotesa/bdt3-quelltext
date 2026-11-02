@@ -83,9 +83,9 @@ public abstract class Issue<T extends IssueMetaData> {
 
    @NotNull
    public final String getName() {
-      String var10000 = this.details.getName();
-      Intrinsics.checkNotNullExpressionValue(var10000, "details.name");
-      return var10000;
+      String name = this.details.getName();
+      Intrinsics.checkNotNullExpressionValue(name, "details.name");
+      return name;
    }
 
    @Nullable
@@ -95,9 +95,9 @@ public abstract class Issue<T extends IssueMetaData> {
 
    @NotNull
    public final String getDescription() {
-      String var10000 = this.details.getDescription();
-      Intrinsics.checkNotNullExpressionValue(var10000, "details.description");
-      return var10000;
+      String description = this.details.getDescription();
+      Intrinsics.checkNotNullExpressionValue(description, "details.description");
+      return description;
    }
 
    @Nullable
@@ -134,14 +134,14 @@ public abstract class Issue<T extends IssueMetaData> {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{this.metaData, this.details};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{this.metaData, this.details};
+      return Objects.hash(hashValues);
    }
 
    @NotNull
    @Override
    public String toString() {
-      String var10000 = new StringJoiner(", ", Issue.class.getSimpleName() + "[", "]")
+      String text = new StringJoiner(", ", Issue.class.getSimpleName() + "[", "]")
          .add("code='" + this.getIssueId() + "'")
          .add("name='" + this.getName() + "'")
          .add("severity=" + this.getSeverity())
@@ -150,7 +150,7 @@ public abstract class Issue<T extends IssueMetaData> {
          .add("lastOccurrence='" + this.getLastOccurrence() + "'")
          .add("numberOfOccurrences=" + this.getNoOccurrences())
          .toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "StringJoiner(\", \", Issue\u2026ences\")\n      .toString()");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(text, "StringJoiner(\", \", Issue\u2026ences\")\n      .toString()");
+      return text;
    }
 }

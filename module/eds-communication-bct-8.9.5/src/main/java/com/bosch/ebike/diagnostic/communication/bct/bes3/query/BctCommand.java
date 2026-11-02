@@ -114,9 +114,9 @@ public enum BctCommand {
       this.queryPayloadClass = queryPayloadClass;
    }
 
-   BctCommand(Integer var3, KClass var4, int var5, DefaultConstructorMarker var6) {
+   BctCommand(Integer responsePayloadSize, KClass queryPayloadClass, int mask, DefaultConstructorMarker marker) {
       // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
-      this(((var5 & 1) != 0 ? null : var3), ((var5 & 2) != 0 ? Reflection.getOrCreateKotlinClass(EmptyQueryPayload.class) : var4));
+      this(((mask & 1) != 0 ? null : responsePayloadSize), ((mask & 2) != 0 ? Reflection.getOrCreateKotlinClass(EmptyQueryPayload.class) : queryPayloadClass));
    }
 
    @Nullable
@@ -140,10 +140,10 @@ public enum BctCommand {
 
    @NotNull
    public final String pretty() {
-      String var10000 = CaseFormat.UPPER_UNDERSCORE
+      String prettyName = CaseFormat.UPPER_UNDERSCORE
          .to(CaseFormat.LOWER_CAMEL, KotlinBruecke.StringsKt_substringAfter$default(this.name(), "GET_", null, 2, null));
-      Intrinsics.checkNotNullExpressionValue(var10000, "UPPER_UNDERSCORE.to(LOWE\u2026e.substringAfter(\"GET_\"))");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(prettyName, "UPPER_UNDERSCORE.to(LOWE\u2026e.substringAfter(\"GET_\"))");
+      return prettyName;
    }
 
    public final int asInt() {

@@ -60,11 +60,11 @@ public final class ConfigurationChangeCase {
       this.updatedAt = updatedAt;
    }
 
-   public ConfigurationChangeCase(String var1, OffsetDateTime var2, OffsetDateTime var3, int var4, DefaultConstructorMarker var5) {
+   public ConfigurationChangeCase(String description, OffsetDateTime createdAt, OffsetDateTime updatedAt, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         (OffsetDateTime)((var4 & 2) != 0 ? null : var2),
-         (OffsetDateTime)((var4 & 4) != 0 ? null : var3)
+         description,
+         (OffsetDateTime)((mask & 2) != 0 ? null : createdAt),
+         (OffsetDateTime)((mask & 4) != 0 ? null : updatedAt)
       );
    }
 
@@ -109,21 +109,21 @@ public final class ConfigurationChangeCase {
    }
 
    public static ConfigurationChangeCase copy$default(
-      ConfigurationChangeCase var0, String var1, OffsetDateTime var2, OffsetDateTime var3, int var4, Object var5
+      ConfigurationChangeCase self, String description, OffsetDateTime createdAt, OffsetDateTime updatedAt, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.description;
+      if ((mask & 1) != 0) {
+         description = self.description;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.createdAt;
+      if ((mask & 2) != 0) {
+         createdAt = self.createdAt;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.updatedAt;
+      if ((mask & 4) != 0) {
+         updatedAt = self.updatedAt;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(description, createdAt, updatedAt);
    }
 
    @NotNull
@@ -143,12 +143,12 @@ public final class ConfigurationChangeCase {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ConfigurationChangeCase var2)) {
+      } else if (!(other instanceof ConfigurationChangeCase otherConfigurationChangeCase)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherConfigurationChangeCase.description)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.createdAt, var2.createdAt) ? false : Intrinsics.areEqual(this.updatedAt, var2.updatedAt);
+         return !Intrinsics.areEqual(this.createdAt, otherConfigurationChangeCase.createdAt) ? false : Intrinsics.areEqual(this.updatedAt, otherConfigurationChangeCase.updatedAt);
       }
    }
 }

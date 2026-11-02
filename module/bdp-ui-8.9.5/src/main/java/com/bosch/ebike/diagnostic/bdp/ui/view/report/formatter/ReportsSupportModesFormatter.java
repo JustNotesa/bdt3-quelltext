@@ -132,21 +132,21 @@ public final class ReportsSupportModesFormatter {
       this.kmMiUnitSystemWrapper = kmMiUnitSystemWrapper;
       this.uiSupplierExecutor = uiSupplierExecutor;
       this.logger = LoggerFactory.getLogger(ReportsFormatter.class);
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(SupportModeTableTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026deTableTexts::class.java)");
-      this.supportModeTableTexts = (SupportModeTableTexts)var10001;
-      var10001 = bdPropertiesFactory.createTextProperties(SupportModeChartTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026deChartTexts::class.java)");
-      this.supportModeChartTexts = (SupportModeChartTexts)var10001;
-      var10001 = bdPropertiesFactory.createTextProperties(SupportModeChartLegendTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026tLegendTexts::class.java)");
-      this.supportModeChartLegendTexts = (SupportModeChartLegendTexts)var10001;
-      var10001 = bdPropertiesFactory.createTextProperties(BikeDataI18n.Translation.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026.Translation::class.java)");
-      this.configurationDetailsI18nTexts = (BikeDataI18n.Translation)var10001;
-      BdProperties var9 = bdPropertiesFactory.create(BikeDataI18n.TranslationStartAssistModePositionEnum.class);
-      Intrinsics.checkNotNullExpressionValue(var9, "bdPropertiesFactory.crea\u2026PositionEnum::class.java)");
-      this.translationStartAssistModePositionEnum = (BikeDataI18n.TranslationStartAssistModePositionEnum)var9;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(SupportModeTableTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026deTableTexts::class.java)");
+      this.supportModeTableTexts = (SupportModeTableTexts)textProperties;
+      textProperties = bdPropertiesFactory.createTextProperties(SupportModeChartTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026deChartTexts::class.java)");
+      this.supportModeChartTexts = (SupportModeChartTexts)textProperties;
+      textProperties = bdPropertiesFactory.createTextProperties(SupportModeChartLegendTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026tLegendTexts::class.java)");
+      this.supportModeChartLegendTexts = (SupportModeChartLegendTexts)textProperties;
+      textProperties = bdPropertiesFactory.createTextProperties(BikeDataI18n.Translation.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026.Translation::class.java)");
+      this.configurationDetailsI18nTexts = (BikeDataI18n.Translation)textProperties;
+      BdProperties startAssistModePositionProperties = bdPropertiesFactory.create(BikeDataI18n.TranslationStartAssistModePositionEnum.class);
+      Intrinsics.checkNotNullExpressionValue(startAssistModePositionProperties, "bdPropertiesFactory.crea\u2026PositionEnum::class.java)");
+      this.translationStartAssistModePositionEnum = (BikeDataI18n.TranslationStartAssistModePositionEnum)startAssistModePositionProperties;
    }
 
    public final void setSupportModesData(@NotNull ReportData data, @NotNull com.bosch.ebike.diagnostic.bdp.ui.view.report.reportdata.ReportData report) {
@@ -207,28 +207,28 @@ public final class ReportsSupportModesFormatter {
 
       report.setSupportModesList(supportModeDataList);
       $this$filter$iv = data.getAssistModes();
-      boolean var10000;
+      boolean hasActiveUserAdjustedMode;
       if ($this$filter$iv instanceof Collection && ((Collection)$this$filter$iv).isEmpty()) {
-         var10000 = false;
+         hasActiveUserAdjustedMode = false;
       } else {
-         Iterator var24 = $this$filter$iv.iterator();
+         Iterator iterator = $this$filter$iv.iterator();
 
          while (true) {
-            if (!var24.hasNext()) {
-               var10000 = false;
+            if (!iterator.hasNext()) {
+               hasActiveUserAdjustedMode = false;
                break;
             }
 
-            Object element$iv = var24.next();
+            Object element$iv = iterator.next();
             IbdAssistMode it = (IbdAssistMode)element$iv;
             if (it.getActive() && it.getUserAdjusted()) {
-               var10000 = true;
+               hasActiveUserAdjustedMode = true;
                break;
             }
          }
       }
 
-      if (var10000) {
+      if (hasActiveUserAdjustedMode) {
          report.getSupportModeReportData().setSupportModeModifiedText(this.sharedProperties.getTextProperty().supportModeModified().get());
       }
    }
@@ -240,25 +240,25 @@ public final class ReportsSupportModesFormatter {
    @NotNull
    public final HtmlChartData createSupportModeWrapperChartData(@NotNull ReportData data) {
       Intrinsics.checkNotNullParameter(data, "data");
-      Object var10000 = this.uiSupplierExecutor.runSupplierAndWait(() -> ReportsSupportModesFormatter.createSupportModeWrapperChartData$lambda$5(this, data));
-      Intrinsics.checkNotNullExpressionValue(var10000, "uiSupplierExecutor.runSu\u2026pportModeChart, 10)\n    }");
-      return (HtmlChartData)var10000;
+      Object chartDataRaw = this.uiSupplierExecutor.runSupplierAndWait(() -> ReportsSupportModesFormatter.createSupportModeWrapperChartData$lambda$5(this, data));
+      Intrinsics.checkNotNullExpressionValue(chartDataRaw, "uiSupplierExecutor.runSu\u2026pportModeChart, 10)\n    }");
+      return (HtmlChartData)chartDataRaw;
    }
 
    private final RideStatisticsChartItem toRideStatisticsChartItem(AssistModeChartData chartData) {
       int distance = this.kmMiUnitSystemWrapper.convertToUser(chartData.getDistanceValue());
-      AssistModeChartData var3 = chartData;
-      if (var3 instanceof ActualAssistModeChartData) {
+      AssistModeChartData assistModeChartData = chartData;
+      if (assistModeChartData instanceof ActualAssistModeChartData) {
          return new RideStatisticsChartItem(
             ((ActualAssistModeChartData)chartData).getDisplayName(),
             ((ActualAssistModeChartData)chartData).getTooltipName(),
             distance,
             chartData.getEnergyValue()
          );
-      } else if (var3 instanceof OffAssistModeChartData) {
+      } else if (assistModeChartData instanceof OffAssistModeChartData) {
          String offText = this.supportModeChartTexts.off().get();
          return new RideStatisticsChartItem(offText, offText, distance, chartData.getEnergyValue());
-      } else if (var3 instanceof OtherAssistModeChartData) {
+      } else if (assistModeChartData instanceof OtherAssistModeChartData) {
          String otherDisplayText = this.supportModeChartTexts.other().get();
          String otherTooltipText = this.supportModeChartTexts.otherTooltip().get();
          return new RideStatisticsChartItem(otherDisplayText, otherTooltipText, distance, chartData.getEnergyValue());
@@ -282,53 +282,53 @@ public final class ReportsSupportModesFormatter {
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(report, "report");
       TxtProperties textProperties = this.sharedProperties.getTextProperty();
-      AssistModeConfiguration var10000 = data.getAssistModeConfiguration();
-      StringBinding var9;
-      if (var10000 != null ? Intrinsics.areEqual(var10000.getAddingAssistModesLocked(), true) : false) {
-         var9 = textProperties.disabled();
-         Intrinsics.checkNotNullExpressionValue(var9, "textProperties.disabled()");
+      AssistModeConfiguration assistModeConfiguration = data.getAssistModeConfiguration();
+      StringBinding canBeChangedRaw;
+      if (assistModeConfiguration != null ? Intrinsics.areEqual(assistModeConfiguration.getAddingAssistModesLocked(), true) : false) {
+         canBeChangedRaw = textProperties.disabled();
+         Intrinsics.checkNotNullExpressionValue(canBeChangedRaw, "textProperties.disabled()");
       } else {
-         var9 = textProperties.enabled();
-         Intrinsics.checkNotNullExpressionValue(var9, "textProperties.enabled()");
+         canBeChangedRaw = textProperties.enabled();
+         Intrinsics.checkNotNullExpressionValue(canBeChangedRaw, "textProperties.enabled()");
       }
 
-      DealerReportData var10 = report;
-      String var14;
+      DealerReportData dealerReportData = report;
+      String startAssistanceMode;
       label32: {
-         StringBinding canBeChanged = var9;
+         StringBinding canBeChanged = canBeChangedRaw;
          report.setAddingAssistModesLocked(canBeChanged.get());
          report.setAddingAssistModesLockedLabel(this.configurationDetailsI18nTexts.assistModesConfigurableIbd().get());
          report.setStartAssistanceModeLabel(this.configurationDetailsI18nTexts.startupAssistMode().get());
-         var10 = report;
-         AssistModeConfiguration var10001 = data.getAssistModeConfiguration();
-         if (var10001 != null) {
-            StartAssistModePosition var13 = var10001.getStartupAssistModeConfiguration();
-            if (var13 != null) {
-               StartAssistModePosition it = var13;
-               DealerReportData var8 = report;
-               var14 = this.translationStartAssistModePositionEnum.translate(it.toMessageBus()).get();
-               var10 = var8;
-               if (var14 != null) {
+         dealerReportData = report;
+         AssistModeConfiguration startupAssistModeConfiguration = data.getAssistModeConfiguration();
+         if (startupAssistModeConfiguration != null) {
+            StartAssistModePosition startAssistModePosition = startupAssistModeConfiguration.getStartupAssistModeConfiguration();
+            if (startAssistModePosition != null) {
+               StartAssistModePosition it = startAssistModePosition;
+               DealerReportData dealerReportDataStartup = report;
+               startAssistanceMode = this.translationStartAssistModePositionEnum.translate(it.toMessageBus()).get();
+               dealerReportData = dealerReportDataStartup;
+               if (startAssistanceMode != null) {
                   break label32;
                }
             }
          }
 
-         var14 = this.configurationDetailsI18nTexts.defaultValue().get();
+         startAssistanceMode = this.configurationDetailsI18nTexts.defaultValue().get();
       }
 
-      var10.setStartAssistanceMode(var14);
-      var10000 = data.getAssistModeConfiguration();
-      StringBinding var12;
-      if (var10000 != null ? Intrinsics.areEqual(var10000.getStartupAssistModeConfigurable(), true) : false) {
-         var12 = textProperties.enabled();
-         Intrinsics.checkNotNullExpressionValue(var12, "textProperties.enabled()");
+      dealerReportData.setStartAssistanceMode(startAssistanceMode);
+      assistModeConfiguration = data.getAssistModeConfiguration();
+      StringBinding startAssistModeConfigurableRaw;
+      if (assistModeConfiguration != null ? Intrinsics.areEqual(assistModeConfiguration.getStartupAssistModeConfigurable(), true) : false) {
+         startAssistModeConfigurableRaw = textProperties.enabled();
+         Intrinsics.checkNotNullExpressionValue(startAssistModeConfigurableRaw, "textProperties.enabled()");
       } else {
-         var12 = textProperties.disabled();
-         Intrinsics.checkNotNullExpressionValue(var12, "textProperties.disabled()");
+         startAssistModeConfigurableRaw = textProperties.disabled();
+         Intrinsics.checkNotNullExpressionValue(startAssistModeConfigurableRaw, "textProperties.disabled()");
       }
 
-      StringBinding startAssistModeConfigurable = var12;
+      StringBinding startAssistModeConfigurable = startAssistModeConfigurableRaw;
       report.setAssistanceModeConfigLocked(startAssistModeConfigurable.get());
       report.setAssistanceModeConfigLockedLabel(this.configurationDetailsI18nTexts.startupAssistModeConfigurableIbd().get());
    }

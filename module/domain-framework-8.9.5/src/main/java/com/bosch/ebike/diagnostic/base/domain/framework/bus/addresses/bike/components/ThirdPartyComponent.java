@@ -56,14 +56,14 @@ public abstract class ThirdPartyComponent<T extends ThirdPartyDeviceInfo> extend
 
    @NotNull
    public ThirdPartyComponent.ThirdPartyComponentDataPoints<T> getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (ThirdPartyComponent.ThirdPartyComponentDataPoints<T>)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (ThirdPartyComponent.ThirdPartyComponentDataPoints<T>)dataPointsDelegate.getValue();
    }
 
    @NotNull
    public ThirdPartyComponent.ThirdPartyComponentMethods<T> getMethods() {
-      Lazy var1 = this.Methods$delegate;
-      return (ThirdPartyComponent.ThirdPartyComponentMethods<T>)var1.getValue();
+      Lazy methodsDelegate = this.Methods$delegate;
+      return (ThirdPartyComponent.ThirdPartyComponentMethods<T>)methodsDelegate.getValue();
    }
 
    @Metadata(

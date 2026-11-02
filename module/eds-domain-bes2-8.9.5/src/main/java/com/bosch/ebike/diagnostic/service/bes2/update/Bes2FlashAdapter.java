@@ -58,20 +58,20 @@ public interface Bes2FlashAdapter {
    void resetProgress();
 
    @Nullable
-   Object programComponent(@NotNull Bes2ComponentType var1, @NotNull Bes2FlashData var2, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3);
+   Object programComponent(@NotNull Bes2ComponentType type, @NotNull Bes2FlashData data, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Nullable
-   Object startExtendedSessionAndSilenceComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1);
+   Object startExtendedSessionAndSilenceComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Nullable
-   Object startExtendedSessionAndActivateComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1);
+   Object startExtendedSessionAndActivateComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Nullable
-   Object restartComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1);
+   Object restartComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Nullable
-   Object readComponentType(@NotNull Continuation<? super Either<ErrorResult, Bes2ComponentType>> var1);
+   Object readComponentType(@NotNull Continuation<? super Either<ErrorResult, Bes2ComponentType>> $completion);
 
    @Nullable
-   Object readSoftwareVersion(@NotNull Continuation<? super Either<ErrorResult, Semver>> var1);
+   Object readSoftwareVersion(@NotNull Continuation<? super Either<ErrorResult, Semver>> $completion);
 }

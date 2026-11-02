@@ -82,12 +82,12 @@ public final class Bes3ProductNameService2 extends AbstractService implements Pr
       );
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(dependencies);
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
-      Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
-      if (var10000 == null) {
+      Object[] flowArrayRaw = thisCollection$iv$iv.toArray(new Flow[0]);
+      if (flowArrayRaw == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
 
-      Flow[] flowArray$iv = (Flow[])var10000;
+      Flow[] flowArray$iv = (Flow[])flowArrayRaw;
       return new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1(flowArray$iv, this, adapter);
    }
 
@@ -120,15 +120,15 @@ public final class Bes3ProductNameService2 extends AbstractService implements Pr
          return UnknownName.INSTANCE;
       }
 
-      String var4;
+      String normalNameRaw;
       if (comp instanceof Bes3BduAdapter) {
-         BduApplicationWithName var10000 = ((Bes3BduAdapter)comp).getProductApplicationAvailable().getValue();
-         var4 = var10000 != null ? var10000.getName() : null;
+         BduApplicationWithName productApplicationAvailable = ((Bes3BduAdapter)comp).getProductApplicationAvailable().getValue();
+         normalNameRaw = productApplicationAvailable != null ? productApplicationAvailable.getName() : null;
       } else {
-         var4 = comp.getProductName().getValue();
+         normalNameRaw = comp.getProductName().getValue();
       }
 
-      String normalName = var4;
+      String normalName = normalNameRaw;
       if (normalName != null) {
          return new Given(normalName);
       }

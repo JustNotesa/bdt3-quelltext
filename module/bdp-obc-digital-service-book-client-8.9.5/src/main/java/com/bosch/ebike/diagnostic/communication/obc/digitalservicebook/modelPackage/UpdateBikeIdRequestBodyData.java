@@ -81,9 +81,9 @@ public final class UpdateBikeIdRequestBodyData {
    }
 
    public UpdateBikeIdRequestBodyData(
-      EntryDetailsBikeIdChange var1, long var2, ServiceRecordIbd var4, BikeInformation var5, String var6, int var7, DefaultConstructorMarker var8
+      EntryDetailsBikeIdChange bikeIdChange, long odometerValue, ServiceRecordIbd ibd, BikeInformation bike, String toolVersion, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var4, var5, ((var7 & 16) != 0 ? null : var6));
+      this(bikeIdChange, odometerValue, ibd, bike, ((mask & 16) != 0 ? null : toolVersion));
    }
 
    @NotNull
@@ -149,36 +149,36 @@ public final class UpdateBikeIdRequestBodyData {
    }
 
    public static UpdateBikeIdRequestBodyData copy$default(
-      UpdateBikeIdRequestBodyData var0,
-      EntryDetailsBikeIdChange var1,
-      long var2,
-      ServiceRecordIbd var4,
-      BikeInformation var5,
-      String var6,
-      int var7,
-      Object var8
+      UpdateBikeIdRequestBodyData instance,
+      EntryDetailsBikeIdChange bikeIdChange,
+      long odometerValue,
+      ServiceRecordIbd ibd,
+      BikeInformation bike,
+      String toolVersion,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.bikeIdChange;
+      if ((mask & 1) != 0) {
+         bikeIdChange = instance.bikeIdChange;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.odometerValue;
+      if ((mask & 2) != 0) {
+         odometerValue = instance.odometerValue;
       }
 
-      if ((var7 & 4) != 0) {
-         var4 = var0.ibd;
+      if ((mask & 4) != 0) {
+         ibd = instance.ibd;
       }
 
-      if ((var7 & 8) != 0) {
-         var5 = var0.bike;
+      if ((mask & 8) != 0) {
+         bike = instance.bike;
       }
 
-      if ((var7 & 16) != 0) {
-         var6 = var0.toolVersion;
+      if ((mask & 16) != 0) {
+         toolVersion = instance.toolVersion;
       }
 
-      return var0.copy(var1, var2, var4, var5, var6);
+      return instance.copy(bikeIdChange, odometerValue, ibd, bike, toolVersion);
    }
 
    @NotNull
@@ -210,16 +210,16 @@ public final class UpdateBikeIdRequestBodyData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateBikeIdRequestBodyData var2)) {
+      } else if (!(other instanceof UpdateBikeIdRequestBodyData otherUpdateBikeIdRequestBodyData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeIdChange, var2.bikeIdChange)) {
+      } else if (!Intrinsics.areEqual(this.bikeIdChange, otherUpdateBikeIdRequestBodyData.bikeIdChange)) {
          return false;
-      } else if (this.odometerValue != var2.odometerValue) {
+      } else if (this.odometerValue != otherUpdateBikeIdRequestBodyData.odometerValue) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ibd, var2.ibd)) {
+      } else if (!Intrinsics.areEqual(this.ibd, otherUpdateBikeIdRequestBodyData.ibd)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bike, var2.bike) ? false : Intrinsics.areEqual(this.toolVersion, var2.toolVersion);
+         return !Intrinsics.areEqual(this.bike, otherUpdateBikeIdRequestBodyData.bike) ? false : Intrinsics.areEqual(this.toolVersion, otherUpdateBikeIdRequestBodyData.toolVersion);
       }
    }
 }

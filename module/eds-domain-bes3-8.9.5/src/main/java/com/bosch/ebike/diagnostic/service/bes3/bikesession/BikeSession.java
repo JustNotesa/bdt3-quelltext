@@ -438,12 +438,12 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
          return new BikeSession.Closed(subState);
       }
 
-      public static BikeSession.Closed copy$default(BikeSession.Closed var0, BikeSession.Closed.SubState var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.getSubState();
+      public static BikeSession.Closed copy$default(BikeSession.Closed this$0, BikeSession.Closed.SubState subState, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            subState = this$0.getSubState();
          }
 
-         return var0.copy(var1);
+         return this$0.copy(subState);
       }
 
       @NotNull
@@ -462,7 +462,7 @@ public abstract sealed class BikeSession permits BikeSession.Closed, BikeSession
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BikeSession.Closed var2) ? false : Intrinsics.areEqual(this.getSubState(), var2.getSubState());
+            return !(other instanceof BikeSession.Closed otherClosed) ? false : Intrinsics.areEqual(this.getSubState(), otherClosed.getSubState());
          }
       }
 

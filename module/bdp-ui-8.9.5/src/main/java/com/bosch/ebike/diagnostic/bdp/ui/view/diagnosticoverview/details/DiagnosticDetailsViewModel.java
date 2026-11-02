@@ -64,6 +64,6 @@ public class DiagnosticDetailsViewModel extends BdModuleViewModel {
    }
 
    public interface Provider {
-      DiagnosticDetailsViewModel get(StatusAreaAccess var1);
+      DiagnosticDetailsViewModel get(StatusAreaAccess statusAreaAccess);
    }
 }

@@ -59,12 +59,12 @@ public final class AdHocAddressBook extends AddressBook {
       return new AdHocAddressBook(address);
    }
 
-   public static AdHocAddressBook copy$default(AdHocAddressBook var0, URI var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.getAddress();
+   public static AdHocAddressBook copy$default(AdHocAddressBook this$0, URI address, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         address = this$0.getAddress();
       }
 
-      return var0.copy(var1);
+      return this$0.copy(address);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class AdHocAddressBook extends AddressBook {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof AdHocAddressBook var2) ? false : Intrinsics.areEqual(this.getAddress(), var2.getAddress());
+         return !(other instanceof AdHocAddressBook otherAdHocAddressBook) ? false : Intrinsics.areEqual(this.getAddress(), otherAdHocAddressBook.getAddress());
       }
    }
 }

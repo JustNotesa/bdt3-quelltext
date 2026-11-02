@@ -6,7 +6,7 @@ import javafx.beans.property.ReadOnlyBooleanProperty;
 public interface ControlCollapse {
    BooleanProperty collapseProperty();
 
-   void setCollapse(boolean var1);
+   void setCollapse(boolean collapse);
 
    boolean getCollapse();
 

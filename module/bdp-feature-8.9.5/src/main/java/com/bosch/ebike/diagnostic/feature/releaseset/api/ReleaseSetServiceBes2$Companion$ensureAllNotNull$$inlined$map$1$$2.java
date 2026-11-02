@@ -40,55 +40,55 @@ public final class ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1 $continuation;
       label34: {
-         if (var2 instanceof ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1) {
-            $continuation = (ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1) {
+            $continuation = (ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label34;
             }
          }
 
-         $continuation = new ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ReleaseSetServiceBes2$Companion$ensureAllNotNull$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             List items = (List)valuex;
             Iterable $this$map$iv = items;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            Iterator var17 = $this$mapTo$iv$iv.iterator();
+            Iterator iterator = $this$mapTo$iv$iv.iterator();
 
-            List var10000;
+            List mappedItems;
             while (true) {
-               if (!var17.hasNext()) {
-                  var10000 = (List)destination$iv$iv;
+               if (!iterator.hasNext()) {
+                  mappedItems = (List)destination$iv$iv;
                   break;
                }
 
-               Object item$iv$iv = var17.next();
+               Object item$iv$iv = iterator.next();
                Object it = item$iv$iv;
-               Collection var20 = destination$iv$iv;
+               Collection destination = destination$iv$iv;
                if (it == null) {
-                  var10000 = null;
+                  mappedItems = null;
                   break;
                }
 
-               var20.add(it);
+               destination.add(it);
             }
 
             $continuation.label = 1;
-            if (var9.emit(var10000, $continuation) == var5) {
-               return var5;
+            if (collector.emit(mappedItems, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          }

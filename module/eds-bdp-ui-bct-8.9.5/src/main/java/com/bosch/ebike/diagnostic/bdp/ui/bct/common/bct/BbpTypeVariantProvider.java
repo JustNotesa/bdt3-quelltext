@@ -27,15 +27,15 @@ import org.jetbrains.annotations.Nullable;
 public final class BbpTypeVariantProvider {
    @Nullable
    public final TYPE_VARIANT getBbpTypeVariant(@Nullable String productCode) {
-      TYPE_VARIANT var10000;
+      TYPE_VARIANT typeVariant;
       if (StringUtils.isNotBlank(productCode)) {
          Map batteries = BatteryParticipant.getBatteryMap();
          String key = ProductCodeUtils.determineKey(productCode, batteries.keySet());
-         var10000 = (TYPE_VARIANT)batteries.get(key);
+         typeVariant = (TYPE_VARIANT)batteries.get(key);
       } else {
-         var10000 = null;
+         typeVariant = null;
       }
 
-      return var10000;
+      return typeVariant;
    }
 }

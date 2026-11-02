@@ -49,12 +49,12 @@ public final class DownloadRequestReturnConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ACCEPTED.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.NOT_ACCEPTED.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ALREADY_AVAILABLE.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.UNRECOGNIZED.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.values().length];
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ACCEPTED.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.NOT_ACCEPTED.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.ALREADY_AVAILABLE.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumType.DownloadRequestReturnEnum.UNRECOGNIZED.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

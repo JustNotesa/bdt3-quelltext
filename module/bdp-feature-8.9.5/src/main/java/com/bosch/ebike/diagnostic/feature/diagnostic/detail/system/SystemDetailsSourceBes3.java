@@ -203,21 +203,21 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       this.bus = bus;
       this.bikeInformationService = bikeInformationService;
       this.settings = settings;
-      Bus var10001 = this.bus;
-      Object[] var4 = new BikeDataPoint[]{
+      Bus flowBus = this.bus;
+      Object[] dataPoints = new BikeDataPoint[]{
          DriveUnit.INSTANCE.getDataPoints().getRideStatistics(),
          DriveUnit.INSTANCE.getDataPoints().getAverageRiderCadence(),
          DriveUnit.INSTANCE.getDataPoints().getSoftwareVersion()
       };
-      this.rideStatistics = BusFlowKt.busFlow(var10001, (List)CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.rideStatistics$1(this, null));
-      var10001 = this.bus;
-      var4 = new DataPoint[]{
+      this.rideStatistics = BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(dataPoints), new SystemDetailsSourceBes3.rideStatistics$1(this, null));
+      flowBus = this.bus;
+      dataPoints = new DataPoint[]{
          DriveUnit.INSTANCE.getDataPoints().getConnectedState(),
          DriveUnit.INSTANCE.getDataPoints().getAddingAssistModesLocked(),
          DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfiguration(),
          DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfigurationOem()
       };
-      this.assistModeConfiguration = BusFlowKt.busFlow(var10001, (List)CollectionsKt.listOf(var4), new SystemDetailsSourceBes3.assistModeConfiguration$1(this, null));
+      this.assistModeConfiguration = BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(dataPoints), new SystemDetailsSourceBes3.assistModeConfiguration$1(this, null));
    }
 
    @NotNull
@@ -244,8 +244,8 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       Flow userRole = BusFlowKt.busFlow(
          this.bus, CollectionsKt.listOf(CurrentRole.INSTANCE), new SystemDetailsSourceBes3.systemDetailsFlow$userRole$1(this, null)
       );
-      Bus var10000 = this.bus;
-      BikeDataPoint[] var6 = new BikeDataPoint[]{
+      Bus flowBus = this.bus;
+      BikeDataPoint[] otherDependencyDataPoints = new BikeDataPoint[]{
          bduDps.getRearWheelCircumferenceUser(),
          bduDps.getWalkAssistConfiguration(),
          bduDps.getBikeLightAvailable(),
@@ -257,7 +257,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          brcDps.getTimeZone(),
          brcDps.getUnits()
       };
-      Flow otherDependencies = BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var6), new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1(null));
+      Flow otherDependencies = BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(otherDependencyDataPoints), new SystemDetailsSourceBes3.systemDetailsFlow$otherDependencies$1(null));
       return FlowKt.combine(
          this.bikeInformationService.getBikeConnectedAndReadOut(),
          FlowKt.debounce(userRole, 100L),
@@ -316,8 +316,8 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    @NotNull
    @Override
    public Flow<GeneralStatisticsData> getGeneralStatistics() {
-      Bus var10000 = this.bus;
-      DataPoint[] var1 = new DataPoint[]{
+      Bus flowBus = this.bus;
+      DataPoint[] dataPoints = new DataPoint[]{
          DriveUnit.INSTANCE.getDataPoints().getConnectedState(),
          DriveUnit.INSTANCE.getDataPoints().getTuningDetection(),
          DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus(),
@@ -325,7 +325,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          DriveUnit.INSTANCE.getDataPoints().getPowerOnTime(),
          DriveUnit.INSTANCE.getDataPoints().getPowerOnTimeWithMotorSupport()
       };
-      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.generalStatistics$1(this, null));
+      return BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(dataPoints), new SystemDetailsSourceBes3.generalStatistics$1(this, null));
    }
 
    @NotNull
@@ -353,11 +353,11 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    }
 
    private final Object getAssistModeStatistics(int id, Continuation<? super Either<ErrorResult, AssistModeStatisticsNullable>> $completion) {
-      Bus var10000 = this.bus;
-      Method var10001 = DriveUnit.INSTANCE.getMethods().getGetAssistModeStatistics().getNativeAsync();
-      ConfigId var10002 = ConfigId.newBuilder().setValue(String.valueOf(id)).build();
-      Intrinsics.checkNotNullExpressionValue(var10002, "newBuilder().setValue(id.toString()).build()");
-      return FutureKt.await(var10000.rpcAsyncNative(var10001, var10002), $completion);
+      Bus busRef = this.bus;
+      Method method = DriveUnit.INSTANCE.getMethods().getGetAssistModeStatistics().getNativeAsync();
+      ConfigId configId = ConfigId.newBuilder().setValue(String.valueOf(id)).build();
+      Intrinsics.checkNotNullExpressionValue(configId, "newBuilder().setValue(id.toString()).build()");
+      return FutureKt.await(busRef.rpcAsyncNative(method, configId), $completion);
    }
 
    @NotNull
@@ -369,13 +369,13 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
    @NotNull
    @Override
    public Flow<List<DiagnosticDetail<?>>> getDependencyList() {
-      Bus var10000 = this.bus;
-      BikeDataPoint[] var1 = new BikeDataPoint[]{
+      Bus flowBus = this.bus;
+      BikeDataPoint[] dataPoints = new BikeDataPoint[]{
          DriveUnit.INSTANCE.getDataPoints().getFeaturePropertiesRelease1(),
          RemoteControl.INSTANCE.getDataPoints().getFeaturePropertiesRelease2(),
          DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus()
       };
-      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var1), new SystemDetailsSourceBes3.dependencyList$1(this, null));
+      return BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(dataPoints), new SystemDetailsSourceBes3.dependencyList$1(this, null));
    }
 
    @Override
@@ -447,35 +447,35 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       }
 
       private final LocalDate toLocalDate(DateDDMMYYYY $this$toLocalDate) {
-         LocalDate var2;
+         LocalDate localDate;
          try {
-            var2 = LocalDate.parse($this$toLocalDate.getValue(), SystemDetailsSourceBes3.access$getDateDdMmYyyyFormatter$cp());
+            localDate = LocalDate.parse($this$toLocalDate.getValue(), SystemDetailsSourceBes3.access$getDateDdMmYyyyFormatter$cp());
          } catch (DateTimeParseException e) {
             SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().warn("Error parsing date {}", $this$toLocalDate.getValue(), e);
-            var2 = (LocalDate)null;
+            localDate = (LocalDate)null;
          }
 
-         return var2;
+         return localDate;
       }
 
       private final Instant parseBrcTime(Timestamp $this$parseBrcTime) {
-         Instant var10000;
+         Instant brcTime;
          if ($this$parseBrcTime != null) {
 
-            Instant var4;
+            Instant brcTimeRaw;
             try {
-               var4 = Instant.ofEpochSecond($this$parseBrcTime.getValue(), 0L);
+               brcTimeRaw = Instant.ofEpochSecond($this$parseBrcTime.getValue(), 0L);
             } catch (DateTimeException e) {
                SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().error("Error parsing BRC time {}", $this$parseBrcTime, e);
-               var4 = (Instant)null;
+               brcTimeRaw = (Instant)null;
             }
 
-            var10000 = var4;
+            brcTime = brcTimeRaw;
          } else {
-            var10000 = null;
+            brcTime = null;
          }
 
-         return var10000;
+         return brcTime;
       }
 
       public static final LocalDate access$toLocalDate(SystemDetailsSourceBes3.Companion $this, DateDDMMYYYY $receiver) {
@@ -546,8 +546,8 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
                for (Object item$iv$iv : $i$f$mapx) {
                   IbdAssistMode item$iv$ivx = (IbdAssistMode)item$iv$iv;
-                  Collection var17 = destination$iv$iv;
-                  var17.add(
+                  Collection activeModeDestination = destination$iv$iv;
+                  activeModeDestination.add(
                      new AssistModeChartData.ActualAssistModeChartData(
                         item$iv$ivx.getDistanceDriven(), item$iv$ivx.getEnergyConsumed(), item$iv$ivx.getShortName(), item$iv$ivx.getLongName()
                      )
@@ -556,31 +556,31 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
                List activeModes = (List)destination$iv$iv;
                Iterable $this$map$ivx = inactive;
-               Iterable var27 = $this$map$ivx;
+               Iterable inactiveModesIterable = $this$map$ivx;
                var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
-               for (Object item$iv$iv : var27) {
-                  IbdAssistMode var37 = (IbdAssistMode)item$iv$iv;
-                  Collection var18 = destination$iv$ivx;
-                  var18.add(Boxing.boxInt(var37.getDistanceDriven()));
+               for (Object item$iv$iv : inactiveModesIterable) {
+                  IbdAssistMode inactiveDistanceMode = (IbdAssistMode)item$iv$iv;
+                  Collection inactiveDistanceDestination = destination$iv$ivx;
+                  inactiveDistanceDestination.add(Boxing.boxInt(inactiveDistanceMode.getDistanceDriven()));
                }
 
-               int var10000 = CollectionsKt.sumOfInt(destination$iv$ivx);
-               Iterable var24 = inactive;
-               int var40 = var10000;
-               var27 = var24;
-               var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var24, 10));
+               int distanceSumRaw = CollectionsKt.sumOfInt(destination$iv$ivx);
+               Iterable inactiveModesSource = inactive;
+               int distanceSum = distanceSumRaw;
+               inactiveModesIterable = inactiveModesSource;
+               var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(inactiveModesSource, 10));
 
-               for (Object item$iv$iv : var27) {
-                  IbdAssistMode var38 = (IbdAssistMode)item$iv$iv;
-                  Collection var19 = destination$iv$ivxx;
-                  var19.add(Boxing.boxInt(var38.getEnergyConsumed()));
+               for (Object item$iv$iv : inactiveModesIterable) {
+                  IbdAssistMode inactiveEnergyMode = (IbdAssistMode)item$iv$iv;
+                  Collection inactiveEnergyDestination = destination$iv$ivxx;
+                  inactiveEnergyDestination.add(Boxing.boxInt(inactiveEnergyMode.getEnergyConsumed()));
                }
 
-               List var41 = (List)destination$iv$ivxx;
-               int var20 = CollectionsKt.sumOfInt(var41);
-               int var21 = var40;
-               AssistModeChartData.OtherAssistModeChartData inactiveMode = new AssistModeChartData.OtherAssistModeChartData(var21, var20);
+               List energyList = (List)destination$iv$ivxx;
+               int totalEnergy = CollectionsKt.sumOfInt(energyList);
+               int totalDistance = distanceSum;
+               AssistModeChartData.OtherAssistModeChartData inactiveMode = new AssistModeChartData.OtherAssistModeChartData(totalDistance, totalEnergy);
                return CollectionsKt.plus(CollectionsKt.plus(CollectionsKt.listOf(offMode), activeModes), inactiveMode);
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -594,11 +594,11 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          @NotNull List<IbdAssistMode> p3,
          @Nullable Continuation<? super List<? extends AssistModeChartData>> p4
       ) {
-         SystemDetailsSourceBes3.assistModeChart$1 var5 = new SystemDetailsSourceBes3.assistModeChart$1(p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes3.assistModeChart$1 lambda = new SystemDetailsSourceBes3.assistModeChart$1(p4);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -631,16 +631,16 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                FlowCollector $this$onStart = (FlowCollector)this.L$0;
-               List var10001 = CollectionsKt.emptyList();
-               Continuation var10002 = this;
+               List initialEmptyList = CollectionsKt.emptyList();
+               Continuation continuation = this;
                this.label = 1;
-               if ($this$onStart.emit(var10001, var10002) == var3) {
-                  return var3;
+               if ($this$onStart.emit(initialEmptyList, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -656,9 +656,9 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SystemDetailsSourceBes3.assistModeChart$2 var3 = new SystemDetailsSourceBes3.assistModeChart$2($completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SystemDetailsSourceBes3.assistModeChart$2 lambda = new SystemDetailsSourceBes3.assistModeChart$2($completion);
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable
@@ -761,10 +761,10 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(boolean p1, @NotNull Set<IbdAssistMode> p2, @Nullable Continuation<? super Pair<Boolean, ? extends Set<IbdAssistMode>>> p3) {
-         SystemDetailsSourceBes3.assistModeChart$offAssistMode$1 var4 = new SystemDetailsSourceBes3.assistModeChart$offAssistMode$1(p3);
-         var4.Z$0 = p1;
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes3.assistModeChart$offAssistMode$1 lambda = new SystemDetailsSourceBes3.assistModeChart$offAssistMode$1(p3);
+         lambda.Z$0 = p1;
+         lambda.L$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override
@@ -816,9 +816,9 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          FlowCollector $this$transformLatest;
-         Object var10000;
+         Object statsResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -828,19 +828,19 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   return Unit.INSTANCE;
                }
 
-               SystemDetailsSourceBes3 var15 = this.this$0;
-               Continuation var10002 = this;
+               SystemDetailsSourceBes3 source = this.this$0;
+               Continuation continuation = this;
                this.L$0 = $this$transformLatest;
                this.label = 1;
-               var10000 = SystemDetailsSourceBes3.access$getAssistModeStatistics(var15, 0, var10002);
-               if (var10000 == var8) {
-                  return var8;
+               statsResult = SystemDetailsSourceBes3.access$getAssistModeStatistics(source, 0, continuation);
+               if (statsResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                $this$transformLatest = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               statsResult = $result;
                break;
             case 2: {
                ResultKt.throwOnFailure($result);
@@ -854,23 +854,23 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Intrinsics.checkNotNullExpressionValue(var10000, "getAssistModeStatistics(0)");
-         Either $this$handleKt$iv = (Either)var10000;
+         Intrinsics.checkNotNullExpressionValue(statsResult, "getAssistModeStatistics(0)");
+         Either $this$handleKt$iv = (Either)statsResult;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
             EitherUtils.log(SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3(), e, "Error getting stats for off assist mode");
-            AssistModeStatisticsNullable var10001 = AssistModeStatisticsNullable.newBuilder().setValue(AssistModeStatistics.newBuilder()).build();
+            AssistModeStatisticsNullable emptyStats = AssistModeStatisticsNullable.newBuilder().setValue(AssistModeStatistics.newBuilder()).build();
             this.L$0 = null;
             this.label = 2;
-            if ($this$transformLatest.emit(var10001, this) == var8) {
-               return var8;
+            if ($this$transformLatest.emit(emptyStats, this) == suspended) {
+               return suspended;
             }
          } else {
             AssistModeStatisticsNullable assistModeStats = (AssistModeStatisticsNullable)$this$handleKt$iv.getRight();
             this.L$0 = null;
             this.label = 3;
-            if ($this$transformLatest.emit(assistModeStats, this) == var8) {
-               return var8;
+            if ($this$transformLatest.emit(assistModeStats, this) == suspended) {
+               return suspended;
             }
          }
 
@@ -883,10 +883,10 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          @NotNull Pair<Boolean, ? extends Set<IbdAssistMode>> p2,
          @Nullable Continuation<? super Unit> p3
       ) {
-         SystemDetailsSourceBes3.assistModeChart$offAssistMode$2 var4 = new SystemDetailsSourceBes3.assistModeChart$offAssistMode$2(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes3.assistModeChart$offAssistMode$2 lambda = new SystemDetailsSourceBes3.assistModeChart$offAssistMode$2(this.this$0, p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -924,30 +924,30 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AssistModeConfiguration var9;
+               AssistModeConfiguration configuration;
                if (this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getConnectedState()) == EConnectedState.APPLICATION) {
-                  Boolean var10000 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAddingAssistModesLocked());
-                  StartAssistModePositionEnum var2 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfiguration());
-                  StartAssistModePosition var10001;
-                  if (var2 != null) {
-                     StartAssistModePositionEnum it = var2;
-                     Boolean var5 = var10000;
-                     var10001 = StartAssistModePosition.Companion.fromMessageBus(it);
-                     var10000 = var5;
+                  Boolean addingAssistModesLocked = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAddingAssistModesLocked());
+                  StartAssistModePositionEnum startAssistModeConfiguration = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfiguration());
+                  StartAssistModePosition startAssistModePosition;
+                  if (startAssistModeConfiguration != null) {
+                     StartAssistModePositionEnum it = startAssistModeConfiguration;
+                     Boolean addingAssistModesLockedRaw = addingAssistModesLocked;
+                     startAssistModePosition = StartAssistModePosition.Companion.fromMessageBus(it);
+                     addingAssistModesLocked = addingAssistModesLockedRaw;
                   } else {
-                     var10001 = null;
+                     startAssistModePosition = null;
                   }
 
-                  StartAssistModeConfigurationOem var10002 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfigurationOem());
-                  Boolean var6 = var10002 != null ? Boxing.boxBoolean(var10002.getStartAssistModePositionConfigurable()) : null;
-                  StartAssistModePosition var7 = var10001;
-                  Boolean var8 = var10000;
-                  var9 = new AssistModeConfiguration(var8, var7, var6);
+                  StartAssistModeConfigurationOem startAssistModeConfigurationOem = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfigurationOem());
+                  Boolean startAssistModePositionConfigurable = startAssistModeConfigurationOem != null ? Boxing.boxBoolean(startAssistModeConfigurationOem.getStartAssistModePositionConfigurable()) : null;
+                  StartAssistModePosition startAssistModePositionValue = startAssistModePosition;
+                  Boolean addingAssistModesLockedValue = addingAssistModesLocked;
+                  configuration = new AssistModeConfiguration(addingAssistModesLockedValue, startAssistModePositionValue, startAssistModePositionConfigurable);
                } else {
-                  var9 = (AssistModeConfiguration)null;
+                  configuration = (AssistModeConfiguration)null;
                }
 
-               return var9;
+               return configuration;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -997,12 +997,12 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Set var10000 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation());
-               if (var10000 == null) {
-                  var10000 = SetsKt.emptySet();
+               Set assistModes = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation());
+               if (assistModes == null) {
+                  assistModes = SetsKt.emptySet();
                }
 
-               return var10000;
+               return assistModes;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1060,7 +1060,7 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               DiagnosticDetail[] var2 = new DiagnosticDetail[]{
+               DiagnosticDetail[] details = new DiagnosticDetail[]{
                   new DiagnosticDetail<>(
                      DiagnosticDetailId.BduFeaturePropertiesRelease1.INSTANCE,
                      this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getFeaturePropertiesRelease1())
@@ -1068,14 +1068,14 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                   null,
                   null
                };
-               DiagnosticDetailId var10004 = DiagnosticDetailId.TuningFlag.INSTANCE;
-               SpeedManipulationStatus var10005 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus());
-               var2[1] = new DiagnosticDetail<>(var10004, var10005 != null ? Boxing.boxBoolean(var10005.getStatus()) : null);
-               var2[2] = new DiagnosticDetail<>(
+               DiagnosticDetailId tuningFlagId = DiagnosticDetailId.TuningFlag.INSTANCE;
+               SpeedManipulationStatus speedManipulationStatus = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus());
+               details[1] = new DiagnosticDetail<>(tuningFlagId, speedManipulationStatus != null ? Boxing.boxBoolean(speedManipulationStatus.getStatus()) : null);
+               details[2] = new DiagnosticDetail<>(
                   DiagnosticDetailId.BrcFeaturePropertiesRelease2.INSTANCE,
                   this.this$0.getBus().read(RemoteControl.INSTANCE.getDataPoints().getFeaturePropertiesRelease2())
                );
-               return CollectionsKt.listOf(var2);
+               return CollectionsKt.listOf(details);
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1125,23 +1125,23 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               GeneralStatisticsData var10000;
+               GeneralStatisticsData statisticsData;
                if (EConnectedState.Companion.isConnected(this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getConnectedState()))) {
-                  TuningDetectionInformation var10002 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getTuningDetection());
-                  Integer var2 = var10002 != null ? Boxing.boxInt(var10002.getTuningDetectionCounter()) : null;
-                  SpeedManipulationStatus var10003 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus());
-                  var10000 = new GeneralStatisticsData(
-                     var2,
-                     var10003 != null ? var10003.getStatus() : false,
+                  TuningDetectionInformation tuningDetection = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getTuningDetection());
+                  Integer tuningDetectionCounter = tuningDetection != null ? Boxing.boxInt(tuningDetection.getTuningDetectionCounter()) : null;
+                  SpeedManipulationStatus speedManipulationStatus = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getSpeedManipulationStatus());
+                  statisticsData = new GeneralStatisticsData(
+                     tuningDetectionCounter,
+                     speedManipulationStatus != null ? speedManipulationStatus.getStatus() : false,
                      this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOdometer()),
                      this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getPowerOnTime()),
                      this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getPowerOnTimeWithMotorSupport())
                   );
                } else {
-                  var10000 = (GeneralStatisticsData)null;
+                  statisticsData = (GeneralStatisticsData)null;
                }
 
-               return var10000;
+               return statisticsData;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1199,31 +1199,31 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                      : null;
                }
 
-               RideStatistics var10000 = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getRideStatistics());
-               RideStatisticsDataBes3 var9;
-               if (var10000 != null) {
-                  RideStatistics it = var10000;
+               RideStatistics rideStatistics = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getRideStatistics());
+               RideStatisticsDataBes3 data;
+               if (rideStatistics != null) {
+                  RideStatistics it = rideStatistics;
 
-                  RideStatisticsDataBes3 var6;
+                  RideStatisticsDataBes3 parsedData;
                   try {
-                     int var10002 = it.getConsumedEnergyMotorSupport();
-                     int var10003 = it.getConsumedEnergyOthers();
-                     Instant var10004 = Instant.ofEpochSecond(it.getLastResetTimestamp().getValue());
-                     Intrinsics.checkNotNullExpressionValue(var10004, "ofEpochSecond(it.lastResetTimestamp.value)");
-                     var6 = new RideStatisticsDataBes3(
-                        var10002, var10003, var10004, it.getTotalDistance(), it.getTotalDistanceInOffMode(), (Short)averageRiderCadence
+                     int consumedEnergyMotorSupport = it.getConsumedEnergyMotorSupport();
+                     int consumedEnergyOthers = it.getConsumedEnergyOthers();
+                     Instant lastResetTimestamp = Instant.ofEpochSecond(it.getLastResetTimestamp().getValue());
+                     Intrinsics.checkNotNullExpressionValue(lastResetTimestamp, "ofEpochSecond(it.lastResetTimestamp.value)");
+                     parsedData = new RideStatisticsDataBes3(
+                        consumedEnergyMotorSupport, consumedEnergyOthers, lastResetTimestamp, it.getTotalDistance(), it.getTotalDistanceInOffMode(), (Short)averageRiderCadence
                      );
                   } catch (DateTimeException e) {
                      SystemDetailsSourceBes3.access$getLOGGER$cp$SystemDetailsSourceBes3().warn("Error parsing date", e);
-                     var6 = (RideStatisticsDataBes3)null;
+                     parsedData = (RideStatisticsDataBes3)null;
                   }
 
-                  var9 = var6;
+                  data = parsedData;
                } else {
-                  var9 = null;
+                  data = null;
                }
 
-               return var9;
+               return data;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1301,70 +1301,70 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                ResultKt.throwOnFailure($result);
                boolean bikeConnectedAndReadOut = this.Z$0;
                RoleType currentRole = (RoleType)this.L$0;
-               List var68;
+               List details;
                if (bikeConnectedAndReadOut) {
                   WalkAssistConfiguration walkAssistConfiguration = this.this$0.getBus().read(this.$bduDps.getWalkAssistConfiguration());
                   String bduProductCode = this.this$0.getBus().read(this.$bduDps.getProductCode());
                   OemPortConfiguration multiPurposePortConfiguration = this.this$0.getBus().read(this.$bduDps.getOemPortConfiguration());
-                  Bes3OemPortConfiguration var10000;
+                  Bes3OemPortConfiguration oemPortConfigurationValue;
                   if (multiPurposePortConfiguration != null) {
                      OemPortConfiguration it = multiPurposePortConfiguration;
-                     var10000 = Bes3OemPortConfiguration.Companion.ofMessageBus(bduProductCode, it);
+                     oemPortConfigurationValue = Bes3OemPortConfiguration.Companion.ofMessageBus(bduProductCode, it);
                   } else {
-                     var10000 = null;
+                     oemPortConfigurationValue = null;
                   }
 
-                  Bes3OemPortConfiguration oemPortConfiguration = var10000;
-                  OemMultiPurposePortConfiguration var60 = this.this$0.getBus().read(this.$bduDps.getOemMultiPurposePortConfiguration());
-                  Bes3MultiPurposePortConfiguration var61;
-                  if (var60 != null) {
-                     OemMultiPurposePortConfiguration it = var60;
-                     var61 = Bes3MultiPurposePortConfiguration.Companion.ofMessageBus(bduProductCode, it);
+                  Bes3OemPortConfiguration oemPortConfiguration = oemPortConfigurationValue;
+                  OemMultiPurposePortConfiguration oemMultiPurposePortConfiguration = this.this$0.getBus().read(this.$bduDps.getOemMultiPurposePortConfiguration());
+                  Bes3MultiPurposePortConfiguration multiPurposePortConfigurationValue;
+                  if (oemMultiPurposePortConfiguration != null) {
+                     OemMultiPurposePortConfiguration it = oemMultiPurposePortConfiguration;
+                     multiPurposePortConfigurationValue = Bes3MultiPurposePortConfiguration.Companion.ofMessageBus(bduProductCode, it);
                   } else {
-                     var61 = null;
+                     multiPurposePortConfigurationValue = null;
                   }
 
-                  Bes3MultiPurposePortConfiguration multiPurposePortConfigurationx = var61;
+                  Bes3MultiPurposePortConfiguration multiPurposePortConfigurationx = multiPurposePortConfigurationValue;
                   Boolean lightAvailable = this.this$0.getBus().read(this.$bduDps.getBikeLightAvailable());
-                  BikeLightConfigurationEnum var62 = this.this$0.getBus().read(this.$bduDps.getBikeLightConfiguration());
-                  Bes3BikeLightConfiguration var63;
-                  if (var62 != null) {
-                     BikeLightConfigurationEnum it = var62;
-                     var63 = new Bes3BikeLightConfiguration(lightAvailable, Bes3BikeLightConfigurationEnum.Companion.ofMessageBus(it));
+                  BikeLightConfigurationEnum bikeLightConfigurationEnum = this.this$0.getBus().read(this.$bduDps.getBikeLightConfiguration());
+                  Bes3BikeLightConfiguration bikeLightConfigurationValue;
+                  if (bikeLightConfigurationEnum != null) {
+                     BikeLightConfigurationEnum it = bikeLightConfigurationEnum;
+                     bikeLightConfigurationValue = new Bes3BikeLightConfiguration(lightAvailable, Bes3BikeLightConfigurationEnum.Companion.ofMessageBus(it));
                   } else {
-                     var63 = null;
+                     bikeLightConfigurationValue = null;
                   }
 
                   Bes3BikeLightConfiguration bikeLightConfiguration;
-                  DiagnosticDetail[] var37;
-                  DiagnosticDetailId var90;
-                  String var101;
-                  DiagnosticDetail var10003;
+                  DiagnosticDetail[] detailArray;
+                  DiagnosticDetailId detailId;
+                  String detailValue;
+                  DiagnosticDetail detail;
                   label116: {
-                     bikeLightConfiguration = var63;
+                     bikeLightConfiguration = bikeLightConfigurationValue;
                      Boolean frontAntiLockBrakeSystemAssembled = this.this$0.getBus().read(this.$bduDps.getFrontAntiLockBrakeSystemAssembled());
                      EConnectedState basConnectedState = this.this$0.getBus().read(this.$basDps.getConnectedState());
-                     DiagnosticDetail[] var35 = new DiagnosticDetail[]{
+                     DiagnosticDetail[] oemDetails = new DiagnosticDetail[]{
                         new DiagnosticDetail<>(DiagnosticDetailId.OemBikeId.INSTANCE, this.this$0.getBus().read(this.$bduDps.getOemBikeId())),
                         new DiagnosticDetail<>(DiagnosticDetailId.OemBrandName.INSTANCE, this.this$0.getBus().read(this.$bduDps.getOemBrandName())),
                         null,
                         null
                      };
-                     DiagnosticDetailId var10004 = DiagnosticDetailId.OemManufacturingDate.INSTANCE;
-                     DateDDMMYYYY var10005 = this.this$0.getBus().read(this.$bduDps.getOemManufacturingDate());
-                     var35[2] = new DiagnosticDetail<>(
-                        var10004, var10005 != null ? SystemDetailsSourceBes3.Companion.access$toLocalDate(SystemDetailsSourceBes3.Companion, var10005) : null
+                     DiagnosticDetailId manufacturingDateId = DiagnosticDetailId.OemManufacturingDate.INSTANCE;
+                     DateDDMMYYYY manufacturingDate = this.this$0.getBus().read(this.$bduDps.getOemManufacturingDate());
+                     oemDetails[2] = new DiagnosticDetail<>(
+                        manufacturingDateId, manufacturingDate != null ? SystemDetailsSourceBes3.Companion.access$toLocalDate(SystemDetailsSourceBes3.Companion, manufacturingDate) : null
                      );
-                     var35[3] = new DiagnosticDetail<>(
+                     oemDetails[3] = new DiagnosticDetail<>(
                         DiagnosticDetailId.OemManufacturingLocation.INSTANCE, this.this$0.getBus().read(this.$bduDps.getOemManufacturingLocation())
                      );
-                     var68 = CollectionsKt.plus(
-                        CollectionsKt.listOf(var35),
+                     details = CollectionsKt.plus(
+                        CollectionsKt.listOf(oemDetails),
                         SystemDetailsSourceBes3.access$onlyOem(
                            this.this$0, currentRole, new SystemDetailsSourceBes3.systemDetailsFlow$1.$1(this.this$0, this.$bduDps)
                         )
                      );
-                     DiagnosticDetail[] var36 = new DiagnosticDetail[]{
+                     DiagnosticDetail[] systemDetails = new DiagnosticDetail[]{
                         new DiagnosticDetail<>(DiagnosticDetailId.SystemId.INSTANCE, this.this$0.getBus().read(this.$bduDps.getBikeId())),
                         new DiagnosticDetail<>(DiagnosticDetailId.OemBikeModelId.INSTANCE, this.this$0.getBus().read(this.$bduDps.getOemBikeModelId())),
                         new DiagnosticDetail<>(
@@ -1372,11 +1372,11 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                         ),
                         null
                      };
-                     var90 = DiagnosticDetailId.TuningFlag.INSTANCE;
-                     SpeedManipulationStatus var10006 = this.this$0.getBus().read(this.$bduDps.getSpeedManipulationStatus());
-                     var36[3] = new DiagnosticDetail<>(var90, var10006 != null ? Boxing.boxBoolean(var10006.getStatus()) : null);
-                     var68 = CollectionsKt.plus(
-                        CollectionsKt.plus(var68, CollectionsKt.listOf(var36)),
+                     detailId = DiagnosticDetailId.TuningFlag.INSTANCE;
+                     SpeedManipulationStatus speedManipulationStatus = this.this$0.getBus().read(this.$bduDps.getSpeedManipulationStatus());
+                     systemDetails[3] = new DiagnosticDetail<>(detailId, speedManipulationStatus != null ? Boxing.boxBoolean(speedManipulationStatus.getStatus()) : null);
+                     details = CollectionsKt.plus(
+                        CollectionsKt.plus(details, CollectionsKt.listOf(systemDetails)),
                         SystemDetailsSourceBes3.access$onlyAbsConnectedOrAssembled(
                            this.this$0,
                            basConnectedState,
@@ -1384,217 +1384,217 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
                            new SystemDetailsSourceBes3.systemDetailsFlow$1.$2(this.this$0, this.$basDps)
                         )
                      );
-                     var37 = new DiagnosticDetail[8];
-                     var37[0] = new DiagnosticDetail<>(
+                     detailArray = new DiagnosticDetail[8];
+                     detailArray[0] = new DiagnosticDetail<>(
                         DiagnosticDetailId.RearWheelCircumferenceOem.INSTANCE, this.this$0.getBus().read(this.$bduDps.getRearWheelCircumferenceOem())
                      );
-                     var37[1] = new DiagnosticDetail<>(
+                     detailArray[1] = new DiagnosticDetail<>(
                         DiagnosticDetailId.RearWheelCircumferenceUser.INSTANCE, this.this$0.getBus().read(this.$bduDps.getRearWheelCircumferenceUser())
                      );
-                     var37[2] = new DiagnosticDetail<>(
+                     detailArray[2] = new DiagnosticDetail<>(
                         DiagnosticDetailId.MaximumGearRatio.INSTANCE, this.this$0.getBus().read(this.$bduDps.getMaximumGearRatio())
                      );
-                     var90 = DiagnosticDetailId.ApplicationGearshiftName.INSTANCE;
-                     IdentifierAvailableApplication var98 = this.this$0.getBus().read(this.$bduDps.getGearshiftApplicationAvailable());
-                     var37[3] = new DiagnosticDetail<>(var90, var98 != null ? var98.getName() : null);
+                     detailId = DiagnosticDetailId.ApplicationGearshiftName.INSTANCE;
+                     IdentifierAvailableApplication gearshiftApplication = this.this$0.getBus().read(this.$bduDps.getGearshiftApplicationAvailable());
+                     detailArray[3] = new DiagnosticDetail<>(detailId, gearshiftApplication != null ? gearshiftApplication.getName() : null);
 
-                     var90 = DiagnosticDetailId.ApplicationGearshiftId.INSTANCE;
-                     IdentifierAvailableApplication var99 = this.this$0.getBus().read(this.$bduDps.getGearshiftApplicationAvailable());
-                     if (var99 != null) {
-                        ConfigId var100 = var99.getConfigId();
-                        if (var100 != null) {
-                           var101 = var100.getValue();
+                     detailId = DiagnosticDetailId.ApplicationGearshiftId.INSTANCE;
+                     IdentifierAvailableApplication gearshiftApplicationConfig = this.this$0.getBus().read(this.$bduDps.getGearshiftApplicationAvailable());
+                     if (gearshiftApplicationConfig != null) {
+                        ConfigId gearshiftConfigId = gearshiftApplicationConfig.getConfigId();
+                        if (gearshiftConfigId != null) {
+                           detailValue = gearshiftConfigId.getValue();
                            break label116;
                         }
                      }
 
-                     var101 = null;
+                     detailValue = null;
                   }
 
-                  var10003 = new DiagnosticDetail(var90, var101);
-                  var37[4] = var10003;
-                  var90 = DiagnosticDetailId.WalkAssistConfigurableIbd.INSTANCE;
-                  WalkAssistConfigurationOem var102 = this.this$0.getBus().read(this.$bduDps.getWalkAssistConfigurationOem());
-                  var37[5] = new DiagnosticDetail<>(var90, var102 != null ? Boxing.boxBoolean(var102.getWalkAssistConfigurable()) : null);
-                  DiagnosticDetail[] var10001 = var37;
-                  byte var10002 = 6;
-                  DiagnosticDetailId var75 = DiagnosticDetailId.WalkAssistanceMaxSpeed.INSTANCE;
-                  Double var81;
+                  detail = new DiagnosticDetail(detailId, detailValue);
+                  detailArray[4] = detail;
+                  detailId = DiagnosticDetailId.WalkAssistConfigurableIbd.INSTANCE;
+                  WalkAssistConfigurationOem walkAssistConfigurationOem = this.this$0.getBus().read(this.$bduDps.getWalkAssistConfigurationOem());
+                  detailArray[5] = new DiagnosticDetail<>(detailId, walkAssistConfigurationOem != null ? Boxing.boxBoolean(walkAssistConfigurationOem.getWalkAssistConfigurable()) : null);
+                  DiagnosticDetail[] targetDetails = detailArray;
+                  byte targetIndex = 6;
+                  DiagnosticDetailId maxSpeedId = DiagnosticDetailId.WalkAssistanceMaxSpeed.INSTANCE;
+                  Double maxSpeed;
                   if (walkAssistConfiguration != null) {
                      WalkAssistConfiguration it = walkAssistConfiguration;
-                     DiagnosticDetailId var20 = var75;
-                     byte var19 = 6;
-                     DiagnosticDetail[] var18 = var37;
-                     List var17 = var68;
-                     Double var21 = Boxing.boxDouble(it.getMaximumSpeed() / 100.0);
-                     var68 = var17;
-                     var10001 = var18;
-                     var10002 = var19;
-                     var75 = var20;
-                     var81 = var21;
+                     DiagnosticDetailId maxSpeedIdCopy = maxSpeedId;
+                     byte maxSpeedIndexCopy = 6;
+                     DiagnosticDetail[] maxSpeedDetailsCopy = detailArray;
+                     List maxSpeedDetailsListCopy = details;
+                     Double maxSpeedValue = Boxing.boxDouble(it.getMaximumSpeed() / 100.0);
+                     details = maxSpeedDetailsListCopy;
+                     targetDetails = maxSpeedDetailsCopy;
+                     targetIndex = maxSpeedIndexCopy;
+                     maxSpeedId = maxSpeedIdCopy;
+                     maxSpeed = maxSpeedValue;
                   } else {
-                     var81 = null;
+                     maxSpeed = null;
                   }
 
                   label110: {
-                     Double var22 = var81;
-                     DiagnosticDetailId var23 = var75;
-                     var10001[var10002] = new DiagnosticDetail<>(var23, var22);
-                     var37[7] = new DiagnosticDetail<>(
+                     Double maxSpeedDetailValue = maxSpeed;
+                     DiagnosticDetailId maxSpeedDetailId = maxSpeedId;
+                     targetDetails[targetIndex] = new DiagnosticDetail<>(maxSpeedDetailId, maxSpeedDetailValue);
+                     detailArray[7] = new DiagnosticDetail<>(
                         DiagnosticDetailId.WalkAssistEnabledIbd.INSTANCE,
                         walkAssistConfiguration != null ? Boxing.boxBoolean(walkAssistConfiguration.getEnabled()) : null
                      );
-                     var68 = CollectionsKt.plus(
-                        CollectionsKt.plus(var68, CollectionsKt.listOf(var37)),
+                     details = CollectionsKt.plus(
+                        CollectionsKt.plus(details, CollectionsKt.listOf(detailArray)),
                         SystemDetailsSourceBes3.access$onlyOem(this.this$0, currentRole, new SystemDetailsSourceBes3.systemDetailsFlow$1.$4(this.this$0))
                      );
-                     var37 = new DiagnosticDetail[17];
-                     var90 = DiagnosticDetailId.ApplicationProductName.INSTANCE;
-                     IdentifierAvailableApplication var103 = this.this$0.getBus().read(this.$bduDps.getProductApplicationAvailable());
-                     var37[0] = new DiagnosticDetail<>(var90, var103 != null ? var103.getName() : null);
+                     detailArray = new DiagnosticDetail[17];
+                     detailId = DiagnosticDetailId.ApplicationProductName.INSTANCE;
+                     IdentifierAvailableApplication productApplication = this.this$0.getBus().read(this.$bduDps.getProductApplicationAvailable());
+                     detailArray[0] = new DiagnosticDetail<>(detailId, productApplication != null ? productApplication.getName() : null);
 
-                     var90 = DiagnosticDetailId.ApplicationProductId.INSTANCE;
-                     IdentifierAvailableApplication var104 = this.this$0.getBus().read(this.$bduDps.getProductApplicationAvailable());
-                     if (var104 != null) {
-                        ConfigId var105 = var104.getConfigId();
-                        if (var105 != null) {
-                           var101 = var105.getValue();
+                     detailId = DiagnosticDetailId.ApplicationProductId.INSTANCE;
+                     IdentifierAvailableApplication productApplicationConfig = this.this$0.getBus().read(this.$bduDps.getProductApplicationAvailable());
+                     if (productApplicationConfig != null) {
+                        ConfigId productConfigId = productApplicationConfig.getConfigId();
+                        if (productConfigId != null) {
+                           detailValue = productConfigId.getValue();
                            break label110;
                         }
                      }
 
-                     var101 = null;
+                     detailValue = null;
                   }
 
-                  var10003 = new DiagnosticDetail(var90, var101);
-                  var37[1] = var10003;
-                  var10001 = var37;
-                  var10002 = 2;
-                  DiagnosticDetailId var77 = DiagnosticDetailId.Bes3BikeCategory.INSTANCE;
-                  BikeCategoryEnum var82 = this.this$0.getBus().read(this.$bduDps.getBikeCategory());
-                  Bes3BikeCategory var83;
-                  if (var82 != null) {
-                     BikeCategoryEnum it = var82;
-                     DiagnosticDetailId var54 = var77;
-                     byte var51 = 2;
-                     DiagnosticDetail[] var48 = var37;
-                     List var45 = var68;
-                     Bes3BikeCategory var57 = Bes3BikeCategory.Companion.ofMessageBus(it);
-                     var68 = var45;
-                     var10001 = var48;
-                     var10002 = var51;
-                     var77 = var54;
-                     var83 = var57;
+                  detail = new DiagnosticDetail(detailId, detailValue);
+                  detailArray[1] = detail;
+                  targetDetails = detailArray;
+                  targetIndex = 2;
+                  DiagnosticDetailId bikeCategoryId = DiagnosticDetailId.Bes3BikeCategory.INSTANCE;
+                  BikeCategoryEnum bikeCategoryEnum = this.this$0.getBus().read(this.$bduDps.getBikeCategory());
+                  Bes3BikeCategory bikeCategoryValue;
+                  if (bikeCategoryEnum != null) {
+                     BikeCategoryEnum it = bikeCategoryEnum;
+                     DiagnosticDetailId bikeCategoryIdCopy = bikeCategoryId;
+                     byte bikeCategoryIndexCopy = 2;
+                     DiagnosticDetail[] bikeCategoryDetailsCopy = detailArray;
+                     List bikeCategoryDetailsListCopy = details;
+                     Bes3BikeCategory bikeCategoryCopy = Bes3BikeCategory.Companion.ofMessageBus(it);
+                     details = bikeCategoryDetailsListCopy;
+                     targetDetails = bikeCategoryDetailsCopy;
+                     targetIndex = bikeCategoryIndexCopy;
+                     bikeCategoryId = bikeCategoryIdCopy;
+                     bikeCategoryValue = bikeCategoryCopy;
                   } else {
-                     var83 = null;
+                     bikeCategoryValue = null;
                   }
 
                   label104: {
-                     Bes3BikeCategory var24 = var83;
-                     DiagnosticDetailId var25 = var77;
-                     var10001[var10002] = new DiagnosticDetail<>(var25, var24);
-                     var90 = DiagnosticDetailId.ApplicationRegioSpeedName.INSTANCE;
-                     IdentifierAvailableApplication var107 = this.this$0.getBus().read(this.$bduDps.getRegioSpeedApplicationAvailable());
-                     var37[3] = new DiagnosticDetail<>(var90, var107 != null ? var107.getName() : null);
+                     Bes3BikeCategory bikeCategoryDetailValue = bikeCategoryValue;
+                     DiagnosticDetailId bikeCategoryDetailId = bikeCategoryId;
+                     targetDetails[targetIndex] = new DiagnosticDetail<>(bikeCategoryDetailId, bikeCategoryDetailValue);
+                     detailId = DiagnosticDetailId.ApplicationRegioSpeedName.INSTANCE;
+                     IdentifierAvailableApplication regioSpeedApplication = this.this$0.getBus().read(this.$bduDps.getRegioSpeedApplicationAvailable());
+                     detailArray[3] = new DiagnosticDetail<>(detailId, regioSpeedApplication != null ? regioSpeedApplication.getName() : null);
 
-                     var90 = DiagnosticDetailId.ApplicationRegioSpeedId.INSTANCE;
-                     IdentifierAvailableApplication var108 = this.this$0.getBus().read(this.$bduDps.getRegioSpeedApplicationAvailable());
-                     if (var108 != null) {
-                        ConfigId var109 = var108.getConfigId();
-                        if (var109 != null) {
-                           var101 = var109.getValue();
+                     detailId = DiagnosticDetailId.ApplicationRegioSpeedId.INSTANCE;
+                     IdentifierAvailableApplication regioSpeedApplicationConfig = this.this$0.getBus().read(this.$bduDps.getRegioSpeedApplicationAvailable());
+                     if (regioSpeedApplicationConfig != null) {
+                        ConfigId regioSpeedConfigId = regioSpeedApplicationConfig.getConfigId();
+                        if (regioSpeedConfigId != null) {
+                           detailValue = regioSpeedConfigId.getValue();
                            break label104;
                         }
                      }
 
-                     var101 = null;
+                     detailValue = null;
                   }
 
-                  var10003 = new DiagnosticDetail(var90, var101);
-                  var37[4] = var10003;
-                  var37[5] = new DiagnosticDetail<>(DiagnosticDetailId.Language.INSTANCE, this.this$0.getBus().read(this.$brcDps.getLanguage()));
-                  var37[6] = new DiagnosticDetail<>(
+                  detail = new DiagnosticDetail(detailId, detailValue);
+                  detailArray[4] = detail;
+                  detailArray[5] = new DiagnosticDetail<>(DiagnosticDetailId.Language.INSTANCE, this.this$0.getBus().read(this.$brcDps.getLanguage()));
+                  detailArray[6] = new DiagnosticDetail<>(
                      DiagnosticDetailId.Time.INSTANCE,
                      SystemDetailsSourceBes3.Companion.access$parseBrcTime(SystemDetailsSourceBes3.Companion, this.this$0.getBus().read(this.$brcDps.getTime()))
                   );
-                  var10001 = var37;
-                  var10002 = 7;
-                  DiagnosticDetailId var79 = DiagnosticDetailId.TimeFormat.INSTANCE;
-                  TimeFormatEnum var84 = this.this$0.getBus().read(this.$brcDps.getTimeFormat());
-                  BikeTimeFormat var85;
-                  if (var84 != null) {
-                     TimeFormatEnum it = var84;
-                     DiagnosticDetailId var55 = var79;
-                     byte var52 = 7;
-                     DiagnosticDetail[] var49 = var37;
-                     List var46 = var68;
-                     BikeTimeFormat var58 = BikeTimeFormat.Companion.ofMessageBus(it);
-                     var68 = var46;
-                     var10001 = var49;
-                     var10002 = var52;
-                     var79 = var55;
-                     var85 = var58;
+                  targetDetails = detailArray;
+                  targetIndex = 7;
+                  DiagnosticDetailId timeFormatId = DiagnosticDetailId.TimeFormat.INSTANCE;
+                  TimeFormatEnum timeFormatEnum = this.this$0.getBus().read(this.$brcDps.getTimeFormat());
+                  BikeTimeFormat timeFormatValue;
+                  if (timeFormatEnum != null) {
+                     TimeFormatEnum it = timeFormatEnum;
+                     DiagnosticDetailId timeFormatIdCopy = timeFormatId;
+                     byte timeFormatIndexCopy = 7;
+                     DiagnosticDetail[] timeFormatDetailsCopy = detailArray;
+                     List timeFormatDetailsListCopy = details;
+                     BikeTimeFormat timeFormatCopy = BikeTimeFormat.Companion.ofMessageBus(it);
+                     details = timeFormatDetailsListCopy;
+                     targetDetails = timeFormatDetailsCopy;
+                     targetIndex = timeFormatIndexCopy;
+                     timeFormatId = timeFormatIdCopy;
+                     timeFormatValue = timeFormatCopy;
                   } else {
-                     var85 = null;
+                     timeFormatValue = null;
                   }
 
-                  BikeTimeFormat var26 = var85;
-                  DiagnosticDetailId var27 = var79;
-                  var10001[var10002] = new DiagnosticDetail<>(var27, var26);
-                  var90 = DiagnosticDetailId.TimeZone.INSTANCE;
-                  TimeZone var111 = this.this$0.getBus().read(this.$brcDps.getTimeZone());
-                  var37[8] = new DiagnosticDetail<>(var90, var111 != null ? var111.getValue() : null);
-                  var10001 = var37;
-                  var10002 = 9;
-                  DiagnosticDetailId var80 = DiagnosticDetailId.Units.INSTANCE;
-                  UnitEnum var86 = this.this$0.getBus().read(this.$brcDps.getUnits());
-                  BikeUnits var87;
-                  if (var86 != null) {
-                     UnitEnum it = var86;
-                     DiagnosticDetailId var56 = var80;
-                     byte var53 = 9;
-                     DiagnosticDetail[] var50 = var37;
-                     List var47 = var68;
-                     BikeUnits var59 = BikeUnits.Companion.ofMessageBus(it);
-                     var68 = var47;
-                     var10001 = var50;
-                     var10002 = var53;
-                     var80 = var56;
-                     var87 = var59;
+                  BikeTimeFormat timeFormatDetailValue = timeFormatValue;
+                  DiagnosticDetailId timeFormatDetailId = timeFormatId;
+                  targetDetails[targetIndex] = new DiagnosticDetail<>(timeFormatDetailId, timeFormatDetailValue);
+                  detailId = DiagnosticDetailId.TimeZone.INSTANCE;
+                  TimeZone timeZone = this.this$0.getBus().read(this.$brcDps.getTimeZone());
+                  detailArray[8] = new DiagnosticDetail<>(detailId, timeZone != null ? timeZone.getValue() : null);
+                  targetDetails = detailArray;
+                  targetIndex = 9;
+                  DiagnosticDetailId unitsId = DiagnosticDetailId.Units.INSTANCE;
+                  UnitEnum unitsEnum = this.this$0.getBus().read(this.$brcDps.getUnits());
+                  BikeUnits unitsValue;
+                  if (unitsEnum != null) {
+                     UnitEnum it = unitsEnum;
+                     DiagnosticDetailId unitsIdCopy = unitsId;
+                     byte unitsIndexCopy = 9;
+                     DiagnosticDetail[] unitsDetailsCopy = detailArray;
+                     List unitsDetailsListCopy = details;
+                     BikeUnits unitsCopy = BikeUnits.Companion.ofMessageBus(it);
+                     details = unitsDetailsListCopy;
+                     targetDetails = unitsDetailsCopy;
+                     targetIndex = unitsIndexCopy;
+                     unitsId = unitsIdCopy;
+                     unitsValue = unitsCopy;
                   } else {
-                     var87 = null;
+                     unitsValue = null;
                   }
 
-                  BikeUnits var28 = var87;
-                  DiagnosticDetailId var29 = var80;
-                  var10001[var10002] = new DiagnosticDetail<>(var29, var28);
-                  var37[10] = new DiagnosticDetail<>(DiagnosticDetailId.HighPowerPortConfigurableByIbd.INSTANCE, oemPortConfiguration);
-                  var37[11] = new DiagnosticDetail<>(DiagnosticDetailId.LowPowerPortConfigurableByIbd.INSTANCE, oemPortConfiguration);
-                  var37[12] = new DiagnosticDetail<>(DiagnosticDetailId.MultiPurposePortConfigurableByIbd.INSTANCE, multiPurposePortConfigurationx);
-                  var37[13] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightAvailable.INSTANCE, lightAvailable);
-                  var37[14] = new DiagnosticDetail<>(DiagnosticDetailId.Bes3BikeLightConfiguration.INSTANCE, bikeLightConfiguration);
-                  var37[15] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightPower.INSTANCE, this.this$0.getBus().read(this.$bduDps.getBikeLightPower()));
-                  var90 = DiagnosticDetailId.BikeLightConfigurableIbd.INSTANCE;
-                  BikeLightConfigurationOem var112 = this.this$0.getBus().read(this.$bduDps.getBikeLightConfigurationOem());
-                  var37[16] = new DiagnosticDetail<>(var90, var112 != null ? Boxing.boxBoolean(var112.getBikeLightConfigurable()) : null);
-                  var68 = CollectionsKt.plus(
-                     CollectionsKt.plus(var68, CollectionsKt.listOf(var37)),
+                  BikeUnits unitsDetailValue = unitsValue;
+                  DiagnosticDetailId unitsDetailId = unitsId;
+                  targetDetails[targetIndex] = new DiagnosticDetail<>(unitsDetailId, unitsDetailValue);
+                  detailArray[10] = new DiagnosticDetail<>(DiagnosticDetailId.HighPowerPortConfigurableByIbd.INSTANCE, oemPortConfiguration);
+                  detailArray[11] = new DiagnosticDetail<>(DiagnosticDetailId.LowPowerPortConfigurableByIbd.INSTANCE, oemPortConfiguration);
+                  detailArray[12] = new DiagnosticDetail<>(DiagnosticDetailId.MultiPurposePortConfigurableByIbd.INSTANCE, multiPurposePortConfigurationx);
+                  detailArray[13] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightAvailable.INSTANCE, lightAvailable);
+                  detailArray[14] = new DiagnosticDetail<>(DiagnosticDetailId.Bes3BikeLightConfiguration.INSTANCE, bikeLightConfiguration);
+                  detailArray[15] = new DiagnosticDetail<>(DiagnosticDetailId.BikeLightPower.INSTANCE, this.this$0.getBus().read(this.$bduDps.getBikeLightPower()));
+                  detailId = DiagnosticDetailId.BikeLightConfigurableIbd.INSTANCE;
+                  BikeLightConfigurationOem bikeLightConfigurationOem = this.this$0.getBus().read(this.$bduDps.getBikeLightConfigurationOem());
+                  detailArray[16] = new DiagnosticDetail<>(detailId, bikeLightConfigurationOem != null ? Boxing.boxBoolean(bikeLightConfigurationOem.getBikeLightConfigurable()) : null);
+                  details = CollectionsKt.plus(
+                     CollectionsKt.plus(details, CollectionsKt.listOf(detailArray)),
                      SystemDetailsSourceBes3.access$optionalConnectModuleReady(this.this$0, currentRole)
                   );
-                  var37 = new DiagnosticDetail[]{
+                  detailArray = new DiagnosticDetail[]{
                      new DiagnosticDetail<>(
                         DiagnosticDetailId.SystemLockFeatureEnabled.INSTANCE, this.this$0.getBus().read(this.$brcDps.getSystemLockFeatureEnabled())
                      ),
                      new DiagnosticDetail<>(DiagnosticDetailId.SystemLocked.INSTANCE, this.this$0.getBus().read(this.$brcDps.getSystemLocked()))
                   };
-                  var68 = CollectionsKt.plus(
-                     CollectionsKt.plus(var68, CollectionsKt.listOf(var37)), SystemDetailsSourceBes3.access$rangeExtenderReady(this.this$0)
+                  details = CollectionsKt.plus(
+                     CollectionsKt.plus(details, CollectionsKt.listOf(detailArray)), SystemDetailsSourceBes3.access$rangeExtenderReady(this.this$0)
                   );
                } else {
-                  var68 = CollectionsKt.emptyList();
+                  details = CollectionsKt.emptyList();
                }
 
-               return var68;
+               return details;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1602,12 +1602,12 @@ public final class SystemDetailsSourceBes3 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(boolean p1, @Nullable RoleType p2, @NotNull Unit p3, @Nullable Continuation<? super List<? extends DiagnosticDetail<?>>> p4) {
-         SystemDetailsSourceBes3.systemDetailsFlow$1 var5 = new SystemDetailsSourceBes3.systemDetailsFlow$1(
+         SystemDetailsSourceBes3.systemDetailsFlow$1 lambda = new SystemDetailsSourceBes3.systemDetailsFlow$1(
             this.this$0, this.$bduDps, this.$basDps, this.$brcDps, p4
          );
-         var5.Z$0 = p1;
-         var5.L$0 = p2;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         lambda.Z$0 = p1;
+         lambda.L$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override

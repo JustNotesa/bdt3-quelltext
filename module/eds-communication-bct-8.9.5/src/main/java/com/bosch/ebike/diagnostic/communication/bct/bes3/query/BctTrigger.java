@@ -48,24 +48,24 @@ public enum BctTrigger implements QueryPayload {
    @NotNull
    @Override
    public byte[] asBytes() {
-      int var1 = 0;
-      byte[] var2 = new byte[1];
+      int index = 0;
+      byte[] bytes = new byte[1];
 
-      while (var1 < 1) {
-         int var3 = var1;
-         var2[var3] = (byte)this.ordinal();
-         var1++;
+      while (index < 1) {
+         int storeIndex = index;
+         bytes[storeIndex] = (byte)this.ordinal();
+         index++;
       }
 
-      return var2;
+      return bytes;
    }
 
    @NotNull
    @Override
    public String asString() {
-      String var10000 = CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, this.name());
-      Intrinsics.checkNotNullExpressionValue(var10000, "UPPER_UNDERSCORE.to(LOWER_CAMEL, name)");
-      return var10000;
+      String stringValue = CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, this.name());
+      Intrinsics.checkNotNullExpressionValue(stringValue, "UPPER_UNDERSCORE.to(LOWER_CAMEL, name)");
+      return stringValue;
    }
 
    @NotNull

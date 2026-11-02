@@ -78,11 +78,11 @@ public enum AbsWssTestStatus {
 
       @NotNull
       public final AbsWssTestStatus fromBes2Repr(byte id) {
-         AbsWssTestStatus[] var2 = AbsWssTestStatus.values();
-         int var3 = 0;
+         AbsWssTestStatus[] statusValues = AbsWssTestStatus.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            AbsWssTestStatus value = var2[var3];
+         for (int length = statusValues.length; index < length; index++) {
+            AbsWssTestStatus value = statusValues[index];
             if (value.getBes2Repr() == id) {
                return value;
             }
@@ -115,13 +115,13 @@ public enum AbsWssTestStatus {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.FAILED.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PASSED.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PENDING.ordinal()] = 3;
-            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.INCOMPLETE.ordinal()] = 4;
-            var0[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.UNRECOGNIZED.ordinal()] = 5;
-            $EnumSwitchMapping$0 = var0;
+            int[] switchMapping = new int[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.values().length];
+            switchMapping[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.FAILED.ordinal()] = 1;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PASSED.ordinal()] = 2;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.PENDING.ordinal()] = 3;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.INCOMPLETE.ordinal()] = 4;
+            switchMapping[com.bosch.ebike.bes3.messagebus.TestResultEnumType.TestResultEnum.UNRECOGNIZED.ordinal()] = 5;
+            $EnumSwitchMapping$0 = switchMapping;
          }
       }
    }

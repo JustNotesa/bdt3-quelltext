@@ -201,41 +201,41 @@ public sealed interface BikeUpdateInstallationReport
       }
 
       public static BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport copy$default(
-         BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport var0,
-         IbdUpdateReleaseSetInfoBes2 var1,
-         Bes2IbdUpdateInstallationResultStatus var2,
-         BikeUpdateProgress var3,
-         List var4,
-         String var5,
-         String var6,
-         int var7,
-         Object var8
+         BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport instance,
+         IbdUpdateReleaseSetInfoBes2 updateSet,
+         Bes2IbdUpdateInstallationResultStatus status,
+         BikeUpdateProgress processStatus,
+         List bikeAfterInstallation,
+         String installedApplication,
+         String msg,
+         int mask,
+         Object marker
       ) {
-         if ((var7 & 1) != 0) {
-            var1 = var0.updateSet;
+         if ((mask & 1) != 0) {
+            updateSet = instance.updateSet;
          }
 
-         if ((var7 & 2) != 0) {
-            var2 = var0.status;
+         if ((mask & 2) != 0) {
+            status = instance.status;
          }
 
-         if ((var7 & 4) != 0) {
-            var3 = var0.processStatus;
+         if ((mask & 4) != 0) {
+            processStatus = instance.processStatus;
          }
 
-         if ((var7 & 8) != 0) {
-            var4 = var0.bikeAfterInstallation;
+         if ((mask & 8) != 0) {
+            bikeAfterInstallation = instance.bikeAfterInstallation;
          }
 
-         if ((var7 & 16) != 0) {
-            var5 = var0.installedApplication;
+         if ((mask & 16) != 0) {
+            installedApplication = instance.installedApplication;
          }
 
-         if ((var7 & 32) != 0) {
-            var6 = var0.msg;
+         if ((mask & 32) != 0) {
+            msg = instance.msg;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5, var6);
+         return instance.copy(updateSet, status, processStatus, bikeAfterInstallation, installedApplication, msg);
       }
 
       @NotNull
@@ -270,18 +270,18 @@ public sealed interface BikeUpdateInstallationReport
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport var2)) {
+         } else if (!(other instanceof BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport otherReport)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.updateSet, var2.updateSet)) {
+         } else if (!Intrinsics.areEqual(this.updateSet, otherReport.updateSet)) {
             return false;
-         } else if (this.status != var2.status) {
+         } else if (this.status != otherReport.status) {
             return false;
-         } else if (!Intrinsics.areEqual(this.processStatus, var2.processStatus)) {
+         } else if (!Intrinsics.areEqual(this.processStatus, otherReport.processStatus)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bikeAfterInstallation, var2.bikeAfterInstallation)) {
+         } else if (!Intrinsics.areEqual(this.bikeAfterInstallation, otherReport.bikeAfterInstallation)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.installedApplication, var2.installedApplication) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !Intrinsics.areEqual(this.installedApplication, otherReport.installedApplication) ? false : Intrinsics.areEqual(this.msg, otherReport.msg);
          }
       }
    }
@@ -378,26 +378,26 @@ public sealed interface BikeUpdateInstallationReport
       }
 
       public static BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport copy$default(
-         BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport var0,
-         IbdUpdateReleaseSetInfoBes3 var1,
-         Bes3IbdUpdateInstallationResultStatus var2,
-         String var3,
-         int var4,
-         Object var5
+         BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport instance,
+         IbdUpdateReleaseSetInfoBes3 updateSet,
+         Bes3IbdUpdateInstallationResultStatus status,
+         String msg,
+         int mask,
+         Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.updateSet;
+         if ((mask & 1) != 0) {
+            updateSet = instance.updateSet;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.status;
+         if ((mask & 2) != 0) {
+            status = instance.status;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.msg;
+         if ((mask & 4) != 0) {
+            msg = instance.msg;
          }
 
-         return var0.copy(var1, var2, var3);
+         return instance.copy(updateSet, status, msg);
       }
 
       @NotNull
@@ -417,12 +417,12 @@ public sealed interface BikeUpdateInstallationReport
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport var2)) {
+         } else if (!(other instanceof BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport otherReport)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.updateSet, var2.updateSet)) {
+         } else if (!Intrinsics.areEqual(this.updateSet, otherReport.updateSet)) {
             return false;
          } else {
-            return this.status != var2.status ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return this.status != otherReport.status ? false : Intrinsics.areEqual(this.msg, otherReport.msg);
          }
       }
    }
@@ -453,23 +453,23 @@ public sealed interface BikeUpdateInstallationReport
       @NotNull
       public final BikeUpdateInstallationReport failure(@NotNull IbdUpdateReleaseSetInfo updateSet) {
          Intrinsics.checkNotNullParameter(updateSet, "updateSet");
-         IbdUpdateReleaseSetInfo var2 = updateSet;
-         BikeUpdateInstallationReport var10000;
-         if (var2 instanceof IbdUpdateReleaseSetInfoBes2) {
-            var10000 = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(
+         IbdUpdateReleaseSetInfo updateSetValue = updateSet;
+         BikeUpdateInstallationReport report;
+         if (updateSetValue instanceof IbdUpdateReleaseSetInfoBes2) {
+            report = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(
                (IbdUpdateReleaseSetInfoBes2)updateSet, Bes2IbdUpdateInstallationResultStatus.UNKNOWN, null, null, null, null
             );
          } else {
-            if (!(var2 instanceof IbdUpdateReleaseSetInfoBes3)) {
+            if (!(updateSetValue instanceof IbdUpdateReleaseSetInfoBes3)) {
                throw new NoWhenBranchMatchedException();
             }
 
-            var10000 = new BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport(
+            report = new BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport(
                (IbdUpdateReleaseSetInfoBes3)updateSet, Bes3IbdUpdateInstallationResultStatus.UNKNOWN, null
             );
          }
 
-         return var10000;
+         return report;
       }
    }
 }

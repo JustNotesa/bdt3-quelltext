@@ -151,9 +151,9 @@ public final class Bes3BhuAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BhuAdapterImpl.doInit$1 var3 = new Bes3BhuAdapterImpl.doInit$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         Bes3BhuAdapterImpl.doInit$1 continuation = new Bes3BhuAdapterImpl.doInit$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable

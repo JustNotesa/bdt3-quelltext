@@ -89,7 +89,7 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
    @Override
    public void onBes2BikeConnected() {
       synchronized (this.testerPresentComponentDetectionJobMutex) {
-         Job var4 = KotlinBruecke.BuildersKt_launch$default(
+         Job job = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(),
             this.testerPresentComponentDetectionJob.plus(this.getIo()),
             null,
@@ -101,22 +101,22 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object doOnBes2BikeConnected(CoroutineScope $this$doOnBes2BikeConnected, Continuation<? super Unit> var2) {
+   private final Object doOnBes2BikeConnected(CoroutineScope $this$doOnBes2BikeConnected, Continuation<? super Unit> $completion) {
       AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1 $continuation;
       label44: {
-         if (var2 instanceof AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1) {
-            $continuation = (AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1)var2;
+         if ($completion instanceof AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1) {
+            $continuation = (AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label44;
             }
          }
 
-         $continuation = new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1(this, var2);
+         $continuation = new AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -127,12 +127,12 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
             ResultKt.throwOnFailure($result);
             ((Either)$result)
                .handle(lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$1(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$2(this, (kotlin.Unit)lp$0));
-            long var10000 = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+            long pollingDelayMs = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 2;
-            if (DelayKt.delay(var10000, $continuation) == var5) {
-               return var5;
+            if (DelayKt.delay(pollingDelayMs, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 2:
@@ -145,25 +145,25 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       }
 
       while (CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
-         Bes2GatewaySharedView var6 = this.getGateway();
-         Bes2UdsDataPoint.ICallable var10001 = this.getBase().getTesterPresent();
-         Unit var10002 = Unit.INSTANCE;
+         Bes2GatewaySharedView gateway = this.getGateway();
+         Bes2UdsDataPoint.ICallable testerPresentDp = this.getBase().getTesterPresent();
+         Unit unit = Unit.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
          $continuation.label = 1;
-         Object var7 = var6.call(var10001, var10002, $continuation);
-         if (var7 == var5) {
-            return var5;
+         Object callResult = gateway.call(testerPresentDp, unit, $continuation);
+         if (callResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         ((Either)var7)
+         ((Either)callResult)
             .handle(lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$1(this, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> AbstractBes2UdsComponentAdapter.doOnBes2BikeConnected$lambda$2(this, (kotlin.Unit)lp$0));
-         long var8 = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+         long pollingIntervalMs = this.getSettings().get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
          $continuation.label = 2;
-         if (DelayKt.delay(var8, $continuation) == var5) {
-            return var5;
+         if (DelayKt.delay(pollingIntervalMs, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -281,15 +281,15 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractBes2UdsComponentAdapter var10000 = this.this$0;
-               Continuation var10001 = this;
+               AbstractBes2UdsComponentAdapter adapter = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.afterBaseReadout(var10001) == var2) {
-                  return var2;
+               if (adapter.afterBaseReadout(continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -345,16 +345,16 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
-               AbstractBes2UdsComponentAdapter var10000 = this.this$0;
-               Continuation var10002 = this;
+               AbstractBes2UdsComponentAdapter adapter = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractBes2UdsComponentAdapter.access$doOnBes2BikeConnected(var10000, $this$launch, var10002) == var3) {
-                  return var3;
+               if (AbstractBes2UdsComponentAdapter.access$doOnBes2BikeConnected(adapter, $this$launch, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -370,9 +370,9 @@ public abstract class AbstractBes2UdsComponentAdapter<T extends Bes2ComponentAdd
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1 var3 = new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1 instance = new AbstractBes2UdsComponentAdapter.onBes2BikeConnected$1$1(this.this$0, $completion);
+         instance.L$0 = value;
+         return instance;
       }
 
       @Nullable

@@ -37,17 +37,17 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface ServiceBookCloudFacade {
    @NotNull
-   Either<ErrorResult, ServiceBookEntries> fetchEntriesFromCloud(@NotNull UUID var1);
+   Either<ErrorResult, ServiceBookEntries> fetchEntriesFromCloud(@NotNull UUID bikeId);
 
    @NotNull
-   Either<ErrorResult, Unit> createEntryInCloud(@NotNull UUID var1, @NotNull ServiceBookEntry var2);
+   Either<ErrorResult, Unit> createEntryInCloud(@NotNull UUID bikeId, @NotNull ServiceBookEntry entry);
 
    @NotNull
-   Either<ErrorResult, Unit> deleteEntryFromCloud(@NotNull UUID var1, @NotNull UUID var2);
+   Either<ErrorResult, Unit> deleteEntryFromCloud(@NotNull UUID bikeId, @NotNull UUID entryId);
 
    @NotNull
-   Either<ErrorResult, Unit> deleteAllEntriesFromCloud(@NotNull UUID var1);
+   Either<ErrorResult, Unit> deleteAllEntriesFromCloud(@NotNull UUID bikeId);
 
    @NotNull
-   Either<ErrorResult, Unit> updateBikeIdInCloud(@NotNull BikeIdChangeInformation var1);
+   Either<ErrorResult, Unit> updateBikeIdInCloud(@NotNull BikeIdChangeInformation bikeIdChangeInformation);
 }

@@ -122,12 +122,12 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
 
    private final void configureLogger() {
       if (this.settings.get(Setting.EnableBes2UdsLogging)) {
-         ILoggerFactory var10000 = LoggerFactory.getILoggerFactory();
-         Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type ch.qos.logback.classic.LoggerContext");
-         LoggerContext loggerContext = (LoggerContext)var10000;
-         ch.qos.logback.classic.Logger var3 = loggerContext.getLogger(Bes2UdsAdapterImpl.class);
-         Intrinsics.checkNotNullExpressionValue(var3, "loggerContext.getLogger(\u2026sAdapterImpl::class.java)");
-         ch.qos.logback.classic.Logger logger = var3;
+         ILoggerFactory loggerFactory = LoggerFactory.getILoggerFactory();
+         Intrinsics.checkNotNull(loggerFactory, "null cannot be cast to non-null type ch.qos.logback.classic.LoggerContext");
+         LoggerContext loggerContext = (LoggerContext)loggerFactory;
+         ch.qos.logback.classic.Logger loggerRaw = loggerContext.getLogger(Bes2UdsAdapterImpl.class);
+         Intrinsics.checkNotNullExpressionValue(loggerRaw, "loggerContext.getLogger(\u2026sAdapterImpl::class.java)");
+         ch.qos.logback.classic.Logger logger = loggerRaw;
          logger.setLevel(Level.DEBUG);
       }
    }
@@ -141,27 +141,27 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
    @Override
    public Either<ErrorResult, BuiDevice> connectDevice(short pid) {
       BuiDevice device = this.usbIsoTpLayer.connectDevice(pid);
-      Either var10000;
+      Either eitherResult;
       if (device == BuiDevice.NONE) {
          LOGGER.error("Connecting device with pid {} failed.", pid);
-         var10000 = Either.left(new ConnectError(pid));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Co\u2026.ConnectError(pid))\n    }");
+         eitherResult = Either.left(new ConnectError(pid));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      LOGGER.error(\"Co\u2026.ConnectError(pid))\n    }");
       } else {
          LOGGER.info("Successfully connected {}.", device);
-         var10000 = Either.right(device);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.info(\"Suc\u2026ither.right(device)\n    }");
+         eitherResult = Either.right(device);
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      LOGGER.info(\"Suc\u2026ither.right(device)\n    }");
       }
 
-      return var10000;
+      return eitherResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, Unit> disconnectDevice() {
       this.usbIsoTpLayer.disconnectDevice();
-      Either var10000 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
-      return var10000;
+      Either eitherResult = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(eitherResult, "right(Unit)");
+      return eitherResult;
    }
 
    // REKONSTRUIERT aus Bytecode. Kotlin-Quelle sinngemäß:
@@ -176,22 +176,22 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
    // bei Suspendierung bleibt die Sperre gehalten (wie im Original).
    @Nullable
    @Override
-   public Object sendRequest(@NotNull UdsRequest udsRequest, @NotNull Continuation<? super Either<ErrorResult, byte[]>> var2) {
+   public Object sendRequest(@NotNull UdsRequest udsRequest, @NotNull Continuation<? super Either<ErrorResult, byte[]>> continuation) {
       Bes2UdsAdapterImpl.sendRequest$1 $continuation;
       label20: {
-         if ((Object)var2 instanceof Bes2UdsAdapterImpl.sendRequest$1) {
-            $continuation = (Bes2UdsAdapterImpl.sendRequest$1)(Object)var2;
+         if ((Object)continuation instanceof Bes2UdsAdapterImpl.sendRequest$1) {
+            $continuation = (Bes2UdsAdapterImpl.sendRequest$1)(Object)continuation;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2UdsAdapterImpl.sendRequest$1(this, (Continuation)var2);
+         $continuation = new Bes2UdsAdapterImpl.sendRequest$1(this, (Continuation)continuation);
       }
 
       Object $result = $continuation.result;
-      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes2UdsAdapterImpl $this = this;
       Mutex $this$withLock_u24default$iv;
       Object owner$iv;
@@ -206,8 +206,8 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             $continuation.L$1 = udsRequest;
             $continuation.L$2 = $this$withLock_u24default$iv;
             $continuation.label = 1;
-            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var13) {
-               return var13;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             step = 0;
@@ -236,7 +236,7 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var10;
+      Either eitherResult;
       try {
          byte[] response;
          if (step == 0) {
@@ -244,8 +244,8 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             $continuation.L$1 = udsRequest;
             $continuation.L$2 = $this$withLock_u24default$iv;
             $continuation.label = 2;
-            if (KotlinBruecke.YieldKt_yield_($continuation) == var13) {
-               return var13;
+            if (KotlinBruecke.YieldKt_yield_($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -255,36 +255,36 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
             }
 
             LOGGER.debug("UDS message: 0x{} >>> 0x{}", Integer.toHexString(udsRequest.getReceiver()), $this.hexFormatter.formatHex(udsRequest.getData()));
-            Object var10000;
+            Object suspendResult;
             if (IsoTpUtils.isHidDevice(udsRequest.getReceiver())) {
-               UsbIsoTpLayer var14 = $this.usbIsoTpLayer;
-               short var15 = udsRequest.getReceiver();
-               short var16 = udsRequest.getSender();
-               byte[] var17 = udsRequest.getData();
+               UsbIsoTpLayer usbIsoTpLayerValue = $this.usbIsoTpLayer;
+               short receiver = udsRequest.getReceiver();
+               short sender = udsRequest.getSender();
+               byte[] data = udsRequest.getData();
                $continuation.L$0 = $this;
                $continuation.L$1 = udsRequest;
                $continuation.L$2 = $this$withLock_u24default$iv;
                $continuation.label = 3;
-               var10000 = var14.sendRequestWithoutIsoTp(var15, var16, var17, (Continuation)$continuation);
-               if (var10000 == var13) {
-                  return var13;
+               suspendResult = usbIsoTpLayerValue.sendRequestWithoutIsoTp(receiver, sender, data, (Continuation)$continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else {
-               UsbIsoTpLayer var14 = $this.usbIsoTpLayer;
-               short var15 = udsRequest.getReceiver();
-               short var16 = udsRequest.getSender();
-               byte[] var17 = udsRequest.getData();
+               UsbIsoTpLayer usbIsoTpLayerValue = $this.usbIsoTpLayer;
+               short receiver = udsRequest.getReceiver();
+               short sender = udsRequest.getSender();
+               byte[] data = udsRequest.getData();
                $continuation.L$0 = $this;
                $continuation.L$1 = udsRequest;
                $continuation.L$2 = $this$withLock_u24default$iv;
                $continuation.label = 4;
-               var10000 = var14.sendRequest(var15, var16, var17, (Continuation)$continuation);
-               if (var10000 == var13) {
-                  return var13;
+               suspendResult = usbIsoTpLayerValue.sendRequest(receiver, sender, data, (Continuation)$continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            response = (byte[])var10000;
+            response = (byte[])suspendResult;
          } else {
             ResultKt.throwOnFailure($result);
             response = (byte[])$result;
@@ -292,28 +292,28 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
 
          if (!(response.length == 0)) {
             LOGGER.debug("UDS message: 0x{} <<< 0x{}", Integer.toHexString(udsRequest.getSender()), $this.hexFormatter.formatHex(response));
-            var10 = $this.checkResponse(response);
+            eitherResult = $this.checkResponse(response);
          } else {
             if (udsRequest.getData()[0] == 62) {
                LOGGER.debug("Tester present no response from 0x{}", Integer.toHexString(udsRequest.getReceiver()));
             } else {
-               Object[] var9 = new Object[]{
+               Object[] logValues = new Object[]{
                   Integer.toHexString(udsRequest.getReceiver()), $this.hexFormatter.formatHex(udsRequest.getData()), $this.hexFormatter.formatHex(response)
                };
-               LOGGER.warn("UDS transmission failed: 0x{}, 0x{}, 0x{}.", var9);
+               LOGGER.warn("UDS transmission failed: 0x{}, 0x{}, 0x{}.", logValues);
             }
 
-            Either var18 = Either.left(new com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.UsbUds.Errors.TransmissionTimeout(udsRequest));
-            Intrinsics.checkNotNullExpressionValue(var18, "{\n        if (udsRequest\u2026eout(udsRequest))\n      }");
-            var10 = var18;
+            Either leftResult = Either.left(new com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.UsbUds.Errors.TransmissionTimeout(udsRequest));
+            Intrinsics.checkNotNullExpressionValue(leftResult, "{\n        if (udsRequest\u2026eout(udsRequest))\n      }");
+            eitherResult = leftResult;
          }
-      } catch (Throwable var6) {
+      } catch (Throwable throwable) {
          $this$withLock_u24default$iv.unlock(owner$iv);
-         throw var6;
+         throw throwable;
       }
 
       $this$withLock_u24default$iv.unlock(owner$iv);
-      return var10;
+      return eitherResult;
    }
 
    @NotNull
@@ -322,34 +322,34 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
       Intrinsics.checkNotNullParameter(udsRequest, "udsRequest");
       LOGGER.debug("UDS message: 0x{} >>> 0x{}", Integer.toHexString(udsRequest.getReceiver()), this.hexFormatter.formatHex(udsRequest.getData()));
       boolean response = this.usbIsoTpLayer.writeNonSynchronizedRequest(udsRequest.getReceiver(), udsRequest.getData());
-      Either var10000;
+      Either eitherResult;
       if (response) {
-         var10000 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(Unit)\n    }");
+         eitherResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      Either.right(Unit)\n    }");
       } else {
-         var10000 = Either.left(TransmissionFailure.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(UsbU\u2026ransmissionFailure)\n    }");
+         eitherResult = Either.left(TransmissionFailure.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      Either.left(UsbU\u2026ransmissionFailure)\n    }");
       }
 
-      return var10000;
+      return eitherResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, Unit> selectProtocol(int protocolId) {
       int selectedProtocol = this.usbIsoTpLayer.selectProtocol(protocolId);
-      Either var10000;
+      Either eitherResult;
       if (selectedProtocol >= 0) {
          LOGGER.info("Successfully selected protocol {}.", protocolId);
-         var10000 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.info(\"Suc\u2026 Either.right(Unit)\n    }");
+         eitherResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      LOGGER.info(\"Suc\u2026 Either.right(Unit)\n    }");
       } else {
          LOGGER.error("Selecting protocol {} failed.", protocolId);
-         var10000 = Either.left(new ProtocolError(protocolId));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Se\u2026lError(protocolId))\n    }");
+         eitherResult = Either.left(new ProtocolError(protocolId));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      LOGGER.error(\"Se\u2026lError(protocolId))\n    }");
       }
 
-      return var10000;
+      return eitherResult;
    }
 
    @Override
@@ -365,46 +365,46 @@ public final class Bes2UdsAdapterImpl implements Bes2UdsAdapter, Initializable {
    private final Either<ErrorResult, byte[]> checkResponse(byte[] data) {
       if (data[0] == 127 && data.length > 1) {
          int nr = data[data.length - 1];
-         Either var3;
+         Either leftResult;
          switch (nr) {
             case 17:
-               var3 = Either.left(ServiceNotSupported.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.ServiceNotSupported)");
+               leftResult = Either.left(ServiceNotSupported.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.ServiceNotSupported)");
                break;
             case 18:
-               var3 = Either.left(SubfunctionNotSupported.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.SubfunctionNotSupported)");
+               leftResult = Either.left(SubfunctionNotSupported.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.SubfunctionNotSupported)");
                break;
             case 34:
-               var3 = Either.left(ConditionsNotCorrect.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.ConditionsNotCorrect)");
+               leftResult = Either.left(ConditionsNotCorrect.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.ConditionsNotCorrect)");
                break;
             case 49:
-               var3 = Either.left(RequestOutOfRange.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.RequestOutOfRange)");
+               leftResult = Either.left(RequestOutOfRange.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.RequestOutOfRange)");
                break;
             case 51:
-               var3 = Either.left(SecurityAccessDenied.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.SecurityAccessDenied)");
+               leftResult = Either.left(SecurityAccessDenied.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.SecurityAccessDenied)");
                break;
             case 126:
-               var3 = Either.left(SubfunctionNotSupportedInActiveSession.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.Subfu\u2026SupportedInActiveSession)");
+               leftResult = Either.left(SubfunctionNotSupportedInActiveSession.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.Subfu\u2026SupportedInActiveSession)");
                break;
             case 127:
-               var3 = Either.left(ServiceNotSupportedInActiveSession.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.Servi\u2026SupportedInActiveSession)");
+               leftResult = Either.left(ServiceNotSupportedInActiveSession.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.Servi\u2026SupportedInActiveSession)");
                break;
             default:
-               var3 = Either.left(new NegativeResponse((byte)nr));
-               Intrinsics.checkNotNullExpressionValue(var3, "left(UsbUds.Errors.NegativeResponse(nr.toByte()))");
+               leftResult = Either.left(new NegativeResponse((byte)nr));
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(UsbUds.Errors.NegativeResponse(nr.toByte()))");
          }
 
-         return var3;
+         return leftResult;
       } else {
-         Either var10000 = Either.right(data);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(data)");
-         return var10000;
+         Either rightResult = Either.right(data);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(data)");
+         return rightResult;
       }
    }
 

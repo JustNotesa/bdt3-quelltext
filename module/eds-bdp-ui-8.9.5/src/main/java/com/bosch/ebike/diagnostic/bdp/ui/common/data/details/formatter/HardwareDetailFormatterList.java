@@ -74,31 +74,31 @@ public final class HardwareDetailFormatterList {
    public final <T> BdDetailInfo<T, ?> getDetailInfo(@NotNull HardwareDetail<T> detail, @NotNull Component component) {
       Intrinsics.checkNotNullParameter(detail, "detail");
       Intrinsics.checkNotNullParameter(component, "component");
-      HardwareDetailId var4 = detail.getDetail();
-      BdDetailInfo var10000;
-      if (var4 instanceof HardwareSoftwareVersion) {
-         var10000 = this.oldList.getHardwareSoftwareVersion(component);
-      } else if (var4 instanceof HardwareVersion) {
-         var10000 = this.oldList.getHardwareVersion(component);
-      } else if (var4 instanceof PartNumber) {
-         var10000 = this.oldList.getPartNumber(component);
-      } else if (var4 instanceof ProductCode) {
-         var10000 = this.oldList.getProductCode(component);
-      } else if (var4 instanceof SerialNumber) {
-         var10000 = this.oldList.getSerialNumber(component);
-      } else if (var4 instanceof SoftwareVersion) {
-         var10000 = this.oldList.getSoftwareVersion(component);
-      } else if (var4 instanceof BootloaderSoftwareVersion) {
-         var10000 = this.oldList.getBootloaderSoftwareVersion(component);
+      HardwareDetailId detailId = detail.getDetail();
+      BdDetailInfo detailInfoRaw;
+      if (detailId instanceof HardwareSoftwareVersion) {
+         detailInfoRaw = this.oldList.getHardwareSoftwareVersion(component);
+      } else if (detailId instanceof HardwareVersion) {
+         detailInfoRaw = this.oldList.getHardwareVersion(component);
+      } else if (detailId instanceof PartNumber) {
+         detailInfoRaw = this.oldList.getPartNumber(component);
+      } else if (detailId instanceof ProductCode) {
+         detailInfoRaw = this.oldList.getProductCode(component);
+      } else if (detailId instanceof SerialNumber) {
+         detailInfoRaw = this.oldList.getSerialNumber(component);
+      } else if (detailId instanceof SoftwareVersion) {
+         detailInfoRaw = this.oldList.getSoftwareVersion(component);
+      } else if (detailId instanceof BootloaderSoftwareVersion) {
+         detailInfoRaw = this.oldList.getBootloaderSoftwareVersion(component);
       } else {
-         if (!(var4 instanceof ManufacturingDate)) {
+         if (!(detailId instanceof ManufacturingDate)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.oldList.getManufacturingDate(component);
+         detailInfoRaw = this.oldList.getManufacturingDate(component);
       }
 
-      BdDetailInfo result = var10000;
+      BdDetailInfo result = detailInfoRaw;
       Intrinsics.checkNotNull(
          result,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BdDetailInfo<T of com.bosch.ebike.diagnostic.bdp.ui.common.data.details.formatter.HardwareDetailFormatterList.getDetailInfo, *>"
@@ -106,12 +106,12 @@ public final class HardwareDetailFormatterList {
       return result;
    }
 
-   public static BdDetailInfo getDetailInfo$default(HardwareDetailFormatterList var0, HardwareDetail var1, Component var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = var0.dummyComponent;
+   public static BdDetailInfo getDetailInfo$default(HardwareDetailFormatterList this$0, HardwareDetail detail, Component component, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         component = this$0.dummyComponent;
       }
 
-      return var0.getDetailInfo(var1, var2);
+      return this$0.getDetailInfo(detail, component);
    }
 
    @NotNull

@@ -333,54 +333,54 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
    }
 
    private final Pair<TYPE_VARIANT, String> calculateTypeVariantAndProductName(Bes2ComponentType typ, Bes2DuProductLine productLine, Bes2BikeCategory bikeType) {
-      CharSequence var5 = bikeType != null ? bikeType.getTypeDescriptor() : null;
-      String bikeTypeDescriptor = var5 != null && var5.length() != 0 ? " " + (bikeType != null ? bikeType.getTypeDescriptor() : null) : "";
-      Pair var6 = TuplesKt.to(productLine, typ);
-      return Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU250))
+      CharSequence typeDescriptor = bikeType != null ? bikeType.getTypeDescriptor() : null;
+      String bikeTypeDescriptor = typeDescriptor != null && typeDescriptor.length() != 0 ? " " + (bikeType != null ? bikeType.getTypeDescriptor() : null) : "";
+      Pair productLineAndType = TuplesKt.to(productLine, typ);
+      return Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU250))
          ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_BDU250, "Active Line" + bikeTypeDescriptor + " BDU250")
          : (
-            Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU255))
+            Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU255))
                ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_BDU255, "Active Line" + bikeTypeDescriptor + " BDU255")
                : (
-                  Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU280))
+                  Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_COMFORT_LINE, Bes2ComponentType.COMP_BDU280))
                      ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_BDU280, "Active Line" + bikeTypeDescriptor + " BDU280")
                      : (
-                        Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU250))
+                        Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU250))
                            ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_PERFORMANCE_LINE_BDU250, "Performance Line" + bikeTypeDescriptor + " BDU250")
                            : (
-                              Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU280))
+                              Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU280))
                                  ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_PERFORMANCE_LINE_BDU280, "Performance Line" + bikeTypeDescriptor + " BDU280")
                                  : (
-                                    Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU290))
+                                    Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_PERFORMANCE_LINE, Bes2ComponentType.COMP_BDU290))
                                        ? TuplesKt.to(TYPE_VARIANT.BES2_MOTOR_PERFORMANCE_LINE_BDU290, "Performance Line" + bikeTypeDescriptor + " BDU290")
                                        : (
-                                          Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_X_LINE, Bes2ComponentType.COMP_BDU250))
+                                          Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_X_LINE, Bes2ComponentType.COMP_BDU250))
                                              ? TuplesKt.to(
                                                 TYPE_VARIANT.BES2_MOTOR_PERFORMANCE_LINE_CX_BDU250, "Performance Line CX" + bikeTypeDescriptor + " BDU250"
                                              )
                                              : (
-                                                Intrinsics.areEqual(var6, TuplesKt.to(Bes2DuProductLine.PRDL_X_LINE, Bes2ComponentType.COMP_BDU280))
+                                                Intrinsics.areEqual(productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_X_LINE, Bes2ComponentType.COMP_BDU280))
                                                    ? TuplesKt.to(
                                                       TYPE_VARIANT.BES2_MOTOR_PERFORMANCE_LINE_CX_BDU280,
                                                       "Performance Line CX" + bikeTypeDescriptor + " BDU280"
                                                    )
                                                    : (
                                                       Intrinsics.areEqual(
-                                                            var6, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE40_GEN3, Bes2ComponentType.COMP_BDU310)
+                                                            productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE40_GEN3, Bes2ComponentType.COMP_BDU310)
                                                          )
                                                          ? TuplesKt.to(
                                                             TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_BDU310, "Active Line" + bikeTypeDescriptor + " BDU310"
                                                          )
                                                          : (
                                                             Intrinsics.areEqual(
-                                                                  var6, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE40_GEN3, Bes2ComponentType.COMP_BDU330)
+                                                                  productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE40_GEN3, Bes2ComponentType.COMP_BDU330)
                                                                )
                                                                ? TuplesKt.to(
                                                                   TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_BDU330, "Active Line" + bikeTypeDescriptor + " BDU330"
                                                                )
                                                                : (
                                                                   Intrinsics.areEqual(
-                                                                        var6, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE50_GEN3, Bes2ComponentType.COMP_BDU350)
+                                                                        productLineAndType, TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE50_GEN3, Bes2ComponentType.COMP_BDU350)
                                                                      )
                                                                      ? TuplesKt.to(
                                                                         TYPE_VARIANT.BES2_MOTOR_ACTIVE_LINE_PLUS_BDU350,
@@ -388,7 +388,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                      )
                                                                      : (
                                                                         Intrinsics.areEqual(
-                                                                              var6,
+                                                                              productLineAndType,
                                                                               TuplesKt.to(Bes2DuProductLine.PRDL_ACTIVE50_GEN3, Bes2ComponentType.COMP_BDU380)
                                                                            )
                                                                            ? TuplesKt.to(
@@ -397,7 +397,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                            )
                                                                            : (
                                                                               Intrinsics.areEqual(
-                                                                                    var6,
+                                                                                    productLineAndType,
                                                                                     TuplesKt.to(
                                                                                        Bes2DuProductLine.PRDL_PERFORMANCE_GEN4_LINE,
                                                                                        Bes2ComponentType.COMP_BDU490
@@ -409,7 +409,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                                  )
                                                                                  : (
                                                                                     Intrinsics.areEqual(
-                                                                                          var6,
+                                                                                          productLineAndType,
                                                                                           TuplesKt.to(
                                                                                              Bes2DuProductLine.PRDL_X_GEN4_LINE, Bes2ComponentType.COMP_BDU450
                                                                                           )
@@ -420,7 +420,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                                        )
                                                                                        : (
                                                                                           Intrinsics.areEqual(
-                                                                                                var6,
+                                                                                                productLineAndType,
                                                                                                 TuplesKt.to(
                                                                                                    Bes2DuProductLine.PRDL_X_GEN4_LINE,
                                                                                                    Bes2ComponentType.COMP_BDU480
@@ -432,7 +432,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                                              )
                                                                                              : (
                                                                                                 Intrinsics.areEqual(
-                                                                                                      var6,
+                                                                                                      productLineAndType,
                                                                                                       TuplesKt.to(
                                                                                                          Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE,
                                                                                                          Bes2ComponentType.COMP_BDU365
@@ -444,7 +444,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                                                    )
                                                                                                    : (
                                                                                                       Intrinsics.areEqual(
-                                                                                                            var6,
+                                                                                                            productLineAndType,
                                                                                                             TuplesKt.to(
                                                                                                                Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE,
                                                                                                                Bes2ComponentType.COMP_BDU385
@@ -456,7 +456,7 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                                                                                                          )
                                                                                                          : (
                                                                                                             Intrinsics.areEqual(
-                                                                                                                  var6,
+                                                                                                                  productLineAndType,
                                                                                                                   TuplesKt.to(
                                                                                                                      Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE,
                                                                                                                      Bes2ComponentType.COMP_BDU386
@@ -1088,12 +1088,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                ResultKt.throwOnFailure($result);
                String partNumber12 = (String)this.L$0;
                String partNumber = (String)this.L$1;
-               String var10000 = partNumber12;
+               String partNumber12OrPartNumber = partNumber12;
                if (partNumber12 == null) {
-                  var10000 = partNumber;
+                  partNumber12OrPartNumber = partNumber;
                }
 
-               return var10000;
+               return partNumber12OrPartNumber;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1101,10 +1101,10 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable String p2, @Nullable Continuation<? super String> p3) {
-         Bes2MotorInformationService.doInit$1 var4 = new Bes2MotorInformationService.doInit$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.doInit$1 lambda = new Bes2MotorInformationService.doInit$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1158,9 +1158,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$10 var3 = new Bes2MotorInformationService.doInit$10(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$10 continuation = new Bes2MotorInformationService.doInit$10(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1219,9 +1219,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$12 var3 = new Bes2MotorInformationService.doInit$12(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$12 continuation = new Bes2MotorInformationService.doInit$12(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1274,9 +1274,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$2 var3 = new Bes2MotorInformationService.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$2 continuation = new Bes2MotorInformationService.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1319,18 +1319,18 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
             case 0:
                ResultKt.throwOnFailure($result);
                byte[] it = (byte[])this.L$0;
-               MutableStateFlow var10000 = Bes2MotorInformationService.access$get_serialNumberBase$p(this.this$0);
-               String var4;
+               MutableStateFlow serialNumberBaseFlow = Bes2MotorInformationService.access$get_serialNumberBase$p(this.this$0);
+               String serialNumberBaseValue;
                if (it != null) {
-                  Bes2SerialNumberParser var10001 = Bes2SerialNumberParser.INSTANCE;
-                  String var3 = HexFormat.of().formatHex(it);
-                  Intrinsics.checkNotNullExpressionValue(var3, "of().formatHex(it)");
-                  var4 = var10001.getSerialnumberDuVictor(var3);
+                  Bes2SerialNumberParser serialNumberParser = Bes2SerialNumberParser.INSTANCE;
+                  String hexString = HexFormat.of().formatHex(it);
+                  Intrinsics.checkNotNullExpressionValue(hexString, "of().formatHex(it)");
+                  serialNumberBaseValue = serialNumberParser.getSerialnumberDuVictor(hexString);
                } else {
-                  var4 = (String)null;
+                  serialNumberBaseValue = (String)null;
                }
 
-               var10000.setValue(var4);
+               serialNumberBaseFlow.setValue(serialNumberBaseValue);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1340,9 +1340,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$3 var3 = new Bes2MotorInformationService.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$3 continuation = new Bes2MotorInformationService.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1385,12 +1385,12 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                ResultKt.throwOnFailure($result);
                String sn1 = (String)this.L$0;
                String sn2 = (String)this.L$1;
-               String var10000 = sn1;
+               String sn1OrSn2 = sn1;
                if (sn1 == null) {
-                  var10000 = sn2;
+                  sn1OrSn2 = sn2;
                }
 
-               return var10000;
+               return sn1OrSn2;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1398,10 +1398,10 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable String p2, @Nullable Continuation<? super String> p3) {
-         Bes2MotorInformationService.doInit$4 var4 = new Bes2MotorInformationService.doInit$4(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.doInit$4 lambda = new Bes2MotorInformationService.doInit$4(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1449,9 +1449,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$5 var3 = new Bes2MotorInformationService.doInit$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$5 continuation = new Bes2MotorInformationService.doInit$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1508,17 +1508,17 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                ResultKt.throwOnFailure($result);
                Bes2BduRearWheelCircumferenceData circumferenceWithCs = (Bes2BduRearWheelCircumferenceData)this.L$0;
                UShort circumference = (UShort)this.L$1;
-               Bes2BduRearWheelCircumferenceData var10000 = circumferenceWithCs;
+               Bes2BduRearWheelCircumferenceData circumferenceData = circumferenceWithCs;
                if (circumferenceWithCs == null) {
                   if (circumference != null) {
                      KotlinBruecke.UShort_unbox$impl(circumference);
-                     var10000 = new Bes2BduRearWheelCircumferenceData(KotlinBruecke.UShort_unbox$impl(circumference), null, null);
+                     circumferenceData = new Bes2BduRearWheelCircumferenceData(KotlinBruecke.UShort_unbox$impl(circumference), null, null);
                   } else {
-                     var10000 = null;
+                     circumferenceData = null;
                   }
                }
 
-               return var10000;
+               return circumferenceData;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1528,10 +1528,10 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Object invoke$ZZp$Xcw(
          @Nullable Bes2BduRearWheelCircumferenceData p1, @Nullable UShort p2, @Nullable Continuation<? super Bes2BduRearWheelCircumferenceData> p3
       ) {
-         Bes2MotorInformationService.doInit$6 var4 = new Bes2MotorInformationService.doInit$6(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.doInit$6 lambda = new Bes2MotorInformationService.doInit$6(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1581,9 +1581,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$7 var3 = new Bes2MotorInformationService.doInit$7(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$7 continuation = new Bes2MotorInformationService.doInit$7(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1639,9 +1639,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.doInit$8 var3 = new Bes2MotorInformationService.doInit$8(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.doInit$8 continuation = new Bes2MotorInformationService.doInit$8(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1700,9 +1700,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initEnergyConsumptionData$1 var3 = new Bes2MotorInformationService.initEnergyConsumptionData$1(this.this$0, $completion);
-         var3.D$0 = ((Number)value).doubleValue();
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.initEnergyConsumptionData$1 continuation = new Bes2MotorInformationService.initEnergyConsumptionData$1(this.this$0, $completion);
+         continuation.D$0 = ((Number)value).doubleValue();
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1745,25 +1745,25 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
                ResultKt.throwOnFailure($result);
                byte[] serialNumber = (byte[])this.L$0;
                Bes2VendorId vendorId = (Bes2VendorId)this.L$1;
-               String var6;
+               String gearBoxSerialNumber;
                if (serialNumber != null) {
                   byte[] it = serialNumber;
                   if (vendorId == Bes2VendorId.SHIMANO) {
-                     Bes2SerialNumberParser var10000 = Bes2SerialNumberParser.INSTANCE;
-                     String var10001 = HexFormat.of().formatHex(it);
-                     Intrinsics.checkNotNullExpressionValue(var10001, "of().formatHex(it)");
-                     var6 = var10000.getSerialnumberEShiftShimano(var10001);
+                     Bes2SerialNumberParser shimanoParser = Bes2SerialNumberParser.INSTANCE;
+                     String shimanoHexString = HexFormat.of().formatHex(it);
+                     Intrinsics.checkNotNullExpressionValue(shimanoHexString, "of().formatHex(it)");
+                     gearBoxSerialNumber = shimanoParser.getSerialnumberEShiftShimano(shimanoHexString);
                   } else {
-                     Bes2SerialNumberParser var7 = Bes2SerialNumberParser.INSTANCE;
-                     String var8 = HexFormat.of().formatHex(it);
-                     Intrinsics.checkNotNullExpressionValue(var8, "of().formatHex(it)");
-                     var6 = var7.getSerialnumberEShiftGeneral(var8);
+                     Bes2SerialNumberParser generalParser = Bes2SerialNumberParser.INSTANCE;
+                     String generalHexString = HexFormat.of().formatHex(it);
+                     Intrinsics.checkNotNullExpressionValue(generalHexString, "of().formatHex(it)");
+                     gearBoxSerialNumber = generalParser.getSerialnumberEShiftGeneral(generalHexString);
                   }
                } else {
-                  var6 = null;
+                  gearBoxSerialNumber = null;
                }
 
-               return var6;
+               return gearBoxSerialNumber;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -1771,10 +1771,10 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke(@Nullable byte[] p1, @Nullable Bes2VendorId p2, @Nullable Continuation<? super String> p3) {
-         Bes2MotorInformationService.initGearboxData$1 var4 = new Bes2MotorInformationService.initGearboxData$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.initGearboxData$1 lambda = new Bes2MotorInformationService.initGearboxData$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1822,9 +1822,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initGearboxData$2 var3 = new Bes2MotorInformationService.initGearboxData$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.initGearboxData$2 continuation = new Bes2MotorInformationService.initGearboxData$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1895,11 +1895,11 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       public final Object invoke(
          @Nullable Bes2ComponentType p1, @Nullable Semver p2, @Nullable Bes2BduLightOutput p3, @Nullable Continuation<? super Bes2BduLightOutput> p4
       ) {
-         Bes2MotorInformationService.initLightData$1 var5 = new Bes2MotorInformationService.initLightData$1(p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.initLightData$1 lambda = new Bes2MotorInformationService.initLightData$1(p4);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // $FF: synthetic class
@@ -1908,18 +1908,18 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU310.ordinal()] = 1;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU330.ordinal()] = 2;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU350.ordinal()] = 3;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU365.ordinal()] = 4;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU380.ordinal()] = 5;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU385.ordinal()] = 6;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU386.ordinal()] = 7;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU450.ordinal()] = 8;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU480.ordinal()] = 9;
-            var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU490.ordinal()] = 10;
-            $EnumSwitchMapping$0 = var0;
+            int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU310.ordinal()] = 1;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU330.ordinal()] = 2;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU350.ordinal()] = 3;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU365.ordinal()] = 4;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU380.ordinal()] = 5;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU385.ordinal()] = 6;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU386.ordinal()] = 7;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU450.ordinal()] = 8;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU480.ordinal()] = 9;
+            mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BDU490.ordinal()] = 10;
+            $EnumSwitchMapping$0 = mapping;
          }
       }
    }
@@ -1968,9 +1968,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initLightData$2 var3 = new Bes2MotorInformationService.initLightData$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.initLightData$2 continuation = new Bes2MotorInformationService.initLightData$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2069,9 +2069,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initLockData$1 var3 = new Bes2MotorInformationService.initLockData$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.initLockData$1 continuation = new Bes2MotorInformationService.initLockData$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2130,10 +2130,10 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
 
       @Nullable
       public final Object invoke$K5VMiEY(@Nullable UInt p1, @Nullable Boolean p2, @Nullable Continuation<? super String> p3) {
-         Bes2MotorInformationService.initLockData$2 var4 = new Bes2MotorInformationService.initLockData$2(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2MotorInformationService.initLockData$2 lambda = new Bes2MotorInformationService.initLockData$2(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2181,9 +2181,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initLockData$3 var3 = new Bes2MotorInformationService.initLockData$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2MotorInformationService.initLockData$3 continuation = new Bes2MotorInformationService.initLockData$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2257,13 +2257,13 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          @Nullable Bes2BikeCategory p3,
          @Nullable Continuation<? super Pair<? extends TYPE_VARIANT, ? extends String>> p4
       ) {
-         Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1 var5 = new Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1(
+         Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1 lambda = new Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$1(
             this.this$0, p4
          );
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -2310,9 +2310,9 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Pair var2 = (Pair)this.L$0;
-               TYPE_VARIANT typeVariant = (TYPE_VARIANT)var2.component1();
-               String productName = (String)var2.component2();
+               Pair pair = (Pair)this.L$0;
+               TYPE_VARIANT typeVariant = (TYPE_VARIANT)pair.component1();
+               String productName = (String)pair.component2();
                this.this$0.get_typeVariant().setValue(typeVariant);
                this.this$0.get_productName().setValue(productName);
                return Unit.INSTANCE;
@@ -2324,11 +2324,11 @@ public final class Bes2MotorInformationService extends Bes2ComponentInformationS
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2 var3 = new Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2(
+         Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2 continuation = new Bes2MotorInformationService.initTypeVariantAndProductNameCalculation$2(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

@@ -34,20 +34,20 @@ public final class ReportService$getGenericReportFlow$$inlined$map$2 implements 
    final ReportService this$0;
    final ReportContentDefinition $content$inlined;
 
-   public ReportService$getGenericReportFlow$$inlined$map$2(Flow var1, ReportService var2, ReportContentDefinition var3) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
-      this.$content$inlined = var3;
+   public ReportService$getGenericReportFlow$$inlined$map$2(Flow sourceFlow, ReportService reportService, ReportContentDefinition content) {
+      this.$this_unsafeTransform$inlined = sourceFlow;
+      this.this$0 = reportService;
+      this.$content$inlined = content;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(
             new ReportService$getGenericReportFlow$$inlined$map$2$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0, this.$content$inlined), $completion
          );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

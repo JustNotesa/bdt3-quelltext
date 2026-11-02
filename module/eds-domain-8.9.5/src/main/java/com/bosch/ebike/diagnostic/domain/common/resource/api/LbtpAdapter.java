@@ -34,5 +34,5 @@ public interface LbtpAdapter extends IService {
    Either<ErrorResult, Unit> resetStateMachine();
 
    @NotNull
-   Either<ErrorResult, Flow<EResourcePullStatus>> resourceShouldBePulled(@NotNull Resource var1);
+   Either<ErrorResult, Flow<EResourcePullStatus>> resourceShouldBePulled(@NotNull Resource resource);
 }

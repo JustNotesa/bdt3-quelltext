@@ -145,47 +145,47 @@ public final class Bus {
 
    public final void addParticipant(@NotNull Participant p) {
       Intrinsics.checkNotNullParameter(p, "p");
-      String var10000 = p.getAddress().getPath();
-      Intrinsics.checkNotNullExpressionValue(var10000, "p.address.path");
-      if (KotlinBruecke.StringsKt_endsWith$default(var10000, "*", false, 2, null)) {
+      String addressPath = p.getAddress().getPath();
+      Intrinsics.checkNotNullExpressionValue(addressPath, "p.address.path");
+      if (KotlinBruecke.StringsKt_endsWith$default(addressPath, "*", false, 2, null)) {
          URI starAddress = p.getAddress().resolve(".");
-         WriteLock var19 = this.starRoutingLock.writeLock();
-         Intrinsics.checkNotNullExpressionValue(var19, "starRoutingLock.writeLock()");
-         Lock $i$a$$withLock$Bus$addParticipant$2 = var19;
+         WriteLock starWriteLock = this.starRoutingLock.writeLock();
+         Intrinsics.checkNotNullExpressionValue(starWriteLock, "starRoutingLock.writeLock()");
+         Lock $i$a$$withLock$Bus$addParticipant$2 = starWriteLock;
          $i$a$$withLock$Bus$addParticipant$2.lock();
 
          try {
-            boolean var5 = !this.starRouting.containsKey(starAddress);
-            if (_Assertions.ENABLED && !var5) {
-               String var6 = "Assertion failed";
-               throw new AssertionError(var6);
+            boolean starAddressAbsent = !this.starRouting.containsKey(starAddress);
+            if (_Assertions.ENABLED && !starAddressAbsent) {
+               String assertionMessage = "Assertion failed";
+               throw new AssertionError(assertionMessage);
             }
 
-            Map var20 = this.starRouting;
+            Map starRoutingMap = this.starRouting;
             Intrinsics.checkNotNullExpressionValue(starAddress, "starAddress");
-            var20.put(starAddress, p);
-            Unit var16 = Unit.INSTANCE;
+            starRoutingMap.put(starAddress, p);
+            Unit unit = Unit.INSTANCE;
          } finally {
             $i$a$$withLock$Bus$addParticipant$2.unlock();
          }
       } else {
-         WriteLock var21 = this.routingLock.writeLock();
-         Intrinsics.checkNotNullExpressionValue(var21, "routingLock.writeLock()");
-         Lock var13 = var21;
-         var13.lock();
+         WriteLock routingWriteLock = this.routingLock.writeLock();
+         Intrinsics.checkNotNullExpressionValue(routingWriteLock, "routingLock.writeLock()");
+         Lock routingLockHandle = routingWriteLock;
+         routingLockHandle.lock();
 
          try {
             int $i$a$$withLock$Bus$addParticipant$2 = 0;
-            boolean var17 = !this.routing.containsKey(p.getAddress());
-            if (_Assertions.ENABLED && !var17) {
-               String var18 = "Assertion failed";
-               throw new AssertionError(var18);
+            boolean routingAddressAbsent = !this.routing.containsKey(p.getAddress());
+            if (_Assertions.ENABLED && !routingAddressAbsent) {
+               String assertionMessage = "Assertion failed";
+               throw new AssertionError(assertionMessage);
             }
 
             this.routing.put(p.getAddress(), p);
-            Unit var15 = Unit.INSTANCE;
+            Unit unit = Unit.INSTANCE;
          } finally {
-            var13.unlock();
+            routingLockHandle.unlock();
          }
       }
 
@@ -194,13 +194,13 @@ public final class Bus {
 
    public final void removeParticipant(@NotNull Participant p) {
       Intrinsics.checkNotNullParameter(p, "p");
-      String var10000 = p.getAddress().getPath();
-      Intrinsics.checkNotNullExpressionValue(var10000, "p.address.path");
-      if (KotlinBruecke.StringsKt_endsWith$default(var10000, "*", false, 2, null)) {
+      String addressPath = p.getAddress().getPath();
+      Intrinsics.checkNotNullExpressionValue(addressPath, "p.address.path");
+      if (KotlinBruecke.StringsKt_endsWith$default(addressPath, "*", false, 2, null)) {
          URI starAddress = p.getAddress().resolve(".");
-         WriteLock var21 = this.starRoutingLock.writeLock();
-         Intrinsics.checkNotNullExpressionValue(var21, "starRoutingLock.writeLock()");
-         Lock $i$f$forEach = var21;
+         WriteLock starWriteLock = this.starRoutingLock.writeLock();
+         Intrinsics.checkNotNullExpressionValue(starWriteLock, "starRoutingLock.writeLock()");
+         Lock $i$f$forEach = starWriteLock;
          $i$f$forEach.lock();
 
          try {
@@ -208,24 +208,24 @@ public final class Bus {
                LOGGER.warn("ignoring removal of unknown participant: {}", starAddress);
             }
 
-            Participant var19 = this.starRouting.remove(starAddress);
+            Participant removedStarParticipant = this.starRouting.remove(starAddress);
          } finally {
             $i$f$forEach.unlock();
          }
       } else {
-         WriteLock var22 = this.routingLock.writeLock();
-         Intrinsics.checkNotNullExpressionValue(var22, "routingLock.writeLock()");
-         Lock var14 = var22;
-         var14.lock();
+         WriteLock routingWriteLock = this.routingLock.writeLock();
+         Intrinsics.checkNotNullExpressionValue(routingWriteLock, "routingLock.writeLock()");
+         Lock routingLockHandle = routingWriteLock;
+         routingLockHandle.lock();
 
          try {
             if (!this.routing.containsKey(p.getAddress())) {
                LOGGER.warn("ignoring removal of unknown participant: {}", p.getAddress());
             }
 
-            Participant var17 = this.routing.remove(p.getAddress());
+            Participant removedParticipant = this.routing.remove(p.getAddress());
          } finally {
-            var14.unlock();
+            routingLockHandle.unlock();
          }
       }
 
@@ -239,30 +239,30 @@ public final class Bus {
    }
 
    private final Participant getHandler(URI $this$getHandler) {
-      String var10000 = $this$getHandler.toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "this.toString()");
-      if (!KotlinBruecke.StringsKt_startsWith$default(var10000, "/", false, 2, null)) {
+      String addressText = $this$getHandler.toString();
+      Intrinsics.checkNotNullExpressionValue(addressText, "this.toString()");
+      if (!KotlinBruecke.StringsKt_startsWith$default(addressText, "/", false, 2, null)) {
          throw new IllegalArgumentException("Paths must start with /, but path was " + $this$getHandler);
       }
 
-      ReadLock var23 = this.routingLock.readLock();
-      Intrinsics.checkNotNullExpressionValue(var23, "routingLock.readLock()");
-      Lock var2 = var23;
-      var2.lock();
+      ReadLock routingReadLock = this.routingLock.readLock();
+      Intrinsics.checkNotNullExpressionValue(routingReadLock, "routingLock.readLock()");
+      Lock lock = routingReadLock;
+      lock.lock();
 
-      Participant var20;
+      Participant handler;
       try {
-         var20 = this.routing.get($this$getHandler);
+         handler = this.routing.get($this$getHandler);
       } finally {
-         var2.unlock();
+         lock.unlock();
       }
 
-      Object var24 = var20;
-      if (var20 == null) {
-         ReadLock var25 = this.starRoutingLock.readLock();
-         Intrinsics.checkNotNullExpressionValue(var25, "starRoutingLock\n      .readLock()");
-         var2 = var25;
-         var2.lock();
+      Object result = handler;
+      if (handler == null) {
+         ReadLock starRoutingReadLock = this.starRoutingLock.readLock();
+         Intrinsics.checkNotNullExpressionValue(starRoutingReadLock, "starRoutingLock\n      .readLock()");
+         lock = starRoutingReadLock;
+         lock.lock();
 
          try {
             Sequence $this$fold$iv = SequencesKt.generateSequence($this$getHandler, Bus.getHandler$2$1.INSTANCE);
@@ -273,23 +273,23 @@ public final class Bus {
                Object element$iv = (Object)element$iv$it.next();
                URI uri = (URI)element$iv;
                Participant acc = (Participant)accumulator$iv;
-               Object var26 = acc;
+               Object candidate = acc;
                if (acc == null) {
-                  var26 = this.starRouting.get(uri);
+                  candidate = this.starRouting.get(uri);
                }
 
-               accumulator$iv = var26;
+               accumulator$iv = candidate;
             }
 
-            var20 = (Participant)accumulator$iv;
+            handler = (Participant)accumulator$iv;
          } finally {
-            var2.unlock();
+            lock.unlock();
          }
 
-         var24 = var20;
+         result = handler;
       }
 
-      return (Participant)var24;
+      return (Participant)result;
    }
 
    @NotNull
@@ -306,30 +306,30 @@ public final class Bus {
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          Participant handlerx = this.getHandler(m.getBaseAddress());
-         Either var12;
+         Either result;
          if (handlerx != null) {
-            var12 = handlerx.call(m, arg);
+            result = handlerx.call(m, arg);
          } else {
             LOGGER.warn("No receiver: {}", m.getBaseAddress().getPath());
-            var12 = Either.left(new BusErrorResult.NoReceiver(m));
-            Intrinsics.checkNotNullExpressionValue(var12, "{\n        LOGGER.warn(\"N\u2026lt.NoReceiver(m))\n      }");
+            result = Either.left(new BusErrorResult.NoReceiver(m));
+            Intrinsics.checkNotNullExpressionValue(result, "{\n        LOGGER.warn(\"N\u2026lt.NoReceiver(m))\n      }");
          }
 
-         handler = var12;
+         handler = result;
       } catch (InterruptedException e) {
          Thread.currentThread().interrupt();
          String msg = "Error in RPC call: " + m.getBaseAddress() + "." + m + "(" + arg + ") was interrupted";
          LOGGER.warn(msg, e);
-         Either var11 = Either.left(new Interrupted(msg));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n      Thread.currentTh\u2026t.Interrupted(msg))\n    }");
-         handler = var11;
+         Either interruptedResult = Either.left(new Interrupted(msg));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n      Thread.currentTh\u2026t.Interrupted(msg))\n    }");
+         handler = interruptedResult;
       } catch (Throwable e) {
-         Logger var10000 = LOGGER;
+         Logger logger = LOGGER;
          Object[] msg = new Object[]{m.getBaseAddress(), m, arg, e.getClass().getSimpleName(), e};
-         var10000.error("Error in RPC call: {}.{}({}) threw {}", msg);
-         Either var10 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
-         handler = var10;
+         logger.error("Error in RPC call: {}.{}({}) threw {}", msg);
+         Either exceptionResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
+         handler = exceptionResult;
       }
 
       return handler;
@@ -353,7 +353,7 @@ public final class Bus {
 
       try {
          Future future = this.taskExecutor.submit(() -> Bus.rpcAsync$lambda$8(result, callback, this, m, arg));
-         result.whenComplete((var2, error) -> Bus.rpcAsync$lambda$9(m, future, var2, (Throwable)error));
+         result.whenComplete((resultValue, error) -> Bus.rpcAsync$lambda$9(m, future, resultValue, (Throwable)error));
       } catch (RejectedExecutionException e) {
          LOGGER.error("Error calling {} asynchronously, ExecutorService rejected execution!", m);
       }
@@ -410,7 +410,7 @@ public final class Bus {
       synchronized (this.subscribers) {
          this.getSubscribers(n).add(p);
          p.noticeSubscription(n);
-         Unit var6 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
    }
 
@@ -448,23 +448,23 @@ public final class Bus {
    @Nullable
    public final <T> T read(@NotNull DataPoint<T> d) {
       Intrinsics.checkNotNullParameter(d, "d");
-      Participant var10000 = this.getHandler(d.getBaseAddress());
-      return var10000 != null ? var10000.readOwn(d) : null;
+      Participant handler = this.getHandler(d.getBaseAddress());
+      return handler != null ? handler.readOwn(d) : null;
    }
 
    @NotNull
    public final <T> Constraint<T> getConstraints(@NotNull DataPoint<T> d) {
       Intrinsics.checkNotNullParameter(d, "d");
-      Object var10000 = this.rpcSync((Method<Unit, Constraint<? super T>>)(new GetDataPointConstraint<>(d))).orElse(Constraint.Absurdity.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10000, "rpcSync(GetDataPointCons\u2026lse(Constraint.Absurdity)");
-      return (Constraint<T>)var10000;
+      Object constraint = this.rpcSync((Method<Unit, Constraint<? super T>>)(new GetDataPointConstraint<>(d))).orElse(Constraint.Absurdity.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(constraint, "rpcSync(GetDataPointCons\u2026lse(Constraint.Absurdity)");
+      return (Constraint<T>)constraint;
    }
 
    public final <T> void write(@NotNull WritableDataPoint<T> d, @Nullable T data) {
       Intrinsics.checkNotNullParameter(d, "d");
-      Participant var10000 = this.getHandler(d.getBaseAddress());
-      if (var10000 != null) {
-         var10000.writeOwn(d, data);
+      Participant handler = this.getHandler(d.getBaseAddress());
+      if (handler != null) {
+         handler.writeOwn(d, data);
       }
    }
 
@@ -481,9 +481,9 @@ public final class Bus {
    // $VF: Extended synchronized range to monitorexit
    private final List<Participant> getSubscribers(Event<?> n) {
       synchronized (this.subscribers) {
-         Object var10000 = this.subscribers.computeIfAbsent(n, Bus::getSubscribers$lambda$15$lambda$14);
-         Intrinsics.checkNotNullExpressionValue(var10000, "subscribers.computeIfAbsent(n) { mutableListOf() }");
-         return (List<Participant>)var10000;
+         Object subscriberList = this.subscribers.computeIfAbsent(n, Bus::getSubscribers$lambda$15$lambda$14);
+         Intrinsics.checkNotNullExpressionValue(subscriberList, "subscribers.computeIfAbsent(n) { mutableListOf() }");
+         return (List<Participant>)subscriberList;
       }
    }
 
@@ -513,7 +513,7 @@ public final class Bus {
       return $result.complete($callback.invoke(this$0.rpcSync($m, $arg)));
    }
 
-   private static final void rpcAsync$lambda$9(Method $m, Future $future, Object var2, Throwable error) {
+   private static final void rpcAsync$lambda$9(Method $m, Future $future, Object resultValue, Throwable error) {
       Intrinsics.checkNotNullParameter($m, "$m");
       if (error != null) {
          LOGGER.error("Error calling {} asynchronously!", $m);
@@ -527,9 +527,9 @@ public final class Bus {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(Bus.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(Bus::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(Bus.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(Bus::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

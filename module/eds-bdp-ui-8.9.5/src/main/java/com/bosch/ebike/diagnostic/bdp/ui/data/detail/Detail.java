@@ -390,10 +390,10 @@ public abstract sealed class Detail<T>
          for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
             Object element$iv$iv = element$iv$iv$iv;
             KClass it = (KClass)element$iv$iv;
-            Object var14 = it.getObjectInstance();
-            Detail var10000 = var14 instanceof Detail ? (Detail)var14 : null;
-            if ((var14 instanceof Detail ? (Detail)var14 : null) != null) {
-               Object it$iv$iv = var10000;
+            Object objectInstance = it.getObjectInstance();
+            Detail detail = objectInstance instanceof Detail ? (Detail)objectInstance : null;
+            if ((objectInstance instanceof Detail ? (Detail)objectInstance : null) != null) {
+               Object it$iv$iv = detail;
                destination$iv$iv.add(it$iv$iv);
             }
          }

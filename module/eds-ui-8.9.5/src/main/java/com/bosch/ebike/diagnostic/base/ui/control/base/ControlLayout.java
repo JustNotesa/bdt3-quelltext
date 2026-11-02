@@ -7,9 +7,9 @@ import org.jetbrains.annotations.NotNull;
 public interface ControlLayout {
    ObjectProperty<Map<Runnable, ControlLayout.Frequency>> postLayoutActionsProperty();
 
-   void addPostLayoutAction(@NotNull Runnable var1, @NotNull ControlLayout.Frequency var2);
+   void addPostLayoutAction(@NotNull Runnable action, @NotNull ControlLayout.Frequency frequency);
 
-   void removePostLayoutAction(Runnable var1);
+   void removePostLayoutAction(Runnable action);
 
    enum Frequency {
       ONCE,

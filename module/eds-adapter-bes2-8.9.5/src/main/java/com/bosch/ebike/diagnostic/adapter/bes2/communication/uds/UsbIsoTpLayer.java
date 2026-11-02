@@ -42,21 +42,21 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface UsbIsoTpLayer extends Initializable {
    @NotNull
-   BuiDevice connectDevice(short var1);
+   BuiDevice connectDevice(short pid);
 
    void disconnectDevice();
 
    @Nullable
-   Object sendRequest(short var1, short var2, @NotNull byte[] var3, @NotNull Continuation<byte[]> var4);
+   Object sendRequest(short toCanId, short fromCanId, @NotNull byte[] udsRequest, @NotNull Continuation<byte[]> continuation);
 
    @Nullable
-   Object sendRequestWithoutIsoTp(short var1, short var2, @NotNull byte[] var3, @NotNull Continuation<byte[]> var4);
+   Object sendRequestWithoutIsoTp(short toCanId, short fromCanId, @NotNull byte[] udsRequest, @NotNull Continuation<byte[]> continuation);
 
-   boolean writeNonSynchronizedRequest(short var1, @NotNull byte[] var2);
+   boolean writeNonSynchronizedRequest(short toCanId, @NotNull byte[] udsRequest);
 
-   int selectProtocol(int var1);
+   int selectProtocol(int protocolId);
 
-   void setHidMessageInterval(long var1);
+   void setHidMessageInterval(long interval);
 
    void setHidMessageIntervalDefault();
 }

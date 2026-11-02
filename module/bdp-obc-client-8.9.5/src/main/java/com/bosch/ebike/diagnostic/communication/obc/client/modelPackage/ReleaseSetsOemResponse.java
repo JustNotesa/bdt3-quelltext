@@ -42,9 +42,9 @@ public final class ReleaseSetsOemResponse {
       this.data = data;
    }
 
-   public ReleaseSetsOemResponse(List var1, int var2, DefaultConstructorMarker var3) {
+   public ReleaseSetsOemResponse(List data, int mask, DefaultConstructorMarker marker) {
       this(
-         (List)((var2 & 1) != 0 ? null : var1)
+         (List)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -63,12 +63,12 @@ public final class ReleaseSetsOemResponse {
       return new ReleaseSetsOemResponse(data);
    }
 
-   public static ReleaseSetsOemResponse copy$default(ReleaseSetsOemResponse var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static ReleaseSetsOemResponse copy$default(ReleaseSetsOemResponse self, List data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -87,7 +87,7 @@ public final class ReleaseSetsOemResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof ReleaseSetsOemResponse var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof ReleaseSetsOemResponse otherReleaseSetsOemResponse) ? false : Intrinsics.areEqual(this.data, otherReleaseSetsOemResponse.data);
       }
    }
 

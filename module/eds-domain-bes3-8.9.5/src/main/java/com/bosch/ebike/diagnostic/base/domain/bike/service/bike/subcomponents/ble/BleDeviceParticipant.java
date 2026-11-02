@@ -178,10 +178,10 @@ public class BleDeviceParticipant extends AbstractParticipant {
 
    @NotNull
    protected final BleCentralPeripheralIdentifier getBleIdentifier() {
-      Lazy var1 = this.bleIdentifier$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-bleIdentifier>(...)");
-      return (BleCentralPeripheralIdentifier)var10000;
+      Lazy bleIdentifierDelegate = this.bleIdentifier$delegate;
+      Object bleIdentifierValue = bleIdentifierDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(bleIdentifierValue, "<get-bleIdentifier>(...)");
+      return (BleCentralPeripheralIdentifier)bleIdentifierValue;
    }
 
    @Override
@@ -197,9 +197,9 @@ public class BleDeviceParticipant extends AbstractParticipant {
       this.registerDataPoint(this.getBase().getDataPoints().getBatteryLevel());
       this.registerDataPoint(this.getBase().getDataPoints().getRssi());
       this.registerDataPoint(this.getBase().getDataPoints().getTypeVariant(), TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN);
-      DataPoint var10001 = this.getBase().getDataPoints().getRuntimeStates();
-      ComponentRuntimeState[] var1 = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
-      this.registerDataPoint(var10001, SetsKt.mutableSetOf(var1));
+      DataPoint runtimeStatesDp = this.getBase().getDataPoints().getRuntimeStates();
+      ComponentRuntimeState[] missingStates = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
+      this.registerDataPoint(runtimeStatesDp, SetsKt.mutableSetOf(missingStates));
       this.registerMethod(this.getBase().getMethods().getUnbookmark(), new BleDeviceParticipant.doInit$1(this));
    }
 
@@ -215,9 +215,9 @@ public class BleDeviceParticipant extends AbstractParticipant {
       if (!this.isActive) {
          LOGGER.warn("Got connection data for retired participant, ignoring ({})", this.getBase().getId());
       } else {
-         BleCentralPeripheralConnectionData var10001 = connectionInfo.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "connectionInfo.value");
-         this.readConnectionInfo(var10001);
+         BleCentralPeripheralConnectionData connectionInfoValue = connectionInfo.getValue();
+         Intrinsics.checkNotNullExpressionValue(connectionInfoValue, "connectionInfo.value");
+         this.readConnectionInfo(connectionInfoValue);
       }
    }
 
@@ -226,9 +226,9 @@ public class BleDeviceParticipant extends AbstractParticipant {
       if (!this.isActive) {
          LOGGER.warn("Got connection data for retired participant, ignoring ({})", this.getBase().getId());
       } else {
-         BleCentralPeripheralConnectionData var10001 = connectionInfo.getBlePeripheralConnectionData();
-         Intrinsics.checkNotNullExpressionValue(var10001, "connectionInfo.blePeripheralConnectionData");
-         this.readConnectionInfo(var10001);
+         BleCentralPeripheralConnectionData blePeripheralConnectionData = connectionInfo.getBlePeripheralConnectionData();
+         Intrinsics.checkNotNullExpressionValue(blePeripheralConnectionData, "connectionInfo.blePeripheralConnectionData");
+         this.readConnectionInfo(blePeripheralConnectionData);
       }
    }
 
@@ -236,14 +236,14 @@ public class BleDeviceParticipant extends AbstractParticipant {
       LOGGER.debug("Connection data changed: {} ({})", connectionInfo.getConnectionState(), this.getBase().getId());
       if (connectionInfo.getConnectionState() == BleConnectionStateEnum.BLE_CONNECTED) {
          this.readInfoForConnectedBleDevice();
-         DataPoint var10001 = this.getBase().getDataPoints().getRuntimeStates();
-         ComponentRuntimeState[] var2 = new ComponentRuntimeState[]{ComponentRuntimeState.NONE};
-         this.update(var10001, SetsKt.mutableSetOf(var2));
+         DataPoint runtimeStatesDp = this.getBase().getDataPoints().getRuntimeStates();
+         ComponentRuntimeState[] noneStates = new ComponentRuntimeState[]{ComponentRuntimeState.NONE};
+         this.update(runtimeStatesDp, SetsKt.mutableSetOf(noneStates));
       } else {
          this.clearBleDeviceRuntimeInfo();
-         DataPoint var4 = this.getBase().getDataPoints().getRuntimeStates();
-         ComponentRuntimeState[] var3 = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
-         this.update(var4, SetsKt.mutableSetOf(var3));
+         DataPoint runtimeStatesDp = this.getBase().getDataPoints().getRuntimeStates();
+         ComponentRuntimeState[] missingStates = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
+         this.update(runtimeStatesDp, SetsKt.mutableSetOf(missingStates));
       }
 
       this.update(this.getBase().getDataPoints().getConnectionState(), connectionInfo.getConnectionState());
@@ -252,17 +252,17 @@ public class BleDeviceParticipant extends AbstractParticipant {
    public final void readConfiguration(@NotNull BleCentralPeripheralConfigurationDataNullable configuration) {
       Intrinsics.checkNotNullParameter(configuration, "configuration");
       if (configuration.hasValue()) {
-         BleCentralPeripheralConfigurationData var10001 = configuration.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "configuration.value");
-         this.readConfiguration(var10001);
+         BleCentralPeripheralConfigurationData configurationValue = configuration.getValue();
+         Intrinsics.checkNotNullExpressionValue(configurationValue, "configuration.value");
+         this.readConfiguration(configurationValue);
       }
    }
 
    public final void readConfiguration(@NotNull BleCentralPeripheralConfigurationDataChanged configuration) {
       Intrinsics.checkNotNullParameter(configuration, "configuration");
-      BleCentralPeripheralConfigurationData var10001 = configuration.getBlePeripheralConfigurationData();
-      Intrinsics.checkNotNullExpressionValue(var10001, "configuration.blePeripheralConfigurationData");
-      this.readConfiguration(var10001);
+      BleCentralPeripheralConfigurationData blePeripheralConfigurationData = configuration.getBlePeripheralConfigurationData();
+      Intrinsics.checkNotNullExpressionValue(blePeripheralConfigurationData, "configuration.blePeripheralConfigurationData");
+      this.readConfiguration(blePeripheralConfigurationData);
    }
 
    protected void readConfiguration(@NotNull BleCentralPeripheralConfigurationData configuration) {
@@ -304,10 +304,10 @@ public class BleDeviceParticipant extends AbstractParticipant {
             ? TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200
             : TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
          case 1 -> {
-            String var2 = this.readOwn(this.getBase().getDataPoints().getProductName());
-            yield Intrinsics.areEqual(var2, "Mini Remote")
+            String productName = this.readOwn(this.getBase().getDataPoints().getProductName());
+            yield Intrinsics.areEqual(productName, "Mini Remote")
                ? TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300
-               : (Intrinsics.areEqual(var2, "Mini Remote Drop") ? TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310 : TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN);
+               : (Intrinsics.areEqual(productName, "Mini Remote Drop") ? TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310 : TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN);
          }
          case 2 -> TYPE_VARIANT.BLE_E_SHIFT_DEVICE;
          default -> TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
@@ -342,11 +342,11 @@ public class BleDeviceParticipant extends AbstractParticipant {
             this.update(this.getBase().getDataPoints().getHardwareRevision(), null);
          }
       } else {
-         Logger var10000 = LOGGER;
-         Object[] var2 = new Object[]{
+         Logger logger = LOGGER;
+         Object[] logValues = new Object[]{
             !this.isActive, !deviceInfo.hasValue(), this.readOwn(this.getBase().getDataPoints().getConnectionState()) != BleConnectionStateEnum.BLE_CONNECTED
          };
-         var10000.warn("Discarding update of device info, since: {} | {} | {}", var2);
+         logger.warn("Discarding update of device info, since: {} | {} | {}", logValues);
       }
    }
 
@@ -358,12 +358,12 @@ public class BleDeviceParticipant extends AbstractParticipant {
    private final void setSampleHwRuntimeState(String modelNumber) {
       if (modelNumber != null) {
          if (this.isPartNumberOfSampleHw(modelNumber)) {
-            Set var10000 = this.readOwn(this.getBase().getDataPoints().getRuntimeStates());
-            if (var10000 == null) {
-               var10000 = new LinkedHashSet();
+            Set runtimeStatesRaw = this.readOwn(this.getBase().getDataPoints().getRuntimeStates());
+            if (runtimeStatesRaw == null) {
+               runtimeStatesRaw = new LinkedHashSet();
             }
 
-            Set runtimeStates = var10000;
+            Set runtimeStates = runtimeStatesRaw;
             runtimeStates.add(ComponentRuntimeState.SAMPLE_HW);
             this.update(this.getBase().getDataPoints().getRuntimeStates(), runtimeStates);
          }
@@ -384,17 +384,17 @@ public class BleDeviceParticipant extends AbstractParticipant {
    public final void readSocInformation(@NotNull BleBatteryServiceNullable socInfo) {
       Intrinsics.checkNotNullParameter(socInfo, "socInfo");
       if (socInfo.hasValue()) {
-         BleBatteryService var10001 = socInfo.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "socInfo.value");
-         this.readSocInformation(var10001);
+         BleBatteryService socInfoValue = socInfo.getValue();
+         Intrinsics.checkNotNullExpressionValue(socInfoValue, "socInfo.value");
+         this.readSocInformation(socInfoValue);
       }
    }
 
    public final void readSocInformation(@NotNull BleCentralPeripheralBatteryServiceChanged socInfo) {
       Intrinsics.checkNotNullParameter(socInfo, "socInfo");
-      BleBatteryService var10001 = socInfo.getBleBatteryService();
-      Intrinsics.checkNotNullExpressionValue(var10001, "socInfo.bleBatteryService");
-      this.readSocInformation(var10001);
+      BleBatteryService bleBatteryService = socInfo.getBleBatteryService();
+      Intrinsics.checkNotNullExpressionValue(bleBatteryService, "socInfo.bleBatteryService");
+      this.readSocInformation(bleBatteryService);
    }
 
    private final void readSocInformation(BleBatteryService socInfo) {
@@ -442,7 +442,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       synchronized (this.dataPointsInBulkReadQueue) {
          this.dataPointsInBulkReadQueue.add(it);
          this.update(this.getBase().getDataPoints().getReadingDataFromDevice(), true);
-         Unit var5 = Unit.INSTANCE;
+         Unit unitResult = Unit.INSTANCE;
       }
    }
 
@@ -455,7 +455,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
             this.update(this.getBase().getDataPoints().getReadingDataFromDevice(), false);
          }
 
-         Unit var5 = Unit.INSTANCE;
+         Unit unitResult = Unit.INSTANCE;
       }
    }
 
@@ -469,11 +469,11 @@ public class BleDeviceParticipant extends AbstractParticipant {
 
    private final Either<ErrorResult, Unit> unbookmark() {
       TYPE_VARIANT type = this.getBus().read(this.getBase().getDataPoints().getTypeVariant());
-      Either var10000 = this.getBus()
+      Either result = this.getBus()
          .rpcSync(RemoteControl.INSTANCE.getMethods().getBleCentralUnbookmark(), this.getBleIdentifier())
          .andThen(lp$0 -> BleDeviceParticipant.unbookmark$lambda$7(type, this, lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(Components.R\u2026 Either.right(Unit)\n    }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(result, "bus.rpcSync(Components.R\u2026 Either.right(Unit)\n    }");
+      return result;
    }
 
    private static final void readInfoForConnectedBleDevice$lambda$2$lambda$1(BleDeviceParticipant this$0, BleDeviceInformationServiceNullable deviceInfo) {
@@ -482,7 +482,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       this$0.readDeviceInformation(deviceInfo);
    }
 
-   private static final void readInfoForConnectedBleDevice$lambda$2(BleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable var3) {
+   private static final void readInfoForConnectedBleDevice$lambda$2(BleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable throwable) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($methods, "$methods");
       LOGGER.debug("getDeviceInformationService done: {} ({})", r, this$0.getBase().getId());
@@ -496,7 +496,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
       this$0.readSocInformation(socInfo);
    }
 
-   private static final void readInfoForConnectedBleDevice$lambda$4(BleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable var3) {
+   private static final void readInfoForConnectedBleDevice$lambda$4(BleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable throwable) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($methods, "$methods");
       LOGGER.debug("getBatteryService done: {} ({})", r, this$0.getBase().getId());
@@ -507,25 +507,25 @@ public class BleDeviceParticipant extends AbstractParticipant {
    private static final Either unbookmark$lambda$7(TYPE_VARIANT $type, BleDeviceParticipant this$0, Unit it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       if ($type == TYPE_VARIANT.BLE_E_SHIFT_DEVICE) {
-         Builder var4;
+         Builder builder;
          label13: {
-            EShiftAvailableAtSomePoint var10000 = this$0.getBus().read(RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint());
-            if (var10000 != null) {
-               var4 = var10000.toBuilder();
-               if (var4 != null) {
+            EShiftAvailableAtSomePoint eShiftAvailableAtSomePoint = this$0.getBus().read(RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint());
+            if (eShiftAvailableAtSomePoint != null) {
+               builder = eShiftAvailableAtSomePoint.toBuilder();
+               if (builder != null) {
                   break label13;
                }
             }
 
-            var4 = EShiftAvailableAtSomePoint.newBuilder();
+            builder = EShiftAvailableAtSomePoint.newBuilder();
          }
 
-         Builder oldValue = var4;
-         Bus var5 = this$0.getBus();
-         Method var10001 = RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint().getSet();
-         EShiftAvailableAtSomePoint var10002 = oldValue.setBle(false).build();
-         Intrinsics.checkNotNullExpressionValue(var10002, "oldValue.setBle(false).build()");
-         var5.rpcSync(var10001, var10002);
+         Builder oldValue = builder;
+         Bus bus = this$0.getBus();
+         Method setMethod = RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint().getSet();
+         EShiftAvailableAtSomePoint updatedEShiftAvailableAtSomePoint = oldValue.setBle(false).build();
+         Intrinsics.checkNotNullExpressionValue(updatedEShiftAvailableAtSomePoint, "oldValue.setBle(false).build()");
+         bus.rpcSync(setMethod, updatedEShiftAvailableAtSomePoint);
       }
 
       return Either.right(Unit.INSTANCE);
@@ -586,7 +586,7 @@ public class BleDeviceParticipant extends AbstractParticipant {
    )
    public interface Provider {
       @NotNull
-      BleDeviceParticipant get(@NotNull BleDevice var1, @NotNull ExecutorService var2);
+      BleDeviceParticipant get(@NotNull BleDevice addressBook, @NotNull ExecutorService executorService);
    }
 
    @Metadata(

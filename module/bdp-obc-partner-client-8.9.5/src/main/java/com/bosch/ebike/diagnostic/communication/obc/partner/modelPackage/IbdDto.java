@@ -77,16 +77,16 @@ public final class IbdDto {
       return new IbdDto(loggedInUser, shop);
    }
 
-   public static IbdDto copy$default(IbdDto var0, LoggedInUserDto var1, ShopDto var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.loggedInUser;
+   public static IbdDto copy$default(IbdDto instance, LoggedInUserDto loggedInUser, ShopDto shop, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         loggedInUser = instance.loggedInUser;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.shop;
+      if ((mask & 2) != 0) {
+         shop = instance.shop;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(loggedInUser, shop);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class IbdDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdDto var2)) {
+      } else if (!(other instanceof IbdDto otherIbdDto)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.loggedInUser, var2.loggedInUser) ? false : Intrinsics.areEqual(this.shop, var2.shop);
+         return !Intrinsics.areEqual(this.loggedInUser, otherIbdDto.loggedInUser) ? false : Intrinsics.areEqual(this.shop, otherIbdDto.shop);
       }
    }
 }

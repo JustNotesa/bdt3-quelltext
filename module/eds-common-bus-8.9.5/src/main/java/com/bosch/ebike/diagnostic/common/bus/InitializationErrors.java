@@ -75,12 +75,12 @@ public final class InitializationErrors extends DataPoint<List<ErrorResult>> {
       return new InitializationErrors(addressBook);
    }
 
-   public static InitializationErrors copy$default(InitializationErrors var0, AddressBook var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.addressBook;
+   public static InitializationErrors copy$default(InitializationErrors this$0, AddressBook addressBook, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         addressBook = this$0.addressBook;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(addressBook);
    }
 
    @NotNull
@@ -99,7 +99,7 @@ public final class InitializationErrors extends DataPoint<List<ErrorResult>> {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InitializationErrors var2) ? false : Intrinsics.areEqual(this.addressBook, var2.addressBook);
+         return !(other instanceof InitializationErrors otherInitializationErrors) ? false : Intrinsics.areEqual(this.addressBook, otherInitializationErrors.addressBook);
       }
    }
 }

@@ -70,16 +70,16 @@ public final class ImportError {
       return new ImportError(line, error);
    }
 
-   public static ImportError copy$default(ImportError var0, int var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.line;
+   public static ImportError copy$default(ImportError instance, int line, String error, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         line = instance.line;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.error;
+      if ((mask & 2) != 0) {
+         error = instance.error;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(line, error);
    }
 
    @NotNull
@@ -98,10 +98,10 @@ public final class ImportError {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ImportError var2)) {
+      } else if (!(other instanceof ImportError otherImportError)) {
          return false;
       } else {
-         return this.line != var2.line ? false : Intrinsics.areEqual(this.error, var2.error);
+         return this.line != otherImportError.line ? false : Intrinsics.areEqual(this.error, otherImportError.error);
       }
    }
 }

@@ -47,16 +47,16 @@ final class BikeUpdateServiceBes3$overallProgress$1$1$state$1$$1$$1
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            ProducerScope var10000 = this.$$this$callbackFlow;
-            BikeUpdateResult var10001 = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK, null, 2, null);
-            Continuation var10002 = this;
+            ProducerScope producerScope = this.$$this$callbackFlow;
+            BikeUpdateResult updateResult = new BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK, null, 2, null);
+            Continuation continuation = this;
             this.label = 1;
-            if (var10000.send(var10001, var10002) == var2) {
-               return var2;
+            if (producerScope.send(updateResult, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:

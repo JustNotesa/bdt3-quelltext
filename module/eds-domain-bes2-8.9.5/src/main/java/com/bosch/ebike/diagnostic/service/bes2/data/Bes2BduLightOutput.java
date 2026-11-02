@@ -68,11 +68,11 @@ public enum Bes2BduLightOutput {
 
       @NotNull
       public final Bes2BduLightOutput fromId(byte id) {
-         Bes2BduLightOutput[] var2 = Bes2BduLightOutput.values();
-         int var3 = 0;
+         Bes2BduLightOutput[] enumValues = Bes2BduLightOutput.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BduLightOutput value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BduLightOutput value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

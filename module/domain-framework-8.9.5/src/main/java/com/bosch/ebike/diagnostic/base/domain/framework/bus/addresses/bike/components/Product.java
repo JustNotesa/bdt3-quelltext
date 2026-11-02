@@ -63,21 +63,21 @@ public class Product extends AddressBook {
    @NotNull
    @Override
    public URI getAddress() {
-      URI var10000 = this.getBase().resolve("*");
-      Intrinsics.checkNotNullExpressionValue(var10000, "base.resolve(\"*\")");
-      return var10000;
+      URI resolvedAddress = this.getBase().resolve("*");
+      Intrinsics.checkNotNullExpressionValue(resolvedAddress, "base.resolve(\"*\")");
+      return resolvedAddress;
    }
 
    @NotNull
    public ProductMethods getMethods() {
-      Lazy var1 = this.Methods$delegate;
-      return (ProductMethods)var1.getValue();
+      Lazy methodsDelegate = this.Methods$delegate;
+      return (ProductMethods)methodsDelegate.getValue();
    }
 
    @NotNull
    public ProductDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (ProductDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (ProductDataPoints)dataPointsDelegate.getValue();
    }
 
    @Metadata(

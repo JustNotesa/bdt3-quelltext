@@ -123,10 +123,10 @@ public interface BctInterface {
    Either<BctError, BctStatusInfo> connectBattery();
 
    @NotNull
-   Either<BctError, Unit> startBctAction(@NotNull BctAction var1);
+   Either<BctError, Unit> startBctAction(@NotNull BctAction bctAction);
 
    @NotNull
-   Either<BctError, Unit> stopBctAction(@NotNull BctAction var1);
+   Either<BctError, Unit> stopBctAction(@NotNull BctAction bctAction);
 
    @NotNull
    Either<BctError, Unit> reinitBattery();
@@ -141,7 +141,7 @@ public interface BctInterface {
    Either<BctError, EnumMap<BctDatamining, Integer>> getBctMiningData();
 
    @NotNull
-   Either<BctError, List<BctIssue>> getBctActionIssues(@NotNull BctStatusInfo var1);
+   Either<BctError, List<BctIssue>> getBctActionIssues(@NotNull BctStatusInfo status);
 
    @NotNull
    Either<BctError, Integer> getTotalRuntimeMeasurement();
@@ -175,16 +175,16 @@ public interface BctInterface {
 
    @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
    final class DefaultImpls {
-      public static Either getBctActionIssues$default(BctInterface var0, BctStatusInfo var1, int var2, Object var3) {
-         if (var3 != null) {
+      public static Either getBctActionIssues$default(BctInterface this$0, BctStatusInfo status, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: getBctActionIssues");
          }
 
-         if ((var2 & 1) != 0) {
-            var1 = var0.getStatus();
+         if ((mask & 1) != 0) {
+            status = this$0.getStatus();
          }
 
-         return var0.getBctActionIssues(var1);
+         return this$0.getBctActionIssues(status);
       }
    }
 }

@@ -97,21 +97,21 @@ public final class AssistModeConfiguration {
    }
 
    public static AssistModeConfiguration copy$default(
-      AssistModeConfiguration var0, Boolean var1, StartAssistModePosition var2, Boolean var3, int var4, Object var5
+      AssistModeConfiguration this$0, Boolean addingAssistModesLocked, StartAssistModePosition startupAssistModeConfiguration, Boolean startupAssistModeConfigurable, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.addingAssistModesLocked;
+      if ((mask & 1) != 0) {
+         addingAssistModesLocked = this$0.addingAssistModesLocked;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.startupAssistModeConfiguration;
+      if ((mask & 2) != 0) {
+         startupAssistModeConfiguration = this$0.startupAssistModeConfiguration;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.startupAssistModeConfigurable;
+      if ((mask & 4) != 0) {
+         startupAssistModeConfigurable = this$0.startupAssistModeConfigurable;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(addingAssistModesLocked, startupAssistModeConfiguration, startupAssistModeConfigurable);
    }
 
    @NotNull
@@ -137,14 +137,14 @@ public final class AssistModeConfiguration {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AssistModeConfiguration var2)) {
+      } else if (!(other instanceof AssistModeConfiguration otherAssistModeConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.addingAssistModesLocked, var2.addingAssistModesLocked)) {
+      } else if (!Intrinsics.areEqual(this.addingAssistModesLocked, otherAssistModeConfiguration.addingAssistModesLocked)) {
          return false;
       } else {
-         return this.startupAssistModeConfiguration != var2.startupAssistModeConfiguration
+         return this.startupAssistModeConfiguration != otherAssistModeConfiguration.startupAssistModeConfiguration
             ? false
-            : Intrinsics.areEqual(this.startupAssistModeConfigurable, var2.startupAssistModeConfigurable);
+            : Intrinsics.areEqual(this.startupAssistModeConfigurable, otherAssistModeConfiguration.startupAssistModeConfigurable);
       }
    }
 }

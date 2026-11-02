@@ -135,12 +135,12 @@ public class ApiClient {
    protected final String guessContentTypeFromFile(@NotNull File file) {
       Intrinsics.checkNotNullParameter(file, "file");
       String contentType = URLConnection.guessContentTypeFromName(file.getName());
-      String var10000 = contentType;
+      String guessedContentType = contentType;
       if (contentType == null) {
-         var10000 = "application/octet-stream";
+         guessedContentType = "application/octet-stream";
       }
 
-      return var10000;
+      return guessedContentType;
    }
 
    // REKONSTRUIERT: Die Kotlin-Funktion `protected inline fun <reified I, reified T> request(requestConfig)` wird vom
@@ -164,12 +164,12 @@ public class ApiClient {
    private <I, T> ApiInfrastructureResponse<T> requestImpl(
       RequestConfig<I> requestConfig, KType requestBodyType, KType responseType, Class<?> responseClass, boolean reified
    ) throws IOException {
-      HttpUrl var10000 = HttpUrl.Companion.parse(this.getBaseUrl());
-      if (var10000 == null) {
+      HttpUrl parsedBaseUrl = HttpUrl.Companion.parse(this.getBaseUrl());
+      if (parsedBaseUrl == null) {
          throw new IllegalStateException("baseUrl is invalid.");
       }
 
-      HttpUrl httpUrl = var10000;
+      HttpUrl httpUrl = parsedBaseUrl;
       access$updateAuthParams(this, requestConfig);
       okhttp3.HttpUrl.Builder urlBuilder = httpUrl.newBuilder().addPathSegments(StringsKt.trimStart(requestConfig.getPath(), new char[]{'/'}));
 
@@ -194,21 +194,21 @@ public class ApiClient {
       }
 
       Map headers = requestConfig.getHeaders();
-      String var1 = (String)headers.get("Content-Type");
-      if (var1 == null) {
-         var1 = "";
+      String contentTypeValue = (String)headers.get("Content-Type");
+      if (contentTypeValue == null) {
+         contentTypeValue = "";
       }
 
-      if (Intrinsics.areEqual(var1, "")) {
+      if (Intrinsics.areEqual(contentTypeValue, "")) {
          throw new IllegalStateException("Missing Content-Type header. This is required.");
       }
 
-      String var2 = (String)headers.get("Accept");
-      if (var2 == null) {
-         var2 = "";
+      String acceptValue = (String)headers.get("Accept");
+      if (acceptValue == null) {
+         acceptValue = "";
       }
 
-      if (Intrinsics.areEqual(var2, "")) {
+      if (Intrinsics.areEqual(acceptValue, "")) {
          throw new IllegalStateException("Missing Accept header. This is required.");
       }
 
@@ -289,9 +289,9 @@ public class ApiClient {
    // KType übergeben (an der Aufrufstelle: Reflection.nullableTypeOf(...)). reified=true bildet den Rumpf der direkt
    // aufrufbaren Fassung nach (Intrinsics.reifiedOperationMarker wirft an derselben Stelle wie im Original).
    private RequestBody requestBodyImpl(Object content, String mediaType, KType contentType, boolean reified) {
-      RequestBody var10000;
+      RequestBody requestBody;
       if (content instanceof File) {
-         var10000 = RequestBody.Companion.create((File)content, MediaType.Companion.parse(mediaType));
+         requestBody = RequestBody.Companion.create((File)content, MediaType.Companion.parse(mediaType));
       } else if (Intrinsics.areEqual(mediaType, "multipart/form-data")) {
          okhttp3.MultipartBody.Builder multipart = new okhttp3.MultipartBody.Builder().setType(MultipartBody.FORM);
          Intrinsics.checkNotNull(content, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
@@ -310,7 +310,7 @@ public class ApiClient {
             }
          }
 
-         var10000 = multipart.build();
+         requestBody = multipart.build();
       } else if (Intrinsics.areEqual(mediaType, "application/x-www-form-urlencoded")) {
          okhttp3.FormBody.Builder form = new okhttp3.FormBody.Builder();
          Intrinsics.checkNotNull(content, "null cannot be cast to non-null type kotlin.collections.Map<kotlin.String, kotlin.Any?>");
@@ -322,7 +322,7 @@ public class ApiClient {
             form.add(key, access$parameterToString(this, value));
          }
 
-         var10000 = form.build();
+         requestBody = form.build();
       } else {
          if (!Intrinsics.areEqual(mediaType, "application/json")
             && !KotlinBruecke.StringsKt_startsWith$default(mediaType, "application/vnd.api+json", false, 2, null)
@@ -334,7 +334,7 @@ public class ApiClient {
             throw new UnsupportedOperationException("requestBody currently only supports JSON body and File body.");
          }
 
-         RequestBody.Companion var1 = RequestBody.Companion;
+         RequestBody.Companion companion = RequestBody.Companion;
          Moshi moshi = Serializer.getMoshi();
          if (reified) {
             Intrinsics.reifiedOperationMarker(6, "T");
@@ -342,10 +342,10 @@ public class ApiClient {
 
          String json = _MoshiKotlinExtensionsKt.<Object>adapter(moshi, contentType).toJson(content);
          Intrinsics.checkNotNullExpressionValue(json, "moshi.adapter<T>(kotlin.…eOf<T>()).toJson(content)");
-         var10000 = var1.create(json, MediaType.Companion.parse(mediaType));
+         requestBody = companion.create(json, MediaType.Companion.parse(mediaType));
       }
 
-      return var10000;
+      return requestBody;
    }
 
    // REKONSTRUIERT aus Bytecode: Rumpf der Kotlin-inline-Funktion responseBody<T> (reified). T wird als KType (für Moshi)
@@ -401,12 +401,12 @@ public class ApiClient {
       return this.requestBodyImpl(content, mediaType, null, true);
    }
 
-   public static RequestBody requestBody$default(ApiClient $this, Object content, String mediaType, int var3, Object var4) {
-      if (var4 != null) {
+   public static RequestBody requestBody$default(ApiClient $this, Object content, String mediaType, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: requestBody");
       }
 
-      if ((var3 & 2) != 0) {
+      if ((mask & 2) != 0) {
          mediaType = "application/json";
       }
 
@@ -422,12 +422,12 @@ public class ApiClient {
       }
    }
 
-   public static Object responseBody$default(ApiClient $this, ResponseBody body, String mediaType, int var3, Object var4) {
-      if (var4 != null) {
+   public static Object responseBody$default(ApiClient $this, ResponseBody body, String mediaType, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: responseBody");
       }
 
-      if ((var3 & 2) != 0) {
+      if ((mask & 2) != 0) {
          mediaType = "application/json";
       }
 
@@ -440,32 +440,32 @@ public class ApiClient {
 
       protected final <T> void updateAuthParams(@NotNull RequestConfig<T> requestConfig) {
       Intrinsics.checkNotNullParameter(requestConfig, "requestConfig");
-      CharSequence var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      CharSequence authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
          }
       }
 
-      var2 = requestConfig.getHeaders().get("Authorization");
-      if (var2 == null || var2.length() == 0) {
+      authorizationHeader = requestConfig.getHeaders().get("Authorization");
+      if (authorizationHeader == null || authorizationHeader.length() == 0) {
          if (ApiClient.accessToken != null) {
             String accessToken = ApiClient.accessToken;
             requestConfig.getHeaders().put("Authorization", "Bearer " + accessToken + " ");
@@ -486,38 +486,38 @@ public class ApiClient {
 
       @NotNull
    protected final String parameterToString(@Nullable Object value) {
-      Object var2 = value;
-      String var10000;
-      if (var2 == null) {
-         var10000 = "";
-      } else if (var2 instanceof Object[]) {
-         var10000 = ApiAbstractionsKt.toMultiValue$default((Object[])value, "csv", null, 4, null).toString();
-      } else if (var2 instanceof Iterable) {
-         var10000 = ApiAbstractionsKt.toMultiValue$default((Iterable)value, "csv", null, 4, null).toString();
+      Object valueOrNull = value;
+      String stringValue;
+      if (valueOrNull == null) {
+         stringValue = "";
+      } else if (valueOrNull instanceof Object[]) {
+         stringValue = ApiAbstractionsKt.toMultiValue$default((Object[])value, "csv", null, 4, null).toString();
+      } else if (valueOrNull instanceof Iterable) {
+         stringValue = ApiAbstractionsKt.toMultiValue$default((Iterable)value, "csv", null, 4, null).toString();
       } else if ((
-            (((var2 instanceof OffsetDateTime ? true : var2 instanceof OffsetTime) ? true : var2 instanceof LocalDateTime) ? true : var2 instanceof LocalDate)
+            (((valueOrNull instanceof OffsetDateTime ? true : valueOrNull instanceof OffsetTime) ? true : valueOrNull instanceof LocalDateTime) ? true : valueOrNull instanceof LocalDate)
                ? true
-               : var2 instanceof LocalTime
+               : valueOrNull instanceof LocalTime
          )
          ? true
-         : var2 instanceof Date) {
-         var10000 = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
-         Intrinsics.checkNotNullExpressionValue(var10000, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
-         var10000 = KotlinBruecke.StringsKt_replace$default(var10000, "\"", "", false, 4, null);
+         : valueOrNull instanceof Date) {
+         stringValue = _MoshiKotlinExtensionsKt.<Object>adapter(Serializer.getMoshi(), Reflection.typeOf(Object.class)).toJson(value);
+         Intrinsics.checkNotNullExpressionValue(stringValue, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
+         stringValue = KotlinBruecke.StringsKt_replace$default(stringValue, "\"", "", false, 4, null);
       } else {
-         var10000 = value.toString();
+         stringValue = value.toString();
       }
 
-      return var10000;
+      return stringValue;
    }
 
    protected final <T> String parseDateToQueryString(T value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      Moshi var10000 = Serializer.getMoshi();
+      Moshi moshi = Serializer.getMoshi();
       Intrinsics.reifiedOperationMarker(6, "T");
-      String var3 = _MoshiKotlinExtensionsKt.<Object>adapter(var10000, null).toJson(value);
-      Intrinsics.checkNotNullExpressionValue(var3, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
-      return KotlinBruecke.StringsKt_replace$default(var3, "\"", "", false, 4, null);
+      String json = _MoshiKotlinExtensionsKt.<Object>adapter(moshi, null).toJson(value);
+      Intrinsics.checkNotNullExpressionValue(json, "moshi.adapter<T>(kotlin.\u2026ypeOf<T>()).toJson(value)");
+      return KotlinBruecke.StringsKt_replace$default(json, "\"", "", false, 4, null);
    }
 
    @NotNull
@@ -676,8 +676,8 @@ public class ApiClient {
 
       @NotNull
       public final OkHttpClient getClient() {
-         Lazy var1 = ApiClient.access$getClient$delegate$cp();
-         return (OkHttpClient)var1.getValue();
+         Lazy clientDelegate = ApiClient.access$getClient$delegate$cp();
+         return (OkHttpClient)clientDelegate.getValue();
       }
 
       /** @deprecated */
@@ -725,15 +725,15 @@ public class ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[RequestMethod.values().length];
-         var0[RequestMethod.DELETE.ordinal()] = 1;
-         var0[RequestMethod.GET.ordinal()] = 2;
-         var0[RequestMethod.HEAD.ordinal()] = 3;
-         var0[RequestMethod.PATCH.ordinal()] = 4;
-         var0[RequestMethod.PUT.ordinal()] = 5;
-         var0[RequestMethod.POST.ordinal()] = 6;
-         var0[RequestMethod.OPTIONS.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[RequestMethod.values().length];
+         mapping[RequestMethod.DELETE.ordinal()] = 1;
+         mapping[RequestMethod.GET.ordinal()] = 2;
+         mapping[RequestMethod.HEAD.ordinal()] = 3;
+         mapping[RequestMethod.PATCH.ordinal()] = 4;
+         mapping[RequestMethod.PUT.ordinal()] = 5;
+         mapping[RequestMethod.POST.ordinal()] = 6;
+         mapping[RequestMethod.OPTIONS.ordinal()] = 7;
+         $EnumSwitchMapping$0 = mapping;
       }
 
       private WhenMappings() {

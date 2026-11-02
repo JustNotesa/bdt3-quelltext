@@ -85,20 +85,20 @@ public final class SystemStatusResponse {
    }
 
    public SystemStatusResponse(
-      SystemStatusResponse.OverallStatus var1,
-      URI var2,
-      SystemStatusResponse.StatusMessageCode var3,
-      OffsetDateTime var4,
-      SystemStatusResponseFeatureStatus var5,
-      int var6,
-      DefaultConstructorMarker var7
+      SystemStatusResponse.OverallStatus overallStatus,
+      URI detailsUrl,
+      SystemStatusResponse.StatusMessageCode statusMessageCode,
+      OffsetDateTime anticipatedEndOfInterruption,
+      SystemStatusResponseFeatureStatus featureStatus,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         (URI)((var6 & 2) != 0 ? null : var2),
-         (SystemStatusResponse.StatusMessageCode)((var6 & 4) != 0 ? null : var3),
-         (OffsetDateTime)((var6 & 8) != 0 ? null : var4),
-         (SystemStatusResponseFeatureStatus)((var6 & 16) != 0 ? null : var5)
+         overallStatus,
+         (URI)((mask & 2) != 0 ? null : detailsUrl),
+         (SystemStatusResponse.StatusMessageCode)((mask & 4) != 0 ? null : statusMessageCode),
+         (OffsetDateTime)((mask & 8) != 0 ? null : anticipatedEndOfInterruption),
+         (SystemStatusResponseFeatureStatus)((mask & 16) != 0 ? null : featureStatus)
       );
    }
 
@@ -165,36 +165,36 @@ public final class SystemStatusResponse {
    }
 
    public static SystemStatusResponse copy$default(
-      SystemStatusResponse var0,
-      SystemStatusResponse.OverallStatus var1,
-      URI var2,
-      SystemStatusResponse.StatusMessageCode var3,
-      OffsetDateTime var4,
-      SystemStatusResponseFeatureStatus var5,
-      int var6,
-      Object var7
+      SystemStatusResponse self,
+      SystemStatusResponse.OverallStatus overallStatus,
+      URI detailsUrl,
+      SystemStatusResponse.StatusMessageCode statusMessageCode,
+      OffsetDateTime anticipatedEndOfInterruption,
+      SystemStatusResponseFeatureStatus featureStatus,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.overallStatus;
+      if ((mask & 1) != 0) {
+         overallStatus = self.overallStatus;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.detailsUrl;
+      if ((mask & 2) != 0) {
+         detailsUrl = self.detailsUrl;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.statusMessageCode;
+      if ((mask & 4) != 0) {
+         statusMessageCode = self.statusMessageCode;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.anticipatedEndOfInterruption;
+      if ((mask & 8) != 0) {
+         anticipatedEndOfInterruption = self.anticipatedEndOfInterruption;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.featureStatus;
+      if ((mask & 16) != 0) {
+         featureStatus = self.featureStatus;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(overallStatus, detailsUrl, statusMessageCode, anticipatedEndOfInterruption, featureStatus);
    }
 
    @NotNull
@@ -226,18 +226,18 @@ public final class SystemStatusResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SystemStatusResponse var2)) {
+      } else if (!(other instanceof SystemStatusResponse otherSystemStatusResponse)) {
          return false;
-      } else if (this.overallStatus != var2.overallStatus) {
+      } else if (this.overallStatus != otherSystemStatusResponse.overallStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.detailsUrl, var2.detailsUrl)) {
+      } else if (!Intrinsics.areEqual(this.detailsUrl, otherSystemStatusResponse.detailsUrl)) {
          return false;
-      } else if (this.statusMessageCode != var2.statusMessageCode) {
+      } else if (this.statusMessageCode != otherSystemStatusResponse.statusMessageCode) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.anticipatedEndOfInterruption, var2.anticipatedEndOfInterruption)
+         return !Intrinsics.areEqual(this.anticipatedEndOfInterruption, otherSystemStatusResponse.anticipatedEndOfInterruption)
             ? false
-            : Intrinsics.areEqual(this.featureStatus, var2.featureStatus);
+            : Intrinsics.areEqual(this.featureStatus, otherSystemStatusResponse.featureStatus);
       }
    }
 

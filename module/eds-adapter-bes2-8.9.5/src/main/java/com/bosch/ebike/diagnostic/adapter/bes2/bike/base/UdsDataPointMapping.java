@@ -62,8 +62,8 @@ public final class UdsDataPointMapping<T> {
       this.supportedComponentTypes = (Set)supportedComponentTypes;
    }
 
-   public UdsDataPointMapping(MutableStateFlow var1, Bes2UdsDataPoint.IReadable var2, Set var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, (var4 & 4) != 0 ? SetsKt.emptySet() : var3);
+   public UdsDataPointMapping(MutableStateFlow serviceDp, Bes2UdsDataPoint.IReadable udsDefinition, Set supportedComponentTypes, int mask, DefaultConstructorMarker marker) {
+      this(serviceDp, udsDefinition, (mask & 4) != 0 ? SetsKt.emptySet() : supportedComponentTypes);
    }
 
    @NotNull

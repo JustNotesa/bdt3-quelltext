@@ -57,12 +57,12 @@ public final class StatisticComponentCodeResult {
       return new StatisticComponentCodeResult(code);
    }
 
-   public static StatisticComponentCodeResult copy$default(StatisticComponentCodeResult var0, byte[] var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.code;
+   public static StatisticComponentCodeResult copy$default(StatisticComponentCodeResult this$0, byte[] code, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         code = this$0.code;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(code);
    }
 
    @NotNull
@@ -81,7 +81,7 @@ public final class StatisticComponentCodeResult {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof StatisticComponentCodeResult var2) ? false : Intrinsics.areEqual(this.code, var2.code);
+         return !(other instanceof StatisticComponentCodeResult otherStatisticComponentCodeResult) ? false : Intrinsics.areEqual(this.code, otherStatisticComponentCodeResult.code);
       }
    }
 }

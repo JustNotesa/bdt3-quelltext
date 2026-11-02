@@ -181,8 +181,8 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -191,44 +191,44 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @NotNull
    public final Either<ErrorResult, Optional<BduApplication>> getBduApplicationById(@Nullable String applicationConfigId) {
       if (applicationConfigId != null) {
-         BduApplications var10000 = this.bikeInformation.getApplications();
-         if (var10000 == null) {
-            Either var10 = Either.left(new ErrorMessage("Required BduApplications missing"));
-            Intrinsics.checkNotNullExpressionValue(var10, "left(\n        ErrorResul\u2026duApplications missing\"))");
-            return var10;
+         BduApplications bduApplications = this.bikeInformation.getApplications();
+         if (bduApplications == null) {
+            Either missingApplicationsError = Either.left(new ErrorMessage("Required BduApplications missing"));
+            Intrinsics.checkNotNullExpressionValue(missingApplicationsError, "left(\n        ErrorResul\u2026duApplications missing\"))");
+            return missingApplicationsError;
          }
 
-         BduApplications applications = var10000;
+         BduApplications applications = bduApplications;
          if (Intrinsics.areEqual(applications.getProduct().getConfigId(), applicationConfigId)) {
-            Either var9 = Either.right(Optional.of(applications.getProduct()));
-            Intrinsics.checkNotNullExpressionValue(var9, "right(Optional.of(applications.product))");
-            return var9;
+            Either productResult = Either.right(Optional.of(applications.getProduct()));
+            Intrinsics.checkNotNullExpressionValue(productResult, "right(Optional.of(applications.product))");
+            return productResult;
          }
 
          if (Intrinsics.areEqual(applications.getGearshift().getConfigId(), applicationConfigId)) {
-            Either var8 = Either.right(Optional.of(applications.getGearshift()));
-            Intrinsics.checkNotNullExpressionValue(var8, "right(Optional.of(applications.gearshift))");
-            return var8;
+            Either gearshiftResult = Either.right(Optional.of(applications.getGearshift()));
+            Intrinsics.checkNotNullExpressionValue(gearshiftResult, "right(Optional.of(applications.gearshift))");
+            return gearshiftResult;
          }
 
          if (Intrinsics.areEqual(applications.getSpeedRegion().getConfigId(), applicationConfigId)) {
-            Either var7 = Either.right(Optional.of(applications.getSpeedRegion()));
-            Intrinsics.checkNotNullExpressionValue(var7, "right(Optional.of(applications.speedRegion))");
-            return var7;
+            Either speedRegionResult = Either.right(Optional.of(applications.getSpeedRegion()));
+            Intrinsics.checkNotNullExpressionValue(speedRegionResult, "right(Optional.of(applications.speedRegion))");
+            return speedRegionResult;
          }
 
          for (BduApplication assistMode : applications.getAssistModes()) {
             if (Intrinsics.areEqual(assistMode.getConfigId(), applicationConfigId)) {
-               Either var5 = Either.right(Optional.of(assistMode));
-               Intrinsics.checkNotNullExpressionValue(var5, "right(Optional.of(assistMode))");
-               return var5;
+               Either assistModeResult = Either.right(Optional.of(assistMode));
+               Intrinsics.checkNotNullExpressionValue(assistModeResult, "right(Optional.of(assistMode))");
+               return assistModeResult;
             }
          }
       }
 
-      Either var6 = Either.right(Optional.empty());
-      Intrinsics.checkNotNullExpressionValue(var6, "right(Optional.empty())");
-      return var6;
+      Either emptyResult = Either.right(Optional.empty());
+      Intrinsics.checkNotNullExpressionValue(emptyResult, "right(Optional.empty())");
+      return emptyResult;
    }
 
    @NotNull
@@ -240,9 +240,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          if (Type.APPLICATION == versionInfo.getType()) {
             Either bduApplicationResult = this.getBduApplicationById(versionInfo.getId());
             if (bduApplicationResult.isLeft()) {
-               Either var10000 = Either.left(bduApplicationResult.getLeft());
-               Intrinsics.checkNotNullExpressionValue(var10000, "left(bduApplicationResult.left)");
-               return var10000;
+               Either leftValue = Either.left(bduApplicationResult.getLeft());
+               Intrinsics.checkNotNullExpressionValue(leftValue, "left(bduApplicationResult.left)");
+               return leftValue;
             }
 
             if (((Optional)bduApplicationResult.getRight()).isEmpty()) {
@@ -254,9 +254,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          filteredVersionInfos.add(versionInfo);
       }
 
-      Either var5 = Either.right(new IbdUpdateReleaseSetInfoBes3(this.getReleaseSet(), filteredVersionInfos, this.bikeInformation, this.productNames));
-      Intrinsics.checkNotNullExpressionValue(var5, "right(IbdUpdateReleaseSe\u2026formation, productNames))");
-      return var5;
+      Either rightValue = Either.right(new IbdUpdateReleaseSetInfoBes3(this.getReleaseSet(), filteredVersionInfos, this.bikeInformation, this.productNames));
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(IbdUpdateReleaseSe\u2026formation, productNames))");
+      return rightValue;
    }
 
    @NotNull
@@ -272,9 +272,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
             if (regex.matches(((IdentificationData)entry.getValue()).getProductCode())) {
                Either versionInfoResult = this.handleVersionInfo(versionInfo, filteredVersionInfos, entry, fwBlVersionInfos);
                if (versionInfoResult.isLeft()) {
-                  Either var10000 = Either.left(versionInfoResult.getLeft());
-                  Intrinsics.checkNotNullExpressionValue(var10000, "left(versionInfoResult.left)");
-                  return var10000;
+                  Either leftValue = Either.left(versionInfoResult.getLeft());
+                  Intrinsics.checkNotNullExpressionValue(leftValue, "left(versionInfoResult.left)");
+                  return leftValue;
                }
             }
          }
@@ -282,9 +282,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          filteredVersionInfos.addAll(fwBlVersionInfos);
       }
 
-      Either var9 = Either.right(new IbdUpdateReleaseSetInfoBes3(this.getReleaseSet(), filteredVersionInfos, this.bikeInformation, this.productNames));
-      Intrinsics.checkNotNullExpressionValue(var9, "right(IbdUpdateReleaseSe\u2026formation, productNames))");
-      return var9;
+      Either rightValue = Either.right(new IbdUpdateReleaseSetInfoBes3(this.getReleaseSet(), filteredVersionInfos, this.bikeInformation, this.productNames));
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(IbdUpdateReleaseSe\u2026formation, productNames))");
+      return rightValue;
    }
 
    private final Either<ErrorResult, Unit> handleVersionInfo(
@@ -296,94 +296,94 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
       if (Type.APPLICATION == versionInfo.getType()) {
          Either bduAppPresentAndTargetVersionBigger = this.targetVersionGreaterAndBduApplicationPresent(versionInfo);
          if (bduAppPresentAndTargetVersionBigger.isLeft()) {
-            Either var7 = Either.left(bduAppPresentAndTargetVersionBigger.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var7, "left(bduAppPresentAndTargetVersionBigger.left)");
-            return var7;
+            Either leftValue = Either.left(bduAppPresentAndTargetVersionBigger.getLeft());
+            Intrinsics.checkNotNullExpressionValue(leftValue, "left(bduAppPresentAndTargetVersionBigger.left)");
+            return leftValue;
          }
 
-         Object var10000 = bduAppPresentAndTargetVersionBigger.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "bduAppPresentAndTargetVersionBigger.right");
-         if ((Boolean)var10000) {
+         Object targetVersionGreater = bduAppPresentAndTargetVersionBigger.getRight();
+         Intrinsics.checkNotNullExpressionValue(targetVersionGreater, "bduAppPresentAndTargetVersionBigger.right");
+         if ((Boolean)targetVersionGreater) {
             filteredVersionInfos.add(versionInfo);
          }
       } else {
-         Object var8 = ((IdentificationData)entry.getValue()).getHardwareSoftwareVersion().getMajor();
-         Semver var10001 = versionInfo.getHardwareSoftwareVersion();
-         if (Intrinsics.areEqual(var8, var10001 != null ? var10001.getMajor() : null)) {
+         Object value = ((IdentificationData)entry.getValue()).getHardwareSoftwareVersion().getMajor();
+         Semver targetHardwareSoftwareVersion = versionInfo.getHardwareSoftwareVersion();
+         if (Intrinsics.areEqual(value, targetHardwareSoftwareVersion != null ? targetHardwareSoftwareVersion.getMajor() : null)) {
             Either isInFblOrTargetVersionBigger = this.targetVersionGreaterOrComponentInBootloader((IdentificationData)entry.getValue(), versionInfo);
             if (isInFblOrTargetVersionBigger.isLeft()) {
-               Either var11 = Either.left(isInFblOrTargetVersionBigger.getLeft());
-               Intrinsics.checkNotNullExpressionValue(var11, "left(isInFblOrTargetVersionBigger.left)");
-               return var11;
+               Either leftValue = Either.left(isInFblOrTargetVersionBigger.getLeft());
+               Intrinsics.checkNotNullExpressionValue(leftValue, "left(isInFblOrTargetVersionBigger.left)");
+               return leftValue;
             }
 
-            var8 = (Boolean)isInFblOrTargetVersionBigger.getRight();
-            Intrinsics.checkNotNullExpressionValue(var8, "isInFblOrTargetVersionBigger.right");
-            if ((Boolean)var8) {
+            value = (Boolean)isInFblOrTargetVersionBigger.getRight();
+            Intrinsics.checkNotNullExpressionValue(value, "isInFblOrTargetVersionBigger.right");
+            if ((Boolean)value) {
                fwBlVersionInfos.add(versionInfo);
             }
          }
       }
 
-      Either var10 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
-      return var10;
+      Either rightValue = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(Unit)");
+      return rightValue;
    }
 
    private final Either<ErrorResult, Boolean> targetVersionGreaterAndBduApplicationPresent(IbdVersionInfoBes3 versionInfo) {
       if (this.bikeInformation.getApplications() == null) {
-         Either var7 = Either.left(new ErrorMessage("Required BduApplications missing"));
-         Intrinsics.checkNotNullExpressionValue(var7, "left(ErrorResult.ErrorMe\u2026duApplications missing\"))");
-         return var7;
+         Either missingApplicationsError = Either.left(new ErrorMessage("Required BduApplications missing"));
+         Intrinsics.checkNotNullExpressionValue(missingApplicationsError, "left(ErrorResult.ErrorMe\u2026duApplications missing\"))");
+         return missingApplicationsError;
       }
 
       Either bduApplicationResult = this.getBduApplicationById(versionInfo.getId());
       if (bduApplicationResult.isLeft()) {
-         Either var6 = Either.left(bduApplicationResult.getLeft());
-         Intrinsics.checkNotNullExpressionValue(var6, "left(bduApplicationResult.left)");
-         return var6;
+         Either leftValue = Either.left(bduApplicationResult.getLeft());
+         Intrinsics.checkNotNullExpressionValue(leftValue, "left(bduApplicationResult.left)");
+         return leftValue;
       }
 
-      int var5;
+      int versionComparison;
       label17: {
          Optional optionalBduApplication = (Optional)bduApplicationResult.getRight();
          if (!optionalBduApplication.isEmpty()) {
-            var5 = ((BduApplication)optionalBduApplication.get()).getConfigVersion();
-            Integer var10001 = versionInfo.getVersion().getMinor();
-            Intrinsics.checkNotNullExpressionValue(var10001, "versionInfo.version.minor");
-            if (var5 >= var10001.intValue()) {
-               var5 = 0;
+            versionComparison = ((BduApplication)optionalBduApplication.get()).getConfigVersion();
+            Integer targetMinorVersion = versionInfo.getVersion().getMinor();
+            Intrinsics.checkNotNullExpressionValue(targetMinorVersion, "versionInfo.version.minor");
+            if (versionComparison >= targetMinorVersion.intValue()) {
+               versionComparison = 0;
                break label17;
             }
          }
 
-         var5 = 1;
+         versionComparison = 1;
       }
 
-      Either var4 = Either.right(Boolean.valueOf(var5 != 0));
-      Intrinsics.checkNotNullExpressionValue(var4, "right(\n      optionalBdu\u2026ersionInfo.version.minor)");
-      return var4;
+      Either rightValue = Either.right(Boolean.valueOf(versionComparison != 0));
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(\n      optionalBdu\u2026ersionInfo.version.minor)");
+      return rightValue;
    }
 
    private final Either<ErrorResult, Boolean> targetVersionGreaterOrComponentInBootloader(IdentificationData identificationData, IbdVersionInfoBes3 versionInfo) {
-      Semver var10000;
+      Semver installedVersion;
       if (Type.FIRMWARE == versionInfo.getType()) {
-         var10000 = identificationData.getSoftwareVersion();
+         installedVersion = identificationData.getSoftwareVersion();
       } else {
          if (Type.BOOTLOADER != versionInfo.getType()) {
-            Either var6 = Either.left(new ErrorMessage("Unexpected IbdVersionInfo type"));
-            Intrinsics.checkNotNullExpressionValue(var6, "left(ErrorResult.ErrorMe\u2026ed IbdVersionInfo type\"))");
-            return var6;
+            Either unexpectedTypeError = Either.left(new ErrorMessage("Unexpected IbdVersionInfo type"));
+            Intrinsics.checkNotNullExpressionValue(unexpectedTypeError, "left(ErrorResult.ErrorMe\u2026ed IbdVersionInfo type\"))");
+            return unexpectedTypeError;
          }
 
-         var10000 = identificationData.getBootloaderVersion();
+         installedVersion = identificationData.getBootloaderVersion();
       }
 
-      Semver currentVersion = var10000;
+      Semver currentVersion = installedVersion;
       Semver targetVersion = versionInfo.getVersion().withClearedSuffixAndBuild();
-      Either var5 = Either.right(targetVersion.isGreaterThan(currentVersion.withClearedSuffixAndBuild()) || identificationData.getInBootloader());
-      Intrinsics.checkNotNullExpressionValue(var5, "right(\n      targetVersi\u2026icationData.inBootloader)");
-      return var5;
+      Either rightValue = Either.right(targetVersion.isGreaterThan(currentVersion.withClearedSuffixAndBuild()) || identificationData.getInBootloader());
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(\n      targetVersi\u2026icationData.inBootloader)");
+      return rightValue;
    }
 
    @ExperimentalUnsignedTypes
@@ -402,9 +402,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
          }
       }
 
-      Either var10000 = Either.right(componentVersionInfos);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(componentVersionInfos)");
-      return var10000;
+      Either rightValue = Either.right(componentVersionInfos);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(componentVersionInfos)");
+      return rightValue;
    }
 
    private final Set<IbdVersionInfoBes3> getVersionInfosForComponent(IdentificationData componentIdentificationData, boolean withSamegradeOrInBootloader) {
@@ -427,22 +427,22 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
             return true;
          }
 
-         Object var10000 = this.targetVersionGreaterAndBduApplicationPresent(versionInfo).getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "targetVersionGreaterAndB\u2026resent(versionInfo).right");
-         if ((Boolean)var10000) {
+         Object targetVersionGreater = this.targetVersionGreaterAndBduApplicationPresent(versionInfo).getRight();
+         Intrinsics.checkNotNullExpressionValue(targetVersionGreater, "targetVersionGreaterAndB\u2026resent(versionInfo).right");
+         if ((Boolean)targetVersionGreater) {
             return true;
          }
       } else {
-         Integer var4 = componentIdentificationData.getHardwareSoftwareVersion().getMajor();
-         Semver var10001 = versionInfo.getHardwareSoftwareVersion();
-         if (Intrinsics.areEqual(var4, var10001 != null ? var10001.getMajor() : null)) {
+         Integer installedMajorVersion = componentIdentificationData.getHardwareSoftwareVersion().getMajor();
+         Semver targetHardwareSoftwareVersion = versionInfo.getHardwareSoftwareVersion();
+         if (Intrinsics.areEqual(installedMajorVersion, targetHardwareSoftwareVersion != null ? targetHardwareSoftwareVersion.getMajor() : null)) {
             if (withSamegradeOrInBootloader) {
                return true;
             }
 
-            Object var10002 = this.targetVersionGreaterOrComponentInBootloader(componentIdentificationData, versionInfo).getRight();
-            Intrinsics.checkNotNullExpressionValue(var10002, "targetVersionGreaterOrCo\u2026nData, versionInfo).right");
-            if ((Boolean)var10002) {
+            Object targetVersionGreaterOrInBootloader = this.targetVersionGreaterOrComponentInBootloader(componentIdentificationData, versionInfo).getRight();
+            Intrinsics.checkNotNullExpressionValue(targetVersionGreaterOrInBootloader, "targetVersionGreaterOrCo\u2026nData, versionInfo).right");
+            if ((Boolean)targetVersionGreaterOrInBootloader) {
                return true;
             }
          }
@@ -455,9 +455,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    @Override
    public Set<String> getPkiStrings() {
       KProperty1 tmp0 = (KProperty1)IbdUpdateReleaseSetInfoBes3.getPkiStrings$1.INSTANCE;
-      Object var10000 = this.getArtifacts().stream().map(($a0) -> getPkiStrings$lambda$1(tmp0, (IbdVersionInfoBes3)$a0)).collect(Collectors.toSet());
-      Intrinsics.checkNotNullExpressionValue(var10000, "artifacts.stream().map(I\u2026llect(Collectors.toSet())");
-      return (Set<String>)var10000;
+      Object pkiStrings = this.getArtifacts().stream().map(($a0) -> getPkiStrings$lambda$1(tmp0, (IbdVersionInfoBes3)$a0)).collect(Collectors.toSet());
+      Intrinsics.checkNotNullExpressionValue(pkiStrings, "artifacts.stream().map(I\u2026llect(Collectors.toSet())");
+      return (Set<String>)pkiStrings;
    }
 
    private static final String getPkiStrings$lambda$1(KProperty1 $tmp0, IbdVersionInfoBes3 p0) {
@@ -466,9 +466,9 @@ public final class IbdUpdateReleaseSetInfoBes3 implements IbdUpdateReleaseSetInf
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(IbdUpdateReleaseSetInfoBes3.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(IbdUpdateReleaseSetInfoBes3::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(IbdUpdateReleaseSetInfoBes3.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(IbdUpdateReleaseSetInfoBes3::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

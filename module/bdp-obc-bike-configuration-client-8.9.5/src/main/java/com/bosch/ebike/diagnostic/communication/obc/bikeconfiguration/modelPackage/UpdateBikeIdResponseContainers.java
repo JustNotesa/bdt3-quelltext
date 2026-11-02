@@ -42,8 +42,8 @@ public final class UpdateBikeIdResponseContainers {
       this.configurationContainers = configurationContainers;
    }
 
-   public UpdateBikeIdResponseContainers(UpdateBikeIdResponseContainersConfigurationContainers var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public UpdateBikeIdResponseContainers(UpdateBikeIdResponseContainersConfigurationContainers configurationContainers, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : configurationContainers));
    }
 
    @Nullable
@@ -64,13 +64,13 @@ public final class UpdateBikeIdResponseContainers {
    }
 
    public static UpdateBikeIdResponseContainers copy$default(
-      UpdateBikeIdResponseContainers var0, UpdateBikeIdResponseContainersConfigurationContainers var1, int var2, Object var3
+      UpdateBikeIdResponseContainers containers, UpdateBikeIdResponseContainersConfigurationContainers configurationContainers, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.configurationContainers;
+      if ((mask & 1) != 0) {
+         configurationContainers = containers.configurationContainers;
       }
 
-      return var0.copy(var1);
+      return containers.copy(configurationContainers);
    }
 
    @NotNull
@@ -89,9 +89,9 @@ public final class UpdateBikeIdResponseContainers {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof UpdateBikeIdResponseContainers var2)
+         return !(other instanceof UpdateBikeIdResponseContainers otherContainers)
             ? false
-            : Intrinsics.areEqual(this.configurationContainers, var2.configurationContainers);
+            : Intrinsics.areEqual(this.configurationContainers, otherContainers.configurationContainers);
       }
    }
 

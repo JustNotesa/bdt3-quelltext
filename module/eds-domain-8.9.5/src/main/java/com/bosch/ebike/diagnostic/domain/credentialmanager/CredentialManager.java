@@ -25,10 +25,10 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public interface CredentialManager {
-   boolean writeCredentials(@NotNull Credentials var1);
+   boolean writeCredentials(@NotNull Credentials credentials);
 
    @Nullable
-   Credentials getCredentialsByName(@NotNull String var1);
+   Credentials getCredentialsByName(@NotNull String credentialsName);
 
-   boolean deleteCredentialsByName(@NotNull String var1);
+   boolean deleteCredentialsByName(@NotNull String name);
 }

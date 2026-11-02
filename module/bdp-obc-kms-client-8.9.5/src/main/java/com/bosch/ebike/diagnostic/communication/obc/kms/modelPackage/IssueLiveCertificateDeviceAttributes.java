@@ -76,16 +76,16 @@ public final class IssueLiveCertificateDeviceAttributes {
       return new IssueLiveCertificateDeviceAttributes(partNumber, productCode);
    }
 
-   public static IssueLiveCertificateDeviceAttributes copy$default(IssueLiveCertificateDeviceAttributes var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.partNumber;
+   public static IssueLiveCertificateDeviceAttributes copy$default(IssueLiveCertificateDeviceAttributes self, String partNumber, String productCode, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         partNumber = self.partNumber;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.productCode;
+      if ((mask & 2) != 0) {
+         productCode = self.productCode;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(partNumber, productCode);
    }
 
    @NotNull
@@ -104,10 +104,10 @@ public final class IssueLiveCertificateDeviceAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IssueLiveCertificateDeviceAttributes var2)) {
+      } else if (!(other instanceof IssueLiveCertificateDeviceAttributes otherIssueLiveCertificateDeviceAttributes)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.partNumber, var2.partNumber) ? false : Intrinsics.areEqual(this.productCode, var2.productCode);
+         return !Intrinsics.areEqual(this.partNumber, otherIssueLiveCertificateDeviceAttributes.partNumber) ? false : Intrinsics.areEqual(this.productCode, otherIssueLiveCertificateDeviceAttributes.productCode);
       }
    }
 }

@@ -589,162 +589,162 @@ public final class Asset {
    }
 
    public Asset(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      Asset.ProductFamily var8,
-      String var9,
-      Boolean var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      Boolean var16,
-      String var17,
-      String var18,
-      LocalDate var19,
-      LocalDate var20,
-      Asset.StatusReason var21,
-      String var22,
-      String var23,
-      LocalDate var24,
-      LocalDate var25,
-      Asset.Status var26,
-      Asset.DigitalAssetStatus var27,
-      String var28,
-      Double var29,
-      String var30,
-      String var31,
-      String var32,
-      String var33,
-      String var34,
-      Boolean var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      Asset.BicycleBrand var42,
-      String var43,
-      String var44,
-      String var45,
-      String var46,
-      Asset.EbikeClass var47,
-      String var48,
-      String var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      String var54,
-      String var55,
-      String var56,
-      String var57,
-      String var58,
-      String var59,
-      String var60,
-      String var61,
-      LocalDate var62,
-      Asset.WarrantyStatus var63,
-      Asset.WarrantyTerms var64,
-      String var65,
-      Asset.ExtendedStatus var66,
-      String var67,
-      String var68,
-      Boolean var69,
-      Boolean var70,
-      LocalDate var71,
-      LocalDate var72,
-      String var73,
-      String var74,
-      String var75,
-      int var76,
-      int var77,
-      int var78,
-      DefaultConstructorMarker var79
+      String id,
+      String contactId,
+      String accountId,
+      String parentId,
+      String rootAssetId,
+      String product2Id,
+      String productCode,
+      Asset.ProductFamily productFamily,
+      String productDescription,
+      Boolean isCompetitorProduct,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      Boolean isDeleted,
+      String name,
+      String serialNumber,
+      LocalDate installDate,
+      LocalDate manufactureDate,
+      Asset.StatusReason statusReason,
+      String uuid,
+      String externalIdentifier,
+      LocalDate purchaseDate,
+      LocalDate usageEndDate,
+      Asset.Status status,
+      Asset.DigitalAssetStatus digitalAssetStatus,
+      String price,
+      Double quantity,
+      String description,
+      String ownerId,
+      String locationId,
+      String assetProvidedById,
+      String assetServicedById,
+      Boolean isInternal,
+      String assetLevel,
+      String stockKeepingUnit,
+      String consequenceOfFailure,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String accountName,
+      Asset.BicycleBrand bicycleBrand,
+      String bikeId,
+      String countryOfPurchase,
+      String customerWarrantyReason,
+      String customerWarrantyResult,
+      Asset.EbikeClass ebikeClass,
+      String email,
+      String hardwareVersion,
+      Boolean isDiscarded,
+      Boolean isManufactureDateDetermined,
+      String name2,
+      String productFamilyId,
+      String productFamilyName,
+      String productPartNumber,
+      String productWarrantyId,
+      String serialNumberNormalized,
+      String softwareVersion,
+      String systemId,
+      String uniqueComposedId,
+      String warrantyCountry,
+      LocalDate warrantyStartDate,
+      Asset.WarrantyStatus warrantyStatus,
+      Asset.WarrantyTerms warrantyTerms,
+      String certificateNumber,
+      Asset.ExtendedStatus extendedStatus,
+      String externalCaseNumber,
+      String failureDescriptionHotline,
+      Boolean isCrossChecked,
+      Boolean isSerialNumberValid,
+      LocalDate oeExtendedWarrantyEndDate,
+      LocalDate oeExtendedWarrantyStartDate,
+      String productSerialNumberComputationMethod,
+      String productionLine,
+      String failureDescriptionAppraisal,
+      int mask1,
+      int mask2,
+      int mask3,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var76 & 1) != 0 ? null : var1),
-         (String)((var76 & 2) != 0 ? null : var2),
-         (String)((var76 & 4) != 0 ? null : var3),
-         (String)((var76 & 8) != 0 ? null : var4),
-         (String)((var76 & 16) != 0 ? null : var5),
-         (String)((var76 & 32) != 0 ? null : var6),
-         (String)((var76 & 64) != 0 ? null : var7),
-         (Asset.ProductFamily)((var76 & 128) != 0 ? null : var8),
-         (String)((var76 & 256) != 0 ? null : var9),
-         (Boolean)((var76 & 512) != 0 ? null : var10),
-         (String)((var76 & 1024) != 0 ? null : var11),
-         (String)((var76 & 2048) != 0 ? null : var12),
-         (String)((var76 & 4096) != 0 ? null : var13),
-         (String)((var76 & 8192) != 0 ? null : var14),
-         (String)((var76 & 16384) != 0 ? null : var15),
-         (Boolean)((var76 & 32768) != 0 ? null : var16),
-         (String)((var76 & 65536) != 0 ? null : var17),
-         (String)((var76 & 131072) != 0 ? null : var18),
-         (LocalDate)((var76 & 262144) != 0 ? null : var19),
-         (LocalDate)((var76 & 524288) != 0 ? null : var20),
-         (Asset.StatusReason)((var76 & 1048576) != 0 ? null : var21),
-         (String)((var76 & 2097152) != 0 ? null : var22),
-         (String)((var76 & 4194304) != 0 ? null : var23),
-         (LocalDate)((var76 & 8388608) != 0 ? null : var24),
-         (LocalDate)((var76 & 16777216) != 0 ? null : var25),
-         (Asset.Status)((var76 & 33554432) != 0 ? null : var26),
-         (Asset.DigitalAssetStatus)((var76 & 67108864) != 0 ? null : var27),
-         (String)((var76 & 134217728) != 0 ? null : var28),
-         (Double)((var76 & 268435456) != 0 ? null : var29),
-         (String)((var76 & 536870912) != 0 ? null : var30),
-         (String)((var76 & 1073741824) != 0 ? null : var31),
-         (String)((var76 & -2147483648) != 0 ? null : var32),
-         (String)((var77 & 1) != 0 ? null : var33),
-         (String)((var77 & 2) != 0 ? null : var34),
-         (Boolean)((var77 & 4) != 0 ? null : var35),
-         (String)((var77 & 8) != 0 ? null : var36),
-         (String)((var77 & 16) != 0 ? null : var37),
-         (String)((var77 & 32) != 0 ? null : var38),
-         (String)((var77 & 64) != 0 ? null : var39),
-         (String)((var77 & 128) != 0 ? null : var40),
-         (String)((var77 & 256) != 0 ? null : var41),
-         (Asset.BicycleBrand)((var77 & 512) != 0 ? null : var42),
-         (String)((var77 & 1024) != 0 ? null : var43),
-         (String)((var77 & 2048) != 0 ? null : var44),
-         (String)((var77 & 4096) != 0 ? null : var45),
-         (String)((var77 & 8192) != 0 ? null : var46),
-         (Asset.EbikeClass)((var77 & 16384) != 0 ? null : var47),
-         (String)((var77 & 32768) != 0 ? null : var48),
-         (String)((var77 & 65536) != 0 ? null : var49),
-         (Boolean)((var77 & 131072) != 0 ? null : var50),
-         (Boolean)((var77 & 262144) != 0 ? null : var51),
-         (String)((var77 & 524288) != 0 ? null : var52),
-         (String)((var77 & 1048576) != 0 ? null : var53),
-         (String)((var77 & 2097152) != 0 ? null : var54),
-         (String)((var77 & 4194304) != 0 ? null : var55),
-         (String)((var77 & 8388608) != 0 ? null : var56),
-         (String)((var77 & 16777216) != 0 ? null : var57),
-         (String)((var77 & 33554432) != 0 ? null : var58),
-         (String)((var77 & 67108864) != 0 ? null : var59),
-         (String)((var77 & 134217728) != 0 ? null : var60),
-         (String)((var77 & 268435456) != 0 ? null : var61),
-         (LocalDate)((var77 & 536870912) != 0 ? null : var62),
-         (Asset.WarrantyStatus)((var77 & 1073741824) != 0 ? null : var63),
-         (Asset.WarrantyTerms)((var77 & -2147483648) != 0 ? null : var64),
-         (String)((var78 & 1) != 0 ? null : var65),
-         (Asset.ExtendedStatus)((var78 & 2) != 0 ? null : var66),
-         (String)((var78 & 4) != 0 ? null : var67),
-         (String)((var78 & 8) != 0 ? null : var68),
-         (Boolean)((var78 & 16) != 0 ? null : var69),
-         (Boolean)((var78 & 32) != 0 ? null : var70),
-         (LocalDate)((var78 & 64) != 0 ? null : var71),
-         (LocalDate)((var78 & 128) != 0 ? null : var72),
-         (String)((var78 & 256) != 0 ? null : var73),
-         (String)((var78 & 512) != 0 ? null : var74),
-         (String)((var78 & 1024) != 0 ? null : var75)
+         (String)((mask1 & 1) != 0 ? null : id),
+         (String)((mask1 & 2) != 0 ? null : contactId),
+         (String)((mask1 & 4) != 0 ? null : accountId),
+         (String)((mask1 & 8) != 0 ? null : parentId),
+         (String)((mask1 & 16) != 0 ? null : rootAssetId),
+         (String)((mask1 & 32) != 0 ? null : product2Id),
+         (String)((mask1 & 64) != 0 ? null : productCode),
+         (Asset.ProductFamily)((mask1 & 128) != 0 ? null : productFamily),
+         (String)((mask1 & 256) != 0 ? null : productDescription),
+         (Boolean)((mask1 & 512) != 0 ? null : isCompetitorProduct),
+         (String)((mask1 & 1024) != 0 ? null : createdDate),
+         (String)((mask1 & 2048) != 0 ? null : createdById),
+         (String)((mask1 & 4096) != 0 ? null : lastModifiedDate),
+         (String)((mask1 & 8192) != 0 ? null : lastModifiedById),
+         (String)((mask1 & 16384) != 0 ? null : systemModstamp),
+         (Boolean)((mask1 & 32768) != 0 ? null : isDeleted),
+         (String)((mask1 & 65536) != 0 ? null : name),
+         (String)((mask1 & 131072) != 0 ? null : serialNumber),
+         (LocalDate)((mask1 & 262144) != 0 ? null : installDate),
+         (LocalDate)((mask1 & 524288) != 0 ? null : manufactureDate),
+         (Asset.StatusReason)((mask1 & 1048576) != 0 ? null : statusReason),
+         (String)((mask1 & 2097152) != 0 ? null : uuid),
+         (String)((mask1 & 4194304) != 0 ? null : externalIdentifier),
+         (LocalDate)((mask1 & 8388608) != 0 ? null : purchaseDate),
+         (LocalDate)((mask1 & 16777216) != 0 ? null : usageEndDate),
+         (Asset.Status)((mask1 & 33554432) != 0 ? null : status),
+         (Asset.DigitalAssetStatus)((mask1 & 67108864) != 0 ? null : digitalAssetStatus),
+         (String)((mask1 & 134217728) != 0 ? null : price),
+         (Double)((mask1 & 268435456) != 0 ? null : quantity),
+         (String)((mask1 & 536870912) != 0 ? null : description),
+         (String)((mask1 & 1073741824) != 0 ? null : ownerId),
+         (String)((mask1 & -2147483648) != 0 ? null : locationId),
+         (String)((mask2 & 1) != 0 ? null : assetProvidedById),
+         (String)((mask2 & 2) != 0 ? null : assetServicedById),
+         (Boolean)((mask2 & 4) != 0 ? null : isInternal),
+         (String)((mask2 & 8) != 0 ? null : assetLevel),
+         (String)((mask2 & 16) != 0 ? null : stockKeepingUnit),
+         (String)((mask2 & 32) != 0 ? null : consequenceOfFailure),
+         (String)((mask2 & 64) != 0 ? null : lastViewedDate),
+         (String)((mask2 & 128) != 0 ? null : lastReferencedDate),
+         (String)((mask2 & 256) != 0 ? null : accountName),
+         (Asset.BicycleBrand)((mask2 & 512) != 0 ? null : bicycleBrand),
+         (String)((mask2 & 1024) != 0 ? null : bikeId),
+         (String)((mask2 & 2048) != 0 ? null : countryOfPurchase),
+         (String)((mask2 & 4096) != 0 ? null : customerWarrantyReason),
+         (String)((mask2 & 8192) != 0 ? null : customerWarrantyResult),
+         (Asset.EbikeClass)((mask2 & 16384) != 0 ? null : ebikeClass),
+         (String)((mask2 & 32768) != 0 ? null : email),
+         (String)((mask2 & 65536) != 0 ? null : hardwareVersion),
+         (Boolean)((mask2 & 131072) != 0 ? null : isDiscarded),
+         (Boolean)((mask2 & 262144) != 0 ? null : isManufactureDateDetermined),
+         (String)((mask2 & 524288) != 0 ? null : name2),
+         (String)((mask2 & 1048576) != 0 ? null : productFamilyId),
+         (String)((mask2 & 2097152) != 0 ? null : productFamilyName),
+         (String)((mask2 & 4194304) != 0 ? null : productPartNumber),
+         (String)((mask2 & 8388608) != 0 ? null : productWarrantyId),
+         (String)((mask2 & 16777216) != 0 ? null : serialNumberNormalized),
+         (String)((mask2 & 33554432) != 0 ? null : softwareVersion),
+         (String)((mask2 & 67108864) != 0 ? null : systemId),
+         (String)((mask2 & 134217728) != 0 ? null : uniqueComposedId),
+         (String)((mask2 & 268435456) != 0 ? null : warrantyCountry),
+         (LocalDate)((mask2 & 536870912) != 0 ? null : warrantyStartDate),
+         (Asset.WarrantyStatus)((mask2 & 1073741824) != 0 ? null : warrantyStatus),
+         (Asset.WarrantyTerms)((mask2 & -2147483648) != 0 ? null : warrantyTerms),
+         (String)((mask3 & 1) != 0 ? null : certificateNumber),
+         (Asset.ExtendedStatus)((mask3 & 2) != 0 ? null : extendedStatus),
+         (String)((mask3 & 4) != 0 ? null : externalCaseNumber),
+         (String)((mask3 & 8) != 0 ? null : failureDescriptionHotline),
+         (Boolean)((mask3 & 16) != 0 ? null : isCrossChecked),
+         (Boolean)((mask3 & 32) != 0 ? null : isSerialNumberValid),
+         (LocalDate)((mask3 & 64) != 0 ? null : oeExtendedWarrantyEndDate),
+         (LocalDate)((mask3 & 128) != 0 ? null : oeExtendedWarrantyStartDate),
+         (String)((mask3 & 256) != 0 ? null : productSerialNumberComputationMethod),
+         (String)((mask3 & 512) != 0 ? null : productionLine),
+         (String)((mask3 & 1024) != 0 ? null : failureDescriptionAppraisal)
       );
    }
 
@@ -1656,463 +1656,463 @@ public final class Asset {
    }
 
    public static Asset copy$default(
-      Asset var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      Asset.ProductFamily var8,
-      String var9,
-      Boolean var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      Boolean var16,
-      String var17,
-      String var18,
-      LocalDate var19,
-      LocalDate var20,
-      Asset.StatusReason var21,
-      String var22,
-      String var23,
-      LocalDate var24,
-      LocalDate var25,
-      Asset.Status var26,
-      Asset.DigitalAssetStatus var27,
-      String var28,
-      Double var29,
-      String var30,
-      String var31,
-      String var32,
-      String var33,
-      String var34,
-      Boolean var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      String var41,
-      Asset.BicycleBrand var42,
-      String var43,
-      String var44,
-      String var45,
-      String var46,
-      Asset.EbikeClass var47,
-      String var48,
-      String var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      String var54,
-      String var55,
-      String var56,
-      String var57,
-      String var58,
-      String var59,
-      String var60,
-      String var61,
-      LocalDate var62,
-      Asset.WarrantyStatus var63,
-      Asset.WarrantyTerms var64,
-      String var65,
-      Asset.ExtendedStatus var66,
-      String var67,
-      String var68,
-      Boolean var69,
-      Boolean var70,
-      LocalDate var71,
-      LocalDate var72,
-      String var73,
-      String var74,
-      String var75,
-      int var76,
-      int var77,
-      int var78,
-      Object var79
+      Asset source,
+      String id,
+      String contactId,
+      String accountId,
+      String parentId,
+      String rootAssetId,
+      String product2Id,
+      String productCode,
+      Asset.ProductFamily productFamily,
+      String productDescription,
+      Boolean isCompetitorProduct,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      Boolean isDeleted,
+      String name,
+      String serialNumber,
+      LocalDate installDate,
+      LocalDate manufactureDate,
+      Asset.StatusReason statusReason,
+      String uuid,
+      String externalIdentifier,
+      LocalDate purchaseDate,
+      LocalDate usageEndDate,
+      Asset.Status status,
+      Asset.DigitalAssetStatus digitalAssetStatus,
+      String price,
+      Double quantity,
+      String description,
+      String ownerId,
+      String locationId,
+      String assetProvidedById,
+      String assetServicedById,
+      Boolean isInternal,
+      String assetLevel,
+      String stockKeepingUnit,
+      String consequenceOfFailure,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String accountName,
+      Asset.BicycleBrand bicycleBrand,
+      String bikeId,
+      String countryOfPurchase,
+      String customerWarrantyReason,
+      String customerWarrantyResult,
+      Asset.EbikeClass ebikeClass,
+      String email,
+      String hardwareVersion,
+      Boolean isDiscarded,
+      Boolean isManufactureDateDetermined,
+      String name2,
+      String productFamilyId,
+      String productFamilyName,
+      String productPartNumber,
+      String productWarrantyId,
+      String serialNumberNormalized,
+      String softwareVersion,
+      String systemId,
+      String uniqueComposedId,
+      String warrantyCountry,
+      LocalDate warrantyStartDate,
+      Asset.WarrantyStatus warrantyStatus,
+      Asset.WarrantyTerms warrantyTerms,
+      String certificateNumber,
+      Asset.ExtendedStatus extendedStatus,
+      String externalCaseNumber,
+      String failureDescriptionHotline,
+      Boolean isCrossChecked,
+      Boolean isSerialNumberValid,
+      LocalDate oeExtendedWarrantyEndDate,
+      LocalDate oeExtendedWarrantyStartDate,
+      String productSerialNumberComputationMethod,
+      String productionLine,
+      String failureDescriptionAppraisal,
+      int mask1,
+      int mask2,
+      int mask3,
+      Object marker
    ) {
-      if ((var76 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask1 & 1) != 0) {
+         id = source.id;
       }
 
-      if ((var76 & 2) != 0) {
-         var2 = var0.contactId;
+      if ((mask1 & 2) != 0) {
+         contactId = source.contactId;
       }
 
-      if ((var76 & 4) != 0) {
-         var3 = var0.accountId;
+      if ((mask1 & 4) != 0) {
+         accountId = source.accountId;
       }
 
-      if ((var76 & 8) != 0) {
-         var4 = var0.parentId;
+      if ((mask1 & 8) != 0) {
+         parentId = source.parentId;
       }
 
-      if ((var76 & 16) != 0) {
-         var5 = var0.rootAssetId;
+      if ((mask1 & 16) != 0) {
+         rootAssetId = source.rootAssetId;
       }
 
-      if ((var76 & 32) != 0) {
-         var6 = var0.product2Id;
+      if ((mask1 & 32) != 0) {
+         product2Id = source.product2Id;
       }
 
-      if ((var76 & 64) != 0) {
-         var7 = var0.productCode;
+      if ((mask1 & 64) != 0) {
+         productCode = source.productCode;
       }
 
-      if ((var76 & 128) != 0) {
-         var8 = var0.productFamily;
+      if ((mask1 & 128) != 0) {
+         productFamily = source.productFamily;
       }
 
-      if ((var76 & 256) != 0) {
-         var9 = var0.productDescription;
+      if ((mask1 & 256) != 0) {
+         productDescription = source.productDescription;
       }
 
-      if ((var76 & 512) != 0) {
-         var10 = var0.isCompetitorProduct;
+      if ((mask1 & 512) != 0) {
+         isCompetitorProduct = source.isCompetitorProduct;
       }
 
-      if ((var76 & 1024) != 0) {
-         var11 = var0.createdDate;
+      if ((mask1 & 1024) != 0) {
+         createdDate = source.createdDate;
       }
 
-      if ((var76 & 2048) != 0) {
-         var12 = var0.createdById;
+      if ((mask1 & 2048) != 0) {
+         createdById = source.createdById;
       }
 
-      if ((var76 & 4096) != 0) {
-         var13 = var0.lastModifiedDate;
+      if ((mask1 & 4096) != 0) {
+         lastModifiedDate = source.lastModifiedDate;
       }
 
-      if ((var76 & 8192) != 0) {
-         var14 = var0.lastModifiedById;
+      if ((mask1 & 8192) != 0) {
+         lastModifiedById = source.lastModifiedById;
       }
 
-      if ((var76 & 16384) != 0) {
-         var15 = var0.systemModstamp;
+      if ((mask1 & 16384) != 0) {
+         systemModstamp = source.systemModstamp;
       }
 
-      if ((var76 & 32768) != 0) {
-         var16 = var0.isDeleted;
+      if ((mask1 & 32768) != 0) {
+         isDeleted = source.isDeleted;
       }
 
-      if ((var76 & 65536) != 0) {
-         var17 = var0.name;
+      if ((mask1 & 65536) != 0) {
+         name = source.name;
       }
 
-      if ((var76 & 131072) != 0) {
-         var18 = var0.serialNumber;
+      if ((mask1 & 131072) != 0) {
+         serialNumber = source.serialNumber;
       }
 
-      if ((var76 & 262144) != 0) {
-         var19 = var0.installDate;
+      if ((mask1 & 262144) != 0) {
+         installDate = source.installDate;
       }
 
-      if ((var76 & 524288) != 0) {
-         var20 = var0.manufactureDate;
+      if ((mask1 & 524288) != 0) {
+         manufactureDate = source.manufactureDate;
       }
 
-      if ((var76 & 1048576) != 0) {
-         var21 = var0.statusReason;
+      if ((mask1 & 1048576) != 0) {
+         statusReason = source.statusReason;
       }
 
-      if ((var76 & 2097152) != 0) {
-         var22 = var0.uuid;
+      if ((mask1 & 2097152) != 0) {
+         uuid = source.uuid;
       }
 
-      if ((var76 & 4194304) != 0) {
-         var23 = var0.externalIdentifier;
+      if ((mask1 & 4194304) != 0) {
+         externalIdentifier = source.externalIdentifier;
       }
 
-      if ((var76 & 8388608) != 0) {
-         var24 = var0.purchaseDate;
+      if ((mask1 & 8388608) != 0) {
+         purchaseDate = source.purchaseDate;
       }
 
-      if ((var76 & 16777216) != 0) {
-         var25 = var0.usageEndDate;
+      if ((mask1 & 16777216) != 0) {
+         usageEndDate = source.usageEndDate;
       }
 
-      if ((var76 & 33554432) != 0) {
-         var26 = var0.status;
+      if ((mask1 & 33554432) != 0) {
+         status = source.status;
       }
 
-      if ((var76 & 67108864) != 0) {
-         var27 = var0.digitalAssetStatus;
+      if ((mask1 & 67108864) != 0) {
+         digitalAssetStatus = source.digitalAssetStatus;
       }
 
-      if ((var76 & 134217728) != 0) {
-         var28 = var0.price;
+      if ((mask1 & 134217728) != 0) {
+         price = source.price;
       }
 
-      if ((var76 & 268435456) != 0) {
-         var29 = var0.quantity;
+      if ((mask1 & 268435456) != 0) {
+         quantity = source.quantity;
       }
 
-      if ((var76 & 536870912) != 0) {
-         var30 = var0.description;
+      if ((mask1 & 536870912) != 0) {
+         description = source.description;
       }
 
-      if ((var76 & 1073741824) != 0) {
-         var31 = var0.ownerId;
+      if ((mask1 & 1073741824) != 0) {
+         ownerId = source.ownerId;
       }
 
-      if ((var76 & -2147483648) != 0) {
-         var32 = var0.locationId;
+      if ((mask1 & -2147483648) != 0) {
+         locationId = source.locationId;
       }
 
-      if ((var77 & 1) != 0) {
-         var33 = var0.assetProvidedById;
+      if ((mask2 & 1) != 0) {
+         assetProvidedById = source.assetProvidedById;
       }
 
-      if ((var77 & 2) != 0) {
-         var34 = var0.assetServicedById;
+      if ((mask2 & 2) != 0) {
+         assetServicedById = source.assetServicedById;
       }
 
-      if ((var77 & 4) != 0) {
-         var35 = var0.isInternal;
+      if ((mask2 & 4) != 0) {
+         isInternal = source.isInternal;
       }
 
-      if ((var77 & 8) != 0) {
-         var36 = var0.assetLevel;
+      if ((mask2 & 8) != 0) {
+         assetLevel = source.assetLevel;
       }
 
-      if ((var77 & 16) != 0) {
-         var37 = var0.stockKeepingUnit;
+      if ((mask2 & 16) != 0) {
+         stockKeepingUnit = source.stockKeepingUnit;
       }
 
-      if ((var77 & 32) != 0) {
-         var38 = var0.consequenceOfFailure;
+      if ((mask2 & 32) != 0) {
+         consequenceOfFailure = source.consequenceOfFailure;
       }
 
-      if ((var77 & 64) != 0) {
-         var39 = var0.lastViewedDate;
+      if ((mask2 & 64) != 0) {
+         lastViewedDate = source.lastViewedDate;
       }
 
-      if ((var77 & 128) != 0) {
-         var40 = var0.lastReferencedDate;
+      if ((mask2 & 128) != 0) {
+         lastReferencedDate = source.lastReferencedDate;
       }
 
-      if ((var77 & 256) != 0) {
-         var41 = var0.accountName;
+      if ((mask2 & 256) != 0) {
+         accountName = source.accountName;
       }
 
-      if ((var77 & 512) != 0) {
-         var42 = var0.bicycleBrand;
+      if ((mask2 & 512) != 0) {
+         bicycleBrand = source.bicycleBrand;
       }
 
-      if ((var77 & 1024) != 0) {
-         var43 = var0.bikeId;
+      if ((mask2 & 1024) != 0) {
+         bikeId = source.bikeId;
       }
 
-      if ((var77 & 2048) != 0) {
-         var44 = var0.countryOfPurchase;
+      if ((mask2 & 2048) != 0) {
+         countryOfPurchase = source.countryOfPurchase;
       }
 
-      if ((var77 & 4096) != 0) {
-         var45 = var0.customerWarrantyReason;
+      if ((mask2 & 4096) != 0) {
+         customerWarrantyReason = source.customerWarrantyReason;
       }
 
-      if ((var77 & 8192) != 0) {
-         var46 = var0.customerWarrantyResult;
+      if ((mask2 & 8192) != 0) {
+         customerWarrantyResult = source.customerWarrantyResult;
       }
 
-      if ((var77 & 16384) != 0) {
-         var47 = var0.ebikeClass;
+      if ((mask2 & 16384) != 0) {
+         ebikeClass = source.ebikeClass;
       }
 
-      if ((var77 & 32768) != 0) {
-         var48 = var0.email;
+      if ((mask2 & 32768) != 0) {
+         email = source.email;
       }
 
-      if ((var77 & 65536) != 0) {
-         var49 = var0.hardwareVersion;
+      if ((mask2 & 65536) != 0) {
+         hardwareVersion = source.hardwareVersion;
       }
 
-      if ((var77 & 131072) != 0) {
-         var50 = var0.isDiscarded;
+      if ((mask2 & 131072) != 0) {
+         isDiscarded = source.isDiscarded;
       }
 
-      if ((var77 & 262144) != 0) {
-         var51 = var0.isManufactureDateDetermined;
+      if ((mask2 & 262144) != 0) {
+         isManufactureDateDetermined = source.isManufactureDateDetermined;
       }
 
-      if ((var77 & 524288) != 0) {
-         var52 = var0.name2;
+      if ((mask2 & 524288) != 0) {
+         name2 = source.name2;
       }
 
-      if ((var77 & 1048576) != 0) {
-         var53 = var0.productFamilyId;
+      if ((mask2 & 1048576) != 0) {
+         productFamilyId = source.productFamilyId;
       }
 
-      if ((var77 & 2097152) != 0) {
-         var54 = var0.productFamilyName;
+      if ((mask2 & 2097152) != 0) {
+         productFamilyName = source.productFamilyName;
       }
 
-      if ((var77 & 4194304) != 0) {
-         var55 = var0.productPartNumber;
+      if ((mask2 & 4194304) != 0) {
+         productPartNumber = source.productPartNumber;
       }
 
-      if ((var77 & 8388608) != 0) {
-         var56 = var0.productWarrantyId;
+      if ((mask2 & 8388608) != 0) {
+         productWarrantyId = source.productWarrantyId;
       }
 
-      if ((var77 & 16777216) != 0) {
-         var57 = var0.serialNumberNormalized;
+      if ((mask2 & 16777216) != 0) {
+         serialNumberNormalized = source.serialNumberNormalized;
       }
 
-      if ((var77 & 33554432) != 0) {
-         var58 = var0.softwareVersion;
+      if ((mask2 & 33554432) != 0) {
+         softwareVersion = source.softwareVersion;
       }
 
-      if ((var77 & 67108864) != 0) {
-         var59 = var0.systemId;
+      if ((mask2 & 67108864) != 0) {
+         systemId = source.systemId;
       }
 
-      if ((var77 & 134217728) != 0) {
-         var60 = var0.uniqueComposedId;
+      if ((mask2 & 134217728) != 0) {
+         uniqueComposedId = source.uniqueComposedId;
       }
 
-      if ((var77 & 268435456) != 0) {
-         var61 = var0.warrantyCountry;
+      if ((mask2 & 268435456) != 0) {
+         warrantyCountry = source.warrantyCountry;
       }
 
-      if ((var77 & 536870912) != 0) {
-         var62 = var0.warrantyStartDate;
+      if ((mask2 & 536870912) != 0) {
+         warrantyStartDate = source.warrantyStartDate;
       }
 
-      if ((var77 & 1073741824) != 0) {
-         var63 = var0.warrantyStatus;
+      if ((mask2 & 1073741824) != 0) {
+         warrantyStatus = source.warrantyStatus;
       }
 
-      if ((var77 & -2147483648) != 0) {
-         var64 = var0.warrantyTerms;
+      if ((mask2 & -2147483648) != 0) {
+         warrantyTerms = source.warrantyTerms;
       }
 
-      if ((var78 & 1) != 0) {
-         var65 = var0.certificateNumber;
+      if ((mask3 & 1) != 0) {
+         certificateNumber = source.certificateNumber;
       }
 
-      if ((var78 & 2) != 0) {
-         var66 = var0.extendedStatus;
+      if ((mask3 & 2) != 0) {
+         extendedStatus = source.extendedStatus;
       }
 
-      if ((var78 & 4) != 0) {
-         var67 = var0.externalCaseNumber;
+      if ((mask3 & 4) != 0) {
+         externalCaseNumber = source.externalCaseNumber;
       }
 
-      if ((var78 & 8) != 0) {
-         var68 = var0.failureDescriptionHotline;
+      if ((mask3 & 8) != 0) {
+         failureDescriptionHotline = source.failureDescriptionHotline;
       }
 
-      if ((var78 & 16) != 0) {
-         var69 = var0.isCrossChecked;
+      if ((mask3 & 16) != 0) {
+         isCrossChecked = source.isCrossChecked;
       }
 
-      if ((var78 & 32) != 0) {
-         var70 = var0.isSerialNumberValid;
+      if ((mask3 & 32) != 0) {
+         isSerialNumberValid = source.isSerialNumberValid;
       }
 
-      if ((var78 & 64) != 0) {
-         var71 = var0.oeExtendedWarrantyEndDate;
+      if ((mask3 & 64) != 0) {
+         oeExtendedWarrantyEndDate = source.oeExtendedWarrantyEndDate;
       }
 
-      if ((var78 & 128) != 0) {
-         var72 = var0.oeExtendedWarrantyStartDate;
+      if ((mask3 & 128) != 0) {
+         oeExtendedWarrantyStartDate = source.oeExtendedWarrantyStartDate;
       }
 
-      if ((var78 & 256) != 0) {
-         var73 = var0.productSerialNumberComputationMethod;
+      if ((mask3 & 256) != 0) {
+         productSerialNumberComputationMethod = source.productSerialNumberComputationMethod;
       }
 
-      if ((var78 & 512) != 0) {
-         var74 = var0.productionLine;
+      if ((mask3 & 512) != 0) {
+         productionLine = source.productionLine;
       }
 
-      if ((var78 & 1024) != 0) {
-         var75 = var0.failureDescriptionAppraisal;
+      if ((mask3 & 1024) != 0) {
+         failureDescriptionAppraisal = source.failureDescriptionAppraisal;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75
+      return source.copy(
+         id,
+         contactId,
+         accountId,
+         parentId,
+         rootAssetId,
+         product2Id,
+         productCode,
+         productFamily,
+         productDescription,
+         isCompetitorProduct,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         isDeleted,
+         name,
+         serialNumber,
+         installDate,
+         manufactureDate,
+         statusReason,
+         uuid,
+         externalIdentifier,
+         purchaseDate,
+         usageEndDate,
+         status,
+         digitalAssetStatus,
+         price,
+         quantity,
+         description,
+         ownerId,
+         locationId,
+         assetProvidedById,
+         assetServicedById,
+         isInternal,
+         assetLevel,
+         stockKeepingUnit,
+         consequenceOfFailure,
+         lastViewedDate,
+         lastReferencedDate,
+         accountName,
+         bicycleBrand,
+         bikeId,
+         countryOfPurchase,
+         customerWarrantyReason,
+         customerWarrantyResult,
+         ebikeClass,
+         email,
+         hardwareVersion,
+         isDiscarded,
+         isManufactureDateDetermined,
+         name2,
+         productFamilyId,
+         productFamilyName,
+         productPartNumber,
+         productWarrantyId,
+         serialNumberNormalized,
+         softwareVersion,
+         systemId,
+         uniqueComposedId,
+         warrantyCountry,
+         warrantyStartDate,
+         warrantyStatus,
+         warrantyTerms,
+         certificateNumber,
+         extendedStatus,
+         externalCaseNumber,
+         failureDescriptionHotline,
+         isCrossChecked,
+         isSerialNumberValid,
+         oeExtendedWarrantyEndDate,
+         oeExtendedWarrantyStartDate,
+         productSerialNumberComputationMethod,
+         productionLine,
+         failureDescriptionAppraisal
       );
    }
 
@@ -2355,158 +2355,158 @@ public final class Asset {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Asset var2)) {
+      } else if (!(other instanceof Asset otherAsset)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherAsset.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactId, var2.contactId)) {
+      } else if (!Intrinsics.areEqual(this.contactId, otherAsset.contactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountId, var2.accountId)) {
+      } else if (!Intrinsics.areEqual(this.accountId, otherAsset.accountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentId, var2.parentId)) {
+      } else if (!Intrinsics.areEqual(this.parentId, otherAsset.parentId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.rootAssetId, var2.rootAssetId)) {
+      } else if (!Intrinsics.areEqual(this.rootAssetId, otherAsset.rootAssetId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.product2Id, var2.product2Id)) {
+      } else if (!Intrinsics.areEqual(this.product2Id, otherAsset.product2Id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherAsset.productCode)) {
          return false;
-      } else if (this.productFamily != var2.productFamily) {
+      } else if (this.productFamily != otherAsset.productFamily) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescription, var2.productDescription)) {
+      } else if (!Intrinsics.areEqual(this.productDescription, otherAsset.productDescription)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isCompetitorProduct, var2.isCompetitorProduct)) {
+      } else if (!Intrinsics.areEqual(this.isCompetitorProduct, otherAsset.isCompetitorProduct)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherAsset.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherAsset.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherAsset.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherAsset.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherAsset.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherAsset.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherAsset.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherAsset.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.installDate, var2.installDate)) {
+      } else if (!Intrinsics.areEqual(this.installDate, otherAsset.installDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manufactureDate, var2.manufactureDate)) {
+      } else if (!Intrinsics.areEqual(this.manufactureDate, otherAsset.manufactureDate)) {
          return false;
-      } else if (this.statusReason != var2.statusReason) {
+      } else if (this.statusReason != otherAsset.statusReason) {
          return false;
-      } else if (!Intrinsics.areEqual(this.uuid, var2.uuid)) {
+      } else if (!Intrinsics.areEqual(this.uuid, otherAsset.uuid)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.externalIdentifier, var2.externalIdentifier)) {
+      } else if (!Intrinsics.areEqual(this.externalIdentifier, otherAsset.externalIdentifier)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchaseDate, var2.purchaseDate)) {
+      } else if (!Intrinsics.areEqual(this.purchaseDate, otherAsset.purchaseDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.usageEndDate, var2.usageEndDate)) {
+      } else if (!Intrinsics.areEqual(this.usageEndDate, otherAsset.usageEndDate)) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != otherAsset.status) {
          return false;
-      } else if (this.digitalAssetStatus != var2.digitalAssetStatus) {
+      } else if (this.digitalAssetStatus != otherAsset.digitalAssetStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.price, var2.price)) {
+      } else if (!Intrinsics.areEqual(this.price, otherAsset.price)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.quantity, (Object)var2.quantity)) {
+      } else if (!Intrinsics.areEqual((Object)this.quantity, (Object)otherAsset.quantity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherAsset.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherAsset.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.locationId, var2.locationId)) {
+      } else if (!Intrinsics.areEqual(this.locationId, otherAsset.locationId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assetProvidedById, var2.assetProvidedById)) {
+      } else if (!Intrinsics.areEqual(this.assetProvidedById, otherAsset.assetProvidedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assetServicedById, var2.assetServicedById)) {
+      } else if (!Intrinsics.areEqual(this.assetServicedById, otherAsset.assetServicedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isInternal, var2.isInternal)) {
+      } else if (!Intrinsics.areEqual(this.isInternal, otherAsset.isInternal)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.assetLevel, var2.assetLevel)) {
+      } else if (!Intrinsics.areEqual(this.assetLevel, otherAsset.assetLevel)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stockKeepingUnit, var2.stockKeepingUnit)) {
+      } else if (!Intrinsics.areEqual(this.stockKeepingUnit, otherAsset.stockKeepingUnit)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.consequenceOfFailure, var2.consequenceOfFailure)) {
+      } else if (!Intrinsics.areEqual(this.consequenceOfFailure, otherAsset.consequenceOfFailure)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherAsset.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherAsset.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountName, var2.accountName)) {
+      } else if (!Intrinsics.areEqual(this.accountName, otherAsset.accountName)) {
          return false;
-      } else if (this.bicycleBrand != var2.bicycleBrand) {
+      } else if (this.bicycleBrand != otherAsset.bicycleBrand) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeId, var2.bikeId)) {
+      } else if (!Intrinsics.areEqual(this.bikeId, otherAsset.bikeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.countryOfPurchase, var2.countryOfPurchase)) {
+      } else if (!Intrinsics.areEqual(this.countryOfPurchase, otherAsset.countryOfPurchase)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customerWarrantyReason, var2.customerWarrantyReason)) {
+      } else if (!Intrinsics.areEqual(this.customerWarrantyReason, otherAsset.customerWarrantyReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customerWarrantyResult, var2.customerWarrantyResult)) {
+      } else if (!Intrinsics.areEqual(this.customerWarrantyResult, otherAsset.customerWarrantyResult)) {
          return false;
-      } else if (this.ebikeClass != var2.ebikeClass) {
+      } else if (this.ebikeClass != otherAsset.ebikeClass) {
          return false;
-      } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+      } else if (!Intrinsics.areEqual(this.email, otherAsset.email)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hardwareVersion, var2.hardwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.hardwareVersion, otherAsset.hardwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDiscarded, var2.isDiscarded)) {
+      } else if (!Intrinsics.areEqual(this.isDiscarded, otherAsset.isDiscarded)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isManufactureDateDetermined, var2.isManufactureDateDetermined)) {
+      } else if (!Intrinsics.areEqual(this.isManufactureDateDetermined, otherAsset.isManufactureDateDetermined)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name2, var2.name2)) {
+      } else if (!Intrinsics.areEqual(this.name2, otherAsset.name2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productFamilyId, var2.productFamilyId)) {
+      } else if (!Intrinsics.areEqual(this.productFamilyId, otherAsset.productFamilyId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productFamilyName, var2.productFamilyName)) {
+      } else if (!Intrinsics.areEqual(this.productFamilyName, otherAsset.productFamilyName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productPartNumber, var2.productPartNumber)) {
+      } else if (!Intrinsics.areEqual(this.productPartNumber, otherAsset.productPartNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productWarrantyId, var2.productWarrantyId)) {
+      } else if (!Intrinsics.areEqual(this.productWarrantyId, otherAsset.productWarrantyId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumberNormalized, var2.serialNumberNormalized)) {
+      } else if (!Intrinsics.areEqual(this.serialNumberNormalized, otherAsset.serialNumberNormalized)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherAsset.softwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemId, var2.systemId)) {
+      } else if (!Intrinsics.areEqual(this.systemId, otherAsset.systemId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.uniqueComposedId, var2.uniqueComposedId)) {
+      } else if (!Intrinsics.areEqual(this.uniqueComposedId, otherAsset.uniqueComposedId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.warrantyCountry, var2.warrantyCountry)) {
+      } else if (!Intrinsics.areEqual(this.warrantyCountry, otherAsset.warrantyCountry)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.warrantyStartDate, var2.warrantyStartDate)) {
+      } else if (!Intrinsics.areEqual(this.warrantyStartDate, otherAsset.warrantyStartDate)) {
          return false;
-      } else if (this.warrantyStatus != var2.warrantyStatus) {
+      } else if (this.warrantyStatus != otherAsset.warrantyStatus) {
          return false;
-      } else if (this.warrantyTerms != var2.warrantyTerms) {
+      } else if (this.warrantyTerms != otherAsset.warrantyTerms) {
          return false;
-      } else if (!Intrinsics.areEqual(this.certificateNumber, var2.certificateNumber)) {
+      } else if (!Intrinsics.areEqual(this.certificateNumber, otherAsset.certificateNumber)) {
          return false;
-      } else if (this.extendedStatus != var2.extendedStatus) {
+      } else if (this.extendedStatus != otherAsset.extendedStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.externalCaseNumber, var2.externalCaseNumber)) {
+      } else if (!Intrinsics.areEqual(this.externalCaseNumber, otherAsset.externalCaseNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.failureDescriptionHotline, var2.failureDescriptionHotline)) {
+      } else if (!Intrinsics.areEqual(this.failureDescriptionHotline, otherAsset.failureDescriptionHotline)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isCrossChecked, var2.isCrossChecked)) {
+      } else if (!Intrinsics.areEqual(this.isCrossChecked, otherAsset.isCrossChecked)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isSerialNumberValid, var2.isSerialNumberValid)) {
+      } else if (!Intrinsics.areEqual(this.isSerialNumberValid, otherAsset.isSerialNumberValid)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oeExtendedWarrantyEndDate, var2.oeExtendedWarrantyEndDate)) {
+      } else if (!Intrinsics.areEqual(this.oeExtendedWarrantyEndDate, otherAsset.oeExtendedWarrantyEndDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oeExtendedWarrantyStartDate, var2.oeExtendedWarrantyStartDate)) {
+      } else if (!Intrinsics.areEqual(this.oeExtendedWarrantyStartDate, otherAsset.oeExtendedWarrantyStartDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productSerialNumberComputationMethod, var2.productSerialNumberComputationMethod)) {
+      } else if (!Intrinsics.areEqual(this.productSerialNumberComputationMethod, otherAsset.productSerialNumberComputationMethod)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.productionLine, var2.productionLine)
+         return !Intrinsics.areEqual(this.productionLine, otherAsset.productionLine)
             ? false
-            : Intrinsics.areEqual(this.failureDescriptionAppraisal, var2.failureDescriptionAppraisal);
+            : Intrinsics.areEqual(this.failureDescriptionAppraisal, otherAsset.failureDescriptionAppraisal);
       }
    }
 

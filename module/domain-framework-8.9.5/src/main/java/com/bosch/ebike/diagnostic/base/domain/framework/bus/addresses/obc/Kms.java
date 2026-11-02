@@ -137,16 +137,16 @@ public final class Kms extends AddressBook {
             return new Kms.Errors.ApiException(msg, statusCode);
          }
 
-         public static Kms.Errors.ApiException copy$default(Kms.Errors.ApiException var0, String var1, Integer var2, int var3, Object var4) {
-            if ((var3 & 1) != 0) {
-               var1 = var0.msg;
+         public static Kms.Errors.ApiException copy$default(Kms.Errors.ApiException this$0, String msg, Integer statusCode, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            if ((var3 & 2) != 0) {
-               var2 = var0.statusCode;
+            if ((mask & 2) != 0) {
+               statusCode = this$0.statusCode;
             }
 
-            return var0.copy(var1, var2);
+            return this$0.copy(msg, statusCode);
          }
 
          @NotNull
@@ -165,10 +165,10 @@ public final class Kms extends AddressBook {
          public boolean equals(@Nullable Object other) {
             if (this == other) {
                return true;
-            } else if (!(other instanceof Kms.Errors.ApiException var2)) {
+            } else if (!(other instanceof Kms.Errors.ApiException otherApiException)) {
                return false;
             } else {
-               return !Intrinsics.areEqual(this.msg, var2.msg) ? false : Intrinsics.areEqual(this.statusCode, var2.statusCode);
+               return !Intrinsics.areEqual(this.msg, otherApiException.msg) ? false : Intrinsics.areEqual(this.statusCode, otherApiException.statusCode);
             }
          }
       }

@@ -33,6 +33,6 @@ public class ConfirmationPopup extends BdViewPopup<ConfirmationView, Confirmatio
    }
 
    public interface Provider {
-      ConfirmationPopup get(Consumer<Boolean> var1, BooleanProperty var2, @Assisted("localizedType") String var3, @Assisted("localizedName") String var4);
+      ConfirmationPopup get(Consumer<Boolean> consumer, BooleanProperty dontAskAgainProperty, @Assisted("localizedType") String localizedType, @Assisted("localizedName") String localizedName);
    }
 }

@@ -108,7 +108,7 @@ public class BdScrollPane extends ScrollPane implements ControlBaseImpl, Control
                      scrollBarProperty.set(scrollBar);
                      BdScrollPane.this.removePostLayoutAction(this);
                   }
-               } catch (BdScrollPane.LayoutException var2) {
+               } catch (BdScrollPane.LayoutException layoutException) {
                }
             }
          };

@@ -42,8 +42,8 @@ public abstract class AbstractUiService extends AbstractService {
       Intrinsics.checkNotNullParameter(dependencies, "dependencies");
    }
 
-   public AbstractUiService(List var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? CollectionsKt.emptyList() : var1));
+   public AbstractUiService(List dependencies, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? CollectionsKt.emptyList() : dependencies));
    }
 
    @NotNull

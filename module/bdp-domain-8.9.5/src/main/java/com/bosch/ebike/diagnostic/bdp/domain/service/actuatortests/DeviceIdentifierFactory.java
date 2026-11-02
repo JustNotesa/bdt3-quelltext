@@ -50,34 +50,34 @@ public final class DeviceIdentifierFactory {
    @Nullable
    public final DeviceIdentifier createDeviceIdentifier(@NotNull Diagnosable diagnosable) {
       Intrinsics.checkNotNullParameter(diagnosable, "diagnosable");
-      Diagnosable var2 = diagnosable;
-      DeviceIdentifier var7;
-      if (var2 instanceof Component) {
+      Diagnosable currentDiagnosable = diagnosable;
+      DeviceIdentifier deviceIdentifier;
+      if (currentDiagnosable instanceof Component) {
          String serialNumber = this.bus.read(((Component)diagnosable).getDataPoints().getSerialNumber());
          String productCode = this.bus.read(((Component)diagnosable).getDataPoints().getProductCode());
          if (serialNumber != null && productCode != null) {
-            var7 = new CanDeviceIdentifier(diagnosable, serialNumber, productCode);
+            deviceIdentifier = new CanDeviceIdentifier(diagnosable, serialNumber, productCode);
          } else {
             LOGGER.error("Could not create DeviceIdentifier for diagnosable {}", diagnosable);
-            var7 = (CanDeviceIdentifier)null;
+            deviceIdentifier = (CanDeviceIdentifier)null;
          }
 
-         var7 = var7;
-      } else if (var2 instanceof BleDevice) {
+         deviceIdentifier = deviceIdentifier;
+      } else if (currentDiagnosable instanceof BleDevice) {
          byte[] macAddress = this.bus.read(((BleDevice)diagnosable).getDataPoints().getBleAddress());
-         byte[] var8 = macAddress;
+         byte[] macAddressValue = macAddress;
          if (macAddress == null) {
-            var8 = new byte[0];
+            macAddressValue = new byte[0];
          }
 
-         byte[] macAddressNotNull = var8;
-         var7 = new BleDeviceIdentifier(macAddressNotNull);
+         byte[] macAddressNotNull = macAddressValue;
+         deviceIdentifier = new BleDeviceIdentifier(macAddressNotNull);
       } else {
          LOGGER.error("Could not create DeviceIdentifier for diagnosable {}", diagnosable);
-         var7 = (DeviceIdentifier)null;
+         deviceIdentifier = (DeviceIdentifier)null;
       }
 
-      return var7;
+      return deviceIdentifier;
    }
 
    @Metadata(

@@ -41,6 +41,6 @@ public class ConfigurationBrowserPopup extends BdViewPopup<ConfigurationBrowserP
    }
 
    public interface Provider {
-      ConfigurationBrowserPopup get(Consumer<ProductionConfiguration> var1, ConfigurationBrowserPopupConfiguration var2);
+      ConfigurationBrowserPopup get(Consumer<ProductionConfiguration> listener, ConfigurationBrowserPopupConfiguration configuration);
    }
 }

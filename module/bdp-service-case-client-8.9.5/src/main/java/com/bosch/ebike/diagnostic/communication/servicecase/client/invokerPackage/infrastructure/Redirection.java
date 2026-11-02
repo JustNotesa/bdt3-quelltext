@@ -43,8 +43,8 @@ public final class Redirection<T> extends ApiInfrastructureResponse<T> {
       this.headers = (Map)headers;
    }
 
-   public Redirection(int var1, Map var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? -1 : var1), ((var3 & 2) != 0 ? MapsKt.emptyMap() : var2));
+   public Redirection(int statusCode, Map headers, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? -1 : statusCode), ((mask & 2) != 0 ? MapsKt.emptyMap() : headers));
    }
 
    @Override

@@ -110,36 +110,36 @@ public final class BoschBleDeviceParticipant extends BleDeviceParticipant {
       Intrinsics.checkNotNullParameter(deviceInfo, "deviceInfo");
       if (this.isActive() && deviceInfo.hasValue()) {
          if (deviceInfo.getValue().hasProductCode()) {
-            TYPE_VARIANT var10000;
+            TYPE_VARIANT typeVariantRaw;
             label45: {
                this.update(this.getBase().getDataPoints().getProductCode(), deviceInfo.getValue().getProductCode().getValue());
-               String var3 = deviceInfo.getValue().getProductCode().getValue();
-               if (var3 != null) {
-                  switch (var3.hashCode()) {
+               String productCode = deviceInfo.getValue().getProductCode().getValue();
+               if (productCode != null) {
+                  switch (productCode.hashCode()) {
                      case 587067886:
-                        if (var3.equals("BHU3200")) {
-                           var10000 = TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200;
+                        if (productCode.equals("BHU3200")) {
+                           typeVariantRaw = TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200;
                            break label45;
                         }
                         break;
                      case 856736979:
-                        if (var3.equals("BRC3300")) {
-                           var10000 = TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300;
+                        if (productCode.equals("BRC3300")) {
+                           typeVariantRaw = TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300;
                            break label45;
                         }
                         break;
                      case 856737010:
-                        if (var3.equals("BRC3310")) {
-                           var10000 = TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310;
+                        if (productCode.equals("BRC3310")) {
+                           typeVariantRaw = TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310;
                            break label45;
                         }
                   }
                }
 
-               var10000 = TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
+               typeVariantRaw = TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
             }
 
-            TYPE_VARIANT typeVariant = var10000;
+            TYPE_VARIANT typeVariant = typeVariantRaw;
             this.update(this.getBase().getDataPoints().getTypeVariant(), typeVariant);
          } else {
             this.update(this.getBase().getDataPoints().getProductCode(), null);
@@ -221,7 +221,7 @@ public final class BoschBleDeviceParticipant extends BleDeviceParticipant {
       this$0.readBoschDeviceInformation(deviceInfo);
    }
 
-   private static final void readInfoForConnectedBleDevice$lambda$1(BoschBleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable var3) {
+   private static final void readInfoForConnectedBleDevice$lambda$1(BoschBleDeviceParticipant this$0, RemoteControlMethods $methods, Either r, Throwable throwable) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($methods, "$methods");
       LOGGER.debug("getBoschDeviceInformationService done: {} ({})", r, this$0.getBase().getId());
@@ -281,6 +281,6 @@ public final class BoschBleDeviceParticipant extends BleDeviceParticipant {
    )
    public interface Provider {
       @NotNull
-      BoschBleDeviceParticipant get(@NotNull BoschBleDevice var1, @NotNull ExecutorService var2, @NotNull RemoteControlParticipant var3);
+      BoschBleDeviceParticipant get(@NotNull BoschBleDevice addressBook, @NotNull ExecutorService executorService, @NotNull RemoteControlParticipant parent);
    }
 }

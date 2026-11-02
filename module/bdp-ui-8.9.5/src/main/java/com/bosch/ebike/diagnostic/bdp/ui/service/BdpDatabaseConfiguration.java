@@ -67,12 +67,12 @@ public final class BdpDatabaseConfiguration extends DatabaseConfiguration {
    // Die drei Listen stehen in eigenen statischen Methoden, weil super() die erste Anweisung
    // des Konstruktors sein muss (Bytecode: drei CollectionsKt.listOf-Aufrufe vor dem super-Aufruf).
    private static List<Class<? extends ChildObject>> dbChildClasses() {
-      Class[] var1 = new Class[]{ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
-      return (List<Class<? extends ChildObject>>)(List<?>)CollectionsKt.listOf(var1);
+      Class[] childObjectClasses = new Class[]{ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
+      return (List<Class<? extends ChildObject>>)(List<?>)CollectionsKt.listOf(childObjectClasses);
    }
 
    private static List<Class<? extends DatabaseObject>> dbNonChildClasses() {
-      Class[] var1 = new Class[]{
+      Class[] databaseObjectClasses = new Class[]{
          BrandData.class,
          BrandDeletion.class,
          ConfigurationSetDeletion.class,
@@ -107,11 +107,11 @@ public final class BdpDatabaseConfiguration extends DatabaseConfiguration {
          ManufactureData.class,
          ManufactureConfiguration.class
       };
-      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(var1);
+      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(databaseObjectClasses);
    }
 
    private static List<Class<? extends DatabaseObject>> deletionTrackedClasses() {
-      Class[] var1 = new Class[]{BrandData.class, ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
-      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(var1);
+      Class[] deletionTrackedObjectClasses = new Class[]{BrandData.class, ConfigurationSetData.class, ConfigurationData.class, ConfigurationFolderData.class};
+      return (List<Class<? extends DatabaseObject>>)(List<?>)CollectionsKt.listOf(deletionTrackedObjectClasses);
    }
 }

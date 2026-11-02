@@ -133,29 +133,29 @@ public final class ReleaseInformationLegacy {
    }
 
    public static ReleaseInformationLegacy copy$default(
-      ReleaseInformationLegacy var0, UUID var1, String var2, ReleaseState var3, OffsetDateTime var4, String var5, int var6, Object var7
+      ReleaseInformationLegacy this$0, UUID id, String name, ReleaseState releaseState, OffsetDateTime lastChangedAt, String bdpMinimumVersion, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = this$0.id;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = this$0.name;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.releaseState;
+      if ((mask & 4) != 0) {
+         releaseState = this$0.releaseState;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.lastChangedAt;
+      if ((mask & 8) != 0) {
+         lastChangedAt = this$0.lastChangedAt;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.bdpMinimumVersion;
+      if ((mask & 16) != 0) {
+         bdpMinimumVersion = this$0.bdpMinimumVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(id, name, releaseState, lastChangedAt, bdpMinimumVersion);
    }
 
    @NotNull
@@ -187,16 +187,16 @@ public final class ReleaseInformationLegacy {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReleaseInformationLegacy var2)) {
+      } else if (!(other instanceof ReleaseInformationLegacy otherReleaseInformationLegacy)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherReleaseInformationLegacy.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherReleaseInformationLegacy.name)) {
          return false;
-      } else if (this.releaseState != var2.releaseState) {
+      } else if (this.releaseState != otherReleaseInformationLegacy.releaseState) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lastChangedAt, var2.lastChangedAt) ? false : Intrinsics.areEqual(this.bdpMinimumVersion, var2.bdpMinimumVersion);
+         return !Intrinsics.areEqual(this.lastChangedAt, otherReleaseInformationLegacy.lastChangedAt) ? false : Intrinsics.areEqual(this.bdpMinimumVersion, otherReleaseInformationLegacy.bdpMinimumVersion);
       }
    }
 }

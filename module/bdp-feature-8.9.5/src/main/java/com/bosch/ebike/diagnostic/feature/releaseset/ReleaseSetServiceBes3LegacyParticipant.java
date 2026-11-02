@@ -71,9 +71,9 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
    private final ComponentUpdateCheck fromEither(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes3>> $this$fromEither) {
       Either both = $this$fromEither.mapLeft(ReleaseSetServiceBes3LegacyParticipant::fromEither$lambda$1)
          .mapRight(($a0) -> fromEither$lambda$3($this$fromEither, (List)$a0));
-      Object var10000 = Either.fromEither(both);
-      Intrinsics.checkNotNullExpressionValue(var10000, "fromEither(both)");
-      return (ComponentUpdateCheck)var10000;
+      Object updateCheck = Either.fromEither(both);
+      Intrinsics.checkNotNullExpressionValue(updateCheck, "fromEither(both)");
+      return (ComponentUpdateCheck)updateCheck;
    }
 
    private static final void doInit$lambda$0(ReleaseSetServiceBes3LegacyParticipant this$0) {
@@ -90,23 +90,23 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
 
    private static final ComponentUpdateCheck fromEither$lambda$3(Either $this_fromEither, List it) {
       Intrinsics.checkNotNullParameter($this_fromEither, "$this_fromEither");
-      ComponentUpdateCheckStatus var10000 = ComponentUpdateCheckStatus.UPDATE_CHECK_FINISHED;
-      Object var10001 = $this_fromEither.getRight();
-      Intrinsics.checkNotNullExpressionValue(var10001, "right");
-      Iterable $this$map$iv = (Iterable)var10001;
-      ComponentUpdateCheckStatus var11 = var10000;
+      ComponentUpdateCheckStatus finishedStatus = ComponentUpdateCheckStatus.UPDATE_CHECK_FINISHED;
+      Object releaseSetInfos = $this_fromEither.getRight();
+      Intrinsics.checkNotNullExpressionValue(releaseSetInfos, "right");
+      Iterable $this$map$iv = (Iterable)releaseSetInfos;
+      ComponentUpdateCheckStatus status = finishedStatus;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          IbdUpdateReleaseSetInfoBes3 itx = (IbdUpdateReleaseSetInfoBes3)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(itx.getReleaseSet());
+         Collection releaseSets = destination$iv$iv;
+         releaseSets.add(itx.getReleaseSet());
       }
 
-      List var13 = (List)destination$iv$iv;
-      ComponentUpdateCheckStatus var14 = var11;
-      return new ComponentUpdateCheck(var14, var13);
+      List releaseSetList = (List)destination$iv$iv;
+      ComponentUpdateCheckStatus checkStatus = status;
+      return new ComponentUpdateCheck(checkStatus, releaseSetList);
    }
 
    public static final void access$update(ReleaseSetServiceBes3LegacyParticipant $this, DataPoint d, Object data) {
@@ -177,9 +177,9 @@ public final class ReleaseSetServiceBes3LegacyParticipant extends LegacyParticip
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ReleaseSetServiceBes3LegacyParticipant.doInit$1$1 var3 = new ReleaseSetServiceBes3LegacyParticipant.doInit$1$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ReleaseSetServiceBes3LegacyParticipant.doInit$1$1 continuation = new ReleaseSetServiceBes3LegacyParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

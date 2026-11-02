@@ -40,9 +40,9 @@ public final class CasesPostResponseBody {
       this.data = data;
    }
 
-   public CasesPostResponseBody(CasesPostResponseBodyData var1, int var2, DefaultConstructorMarker var3) {
+   public CasesPostResponseBody(CasesPostResponseBodyData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (CasesPostResponseBodyData)((var2 & 1) != 0 ? null : var1)
+         (CasesPostResponseBodyData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -61,12 +61,12 @@ public final class CasesPostResponseBody {
       return new CasesPostResponseBody(data);
    }
 
-   public static CasesPostResponseBody copy$default(CasesPostResponseBody var0, CasesPostResponseBodyData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static CasesPostResponseBody copy$default(CasesPostResponseBody self, CasesPostResponseBodyData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class CasesPostResponseBody {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CasesPostResponseBody var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof CasesPostResponseBody otherCasesPostResponseBody) ? false : Intrinsics.areEqual(this.data, otherCasesPostResponseBody.data);
       }
    }
 

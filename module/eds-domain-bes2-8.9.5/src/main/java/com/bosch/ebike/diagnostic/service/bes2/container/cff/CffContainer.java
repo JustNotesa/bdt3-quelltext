@@ -45,7 +45,7 @@ public interface CffContainer {
    String BAS_VARIANT = "BAS_STANDARD_VARIANT_INFO";
 
    @NotNull
-   <T> Either<ErrorResult, T> openContainer(@NotNull Function1<? super FileSystem, ? extends T> var1);
+   <T> Either<ErrorResult, T> openContainer(@NotNull Function1<? super FileSystem, ? extends T> actions);
 
    @NotNull
    List<CffFirmwareInfo> getAllFirmwareData();
@@ -57,7 +57,7 @@ public interface CffContainer {
    List<CffApplicationInfo> getAllApplicationData();
 
    @NotNull
-   byte[] getBinaryData(@NotNull FileSystem var1, @NotNull CffBinaryInfo var2);
+   byte[] getBinaryData(@NotNull FileSystem fs, @NotNull CffBinaryInfo info);
 
    @Metadata(
       mv = {1, 7, 1},

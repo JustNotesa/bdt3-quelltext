@@ -43,32 +43,32 @@ public final class DiagnosticOverviewSourceBes2$createComponent$$inlined$combine
    final Bes2BasicComponentInformationService $service$inlined;
 
    public DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$3(
-      Continuation $completion, DiagnosticOverviewSourceBes2 var2, Bes2Component var3, TYPE_VARIANT var4, Bes2BasicComponentInformationService var5
+      Continuation $completion, DiagnosticOverviewSourceBes2 source, Bes2Component base, TYPE_VARIANT type, Bes2BasicComponentInformationService service
    ) {
       super(3, $completion);
-      this.this$0 = var2;
-      this.$base$inlined = var3;
-      this.$type$inlined = var4;
-      this.$service$inlined = var5;
+      this.this$0 = source;
+      this.$base$inlined = base;
+      this.$type$inlined = type;
+      this.$service$inlined = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
-            Bes2DiagnosticOverviewComponent var10001 = DiagnosticOverviewSourceBes2.access$readComponent(
+            FlowCollector collector = $this$combineInternal;
+            Bes2DiagnosticOverviewComponent component = DiagnosticOverviewSourceBes2.access$readComponent(
                this.this$0, this.$base$inlined, this.$type$inlined, this.$service$inlined
             );
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(component, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -83,11 +83,11 @@ public final class DiagnosticOverviewSourceBes2$createComponent$$inlined$combine
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Bes2DiagnosticOverviewComponent> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$3 var4 = new DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$3(
+      DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$3 lambda = new DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$3(
          p3, this.this$0, this.$base$inlined, this.$type$inlined, this.$service$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

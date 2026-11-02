@@ -106,6 +106,6 @@ public class TestNavigationViewModel implements BdViewModel {
 
    @FunctionalInterface
    public interface OnTestTileSelectedListener {
-      void testSelected(ActuatorTestModel var1);
+      void testSelected(ActuatorTestModel actuatorTestModel);
    }
 }

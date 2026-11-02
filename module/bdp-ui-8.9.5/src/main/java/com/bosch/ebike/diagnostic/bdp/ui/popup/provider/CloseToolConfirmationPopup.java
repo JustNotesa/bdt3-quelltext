@@ -58,6 +58,6 @@ public class CloseToolConfirmationPopup extends BdJavaViewPopup<BdSimplePopupVie
    }
 
    public interface Provider {
-      CloseToolConfirmationPopup get(Consumer<Boolean> var1);
+      CloseToolConfirmationPopup get(Consumer<Boolean> consumer);
    }
 }

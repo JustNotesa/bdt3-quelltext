@@ -82,6 +82,6 @@ public class ProductionWssTestPopup extends BdJavaViewPopup<ProductionWssTestPop
    }
 
    public interface Provider {
-      ProductionWssTestPopup get(Consumer<Boolean> var1);
+      ProductionWssTestPopup get(Consumer<Boolean> isTestSuccess);
    }
 }

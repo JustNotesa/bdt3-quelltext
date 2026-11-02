@@ -9,55 +9,55 @@ import javafx.beans.property.StringProperty;
 public interface BdSliderBase extends ControlBaseImpl {
    StringProperty unitProperty();
 
-   void setUnit(String var1);
+   void setUnit(String unit);
 
    String getUnit();
 
    DoubleProperty stepSizeProperty();
 
-   void setStepSize(double var1);
+   void setStepSize(double stepSize);
 
    double getStepSize();
 
    DoubleProperty minValueProperty();
 
-   void setMinValue(double var1);
+   void setMinValue(double minValue);
 
    double getMinValue();
 
    DoubleProperty maxValueProperty();
 
-   void setMaxValue(double var1);
+   void setMaxValue(double maxValue);
 
    double getMaxValue();
 
    DoubleProperty valueProperty();
 
-   void setValue(double var1);
+   void setValue(double value);
 
    double getValue();
 
    IntegerProperty decimalProperty();
 
-   void setDecimal(int var1);
+   void setDecimal(int decimal);
 
    int getDecimal();
 
    BooleanProperty minValueLabelVisibleProperty();
 
-   void setMinValueLabelVisible(boolean var1);
+   void setMinValueLabelVisible(boolean minValueLabelVisible);
 
    boolean isMinValueLabelVisible();
 
    BooleanProperty maxValueLabelVisibleProperty();
 
-   void setMaxValueLabelVisible(boolean var1);
+   void setMaxValueLabelVisible(boolean maxValueLabelVisible);
 
    boolean isMaxValueLabelVisible();
 
    BooleanProperty valueLabelVisibleProperty();
 
-   void setValueLabelVisible(boolean var1);
+   void setValueLabelVisible(boolean valueLabelVisible);
 
    boolean isValueLabelVisible();
 }

@@ -152,12 +152,12 @@ public final class ButtonTestModel extends BdModel {
       Intrinsics.checkNotNullParameter(deviceIdentifier, "deviceIdentifier");
       int deviceId = DEFAULT_DEVICE_ID;
       if (deviceIdentifier instanceof BleDeviceIdentifier) {
-         Object var3 = this.uiParticipantMixin
+         Object deviceIdValue = this.uiParticipantMixin
             .getBus()
             .rpcSync(RemoteControl.INSTANCE.getMethods().getBleIdentifierForDevice(), (BleDeviceIdentifier)deviceIdentifier)
             .orElse(DEFAULT_DEVICE_ID);
-         Intrinsics.checkNotNullExpressionValue(var3, "uiParticipantMixin.bus\n \u2026orElse(DEFAULT_DEVICE_ID)");
-         deviceId = ((Number)var3).intValue();
+         Intrinsics.checkNotNullExpressionValue(deviceIdValue, "uiParticipantMixin.bus\n \u2026orElse(DEFAULT_DEVICE_ID)");
+         deviceId = ((Number)deviceIdValue).intValue();
       }
 
       return deviceId;
@@ -252,18 +252,18 @@ public final class ButtonTestModel extends BdModel {
       @NotNull
       public Integer load(@NotNull ButtonDevice deviceId) throws Exception {
          Intrinsics.checkNotNullParameter(deviceId, "deviceId");
-         int var10000;
+         int deviceIdValue;
          if (deviceId == ButtonDevice.REMOTE_CONTROL) {
-            var10000 = ButtonTestModel.Companion.getDEFAULT_DEVICE_ID();
+            deviceIdValue = ButtonTestModel.Companion.getDEFAULT_DEVICE_ID();
          } else {
-            Object var2 = KotlinBruecke.BuildersKt_runBlocking$default(
+            Object deviceIdRaw = KotlinBruecke.BuildersKt_runBlocking$default(
                null, new ButtonTestModel.brcButtonDeviceToDeviceIdCache$1.load$1(this.this$0, deviceId, null), 1, null
             );
-            Intrinsics.checkNotNullExpressionValue(var2, "load");
-            var10000 = ((Number)var2).intValue();
+            Intrinsics.checkNotNullExpressionValue(deviceIdRaw, "load");
+            deviceIdValue = ((Number)deviceIdRaw).intValue();
          }
 
-         return var10000;
+         return deviceIdValue;
       }
 
       @DebugMetadata(
@@ -296,29 +296,29 @@ public final class ButtonTestModel extends BdModel {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Object var10000;
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object peripheralResult;
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  ButtonTestService var3 = ButtonTestModel.access$getButtonTestService$p(this.this$0);
-                  ButtonDevice var10001 = this.$deviceId;
-                  Continuation var10003 = this;
+                  ButtonTestService buttonTestService = ButtonTestModel.access$getButtonTestService$p(this.this$0);
+                  ButtonDevice deviceId = this.$deviceId;
+                  Continuation continuation = this;
                   this.label = 1;
-                  var10000 = ButtonTestService.getPeripheralForButtonDevice$default(var3, var10001, false, var10003, 2, null);
-                  if (var10000 == var2) {
-                     return var2;
+                  peripheralResult = ButtonTestService.getPeripheralForButtonDevice$default(buttonTestService, deviceId, false, continuation, 2, null);
+                  if (peripheralResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  peripheralResult = $result;
                   break;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            return ((Either)var10000)
+            return ((Either)peripheralResult)
                .observeLeft(EitherUtils.log(ButtonTestModel.Companion.getLOGGER(), "Error on getBleCentralGetPeripheralForButtonDevice {}"))
                .getRight();
          }
@@ -368,7 +368,7 @@ public final class ButtonTestModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          FlowCollector $this$flow;
          switch (this.label) {
             case 0:
@@ -379,54 +379,54 @@ public final class ButtonTestModel extends BdModel {
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
                Either $this$handleKt$iv = (Either)$result;
-               boolean var10 = false;
+               boolean handleKtResult = false;
                if ($this$handleKt$iv.isLeft()) {
                   ErrorResult it = (ErrorResult)$this$handleKt$iv.getLeft();
-                  boolean var16 = false;
+                  boolean errorHandlerResult = false;
                   EitherUtils.log(ButtonTestModel.Companion.getLOGGER(), it, "error reading pressed buttons of remote control");
                   this.L$0 = $this$flow;
                   this.label = 2;
-                  if ($this$flow.emit(null, this) == var7) {
-                     return var7;
+                  if ($this$flow.emit(null, this) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                } else {
-                  List var12 = (List)$this$handleKt$iv.getRight();
-                  boolean var17 = false;
+                  List pressedButtons = (List)$this$handleKt$iv.getRight();
+                  boolean successHandlerResult = false;
                   this.L$0 = $this$flow;
                   this.label = 3;
-                  if ($this$flow.emit(var12, this) == var7) {
-                     return var7;
+                  if ($this$flow.emit(pressedButtons, this) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                }
 
-               long var21 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
-               Continuation var26 = this;
+               long updateDelay1 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
+               Continuation delayContinuation1 = this;
                this.L$0 = $this$flow;
                this.label = 4;
-               if (DelayKt.delay(var21, var26) == var7) {
-                  return var7;
+               if (DelayKt.delay(updateDelay1, delayContinuation1) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 2:
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
-               long var20 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
-               Continuation var25 = this;
+               long updateDelay2 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
+               Continuation delayContinuation2 = this;
                this.L$0 = $this$flow;
                this.label = 4;
-               if (DelayKt.delay(var20, var25) == var7) {
-                  return var7;
+               if (DelayKt.delay(updateDelay2, delayContinuation2) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 3:
                $this$flow = (FlowCollector)this.L$0;
                ResultKt.throwOnFailure($result);
-               long var10000 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
-               Continuation var10001 = this;
+               long updateDelay3 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
+               Continuation delayContinuation3 = this;
                this.L$0 = $this$flow;
                this.label = 4;
-               if (DelayKt.delay(var10000, var10001) == var7) {
-                  return var7;
+               if (DelayKt.delay(updateDelay3, delayContinuation3) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 4:
@@ -437,51 +437,51 @@ public final class ButtonTestModel extends BdModel {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         long var24;
-         Continuation var27;
+         long updateDelay;
+         Continuation delayContinuation;
          do {
-            BikeState var22 = ButtonTestModel.access$getButtonTestService$p(this.this$0).getPressedButtons();
-            Continuation var10002 = this;
+            BikeState bikeState = ButtonTestModel.access$getButtonTestService$p(this.this$0).getPressedButtons();
+            Continuation forceUpdateContinuation = this;
             this.L$0 = $this$flow;
             this.label = 1;
-            Object var23 = var22.forceUpdate(false, var10002);
-            if (var23 == var7) {
-               return var7;
+            Object pressedButtonsResult = bikeState.forceUpdate(false, forceUpdateContinuation);
+            if (pressedButtonsResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            Either $this$handleKt$iv = (Either)var23;
+            Either $this$handleKt$iv = (Either)pressedButtonsResult;
             if ($this$handleKt$iv.isLeft()) {
                ErrorResult it = (ErrorResult)$this$handleKt$iv.getLeft();
                EitherUtils.log(ButtonTestModel.Companion.getLOGGER(), it, "error reading pressed buttons of remote control");
                this.L$0 = $this$flow;
                this.label = 2;
-               if ($this$flow.emit(null, this) == var7) {
-                  return var7;
+               if ($this$flow.emit(null, this) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else {
                List it = (List)$this$handleKt$iv.getRight();
                this.L$0 = $this$flow;
                this.label = 3;
-               if ($this$flow.emit(it, this) == var7) {
-                  return var7;
+               if ($this$flow.emit(it, this) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            var24 = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
-            var27 = this;
+            updateDelay = ButtonTestModel.Companion.getRPC_UPDATE_DATA_PERIOD_TIME_MS();
+            delayContinuation = this;
             this.L$0 = $this$flow;
             this.label = 4;
-         } while (DelayKt.delay(var24, var27) != var7);
+         } while (DelayKt.delay(updateDelay, delayContinuation) != coroutineSuspended);
 
-         return var7;
+         return coroutineSuspended;
       }
 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ButtonTestModel.startPolling$1 var3 = new ButtonTestModel.startPolling$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ButtonTestModel.startPolling$1 continuation = new ButtonTestModel.startPolling$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable
@@ -535,9 +535,9 @@ public final class ButtonTestModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ButtonTestModel.startPolling$3 var3 = new ButtonTestModel.startPolling$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ButtonTestModel.startPolling$3 continuation = new ButtonTestModel.startPolling$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable

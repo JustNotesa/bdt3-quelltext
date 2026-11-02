@@ -61,8 +61,8 @@ public final class ComponentTest {
       this.actuatorTests = actuatorTests;
    }
 
-   public ComponentTest(Component var1, List var2, int var3, DefaultConstructorMarker var4) {
-      this(var1, ((var3 & 2) != 0 ? CollectionsKt.emptyList() : var2));
+   public ComponentTest(Component component, List actuatorTests, int mask, DefaultConstructorMarker marker) {
+      this(component, ((mask & 2) != 0 ? CollectionsKt.emptyList() : actuatorTests));
    }
 
    @NotNull
@@ -78,33 +78,33 @@ public final class ComponentTest {
    @Nullable
    public final ActuatorTest getActuatorTestWithId(@NotNull ActuatorTestId actuatorTestId, @Nullable DeviceIdentifier deviceId) {
       Intrinsics.checkNotNullParameter(actuatorTestId, "actuatorTestId");
-      Iterable var3 = this.actuatorTests;
-      Iterator var4 = var3.iterator();
+      Iterable actuatorTestsIterable = this.actuatorTests;
+      Iterator iterator = actuatorTestsIterable.iterator();
 
-      Object var10000;
+      Object foundTest;
       while (true) {
-         if (!var4.hasNext()) {
-            var10000 = null;
+         if (!iterator.hasNext()) {
+            foundTest = null;
             break;
          }
 
-         Object var5 = var4.next();
-         ActuatorTest it = (ActuatorTest)var5;
+         Object nextElement = iterator.next();
+         ActuatorTest it = (ActuatorTest)nextElement;
          if (it.getId() == actuatorTestId && (deviceId == null || Intrinsics.areEqual(deviceId, it.getDeviceId()))) {
-            var10000 = var5;
+            foundTest = nextElement;
             break;
          }
       }
 
-      return (ActuatorTest)var10000;
+      return (ActuatorTest)foundTest;
    }
 
-   public static ActuatorTest getActuatorTestWithId$default(ComponentTest var0, ActuatorTestId var1, DeviceIdentifier var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = null;
+   public static ActuatorTest getActuatorTestWithId$default(ComponentTest this$0, ActuatorTestId actuatorTestId, DeviceIdentifier deviceId, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         deviceId = null;
       }
 
-      return var0.getActuatorTestWithId(var1, var2);
+      return this$0.getActuatorTestWithId(actuatorTestId, deviceId);
    }
 
    @NotNull
@@ -124,16 +124,16 @@ public final class ComponentTest {
       return new ComponentTest(component, actuatorTests);
    }
 
-   public static ComponentTest copy$default(ComponentTest var0, Component var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.component;
+   public static ComponentTest copy$default(ComponentTest this$0, Component component, List actuatorTests, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         component = this$0.component;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.actuatorTests;
+      if ((mask & 2) != 0) {
+         actuatorTests = this$0.actuatorTests;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(component, actuatorTests);
    }
 
    @NotNull
@@ -152,10 +152,10 @@ public final class ComponentTest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ComponentTest var2)) {
+      } else if (!(other instanceof ComponentTest otherTest)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.component, var2.component) ? false : Intrinsics.areEqual(this.actuatorTests, var2.actuatorTests);
+         return !Intrinsics.areEqual(this.component, otherTest.component) ? false : Intrinsics.areEqual(this.actuatorTests, otherTest.actuatorTests);
       }
    }
 }

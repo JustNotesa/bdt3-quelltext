@@ -125,20 +125,22 @@ public final class CanDeviceIdentifier implements DeviceIdentifier {
       return new CanDeviceIdentifier(diagnosable, serialNumber, productCode);
    }
 
-   public static CanDeviceIdentifier copy$default(CanDeviceIdentifier var0, Diagnosable var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.diagnosable;
+   public static CanDeviceIdentifier copy$default(
+      CanDeviceIdentifier this$0, Diagnosable diagnosable, String serialNumber, String productCode, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         diagnosable = this$0.diagnosable;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.serialNumber;
+      if ((mask & 2) != 0) {
+         serialNumber = this$0.serialNumber;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.productCode;
+      if ((mask & 4) != 0) {
+         productCode = this$0.productCode;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(diagnosable, serialNumber, productCode);
    }
 
    @NotNull

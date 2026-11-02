@@ -57,9 +57,9 @@ public final class DiagnosticTileStateManager extends AbstractBikeGenerationDepe
       Intrinsics.checkNotNullParameter(generationService, "generationService");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
       Intrinsics.checkNotNullParameter(settings, "settings");
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(DiagnosticTileStateManager.DiagnosticTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.diagnosticTileTextProperties = (DiagnosticTileStateManager.DiagnosticTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(DiagnosticTileStateManager.DiagnosticTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.diagnosticTileTextProperties = (DiagnosticTileStateManager.DiagnosticTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.diagnosticTileTextProperties.diagnostic());
       this.getStartTileProperty().iconProperty().set(BdIcon.HEALTH);
       this.getStartTileProperty().iconFillProperty().set(BdColor.DARK_BLUE_TO_LIGHT_BLUE.get());

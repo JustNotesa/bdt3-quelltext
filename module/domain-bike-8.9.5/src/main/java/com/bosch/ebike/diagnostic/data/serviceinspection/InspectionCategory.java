@@ -158,25 +158,25 @@ public final class InspectionCategory {
    }
 
    public static InspectionCategory copy$default(
-      InspectionCategory var0, InspectionCategoryType var1, TYPE_VARIANT var2, String var3, InspectionCategoryName var4, int var5, Object var6
+      InspectionCategory category, InspectionCategoryType type, TYPE_VARIANT typeVariant, String serialNumber, InspectionCategoryName categoryName, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = category.type;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.typeVariant;
+      if ((mask & 2) != 0) {
+         typeVariant = category.typeVariant;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.serialNumber;
+      if ((mask & 4) != 0) {
+         serialNumber = category.serialNumber;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.categoryName;
+      if ((mask & 8) != 0) {
+         categoryName = category.categoryName;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return category.copy(type, typeVariant, serialNumber, categoryName);
    }
 
    @NotNull

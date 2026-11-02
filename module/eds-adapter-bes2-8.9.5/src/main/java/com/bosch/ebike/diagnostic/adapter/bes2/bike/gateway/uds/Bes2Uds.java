@@ -301,160 +301,160 @@ public final class Bes2Uds {
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "componentType";
-         short var64 = 55;
+         short address = 55;
          type$iv = Bes2UdsDataType.ComponentType.INSTANCE;
          componentType = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var64, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
+            name$iv, $this$CallableDp$iv, address, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$4(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "serialNumber";
-         var64 = 20481;
+         address = 20481;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
          serialNumber = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var64, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
+            name$iv, $this$CallableDp$iv, address, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$5(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "hardwareVersion";
-         short var66 = 49;
+         short dataPointAddress = 49;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
          hardwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "softwareVersion";
-         var66 = (byte)53;
+         dataPointAddress = (byte)53;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
          softwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "eventCounterSpeed";
-         var66 = (byte)66;
+         dataPointAddress = (byte)66;
          type$iv = Bes2UdsDataType.BasSpeedEventCounter.INSTANCE;
          eventCounterSpeed = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "silaOffOccurred";
-         var66 = 4101;
+         dataPointAddress = 4101;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
          silaOffOccurred = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "wssMountingTestResult";
-         var66 = 4100;
+         dataPointAddress = 4100;
          type$iv = Bes2UdsDataType.UdsBoolean.INSTANCE;
          wssMountingTestResult = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "numberOfSoftwareUpdates";
-         var66 = 265;
+         dataPointAddress = 265;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
          numberOfSoftwareUpdates = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "absVariant";
-         var66 = 8208;
+         dataPointAddress = 8208;
          type$iv = Bes2UdsDataType.BduAbsVariant.INSTANCE;
          absVariant = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "wssTestStatus";
-         var66 = 8256;
+         dataPointAddress = 8256;
          type$iv = Bes2UdsDataType.BasWssTestStatus.INSTANCE;
          wssTestStatus = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var66, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$13(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BAS$special$$inlined$ReadableDp$DZ5xr6s$13(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "enableRxAndTx";
-         byte[] var74 = new byte[]{40, 0, 1};
-         byte[] var75 = var74;
+         byte[] enableRxAndTxAddressRaw = new byte[]{40, 0, 1};
+         byte[] enableRxAndTxAddress = enableRxAndTxAddressRaw;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
-         Bes2UdsDataType var116 = Bes2UdsDataType.Void.INSTANCE;
+         Bes2UdsDataType enableRxAndTxRetType = Bes2UdsDataType.Void.INSTANCE;
          int $i$f$jacksonTypeRefx = 0;
-         TypeReference var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$1();
+         TypeReference argType = new Bes2Uds$BAS$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
          enableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var75, type$iv, var10006, var116, new Bes2Uds$BAS$special$$inlined$CallableDp$2(), 0, 128, null
+            name$iv, $this$CallableDp$iv, enableRxAndTxAddress, type$iv, argType, enableRxAndTxRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$2(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "disableRxAndTx";
-         byte[] var76 = new byte[]{40, 3, 1};
-         byte[] var77 = var76;
+         byte[] disableRxAndTxAddressRaw = new byte[]{40, 3, 1};
+         byte[] disableRxAndTxAddress = disableRxAndTxAddressRaw;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
-         Bes2UdsDataType var117 = Bes2UdsDataType.Void.INSTANCE;
+         Bes2UdsDataType disableRxAndTxRetType = Bes2UdsDataType.Void.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$3();
+         argType = new Bes2Uds$BAS$special$$inlined$CallableDp$3();
          $i$f$jacksonTypeRefx = 0;
          disableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var77, type$iv, var10006, var117, new Bes2Uds$BAS$special$$inlined$CallableDp$4(), 0, 128, null
+            name$iv, $this$CallableDp$iv, disableRxAndTxAddress, type$iv, argType, disableRxAndTxRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$4(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "eraseMemory";
-         byte[] var78 = new byte[]{49, 1, -1, 0, 1, 1};
-         byte[] var79 = var78;
+         byte[] eraseMemoryAddressRaw = new byte[]{49, 1, -1, 0, 1, 1};
+         byte[] eraseMemoryAddress = eraseMemoryAddressRaw;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         Bes2UdsDataType var118 = Bes2UdsDataType.Void.INSTANCE;
+         Bes2UdsDataType eraseMemoryRetType = Bes2UdsDataType.Void.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$5();
+         argType = new Bes2Uds$BAS$special$$inlined$CallableDp$5();
          $i$f$jacksonTypeRefx = 0;
          eraseMemory = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var79, type$iv, var10006, var118, new Bes2Uds$BAS$special$$inlined$CallableDp$6(), 0, 128, null
+            name$iv, $this$CallableDp$iv, eraseMemoryAddress, type$iv, argType, eraseMemoryRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$6(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "requestDownload";
-         byte[] var80 = new byte[]{52, 0, 65, 1};
-         byte[] var81 = var80;
+         byte[] requestDownloadAddressRaw = new byte[]{52, 0, 65, 1};
+         byte[] requestDownloadAddress = requestDownloadAddressRaw;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         Bes2UdsDataType var119 = Bes2UdsDataType.UdsBytes.INSTANCE;
+         Bes2UdsDataType requestDownloadRetType = Bes2UdsDataType.UdsBytes.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$7();
+         argType = new Bes2Uds$BAS$special$$inlined$CallableDp$7();
          $i$f$jacksonTypeRefx = 0;
          requestDownload = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var81, type$iv, var10006, var119, new Bes2Uds$BAS$special$$inlined$CallableDp$8(), 0, 128, null
+            name$iv, $this$CallableDp$iv, requestDownloadAddress, type$iv, argType, requestDownloadRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$8(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "requestDownloadEncrypted";
-         byte[] var82 = new byte[]{52, 1, 65, 1};
-         byte[] var83 = var82;
+         byte[] requestDownloadEncryptedAddressRaw = new byte[]{52, 1, 65, 1};
+         byte[] requestDownloadEncryptedAddress = requestDownloadEncryptedAddressRaw;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         Bes2UdsDataType var120 = Bes2UdsDataType.UdsBytes.INSTANCE;
+         Bes2UdsDataType requestDownloadEncryptedRetType = Bes2UdsDataType.UdsBytes.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$9();
+         argType = new Bes2Uds$BAS$special$$inlined$CallableDp$9();
          $i$f$jacksonTypeRefx = 0;
          requestDownloadEncrypted = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var83, type$iv, var10006, var120, new Bes2Uds$BAS$special$$inlined$CallableDp$10(), 0, 128, null
+            name$iv, $this$CallableDp$iv, requestDownloadEncryptedAddress, type$iv, argType, requestDownloadEncryptedRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$10(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "checkMemory";
-         byte[] var84 = new byte[]{49, 1, 2, 2, 17, 1, 4};
-         byte[] var85 = var84;
+         byte[] checkMemoryAddressRaw = new byte[]{49, 1, 2, 2, 17, 1, 4};
+         byte[] checkMemoryAddress = checkMemoryAddressRaw;
          type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-         Bes2UdsDataType var121 = Bes2UdsDataType.UdsBytes.INSTANCE;
+         Bes2UdsDataType checkMemoryRetType = Bes2UdsDataType.UdsBytes.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BAS$special$$inlined$CallableDp$11();
+         argType = new Bes2Uds$BAS$special$$inlined$CallableDp$11();
          $i$f$jacksonTypeRefx = 0;
          checkMemory = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var85, type$iv, var10006, var121, new Bes2Uds$BAS$special$$inlined$CallableDp$12(), 0, 128, null
+            name$iv, $this$CallableDp$iv, checkMemoryAddress, type$iv, argType, checkMemoryRetType, new Bes2Uds$BAS$special$$inlined$CallableDp$12(), 0, 128, null
          );
       }
    }
@@ -817,14 +817,14 @@ public final class Bes2Uds {
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$ReadableDp_u2dDZ5xr6s$iv = this;
          name$iv = "statisticComponentCode";
-         byte[] var118 = new byte[]{49, 1, 3, 62};
-         byte[] var119 = var118;
+         byte[] statisticComponentCodeAddressRaw = new byte[]{49, 1, 3, 62};
+         byte[] statisticComponentCodeAddress = statisticComponentCodeAddressRaw;
          type$iv = Bes2UdsDataType.UdsStatisticComponentCodeArgs.INSTANCE;
-         Bes2UdsDataType var173 = Bes2UdsDataType.UdsStatisticComponentCodeResult.INSTANCE;
+         Bes2UdsDataType statisticComponentCodeRetType = Bes2UdsDataType.UdsStatisticComponentCodeResult.INSTANCE;
          int $i$f$jacksonTypeRefx = 4;
-         TypeReference var10007 = new Bes2Uds$BBP$special$$inlined$CallableDp$1();
+         TypeReference argType = new Bes2Uds$BBP$special$$inlined$CallableDp$1();
          this.statisticComponentCode = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, var119, type$iv, var10007, var173, new Bes2Uds$BBP$special$$inlined$CallableDp$2(), $i$f$jacksonTypeRefx
+            name$iv, $this$ReadableDp_u2dDZ5xr6s$iv, statisticComponentCodeAddress, type$iv, argType, statisticComponentCodeRetType, new Bes2Uds$BBP$special$$inlined$CallableDp$2(), $i$f$jacksonTypeRefx
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$ReadableDp_u2dDZ5xr6s$iv = this;
@@ -2018,20 +2018,20 @@ public final class Bes2Uds {
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv = INSTANCE;
          name$iv = "resetAllStatistics";
-         byte[] var243 = new byte[]{49, 1, 3, 82};
-         byte[] var244 = var243;
+         byte[] resetAllStatisticsAddressRaw = new byte[]{49, 1, 3, 82};
+         byte[] resetAllStatisticsAddress = resetAllStatisticsAddressRaw;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
-         Bes2UdsDataType var386 = Bes2UdsDataType.Void.INSTANCE;
+         Bes2UdsDataType resetAllStatisticsRetType = Bes2UdsDataType.Void.INSTANCE;
          int $i$f$jacksonTypeRefx = 0;
-         TypeReference var10006 = new Bes2Uds$BDU$special$$inlined$CallableDp$1();
+         TypeReference argType = new Bes2Uds$BDU$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
          resetAllStatistics = new Bes2UdsDataPoint.CallableDp<>(
             name$iv,
             $this$ReadableEepromManagerDp_u2dDZ5xr6s$iv,
-            var244,
+            resetAllStatisticsAddress,
             type$iv,
-            var10006,
-            var386,
+            argType,
+            resetAllStatisticsRetType,
             new Bes2Uds$BDU$special$$inlined$CallableDp$2(),
             0,
             128,
@@ -2692,15 +2692,15 @@ public final class Bes2Uds {
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "canInterfaceControl";
-         byte[] var62 = new byte[]{47, 2, -112, 3};
-         byte[] var63 = var62;
+         byte[] canInterfaceControlAddressRaw = new byte[]{47, 2, -112, 3};
+         byte[] canInterfaceControlAddress = canInterfaceControlAddressRaw;
          type$iv = Bes2UdsDataType.BaudRate.INSTANCE;
-         Bes2UdsDataType var100 = Bes2UdsDataType.BaudRate.INSTANCE;
+         Bes2UdsDataType canInterfaceControlRetType = Bes2UdsDataType.BaudRate.INSTANCE;
          int $i$f$jacksonTypeRefx = 0;
-         TypeReference var10006 = new Bes2Uds$BUI$special$$inlined$CallableDp$1();
+         TypeReference argType = new Bes2Uds$BUI$special$$inlined$CallableDp$1();
          $i$f$jacksonTypeRefx = 0;
          canInterfaceControl = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var63, type$iv, var10006, var100, new Bes2Uds$BUI$special$$inlined$CallableDp$2(), 0, 128, null
+            name$iv, $this$CallableDp$iv, canInterfaceControlAddress, type$iv, argType, canInterfaceControlRetType, new Bes2Uds$BUI$special$$inlined$CallableDp$2(), 0, 128, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
@@ -2769,79 +2769,79 @@ public final class Bes2Uds {
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "nyonBatteryChargeValue";
-         short var72 = 4;
+         short dataPointAddress = 4;
          type$iv = Bes2UdsDataType.UdsI8.INSTANCE;
          nyonBatteryChargeValue = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$6(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "batteryFblPingCounter";
-         var72 = 624;
+         dataPointAddress = 624;
          type$iv = Bes2UdsDataType.UdsUI16.INSTANCE;
          batteryFblPingCounter = new Bes2UdsDataPoint.ReadableWritableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$5(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableWritableDp$DZ5xr6s$5(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "frontendSoftwareVersion";
-         var72 = 1540;
+         dataPointAddress = 1540;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
          frontendSoftwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$7(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "mapSoftwareVersion";
-         var72 = 1539;
+         dataPointAddress = 1539;
          type$iv = Bes2UdsDataType.Version.INSTANCE;
          mapSoftwareVersion = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$8(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "tripTime";
-         var72 = 577;
+         dataPointAddress = 577;
          type$iv = Bes2UdsDataType.UdsUI32.INSTANCE;
          tripTime = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$9(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "tripDistance";
-         var72 = 582;
+         dataPointAddress = 582;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I32, 1000);
          tripDistance = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$10(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "maxSpeed";
-         var72 = 581;
+         dataPointAddress = 581;
          type$iv = new Bes2UdsDataType.FixedPoint(Bes2UdsDataType.FixedPointRepr.I16, 100);
          maxSpeed = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$11(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "bui330FlashState";
-         var72 = 1545;
+         dataPointAddress = 1545;
          type$iv = Bes2UdsDataType.Bui330FlashState.INSTANCE;
          bui330FlashState = new Bes2UdsDataPoint.ReadableDp<>(
-            name$iv, $this$CallableDp$iv, var72, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
+            name$iv, $this$CallableDp$iv, dataPointAddress, type$iv, new Bes2Uds$BUI$special$$inlined$ReadableDp$DZ5xr6s$12(), 0, 32, null
          );
          this_$iv = Bes2UdsDataPoint.Companion;
          $this$CallableDp$iv = INSTANCE;
          name$iv = "startMassStorageMode";
-         byte[] var80 = new byte[]{49, 1, 6, 9, 0};
-         byte[] var81 = var80;
+         byte[] startMassStorageModeAddressRaw = new byte[]{49, 1, 6, 9, 0};
+         byte[] startMassStorageModeAddress = startMassStorageModeAddressRaw;
          type$iv = Bes2UdsDataType.Void.INSTANCE;
-         Bes2UdsDataType var117 = Bes2UdsDataType.Void.INSTANCE;
+         Bes2UdsDataType startMassStorageModeRetType = Bes2UdsDataType.Void.INSTANCE;
          $i$f$jacksonTypeRefx = 0;
-         var10006 = new Bes2Uds$BUI$special$$inlined$CallableDp$3();
+         argType = new Bes2Uds$BUI$special$$inlined$CallableDp$3();
          $i$f$jacksonTypeRefx = 0;
          bui330StartMassStorageMode = new Bes2UdsDataPoint.CallableDp<>(
-            name$iv, $this$CallableDp$iv, var81, type$iv, var10006, var117, new Bes2Uds$BUI$special$$inlined$CallableDp$4(), 0, 128, null
+            name$iv, $this$CallableDp$iv, startMassStorageModeAddress, type$iv, argType, startMassStorageModeRetType, new Bes2Uds$BUI$special$$inlined$CallableDp$4(), 0, 128, null
          );
       }
    }

@@ -68,11 +68,11 @@ public enum Bes2ComponentContext {
 
       @NotNull
       public final Bes2ComponentContext fromId(byte id) {
-         Bes2ComponentContext[] var2 = Bes2ComponentContext.values();
-         int var3 = 0;
+         Bes2ComponentContext[] enumValues = Bes2ComponentContext.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2ComponentContext value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2ComponentContext value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

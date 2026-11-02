@@ -26,7 +26,7 @@ public interface SecurityModuleRegistry {
    int HIGH_PRIORITY = 0;
    int LOW_PRIORITY = 1000;
 
-   void addSecurityModuleModule(@NotNull SecurityModuleModule var1);
+   void addSecurityModuleModule(@NotNull SecurityModuleModule module);
 
    @Metadata(
       mv = {1, 7, 1},

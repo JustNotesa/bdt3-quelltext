@@ -43,15 +43,15 @@ public final class CapacityTestAssessmentToTextMapper implements Function1<TestR
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.values().length];
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.NO_CAPACITY_TEST.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.CAPACITY_TEST_FAILED.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA_AND_NO_CAPACITY_TEST.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.OUTSIDE_GUARANTEE.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_OUTSIDE_SPEC.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_WITHIN_SPEC.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.NO_CAPACITY_TEST.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.CAPACITY_TEST_FAILED.ordinal()] = 3;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.INCOMPLETE_BBP_DATA_AND_NO_CAPACITY_TEST.ordinal()] = 4;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.OUTSIDE_GUARANTEE.ordinal()] = 5;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_OUTSIDE_SPEC.ordinal()] = 6;
+         switchMapping[com.bosch.ebike.diagnostic.bdp.services.bbpguaranteecheck.api.TestResultAssessment.WITHIN_GUARANTEE_WITHIN_SPEC.ordinal()] = 7;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 
@@ -62,9 +62,9 @@ public final class CapacityTestAssessmentToTextMapper implements Function1<TestR
    public CapacityTestAssessmentToTextMapper(@NotNull BdPropertiesFactory propertiesFactory) {
       super();
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
-      TextProperties var10001 = propertiesFactory.createTextProperties(BctOverviewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026verviewTexts::class.java)");
-      this.bctOverviewTexts = (BctOverviewTexts)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(BctOverviewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026verviewTexts::class.java)");
+      this.bctOverviewTexts = (BctOverviewTexts)textProperties;
    }
 
    @NotNull

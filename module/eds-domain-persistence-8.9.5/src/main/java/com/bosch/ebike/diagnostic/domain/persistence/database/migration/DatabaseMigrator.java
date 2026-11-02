@@ -121,16 +121,16 @@ public final class DatabaseMigrator {
    public final boolean doConnectionTest() {
       try {
          var e = this.getConnection();
-         Throwable var2 = null;
+         Throwable connectionThrowable = null;
 
          try {
             Connection it = (Connection)e;
             return true;
-         } catch (Throwable var9) {
-            var2 = var9;
-            throw var9;
+         } catch (Throwable caughtThrowable) {
+            connectionThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(e, var2);
+            AutoCloseableKt.closeFinally(e, connectionThrowable);
          }
       } catch (Exception e) {
          LOGGER.error(e.getMessage(), e);
@@ -141,39 +141,39 @@ public final class DatabaseMigrator {
    @NotNull
    public final MigrationMode checkSchemaVersion() throws Exception {
       LOGGER.trace("Check schema version");
-      var var1 = this.getConnection();
-      Throwable var2 = null;
+      var connection = this.getConnection();
+      Throwable connectionThrowable = null;
 
       try {
-         Connection session = (Connection)var1;
+         Connection session = (Connection)connection;
          session.setAutoCommit(false);
 
          try {
-            var var5 = session.createStatement();
+            var statement = session.createStatement();
             Throwable e = null;
 
             try {
-               Statement stmt = (Statement)var5;
+               Statement stmt = (Statement)statement;
                stmt.execute(this.createSchemaVersionTableIfNotExists());
                Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
                Integer version = this.getCurrentSchemaVersion(stmt);
                session.commit();
                return Companion.getMigrationModeForVersion(version);
-            } catch (Throwable var22) {
-               e = var22;
-               throw var22;
+            } catch (Throwable statementThrowable) {
+               e = statementThrowable;
+               throw statementThrowable;
             } finally {
-               AutoCloseableKt.closeFinally(var5, e);
+               AutoCloseableKt.closeFinally(statement, e);
             }
          } catch (Exception e) {
             session.rollback();
             throw e;
          }
-      } catch (Throwable var25) {
-         var2 = var25;
-         throw var25;
+      } catch (Throwable caughtThrowable) {
+         connectionThrowable = caughtThrowable;
+         throw caughtThrowable;
       } finally {
-         AutoCloseableKt.closeFinally(var1, var2);
+         AutoCloseableKt.closeFinally(connection, connectionThrowable);
       }
    }
 
@@ -181,45 +181,45 @@ public final class DatabaseMigrator {
    public final Either<ErrorResult, MigrationInformation> migrate() {
       LOGGER.trace("Start DB migration");
 
-      Either var1;
+      Either result;
       try {
-         var1 = this.doMigrate();
+         result = this.doMigrate();
       } catch (Exception e) {
          LOGGER.error("Error during migration!", e);
-         Either var10000 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
-         var1 = var10000;
+         Either leftResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      LOGGER.error(\"Er\u2026ExceptionThrown(e))\n    }");
+         result = leftResult;
       }
 
-      return var1;
+      return result;
    }
 
    // Kotlin deklariert hier keine Ausnahmen: die geprüften Ausnahmen der Aufrufe laufen unverändert
    // in migrate() weiter, das sie als Exception fängt.
    private final Either<ErrorResult, MigrationInformation> doMigrate() throws Exception {
-      var var1 = this.getConnection();
-      Throwable var2 = null;
+      var connection = this.getConnection();
+      Throwable connectionThrowable = null;
 
       try {
-         Connection session = (Connection)var1;
+         Connection session = (Connection)connection;
          session.setAutoCommit(false);
          var migrationInformation = session.createStatement();
          Throwable dialect = null;
 
-         Integer var52;
+         Integer startingVersionValue;
          try {
             Statement stmt = (Statement)migrationInformation;
             stmt.execute(this.createSchemaVersionTableIfNotExists());
             Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
-            var52 = this.getCurrentSchemaVersion(stmt);
-         } catch (Throwable var42) {
-            dialect = var42;
-            throw var42;
+            startingVersionValue = this.getCurrentSchemaVersion(stmt);
+         } catch (Throwable caughtThrowable) {
+            dialect = caughtThrowable;
+            throw caughtThrowable;
          } finally {
             AutoCloseableKt.closeFinally(migrationInformation, dialect);
          }
 
-         Integer startingVersion = var52;
+         Integer startingVersion = startingVersionValue;
          if (startingVersion != null && startingVersion >= 0 && startingVersion <= 30) {
             Object migrationInformationx = null;
             migrationInformationx = new MigrationInformation(startingVersion, SetsKt.emptySet());
@@ -227,19 +227,19 @@ public final class DatabaseMigrator {
 
             boolean done;
             do {
-               var var54 = session.createStatement();
-               Throwable var10 = null;
+               var statement = session.createStatement();
+               Throwable statementThrowable = null;
 
-               boolean var55;
+               boolean doneValue;
                try {
-                  Statement stmt = (Statement)var54;
+                  Statement stmt = (Statement)statement;
                   Intrinsics.checkNotNullExpressionValue(stmt, "stmt");
-                  Integer var63 = this.getCurrentSchemaVersion(stmt);
-                  Intrinsics.checkNotNull(var63);
-                  int version = var63;
+                  Integer currentVersionValue = this.getCurrentSchemaVersion(stmt);
+                  Intrinsics.checkNotNull(currentVersionValue);
+                  int version = currentVersionValue;
                   MigrationAction action = MigrationScripts.INSTANCE.getForVersion(startingVersion, version, this.dbConf.getDialect());
-                  MigrationAction var15 = action;
-                  if (var15 instanceof MigrationAction.AutoReCreateTable) {
+                  MigrationAction actionValue = action;
+                  if (actionValue instanceof MigrationAction.AutoReCreateTable) {
                      Iterable $this$forEach$iv = ((MigrationAction.AutoReCreateTable)action).getTablesToDelete();
 
                      for (Object element$iv : $this$forEach$iv) {
@@ -249,53 +249,53 @@ public final class DatabaseMigrator {
 
                      session.commit();
                      HibernateConnector connector = this.connectorFactory.get(this.dbConf, this.creds, ((MigrationAction.AutoReCreateTable)action).getTables());
-                     String var10001 = ConnectionMode.CREATE.getModeName();
-                     Intrinsics.checkNotNullExpressionValue(var10001, "CREATE.modeName");
-                     connector.connectToDatabase(var10001);
+                     String modeNameValue = ConnectionMode.CREATE.getModeName();
+                     Intrinsics.checkNotNullExpressionValue(modeNameValue, "CREATE.modeName");
+                     connector.connectToDatabase(modeNameValue);
                      connector.shutdown();
-                  } else if (var15 instanceof MigrationAction.InteractiveMigration) {
+                  } else if (actionValue instanceof MigrationAction.InteractiveMigration) {
                      ((MigrationAction.InteractiveMigration)action).getAction().invoke(new DatabaseMigrator.doMigrate$1$done$1$2(session), stmt, dialectx);
-                  } else if (var15 instanceof MigrationAction.SimpleMigration) {
+                  } else if (actionValue instanceof MigrationAction.SimpleMigration) {
                      Iterable $this$forEach$iv = ((MigrationAction.SimpleMigration)action).getCommands();
 
                      for (Object element$iv : $this$forEach$iv) {
                         String it = (String)element$iv;
                         stmt.execute(it);
                      }
-                  } else if (var15 instanceof MigrationAction.None) {
+                  } else if (actionValue instanceof MigrationAction.None) {
                   }
 
                   migrationInformationx = ((MigrationInformation)migrationInformationx).merge(
                      new MigrationInformation(action.getNewVersion(), action.getChangedTables())
                   );
                   stmt.execute(this.updateSchemaVersion(((MigrationInformation)migrationInformationx).getVersion()));
-                  var55 = 30 == ((MigrationInformation)migrationInformationx).getVersion();
-               } catch (Throwable var44) {
-                  var10 = var44;
-                  throw var44;
+                  doneValue = 30 == ((MigrationInformation)migrationInformationx).getVersion();
+               } catch (Throwable caughtThrowable) {
+                  statementThrowable = caughtThrowable;
+                  throw caughtThrowable;
                } finally {
-                  AutoCloseableKt.closeFinally(var54, var10);
+                  AutoCloseableKt.closeFinally(statement, statementThrowable);
                }
 
-               done = var55;
+               done = doneValue;
             } while (!done);
 
             session.commit();
-            Either var64 = Either.right(migrationInformationx);
-            Intrinsics.checkNotNullExpressionValue(var64, "right(migrationInformation)");
-            return var64;
+            Either rightResult = Either.right(migrationInformationx);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(migrationInformation)");
+            return rightResult;
          } else {
             String msg = "trying to migrate on an empty DB!";
             LOGGER.error(msg);
-            Either var10000 = Either.left(new Forbidden(msg));
-            Intrinsics.checkNotNullExpressionValue(var10000, "left(Forbidden(msg))");
-            return var10000;
+            Either leftResult = Either.left(new Forbidden(msg));
+            Intrinsics.checkNotNullExpressionValue(leftResult, "left(Forbidden(msg))");
+            return leftResult;
          }
-      } catch (Throwable var46) {
-         var2 = var46;
-         throw var46;
+      } catch (Throwable caughtThrowable) {
+         connectionThrowable = caughtThrowable;
+         throw caughtThrowable;
       } finally {
-         AutoCloseableKt.closeFinally(var1, var2);
+         AutoCloseableKt.closeFinally(connection, connectionThrowable);
       }
    }
 
@@ -342,11 +342,11 @@ public final class DatabaseMigrator {
    }
 
    private final Integer getCurrentSchemaVersion(Statement stmt) throws SQLException {
-      var var2 = stmt.executeQuery("SELECT version FROM SCHEMA_VERSIONS WHERE id=0");
-      Throwable var3 = null;
+      var resultSet = stmt.executeQuery("SELECT version FROM SCHEMA_VERSIONS WHERE id=0");
+      Throwable resultSetThrowable = null;
 
       try {
-         ResultSet objects = (ResultSet)var2;
+         ResultSet objects = (ResultSet)resultSet;
          if (!objects.next()) {
             stmt.executeUpdate("INSERT INTO SCHEMA_VERSIONS VALUES(0, 30)");
             return null;
@@ -355,19 +355,19 @@ public final class DatabaseMigrator {
             LOGGER.debug("Current version is: '{}'", version);
             return version;
          }
-      } catch (Throwable var11) {
-         var3 = var11;
-         throw var11;
+      } catch (Throwable caughtThrowable) {
+         resultSetThrowable = caughtThrowable;
+         throw caughtThrowable;
       } finally {
-         AutoCloseableKt.closeFinally(var2, var3);
+         AutoCloseableKt.closeFinally(resultSet, resultSetThrowable);
       }
    }
 
    @NotNull
    public final Dialect getDialect() throws InstantiationException, IllegalAccessException, InvocationTargetException, NoSuchMethodException, ClassNotFoundException {
-      Dialect var10000 = this.dbConf.getDialect().getDialect();
-      Intrinsics.checkNotNullExpressionValue(var10000, "dbConf.dialect.dialect");
-      return var10000;
+      Dialect dialectValue = this.dbConf.getDialect().getDialect();
+      Intrinsics.checkNotNullExpressionValue(dialectValue, "dbConf.dialect.dialect");
+      return dialectValue;
    }
 
    private final Connection getConnection() throws SQLException {
@@ -412,17 +412,17 @@ public final class DatabaseMigrator {
 
       @NotNull
       public final MigrationMode getMigrationModeForVersion(@Nullable Integer version) {
-         MigrationMode var10000;
+         MigrationMode migrationMode;
          if (version == null) {
-            var10000 = new MigrationMode.AllOk(ConnectionMode.CREATE);
+            migrationMode = new MigrationMode.AllOk(ConnectionMode.CREATE);
          } else {
-            byte var2 = 30;
-            var10000 = version == var2
+            byte currentVersion = 30;
+            migrationMode = version == currentVersion
                ? new MigrationMode.AllOk(ConnectionMode.VALIDATE)
                : (version < 30 ? new MigrationMode.MigrationNeeded() : new MigrationMode.BdpUpgradeNeeded());
          }
 
-         return var10000;
+         return migrationMode;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -449,6 +449,6 @@ public final class DatabaseMigrator {
    )
    public interface Factory {
       @NotNull
-      DatabaseMigrator get(@NotNull DbConf var1, @javax.annotation.Nullable @Nullable Credentials var2);
+      DatabaseMigrator get(@NotNull DbConf dbConf, @javax.annotation.Nullable @Nullable Credentials creds);
    }
 }

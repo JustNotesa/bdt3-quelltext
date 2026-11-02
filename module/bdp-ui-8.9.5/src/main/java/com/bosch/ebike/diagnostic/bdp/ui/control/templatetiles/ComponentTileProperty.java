@@ -76,6 +76,6 @@ public class ComponentTileProperty extends TilePropertyBase<DiagnosticOverviewCo
    }
 
    public interface Provider {
-      ComponentTileProperty get(@Nullable DiagnosticOverviewComponent var1, @Nullable Flow<DiagnosticOverviewComponent> var2);
+      ComponentTileProperty get(@Nullable DiagnosticOverviewComponent firstDiagnosableValue, @Nullable Flow<DiagnosticOverviewComponent> diagnosableFlow);
    }
 }

@@ -148,11 +148,11 @@ public class ServiceCaseService extends AbstractParticipant {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.values().length];
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_CREATE.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_UPDATE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.SP_UPDATE.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.values().length];
+         mapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_CREATE.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.IBD_UPDATE.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicecase.ServiceCaseService.UseCase.SP_UPDATE.ordinal()] = 3;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -223,12 +223,12 @@ public class ServiceCaseService extends AbstractParticipant {
    public final Either<ErrorResult, Pair<SubscribableProgress, URI>> createCase(@NotNull CaseParameters parameters) {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
       LOGGER.debug("Create service case requested");
-      Either var10000;
+      Either result;
       if (!this.permissionsService.hasPermissionNow(Permission.SERVICE_SERVICE_CASE_CREATE)) {
-         var10000 = Either.left(new Forbidden("Current user does not have the permission to create service cases."));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026e service cases.\"))\n    }");
+         result = Either.left(new Forbidden("Current user does not have the permission to create service cases."));
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026e service cases.\"))\n    }");
       } else {
-         var10000 = this.uploadAttachmentAndOpenBrowser(
+         result = this.uploadAttachmentAndOpenBrowser(
                ServiceCaseService.UseCase.IBD_CREATE,
                parameters.getDealerReportJson(),
                parameters.getBctBbpData(),
@@ -236,22 +236,22 @@ public class ServiceCaseService extends AbstractParticipant {
                parameters.getBrowseTo()
             )
             .mapRight(ServiceCaseService::createCase$lambda$0);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      uploadAttachment\u2026st, second)\n      }\n    }");
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      uploadAttachment\u2026st, second)\n      }\n    }");
       }
 
-      return var10000;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, Pair<SubscribableProgress, URI>> updateCase(@NotNull CaseParameters parameters) {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
       LOGGER.debug("Update service case requested");
-      Either var10000;
+      Either result;
       if (!this.permissionsService.hasPermissionNow(Permission.SERVICE_SERVICE_CASE_UPDATE)) {
-         var10000 = Either.left(new Forbidden("Current user does not have the permission to update service cases."));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026e service cases.\"))\n    }");
+         result = Either.left(new Forbidden("Current user does not have the permission to update service cases."));
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026e service cases.\"))\n    }");
       } else {
-         var10000 = this.uploadAttachmentAndOpenBrowser(
+         result = this.uploadAttachmentAndOpenBrowser(
                ServiceCaseService.UseCase.IBD_UPDATE,
                parameters.getDealerReportJson(),
                parameters.getBctBbpData(),
@@ -259,10 +259,10 @@ public class ServiceCaseService extends AbstractParticipant {
                parameters.getBrowseTo()
             )
             .mapRight(ServiceCaseService::updateCase$lambda$1);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      uploadAttachment\u2026st, second)\n      }\n    }");
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      uploadAttachment\u2026st, second)\n      }\n    }");
       }
 
-      return var10000;
+      return result;
    }
 
    @NotNull
@@ -272,42 +272,42 @@ public class ServiceCaseService extends AbstractParticipant {
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
       if (RoleType.SP != currentRole) {
          LOGGER.error("This function is reserved for service partners.");
-         Either var12 = Either.left(new Forbidden("This function is reserved for service partners."));
-         Intrinsics.checkNotNullExpressionValue(var12, "left(ErrorResult.Forbidd\u2026ROR_MESSAGE_ROLE_NOT_SP))");
-         return var12;
+         Either forbiddenResult = Either.left(new Forbidden("This function is reserved for service partners."));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidd\u2026ROR_MESSAGE_ROLE_NOT_SP))");
+         return forbiddenResult;
       }
 
       if (!ServiceCaseIdValidationUtils.isValidCaseId(id)) {
          String msg = "Given case id " + id + " is invalid";
-         Either var11 = Either.left(new InvalidCaseId(msg));
-         Intrinsics.checkNotNullExpressionValue(var11, "left(ServiceCaseServiceA\u2026rrors.InvalidCaseId(msg))");
-         return var11;
+         Either invalidCaseIdResult = Either.left(new InvalidCaseId(msg));
+         Intrinsics.checkNotNullExpressionValue(invalidCaseIdResult, "left(ServiceCaseServiceA\u2026rrors.InvalidCaseId(msg))");
+         return invalidCaseIdResult;
       }
 
       CaseExistsResponse result = this.cloudFacade.caseExists(id);
       if (result instanceof CaseExistsResponseError) {
          String msg = "Error checking existence of case with id " + id;
          LOGGER.error(msg);
-         Either var10 = Either.left(new HttpError(msg));
-         Intrinsics.checkNotNullExpressionValue(var10, "left(ServiceCaseServiceA\u2026ss.Errors.HttpError(msg))");
-         return var10;
+         Either httpErrorResult = Either.left(new HttpError(msg));
+         Intrinsics.checkNotNullExpressionValue(httpErrorResult, "left(ServiceCaseServiceA\u2026ss.Errors.HttpError(msg))");
+         return httpErrorResult;
       }
 
-      com.bosch.ebike.diagnostic.base.domain.obc.service.obc.servicecase.CloudServiceCaseFacade.CaseExists var10000 = (com.bosch.ebike.diagnostic.base.domain.obc.service.obc.servicecase.CloudServiceCaseFacade.CaseExists)result;
+      com.bosch.ebike.diagnostic.base.domain.obc.service.obc.servicecase.CloudServiceCaseFacade.CaseExists caseExists = (com.bosch.ebike.diagnostic.base.domain.obc.service.obc.servicecase.CloudServiceCaseFacade.CaseExists)result;
       if ((com.bosch.ebike.diagnostic.base.domain.obc.service.obc.servicecase.CloudServiceCaseFacade.CaseExists)result != null) {
-         String var7 = var10000.getSalesforceId();
-         if (var7 != null) {
-            String salesForceId = var7;
+         String rawSalesForceId = caseExists.getSalesforceId();
+         if (rawSalesForceId != null) {
+            String salesForceId = rawSalesForceId;
             LOGGER.info("Successfully found service case with id {} (internal id {})", id, salesForceId);
-            Either var9 = Either.right(salesForceId);
-            Intrinsics.checkNotNullExpressionValue(var9, "right(salesForceId)");
-            return var9;
+            Either rightResult = Either.right(salesForceId);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(salesForceId)");
+            return rightResult;
          }
       }
 
-      Either var8 = Either.left(new InvalidCaseId("Case id is null"));
-      Intrinsics.checkNotNullExpressionValue(var8, "left(\n      ServiceCaseS\u2026aseId(\"Case id is null\"))");
-      return var8;
+      Either nullCaseIdResult = Either.left(new InvalidCaseId("Case id is null"));
+      Intrinsics.checkNotNullExpressionValue(nullCaseIdResult, "left(\n      ServiceCaseS\u2026aseId(\"Case id is null\"))");
+      return nullCaseIdResult;
    }
 
    @NotNull
@@ -321,37 +321,37 @@ public class ServiceCaseService extends AbstractParticipant {
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
       if (RoleType.SP != currentRole) {
          LOGGER.error("This function is reserved for service partners.");
-         Either var25 = Either.left(new Forbidden("This function is reserved for service partners."));
-         Intrinsics.checkNotNullExpressionValue(var25, "left(ErrorResult.Forbidd\u2026ROR_MESSAGE_ROLE_NOT_SP))");
-         return var25;
+         Either forbiddenResult = Either.left(new Forbidden("This function is reserved for service partners."));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidd\u2026ROR_MESSAGE_ROLE_NOT_SP))");
+         return forbiddenResult;
       } else if (!ServiceCaseIdValidationUtils.isValidSalesForceId(id)) {
-         String var17 = "Given internal id %s is invalid";
-         Object[] var18 = new Object[]{id};
-         var18 = var18;
-         String var23 = String.format(var17, Arrays.copyOf(var18, var18.length));
-         Intrinsics.checkNotNullExpressionValue(var23, "format(format, *args)");
-         String msg = var23;
+         String format = "Given internal id %s is invalid";
+         Object[] args = new Object[]{id};
+         args = args;
+         String formattedMsg = String.format(format, Arrays.copyOf(args, args.length));
+         Intrinsics.checkNotNullExpressionValue(formattedMsg, "format(format, *args)");
+         String msg = formattedMsg;
          LOGGER.error(msg);
-         Either var24 = Either.left(new InvalidCaseId(msg));
-         Intrinsics.checkNotNullExpressionValue(var24, "left(ServiceCaseServiceA\u2026rrors.InvalidCaseId(msg))");
-         return var24;
+         Either invalidCaseIdResult = Either.left(new InvalidCaseId(msg));
+         Intrinsics.checkNotNullExpressionValue(invalidCaseIdResult, "left(ServiceCaseServiceA\u2026rrors.InvalidCaseId(msg))");
+         return invalidCaseIdResult;
       } else {
          Either attachmentResult = this.uploadAttachmentAndOpenBrowser(
             ServiceCaseService.UseCase.SP_UPDATE, dealerReportJson, bctBbpDetailsData, metaData, browseTo
          );
          if (attachmentResult.isLeft()) {
             LOGGER.error("Error creating attachment {}", attachmentResult.getLeft());
-            Either var22 = attachmentResult.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var22, "attachmentResult.coerceLeft()");
-            return var22;
+            Either coercedLeft = attachmentResult.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(coercedLeft, "attachmentResult.coerceLeft()");
+            return coercedLeft;
          } else {
-            Triple var9 = (Triple)attachmentResult.getRight();
-            SubscribableProgress uploadProgress = (SubscribableProgress)var9.component1();
-            UUID attachmentId = (UUID)var9.component3();
+            Triple attachmentTriple = (Triple)attachmentResult.getRight();
+            SubscribableProgress uploadProgress = (SubscribableProgress)attachmentTriple.component1();
+            UUID attachmentId = (UUID)attachmentTriple.component3();
             if (attachmentId == null) {
-               Either var21 = Either.left(new ErrorMessage("Attachment ID is null"));
-               Intrinsics.checkNotNullExpressionValue(var21, "left(ErrorResult.ErrorMe\u2026\"Attachment ID is null\"))");
-               return var21;
+               Either nullAttachmentIdResult = Either.left(new ErrorMessage("Attachment ID is null"));
+               Intrinsics.checkNotNullExpressionValue(nullAttachmentIdResult, "left(ErrorResult.ErrorMe\u2026\"Attachment ID is null\"))");
+               return nullAttachmentIdResult;
             } else {
                SubscribableProgress updateCaseProgress = new SubscribableProgress();
                Supplier[] overallProgress = new Supplier[]{
@@ -363,9 +363,9 @@ public class ServiceCaseService extends AbstractParticipant {
                uploadProgress.subscribeAndReadAborted(x$0 -> ServiceCaseService.updateCaseServicePartner$lambda$5(updateCaseProgress, (ErrorResult)x$0));
                LOGGER.info("Successfully updated service case with id {}", id);
                Pair pair = new Pair<>(overallProgressx, (URI)null);
-               Either var10000 = Either.right(pair);
-               Intrinsics.checkNotNullExpressionValue(var10000, "right(pair)");
-               return var10000;
+               Either rightResult = Either.right(pair);
+               Intrinsics.checkNotNullExpressionValue(rightResult, "right(pair)");
+               return rightResult;
             }
          }
       }
@@ -383,24 +383,24 @@ public class ServiceCaseService extends AbstractParticipant {
       Intrinsics.checkNotNullParameter(browseTo, "browseTo");
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
       if (!this.isValidRoleForUseCase(currentRole, useCase)) {
-         String var18 = "Attempted to create/update ticket with role %s";
-         Object[] var19 = new Object[]{currentRole};
-         var19 = var19;
-         String var28 = String.format(var18, Arrays.copyOf(var19, var19.length));
-         Intrinsics.checkNotNullExpressionValue(var28, "format(format, *args)");
-         String msg = var28;
+         String format = "Attempted to create/update ticket with role %s";
+         Object[] args = new Object[]{currentRole};
+         args = args;
+         String formattedMsg = String.format(format, Arrays.copyOf(args, args.length));
+         Intrinsics.checkNotNullExpressionValue(formattedMsg, "format(format, *args)");
+         String msg = formattedMsg;
          LOGGER.error(msg);
-         Either var29 = Either.left(new Forbidden(msg));
-         Intrinsics.checkNotNullExpressionValue(var29, "left(ErrorResult.Forbidden(msg))");
-         return var29;
+         Either forbiddenResult = Either.left(new Forbidden(msg));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidden(msg))");
+         return forbiddenResult;
       }
 
       File zipFile = this.attachmentGenerator.createBikeDataAndLogsZip(dealerReportJson, (Map)bctBbpData, (Map)metaData);
       if (zipFile == null) {
          LOGGER.error("Zip file was null");
-         Either var27 = Either.left(new ErrorMessage("Failed to create zip file to attach!"));
-         Intrinsics.checkNotNullExpressionValue(var27, "left(ErrorResult.ErrorMe\u2026E_ATTACHMENT_ZIP_FAILED))");
-         return var27;
+         Either zipFailedResult = Either.left(new ErrorMessage("Failed to create zip file to attach!"));
+         Intrinsics.checkNotNullExpressionValue(zipFailedResult, "left(ErrorResult.ErrorMe\u2026E_ATTACHMENT_ZIP_FAILED))");
+         return zipFailedResult;
       }
 
       AttachmentResponse response = this.cloudFacade.createAttachmentInBackend(zipFile);
@@ -408,9 +408,9 @@ public class ServiceCaseService extends AbstractParticipant {
       if (attachment == null) {
          LOGGER.error("Response was null");
          this.deleteParentDirectoryOf(zipFile);
-         Either var26 = Either.left(new ErrorMessage("Failed to create attachment on backend!"));
-         Intrinsics.checkNotNullExpressionValue(var26, "left(ErrorResult.ErrorMe\u2026E_ADD_ATTACHMENT_FAILED))");
-         return var26;
+         Either attachmentFailedResult = Either.left(new ErrorMessage("Failed to create attachment on backend!"));
+         Intrinsics.checkNotNullExpressionValue(attachmentFailedResult, "left(ErrorResult.ErrorMe\u2026E_ADD_ATTACHMENT_FAILED))");
+         return attachmentFailedResult;
       }
 
       URI uploadUrl;
@@ -419,48 +419,48 @@ public class ServiceCaseService extends AbstractParticipant {
       } catch (URISyntaxException e) {
          LOGGER.error("Redirection URL is invalid: {}", e.getMessage());
          this.deleteParentDirectoryOf(zipFile);
-         Either var22 = Either.left(new ErrorMessage("Redirected URL is invalid!"));
-         Intrinsics.checkNotNullExpressionValue(var22, "left(ErrorResult.ErrorMe\u2026_REDIRECTED_URL_INVALID))");
-         return var22;
+         Either invalidUrlResult = Either.left(new ErrorMessage("Redirected URL is invalid!"));
+         Intrinsics.checkNotNullExpressionValue(invalidUrlResult, "left(ErrorResult.ErrorMe\u2026_REDIRECTED_URL_INVALID))");
+         return invalidUrlResult;
       } catch (NullPointerException e) {
          LOGGER.error("Redirection URL is invalid: {}", e.getMessage());
          this.deleteParentDirectoryOf(zipFile);
-         Either var10000 = Either.left(new ErrorMessage("Redirected URL is invalid!"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ErrorResult.ErrorMe\u2026_REDIRECTED_URL_INVALID))");
-         return var10000;
+         Either invalidUrlResult = Either.left(new ErrorMessage("Redirected URL is invalid!"));
+         Intrinsics.checkNotNullExpressionValue(invalidUrlResult, "left(ErrorResult.ErrorMe\u2026_REDIRECTED_URL_INVALID))");
+         return invalidUrlResult;
       }
 
       URI browseToCreateCaseUri = uploadUrl;
-      String var23 = attachment.getUploadUrl();
-      if (var23 == null) {
-         Either var25 = Either.left(new ErrorMessage("upload URL is null"));
-         Intrinsics.checkNotNullExpressionValue(var25, "left(ErrorResult.ErrorMe\u2026ge(\"upload URL is null\"))");
-         return var25;
+      String rawUploadUrl = attachment.getUploadUrl();
+      if (rawUploadUrl == null) {
+         Either nullUploadUrlResult = Either.left(new ErrorMessage("upload URL is null"));
+         Intrinsics.checkNotNullExpressionValue(nullUploadUrlResult, "left(ErrorResult.ErrorMe\u2026ge(\"upload URL is null\"))");
+         return nullUploadUrlResult;
       } else {
-         String uploadUrlx = var23;
+         String uploadUrlx = rawUploadUrl;
          SubscribableProgress subscribableProgress = this.uploadFile(uploadUrlx, zipFile);
          subscribableProgress.subscribeAndReadCompleted(x$0 -> ServiceCaseService.uploadAttachmentAndOpenBrowser$lambda$7(this, zipFile, browseToCreateCaseUri, browseTo, x$0));
          subscribableProgress.subscribeAndReadAborted(x$0 -> ServiceCaseService.uploadAttachmentAndOpenBrowser$lambda$8(this, zipFile, (ErrorResult)x$0));
          UUID attachmentId = response.getAttachmentId();
          Triple result = new Triple<>(subscribableProgress, browseToCreateCaseUri, attachmentId);
-         Either var24 = Either.right(result);
-         Intrinsics.checkNotNullExpressionValue(var24, "right(result)");
-         return var24;
+         Either rightResult = Either.right(result);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(result)");
+         return rightResult;
       }
    }
 
    public static Either uploadAttachmentAndOpenBrowser$default(
-      ServiceCaseService var0, ServiceCaseService.UseCase var1, String var2, Map var3, Map var4, ThrowingConsumer var5, int var6, Object var7
+      ServiceCaseService service, ServiceCaseService.UseCase useCase, String dealerReportJson, Map bctBbpData, Map metaData, ThrowingConsumer browseTo, int mask, Object marker
    ) {
-      if (var7 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: uploadAttachmentAndOpenBrowser");
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = null;
+      if ((mask & 2) != 0) {
+         dealerReportJson = null;
       }
 
-      return var0.uploadAttachmentAndOpenBrowser(var1, var2, var3, var4, var5);
+      return service.uploadAttachmentAndOpenBrowser(useCase, dealerReportJson, bctBbpData, metaData, browseTo);
    }
 
    private final boolean isValidRoleForUseCase(RoleType currentRole, ServiceCaseService.UseCase useCase) {
@@ -487,9 +487,9 @@ public class ServiceCaseService extends AbstractParticipant {
    public SubscribableProgress uploadFile(@NotNull String uploadUrl, @NotNull File zipFile) {
       Intrinsics.checkNotNullParameter(uploadUrl, "uploadUrl");
       Intrinsics.checkNotNullParameter(zipFile, "zipFile");
-      SubscribableProgress var10000 = this.httpHelper.uploadFileAsync(uploadUrl, zipFile, "application/zip");
-      Intrinsics.checkNotNullExpressionValue(var10000, "httpHelper.uploadFileAsy\u2026pFile, \"application/zip\")");
-      return var10000;
+      SubscribableProgress uploadProgress = this.httpHelper.uploadFileAsync(uploadUrl, zipFile, "application/zip");
+      Intrinsics.checkNotNullExpressionValue(uploadProgress, "httpHelper.uploadFileAsy\u2026pFile, \"application/zip\")");
+      return uploadProgress;
    }
 
    @Nullable
@@ -497,62 +497,62 @@ public class ServiceCaseService extends AbstractParticipant {
       Intrinsics.checkNotNullParameter(attachment, "attachment");
       Intrinsics.checkNotNullParameter(useCase, "useCase");
       boolean useEmbeddedBrowser = this.settings.get(Setting.EnableEmbeddedBrowser);
-      ExternalSystemUrl var10000 = this.getExternalSystemUrl(useCase, useEmbeddedBrowser);
-      if (var10000 == null) {
+      ExternalSystemUrl externalSystemUrlValue = this.getExternalSystemUrl(useCase, useEmbeddedBrowser);
+      if (externalSystemUrlValue == null) {
          return null;
       }
 
-      ExternalSystemUrl externalSystemUrl = var10000;
+      ExternalSystemUrl externalSystemUrl = externalSystemUrlValue;
       Pair[] uriString = new Pair[1];
-      Pair var10002;
-      String var10005 = attachment.getTransactionId();
-      if (var10005 == null) {
-         var10005 = "";
+      Pair transactionIdPair;
+      String transactionId = attachment.getTransactionId();
+      if (transactionId == null) {
+         transactionId = "";
       }
 
-      var10002 = new Pair("transactionId", var10005);
-      uriString[0] = var10002;
+      transactionIdPair = new Pair("transactionId", transactionId);
+      uriString[0] = transactionIdPair;
       Map params = MapsKt.mutableMapOf(uriString);
       if (useEmbeddedBrowser) {
-         Map var9 = params;
-         String var7 = "lang";
-         BdLanguage var11 = this.settings.get(Setting.Language);
-         if (var11 == null) {
-            var11 = DEFAULT_LANGUAGE;
+         Map mutableParams = params;
+         String langParameter = "lang";
+         BdLanguage language = this.settings.get(Setting.Language);
+         if (language == null) {
+            language = DEFAULT_LANGUAGE;
          }
 
-         String var12 = var11.getLanguageTag();
-         Intrinsics.checkNotNullExpressionValue(var12, "settings[Setting.Languag\u2026ULT_LANGUAGE).languageTag");
-         String var8 = var12;
-         var9.put(var7, var8);
+         String languageTag = language.getLanguageTag();
+         Intrinsics.checkNotNullExpressionValue(languageTag, "settings[Setting.Languag\u2026ULT_LANGUAGE).languageTag");
+         String languageTagValue = languageTag;
+         mutableParams.put(langParameter, languageTagValue);
       }
 
-      String var13;
+      String urlString;
       try {
-         var13 = this.buildServiceCaseUrl(externalSystemUrl, params).toString();
+         urlString = this.buildServiceCaseUrl(externalSystemUrl, params).toString();
       } catch (MalformedURLException e) {
          // Kotlin kennt keine gepr\u00fcften Ausnahmen: buildBrowseToUri deklariert (wie im Bytecode) nur
          // URISyntaxException - MalformedURLException wird unver\u00e4ndert weitergereicht (sneakyThrow).
          throw ServiceCaseService.<RuntimeException>uri$sneakyThrow(e);
       }
 
-      Intrinsics.checkNotNullExpressionValue(var13, "buildServiceCaseUrl(exte\u2026emUrl, params).toString()");
-      String uriStringx = var13;
+      Intrinsics.checkNotNullExpressionValue(urlString, "buildServiceCaseUrl(exte\u2026emUrl, params).toString()");
+      String uriStringx = urlString;
       return uri$init(uriStringx);
    }
 
    private final ExternalSystemUrl getExternalSystemUrl(ServiceCaseService.UseCase useCase, boolean useEmbeddedBrowser) {
-      ExternalSystemUrl var10000;
+      ExternalSystemUrl externalSystemUrl;
       if (useEmbeddedBrowser) {
          switch (ServiceCaseService.WhenMappings.$EnumSwitchMapping$0[useCase.ordinal()]) {
             case 1:
-               var10000 = ExternalSystemUrl.SERVICE_CASE_CREATE_EMBEDDED;
+               externalSystemUrl = ExternalSystemUrl.SERVICE_CASE_CREATE_EMBEDDED;
                break;
             case 2:
-               var10000 = ExternalSystemUrl.SERVICE_CASE_UPDATE_EMBEDDED;
+               externalSystemUrl = ExternalSystemUrl.SERVICE_CASE_UPDATE_EMBEDDED;
                break;
             case 3:
-               var10000 = null;
+               externalSystemUrl = null;
                break;
             default:
                throw new NoWhenBranchMatchedException();
@@ -560,20 +560,20 @@ public class ServiceCaseService extends AbstractParticipant {
       } else {
          switch (ServiceCaseService.WhenMappings.$EnumSwitchMapping$0[useCase.ordinal()]) {
             case 1:
-               var10000 = ExternalSystemUrl.SERVICE_CASE_CREATE_IBD;
+               externalSystemUrl = ExternalSystemUrl.SERVICE_CASE_CREATE_IBD;
                break;
             case 2:
-               var10000 = ExternalSystemUrl.SERVICE_CASE_UPDATE_IBD;
+               externalSystemUrl = ExternalSystemUrl.SERVICE_CASE_UPDATE_IBD;
                break;
             case 3:
-               var10000 = null;
+               externalSystemUrl = null;
                break;
             default:
                throw new NoWhenBranchMatchedException();
          }
       }
 
-      return var10000;
+      return externalSystemUrl;
    }
 
    private final URL buildServiceCaseUrl(ExternalSystemUrl externalSystemUrl, Map<String, String> parameters) throws MalformedURLException, URISyntaxException {
@@ -585,15 +585,15 @@ public class ServiceCaseService extends AbstractParticipant {
       Map<String, String> $this$forEach$iv = parameters;
 
       for (Entry<String, String> element$iv : $this$forEach$iv.entrySet()) {
-         Entry var9 = element$iv;
-         String key = (String)var9.getKey();
-         String value = (String)var9.getValue();
+         Entry entry = element$iv;
+         String key = (String)entry.getKey();
+         String value = (String)entry.getValue();
          builder.addParameter(key, value);
       }
 
-      URL var10000 = builder.build().toURL();
-      Intrinsics.checkNotNullExpressionValue(var10000, "builder.build().toURL()");
-      return var10000;
+      URL url = builder.build().toURL();
+      Intrinsics.checkNotNullExpressionValue(url, "builder.build().toURL()");
+      return url;
    }
 
    @NotNull
@@ -604,20 +604,20 @@ public class ServiceCaseService extends AbstractParticipant {
          throw new URISyntaxException("<URL missing>", "Error loading URL to " + systemUrl);
       }
 
-      Object var10000 = urlObjectEither.getRight();
-      Intrinsics.checkNotNullExpressionValue(var10000, "urlObjectEither.right");
-      return (ExternalSystemUrlFromJson)var10000;
+      Object urlObject = urlObjectEither.getRight();
+      Intrinsics.checkNotNullExpressionValue(urlObject, "urlObjectEither.right");
+      return (ExternalSystemUrlFromJson)urlObject;
    }
 
-   private static final Pair createCase$lambda$0(Triple<SubscribableProgress, URI, UUID> var0) {
-      SubscribableProgress first = var0.component1();
-      URI second = var0.component2();
+   private static final Pair createCase$lambda$0(Triple<SubscribableProgress, URI, UUID> triple) {
+      SubscribableProgress first = triple.component1();
+      URI second = triple.component2();
       return new Pair<>(first, second);
    }
 
-   private static final Pair updateCase$lambda$1(Triple<SubscribableProgress, URI, UUID> var0) {
-      SubscribableProgress first = var0.component1();
-      URI second = var0.component2();
+   private static final Pair updateCase$lambda$1(Triple<SubscribableProgress, URI, UUID> triple) {
+      SubscribableProgress first = triple.component1();
+      URI second = triple.component2();
       return new Pair<>(first, second);
    }
 

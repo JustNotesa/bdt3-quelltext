@@ -209,18 +209,18 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable NextServiceData nextServiceData,
       @Nullable String encodedSupportModeChartImage
    ) {
-      DealerInformation var10000;
+      DealerInformation dealerInfoRaw;
       if (userInputDealerData != null) {
-         var10000 = new DealerInformation(userInputDealerData.getName(), userInputDealerData.getStreet(), userInputDealerData.getCity());
+         dealerInfoRaw = new DealerInformation(userInputDealerData.getName(), userInputDealerData.getStreet(), userInputDealerData.getCity());
       } else {
-         var10000 = null;
+         dealerInfoRaw = null;
       }
 
-      DealerInformation dealerInfo = var10000;
+      DealerInformation dealerInfo = dealerInfoRaw;
       if (this.latestRawData != null) {
-         ReportData var10002 = this.latestRawData;
+         ReportData latestRawDataValue = this.latestRawData;
          Intrinsics.checkNotNull(this.latestRawData);
-         CustomerReportDetails entryDetails = new CustomerReportDetails(var10002, deactivatedServiceBookEntries, nextServiceData, encodedSupportModeChartImage);
+         CustomerReportDetails entryDetails = new CustomerReportDetails(latestRawDataValue, deactivatedServiceBookEntries, nextServiceData, encodedSupportModeChartImage);
          this.bus.rpcSync(AddUnsavedCustomerReportEntry.INSTANCE, new Pair<>(entryDetails, dealerInfo));
       }
    }
@@ -266,17 +266,17 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -292,9 +292,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$1 var3 = new CustomerReportModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$1 continuation = new CustomerReportModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -385,17 +385,17 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -411,9 +411,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$2 var3 = new CustomerReportModel.startSubscriptions$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$2 continuation = new CustomerReportModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -504,17 +504,17 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -530,9 +530,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$3 var3 = new CustomerReportModel.startSubscriptions$3(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$3 continuation = new CustomerReportModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -623,17 +623,17 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Context context = (Context)this.L$0;
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$4.$1(this.this$0, context, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$4.$1(this.this$0, context, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -649,9 +649,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$4 var3 = new CustomerReportModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$4 continuation = new CustomerReportModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -742,17 +742,17 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                ReportData it = (ReportData)this.L$0;
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -768,9 +768,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$5 var3 = new CustomerReportModel.startSubscriptions$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$5 continuation = new CustomerReportModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -898,11 +898,11 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
          @Nullable DeactivatedServiceBookEntries p5,
          @Nullable Continuation<? super Triple<? extends ReportData, ? extends Context, ? extends DeactivatedServiceBookEntries>> p6
       ) {
-         CustomerReportModel.startSubscriptions$6 var7 = new CustomerReportModel.startSubscriptions$6(p6);
-         var7.L$0 = p1;
-         var7.L$1 = p4;
-         var7.L$2 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         CustomerReportModel.startSubscriptions$6 continuation = new CustomerReportModel.startSubscriptions$6(p6);
+         continuation.L$0 = p1;
+         continuation.L$1 = p4;
+         continuation.L$2 = p5;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -945,19 +945,19 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Triple it = (Triple)this.L$0;
                CustomerReportData data = CustomerReportModel.access$getReportsFormatter$p(this.this$0)
                   .formatCustomerReport((ReportData)it.getFirst(), (Context)it.getSecond(), (DeactivatedServiceBookEntries)it.getThird());
-               CoroutineContext var10000 = CustomerReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerReportModel.startSubscriptions$7.$1(this.this$0, data, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerReportModel.startSubscriptions$7.$1(this.this$0, data, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var4) {
-                  return var4;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -973,9 +973,9 @@ public final class CustomerReportModel extends AbstractReportModel<CustomerRepor
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CustomerReportModel.startSubscriptions$7 var3 = new CustomerReportModel.startSubscriptions$7(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         CustomerReportModel.startSubscriptions$7 continuation = new CustomerReportModel.startSubscriptions$7(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

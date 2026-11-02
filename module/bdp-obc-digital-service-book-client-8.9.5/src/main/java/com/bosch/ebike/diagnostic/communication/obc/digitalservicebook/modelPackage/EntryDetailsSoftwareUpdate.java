@@ -73,9 +73,9 @@ public final class EntryDetailsSoftwareUpdate {
    }
 
    public EntryDetailsSoftwareUpdate(
-      Client var1, ServiceBookSwUpdateBike var2, ServiceBookSwUpdateReleaseSet var3, Boolean var4, int var5, DefaultConstructorMarker var6
+      Client client, ServiceBookSwUpdateBike bike, ServiceBookSwUpdateReleaseSet releaseSet, Boolean isForcedUpdate, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+      this(client, bike, ((mask & 4) != 0 ? null : releaseSet), ((mask & 8) != 0 ? null : isForcedUpdate));
    }
 
    @NotNull
@@ -131,25 +131,25 @@ public final class EntryDetailsSoftwareUpdate {
    }
 
    public static EntryDetailsSoftwareUpdate copy$default(
-      EntryDetailsSoftwareUpdate var0, Client var1, ServiceBookSwUpdateBike var2, ServiceBookSwUpdateReleaseSet var3, Boolean var4, int var5, Object var6
+      EntryDetailsSoftwareUpdate instance, Client client, ServiceBookSwUpdateBike bike, ServiceBookSwUpdateReleaseSet releaseSet, Boolean isForcedUpdate, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.client;
+      if ((mask & 1) != 0) {
+         client = instance.client;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.bike;
+      if ((mask & 2) != 0) {
+         bike = instance.bike;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.releaseSet;
+      if ((mask & 4) != 0) {
+         releaseSet = instance.releaseSet;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.isForcedUpdate;
+      if ((mask & 8) != 0) {
+         isForcedUpdate = instance.isForcedUpdate;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(client, bike, releaseSet, isForcedUpdate);
    }
 
    @NotNull
@@ -178,14 +178,14 @@ public final class EntryDetailsSoftwareUpdate {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsSoftwareUpdate var2)) {
+      } else if (!(other instanceof EntryDetailsSoftwareUpdate otherSoftwareUpdate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.client, var2.client)) {
+      } else if (!Intrinsics.areEqual(this.client, otherSoftwareUpdate.client)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bike, var2.bike)) {
+      } else if (!Intrinsics.areEqual(this.bike, otherSoftwareUpdate.bike)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.releaseSet, var2.releaseSet) ? false : Intrinsics.areEqual(this.isForcedUpdate, var2.isForcedUpdate);
+         return !Intrinsics.areEqual(this.releaseSet, otherSoftwareUpdate.releaseSet) ? false : Intrinsics.areEqual(this.isForcedUpdate, otherSoftwareUpdate.isForcedUpdate);
       }
    }
 }

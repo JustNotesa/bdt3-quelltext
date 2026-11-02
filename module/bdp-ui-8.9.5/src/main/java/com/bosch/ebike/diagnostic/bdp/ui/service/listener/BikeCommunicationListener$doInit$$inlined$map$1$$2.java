@@ -37,33 +37,33 @@ public final class BikeCommunicationListener$doInit$$inlined$map$1$$2<T> impleme
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       BikeCommunicationListener$doInit$$inlined$map$1$$2$$1 $continuation;
       label20: {
-         if (var2 instanceof BikeCommunicationListener$doInit$$inlined$map$1$$2$$1) {
-            $continuation = (BikeCommunicationListener$doInit$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof BikeCommunicationListener$doInit$$inlined$map$1$$2$$1) {
+            $continuation = (BikeCommunicationListener$doInit$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new BikeCommunicationListener$doInit$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new BikeCommunicationListener$doInit$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector downstreamCollector = $this$map_u24lambda_u2d4;
             CommunicationState it = (CommunicationState)valuex;
-            Integer var10001 = Boxing.boxInt(it.getRequestCount());
+            Integer requestCount = Boxing.boxInt(it.getRequestCount());
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (downstreamCollector.emit(requestCount, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          }

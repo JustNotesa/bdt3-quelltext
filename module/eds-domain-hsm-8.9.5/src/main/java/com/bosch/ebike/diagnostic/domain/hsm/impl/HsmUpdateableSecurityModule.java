@@ -73,30 +73,30 @@ public final class HsmUpdateableSecurityModule implements UpdateableSecurityModu
    @NotNull
    @Override
    public Either<ErrorResult, CertChain> getCertificateChain() {
-      Either var10000 = this.updateSession
+      Either certChainResult = this.updateSession
          .getPublicKey()
          .and(this.updateSession.getCertificateChain(), this.updateSession.getDeviceInfoSerial())
          .mapRight(HsmUpdateableSecurityModule::getCertificateChain$lambda$0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "updateSession.publicKey\n\u2026ateChain, serial)\n      }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(certChainResult, "updateSession.publicKey\n\u2026ateChain, serial)\n      }");
+      return certChainResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> signEddsa(@NotNull byte[] msg) {
       Intrinsics.checkNotNullParameter(msg, "msg");
-      Either var10000 = this.updateSession.signEddsa(msg);
-      Intrinsics.checkNotNullExpressionValue(var10000, "updateSession.signEddsa(msg)");
-      return var10000;
+      Either signatureResult = this.updateSession.signEddsa(msg);
+      Intrinsics.checkNotNullExpressionValue(signatureResult, "updateSession.signEddsa(msg)");
+      return signatureResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, Unit> putOrUpdateCertificateChain(@NotNull byte[] chainBytes) {
       Intrinsics.checkNotNullParameter(chainBytes, "chainBytes");
-      Either var10000 = this.updateSession.putOrUpdateCertificateChain(chainBytes).andThen(x$0 -> HsmUpdateableSecurityModule.putOrUpdateCertificateChain$lambda$1(this, chainBytes, (Unit)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "updateSession.putOrUpdat\u2026erialNumber, chain)\n    }");
-      return var10000;
+      Either updateResult = this.updateSession.putOrUpdateCertificateChain(chainBytes).andThen(x$0 -> HsmUpdateableSecurityModule.putOrUpdateCertificateChain$lambda$1(this, chainBytes, (Unit)x$0));
+      Intrinsics.checkNotNullExpressionValue(updateResult, "updateSession.putOrUpdat\u2026erialNumber, chain)\n    }");
+      return updateResult;
    }
 
    @Override
@@ -104,10 +104,10 @@ public final class HsmUpdateableSecurityModule implements UpdateableSecurityModu
       this.updateSession.close();
    }
 
-   private static final CertChain getCertificateChain$lambda$0(Triple var0) {
-      byte[] publicKey = (byte[])var0.component1();
-      byte[] certificateChain = (byte[])var0.component2();
-      String serial = (String)var0.component3();
+   private static final CertChain getCertificateChain$lambda$0(Triple triple) {
+      byte[] publicKey = (byte[])triple.component1();
+      byte[] certificateChain = (byte[])triple.component2();
+      String serial = (String)triple.component3();
       Intrinsics.checkNotNullExpressionValue(publicKey, "publicKey");
       Intrinsics.checkNotNullExpressionValue(certificateChain, "certificateChain");
       Intrinsics.checkNotNullExpressionValue(serial, "serial");

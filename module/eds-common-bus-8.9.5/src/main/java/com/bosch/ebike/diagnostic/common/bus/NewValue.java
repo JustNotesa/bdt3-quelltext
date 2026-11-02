@@ -58,12 +58,12 @@ public final class NewValue<PayloadType> extends Event<PayloadType> {
       return new NewValue<>(dataPoint);
    }
 
-   public static NewValue copy$default(NewValue var0, DataPoint var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.dataPoint;
+   public static NewValue copy$default(NewValue this$0, DataPoint dataPoint, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         dataPoint = this$0.dataPoint;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(dataPoint);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class NewValue<PayloadType> extends Event<PayloadType> {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof NewValue var2) ? false : Intrinsics.areEqual(this.dataPoint, var2.dataPoint);
+         return !(other instanceof NewValue otherNewValue) ? false : Intrinsics.areEqual(this.dataPoint, otherNewValue.dataPoint);
       }
    }
 }

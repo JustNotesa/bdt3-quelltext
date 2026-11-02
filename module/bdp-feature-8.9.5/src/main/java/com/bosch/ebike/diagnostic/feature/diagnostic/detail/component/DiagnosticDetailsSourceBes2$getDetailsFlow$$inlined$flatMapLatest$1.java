@@ -42,29 +42,29 @@ public final class DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLa
    final Bes2DiagnosticOverviewComponent $base$inlined;
 
    public DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(
-      Continuation $completion, DiagnosticDetailsSourceBes2 var2, Bes2DiagnosticOverviewComponent var3
+      Continuation $completion, DiagnosticDetailsSourceBes2 source, Bes2DiagnosticOverviewComponent base
    ) {
       super(3, $completion);
-      this.this$0 = var2;
-      this.$base$inlined = var3;
+      this.this$0 = source;
+      this.$base$inlined = base;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             ((Boolean)it).booleanValue();
-            Flow var10001 = FlowKt.flowOf(DiagnosticDetailsSourceBes2.access$getDetails(this.this$0, this.$base$inlined));
-            Continuation var10002 = this;
+            Flow detailsFlow = FlowKt.flowOf(DiagnosticDetailsSourceBes2.access$getDetails(this.this$0, this.$base$inlined));
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10001, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, detailsFlow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -79,11 +79,11 @@ public final class DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLa
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super DiagnosticDetails> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1 var4 = new DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(
+      DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1 continuation = new DiagnosticDetailsSourceBes2$getDetailsFlow$$inlined$flatMapLatest$1(
          p3, this.this$0, this.$base$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

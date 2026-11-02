@@ -114,11 +114,11 @@ public final class BusFlowKt {
          ProducerScope $this$callbackFlow;
          ParticipantMixin mixin;
          CompletableJob context;
-         Object var13;
+         Object suspended;
          label35: {
-            var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            ProducerScope var12;
-            Object var10000;
+            suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            ProducerScope scope;
+            Object value;
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
@@ -126,32 +126,32 @@ public final class BusFlowKt {
                   mixin = new ParticipantMixin(this.$this_busFlow);
                   context = KotlinBruecke.JobKt_Job$default(null, 1, null);
                   Iterable $this$forEach$iv = this.$dps;
-                  Function2 var6 = this.$producer;
+                  Function2 producer = this.$producer;
 
                   for (Object element$iv : $this$forEach$iv) {
                      DataPoint it = (DataPoint)element$iv;
-                     mixin.subscribeToDataPoint(it, new BusFlowKt.busFlow$1.$1$1($this$callbackFlow, context, var6));
+                     mixin.subscribeToDataPoint(it, new BusFlowKt.busFlow$1.$1$1($this$callbackFlow, context, producer));
                   }
 
-                  var12 = $this$callbackFlow;
-                  var10000 = this.$producer;
+                  scope = $this$callbackFlow;
+                  value = this.$producer;
                   this.L$0 = $this$callbackFlow;
                   this.L$1 = mixin;
                   this.L$2 = context;
-                  this.L$3 = var12;
+                  this.L$3 = scope;
                   this.label = 1;
-                  var10000 = ((Function2)var10000).invoke($this$callbackFlow, this);
-                  if (var10000 == var13) {
-                     return var13;
+                  value = ((Function2)value).invoke($this$callbackFlow, this);
+                  if (value == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:
-                  var12 = (ProducerScope)this.L$3;
+                  scope = (ProducerScope)this.L$3;
                   context = (CompletableJob)this.L$2;
                   mixin = (ParticipantMixin)this.L$1;
                   $this$callbackFlow = (ProducerScope)this.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = (Function2)$result;
+                  value = (Function2)$result;
                   break;
                case 2:
                   context = (CompletableJob)this.L$2;
@@ -166,32 +166,32 @@ public final class BusFlowKt {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Continuation var10002 = this;
+            Continuation sendContinuation = this;
             this.L$0 = $this$callbackFlow;
             this.L$1 = mixin;
             this.L$2 = context;
             this.L$3 = null;
             this.label = 2;
-            if (var12.send(var10000, var10002) == var13) {
-               return var13;
+            if (scope.send(value, sendContinuation) == suspended) {
+               return suspended;
             }
          }
 
-         Function0 var10001 = new BusFlowKt.busFlow$1.$2(context, mixin);
-         Continuation var15 = this;
+         Function0 awaitCloseAction = new BusFlowKt.busFlow$1.$2(context, mixin);
+         Continuation awaitCloseContinuation = this;
          this.L$0 = null;
          this.L$1 = null;
          this.L$2 = null;
          this.label = 3;
-         return ProduceKt.awaitClose($this$callbackFlow, var10001, var15) == var13 ? var13 : Unit.INSTANCE;
+         return ProduceKt.awaitClose($this$callbackFlow, awaitCloseAction, awaitCloseContinuation) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BusFlowKt.busFlow$1 var3 = new BusFlowKt.busFlow$1(this.$this_busFlow, this.$dps, this.$producer, $completion);
-         var3.L$0 = value;
-         return var3;
+         BusFlowKt.busFlow$1 continuation = new BusFlowKt.busFlow$1(this.$this_busFlow, this.$dps, this.$producer, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -257,26 +257,26 @@ public final class BusFlowKt {
             @Nullable
             @Override
             public final Object invokeSuspend(@NotNull Object $result) {
-               Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-               ProducerScope var3;
-               Object var10000;
+               Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               ProducerScope scope;
+               Object value;
                switch (this.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
                      CoroutineScope $this$launch = (CoroutineScope)this.L$0;
-                     var3 = this.$$this$callbackFlow;
-                     var10000 = this.$producer;
-                     this.L$0 = var3;
+                     scope = this.$$this$callbackFlow;
+                     value = this.$producer;
+                     this.L$0 = scope;
                      this.label = 1;
-                     var10000 = ((Function2)var10000).invoke($this$launch, this);
-                     if (var10000 == var4) {
-                        return var4;
+                     value = ((Function2)value).invoke($this$launch, this);
+                     if (value == suspended) {
+                        return suspended;
                      }
                      break;
                   case 1:
-                     var3 = (ProducerScope)this.L$0;
+                     scope = (ProducerScope)this.L$0;
                      ResultKt.throwOnFailure($result);
-                     var10000 = (Function2)$result;
+                     value = (Function2)$result;
                      break;
                   case 2:
                      ResultKt.throwOnFailure($result);
@@ -285,18 +285,18 @@ public final class BusFlowKt {
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               Continuation var10002 = this;
+               Continuation sendContinuation = this;
                this.L$0 = null;
                this.label = 2;
-               return var3.send(var10000, var10002) == var4 ? var4 : Unit.INSTANCE;
+               return scope.send(value, sendContinuation) == suspended ? suspended : Unit.INSTANCE;
             }
 
             @NotNull
             @Override
             public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-               BusFlowKt.busFlow$1.$1$1.$1 var3 = new BusFlowKt.busFlow$1.$1$1.$1(this.$$this$callbackFlow, this.$producer, $completion);
-               var3.L$0 = value;
-               return var3;
+               BusFlowKt.busFlow$1.$1$1.$1 continuation = new BusFlowKt.busFlow$1.$1$1.$1(this.$$this$callbackFlow, this.$producer, $completion);
+               continuation.L$0 = value;
+               return continuation;
             }
 
             @Nullable
@@ -327,11 +327,11 @@ public final class BusFlowKt {
          public final Unit invoke() {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
-            ParticipantMixin var2 = this.$mixin;
+            ParticipantMixin mixin = this.$mixin;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               var2.unsubscribeAll(it);
+               mixin.unsubscribeAll(it);
             }
             return Unit.INSTANCE;
          }
@@ -369,7 +369,7 @@ public final class BusFlowKt {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -377,11 +377,11 @@ public final class BusFlowKt {
                ParticipantMixin mixin = new ParticipantMixin(this.$this_busFlow);
                CompletableJob context = KotlinBruecke.JobKt_Job$default(null, 1, null);
                mixin.subscribeToDataPointAndRead(this.$dp, (Function1<? super T, Unit>)(new BusFlowKt.busFlow$2.$1<>($this$callbackFlow, context)));
-               Function0 var10001 = new BusFlowKt.busFlow$2.$2(context, mixin);
-               Continuation var10002 = this;
+               Function0 awaitCloseAction = new BusFlowKt.busFlow$2.$2(context, mixin);
+               Continuation awaitCloseContinuation = this;
                this.label = 1;
-               if (ProduceKt.awaitClose($this$callbackFlow, var10001, var10002) == var5) {
-                  return var5;
+               if (ProduceKt.awaitClose($this$callbackFlow, awaitCloseAction, awaitCloseContinuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -397,9 +397,9 @@ public final class BusFlowKt {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BusFlowKt.busFlow$2 var3 = new BusFlowKt.busFlow$2(this.$this_busFlow, this.$dp, $completion);
-         var3.L$0 = value;
-         return var3;
+         BusFlowKt.busFlow$2 continuation = new BusFlowKt.busFlow$2(this.$this_busFlow, this.$dp, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -455,11 +455,11 @@ public final class BusFlowKt {
          public final Unit invoke() {
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
-            ParticipantMixin var2 = this.$mixin;
+            ParticipantMixin mixin = this.$mixin;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               var2.unsubscribeAll(it);
+               mixin.unsubscribeAll(it);
             }
             return Unit.INSTANCE;
          }

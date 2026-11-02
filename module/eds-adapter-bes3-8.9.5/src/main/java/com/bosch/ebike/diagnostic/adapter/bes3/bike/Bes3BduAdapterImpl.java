@@ -325,10 +325,10 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       this.maximumGearRatio = (BikeState<Double>)this.bikeState(
          this.messageBusWrapper.getMaximumGearRatio(), null, diagnosisAndConfig, Bes3BduAdapterImpl.maximumGearRatio$1.INSTANCE
       );
-      ReadableDataPoint var10002 = this.messageBusWrapper.getOemSpeedSourceConfiguration();
-      MainUseCase[] var6 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.START_CENTER, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      ReadableDataPoint oemSpeedSourceDataPoint = this.messageBusWrapper.getOemSpeedSourceConfiguration();
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.START_CENTER, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
       this.oemSpeedSourceConfiguration = (BikeState<OemSpeedSourceConfiguration>)this.bikeState(
-         var10002, null, SetsKt.setOf(var6), Bes3BduAdapterImpl.oemSpeedSourceConfiguration$1.INSTANCE
+         oemSpeedSourceDataPoint, null, SetsKt.setOf(mainUseCases), Bes3BduAdapterImpl.oemSpeedSourceConfiguration$1.INSTANCE
       );
       this.bikeCategory = (BikeState<Bes3BikeCategory>)this.bikeState(
          this.messageBusWrapper.getBikeCategory(), null, diagnosisAndConfig, Bes3BduAdapterImpl.bikeCategory$1.INSTANCE
@@ -428,9 +428,9 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
          this.assistModesCacheValid = false;
          this._assistModes.setValue(CollectionsKt.emptyList());
       } else if (diagnosisAndConfig.contains(newUseCase) && !this.assistModesCacheValid) {
-         Object var10000 = this.updateAssistModes$eds_adapter_bes3(true, $completion);
-         if (var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-            return var10000;
+         Object result = this.updateAssistModes$eds_adapter_bes3(true, $completion);
+         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+            return result;
          }
 
          return Unit.INSTANCE;
@@ -537,129 +537,129 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
 
    @Nullable
    public final Object getAssistModeInformation$eds_adapter_bes3(
-      @NotNull ConfigId id, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, AssistModeInformation>> var3
+      @NotNull ConfigId id, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, AssistModeInformation>> completion
    ) {
       Bes3BduAdapterImpl.getAssistModeInformation$1 $continuation;
       label25: {
-         if (var3 instanceof Bes3BduAdapterImpl.getAssistModeInformation$1) {
-            $continuation = (Bes3BduAdapterImpl.getAssistModeInformation$1)var3;
+         if (completion instanceof Bes3BduAdapterImpl.getAssistModeInformation$1) {
+            $continuation = (Bes3BduAdapterImpl.getAssistModeInformation$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes3BduAdapterImpl.getAssistModeInformation$1(this, var3);
+         $continuation = new Bes3BduAdapterImpl.getAssistModeInformation$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            CallableDataPoint var10001 = this.messageBusWrapper.getGetAssistModeInformation();
+            CallableDataPoint assistModeInformationDataPoint = this.messageBusWrapper.getGetAssistModeInformation();
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, id, inForeground, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            rpcResult = this.callMessageBusRpc(assistModeInformationDataPoint, id, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var7 = ((Either)var10000).mapRight(lp$0 -> Bes3BduAdapterImpl.getAssistModeInformation$lambda$0((com.bosch.ebike.bes3.messagebus.AssistModeInformationNullable)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var7, "callMessageBusRpc(messag\u2026nd).mapRight { it.value }");
-      return var7;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BduAdapterImpl.getAssistModeInformation$lambda$0((com.bosch.ebike.bes3.messagebus.AssistModeInformationNullable)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026nd).mapRight { it.value }");
+      return result;
    }
 
    @Nullable
    public final Object getAssistModeStrength$eds_adapter_bes3(
-      @NotNull ConfigId id, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> var3
+      @NotNull ConfigId id, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> completion
    ) {
       Bes3BduAdapterImpl.getAssistModeStrength$1 $continuation;
       label25: {
-         if (var3 instanceof Bes3BduAdapterImpl.getAssistModeStrength$1) {
-            $continuation = (Bes3BduAdapterImpl.getAssistModeStrength$1)var3;
+         if (completion instanceof Bes3BduAdapterImpl.getAssistModeStrength$1) {
+            $continuation = (Bes3BduAdapterImpl.getAssistModeStrength$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes3BduAdapterImpl.getAssistModeStrength$1(this, var3);
+         $continuation = new Bes3BduAdapterImpl.getAssistModeStrength$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            CallableDataPoint var10001 = this.messageBusWrapper.getAssistModeStrength();
+            CallableDataPoint assistModeStrengthDataPoint = this.messageBusWrapper.getAssistModeStrength();
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, id, inForeground, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            rpcResult = this.callMessageBusRpc(assistModeStrengthDataPoint, id, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var7 = ((Either)var10000).mapRight(lp$0 -> Bes3BduAdapterImpl.getAssistModeStrength$lambda$1((kotlin.UInt)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var7, "callMessageBusRpc(messag\u2026).mapRight { it.toInt() }");
-      return var7;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BduAdapterImpl.getAssistModeStrength$lambda$1((kotlin.UInt)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026).mapRight { it.toInt() }");
+      return result;
    }
 
    @Nullable
-   public final Object updateAssistModes$eds_adapter_bes3(boolean inForeground, @NotNull Continuation<? super Unit> var2) {
+   public final Object updateAssistModes$eds_adapter_bes3(boolean inForeground, @NotNull Continuation<? super Unit> completion) {
       Bes3BduAdapterImpl.updateAssistModes$1 $continuation;
       label25: {
-         if (var2 instanceof Bes3BduAdapterImpl.updateAssistModes$1) {
-            $continuation = (Bes3BduAdapterImpl.updateAssistModes$1)var2;
+         if (completion instanceof Bes3BduAdapterImpl.updateAssistModes$1) {
+            $continuation = (Bes3BduAdapterImpl.updateAssistModes$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes3BduAdapterImpl.updateAssistModes$1(this, var2);
+         $continuation = new Bes3BduAdapterImpl.updateAssistModes$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object assistModesResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            BduAssistModeReader var6 = new BduAssistModeReader(this, this.getScope(), this.getIo());
+            BduAssistModeReader assistModeReader = new BduAssistModeReader(this, this.getScope(), this.getIo());
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = var6.getAssistModes$eds_adapter_bes3(inForeground, $continuation);
-            if (var10000 == var5) {
-               return var5;
+            assistModesResult = assistModeReader.getAssistModes$eds_adapter_bes3(inForeground, $continuation);
+            if (assistModesResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            assistModesResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      ((Either)var10000).observeLeft(EitherUtils.log(LOGGER, "Error reading assist modes")).handleRight(lp$0 -> Bes3BduAdapterImpl.updateAssistModes$lambda$2(this, (java.util.List)lp$0));
+      ((Either)assistModesResult).observeLeft(EitherUtils.log(LOGGER, "Error reading assist modes")).handleRight(lp$0 -> Bes3BduAdapterImpl.updateAssistModes$lambda$2(this, (java.util.List)lp$0));
       return Unit.INSTANCE;
    }
 
@@ -764,15 +764,15 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
 
    private static final void updateAssistModes$lambda$2(Bes3BduAdapterImpl this$0, List it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      MutableStateFlow var10000 = this$0._assistModes;
+      MutableStateFlow assistModesValue = this$0._assistModes;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var10000.setValue(it);
+      assistModesValue.setValue(it);
       this$0.assistModesCacheValid = true;
    }
 
    static {
-      MainUseCase[] var0 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      diagnosisAndConfig = SetsKt.setOf(var0);
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      diagnosisAndConfig = SetsKt.setOf(mainUseCases);
    }
 
    @Metadata(
@@ -821,16 +821,16 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @Nullable
       public final List<String> invoke(@NotNull ArrayOf4ActiveAssistModeIdentifier it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         List var10000 = it.getValueList();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.valueList");
-         Iterable $this$map$iv = var10000;
+         List valueList = it.getValueList();
+         Intrinsics.checkNotNullExpressionValue(valueList, "it.valueList");
+         Iterable $this$map$iv = valueList;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ConfigId configId = (ConfigId)item$iv$iv;
-            Collection var11 = destination$iv$iv;
-            var11.add(configId.getValue());
+            Collection destination = destination$iv$iv;
+            destination.add(configId.getValue());
          }
 
          return (List<String>)destination$iv$iv;
@@ -947,10 +947,10 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @Nullable
       public final Bes3BikeCategory invoke(@NotNull BikeCategoryEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Bes3BikeCategory.Companion var10000 = Bes3BikeCategory.Companion;
-         BikeCategoryEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.ofMessageBus(var10001);
+         Bes3BikeCategory.Companion companion = Bes3BikeCategory.Companion;
+         BikeCategoryEnum bikeCategoryValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(bikeCategoryValue, "it.value");
+         return companion.ofMessageBus(bikeCategoryValue);
       }
    }
 
@@ -1004,10 +1004,10 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @Nullable
       public final Bes3BikeLightConfigurationEnum invoke(@NotNull BikeLightConfigurationEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Bes3BikeLightConfigurationEnum.Companion var10000 = Bes3BikeLightConfigurationEnum.Companion;
-         BikeLightConfigurationEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.ofMessageBus(var10001);
+         Bes3BikeLightConfigurationEnum.Companion companion = Bes3BikeLightConfigurationEnum.Companion;
+         BikeLightConfigurationEnum lightConfigurationValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(lightConfigurationValue, "it.value");
+         return companion.ofMessageBus(lightConfigurationValue);
       }
    }
 
@@ -1036,10 +1036,10 @@ public final class Bes3BduAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @Nullable
       public final Bes3OemBikeLightConfiguration invoke(@NotNull BikeLightConfigurationOem it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Bes3BikeLightConfigurationEnum.Companion var10002 = Bes3BikeLightConfigurationEnum.Companion;
-         BikeLightConfigurationEnum var10003 = it.getBikeLightConfiguration();
-         Intrinsics.checkNotNullExpressionValue(var10003, "it.bikeLightConfiguration");
-         return new Bes3OemBikeLightConfiguration(var10002.ofMessageBus(var10003), it.getBikeLightAvailableOem(), it.getBikeLightConfigurable());
+         Bes3BikeLightConfigurationEnum.Companion companion = Bes3BikeLightConfigurationEnum.Companion;
+         BikeLightConfigurationEnum bikeLightConfigurationValue = it.getBikeLightConfiguration();
+         Intrinsics.checkNotNullExpressionValue(bikeLightConfigurationValue, "it.bikeLightConfiguration");
+         return new Bes3OemBikeLightConfiguration(companion.ofMessageBus(bikeLightConfigurationValue), it.getBikeLightAvailableOem(), it.getBikeLightConfigurable());
       }
    }
 

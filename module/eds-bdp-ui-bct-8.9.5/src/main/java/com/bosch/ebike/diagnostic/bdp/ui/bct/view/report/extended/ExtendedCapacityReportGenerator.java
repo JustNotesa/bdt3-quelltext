@@ -116,10 +116,10 @@ public final class ExtendedCapacityReportGenerator extends AbstractCapacityRepor
       if (cumulatedData != null) {
          uiData.setBctInformationData(this.generateBctInfoData(cumulatedData));
          uiData.setCapacityTestErrorData(this.generateCapacityTestIssueData(cumulatedData.getCapacityTestIssues()));
-         GuaranteeResultReportCumulatedData var10000 = cumulatedData.getGuaranteeReportCumulatedData();
-         if (StringUtils.isNotEmpty(var10000 != null ? var10000.getPurchaseDate() : null)) {
-            var10000 = cumulatedData.getGuaranteeReportCumulatedData();
-            if ((var10000 != null ? var10000.getBatteryUsage() : null) != null) {
+         GuaranteeResultReportCumulatedData guaranteeReportCumulatedData = cumulatedData.getGuaranteeReportCumulatedData();
+         if (StringUtils.isNotEmpty(guaranteeReportCumulatedData != null ? guaranteeReportCumulatedData.getPurchaseDate() : null)) {
+            guaranteeReportCumulatedData = cumulatedData.getGuaranteeReportCumulatedData();
+            if ((guaranteeReportCumulatedData != null ? guaranteeReportCumulatedData.getBatteryUsage() : null) != null) {
                uiData.setGuaranteeResultReportData(this.generateGuaranteeResultReportData$eds_bdp_ui_bct(cumulatedData.getGuaranteeReportCumulatedData()));
             }
          }
@@ -132,192 +132,192 @@ public final class ExtendedCapacityReportGenerator extends AbstractCapacityRepor
    public final GuaranteeResultReportUiData generateGuaranteeResultReportData$eds_bdp_ui_bct(
       @Nullable GuaranteeResultReportCumulatedData guaranteeReportCumulatedData
    ) {
-      GuaranteeResultReportUiData var10000;
-      String var10002;
-      String var10003;
-      String var10004;
+      GuaranteeResultReportUiData result;
+      String labelGuaranteeAssessmentTitle;
+      String labelManufacturingDate;
+      String manufacturingDate;
       label34: {
 
-         var10002 = this.getCapacityReportTexts().guaranteeAssessment().get();
-         Intrinsics.checkNotNullExpressionValue(var10002, "capacityReportTexts.guaranteeAssessment().get()");
-         var10003 = this.getCapacityReportTexts().dateOfManufacture().get();
-         Intrinsics.checkNotNullExpressionValue(var10003, "capacityReportTexts.dateOfManufacture().get()");
+         labelGuaranteeAssessmentTitle = this.getCapacityReportTexts().guaranteeAssessment().get();
+         Intrinsics.checkNotNullExpressionValue(labelGuaranteeAssessmentTitle, "capacityReportTexts.guaranteeAssessment().get()");
+         labelManufacturingDate = this.getCapacityReportTexts().dateOfManufacture().get();
+         Intrinsics.checkNotNullExpressionValue(labelManufacturingDate, "capacityReportTexts.dateOfManufacture().get()");
          if (guaranteeReportCumulatedData != null) {
-            var10004 = guaranteeReportCumulatedData.getManufacturingDate();
-            if (var10004 != null) {
+            manufacturingDate = guaranteeReportCumulatedData.getManufacturingDate();
+            if (manufacturingDate != null) {
                break label34;
             }
          }
 
-         var10004 = "";
+         manufacturingDate = "";
       }
 
-      String var10005;
-      String var10006;
+      String labelPurchaseDate;
+      String purchaseDate;
       label29: {
-         var10005 = this.getCapacityReportTexts().purchaseDate().get();
-         Intrinsics.checkNotNullExpressionValue(var10005, "capacityReportTexts.purchaseDate().get()");
+         labelPurchaseDate = this.getCapacityReportTexts().purchaseDate().get();
+         Intrinsics.checkNotNullExpressionValue(labelPurchaseDate, "capacityReportTexts.purchaseDate().get()");
          if (guaranteeReportCumulatedData != null) {
-            var10006 = guaranteeReportCumulatedData.getPurchaseDate();
-            if (var10006 != null) {
+            purchaseDate = guaranteeReportCumulatedData.getPurchaseDate();
+            if (purchaseDate != null) {
                break label29;
             }
          }
 
-         var10006 = "";
+         purchaseDate = "";
       }
 
-      String var10007 = this.getCapacityReportTexts().usage().get();
-      Intrinsics.checkNotNullExpressionValue(var10007, "capacityReportTexts.usage().get()");
-      BatteryUsage var10008 = guaranteeReportCumulatedData != null ? guaranteeReportCumulatedData.getBatteryUsage() : null;
-      Intrinsics.checkNotNull(var10008);
-      String var2 = var10008 == BatteryUsage.PRIVATE
+      String labelBatteryUsage = this.getCapacityReportTexts().usage().get();
+      Intrinsics.checkNotNullExpressionValue(labelBatteryUsage, "capacityReportTexts.usage().get()");
+      BatteryUsage batteryUsageType = guaranteeReportCumulatedData != null ? guaranteeReportCumulatedData.getBatteryUsage() : null;
+      Intrinsics.checkNotNull(batteryUsageType);
+      String batteryUsage = batteryUsageType == BatteryUsage.PRIVATE
          ? this.getCapacityReportTexts().privateUsage().get()
          : this.getCapacityReportTexts().commercialUsage().get();
-      String var10009 = this.getCapacityReportTexts().guaranteeAssessment().get();
-      Intrinsics.checkNotNullExpressionValue(var10009, "capacityReportTexts.guaranteeAssessment().get()");
-      Pair var10010 = this.guaranteeAssessmentResultToTextMapper.getGuaranteeResultMapper().invoke(guaranteeReportCumulatedData.getGuaranteeAssessment());
-      String var10011 = this.getCapacityReportTexts().assessmentResult().get();
-      Intrinsics.checkNotNullExpressionValue(var10011, "capacityReportTexts.assessmentResult().get()");
-      var10000 = new GuaranteeResultReportUiData(
-         var10002,
-         var10003,
-         var10004,
-         var10005,
-         var10006,
-         var10007,
-         var2,
-         var10009,
-         var10010,
-         var10011,
+      String labelGuaranteeAssessment = this.getCapacityReportTexts().guaranteeAssessment().get();
+      Intrinsics.checkNotNullExpressionValue(labelGuaranteeAssessment, "capacityReportTexts.guaranteeAssessment().get()");
+      Pair guaranteeAssessment = this.guaranteeAssessmentResultToTextMapper.getGuaranteeResultMapper().invoke(guaranteeReportCumulatedData.getGuaranteeAssessment());
+      String labelCapacityTestAssessment = this.getCapacityReportTexts().assessmentResult().get();
+      Intrinsics.checkNotNullExpressionValue(labelCapacityTestAssessment, "capacityReportTexts.assessmentResult().get()");
+      result = new GuaranteeResultReportUiData(
+         labelGuaranteeAssessmentTitle,
+         labelManufacturingDate,
+         manufacturingDate,
+         labelPurchaseDate,
+         purchaseDate,
+         labelBatteryUsage,
+         batteryUsage,
+         labelGuaranteeAssessment,
+         guaranteeAssessment,
+         labelCapacityTestAssessment,
          guaranteeReportCumulatedData.getCapacityAssessment() == TestResultAssessment.WITHIN_GUARANTEE_OUTSIDE_SPEC
             ? TuplesKt.to(this.getCapacityReportTexts().withinGuaranteeOutsideSpecNoServiceCase(), CalloutType.ERROR)
             : this.guaranteeAssessmentResultToTextMapper.getCapacityTestMapper().invoke(guaranteeReportCumulatedData.getCapacityAssessment())
       );
-      return var10000;
+      return result;
    }
 
    @NotNull
    @Override
    public String getReportTitle() {
-      String var10000 = this.getCapacityReportTexts().extendedReport().get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "capacityReportTexts.extendedReport().get()");
-      return var10000;
+      String reportTitle = this.getCapacityReportTexts().extendedReport().get();
+      Intrinsics.checkNotNullExpressionValue(reportTitle, "capacityReportTexts.extendedReport().get()");
+      return reportTitle;
    }
 
    @NotNull
    @Override
    public ComponentReportData generateBbpInfoData(@Nullable BbpDetails bbpDetails) {
       ComponentReportData bbpReportData = this.generateBasicBbpInfoData(bbpDetails);
-      Map var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      Map var3 = var10000;
-      String var4 = this.getCapacityReportTexts().productCode().get();
-      String var5 = bbpDetails != null ? bbpDetails.getProductCode() : null;
-      var3.put(var4, var5);
-      var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      var3 = var10000;
-      var4 = this.getCapacityReportTexts().dateOfManufacture().get();
-      var5 = bbpDetails != null ? bbpDetails.getManufacturingDate() : null;
-      var3.put(var4, var5);
-      var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      var3 = var10000;
-      var4 = this.getCapacityReportTexts().hwVersion().get();
-      var5 = bbpDetails != null ? bbpDetails.getHwVersion() : null;
-      var3.put(var4, var5);
-      var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      var3 = var10000;
-      var4 = this.getCapacityReportTexts().blSwVersion().get();
-      var5 = bbpDetails != null ? bbpDetails.getBootloaderVersion() : null;
-      var3.put(var4, var5);
-      var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      var3 = var10000;
-      var4 = this.getCapacityReportTexts().swVersion().get();
-      var5 = bbpDetails != null ? bbpDetails.getSwVersion() : null;
-      var3.put(var4, var5);
+      Map componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      Map componentDataMap = componentDataMapRaw;
+      String label = this.getCapacityReportTexts().productCode().get();
+      String value = bbpDetails != null ? bbpDetails.getProductCode() : null;
+      componentDataMap.put(label, value);
+      componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      componentDataMap = componentDataMapRaw;
+      label = this.getCapacityReportTexts().dateOfManufacture().get();
+      value = bbpDetails != null ? bbpDetails.getManufacturingDate() : null;
+      componentDataMap.put(label, value);
+      componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      componentDataMap = componentDataMapRaw;
+      label = this.getCapacityReportTexts().hwVersion().get();
+      value = bbpDetails != null ? bbpDetails.getHwVersion() : null;
+      componentDataMap.put(label, value);
+      componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      componentDataMap = componentDataMapRaw;
+      label = this.getCapacityReportTexts().blSwVersion().get();
+      value = bbpDetails != null ? bbpDetails.getBootloaderVersion() : null;
+      componentDataMap.put(label, value);
+      componentDataMapRaw = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "bbpReportData.componentDataMap");
+      componentDataMap = componentDataMapRaw;
+      label = this.getCapacityReportTexts().swVersion().get();
+      value = bbpDetails != null ? bbpDetails.getSwVersion() : null;
+      componentDataMap.put(label, value);
       return bbpReportData;
    }
 
    @NotNull
    public final ComponentReportData generateBctInfoData(@NotNull ExtendedCapacityReportCumulatedData extendedCapacityReportCumulatedData) {
       ComponentReportData bctInfoData;
-      Pair[] var4;
-      String var11;
-      Pair var10003;
-      String var10005;
+      Pair[] componentDataPairs;
+      String value;
+      Pair componentDataPair;
+      String label;
       label35: {
          Intrinsics.checkNotNullParameter(extendedCapacityReportCumulatedData, "extendedCapacityReportCumulatedData");
          String name = this.getCapacityReportTexts().bctInformationTitle().get();
          bctInfoData = new ComponentReportData(name);
-         var4 = new Pair[4];
+         componentDataPairs = new Pair[4];
 
-         var10005 = this.getCapacityReportTexts().partNumber().get();
-         BctDetails var10006 = extendedCapacityReportCumulatedData.getBctDetails();
-         if (var10006 != null) {
-            var11 = var10006.getPartNumber();
-            if (var11 != null) {
+         label = this.getCapacityReportTexts().partNumber().get();
+         BctDetails bctDetails = extendedCapacityReportCumulatedData.getBctDetails();
+         if (bctDetails != null) {
+            value = bctDetails.getPartNumber();
+            if (value != null) {
                break label35;
             }
          }
 
-         var11 = " ";
+         value = " ";
       }
 
       label30: {
-         var10003 = new Pair(var10005, var11);
-         var4[0] = var10003;
+         componentDataPair = new Pair(label, value);
+         componentDataPairs[0] = componentDataPair;
 
-         var10005 = this.getCapacityReportTexts().serialNumber().get();
-         BctDetails var12 = extendedCapacityReportCumulatedData.getBctDetails();
-         if (var12 != null) {
-            var11 = var12.getSerialNumber();
-            if (var11 != null) {
+         label = this.getCapacityReportTexts().serialNumber().get();
+         BctDetails bctDetails = extendedCapacityReportCumulatedData.getBctDetails();
+         if (bctDetails != null) {
+            value = bctDetails.getSerialNumber();
+            if (value != null) {
                break label30;
             }
          }
 
-         var11 = " ";
+         value = " ";
       }
 
       label25: {
-         var10003 = new Pair(var10005, var11);
-         var4[1] = var10003;
+         componentDataPair = new Pair(label, value);
+         componentDataPairs[1] = componentDataPair;
 
-         var10005 = this.getCapacityReportTexts().swVersion().get();
-         BctDetails var14 = extendedCapacityReportCumulatedData.getBctDetails();
-         if (var14 != null) {
-            var11 = var14.getSwVersion();
-            if (var11 != null) {
+         label = this.getCapacityReportTexts().swVersion().get();
+         BctDetails bctDetails = extendedCapacityReportCumulatedData.getBctDetails();
+         if (bctDetails != null) {
+            value = bctDetails.getSwVersion();
+            if (value != null) {
                break label25;
             }
          }
 
-         var11 = " ";
+         value = " ";
       }
 
       label20: {
-         var10003 = new Pair(var10005, var11);
-         var4[2] = var10003;
+         componentDataPair = new Pair(label, value);
+         componentDataPairs[2] = componentDataPair;
 
-         var10005 = this.getCapacityReportTexts().hwVersion().get();
-         BctDetails var16 = extendedCapacityReportCumulatedData.getBctDetails();
-         if (var16 != null) {
-            var11 = var16.getHwVersion();
-            if (var11 != null) {
+         label = this.getCapacityReportTexts().hwVersion().get();
+         BctDetails bctDetails = extendedCapacityReportCumulatedData.getBctDetails();
+         if (bctDetails != null) {
+            value = bctDetails.getHwVersion();
+            if (value != null) {
                break label20;
             }
          }
 
-         var11 = " ";
+         value = " ";
       }
 
-      var10003 = new Pair(var10005, var11);
-      var4[3] = var10003;
-      bctInfoData.setComponentDataMap(MapsKt.mapOf(var4));
+      componentDataPair = new Pair(label, value);
+      componentDataPairs[3] = componentDataPair;
+      bctInfoData.setComponentDataMap(MapsKt.mapOf(componentDataPairs));
       bctInfoData.setErrorCodeReportData(this.generateIssueData(extendedCapacityReportCumulatedData.getBctIssues()));
       return bctInfoData;
    }
@@ -333,17 +333,17 @@ public final class ExtendedCapacityReportGenerator extends AbstractCapacityRepor
    private final ErrorCodeReportData generateIssueData(List<BctIssue> bctIssues) {
       ErrorCodeReportData result = new ErrorCodeReportData();
       Iterable $this$map$iv = bctIssues;
-      ErrorCodeReportData var12 = result;
+      ErrorCodeReportData resultCopy = result;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          BctIssue it = (BctIssue)item$iv$iv;
-         Collection var13 = destination$iv$iv;
-         var13.add(this.toErrorCodeData(it));
+         Collection destination = destination$iv$iv;
+         destination.add(this.toErrorCodeData(it));
       }
 
-      var12.setErrorCodeDataList((List<ErrorCodeData>)destination$iv$iv);
+      resultCopy.setErrorCodeDataList((List<ErrorCodeData>)destination$iv$iv);
       result.setHeader(this.getCapacityReportTexts().diagnostic().get());
       result.setErrorCodeHeader(this.getCapacityReportTexts().code().get());
       result.setErrorCodeDescriptionHeader(this.getCapacityReportTexts().description().get());

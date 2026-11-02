@@ -61,12 +61,12 @@ public class ServiceIntervalPopup extends BdViewPopup<ServiceIntervalPopupView, 
 
    public interface Provider {
       ServiceIntervalPopup get(
-         Consumer<PopupResultSet> var1,
-         @Nullable LocalDate var2,
-         String var3,
-         @Assisted("meterCurrent") long var4,
-         @Assisted("meterNextService") long var6,
-         FocusRequestField var8
+         Consumer<PopupResultSet> listener,
+         @Nullable LocalDate serviceDueDate,
+         String visualDistanceNextServiceDelta,
+         @Assisted("meterCurrent") long meterCurrent,
+         @Assisted("meterNextService") long meterNextService,
+         FocusRequestField focusRequestField
       );
    }
 }

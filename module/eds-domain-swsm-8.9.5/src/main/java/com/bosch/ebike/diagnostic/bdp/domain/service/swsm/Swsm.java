@@ -125,9 +125,9 @@ public final class Swsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Swsm.INSTANCE.getAddress().resolve("ExpirationDate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ExpirationDate/\")");
-            baseAddress = var10000;
+            URI baseAddressValue = Swsm.INSTANCE.getAddress().resolve("ExpirationDate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressValue, "address.resolve(\"ExpirationDate/\")");
+            baseAddress = baseAddressValue;
          }
       }
 
@@ -165,9 +165,9 @@ public final class Swsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Swsm.INSTANCE.getAddress().resolve("Role/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"Role/\")");
-            baseAddress = var10000;
+            URI baseAddressValue = Swsm.INSTANCE.getAddress().resolve("Role/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressValue, "address.resolve(\"Role/\")");
+            baseAddress = baseAddressValue;
          }
       }
 
@@ -205,9 +205,9 @@ public final class Swsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Swsm.INSTANCE.getAddress().resolve("SerialNumber/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"SerialNumber/\")");
-            baseAddress = var10000;
+            URI baseAddressValue = Swsm.INSTANCE.getAddress().resolve("SerialNumber/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressValue, "address.resolve(\"SerialNumber/\")");
+            baseAddress = baseAddressValue;
          }
       }
    }
@@ -286,9 +286,9 @@ public final class Swsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Swsm.INSTANCE.getAddress().resolve("GetCurrentCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetCurrentCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressValue = Swsm.INSTANCE.getAddress().resolve("GetCurrentCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressValue, "address.resolve(\"GetCurrentCertificate/\")");
+            baseAddress = baseAddressValue;
          }
       }
 
@@ -327,9 +327,9 @@ public final class Swsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Swsm.INSTANCE.getAddress().resolve("ValidateCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ValidateCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressValue = Swsm.INSTANCE.getAddress().resolve("ValidateCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressValue, "address.resolve(\"ValidateCertificate/\")");
+            baseAddress = baseAddressValue;
          }
       }
    }

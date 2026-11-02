@@ -10,13 +10,13 @@ import javafx.event.EventType;
 public interface ControlNode {
    StringProperty idProperty();
 
-   void setId(String var1);
+   void setId(String id);
 
    String getId();
 
    BooleanProperty disableProperty();
 
-   void setDisable(boolean var1);
+   void setDisable(boolean disable);
 
    boolean isDisable();
 
@@ -26,13 +26,13 @@ public interface ControlNode {
 
    BooleanProperty visibleProperty();
 
-   void setVisible(boolean var1);
+   void setVisible(boolean visible);
 
    boolean isVisible();
 
    BooleanProperty managedProperty();
 
-   void setManaged(boolean var1);
+   void setManaged(boolean managed);
 
    boolean isManaged();
 
@@ -42,9 +42,9 @@ public interface ControlNode {
 
    void requestFocus();
 
-   void fireEvent(Event var1);
+   void fireEvent(Event event);
 
-   <T extends Event> void addEventHandler(EventType<T> var1, EventHandler<? super T> var2);
+   <T extends Event> void addEventHandler(EventType<T> eventType, EventHandler<? super T> eventHandler);
 
-   <T extends Event> void removeEventHandler(EventType<T> var1, EventHandler<? super T> var2);
+   <T extends Event> void removeEventHandler(EventType<T> eventType, EventHandler<? super T> eventHandler);
 }

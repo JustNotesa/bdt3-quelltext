@@ -203,12 +203,12 @@ public final class UsbUds extends AddressBook {
             return new UsbUds.Errors.ConnectError(pid);
          }
 
-         public static UsbUds.Errors.ConnectError copy$default(UsbUds.Errors.ConnectError var0, short var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.pid;
+         public static UsbUds.Errors.ConnectError copy$default(UsbUds.Errors.ConnectError original, short pid, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               pid = original.pid;
             }
 
-            return var0.copy(var1);
+            return original.copy(pid);
          }
 
          @NotNull
@@ -227,7 +227,7 @@ public final class UsbUds extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof UsbUds.Errors.ConnectError var2) ? false : this.pid == var2.pid;
+               return !(other instanceof UsbUds.Errors.ConnectError connectError) ? false : this.pid == connectError.pid;
             }
          }
       }
@@ -278,12 +278,12 @@ public final class UsbUds extends AddressBook {
             return new UsbUds.Errors.NegativeResponse(errorCode);
          }
 
-         public static UsbUds.Errors.NegativeResponse copy$default(UsbUds.Errors.NegativeResponse var0, byte var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.errorCode;
+         public static UsbUds.Errors.NegativeResponse copy$default(UsbUds.Errors.NegativeResponse original, byte errorCode, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               errorCode = original.errorCode;
             }
 
-            return var0.copy(var1);
+            return original.copy(errorCode);
          }
 
          @NotNull
@@ -302,7 +302,7 @@ public final class UsbUds extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof UsbUds.Errors.NegativeResponse var2) ? false : this.errorCode == var2.errorCode;
+               return !(other instanceof UsbUds.Errors.NegativeResponse negativeResponse) ? false : this.errorCode == negativeResponse.errorCode;
             }
          }
       }
@@ -352,12 +352,12 @@ public final class UsbUds extends AddressBook {
             return new UsbUds.Errors.ProtocolError(id);
          }
 
-         public static UsbUds.Errors.ProtocolError copy$default(UsbUds.Errors.ProtocolError var0, int var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.id;
+         public static UsbUds.Errors.ProtocolError copy$default(UsbUds.Errors.ProtocolError original, int id, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               id = original.id;
             }
 
-            return var0.copy(var1);
+            return original.copy(id);
          }
 
          @NotNull
@@ -376,7 +376,7 @@ public final class UsbUds extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof UsbUds.Errors.ProtocolError var2) ? false : this.id == var2.id;
+               return !(other instanceof UsbUds.Errors.ProtocolError protocolError) ? false : this.id == protocolError.id;
             }
          }
       }
@@ -573,12 +573,12 @@ public final class UsbUds extends AddressBook {
             return new UsbUds.Errors.TransmissionTimeout(request);
          }
 
-         public static UsbUds.Errors.TransmissionTimeout copy$default(UsbUds.Errors.TransmissionTimeout var0, UdsRequest var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.request;
+         public static UsbUds.Errors.TransmissionTimeout copy$default(UsbUds.Errors.TransmissionTimeout original, UdsRequest request, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               request = original.request;
             }
 
-            return var0.copy(var1);
+            return original.copy(request);
          }
 
          @NotNull
@@ -597,7 +597,7 @@ public final class UsbUds extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof UsbUds.Errors.TransmissionTimeout var2) ? false : Intrinsics.areEqual(this.request, var2.request);
+               return !(other instanceof UsbUds.Errors.TransmissionTimeout transmissionTimeout) ? false : Intrinsics.areEqual(this.request, transmissionTimeout.request);
             }
          }
       }

@@ -79,20 +79,20 @@ public final class ComponentTestsFactory {
       for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
          Object element$iv$iv = element$iv$iv$iv;
          Component component = (Component)element$iv$iv;
-         Component var16 = component;
-         ComponentTest var10000 = Intrinsics.areEqual(var16, RemoteControl.INSTANCE)
+         Component currentComponent = component;
+         ComponentTest componentTest = Intrinsics.areEqual(currentComponent, RemoteControl.INSTANCE)
             ? this.brcFactory.createComponentTest()
             : (
-               Intrinsics.areEqual(var16, DriveUnit.INSTANCE)
+               Intrinsics.areEqual(currentComponent, DriveUnit.INSTANCE)
                   ? this.bduFactory.createComponentTest()
                   : (
-                     var16 instanceof Battery
+                     currentComponent instanceof Battery
                         ? this.bbpFactory.createComponentTest(((Battery)component).getId())
-                        : (Intrinsics.areEqual(var16, AntiLockBrakeSystem.INSTANCE) ? this.basFactory.createComponentTest() : null)
+                        : (Intrinsics.areEqual(currentComponent, AntiLockBrakeSystem.INSTANCE) ? this.basFactory.createComponentTest() : null)
                   )
             );
-         if (var10000 != null) {
-            Object it$iv$iv = var10000;
+         if (componentTest != null) {
+            Object it$iv$iv = componentTest;
             destination$iv$iv.add(it$iv$iv);
          }
       }

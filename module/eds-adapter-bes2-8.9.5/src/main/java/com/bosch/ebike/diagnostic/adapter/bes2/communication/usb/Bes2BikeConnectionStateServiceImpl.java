@@ -208,10 +208,10 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
                UsbEventData event = (UsbEventData)this.L$0;
                Bes2BikeConnectionStateServiceImpl.LOGGER.info("Received USB event: '{}'", event);
                boolean isConnected = event.getEventType() == UsbEventType.CONNECTED;
-               Bes2BikeConnectionStateServiceImpl var10000 = this.this$0;
-               UsbDevice var10001 = event.getUsbDevice();
-               Intrinsics.checkNotNullExpressionValue(var10001, "event.usbDevice");
-               if (Bes2BikeConnectionStateServiceImpl.access$isBes2Bike(var10000, var10001)) {
+               Bes2BikeConnectionStateServiceImpl self = this.this$0;
+               UsbDevice usbDevice = event.getUsbDevice();
+               Intrinsics.checkNotNullExpressionValue(usbDevice, "event.usbDevice");
+               if (Bes2BikeConnectionStateServiceImpl.access$isBes2Bike(self, usbDevice)) {
                   Bes2BikeConnectionStateServiceImpl.LOGGER.info("BES2 bike detected with connect state: '{}'", Boxing.boxBoolean(isConnected));
                   Bes2BikeConnectionStateServiceImpl.access$get_bes2Pid$p(this.this$0)
                      .setValue(isConnected ? Boxing.boxShort(event.getUsbDevice().getPid()) : null);
@@ -227,9 +227,9 @@ public final class Bes2BikeConnectionStateServiceImpl extends AbstractService im
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeConnectionStateServiceImpl.doInit$1 var3 = new Bes2BikeConnectionStateServiceImpl.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         Bes2BikeConnectionStateServiceImpl.doInit$1 continuation = new Bes2BikeConnectionStateServiceImpl.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

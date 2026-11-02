@@ -58,13 +58,13 @@ public final class JsonApiRequestDocumentIbdAccountPutDto {
    }
 
    public static JsonApiRequestDocumentIbdAccountPutDto copy$default(
-      JsonApiRequestDocumentIbdAccountPutDto var0, JsonApiRequestResourceIbdAccountPutDto var1, int var2, Object var3
+      JsonApiRequestDocumentIbdAccountPutDto instance, JsonApiRequestResourceIbdAccountPutDto data, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      return var0.copy(var1);
+      return instance.copy(data);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class JsonApiRequestDocumentIbdAccountPutDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof JsonApiRequestDocumentIbdAccountPutDto var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof JsonApiRequestDocumentIbdAccountPutDto otherJsonApiRequestDocumentIbdAccountPutDto) ? false : Intrinsics.areEqual(this.data, otherJsonApiRequestDocumentIbdAccountPutDto.data);
       }
    }
 }

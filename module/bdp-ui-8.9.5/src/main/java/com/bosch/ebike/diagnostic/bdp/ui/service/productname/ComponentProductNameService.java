@@ -36,6 +36,6 @@ public class ComponentProductNameService extends BaseProductNameService {
    }
 
    interface Provider {
-      ComponentProductNameService get(Component var1);
+      ComponentProductNameService get(Component device);
    }
 }

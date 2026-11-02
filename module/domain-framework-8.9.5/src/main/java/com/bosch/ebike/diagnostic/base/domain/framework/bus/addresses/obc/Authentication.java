@@ -304,16 +304,16 @@ public final class Authentication extends AddressBook {
          return new Authentication.LoginParameters(storeCredentials, browseTo);
       }
 
-      public static Authentication.LoginParameters copy$default(Authentication.LoginParameters var0, boolean var1, ThrowingConsumer var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.storeCredentials;
+      public static Authentication.LoginParameters copy$default(Authentication.LoginParameters original, boolean storeCredentials, ThrowingConsumer browseTo, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            storeCredentials = original.storeCredentials;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.browseTo;
+         if ((mask & 2) != 0) {
+            browseTo = original.browseTo;
          }
 
-         return var0.copy(var1, var2);
+         return original.copy(storeCredentials, browseTo);
       }
 
       @NotNull
@@ -324,12 +324,12 @@ public final class Authentication extends AddressBook {
 
       @Override
       public int hashCode() {
-         byte var10000 = (byte)(this.storeCredentials ? 1 : 0);
+         byte booleanFlag = (byte)(this.storeCredentials ? 1 : 0);
          if (this.storeCredentials) {
-            var10000 = 1;
+            booleanFlag = 1;
          }
 
-         int result = var10000;
+         int result = booleanFlag;
          return result * 31 + this.browseTo.hashCode();
       }
 
@@ -337,10 +337,10 @@ public final class Authentication extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Authentication.LoginParameters var2)) {
+         } else if (!(other instanceof Authentication.LoginParameters loginParameters)) {
             return false;
          } else {
-            return this.storeCredentials != var2.storeCredentials ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
+            return this.storeCredentials != loginParameters.storeCredentials ? false : Intrinsics.areEqual(this.browseTo, loginParameters.browseTo);
          }
       }
    }
@@ -412,17 +412,17 @@ public final class Authentication extends AddressBook {
       }
 
       public static Authentication.LogoutParameters copy$default(
-         Authentication.LogoutParameters var0, boolean var1, ThrowingConsumer var2, int var3, Object var4
+         Authentication.LogoutParameters original, boolean doLogoutInBrowser, ThrowingConsumer browseTo, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.doLogoutInBrowser;
+         if ((mask & 1) != 0) {
+            doLogoutInBrowser = original.doLogoutInBrowser;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.browseTo;
+         if ((mask & 2) != 0) {
+            browseTo = original.browseTo;
          }
 
-         return var0.copy(var1, var2);
+         return original.copy(doLogoutInBrowser, browseTo);
       }
 
       @NotNull
@@ -433,12 +433,12 @@ public final class Authentication extends AddressBook {
 
       @Override
       public int hashCode() {
-         byte var10000 = (byte)(this.doLogoutInBrowser ? 1 : 0);
+         byte booleanFlag = (byte)(this.doLogoutInBrowser ? 1 : 0);
          if (this.doLogoutInBrowser) {
-            var10000 = 1;
+            booleanFlag = 1;
          }
 
-         int result = var10000;
+         int result = booleanFlag;
          return result * 31 + this.browseTo.hashCode();
       }
 
@@ -446,10 +446,10 @@ public final class Authentication extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Authentication.LogoutParameters var2)) {
+         } else if (!(other instanceof Authentication.LogoutParameters logoutParameters)) {
             return false;
          } else {
-            return this.doLogoutInBrowser != var2.doLogoutInBrowser ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
+            return this.doLogoutInBrowser != logoutParameters.doLogoutInBrowser ? false : Intrinsics.areEqual(this.browseTo, logoutParameters.browseTo);
          }
       }
    }

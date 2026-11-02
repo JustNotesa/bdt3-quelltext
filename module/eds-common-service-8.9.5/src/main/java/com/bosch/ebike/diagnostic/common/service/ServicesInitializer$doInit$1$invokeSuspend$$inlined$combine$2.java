@@ -33,23 +33,23 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
    final ServicesInitializer this$0;
    final List $servicesInitialized$inlined;
 
-   public ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2(Flow[] var1, ServicesInitializer var2, List var3) {
-      this.$flows$inlined = var1;
-      this.this$0 = var2;
-      this.$servicesInitialized$inlined = var3;
+   public ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2(Flow[] flows, ServicesInitializer initializer, List servicesInitialized) {
+      this.$flows$inlined = flows;
+      this.this$0 = initializer;
+      this.$servicesInitialized$inlined = servicesInitialized;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d9 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d9,
          this.$flows$inlined,
          new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$2(this.$flows$inlined),
          new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3(null, this.this$0, this.$servicesInitialized$inlined),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

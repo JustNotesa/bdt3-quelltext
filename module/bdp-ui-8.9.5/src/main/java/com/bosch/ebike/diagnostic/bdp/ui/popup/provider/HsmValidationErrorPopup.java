@@ -64,7 +64,7 @@ public class HsmValidationErrorPopup extends BdJavaViewPopup<BdSimplePopupView, 
    }
 
    public interface Provider {
-      HsmValidationErrorPopup get(ValidationResult var1, @Nullable Boolean var2, StringBinding var3, Runnable var4);
+      HsmValidationErrorPopup get(ValidationResult error, @Nullable Boolean isLoggedIn, StringBinding dongleValidationMessage, Runnable logout);
    }
 
    @Bundle(tag = "diagnostic", prefix = "HsmValidation")

@@ -44,41 +44,41 @@ public final class IbdBikeUpdateService$special$$inlined$flatMapLatest$1
    Object L$1;
    final IbdBikeUpdateService this$0;
 
-   public IbdBikeUpdateService$special$$inlined$flatMapLatest$1(Continuation $completion, IbdBikeUpdateService var2) {
+   public IbdBikeUpdateService$special$$inlined$flatMapLatest$1(Continuation $completion, IbdBikeUpdateService service) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
-            FlowCollector var5;
-            Flow var9;
+            FlowCollector collector;
+            Flow flow;
             label18: {
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                Object it = this.L$1;
-               var5 = $this$transformLatest;
+               collector = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               ReleaseSetService var10000 = IbdBikeUpdateService.access$getReleaseSetService(this.this$0, itx);
-               if (var10000 != null) {
-                  var9 = var10000.getAvailableReleaseSets();
-                  if (var9 != null) {
-                     var9 = var9;
+               ReleaseSetService releaseSetService = IbdBikeUpdateService.access$getReleaseSetService(this.this$0, itx);
+               if (releaseSetService != null) {
+                  flow = releaseSetService.getAvailableReleaseSets();
+                  if (flow != null) {
+                     flow = flow;
                      break label18;
                   }
                }
 
-               var9 = FlowKt.flowOf(Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED));
+               flow = FlowKt.flowOf(Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED));
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var9, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, flow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -97,9 +97,9 @@ public final class IbdBikeUpdateService$special$$inlined$flatMapLatest$1
       Object p2,
       @Nullable Continuation<? super Unit> p3
    ) {
-      IbdBikeUpdateService$special$$inlined$flatMapLatest$1 var4 = new IbdBikeUpdateService$special$$inlined$flatMapLatest$1(p3, this.this$0);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      IbdBikeUpdateService$special$$inlined$flatMapLatest$1 lambda = new IbdBikeUpdateService$special$$inlined$flatMapLatest$1(p3, this.this$0);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

@@ -82,12 +82,12 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -139,9 +139,9 @@ public final class SoftwareUpdateResultService extends AbstractService implement
    public void createSoftwareUpdateResult(@NotNull IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo, @NotNull BikeUpdateResultInfo resultInfo) {
       Intrinsics.checkNotNullParameter(ibdUpdateReleaseSetInfo, "ibdUpdateReleaseSetInfo");
       Intrinsics.checkNotNullParameter(resultInfo, "resultInfo");
-      Logger var10000 = AbstractService.Companion.getLOGGER();
-      Status var10002 = resultInfo.getStatus();
-      var10000.info("Software update status: {}", var10002 != null ? var10002.getValue() : null);
+      Logger logger = AbstractService.Companion.getLOGGER();
+      Status status = resultInfo.getStatus();
+      logger.info("Software update status: {}", status != null ? status.getValue() : null);
       if (resultInfo.getStatus() == Status.iNSTALLATIONSUCCESSFUL) {
          this.getLastSoftwareUpdateResult()
             .tryEmit(
@@ -227,15 +227,15 @@ public final class SoftwareUpdateResultService extends AbstractService implement
             case 0:
                ResultKt.throwOnFailure($result);
                BikeIdentifier it = (BikeIdentifier)this.L$0;
-               SoftwareUpdateResultService var3 = this.this$0;
-               SoftwareUpdateResultService var4 = this.this$0;
-               synchronized (var3) {
-                  if (!Objects.equals(SoftwareUpdateResultService.access$getCurrentBikeIdentifier$p(var4), it)) {
-                     SoftwareUpdateResultService.access$setCurrentBikeIdentifier$p(var4, it);
-                     SoftwareUpdateResultService.access$resetLastSoftwareUpdateResult(var4);
+               SoftwareUpdateResultService monitor = this.this$0;
+               SoftwareUpdateResultService service = this.this$0;
+               synchronized (monitor) {
+                  if (!Objects.equals(SoftwareUpdateResultService.access$getCurrentBikeIdentifier$p(service), it)) {
+                     SoftwareUpdateResultService.access$setCurrentBikeIdentifier$p(service, it);
+                     SoftwareUpdateResultService.access$resetLastSoftwareUpdateResult(service);
                   }
 
-                  Unit var8 = Unit.INSTANCE;
+                  Unit unit = Unit.INSTANCE;
                }
 
                return Unit.INSTANCE;
@@ -247,9 +247,9 @@ public final class SoftwareUpdateResultService extends AbstractService implement
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SoftwareUpdateResultService.doInit$2 var3 = new SoftwareUpdateResultService.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SoftwareUpdateResultService.doInit$2 lambda = new SoftwareUpdateResultService.doInit$2(this.this$0, $completion);
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable

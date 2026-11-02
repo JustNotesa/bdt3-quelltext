@@ -46,19 +46,19 @@ public final class Bes2MotorInformationService$initEnergyConsumptionData$$inline
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             Double[] energyConsumptionValues = (Double[])it;
-            Double var10001 = Boxing.boxDouble(CollectionsKt.sumOfDouble(ArraysKt.filterNotNull(energyConsumptionValues)));
-            Continuation var10002 = this;
+            Double totalEnergyConsumption = Boxing.boxDouble(CollectionsKt.sumOfDouble(ArraysKt.filterNotNull(energyConsumptionValues)));
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(totalEnergyConsumption, continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -73,11 +73,11 @@ public final class Bes2MotorInformationService$initEnergyConsumptionData$$inline
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Double> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$3 var4 = new Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$3(
+      Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$3 lambda = new Bes2MotorInformationService$initEnergyConsumptionData$$inlined$combine$1$$3(
          p3
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

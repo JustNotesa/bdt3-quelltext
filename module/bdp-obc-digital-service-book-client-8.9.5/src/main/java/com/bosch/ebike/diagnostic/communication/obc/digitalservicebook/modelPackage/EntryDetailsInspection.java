@@ -51,8 +51,8 @@ public final class EntryDetailsInspection {
       this.inspections = inspections;
    }
 
-   public EntryDetailsInspection(String var1, List var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public EntryDetailsInspection(String note, List inspections, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : note), ((mask & 2) != 0 ? null : inspections));
    }
 
    @Nullable
@@ -82,16 +82,16 @@ public final class EntryDetailsInspection {
       return new EntryDetailsInspection(note, inspections);
    }
 
-   public static EntryDetailsInspection copy$default(EntryDetailsInspection var0, String var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.note;
+   public static EntryDetailsInspection copy$default(EntryDetailsInspection instance, String note, List inspections, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         note = instance.note;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.inspections;
+      if ((mask & 2) != 0) {
+         inspections = instance.inspections;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(note, inspections);
    }
 
    @NotNull
@@ -110,10 +110,10 @@ public final class EntryDetailsInspection {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsInspection var2)) {
+      } else if (!(other instanceof EntryDetailsInspection otherEntryDetailsInspection)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.note, var2.note) ? false : Intrinsics.areEqual(this.inspections, var2.inspections);
+         return !Intrinsics.areEqual(this.note, otherEntryDetailsInspection.note) ? false : Intrinsics.areEqual(this.inspections, otherEntryDetailsInspection.inspections);
       }
    }
 

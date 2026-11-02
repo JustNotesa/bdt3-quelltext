@@ -289,74 +289,74 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "enterSession";
-      byte[] var122 = new byte[]{16};
-      byte[] var123 = var122;
+      byte[] enterSessionAddressRaw = new byte[]{16};
+      byte[] enterSessionAddress = enterSessionAddressRaw;
       type$iv = Bes2UdsDataType.Session.INSTANCE;
       Bes2UdsDataType retType$iv = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      TypeReference var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$1();
+      TypeReference typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$1();
       this.enterSession = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var123, type$iv, var10007, retType$iv, new Bes2ComponentAddresses$special$$inlined$CallableDp$2(), 0, 128, null
+         name$iv, $this$CallableDp$iv, enterSessionAddress, type$iv, typeReference, retType$iv, new Bes2ComponentAddresses$special$$inlined$CallableDp$2(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "testerPresent";
-      byte[] var124 = new byte[]{62, 0};
-      byte[] var125 = var124;
+      byte[] testerPresentAddressRaw = new byte[]{62, 0};
+      byte[] testerPresentAddress = testerPresentAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$3();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$3();
       this.testerPresent = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var125, type$iv, var10007, retType$ivx, new Bes2ComponentAddresses$special$$inlined$CallableDp$4(), 0, 128, null
+         name$iv, $this$CallableDp$iv, testerPresentAddress, type$iv, typeReference, retType$ivx, new Bes2ComponentAddresses$special$$inlined$CallableDp$4(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "requestSeed";
-      byte[] var126 = new byte[]{39};
-      byte[] var127 = var126;
+      byte[] requestSeedAddressRaw = new byte[]{39};
+      byte[] requestSeedAddress = requestSeedAddressRaw;
       type$iv = Bes2UdsDataType.UdsAccessLevelSeedRequest.INSTANCE;
-      Bes2UdsDataType var212 = Bes2UdsDataType.UdsSeedResponse.INSTANCE;
+      Bes2UdsDataType requestSeedReturnType = Bes2UdsDataType.UdsSeedResponse.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$5();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$5();
       this.requestSeed = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var127, type$iv, var10007, var212, new Bes2ComponentAddresses$special$$inlined$CallableDp$6(), 0, 128, null
+         name$iv, $this$CallableDp$iv, requestSeedAddress, type$iv, typeReference, requestSeedReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$6(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "sendKey";
-      byte[] var128 = new byte[]{39};
-      byte[] var129 = var128;
+      byte[] sendKeyAddressRaw = new byte[]{39};
+      byte[] sendKeyAddress = sendKeyAddressRaw;
       type$iv = Bes2UdsDataType.UdsAccessLevelKeyResponse.INSTANCE;
-      Bes2UdsDataType var213 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType sendKeyReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$7();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$7();
       this.sendKey = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var129, type$iv, var10007, var213, new Bes2ComponentAddresses$special$$inlined$CallableDp$8(), 0, 128, null
+         name$iv, $this$CallableDp$iv, sendKeyAddress, type$iv, typeReference, sendKeyReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$8(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "dtcSettingOn";
-      byte[] var130 = new byte[]{-123, 1, -1, -1, -1};
-      byte[] var131 = var130;
+      byte[] dtcSettingOnAddressRaw = new byte[]{-123, 1, -1, -1, -1};
+      byte[] dtcSettingOnAddress = dtcSettingOnAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var214 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType dtcSettingOnReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$9();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$9();
       this.dtcSettingOn = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var131, type$iv, var10007, var214, new Bes2ComponentAddresses$special$$inlined$CallableDp$10(), 0, 128, null
+         name$iv, $this$CallableDp$iv, dtcSettingOnAddress, type$iv, typeReference, dtcSettingOnReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$10(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "dtcSettingOff";
-      byte[] var132 = new byte[]{-123, 2, -1, -1, -1};
-      byte[] var133 = var132;
+      byte[] dtcSettingOffAddressRaw = new byte[]{-123, 2, -1, -1, -1};
+      byte[] dtcSettingOffAddress = dtcSettingOffAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var215 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType dtcSettingOffReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$11();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$11();
       this.dtcSettingOff = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var133, type$iv, var10007, var215, new Bes2ComponentAddresses$special$$inlined$CallableDp$12(), 0, 128, null
+         name$iv, $this$CallableDp$iv, dtcSettingOffAddress, type$iv, typeReference, dtcSettingOffReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$12(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
@@ -406,26 +406,26 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "readErrorMemory";
-      byte[] var139 = new byte[]{25, 2, 8};
-      byte[] var140 = var139;
+      byte[] readErrorMemoryAddressRaw = new byte[]{25, 2, 8};
+      byte[] readErrorMemoryAddress = readErrorMemoryAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var221 = Bes2UdsDataType.UdsDtcResponse.INSTANCE;
+      Bes2UdsDataType readErrorMemoryReturnType = Bes2UdsDataType.UdsDtcResponse.INSTANCE;
       $i$f$jacksonTypeRef = 3;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$13();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$13();
       this.readErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var140, type$iv, var10007, var221, new Bes2ComponentAddresses$special$$inlined$CallableDp$14(), $i$f$jacksonTypeRef
+         name$iv, $this$CallableDp$iv, readErrorMemoryAddress, type$iv, typeReference, readErrorMemoryReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$14(), $i$f$jacksonTypeRef
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "clearErrorMemory";
-      byte[] var141 = new byte[]{20, -1, -1, -1};
-      byte[] var142 = var141;
+      byte[] clearErrorMemoryAddressRaw = new byte[]{20, -1, -1, -1};
+      byte[] clearErrorMemoryAddress = clearErrorMemoryAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$15();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$15();
       this.clearErrorMemory = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var142, type$iv, var10007, retType$ivxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$16(), 0, 128, null
+         name$iv, $this$CallableDp$iv, clearErrorMemoryAddress, type$iv, typeReference, retType$ivxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$16(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
@@ -439,146 +439,146 @@ public abstract sealed class Bes2ComponentAddresses permits Bes2Uds.BAS, Bes2Uds
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "eraseMemory";
-      byte[] var144 = new byte[]{49, 1, -1, 0, 68};
-      byte[] var145 = var144;
+      byte[] eraseMemoryAddressRaw = new byte[]{49, 1, -1, 0, 68};
+      byte[] eraseMemoryAddress = eraseMemoryAddressRaw;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      Bes2UdsDataType var224 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType eraseMemoryReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$17();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$17();
       this.eraseMemory = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var145, type$iv, var10007, var224, new Bes2ComponentAddresses$special$$inlined$CallableDp$18(), 0, 128, null
+         name$iv, $this$CallableDp$iv, eraseMemoryAddress, type$iv, typeReference, eraseMemoryReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$18(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "requestDownload";
-      byte[] var146 = new byte[]{52, 0, 68};
-      byte[] var147 = var146;
+      byte[] requestDownloadAddressRaw = new byte[]{52, 0, 68};
+      byte[] requestDownloadAddress = requestDownloadAddressRaw;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      Bes2UdsDataType var225 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType requestDownloadReturnType = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$19();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$19();
       this.requestDownload = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var147, type$iv, var10007, var225, new Bes2ComponentAddresses$special$$inlined$CallableDp$20(), 0, 128, null
+         name$iv, $this$CallableDp$iv, requestDownloadAddress, type$iv, typeReference, requestDownloadReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$20(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "requestDownloadEncrypted";
-      byte[] var148 = new byte[]{52, 1, 68};
-      byte[] var149 = var148;
+      byte[] requestDownloadEncryptedAddressRaw = new byte[]{52, 1, 68};
+      byte[] requestDownloadEncryptedAddress = requestDownloadEncryptedAddressRaw;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      Bes2UdsDataType var226 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType requestDownloadEncryptedReturnType = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$21();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$21();
       this.requestDownloadEncrypted = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var149, type$iv, var10007, var226, new Bes2ComponentAddresses$special$$inlined$CallableDp$22(), 0, 128, null
+         name$iv, $this$CallableDp$iv, requestDownloadEncryptedAddress, type$iv, typeReference, requestDownloadEncryptedReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$22(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "transferData";
-      byte[] var150 = new byte[]{54};
-      byte[] var151 = var150;
+      byte[] transferDataAddressRaw = new byte[]{54};
+      byte[] transferDataAddress = transferDataAddressRaw;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
       Bes2UdsDataType retType$ivxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$23();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$23();
       this.transferData = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var151, type$iv, var10007, retType$ivxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$24(), 0, 128, null
+         name$iv, $this$CallableDp$iv, transferDataAddress, type$iv, typeReference, retType$ivxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$24(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "transferExit";
-      byte[] var152 = new byte[]{55};
-      byte[] var153 = var152;
+      byte[] transferExitAddressRaw = new byte[]{55};
+      byte[] transferExitAddress = transferExitAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$25();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$25();
       this.transferExit = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var153, type$iv, var10007, retType$ivxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$26(), 0, 128, null
+         name$iv, $this$CallableDp$iv, transferExitAddress, type$iv, typeReference, retType$ivxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$26(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "checkMemory";
-      byte[] var154 = new byte[]{49, 1, 2, 2};
-      byte[] var155 = var154;
+      byte[] checkMemoryAddressRaw = new byte[]{49, 1, 2, 2};
+      byte[] checkMemoryAddress = checkMemoryAddressRaw;
       type$iv = Bes2UdsDataType.UdsBytes.INSTANCE;
-      Bes2UdsDataType var229 = Bes2UdsDataType.UdsBytes.INSTANCE;
+      Bes2UdsDataType checkMemoryReturnType = Bes2UdsDataType.UdsBytes.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$27();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$27();
       this.checkMemory = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var155, type$iv, var10007, var229, new Bes2ComponentAddresses$special$$inlined$CallableDp$28(), 0, 128, null
+         name$iv, $this$CallableDp$iv, checkMemoryAddress, type$iv, typeReference, checkMemoryReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$28(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "checkProgrammingDependencies";
-      byte[] var156 = new byte[]{49, 1, -1, 1};
-      byte[] var157 = var156;
+      byte[] checkProgrammingDependenciesAddressRaw = new byte[]{49, 1, -1, 1};
+      byte[] checkProgrammingDependenciesAddress = checkProgrammingDependenciesAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var230 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType checkProgrammingDependenciesReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$29();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$29();
       this.checkProgrammingDependencies = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var157, type$iv, var10007, var230, new Bes2ComponentAddresses$special$$inlined$CallableDp$30(), 0, 128, null
+         name$iv, $this$CallableDp$iv, checkProgrammingDependenciesAddress, type$iv, typeReference, checkProgrammingDependenciesReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$30(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "hardReset";
-      byte[] var158 = new byte[]{17, 1};
-      byte[] var159 = var158;
+      byte[] hardResetAddressRaw = new byte[]{17, 1};
+      byte[] hardResetAddress = hardResetAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
       Bes2UdsDataType retType$ivxxxxx = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$31();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$31();
       this.hardReset = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var159, type$iv, var10007, retType$ivxxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$32(), 0, 128, null
+         name$iv, $this$CallableDp$iv, hardResetAddress, type$iv, typeReference, retType$ivxxxxx, new Bes2ComponentAddresses$special$$inlined$CallableDp$32(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "enableRxAndTx";
-      byte[] var160 = new byte[]{40, 0, 3};
-      byte[] var161 = var160;
+      byte[] enableRxAndTxAddressRaw = new byte[]{40, 0, 3};
+      byte[] enableRxAndTxAddress = enableRxAndTxAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var232 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType enableRxAndTxReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$33();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$33();
       this.enableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var161, type$iv, var10007, var232, new Bes2ComponentAddresses$special$$inlined$CallableDp$34(), 0, 128, null
+         name$iv, $this$CallableDp$iv, enableRxAndTxAddress, type$iv, typeReference, enableRxAndTxReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$34(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "disableRxAndTx";
-      byte[] var162 = new byte[]{40, 3, 3};
-      byte[] var163 = var162;
+      byte[] disableRxAndTxAddressRaw = new byte[]{40, 3, 3};
+      byte[] disableRxAndTxAddress = disableRxAndTxAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var233 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType disableRxAndTxReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$35();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$35();
       this.disableRxAndTx = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var163, type$iv, var10007, var233, new Bes2ComponentAddresses$special$$inlined$CallableDp$36(), 0, 128, null
+         name$iv, $this$CallableDp$iv, disableRxAndTxAddress, type$iv, typeReference, disableRxAndTxReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$36(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "prepareProgramming";
-      byte[] var164 = new byte[]{49, 1, -30, 2};
-      byte[] var165 = var164;
+      byte[] prepareProgrammingAddressRaw = new byte[]{49, 1, -30, 2};
+      byte[] prepareProgrammingAddress = prepareProgrammingAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var234 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType prepareProgrammingReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$37();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$37();
       this.prepareProgramming = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var165, type$iv, var10007, var234, new Bes2ComponentAddresses$special$$inlined$CallableDp$38(), 0, 128, null
+         name$iv, $this$CallableDp$iv, prepareProgrammingAddress, type$iv, typeReference, prepareProgrammingReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$38(), 0, 128, null
       );
       this_$iv = Bes2UdsDataPoint.Companion;
       $this$CallableDp$iv = this;
       name$iv = "checkProgrammingPreconditions";
-      byte[] var166 = new byte[]{49, 1, 2, 3};
-      byte[] var167 = var166;
+      byte[] checkProgrammingPreconditionsAddressRaw = new byte[]{49, 1, 2, 3};
+      byte[] checkProgrammingPreconditionsAddress = checkProgrammingPreconditionsAddressRaw;
       type$iv = Bes2UdsDataType.Void.INSTANCE;
-      Bes2UdsDataType var235 = Bes2UdsDataType.Void.INSTANCE;
+      Bes2UdsDataType checkProgrammingPreconditionsReturnType = Bes2UdsDataType.Void.INSTANCE;
       $i$f$jacksonTypeRef = 0;
-      var10007 = new Bes2ComponentAddresses$special$$inlined$CallableDp$39();
+      typeReference = new Bes2ComponentAddresses$special$$inlined$CallableDp$39();
       this.checkProgrammingPreconditions = new Bes2UdsDataPoint.CallableDp<>(
-         name$iv, $this$CallableDp$iv, var167, type$iv, var10007, var235, new Bes2ComponentAddresses$special$$inlined$CallableDp$40(), 0, 128, null
+         name$iv, $this$CallableDp$iv, checkProgrammingPreconditionsAddress, type$iv, typeReference, checkProgrammingPreconditionsReturnType, new Bes2ComponentAddresses$special$$inlined$CallableDp$40(), 0, 128, null
       );
    }
 

@@ -32,7 +32,7 @@ public final class SecurityModuleServicesInitializer extends ServicesInitializer
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(SecurityModuleService securityModuleService, SecurityModuleParticipant securityModuleParticipant) {
-      Initializable[] var3 = new Initializable[]{securityModuleService, securityModuleParticipant};
-      return (T)(CollectionsKt.listOf(var3));
+      Initializable[] initializables = new Initializable[]{securityModuleService, securityModuleParticipant};
+      return (T)(CollectionsKt.listOf(initializables));
    }
 }

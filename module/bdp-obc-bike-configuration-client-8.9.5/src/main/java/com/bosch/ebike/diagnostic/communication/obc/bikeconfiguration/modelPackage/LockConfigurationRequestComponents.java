@@ -157,33 +157,33 @@ public final class LockConfigurationRequestComponents {
    }
 
    public static LockConfigurationRequestComponents copy$default(
-      LockConfigurationRequestComponents var0, int var1, String var2, String var3, String var4, String var5, String var6, int var7, Object var8
+      LockConfigurationRequestComponents components, int nonce, String productCode, String serialNumber, String partNumber, String softwareVersion, String hardwareSoftwareVersion, int mask, Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.nonce;
+      if ((mask & 1) != 0) {
+         nonce = components.nonce;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.productCode;
+      if ((mask & 2) != 0) {
+         productCode = components.productCode;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.serialNumber;
+      if ((mask & 4) != 0) {
+         serialNumber = components.serialNumber;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.partNumber;
+      if ((mask & 8) != 0) {
+         partNumber = components.partNumber;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.softwareVersion;
+      if ((mask & 16) != 0) {
+         softwareVersion = components.softwareVersion;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.hardwareSoftwareVersion;
+      if ((mask & 32) != 0) {
+         hardwareSoftwareVersion = components.hardwareSoftwareVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return components.copy(nonce, productCode, serialNumber, partNumber, softwareVersion, hardwareSoftwareVersion);
    }
 
    @NotNull
@@ -218,20 +218,20 @@ public final class LockConfigurationRequestComponents {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LockConfigurationRequestComponents var2)) {
+      } else if (!(other instanceof LockConfigurationRequestComponents otherComponents)) {
          return false;
-      } else if (this.nonce != var2.nonce) {
+      } else if (this.nonce != otherComponents.nonce) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherComponents.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherComponents.serialNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherComponents.partNumber)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)
+         return !Intrinsics.areEqual(this.softwareVersion, otherComponents.softwareVersion)
             ? false
-            : Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion);
+            : Intrinsics.areEqual(this.hardwareSoftwareVersion, otherComponents.hardwareSoftwareVersion);
       }
    }
 }

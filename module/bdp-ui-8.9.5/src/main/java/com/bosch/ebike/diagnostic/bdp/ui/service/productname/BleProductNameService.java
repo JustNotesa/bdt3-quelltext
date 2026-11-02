@@ -35,6 +35,6 @@ class BleProductNameService extends BaseProductNameService {
    }
 
    interface Provider {
-      BleProductNameService get(BleDevice var1);
+      BleProductNameService get(BleDevice device);
    }
 }

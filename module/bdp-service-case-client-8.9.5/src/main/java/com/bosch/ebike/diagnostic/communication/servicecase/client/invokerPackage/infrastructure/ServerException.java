@@ -42,8 +42,8 @@ public class ServerException extends RuntimeException {
       this.response = response;
    }
 
-   public ServerException(String var1, int var2, Response var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? -1 : var2), ((var4 & 4) != 0 ? null : var3));
+   public ServerException(String message, int statusCode, Response response, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : message), ((mask & 2) != 0 ? -1 : statusCode), ((mask & 4) != 0 ? null : response));
    }
 
    public final int getStatusCode() {

@@ -80,14 +80,14 @@ public final class JsonApiResourceIbdAccountLicenseOverviewDto {
    }
 
    public JsonApiResourceIbdAccountLicenseOverviewDto(
-      String var1, String var2, IbdAccountLicenseOverviewDto var3, Map var4, Map var5, int var6, DefaultConstructorMarker var7
+      String id, String type, IbdAccountLicenseOverviewDto attributes, Map relationships, Map links, int mask, DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         (Map)((var6 & 8) != 0 ? null : var4),
-         (Map)((var6 & 16) != 0 ? null : var5)
+         id,
+         type,
+         attributes,
+         (Map)((mask & 8) != 0 ? null : relationships),
+         (Map)((mask & 16) != 0 ? null : links)
       );
    }
 
@@ -156,29 +156,29 @@ public final class JsonApiResourceIbdAccountLicenseOverviewDto {
    }
 
    public static JsonApiResourceIbdAccountLicenseOverviewDto copy$default(
-      JsonApiResourceIbdAccountLicenseOverviewDto var0, String var1, String var2, IbdAccountLicenseOverviewDto var3, Map var4, Map var5, int var6, Object var7
+      JsonApiResourceIbdAccountLicenseOverviewDto instance, String id, String type, IbdAccountLicenseOverviewDto attributes, Map relationships, Map links, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = instance.id;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = instance.type;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = instance.attributes;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.relationships;
+      if ((mask & 8) != 0) {
+         relationships = instance.relationships;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.links;
+      if ((mask & 16) != 0) {
+         links = instance.links;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return instance.copy(id, type, attributes, relationships, links);
    }
 
    @NotNull
@@ -210,16 +210,16 @@ public final class JsonApiResourceIbdAccountLicenseOverviewDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiResourceIbdAccountLicenseOverviewDto var2)) {
+      } else if (!(other instanceof JsonApiResourceIbdAccountLicenseOverviewDto otherJsonApiResourceIbdAccountLicenseOverviewDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherJsonApiResourceIbdAccountLicenseOverviewDto.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.type, var2.type)) {
+      } else if (!Intrinsics.areEqual(this.type, otherJsonApiResourceIbdAccountLicenseOverviewDto.type)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.attributes, var2.attributes)) {
+      } else if (!Intrinsics.areEqual(this.attributes, otherJsonApiResourceIbdAccountLicenseOverviewDto.attributes)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.relationships, var2.relationships) ? false : Intrinsics.areEqual(this.links, var2.links);
+         return !Intrinsics.areEqual(this.relationships, otherJsonApiResourceIbdAccountLicenseOverviewDto.relationships) ? false : Intrinsics.areEqual(this.links, otherJsonApiResourceIbdAccountLicenseOverviewDto.links);
       }
    }
 }

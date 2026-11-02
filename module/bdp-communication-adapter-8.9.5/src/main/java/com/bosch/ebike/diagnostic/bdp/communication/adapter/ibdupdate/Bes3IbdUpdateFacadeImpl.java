@@ -220,25 +220,25 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
    @Override
    public void setBasePath(@Nullable String basePath) {
-      ObcConfiguration var10001 = this.config;
+      ObcConfiguration configLocal = this.config;
       if (this.config == null) {
          Intrinsics.throwUninitializedPropertyAccessException("config");
-         var10001 = null;
+         configLocal = null;
       }
 
-      this.api = var10001.getIndividualBikeUpdateApi(basePath);
+      this.api = configLocal.getIndividualBikeUpdateApi(basePath);
    }
 
    @NotNull
    @Override
    protected List<ApiConfiguration> getConfigurations() {
-      ObcConfiguration var10000 = this.config;
+      ObcConfiguration configLocal = this.config;
       if (this.config == null) {
          Intrinsics.throwUninitializedPropertyAccessException("config");
-         var10000 = null;
+         configLocal = null;
       }
 
-      return CollectionsKt.listOf(var10000);
+      return CollectionsKt.listOf(configLocal);
    }
 
    @NotNull
@@ -248,41 +248,41 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       UpdateSetIbdRequest body = this.getUpdateSetIbdRequestBody(input);
       UUID bikeId = this.useBikeIdIfNotNullElseFallback(input.getBikeId());
 
-      Either var4;
+      Either result;
       try {
-         List var17 = this.getUpdateSetsIbdSync(bikeId, body).getData();
-         Intrinsics.checkNotNull(var17);
-         List updateSetsResponseData = var17;
-         Either var18 = Either.right(updateSetsResponseData.stream().map(var2 -> Bes3IbdUpdateFacadeImpl.getAvailableReleaseSets$lambda$0(this, input, (UpdateSetsResponseData)var2)).collect(Collectors.toSet()));
-         Intrinsics.checkNotNullExpressionValue(var18, "{\n      val updateSetsRe\u2026ollectors.toSet()))\n    }");
-         var4 = var18;
+         List updateSetsResponseDataRaw = this.getUpdateSetsIbdSync(bikeId, body).getData();
+         Intrinsics.checkNotNull(updateSetsResponseDataRaw);
+         List updateSetsResponseData = updateSetsResponseDataRaw;
+         Either rightResult = Either.right(updateSetsResponseData.stream().map(releaseSetData -> Bes3IbdUpdateFacadeImpl.getAvailableReleaseSets$lambda$0(this, input, (UpdateSetsResponseData)releaseSetData)).collect(Collectors.toSet()));
+         Intrinsics.checkNotNullExpressionValue(rightResult, "{\n      val updateSetsRe\u2026ollectors.toSet()))\n    }");
+         result = rightResult;
       } catch (SocketTimeoutException e) {
          LOGGER.error("Socket timeout while getting latest firmware version");
-         Either var16 = Either.left(new HttpError(0, e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var16, "{\n      LOGGER.error(\"So\u2026rror(0, e.message))\n    }");
-         var4 = var16;
+         Either leftResult = Either.left(new HttpError(0, e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      LOGGER.error(\"So\u2026rror(0, e.message))\n    }");
+         result = leftResult;
       } catch (InterruptedIOException e) {
          Thread.currentThread().interrupt();
-         Either var15 = Either.left(new Interrupted("release check interrupted"));
-         Intrinsics.checkNotNullExpressionValue(var15, "{\n      Thread.currentTh\u2026heck interrupted\"))\n    }");
-         var4 = var15;
+         Either leftResult = Either.left(new Interrupted("release check interrupted"));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      Thread.currentTh\u2026heck interrupted\"))\n    }");
+         result = leftResult;
       } catch (ServerException e) {
-         Logger var13 = LOGGER;
-         Object[] var11 = new Object[]{e.getMessage(), e.getStatusCode(), e.getResponse()};
-         var13.error("Error getting latest firmware versions: {}, code: {}, body: {}", var11);
-         Either var14 = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var14, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
-         var4 = var14;
+         Logger logger = LOGGER;
+         Object[] logArguments = new Object[]{e.getMessage(), e.getStatusCode(), e.getResponse()};
+         logger.error("Error getting latest firmware versions: {}, code: {}, body: {}", logArguments);
+         Either leftResult = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
+         result = leftResult;
       } catch (ClientException e) {
-         Logger var10000 = LOGGER;
-         Object[] var6 = new Object[]{e.getMessage(), e.getStatusCode(), e.getResponse()};
-         var10000.error("Error getting latest firmware versions: {}, code: {}, body: {}", var6);
-         Either var12 = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
-         var4 = var12;
+         Logger logger = LOGGER;
+         Object[] logArguments = new Object[]{e.getMessage(), e.getStatusCode(), e.getResponse()};
+         logger.error("Error getting latest firmware versions: {}, code: {}, body: {}", logArguments);
+         Either leftResult = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
+         result = leftResult;
       }
 
-      return var4;
+      return result;
    }
 
    private final UpdateSetIbdRequest getUpdateSetIbdRequestBody(BikeInformation input) {
@@ -293,33 +293,33 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
       for (Object item$iv$iv : requestClient) {
          IdentificationData p0 = (IdentificationData)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(this.toIbdBodyComponents(p0));
+         Collection components = destination$iv$iv;
+         components.add(this.toIbdBodyComponents(p0));
       }
 
       List obcComponents = (List)destination$iv$iv;
-      BduApplications var10000 = input.getApplications();
-      UpdateSetIbdRequestApplications applications = var10000 != null ? this.toApplications(var10000) : null;
+      BduApplications bduApplications = input.getApplications();
+      UpdateSetIbdRequestApplications applications = bduApplications != null ? this.toApplications(bduApplications) : null;
       BikeCategory obcBikeCategory = EnumUtils.getEnumIgnoreCase(
          BikeCategory.class, KotlinBruecke.StringsKt_replace$default(String.valueOf(input.getBikeCategory()), "_", "", false, 4, null)
       );
-      Type var10002 = Type.bdp;
-      String var10003 = input.getBdpVersion().getValue();
-      Intrinsics.checkNotNullExpressionValue(var10003, "input.bdpVersion.value");
-      Client requestClientx = new Client(var10002, var10003);
+      Type clientType = Type.bdp;
+      String bdpVersion = input.getBdpVersion().getValue();
+      Intrinsics.checkNotNullExpressionValue(bdpVersion, "input.bdpVersion.value");
+      Client requestClientx = new Client(clientType, bdpVersion);
       return new UpdateSetIbdRequest(obcComponents, requestClientx, input.getOemBrandIdentifier(), obcBikeCategory, applications);
    }
 
    private final UpdateSetIbdRequestComponents toIbdBodyComponents(IdentificationData c) {
       Semver hwVersion = this.determineHardwareVersion(c);
-      String var10002 = c.getProductCode();
-      String var10003 = c.getSoftwareVersion().toString();
-      Intrinsics.checkNotNullExpressionValue(var10003, "c.softwareVersion.toString()");
-      String var10004 = c.getHardwareSoftwareVersion().toString();
-      Intrinsics.checkNotNullExpressionValue(var10004, "c.hardwareSoftwareVersion.toString()");
-      String var10005 = c.getBootloaderVersion().toString();
-      Intrinsics.checkNotNullExpressionValue(var10005, "c.bootloaderVersion.toString()");
-      return new UpdateSetIbdRequestComponents(var10002, var10003, var10004, var10005, c.getPartNumber(), c.getSerialNumber(), hwVersion.toString());
+      String productCode = c.getProductCode();
+      String softwareVersion = c.getSoftwareVersion().toString();
+      Intrinsics.checkNotNullExpressionValue(softwareVersion, "c.softwareVersion.toString()");
+      String hardwareSoftwareVersion = c.getHardwareSoftwareVersion().toString();
+      Intrinsics.checkNotNullExpressionValue(hardwareSoftwareVersion, "c.hardwareSoftwareVersion.toString()");
+      String bootloaderVersion = c.getBootloaderVersion().toString();
+      Intrinsics.checkNotNullExpressionValue(bootloaderVersion, "c.bootloaderVersion.toString()");
+      return new UpdateSetIbdRequestComponents(productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion, c.getPartNumber(), c.getSerialNumber(), hwVersion.toString());
    }
 
    private final UpdateSetIbdRequestApplications toApplications(BduApplications $this$toApplications) {
@@ -332,12 +332,12 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       UpdateSetIbdRequestApplicationsSpeed speed = new UpdateSetIbdRequestApplicationsSpeed(
          $this$toApplications.getSpeedRegion().getConfigId(), $this$toApplications.getSpeedRegion().getConfigVersion()
       );
-      Set var10000 = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getActiveAssistModes());
-      if (var10000 == null) {
-         var10000 = SetsKt.emptySet();
+      Set activeAssistModeIdsRaw = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getActiveAssistModes());
+      if (activeAssistModeIdsRaw == null) {
+         activeAssistModeIdsRaw = SetsKt.emptySet();
       }
 
-      Set activeAssistModeIds = var10000;
+      Set activeAssistModeIds = activeAssistModeIdsRaw;
       Iterable $this$map$iv = $this$toApplications.getAssistModes();
       Bes3IbdUpdateFacadeImpl.Companion $i$f$map = Companion;
       Iterable destination$iv$iv = $this$map$iv;
@@ -351,15 +351,15 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       }
 
       $this$map$iv = (Iterable & List)destination$iv$ivx;
-      Iterable var21 = $this$map$iv;
+      Iterable assistModes = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
-      for (Object item$iv$iv : var21) {
-         BduApplication var26 = (BduApplication)item$iv$iv;
-         Collection var18 = (Collection)destination$iv$iv;
-         String configId = var26.component1();
-         int configVersion = var26.component2();
-         var18.add(new UpdateSetIbdRequestApplicationsAssistModes(configId, configVersion, activeAssistModeIds.contains(configId)));
+      for (Object item$iv$iv : assistModes) {
+         BduApplication assistMode = (BduApplication)item$iv$iv;
+         Collection assistModeList = (Collection)destination$iv$iv;
+         String configId = assistMode.component1();
+         int configVersion = assistMode.component2();
+         assistModeList.add(new UpdateSetIbdRequestApplicationsAssistModes(configId, configVersion, activeAssistModeIds.contains(configId)));
       }
 
       List am = (List)destination$iv$iv;
@@ -373,9 +373,9 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
          LOGGER.warn("hardware version not set for {}, will use dummy one", $this$determineHardwareVersion.getProductCode());
          return minimumVersionAcceptedByObc;
       } else {
-         Comparable var10000 = ComparisonsKt.maxOf(hwVersion.withClearedSuffixAndBuild(), minimumVersionAcceptedByObc);
-         Intrinsics.checkNotNullExpressionValue(var10000, "maxOf(hwVersion.withClea\u2026imumVersionAcceptedByObc)");
-         return (Semver)var10000;
+         Comparable maxVersion = ComparisonsKt.maxOf(hwVersion.withClearedSuffixAndBuild(), minimumVersionAcceptedByObc);
+         Intrinsics.checkNotNullExpressionValue(maxVersion, "maxOf(hwVersion.withClea\u2026imumVersionAcceptedByObc)");
+         return (Semver)maxVersion;
       }
    }
 
@@ -390,13 +390,13 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
          LOGGER.error("Write body as json failed. body is: {}", body);
       }
 
-      IndividualBikeUpdateApi var10000 = this.api;
+      IndividualBikeUpdateApi apiLocal = this.api;
       if (this.api == null) {
          Intrinsics.throwUninitializedPropertyAccessException("api");
-         var10000 = null;
+         apiLocal = null;
       }
 
-      UpdateSetsResponse releaseSetsResponse = var10000.bikesBikeIdUpdateSetsPost(bikeId, this.getUserAgent(), body, locale, this.getOrCreateRequestId());
+      UpdateSetsResponse releaseSetsResponse = apiLocal.bikesBikeIdUpdateSetsPost(bikeId, this.getUserAgent(), body, locale, this.getOrCreateRequestId());
       LOGGER.info("Received UpdateSetsResponse from OBC: {}", releaseSetsResponse.getData());
       return releaseSetsResponse;
    }
@@ -404,29 +404,29 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
    private final UUID useBikeIdIfNotNullElseFallback(UUID bikeId) {
       if (bikeId == null) {
          LOGGER.warn("BikeId was null, will use dummy one.");
-         UUID var10000 = FALLBACK_UUID;
+         UUID fallbackBikeId = FALLBACK_UUID;
          Intrinsics.checkNotNullExpressionValue(FALLBACK_UUID, "FALLBACK_UUID");
-         return var10000;
+         return fallbackBikeId;
       } else {
          return bikeId;
       }
    }
 
    private final synchronized UUID createNewSession() {
-      UUID var1 = UUID.randomUUID();
-      UUID it = var1;
+      UUID newSessionId = UUID.randomUUID();
+      UUID it = newSessionId;
       this.updateSessionId = it;
-      Intrinsics.checkNotNullExpressionValue(var1, "randomUUID().also {\n    \u2026pdateSessionId = it\n    }");
-      return var1;
+      Intrinsics.checkNotNullExpressionValue(newSessionId, "randomUUID().also {\n    \u2026pdateSessionId = it\n    }");
+      return newSessionId;
    }
 
    private final synchronized UUID getOrCreateRequestId() {
-      UUID var10000 = this.updateSessionId;
+      UUID requestId = this.updateSessionId;
       if (this.updateSessionId == null) {
-         var10000 = this.createNewSession();
+         requestId = this.createNewSession();
       }
 
-      return var10000;
+      return requestId;
    }
 
    private final List<IbdVersionInfoBes3> transformFirmware(List<UpdateSetsResponseAttributesSoftwareFirmware> $this$transformFirmware, UUID updateSetId) {
@@ -441,8 +441,8 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          UpdateSetsResponseAttributesSoftwareFirmware it = (UpdateSetsResponseAttributesSoftwareFirmware)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(
+         Collection firmwareVersionInfos = destination$iv$iv;
+         firmwareVersionInfos.add(
             new IbdVersionInfoBes3(
                updateSetId,
                null,
@@ -475,8 +475,8 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          UpdateSetsResponseAttributesSoftwareBootloader it = (UpdateSetsResponseAttributesSoftwareBootloader)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(
+         Collection bootloaderVersionInfos = destination$iv$iv;
+         bootloaderVersionInfos.add(
             new IbdVersionInfoBes3(
                updateSetId,
                null,
@@ -498,121 +498,121 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
    }
 
    private final IbdVersionInfoBes3 transformProduct(UpdateSetsResponseAttributesApplicationsProduct $this$transformProduct, UUID updateSetId) {
-      String var3;
-      IbdVersionInfoBes3 var10000;
-      String var10003;
-      String var10004;
-      String var10005;
-      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type var10008;
-      Semver var10009;
-      String var10011;
-      String var10012;
+      String pkiName;
+      IbdVersionInfoBes3 versionInfo;
+      String id;
+      String name;
+      String productCode;
+      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type type;
+      Semver version;
+      String downloadUrl;
+      String releaseNotes;
       label11: {
 
-         var10003 = $this$transformProduct.getId();
-         var10004 = $this$transformProduct.getName();
-         var10005 = $this$transformProduct.getProductCode();
-         var10008 = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
-         var10009 = new Semver("1." + $this$transformProduct.getVersion() + ".0");
-         var10011 = $this$transformProduct.getDownloadUrl();
-         var10012 = $this$transformProduct.getLocalizedReleaseNotes();
-         Pki var10013 = $this$transformProduct.getPki();
-         if (var10013 != null) {
-            var3 = var10013.name();
-            if (var3 != null) {
+         id = $this$transformProduct.getId();
+         name = $this$transformProduct.getName();
+         productCode = $this$transformProduct.getProductCode();
+         type = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
+         version = new Semver("1." + $this$transformProduct.getVersion() + ".0");
+         downloadUrl = $this$transformProduct.getDownloadUrl();
+         releaseNotes = $this$transformProduct.getLocalizedReleaseNotes();
+         Pki pki = $this$transformProduct.getPki();
+         if (pki != null) {
+            pkiName = pki.name();
+            if (pkiName != null) {
                break label11;
             }
          }
 
-         var3 = "unknown";
+         pkiName = "unknown";
       }
 
-      var10000 = new IbdVersionInfoBes3(
-         updateSetId, var10003, var10004, var10005, null, null, var10008, var10009, null, var10011, var10012, var3
+      versionInfo = new IbdVersionInfoBes3(
+         updateSetId, id, name, productCode, null, null, type, version, null, downloadUrl, releaseNotes, pkiName
       );
-      return var10000;
+      return versionInfo;
    }
 
    private final IbdVersionInfoBes3 transformGear(UpdateSetsResponseAttributesApplicationsProduct $this$transformGear, UUID updateSetId) {
-      String var3;
-      IbdVersionInfoBes3 var10000;
-      String var10003;
-      String var10004;
-      String var10005;
-      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type var10008;
-      Semver var10009;
-      String var10011;
-      String var10012;
+      String pkiName;
+      IbdVersionInfoBes3 versionInfo;
+      String id;
+      String name;
+      String productCode;
+      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type type;
+      Semver version;
+      String downloadUrl;
+      String releaseNotes;
       label11: {
 
-         var10003 = $this$transformGear.getId();
-         var10004 = $this$transformGear.getName();
-         var10005 = $this$transformGear.getProductCode();
-         var10008 = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
-         var10009 = new Semver("1." + $this$transformGear.getVersion() + ".0");
-         var10011 = $this$transformGear.getDownloadUrl();
-         var10012 = $this$transformGear.getLocalizedReleaseNotes();
-         Pki var10013 = $this$transformGear.getPki();
-         if (var10013 != null) {
-            var3 = var10013.name();
-            if (var3 != null) {
+         id = $this$transformGear.getId();
+         name = $this$transformGear.getName();
+         productCode = $this$transformGear.getProductCode();
+         type = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
+         version = new Semver("1." + $this$transformGear.getVersion() + ".0");
+         downloadUrl = $this$transformGear.getDownloadUrl();
+         releaseNotes = $this$transformGear.getLocalizedReleaseNotes();
+         Pki pki = $this$transformGear.getPki();
+         if (pki != null) {
+            pkiName = pki.name();
+            if (pkiName != null) {
                break label11;
             }
          }
 
-         var3 = "unknown";
+         pkiName = "unknown";
       }
 
-      var10000 = new IbdVersionInfoBes3(
-         updateSetId, var10003, var10004, var10005, null, null, var10008, var10009, null, var10011, var10012, var3
+      versionInfo = new IbdVersionInfoBes3(
+         updateSetId, id, name, productCode, null, null, type, version, null, downloadUrl, releaseNotes, pkiName
       );
-      return var10000;
+      return versionInfo;
    }
 
    private final IbdVersionInfoBes3 transformSpeedRegion(UpdateSetsResponseAttributesApplicationsProduct $this$transformSpeedRegion, UUID updateSetId) {
-      String var3;
-      IbdVersionInfoBes3 var10000;
-      String var10003;
-      String var10004;
-      String var10005;
-      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type var10008;
-      Semver var10009;
-      String var10011;
-      String var10012;
+      String pkiName;
+      IbdVersionInfoBes3 versionInfo;
+      String id;
+      String name;
+      String productCode;
+      com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type type;
+      Semver version;
+      String downloadUrl;
+      String releaseNotes;
       label11: {
 
-         var10003 = $this$transformSpeedRegion.getId();
-         var10004 = $this$transformSpeedRegion.getName();
-         var10005 = $this$transformSpeedRegion.getProductCode();
-         var10008 = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
-         var10009 = new Semver("1." + $this$transformSpeedRegion.getVersion() + ".0");
-         var10011 = $this$transformSpeedRegion.getDownloadUrl();
-         var10012 = $this$transformSpeedRegion.getLocalizedReleaseNotes();
-         Pki var10013 = $this$transformSpeedRegion.getPki();
-         if (var10013 != null) {
-            var3 = var10013.name();
-            if (var3 != null) {
+         id = $this$transformSpeedRegion.getId();
+         name = $this$transformSpeedRegion.getName();
+         productCode = $this$transformSpeedRegion.getProductCode();
+         type = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
+         version = new Semver("1." + $this$transformSpeedRegion.getVersion() + ".0");
+         downloadUrl = $this$transformSpeedRegion.getDownloadUrl();
+         releaseNotes = $this$transformSpeedRegion.getLocalizedReleaseNotes();
+         Pki pki = $this$transformSpeedRegion.getPki();
+         if (pki != null) {
+            pkiName = pki.name();
+            if (pkiName != null) {
                break label11;
             }
          }
 
-         var3 = "unknown";
+         pkiName = "unknown";
       }
 
-      var10000 = new IbdVersionInfoBes3(
-         updateSetId, var10003, var10004, var10005, null, null, var10008, var10009, null, var10011, var10012, var3
+      versionInfo = new IbdVersionInfoBes3(
+         updateSetId, id, name, productCode, null, null, type, version, null, downloadUrl, releaseNotes, pkiName
       );
-      return var10000;
+      return versionInfo;
    }
 
    @Nullable
    public final String createAssistModeDescription(@Nullable String longName, @Nullable String description) {
-      String var10000 = description;
+      String descriptionValue = description;
       if (description == null) {
-         var10000 = "";
+         descriptionValue = "";
       }
 
-      String descriptionPart = var10000;
+      String descriptionPart = descriptionValue;
       String separator = descriptionPart.length() > 0 ? " - " : "";
       String longNamePart = longName != null && longName.length() > 0 ? longName + separator : "";
       return longNamePart + descriptionPart;
@@ -631,44 +631,44 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Collection var12;
-         String var13;
-         IbdVersionInfoBes3 var10000;
-         String var10003;
-         String var10004;
-         String var10005;
-         String var10007;
-         com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type var10008;
-         Semver var10009;
-         String var10011;
-         String var10012;
+         Collection assistModeVersionInfos;
+         String pkiName;
+         IbdVersionInfoBes3 versionInfo;
+         String id;
+         String shortName;
+         String productCode;
+         String assistModeDescription;
+         com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type type;
+         Semver version;
+         String downloadUrl;
+         String releaseNotes;
          label20: {
             UpdateSetsResponseAttributesApplicationsAssistModes it = (UpdateSetsResponseAttributesApplicationsAssistModes)item$iv$iv;
-            var12 = destination$iv$iv;
+            assistModeVersionInfos = destination$iv$iv;
 
-            var10003 = it.getId();
-            var10004 = it.getShortName();
-            var10005 = it.getProductCode();
-            var10007 = this.createAssistModeDescription(it.getLocalizedName(), it.getLocalizedDescription());
-            var10008 = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
-            var10009 = new Semver("1." + it.getVersion() + ".0");
-            var10011 = it.getDownloadUrl();
-            var10012 = it.getLocalizedReleaseNotes();
-            com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.UpdateSetsResponseAttributesApplicationsAssistModes.Pki var10013 = it.getPki();
-            if (var10013 != null) {
-               var13 = var10013.name();
-               if (var13 != null) {
+            id = it.getId();
+            shortName = it.getShortName();
+            productCode = it.getProductCode();
+            assistModeDescription = this.createAssistModeDescription(it.getLocalizedName(), it.getLocalizedDescription());
+            type = com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.IbdVersionInfo.Type.APPLICATION;
+            version = new Semver("1." + it.getVersion() + ".0");
+            downloadUrl = it.getDownloadUrl();
+            releaseNotes = it.getLocalizedReleaseNotes();
+            com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.UpdateSetsResponseAttributesApplicationsAssistModes.Pki pki = it.getPki();
+            if (pki != null) {
+               pkiName = pki.name();
+               if (pkiName != null) {
                   break label20;
                }
             }
 
-            var13 = "unknown";
+            pkiName = "unknown";
          }
 
-         var10000 = new IbdVersionInfoBes3(
-            updateSetId, var10003, var10004, var10005, null, var10007, var10008, var10009, null, var10011, var10012, var13
+         versionInfo = new IbdVersionInfoBes3(
+            updateSetId, id, shortName, productCode, null, assistModeDescription, type, version, null, downloadUrl, releaseNotes, pkiName
          );
-         var12.add(var10000);
+         assistModeVersionInfos.add(versionInfo);
       }
 
       return (List<IbdVersionInfoBes3>)destination$iv$iv;
@@ -704,69 +704,69 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       Intrinsics.checkNotNullParameter(installationStatus, "installationStatus");
       UUID requestId = this.getOrCreateRequestId();
       InstallationReportRequest installationResult = this.createInstallationReportRequest(installationStatus);
-      UUID var10000 = installationStatus.getUpdateSet().getBikeInformation().getBikeId();
-      if (var10000 == null) {
-         Either var25 = Either.left(new ErrorMessage("Cannot send installation result if bike id is unknown"));
-         Intrinsics.checkNotNullExpressionValue(var25, "left(\n      ErrorResult.\u2026 if bike id is unknown\"))");
-         return var25;
+      UUID uuidOrNull = installationStatus.getUpdateSet().getBikeInformation().getBikeId();
+      if (uuidOrNull == null) {
+         Either unknownBikeIdResult = Either.left(new ErrorMessage("Cannot send installation result if bike id is unknown"));
+         Intrinsics.checkNotNullExpressionValue(unknownBikeIdResult, "left(\n      ErrorResult.\u2026 if bike id is unknown\"))");
+         return unknownBikeIdResult;
       }
 
-      UUID bikeId = var10000;
-      var10000 = installationStatus.getUpdateSet().getId();
-      if (var10000 == null) {
-         Either var24 = Either.left(new ErrorMessage("Cannot send installation result if update set id is unknown"));
-         Intrinsics.checkNotNullExpressionValue(var24, "left(\n      ErrorResult.\u2026date set id is unknown\"))");
-         return var24;
+      UUID bikeId = uuidOrNull;
+      uuidOrNull = installationStatus.getUpdateSet().getId();
+      if (uuidOrNull == null) {
+         Either unknownUpdateSetIdResult = Either.left(new ErrorMessage("Cannot send installation result if update set id is unknown"));
+         Intrinsics.checkNotNullExpressionValue(unknownUpdateSetIdResult, "left(\n      ErrorResult.\u2026date set id is unknown\"))");
+         return unknownUpdateSetIdResult;
       }
 
-      UUID updateSetId = var10000;
-      Logger var16 = LOGGER;
-      Object[] var6args = new Object[]{installationResult.getStatus().getValue(), installationStatus.getUpdateSet().getId(), requestId, installationResult};
-      var16.info("Posting installation result {} for release set {} (requestId: {}), with result: ({})", var6args);
-      Either var6;
+      UUID updateSetId = uuidOrNull;
+      Logger logger = LOGGER;
+      Object[] logArguments = new Object[]{installationResult.getStatus().getValue(), installationStatus.getUpdateSet().getId(), requestId, installationResult};
+      logger.info("Posting installation result {} for release set {} (requestId: {}), with result: ({})", logArguments);
+      Either result;
 
       try {
-         IndividualBikeUpdateApi var23 = this.api;
+         IndividualBikeUpdateApi apiLocal = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
-            var23 = null;
+            apiLocal = null;
          }
 
-         var23.bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPost(bikeId, updateSetId, this.getUserAgent(), installationResult, requestId);
+         apiLocal.bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPost(bikeId, updateSetId, this.getUserAgent(), installationResult, requestId);
          LOGGER.info("Posting installation result for release set {} (xUpdateSessionId: {}), successful", installationStatus.getUpdateSet().getId(), requestId);
          this.createNewSession();
-         var6 = Either.right(installationResult);
-         Intrinsics.checkNotNullExpressionValue(var6, "{\n      api.bikesBikeIdU\u2026installationResult)\n    }");
-         var6 = var6;
+         result = Either.right(installationResult);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      api.bikesBikeIdU\u2026installationResult)\n    }");
+         result = result;
       } catch (ServerException e) {
-         Logger var21 = LOGGER;
-         Object[] var14 = new Object[]{e.getMessage(), this.getStatusCodeFrom(e), this.getResponseFrom(e)};
-         var21.error("Error reporting installation result: {}, code: {}, body: {}", var14);
-         Either var22 = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var22, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
-         var6 = var22;
+         Logger serverLogger = LOGGER;
+         Object[] serverLogArguments = new Object[]{e.getMessage(), this.getStatusCodeFrom(e), this.getResponseFrom(e)};
+         serverLogger.error("Error reporting installation result: {}, code: {}, body: {}", serverLogArguments);
+         Either serverErrorResult = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(serverErrorResult, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
+         result = serverErrorResult;
       } catch (ClientException e) {
-         Logger var19 = LOGGER;
-         Object[] var8 = new Object[]{e.getMessage(), this.getStatusCodeFrom(e), this.getResponseFrom(e)};
-         var19.error("Error reporting installation result: {}, code: {}, body: {}", var8);
-         Either var20 = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var20, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
-         var6 = var20;
+         Logger clientLogger = LOGGER;
+         Object[] clientLogArguments = new Object[]{e.getMessage(), this.getStatusCodeFrom(e), this.getResponseFrom(e)};
+         clientLogger.error("Error reporting installation result: {}, code: {}, body: {}", clientLogArguments);
+         Either clientErrorResult = Either.left(new HttpError(e.getStatusCode(), e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(clientErrorResult, "{\n      LOGGER.error(\"Er\u2026usCode, e.message))\n    }");
+         result = clientErrorResult;
       } catch (Exception e) {
          LOGGER.error("Error reporting installation result: {}", e.getMessage());
-         ErrorMessage var17;
-         String var10002 = e.getMessage();
-         if (var10002 == null) {
-            var10002 = e.toString();
+         ErrorMessage errorMessage;
+         String errorText = e.getMessage();
+         if (errorText == null) {
+            errorText = e.toString();
          }
 
-         var17 = new ErrorMessage(var10002);
-         Either var18 = Either.left(var17);
-         Intrinsics.checkNotNullExpressionValue(var18, "{\n      LOGGER.error(\"Er\u2026e ?: e.toString()))\n    }");
-         var6 = var18;
+         errorMessage = new ErrorMessage(errorText);
+         Either generalErrorResult = Either.left(errorMessage);
+         Intrinsics.checkNotNullExpressionValue(generalErrorResult, "{\n      LOGGER.error(\"Er\u2026e ?: e.toString()))\n    }");
+         result = generalErrorResult;
       }
 
-      return var6;
+      return result;
    }
 
    private final Response getResponseFrom(RuntimeException e) {
@@ -840,88 +840,88 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
    }
 
    private static final IbdUpdateReleaseSetBes3 getAvailableReleaseSets$lambda$0(
-      Bes3IbdUpdateFacadeImpl this$0, BikeInformation $input, UpdateSetsResponseData var2
+      Bes3IbdUpdateFacadeImpl this$0, BikeInformation $input, UpdateSetsResponseData releaseSetData
    ) {
       UUID id;
       UpdateSetsResponseAttributes attributes;
-      IbdVersionInfoBes3 var6;
-      IbdUpdateReleaseSetBes3 var10000;
-      String var10003;
-      ReleaseState var10004;
-      OffsetDateTime var10005;
-      Semver var10006;
-      List var10007;
-      List var10008;
+      IbdVersionInfoBes3 productVersionInfo;
+      IbdUpdateReleaseSetBes3 releaseSet;
+      String name;
+      ReleaseState releaseState;
+      OffsetDateTime releaseStateChangedAt;
+      Semver minimumBdpVersion;
+      List firmwareVersions;
+      List bootloaderVersions;
       label35: {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
          Intrinsics.checkNotNullParameter($input, "$input");
-         Intrinsics.checkNotNullParameter(var2, "<name for destructuring parameter 0>");
-         id = var2.component1();
-         attributes = var2.component3();
+         Intrinsics.checkNotNullParameter(releaseSetData, "<name for destructuring parameter 0>");
+         id = releaseSetData.component1();
+         attributes = releaseSetData.component3();
 
          Intrinsics.checkNotNull(attributes);
-         var10003 = attributes.getName();
-         var10004 = attributes.getReleaseState();
-         var10005 = attributes.getReleaseStateChangedAt();
-         var10006 = new Semver(attributes.getMinimumBdpVersion(), SemverType.LOOSE);
-         var10007 = this$0.transformFirmware(attributes.getSoftware().getFirmware(), id);
-         var10008 = this$0.transformBootloader(attributes.getSoftware().getBootloader(), id);
-         UpdateSetsResponseAttributesApplications var10009 = attributes.getApplications();
-         if (var10009 != null) {
-            UpdateSetsResponseAttributesApplicationsProduct var5 = var10009.getProduct();
-            if (var5 != null) {
-               var6 = this$0.transformProduct(var5, id);
+         name = attributes.getName();
+         releaseState = attributes.getReleaseState();
+         releaseStateChangedAt = attributes.getReleaseStateChangedAt();
+         minimumBdpVersion = new Semver(attributes.getMinimumBdpVersion(), SemverType.LOOSE);
+         firmwareVersions = this$0.transformFirmware(attributes.getSoftware().getFirmware(), id);
+         bootloaderVersions = this$0.transformBootloader(attributes.getSoftware().getBootloader(), id);
+         UpdateSetsResponseAttributesApplications applications = attributes.getApplications();
+         if (applications != null) {
+            UpdateSetsResponseAttributesApplicationsProduct product = applications.getProduct();
+            if (product != null) {
+               productVersionInfo = this$0.transformProduct(product, id);
                break label35;
             }
          }
 
-         var6 = null;
+         productVersionInfo = null;
       }
 
-      IbdVersionInfoBes3 var8;
+      IbdVersionInfoBes3 gearVersionInfo;
       label30: {
-         UpdateSetsResponseAttributesApplications var10010 = attributes.getApplications();
-         if (var10010 != null) {
-            UpdateSetsResponseAttributesApplicationsProduct var7 = var10010.getGear();
-            if (var7 != null) {
-               var8 = this$0.transformGear(var7, id);
+         UpdateSetsResponseAttributesApplications gearApplications = attributes.getApplications();
+         if (gearApplications != null) {
+            UpdateSetsResponseAttributesApplicationsProduct gear = gearApplications.getGear();
+            if (gear != null) {
+               gearVersionInfo = this$0.transformGear(gear, id);
                break label30;
             }
          }
 
-         var8 = null;
+         gearVersionInfo = null;
       }
 
-      IbdVersionInfoBes3 var10;
+      IbdVersionInfoBes3 speedRegionVersionInfo;
       label25: {
-         UpdateSetsResponseAttributesApplications var10011 = attributes.getApplications();
-         if (var10011 != null) {
-            UpdateSetsResponseAttributesApplicationsProduct var9 = var10011.getSpeedRegion();
-            if (var9 != null) {
-               var10 = this$0.transformSpeedRegion(var9, id);
+         UpdateSetsResponseAttributesApplications speedRegionApplications = attributes.getApplications();
+         if (speedRegionApplications != null) {
+            UpdateSetsResponseAttributesApplicationsProduct speedRegion = speedRegionApplications.getSpeedRegion();
+            if (speedRegion != null) {
+               speedRegionVersionInfo = this$0.transformSpeedRegion(speedRegion, id);
                break label25;
             }
          }
 
-         var10 = null;
+         speedRegionVersionInfo = null;
       }
 
-      UpdateSetsResponseAttributesApplications var10013 = attributes.getApplications();
-      var10000 = new IbdUpdateReleaseSetBes3(
+      UpdateSetsResponseAttributesApplications assistModeApplications = attributes.getApplications();
+      releaseSet = new IbdUpdateReleaseSetBes3(
          id,
-         var10003,
-         var10004,
-         var10005,
-         var10006,
-         var10007,
-         var10008,
-         var6,
-         var8,
-         var10,
-         this$0.transformAssistModes(var10013 != null ? var10013.getAssistModes() : null, id),
+         name,
+         releaseState,
+         releaseStateChangedAt,
+         minimumBdpVersion,
+         firmwareVersions,
+         bootloaderVersions,
+         productVersionInfo,
+         gearVersionInfo,
+         speedRegionVersionInfo,
+         this$0.transformAssistModes(assistModeApplications != null ? assistModeApplications.getAssistModes() : null, id),
          $input
       );
-      return var10000;
+      return releaseSet;
    }
 
    private static final UpdateSetIbdRequestComponents getIbdBodyComponents$lambda$7(Bes3IbdUpdateFacadeImpl this$0, IdentificationData data) {
@@ -967,22 +967,22 @@ public final class Bes3IbdUpdateFacadeImpl extends HttpService implements Bes3Ib
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_TRANSFER_FAILED.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BRC_FAILED.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 8;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BHU_FAILED.ordinal()] = 9;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 10;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 11;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 12;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP3_FAILED.ordinal()] = 13;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BCM_FAILED.ordinal()] = 14;
-         $EnumSwitchMapping$0 = var0;
+         int[] installationStatusMapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.values().length];
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BRC_FAILED.ordinal()] = 7;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 8;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BHU_FAILED.ordinal()] = 9;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 10;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 11;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 12;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BBP3_FAILED.ordinal()] = 13;
+         installationStatusMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.obc.Bes3IbdUpdateInstallationResultStatus.BCM_FAILED.ordinal()] = 14;
+         $EnumSwitchMapping$0 = installationStatusMapping;
       }
    }
 

@@ -71,12 +71,12 @@ public abstract class BusErrorResult {
          return new BusErrorResult.NoReceiver(target);
       }
 
-      public static BusErrorResult.NoReceiver copy$default(BusErrorResult.NoReceiver var0, Addressable var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.target;
+      public static BusErrorResult.NoReceiver copy$default(BusErrorResult.NoReceiver this$0, Addressable target, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            target = this$0.target;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(target);
       }
 
       @NotNull
@@ -95,7 +95,7 @@ public abstract class BusErrorResult {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BusErrorResult.NoReceiver var2) ? false : Intrinsics.areEqual(this.target, var2.target);
+            return !(other instanceof BusErrorResult.NoReceiver otherNoReceiver) ? false : Intrinsics.areEqual(this.target, otherNoReceiver.target);
          }
       }
    }
@@ -149,12 +149,12 @@ public abstract class BusErrorResult {
          return new BusErrorResult.NotAllowed(target);
       }
 
-      public static BusErrorResult.NotAllowed copy$default(BusErrorResult.NotAllowed var0, Addressable var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.target;
+      public static BusErrorResult.NotAllowed copy$default(BusErrorResult.NotAllowed this$0, Addressable target, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            target = this$0.target;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(target);
       }
 
       @NotNull
@@ -173,7 +173,7 @@ public abstract class BusErrorResult {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BusErrorResult.NotAllowed var2) ? false : Intrinsics.areEqual(this.target, var2.target);
+            return !(other instanceof BusErrorResult.NotAllowed otherNotAllowed) ? false : Intrinsics.areEqual(this.target, otherNotAllowed.target);
          }
       }
    }
@@ -227,12 +227,12 @@ public abstract class BusErrorResult {
          return new BusErrorResult.NotSupported(target);
       }
 
-      public static BusErrorResult.NotSupported copy$default(BusErrorResult.NotSupported var0, Addressable var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.target;
+      public static BusErrorResult.NotSupported copy$default(BusErrorResult.NotSupported this$0, Addressable target, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            target = this$0.target;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(target);
       }
 
       @NotNull
@@ -251,7 +251,7 @@ public abstract class BusErrorResult {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BusErrorResult.NotSupported var2) ? false : Intrinsics.areEqual(this.target, var2.target);
+            return !(other instanceof BusErrorResult.NotSupported otherNotSupported) ? false : Intrinsics.areEqual(this.target, otherNotSupported.target);
          }
       }
    }

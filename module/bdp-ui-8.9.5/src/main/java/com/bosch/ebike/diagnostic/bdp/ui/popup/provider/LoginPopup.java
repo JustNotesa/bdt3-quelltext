@@ -41,6 +41,6 @@ public class LoginPopup extends BdViewPopup<LoginView, LoginViewModel, BdButtons
    }
 
    public interface Provider {
-      LoginPopup get(Consumer<BdButtons> var1, LoginRole var2, @Nullable Runnable var3);
+      LoginPopup get(Consumer<BdButtons> consumer, LoginRole role, @Nullable Runnable loginFailedCallback);
    }
 }

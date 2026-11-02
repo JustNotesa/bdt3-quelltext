@@ -63,9 +63,9 @@ public final class InstallationMethodService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 
@@ -106,17 +106,17 @@ public final class InstallationMethodService {
    }
 
    private final boolean isUserInRoleOem() {
-      RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-      return var10000 != null ? var10000.isOem() : false;
+      RoleType currentRole = this.bus.read(CurrentRole.INSTANCE);
+      return currentRole != null ? currentRole.isOem() : false;
    }
 
    private final boolean isNoComponentInBootloader() {
-      Object var10000 = this.bus
+      Object noComponentInBootloader = this.bus
          .rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInBootloader())
          .mapRight(InstallationMethodService::isNoComponentInBootloader$lambda$0)
          .orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(Bike.Methods\u2026isEmpty() }.orElse(false)");
-      return (Boolean)var10000;
+      Intrinsics.checkNotNullExpressionValue(noComponentInBootloader, "bus.rpcSync(Bike.Methods\u2026isEmpty() }.orElse(false)");
+      return (Boolean)noComponentInBootloader;
    }
 
    private final boolean duConnected() {
@@ -124,17 +124,17 @@ public final class InstallationMethodService {
    }
 
    public final boolean isDualBatUpdatePossible() {
-      EConnectedState var10000 = this.bus.read(Components.INSTANCE.Battery(1).getDataPoints().getConnectedState());
-      boolean var2;
-      if ((var10000 == null ? -1 : InstallationMethodService.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) == 1) {
-         var2 = true;
+      EConnectedState battery1ConnectedState = this.bus.read(Components.INSTANCE.Battery(1).getDataPoints().getConnectedState());
+      boolean dualBatUpdatePossible;
+      if ((battery1ConnectedState == null ? -1 : InstallationMethodService.WhenMappings.$EnumSwitchMapping$0[battery1ConnectedState.ordinal()]) == 1) {
+         dualBatUpdatePossible = true;
       } else {
          RemoteControlStaticFeatureProperties brcStaticFeatures = this.bus
             .read(RemoteControl.INSTANCE.getDataPoints().getRemoteControlStaticFeatureProperties());
-         var2 = brcStaticFeatures != null ? brcStaticFeatures.getDualBatterySoftwareUpdate() : false;
+         dualBatUpdatePossible = brcStaticFeatures != null ? brcStaticFeatures.getDualBatterySoftwareUpdate() : false;
       }
 
-      return var2;
+      return dualBatUpdatePossible;
    }
 
    private final boolean ifDualBatThenBothBatteriesAreMy241() {
@@ -142,33 +142,33 @@ public final class InstallationMethodService {
          return true;
       }
 
-      Semver var10000 = this.bus.read(Components.INSTANCE.Battery(0).getDataPoints().getSoftwareVersion());
-      if (var10000 == null) {
+      Semver swVersion = this.bus.read(Components.INSTANCE.Battery(0).getDataPoints().getSoftwareVersion());
+      if (swVersion == null) {
          return false;
       }
 
-      Semver bbp1SwVersion = var10000;
-      var10000 = this.bus.read(Components.INSTANCE.Battery(1).getDataPoints().getSoftwareVersion());
-      if (var10000 == null) {
+      Semver bbp1SwVersion = swVersion;
+      swVersion = this.bus.read(Components.INSTANCE.Battery(1).getDataPoints().getSoftwareVersion());
+      if (swVersion == null) {
          return false;
       }
 
-      Semver bbp2SwVersion = var10000;
+      Semver bbp2SwVersion = swVersion;
       return bbp1SwVersion.withClearedSuffixAndBuild().compareTo(BBP_MY_24_1_VERSION) >= 0
          && bbp2SwVersion.withClearedSuffixAndBuild().compareTo(BBP_MY_24_1_VERSION) >= 0;
    }
 
    private final boolean isBcmConfiguredAndAvailableAgree(ConfigurationData configurationData) {
       boolean bcmConfigured = configurationData.getConnectModuleReadiness() == EConnectModuleReadiness.READY_ASSEMBLED;
-      Boolean var10000 = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getConnectModuleAvailable());
-      boolean bcmConnected = var10000 != null ? var10000.equals(true) : false;
+      Boolean bcmAvailable = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getConnectModuleAvailable());
+      boolean bcmConnected = bcmAvailable != null ? bcmAvailable.equals(true) : false;
       return !bcmConfigured || bcmConnected;
    }
 
    private final boolean basConfiguredAndAvailableAgree(ConfigurationData configurationData) {
       Boolean basConfigured = configurationData.getAbsBuiltIn();
-      Boolean var10000 = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getAntiLockBrakeSystemAvailable());
-      boolean basConnected = var10000 != null ? var10000.equals(true) : false;
+      Boolean basAvailable = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getAntiLockBrakeSystemAvailable());
+      boolean basConnected = basAvailable != null ? basAvailable.equals(true) : false;
       return !basConfigured || basConnected;
    }
 

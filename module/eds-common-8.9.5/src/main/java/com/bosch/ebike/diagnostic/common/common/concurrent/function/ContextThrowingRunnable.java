@@ -4,5 +4,5 @@ import com.bosch.ebike.diagnostic.common.common.concurrent.TaskContext;
 
 @FunctionalInterface
 public interface ContextThrowingRunnable {
-   void run(TaskContext var1) throws Exception;
+   void run(TaskContext context) throws Exception;
 }

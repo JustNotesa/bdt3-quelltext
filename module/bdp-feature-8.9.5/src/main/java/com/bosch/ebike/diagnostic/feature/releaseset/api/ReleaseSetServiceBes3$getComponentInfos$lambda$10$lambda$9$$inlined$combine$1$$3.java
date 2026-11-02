@@ -47,19 +47,19 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$i
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             Pair[] itx = (Pair[])it;
-            Sequence var10001 = ArraysKt.asSequence(itx);
-            Continuation var10002 = this;
+            Sequence componentSequence = ArraysKt.asSequence(itx);
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(componentSequence, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -78,11 +78,11 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$i
       @NotNull Object[] p2,
       @Nullable Continuation<? super Unit> p3
    ) {
-      ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1$$3 var4 = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1$$3(
+      ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1$$3 lambda = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1$$3(
          p3
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

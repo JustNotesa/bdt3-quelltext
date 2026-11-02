@@ -45,10 +45,10 @@ public final class PreconditionsConverter {
       Object[] $this$filter$iv = Precondition.values();
       Object[] $this$filterTo$iv$iv = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
-      int var7 = 0;
+      int index = 0;
 
-      for (int var8 = $this$filterTo$iv$iv.length; var7 < var8; var7++) {
-         Object element$iv$iv = $this$filterTo$iv$iv[var7];
+      for (int length = $this$filterTo$iv$iv.length; index < length; index++) {
+         Object element$iv$iv = $this$filterTo$iv$iv[index];
          Precondition it = (Precondition)element$iv$iv;
          if (KotlinBruecke.UShort_constructor$impl((short)(preconditionsRegister & it.getMask$Mh2AYeg())) == KotlinBruecke.UShort_constructor$impl((short)0)) {
             destination$iv$iv.add(element$iv$iv);

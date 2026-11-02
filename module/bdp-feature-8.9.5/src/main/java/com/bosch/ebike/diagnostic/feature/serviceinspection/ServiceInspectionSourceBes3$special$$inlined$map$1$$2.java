@@ -35,35 +35,35 @@ public final class ServiceInspectionSourceBes3$special$$inlined$map$1$$2<T> impl
    final FlowCollector $this_unsafeFlow;
    final ServiceInspectionSourceBes3 this$0;
 
-   public ServiceInspectionSourceBes3$special$$inlined$map$1$$2(FlowCollector $receiver, ServiceInspectionSourceBes3 var2) {
+   public ServiceInspectionSourceBes3$special$$inlined$map$1$$2(FlowCollector $receiver, ServiceInspectionSourceBes3 service) {
       this.$this_unsafeFlow = $receiver;
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1 $continuation;
       label33: {
-         if (var2 instanceof ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1) {
-            $continuation = (ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1) {
+            $continuation = (ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ServiceInspectionSourceBes3$special$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
             Iterable $this$mapNotNull$iv = it;
             Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
@@ -73,17 +73,17 @@ public final class ServiceInspectionSourceBes3$special$$inlined$map$1$$2<T> impl
             for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                Object element$iv$iv = element$iv$iv$iv;
                Diagnosable p0 = (Diagnosable)element$iv$iv;
-               Flow var10000 = ServiceInspectionSourceBes3.access$toServiceInspectionComponent(this.this$0, p0);
-               if (var10000 != null) {
-                  Object it$iv$iv = var10000;
+               Flow componentFlow = ServiceInspectionSourceBes3.access$toServiceInspectionComponent(this.this$0, p0);
+               if (componentFlow != null) {
+                  Object it$iv$iv = componentFlow;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
 
-            List var10001 = (List)destination$iv$iv;
+            List mappedFlows = (List)destination$iv$iv;
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (collector.emit(mappedFlows, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

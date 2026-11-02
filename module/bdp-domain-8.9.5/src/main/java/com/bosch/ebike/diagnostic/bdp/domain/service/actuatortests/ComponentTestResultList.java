@@ -56,8 +56,8 @@ public final class ComponentTestResultList {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentTestResult it = (ComponentTestResult)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(new ComponentTestResult(it));
+         Collection destination = destination$iv$iv;
+         destination.add(new ComponentTestResult(it));
       }
 
       return (List<ComponentTestResult>)destination$iv$iv;
@@ -71,8 +71,8 @@ public final class ComponentTestResultList {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentTestResult it = (ComponentTestResult)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(it.getComponent());
+         Collection destination = destination$iv$iv;
+         destination.add(it.getComponent());
       }
 
       return destination$iv$iv;
@@ -82,26 +82,26 @@ public final class ComponentTestResultList {
    public final ComponentTestResult getTestResult(@NotNull Component component) {
       Intrinsics.checkNotNullParameter(component, "component");
       Iterable $this$firstOrNull$iv = this.componentTestResults;
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object foundResult;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             ComponentTestResult it = (ComponentTestResult)element$iv;
             if (!Intrinsics.areEqual(it.getComponent(), component)) {
                continue;
             }
 
-            var10000 = element$iv;
+            foundResult = element$iv;
             break;
          }
 
-         var10000 = null;
+         foundResult = null;
          break;
       }
 
-      return (ComponentTestResult)var10000;
+      return (ComponentTestResult)foundResult;
    }
 
    @NotNull

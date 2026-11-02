@@ -5,35 +5,35 @@ import com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum;
 public interface HasChecksums {
    BikeCategoryEnum getBikeCategory();
 
-   void setBikeCategoryChecksum(Short var1);
+   void setBikeCategoryChecksum(Short value);
 
    Double getRearWheelCircumferenceOem();
 
-   void setRearWheelCircumferenceChecksum(Short var1);
+   void setRearWheelCircumferenceChecksum(Short value);
 
    boolean isAbsBuiltIn();
 
    String getAbsCalibration();
 
-   void setAbsCalibrationChecksum(Short var1);
+   void setAbsCalibrationChecksum(Short value);
 
    String getFrontBrakeDiscCalliper();
 
-   void setFrontBrakeDiscCalliperChecksum(Short var1);
+   void setFrontBrakeDiscCalliperChecksum(Short value);
 
    Integer getFrontBrakeDiscDiameter();
 
-   void setFrontBrakeDiscDiameterChecksum(Short var1);
+   void setFrontBrakeDiscDiameterChecksum(Short value);
 
    Double getFrontWheelCircumference();
 
-   void setFrontWheelCircumferenceChecksum(Short var1);
+   void setFrontWheelCircumferenceChecksum(Short value);
 
    Integer getBrakeHoseLengthFromCaliper();
 
-   void setBrakeHoseLengthFromCaliperChecksum(Short var1);
+   void setBrakeHoseLengthFromCaliperChecksum(Short value);
 
    Integer getBrakeHoseLengthFromMasterCylinder();
 
-   void setBrakeHoseLengthFromMasterCylinderChecksum(Short var1);
+   void setBrakeHoseLengthFromMasterCylinderChecksum(Short value);
 }

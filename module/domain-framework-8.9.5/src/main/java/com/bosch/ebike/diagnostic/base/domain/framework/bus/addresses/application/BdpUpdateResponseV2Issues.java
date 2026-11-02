@@ -64,10 +64,8 @@ public final class BdpUpdateResponseV2Issues {
       this.pdfs = pdfs;
    }
 
-   public BdpUpdateResponseV2Issues(
-      String var1, String var2, BdpUpdateResponseV2IssuesTexts var3, BdpUpdateResponseV2IssuesPdfs var4, int var5, DefaultConstructorMarker var6
-   ) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public BdpUpdateResponseV2Issues(String version, String minBdpVersion, BdpUpdateResponseV2IssuesTexts texts, BdpUpdateResponseV2IssuesPdfs pdfs, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : version), ((mask & 2) != 0 ? null : minBdpVersion), ((mask & 4) != 0 ? null : texts), ((mask & 8) != 0 ? null : pdfs));
    }
 
    @Nullable
@@ -118,25 +116,25 @@ public final class BdpUpdateResponseV2Issues {
    }
 
    public static BdpUpdateResponseV2Issues copy$default(
-      BdpUpdateResponseV2Issues var0, String var1, String var2, BdpUpdateResponseV2IssuesTexts var3, BdpUpdateResponseV2IssuesPdfs var4, int var5, Object var6
+      BdpUpdateResponseV2Issues this$0, String version, String minBdpVersion, BdpUpdateResponseV2IssuesTexts texts, BdpUpdateResponseV2IssuesPdfs pdfs, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.version;
+      if ((mask & 1) != 0) {
+         version = this$0.version;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.minBdpVersion;
+      if ((mask & 2) != 0) {
+         minBdpVersion = this$0.minBdpVersion;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.texts;
+      if ((mask & 4) != 0) {
+         texts = this$0.texts;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.pdfs;
+      if ((mask & 8) != 0) {
+         pdfs = this$0.pdfs;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(version, minBdpVersion, texts, pdfs);
    }
 
    @NotNull
@@ -165,14 +163,14 @@ public final class BdpUpdateResponseV2Issues {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BdpUpdateResponseV2Issues var2)) {
+      } else if (!(other instanceof BdpUpdateResponseV2Issues otherResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherResponse.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minBdpVersion, var2.minBdpVersion)) {
+      } else if (!Intrinsics.areEqual(this.minBdpVersion, otherResponse.minBdpVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.texts, var2.texts) ? false : Intrinsics.areEqual(this.pdfs, var2.pdfs);
+         return !Intrinsics.areEqual(this.texts, otherResponse.texts) ? false : Intrinsics.areEqual(this.pdfs, otherResponse.pdfs);
       }
    }
 

@@ -31,8 +31,8 @@ public final class BctQuery extends BctBulkMessage {
       Intrinsics.checkNotNullParameter(queryPayload, "queryPayload");
    }
 
-   public BctQuery(BctCommand var1, QueryPayload var2, int var3, DefaultConstructorMarker var4) {
+   public BctQuery(BctCommand commandId, QueryPayload queryPayload, int mask, DefaultConstructorMarker marker) {
       // Kotlin-Standardargumente in den Aufruf gezogen (Java verlangt this/super zuerst)
-      this(var1, ((var3 & 2) != 0 ? EmptyQueryPayload.INSTANCE : var2));
+      this(commandId, ((mask & 2) != 0 ? EmptyQueryPayload.INSTANCE : queryPayload));
    }
 }

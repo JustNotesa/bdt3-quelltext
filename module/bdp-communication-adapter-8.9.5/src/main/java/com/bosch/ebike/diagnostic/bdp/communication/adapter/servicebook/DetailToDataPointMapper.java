@@ -101,18 +101,18 @@ public final class DetailToDataPointMapper {
 
    public DetailToDataPointMapper() {
       Map $this$map$iv = diagnosticDetailIdToDataPointName;
-      DetailToDataPointMapper var10 = this;
+      DetailToDataPointMapper mapper = this;
       Map $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList($this$map$iv.size());
 
       for (Object item$iv$iv0 : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv0;
          Entry it = item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(new Pair<>(it.getValue(), it.getKey()));
+         Collection destination = destination$iv$iv;
+         destination.add(new Pair<>(it.getValue(), it.getKey()));
       }
 
-      this.dataPointNameToDiagnosticDetailId = MapsKt.toMap(destination$iv$iv); // var10 == this
+      this.dataPointNameToDiagnosticDetailId = MapsKt.toMap(destination$iv$iv); // mapper == this
    }
 
    @NotNull
@@ -137,7 +137,7 @@ public final class DetailToDataPointMapper {
    }
 
    static {
-      Pair[] var0 = new Pair[]{
+      Pair[] pairs = new Pair[]{
          TuplesKt.to(OemBikeId.INSTANCE, "DriveUnit/OemBikeId"),
          TuplesKt.to(OemBikeModelId.INSTANCE, "DriveUnit/OemBikeModelId"),
          TuplesKt.to(OemBrandName.INSTANCE, "DriveUnit/OemBrandName"),
@@ -192,7 +192,7 @@ public final class DetailToDataPointMapper {
          TuplesKt.to(WalkAssistanceMaxSpeed.INSTANCE, "DriveUnit/WalkAssistanceMaxSpeed"),
          TuplesKt.to(ManufacturerName.INSTANCE, "RemoteControl/CanEShiftDeviceInformation.manufacturerName")
       };
-      diagnosticDetailIdToDataPointName = MapsKt.mapOf(var0);
+      diagnosticDetailIdToDataPointName = MapsKt.mapOf(pairs);
    }
 
    @Metadata(

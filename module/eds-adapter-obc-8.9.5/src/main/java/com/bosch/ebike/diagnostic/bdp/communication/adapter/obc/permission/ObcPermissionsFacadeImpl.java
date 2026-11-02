@@ -93,21 +93,21 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
    public Either<ErrorResult, Permissions> getPermissions() {
       AbstractService this_$iv = this;
 
-      Either var22;
+      Either result;
       try {
-         BdpPermissionsControllerApi var28 = this.api;
+         BdpPermissionsControllerApi permissionsControllerApi = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
-            var28 = null;
+            permissionsControllerApi = null;
          }
 
-         Set var32;
+         Set mappedPermissions;
          label38: {
-            BdpPermissionsDto var29 = var28.getPermissionsForGroups();
-            if (var29 != null) {
-               List var30 = var29.getPermissions();
-               if (var30 != null) {
-                  Iterable $this$mapNotNull$iv = var30;
+            BdpPermissionsDto permissionsDto = permissionsControllerApi.getPermissionsForGroups();
+            if (permissionsDto != null) {
+               List permissionNames = permissionsDto.getPermissions();
+               if (permissionNames != null) {
+                  Iterable $this$mapNotNull$iv = permissionNames;
                   Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                   var destination$iv$iv = new ArrayList();
                   Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -115,55 +115,55 @@ public class ObcPermissionsFacadeImpl extends HttpService implements ObcPermissi
                   for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                      Object element$iv$iv = element$iv$iv$iv;
                      String it = (String)element$iv$iv;
-                     Permission var31 = this.mapStringToPermission(it);
-                     if (var31 != null) {
-                        Object it$iv$iv = var31;
+                     Permission permission = this.mapStringToPermission(it);
+                     if (permission != null) {
+                        Object it$iv$iv = permission;
                         destination$iv$iv.add(it$iv$iv);
                      }
                   }
 
-                  var32 = CollectionsKt.toSet((Iterable)destination$iv$iv);
-                  if (var32 != null) {
+                  mappedPermissions = CollectionsKt.toSet((Iterable)destination$iv$iv);
+                  if (mappedPermissions != null) {
                      break label38;
                   }
                }
             }
 
-            var32 = SetsKt.emptySet();
+            mappedPermissions = SetsKt.emptySet();
          }
 
-         Set var23 = var32;
-         Either var33 = Either.right(new Permissions(var23));
-         Intrinsics.checkNotNullExpressionValue(var33, "right(actual())");
-         var22 = var33;
+         Set permissionSet = mappedPermissions;
+         Either rightResult = Either.right(new Permissions(permissionSet));
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (Throwable e$iv$iv) {
  if (e$iv$iv instanceof InterruptedException) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var27 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var27, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var22 = var27;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } else {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var22 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 }
 
-      return var22;
+      return result;
    }
 
    private final Permission mapStringToPermission(String name) {
-      Permission var2;
+      Permission permission;
       try {
-         var2 = Permission.valueOf(name);
+         permission = Permission.valueOf(name);
       } catch (IllegalArgumentException iae) {
          AbstractService.Companion.getLOGGER().warn("Received unknown permission \"" + name + "\" from OBC.");
-         var2 = (Permission)null;
+         permission = (Permission)null;
       }
 
-      return var2;
+      return permission;
    }
 }

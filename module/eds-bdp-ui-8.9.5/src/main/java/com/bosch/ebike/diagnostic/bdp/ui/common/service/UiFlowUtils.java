@@ -101,7 +101,7 @@ public final class UiFlowUtils {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ProducerScope $this$callbackFlow;
          ChangeListener listener;
          switch (this.label) {
@@ -111,13 +111,13 @@ public final class UiFlowUtils {
                ProducerScope $scope = $this$callbackFlow;
                listener = (observable, oldValue, newValue) -> invokeSuspend$lambda$0($scope, observable, oldValue, newValue);
                this.$this_asFlow.addListener(listener);
-               Object var10001 = this.$this_asFlow.getValue();
-               Continuation var10002 = this;
+               Object value = this.$this_asFlow.getValue();
+               Continuation sendContinuation = this;
                this.L$0 = $this$callbackFlow;
                this.L$1 = listener;
                this.label = 1;
-               if ($this$callbackFlow.send(var10001, var10002) == var4) {
-                  return var4;
+               if ($this$callbackFlow.send(value, sendContinuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -132,20 +132,20 @@ public final class UiFlowUtils {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Function0 var5 = new UiFlowUtils.asFlow$1.$1(this.$this_asFlow, listener);
-         Continuation var6 = this;
+         Function0 awaitCloseAction = new UiFlowUtils.asFlow$1.$1(this.$this_asFlow, listener);
+         Continuation awaitCloseContinuation = this;
          this.L$0 = null;
          this.L$1 = null;
          this.label = 2;
-         return ProduceKt.awaitClose($this$callbackFlow, var5, var6) == var4 ? var4 : Unit.INSTANCE;
+         return ProduceKt.awaitClose($this$callbackFlow, awaitCloseAction, awaitCloseContinuation) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UiFlowUtils.asFlow$1 var3 = new UiFlowUtils.asFlow$1(this.$this_asFlow, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         UiFlowUtils.asFlow$1 continuation = new UiFlowUtils.asFlow$1(this.$this_asFlow, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -153,7 +153,7 @@ public final class UiFlowUtils {
          return ((UiFlowUtils.asFlow$1)(Object)this.create(p1, p2)).invokeSuspend(Unit.INSTANCE);
       }
 
-      private static final void invokeSuspend$lambda$0(ProducerScope $$this$callbackFlow, ObservableValue var1, Object var2, Object newValue) {
+      private static final void invokeSuspend$lambda$0(ProducerScope $$this$callbackFlow, ObservableValue observable, Object oldValue, Object newValue) {
          KotlinBruecke.ProducerScope_trySend$JP2dKIU($$this$callbackFlow, newValue);
       }
 

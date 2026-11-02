@@ -130,12 +130,12 @@ public final class ReportsManufacturerFormatter {
       boolean swsm = Intrinsics.areEqual(this.mixin.getBus().read(IsSoftwareSecurityModule.INSTANCE), true);
       report.setDongleIdLabel(swsm ? this.componentDetailsTexts.swsmSerial().get() : this.componentDetailsTexts.hsmSerial().get());
       String serialNumber = this.mixin.getBus().read(SerialNumber.INSTANCE);
-      String var10001 = serialNumber;
+      String dongleId = serialNumber;
       if (serialNumber == null) {
-         var10001 = this.sharedProperties.getTextProperty().notAvailable().get();
+         dongleId = this.sharedProperties.getTextProperty().notAvailable().get();
       }
 
-      report.setDongleId(var10001);
+      report.setDongleId(dongleId);
       report.setDateOfExpiryLabel(swsm ? this.componentDetailsTexts.swsmValidUntil().get() : this.componentDetailsTexts.hsmValidUntil().get());
       ZonedDateTime expiration = this.mixin.getBus().read(ExpirationDate.INSTANCE);
       report.setDateOfExpiry(

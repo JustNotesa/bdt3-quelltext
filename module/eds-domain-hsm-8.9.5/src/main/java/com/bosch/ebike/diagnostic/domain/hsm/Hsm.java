@@ -144,9 +144,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("ExpirationDate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ExpirationDate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("ExpirationDate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"ExpirationDate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -184,9 +184,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("Role/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"Role/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("Role/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"Role/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -224,9 +224,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("SerialNumber/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"SerialNumber/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("SerialNumber/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"SerialNumber/\")");
+            baseAddress = baseAddressRaw;
          }
       }
    }
@@ -514,9 +514,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetCertificateSerialNumber/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetCertificateSerialNumber/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetCertificateSerialNumber/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetCertificateSerialNumber/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -555,9 +555,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetCurrentDongleCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetCurrentDongleCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetCurrentDongleCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetCurrentDongleCertificate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -596,9 +596,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetDongleCreationDate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetDongleCreationDate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetDongleCreationDate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetDongleCreationDate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -637,9 +637,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("ExpirationDate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ExpirationDate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("ExpirationDate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"ExpirationDate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -678,9 +678,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetDongleOwnerId/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetDongleOwnerId/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetDongleOwnerId/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetDongleOwnerId/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -719,9 +719,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetDonglePermissionList/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetDonglePermissionList/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetDonglePermissionList/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetDonglePermissionList/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -760,9 +760,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("baseAddress/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"baseAddress/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("baseAddress/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"baseAddress/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -801,9 +801,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetDongleType/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetDongleType/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetDongleType/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetDongleType/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -843,9 +843,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetDongles/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetDongles/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetDongles/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetDongles/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -884,9 +884,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("GetSerialNumber/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetSerialNumber/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("GetSerialNumber/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetSerialNumber/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -925,9 +925,9 @@ public final class Hsm extends AddressBook {
          }
 
          static {
-            URI var10000 = Hsm.INSTANCE.getAddress().resolve("ValidateCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ValidateCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = Hsm.INSTANCE.getAddress().resolve("ValidateCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"ValidateCertificate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
    }

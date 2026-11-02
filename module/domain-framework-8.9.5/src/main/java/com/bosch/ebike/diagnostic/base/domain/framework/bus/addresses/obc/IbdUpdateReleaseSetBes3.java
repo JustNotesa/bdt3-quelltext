@@ -305,71 +305,71 @@ public final class IbdUpdateReleaseSetBes3 implements IbdUpdateReleaseSet {
    }
 
    public static IbdUpdateReleaseSetBes3 copy$default(
-      IbdUpdateReleaseSetBes3 var0,
-      UUID var1,
-      String var2,
-      ReleaseState var3,
-      OffsetDateTime var4,
-      Semver var5,
-      List var6,
-      List var7,
-      IbdVersionInfoBes3 var8,
-      IbdVersionInfoBes3 var9,
-      IbdVersionInfoBes3 var10,
-      List var11,
-      BikeInformation var12,
-      int var13,
-      Object var14
+      IbdUpdateReleaseSetBes3 this$0,
+      UUID id,
+      String name,
+      ReleaseState releaseState,
+      OffsetDateTime lastChangedAt,
+      Semver minimumBdpVersion,
+      List firmwares,
+      List bootloaders,
+      IbdVersionInfoBes3 duProduct,
+      IbdVersionInfoBes3 duGearshift,
+      IbdVersionInfoBes3 duSpeedRegion,
+      List duAssistModes,
+      BikeInformation bikeInformation,
+      int mask,
+      Object marker
    ) {
-      if ((var13 & 1) != 0) {
-         var1 = var0.getId();
+      if ((mask & 1) != 0) {
+         id = this$0.getId();
       }
 
-      if ((var13 & 2) != 0) {
-         var2 = var0.getName();
+      if ((mask & 2) != 0) {
+         name = this$0.getName();
       }
 
-      if ((var13 & 4) != 0) {
-         var3 = var0.releaseState;
+      if ((mask & 4) != 0) {
+         releaseState = this$0.releaseState;
       }
 
-      if ((var13 & 8) != 0) {
-         var4 = var0.lastChangedAt;
+      if ((mask & 8) != 0) {
+         lastChangedAt = this$0.lastChangedAt;
       }
 
-      if ((var13 & 16) != 0) {
-         var5 = var0.getMinimumBdpVersion();
+      if ((mask & 16) != 0) {
+         minimumBdpVersion = this$0.getMinimumBdpVersion();
       }
 
-      if ((var13 & 32) != 0) {
-         var6 = var0.firmwares;
+      if ((mask & 32) != 0) {
+         firmwares = this$0.firmwares;
       }
 
-      if ((var13 & 64) != 0) {
-         var7 = var0.bootloaders;
+      if ((mask & 64) != 0) {
+         bootloaders = this$0.bootloaders;
       }
 
-      if ((var13 & 128) != 0) {
-         var8 = var0.duProduct;
+      if ((mask & 128) != 0) {
+         duProduct = this$0.duProduct;
       }
 
-      if ((var13 & 256) != 0) {
-         var9 = var0.duGearshift;
+      if ((mask & 256) != 0) {
+         duGearshift = this$0.duGearshift;
       }
 
-      if ((var13 & 512) != 0) {
-         var10 = var0.duSpeedRegion;
+      if ((mask & 512) != 0) {
+         duSpeedRegion = this$0.duSpeedRegion;
       }
 
-      if ((var13 & 1024) != 0) {
-         var11 = var0.duAssistModes;
+      if ((mask & 1024) != 0) {
+         duAssistModes = this$0.duAssistModes;
       }
 
-      if ((var13 & 2048) != 0) {
-         var12 = var0.bikeInformation;
+      if ((mask & 2048) != 0) {
+         bikeInformation = this$0.bikeInformation;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12);
+      return this$0.copy(id, name, releaseState, lastChangedAt, minimumBdpVersion, firmwares, bootloaders, duProduct, duGearshift, duSpeedRegion, duAssistModes, bikeInformation);
    }
 
    @NotNull
@@ -422,30 +422,30 @@ public final class IbdUpdateReleaseSetBes3 implements IbdUpdateReleaseSet {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdUpdateReleaseSetBes3 var2)) {
+      } else if (!(other instanceof IbdUpdateReleaseSetBes3 otherIbdUpdateReleaseSetBes3)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getId(), var2.getId())) {
+      } else if (!Intrinsics.areEqual(this.getId(), otherIbdUpdateReleaseSetBes3.getId())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getName(), var2.getName())) {
+      } else if (!Intrinsics.areEqual(this.getName(), otherIbdUpdateReleaseSetBes3.getName())) {
          return false;
-      } else if (this.releaseState != var2.releaseState) {
+      } else if (this.releaseState != otherIbdUpdateReleaseSetBes3.releaseState) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastChangedAt, var2.lastChangedAt)) {
+      } else if (!Intrinsics.areEqual(this.lastChangedAt, otherIbdUpdateReleaseSetBes3.lastChangedAt)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getMinimumBdpVersion(), var2.getMinimumBdpVersion())) {
+      } else if (!Intrinsics.areEqual(this.getMinimumBdpVersion(), otherIbdUpdateReleaseSetBes3.getMinimumBdpVersion())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firmwares, var2.firmwares)) {
+      } else if (!Intrinsics.areEqual(this.firmwares, otherIbdUpdateReleaseSetBes3.firmwares)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bootloaders, var2.bootloaders)) {
+      } else if (!Intrinsics.areEqual(this.bootloaders, otherIbdUpdateReleaseSetBes3.bootloaders)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.duProduct, var2.duProduct)) {
+      } else if (!Intrinsics.areEqual(this.duProduct, otherIbdUpdateReleaseSetBes3.duProduct)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.duGearshift, var2.duGearshift)) {
+      } else if (!Intrinsics.areEqual(this.duGearshift, otherIbdUpdateReleaseSetBes3.duGearshift)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.duSpeedRegion, var2.duSpeedRegion)) {
+      } else if (!Intrinsics.areEqual(this.duSpeedRegion, otherIbdUpdateReleaseSetBes3.duSpeedRegion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.duAssistModes, var2.duAssistModes) ? false : Intrinsics.areEqual(this.bikeInformation, var2.bikeInformation);
+         return !Intrinsics.areEqual(this.duAssistModes, otherIbdUpdateReleaseSetBes3.duAssistModes) ? false : Intrinsics.areEqual(this.bikeInformation, otherIbdUpdateReleaseSetBes3.bikeInformation);
       }
    }
 }

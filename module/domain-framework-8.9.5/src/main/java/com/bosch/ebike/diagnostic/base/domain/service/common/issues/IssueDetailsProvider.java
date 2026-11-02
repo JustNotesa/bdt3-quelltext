@@ -8,11 +8,11 @@ import com.vdurmont.semver4j.Semver;
 import java.util.concurrent.ExecutionException;
 
 public interface IssueDetailsProvider {
-   BikeComponentIssue createBikeComponentIssue(Object var1, BikeComponentIssueMetaData var2);
+   BikeComponentIssue createBikeComponentIssue(Object roleIdentifier, BikeComponentIssueMetaData issueData);
 
-   BctIssue createBctIssue(Object var1, BctIssueMetaData var2);
+   BctIssue createBctIssue(Object roleIdentifier, BctIssueMetaData issueData);
 
-   BctIssue createBctIssue(BctIssueMetaData var1);
+   BctIssue createBctIssue(BctIssueMetaData issueData);
 
-   Semver getIssueTextsVersion(Object var1) throws ExecutionException;
+   Semver getIssueTextsVersion(Object roleIdentifier) throws ExecutionException;
 }

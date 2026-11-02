@@ -40,8 +40,8 @@ public final class ExtendedServiceRecordResponse {
       this.data = data;
    }
 
-   public ExtendedServiceRecordResponse(ExtendedServiceRecordResponseData var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public ExtendedServiceRecordResponse(ExtendedServiceRecordResponseData data, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : data));
    }
 
    @Nullable
@@ -59,12 +59,12 @@ public final class ExtendedServiceRecordResponse {
       return new ExtendedServiceRecordResponse(data);
    }
 
-   public static ExtendedServiceRecordResponse copy$default(ExtendedServiceRecordResponse var0, ExtendedServiceRecordResponseData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static ExtendedServiceRecordResponse copy$default(ExtendedServiceRecordResponse instance, ExtendedServiceRecordResponseData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      return var0.copy(var1);
+      return instance.copy(data);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class ExtendedServiceRecordResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof ExtendedServiceRecordResponse var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof ExtendedServiceRecordResponse otherResponse) ? false : Intrinsics.areEqual(this.data, otherResponse.data);
       }
    }
 

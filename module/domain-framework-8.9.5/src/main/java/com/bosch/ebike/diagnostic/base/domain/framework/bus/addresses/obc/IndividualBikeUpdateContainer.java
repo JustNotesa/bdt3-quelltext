@@ -119,13 +119,13 @@ public final class IndividualBikeUpdateContainer extends AddressBook {
          }
 
          public static IndividualBikeUpdateContainer.Errors.DownloadError copy$default(
-            IndividualBikeUpdateContainer.Errors.DownloadError var0, ErrorResult var1, int var2, Object var3
+            IndividualBikeUpdateContainer.Errors.DownloadError this$0, ErrorResult error, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.error;
+            if ((mask & 1) != 0) {
+               error = this$0.error;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(error);
          }
 
          @NotNull
@@ -144,7 +144,7 @@ public final class IndividualBikeUpdateContainer extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof IndividualBikeUpdateContainer.Errors.DownloadError var2) ? false : Intrinsics.areEqual(this.error, var2.error);
+               return !(other instanceof IndividualBikeUpdateContainer.Errors.DownloadError otherDownloadError) ? false : Intrinsics.areEqual(this.error, otherDownloadError.error);
             }
          }
       }
@@ -198,13 +198,13 @@ public final class IndividualBikeUpdateContainer extends AddressBook {
          }
 
          public static IndividualBikeUpdateContainer.Errors.HttpError copy$default(
-            IndividualBikeUpdateContainer.Errors.HttpError var0, String var1, int var2, Object var3
+            IndividualBikeUpdateContainer.Errors.HttpError this$0, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = this$0.msg;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(msg);
          }
 
          @NotNull
@@ -223,7 +223,7 @@ public final class IndividualBikeUpdateContainer extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof IndividualBikeUpdateContainer.Errors.HttpError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof IndividualBikeUpdateContainer.Errors.HttpError otherHttpError) ? false : Intrinsics.areEqual(this.msg, otherHttpError.msg);
             }
          }
       }

@@ -67,6 +67,6 @@ public class Bes3BikeTransferPopup extends BdViewPopup<Bes3BikeTransferView, Bes
    }
 
    public interface Provider {
-      Bes3BikeTransferPopup get(Bes3BikeUpdate var1);
+      Bes3BikeTransferPopup get(Bes3BikeUpdate update);
    }
 }

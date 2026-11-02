@@ -72,16 +72,16 @@ public final class Bes2FlashData {
       return new Bes2FlashData(fblData, appData);
    }
 
-   public static Bes2FlashData copy$default(Bes2FlashData var0, Bes2FlashDataSet var1, Bes2FlashDataSet var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.fblData;
+   public static Bes2FlashData copy$default(Bes2FlashData this$0, Bes2FlashDataSet fblData, Bes2FlashDataSet appData, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         fblData = this$0.fblData;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.appData;
+      if ((mask & 2) != 0) {
+         appData = this$0.appData;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(fblData, appData);
    }
 
    @NotNull
@@ -100,10 +100,10 @@ public final class Bes2FlashData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2FlashData var2)) {
+      } else if (!(other instanceof Bes2FlashData otherBes2FlashData)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.fblData, var2.fblData) ? false : Intrinsics.areEqual(this.appData, var2.appData);
+         return !Intrinsics.areEqual(this.fblData, otherBes2FlashData.fblData) ? false : Intrinsics.areEqual(this.appData, otherBes2FlashData.appData);
       }
    }
 }

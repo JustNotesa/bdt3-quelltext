@@ -44,12 +44,12 @@ public final class BctMeasurementCalculationsUtils {
    @JvmStatic
    public static final int calcMeasuredCapacity(@Nullable Integer measuredCapacity, @Nullable Integer nominalCapacity) {
       if (measuredCapacity != null) {
-         byte var2 = -1;
-         if (measuredCapacity != var2) {
+         byte minusOne = -1;
+         if (measuredCapacity != minusOne) {
             if (checkBbpDetailsConditions(nominalCapacity)) {
-               int var3 = measuredCapacity;
+               int measuredCapacityValue = measuredCapacity;
                Intrinsics.checkNotNull(nominalCapacity);
-               if (var3 > nominalCapacity) {
+               if (measuredCapacityValue > nominalCapacity) {
                   return nominalCapacity;
                }
             }
@@ -64,16 +64,16 @@ public final class BctMeasurementCalculationsUtils {
    @JvmStatic
    public static final double calcMeasuredPercentage(@Nullable Integer measuredCapacity, @Nullable Integer nominalCapacity) {
       int calculatedCapacity = calcMeasuredCapacity(measuredCapacity, nominalCapacity);
-      double var10000;
+      double measuredPercentage;
       if (calculatedCapacity != -1 && checkBbpDetailsConditions(nominalCapacity)) {
-         var10000 = calculatedCapacity;
+         measuredPercentage = calculatedCapacity;
          Intrinsics.checkNotNull(nominalCapacity);
-         var10000 = Math.min(var10000 / nominalCapacity.intValue(), 1.0);
+         measuredPercentage = Math.min(measuredPercentage / nominalCapacity.intValue(), 1.0);
       } else {
-         var10000 = 0.0;
+         measuredPercentage = 0.0;
       }
 
-      return var10000;
+      return measuredPercentage;
    }
 
    @JvmStatic

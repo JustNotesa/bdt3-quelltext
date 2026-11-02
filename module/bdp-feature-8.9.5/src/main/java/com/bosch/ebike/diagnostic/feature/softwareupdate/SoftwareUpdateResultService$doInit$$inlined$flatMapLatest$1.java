@@ -40,27 +40,27 @@ public final class SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1
    Object L$1;
    final SoftwareUpdateResultService receiver$inlined;
 
-   public SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1(Continuation $completion, SoftwareUpdateResultService var2) {
+   public SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1(Continuation $completion, SoftwareUpdateResultService service) {
       super(3, $completion);
-      this.receiver$inlined = var2;
+      this.receiver$inlined = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             BikeGeneration p0 = (BikeGeneration)it;
-            Flow var10001 = SoftwareUpdateResultService.access$getBikeIdentifier(this.receiver$inlined, p0);
-            Continuation var10002 = this;
+            Flow bikeIdentifier = SoftwareUpdateResultService.access$getBikeIdentifier(this.receiver$inlined, p0);
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10001, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, bikeIdentifier, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -75,11 +75,11 @@ public final class SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super BikeIdentifier> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1 var4 = new SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1(
+      SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1 lambda = new SoftwareUpdateResultService$doInit$$inlined$flatMapLatest$1(
          p3, this.receiver$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

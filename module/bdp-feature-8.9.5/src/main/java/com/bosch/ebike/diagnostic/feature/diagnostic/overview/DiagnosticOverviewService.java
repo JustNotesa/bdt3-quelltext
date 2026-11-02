@@ -74,12 +74,12 @@ public final class DiagnosticOverviewService extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.values().length];
+         mapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES2.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.BES3.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.NONE.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.common.common.data.BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -124,10 +124,10 @@ public final class DiagnosticOverviewService extends AbstractService {
    @NotNull
    public final Flow<DiagnosticOverviewComponent> getOverviewFlow(@NotNull DiagnosticOverviewComponentId base) {
       Intrinsics.checkNotNullParameter(base, "base");
-      DiagnosticOverviewComponentId var2 = base;
-      return var2 instanceof DiagnosticOverviewComponentIdBes2
+      DiagnosticOverviewComponentId componentId = base;
+      return componentId instanceof DiagnosticOverviewComponentIdBes2
          ? this.bes2Source.getOverviewFlow((DiagnosticOverviewComponentIdBes2)base)
-         : (var2 instanceof DiagnosticOverviewComponentIdBes3 ? this.bes3Source.getOverviewFlow((DiagnosticOverviewComponentIdBes3)base) : FlowKt.flowOf());
+         : (componentId instanceof DiagnosticOverviewComponentIdBes3 ? this.bes3Source.getOverviewFlow((DiagnosticOverviewComponentIdBes3)base) : FlowKt.flowOf());
    }
 
    private final DiagnosticOverviewSource<?> getImpl(BikeGeneration gen) {

@@ -88,16 +88,16 @@ public final class ServiceBookSwUpdateBike {
    }
 
    public ServiceBookSwUpdateBike(
-      String var1,
-      String var2,
-      UUID var3,
-      BikeCategory var4,
-      ServiceBookSwUpdateBikeUpdatedApplications var5,
-      List var6,
-      int var7,
-      DefaultConstructorMarker var8
+      String brandId,
+      String oemBikeId,
+      UUID bikeId,
+      BikeCategory bikeCategory,
+      ServiceBookSwUpdateBikeUpdatedApplications updatedApplications,
+      List updatedComponents,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var7 & 1) != 0 ? null : var1), ((var7 & 2) != 0 ? null : var2), ((var7 & 4) != 0 ? null : var3), ((var7 & 8) != 0 ? null : var4), ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? null : var6));
+      this(((mask & 1) != 0 ? null : brandId), ((mask & 2) != 0 ? null : oemBikeId), ((mask & 4) != 0 ? null : bikeId), ((mask & 8) != 0 ? null : bikeCategory), ((mask & 16) != 0 ? null : updatedApplications), ((mask & 32) != 0 ? null : updatedComponents));
    }
 
    @Nullable
@@ -173,41 +173,41 @@ public final class ServiceBookSwUpdateBike {
    }
 
    public static ServiceBookSwUpdateBike copy$default(
-      ServiceBookSwUpdateBike var0,
-      String var1,
-      String var2,
-      UUID var3,
-      BikeCategory var4,
-      ServiceBookSwUpdateBikeUpdatedApplications var5,
-      List var6,
-      int var7,
-      Object var8
+      ServiceBookSwUpdateBike instance,
+      String brandId,
+      String oemBikeId,
+      UUID bikeId,
+      BikeCategory bikeCategory,
+      ServiceBookSwUpdateBikeUpdatedApplications updatedApplications,
+      List updatedComponents,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.brandId;
+      if ((mask & 1) != 0) {
+         brandId = instance.brandId;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.oemBikeId;
+      if ((mask & 2) != 0) {
+         oemBikeId = instance.oemBikeId;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.bikeId;
+      if ((mask & 4) != 0) {
+         bikeId = instance.bikeId;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.bikeCategory;
+      if ((mask & 8) != 0) {
+         bikeCategory = instance.bikeCategory;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.updatedApplications;
+      if ((mask & 16) != 0) {
+         updatedApplications = instance.updatedApplications;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.updatedComponents;
+      if ((mask & 32) != 0) {
+         updatedComponents = instance.updatedComponents;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return instance.copy(brandId, oemBikeId, bikeId, bikeCategory, updatedApplications, updatedComponents);
    }
 
    @NotNull
@@ -242,20 +242,20 @@ public final class ServiceBookSwUpdateBike {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServiceBookSwUpdateBike var2)) {
+      } else if (!(other instanceof ServiceBookSwUpdateBike otherBike)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brandId, var2.brandId)) {
+      } else if (!Intrinsics.areEqual(this.brandId, otherBike.brandId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, otherBike.oemBikeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeId, var2.bikeId)) {
+      } else if (!Intrinsics.areEqual(this.bikeId, otherBike.bikeId)) {
          return false;
-      } else if (this.bikeCategory != var2.bikeCategory) {
+      } else if (this.bikeCategory != otherBike.bikeCategory) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.updatedApplications, var2.updatedApplications)
+         return !Intrinsics.areEqual(this.updatedApplications, otherBike.updatedApplications)
             ? false
-            : Intrinsics.areEqual(this.updatedComponents, var2.updatedComponents);
+            : Intrinsics.areEqual(this.updatedComponents, otherBike.updatedComponents);
       }
    }
 

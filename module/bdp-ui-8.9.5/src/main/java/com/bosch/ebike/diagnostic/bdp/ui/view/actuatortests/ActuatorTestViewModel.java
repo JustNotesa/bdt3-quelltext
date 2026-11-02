@@ -31,9 +31,9 @@ public interface ActuatorTestViewModel extends BdViewModel {
 
    StringBinding tooltipDisabledStartTestButton();
 
-   void setOnCloseAction(Action var1);
+   void setOnCloseAction(Action closeAction);
 
-   void setOnTestButtonAction(Action var1);
+   void setOnTestButtonAction(Action buttonAction);
 
    void onClose();
 

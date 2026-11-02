@@ -27,5 +27,5 @@ public interface HasPath extends HasFiles {
 
    String getPki();
 
-   void setPki(String var1);
+   void setPki(String pki);
 }

@@ -47,11 +47,11 @@ public abstract class ThreeColumnsRadioRadioTable<T extends ThreeColumnsTests> e
       return row;
    }
 
-   protected abstract StringBinding getFirstColumnLabel(T var1);
+   protected abstract StringBinding getFirstColumnLabel(T test);
 
-   protected abstract StringBinding getSecondColumnLabel(T var1);
+   protected abstract StringBinding getSecondColumnLabel(T test);
 
-   protected abstract StringBinding getThirdColumnLabel(T var1);
+   protected abstract StringBinding getThirdColumnLabel(T test);
 
-   protected abstract StringBinding getHintColumnLabel(T var1);
+   protected abstract StringBinding getHintColumnLabel(T test);
 }

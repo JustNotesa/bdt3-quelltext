@@ -184,9 +184,9 @@ public final class BikeStateSubscriberImpl<K> implements BikeStateSubscriber {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateSubscriberImpl.subscribe$1 var3 = new BikeStateSubscriberImpl.subscribe$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeStateSubscriberImpl.subscribe$1 continuation = new BikeStateSubscriberImpl.subscribe$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

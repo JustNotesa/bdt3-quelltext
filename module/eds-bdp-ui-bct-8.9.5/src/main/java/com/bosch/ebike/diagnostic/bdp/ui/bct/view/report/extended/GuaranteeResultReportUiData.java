@@ -338,66 +338,66 @@ public final class GuaranteeResultReportUiData {
    }
 
    public static GuaranteeResultReportUiData copy$default(
-      GuaranteeResultReportUiData var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      Pair var9,
-      String var10,
-      Pair var11,
-      int var12,
-      Object var13
+      GuaranteeResultReportUiData this$0,
+      String labelGuaranteeAssessmentTitle,
+      String labelManufacturingDate,
+      String manufacturingDate,
+      String labelPurchaseDate,
+      String purchaseDate,
+      String labelBatteryUsage,
+      String batteryUsage,
+      String labelGuaranteeAssessment,
+      Pair guaranteeAssessment,
+      String labelCapacityTestAssessment,
+      Pair capacityTestAssessment,
+      int mask,
+      Object marker
    ) {
-      if ((var12 & 1) != 0) {
-         var1 = var0.labelGuaranteeAssessmentTitle;
+      if ((mask & 1) != 0) {
+         labelGuaranteeAssessmentTitle = this$0.labelGuaranteeAssessmentTitle;
       }
 
-      if ((var12 & 2) != 0) {
-         var2 = var0.labelManufacturingDate;
+      if ((mask & 2) != 0) {
+         labelManufacturingDate = this$0.labelManufacturingDate;
       }
 
-      if ((var12 & 4) != 0) {
-         var3 = var0.manufacturingDate;
+      if ((mask & 4) != 0) {
+         manufacturingDate = this$0.manufacturingDate;
       }
 
-      if ((var12 & 8) != 0) {
-         var4 = var0.labelPurchaseDate;
+      if ((mask & 8) != 0) {
+         labelPurchaseDate = this$0.labelPurchaseDate;
       }
 
-      if ((var12 & 16) != 0) {
-         var5 = var0.purchaseDate;
+      if ((mask & 16) != 0) {
+         purchaseDate = this$0.purchaseDate;
       }
 
-      if ((var12 & 32) != 0) {
-         var6 = var0.labelBatteryUsage;
+      if ((mask & 32) != 0) {
+         labelBatteryUsage = this$0.labelBatteryUsage;
       }
 
-      if ((var12 & 64) != 0) {
-         var7 = var0.batteryUsage;
+      if ((mask & 64) != 0) {
+         batteryUsage = this$0.batteryUsage;
       }
 
-      if ((var12 & 128) != 0) {
-         var8 = var0.labelGuaranteeAssessment;
+      if ((mask & 128) != 0) {
+         labelGuaranteeAssessment = this$0.labelGuaranteeAssessment;
       }
 
-      if ((var12 & 256) != 0) {
-         var9 = var0.guaranteeAssessment;
+      if ((mask & 256) != 0) {
+         guaranteeAssessment = this$0.guaranteeAssessment;
       }
 
-      if ((var12 & 512) != 0) {
-         var10 = var0.labelCapacityTestAssessment;
+      if ((mask & 512) != 0) {
+         labelCapacityTestAssessment = this$0.labelCapacityTestAssessment;
       }
 
-      if ((var12 & 1024) != 0) {
-         var11 = var0.capacityTestAssessment;
+      if ((mask & 1024) != 0) {
+         capacityTestAssessment = this$0.capacityTestAssessment;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
+      return this$0.copy(labelGuaranteeAssessmentTitle, labelManufacturingDate, manufacturingDate, labelPurchaseDate, purchaseDate, labelBatteryUsage, batteryUsage, labelGuaranteeAssessment, guaranteeAssessment, labelCapacityTestAssessment, capacityTestAssessment);
    }
 
    @NotNull
@@ -447,30 +447,30 @@ public final class GuaranteeResultReportUiData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GuaranteeResultReportUiData var2)) {
+      } else if (!(other instanceof GuaranteeResultReportUiData otherGuaranteeResultReportUiData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelGuaranteeAssessmentTitle, var2.labelGuaranteeAssessmentTitle)) {
+      } else if (!Intrinsics.areEqual(this.labelGuaranteeAssessmentTitle, otherGuaranteeResultReportUiData.labelGuaranteeAssessmentTitle)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelManufacturingDate, var2.labelManufacturingDate)) {
+      } else if (!Intrinsics.areEqual(this.labelManufacturingDate, otherGuaranteeResultReportUiData.labelManufacturingDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manufacturingDate, var2.manufacturingDate)) {
+      } else if (!Intrinsics.areEqual(this.manufacturingDate, otherGuaranteeResultReportUiData.manufacturingDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelPurchaseDate, var2.labelPurchaseDate)) {
+      } else if (!Intrinsics.areEqual(this.labelPurchaseDate, otherGuaranteeResultReportUiData.labelPurchaseDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchaseDate, var2.purchaseDate)) {
+      } else if (!Intrinsics.areEqual(this.purchaseDate, otherGuaranteeResultReportUiData.purchaseDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelBatteryUsage, var2.labelBatteryUsage)) {
+      } else if (!Intrinsics.areEqual(this.labelBatteryUsage, otherGuaranteeResultReportUiData.labelBatteryUsage)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.batteryUsage, var2.batteryUsage)) {
+      } else if (!Intrinsics.areEqual(this.batteryUsage, otherGuaranteeResultReportUiData.batteryUsage)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelGuaranteeAssessment, var2.labelGuaranteeAssessment)) {
+      } else if (!Intrinsics.areEqual(this.labelGuaranteeAssessment, otherGuaranteeResultReportUiData.labelGuaranteeAssessment)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.guaranteeAssessment, var2.guaranteeAssessment)) {
+      } else if (!Intrinsics.areEqual(this.guaranteeAssessment, otherGuaranteeResultReportUiData.guaranteeAssessment)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.labelCapacityTestAssessment, var2.labelCapacityTestAssessment)
+         return !Intrinsics.areEqual(this.labelCapacityTestAssessment, otherGuaranteeResultReportUiData.labelCapacityTestAssessment)
             ? false
-            : Intrinsics.areEqual(this.capacityTestAssessment, var2.capacityTestAssessment);
+            : Intrinsics.areEqual(this.capacityTestAssessment, otherGuaranteeResultReportUiData.capacityTestAssessment);
       }
    }
 }

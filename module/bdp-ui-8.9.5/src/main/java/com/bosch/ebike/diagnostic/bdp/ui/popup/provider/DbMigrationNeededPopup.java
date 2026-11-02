@@ -65,6 +65,6 @@ public class DbMigrationNeededPopup extends BdJavaViewPopup<BdSimplePopupView, B
    }
 
    public interface Provider {
-      DbMigrationNeededPopup get(Runnable var1, String var2);
+      DbMigrationNeededPopup get(Runnable migrateAction, String dbPath);
    }
 }

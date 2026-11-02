@@ -84,11 +84,11 @@ public enum Bes2BuiLanguage {
 
       @NotNull
       public final Bes2BuiLanguage fromId(byte id) {
-         Bes2BuiLanguage[] var2 = Bes2BuiLanguage.values();
-         int var3 = 0;
+         Bes2BuiLanguage[] enumValues = Bes2BuiLanguage.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BuiLanguage value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BuiLanguage value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

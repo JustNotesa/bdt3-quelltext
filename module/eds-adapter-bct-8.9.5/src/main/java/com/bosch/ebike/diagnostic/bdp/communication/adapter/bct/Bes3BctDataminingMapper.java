@@ -55,12 +55,12 @@ public final class Bes3BctDataminingMapper {
       @NotNull
       public final BctDatamining getDatamining(@NotNull Bes3BctDatamining bes3BctDatamining) {
          Intrinsics.checkNotNullParameter(bes3BctDatamining, "bes3BctDatamining");
-         BctDatamining var10000 = (BctDatamining)Bes3BctDataminingMapper.access$getDataminingMap$cp().get(bes3BctDatamining);
-         if (var10000 == null) {
-            var10000 = BctDatamining.UNKNOWN;
+         BctDatamining datamining = (BctDatamining)Bes3BctDataminingMapper.access$getDataminingMap$cp().get(bes3BctDatamining);
+         if (datamining == null) {
+            datamining = BctDatamining.UNKNOWN;
          }
 
-         return var10000;
+         return datamining;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {

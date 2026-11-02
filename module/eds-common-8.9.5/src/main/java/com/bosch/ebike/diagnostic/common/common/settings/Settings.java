@@ -31,13 +31,13 @@ import org.jetbrains.annotations.Nullable;
    }
 )
 public interface Settings {
-   <T> T get(@NotNull SettingBase<T> var1);
+   <T> T get(@NotNull SettingBase<T> key);
 
-   <T> void put(@NotNull SettingBase<T> var1, @Nullable T var2);
+   <T> void put(@NotNull SettingBase<T> key, @Nullable T value);
 
-   <T> void subscribe(@NotNull SettingBase<T> var1, @NotNull Consumer<? super T> var2);
+   <T> void subscribe(@NotNull SettingBase<T> key, @NotNull Consumer<? super T> listener);
 
-   <T> void readAndSubscribe(@NotNull SettingBase<T> var1, @NotNull Consumer<? super T> var2);
+   <T> void readAndSubscribe(@NotNull SettingBase<T> key, @NotNull Consumer<? super T> listener);
 
-   <T> void unsubscribe(@NotNull SettingBase<T> var1, @NotNull Consumer<? super T> var2);
+   <T> void unsubscribe(@NotNull SettingBase<T> key, @NotNull Consumer<? super T> listener);
 }

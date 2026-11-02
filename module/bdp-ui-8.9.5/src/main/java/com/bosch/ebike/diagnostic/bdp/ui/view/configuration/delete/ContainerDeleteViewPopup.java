@@ -30,6 +30,6 @@ public class ContainerDeleteViewPopup extends BdViewPopup<ContainerDeleteView, C
    }
 
    public interface Provider {
-      ContainerDeleteViewPopup get(ConfigurationTreeItem var1, Consumer<Boolean> var2, Consumer<Window> var3);
+      ContainerDeleteViewPopup get(ConfigurationTreeItem item, Consumer<Boolean> listener, Consumer<Window> exportAction);
    }
 }

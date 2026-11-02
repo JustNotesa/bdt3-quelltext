@@ -49,12 +49,12 @@ public final class BasTestFactory extends DiagnosableTestFactory {
 
    @NotNull
    public final ComponentTest createComponentTest() {
-      TYPE_VARIANT var10000 = this.bus.read(AntiLockBrakeSystem.INSTANCE.getDataPoints().getTypeVariant());
-      if (var10000 == null) {
-         var10000 = TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
+      TYPE_VARIANT typeVariantValue = this.bus.read(AntiLockBrakeSystem.INSTANCE.getDataPoints().getTypeVariant());
+      if (typeVariantValue == null) {
+         typeVariantValue = TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
       }
 
-      TYPE_VARIANT typeVariant = var10000;
+      TYPE_VARIANT typeVariant = typeVariantValue;
       DeviceIdentifier deviceId = this.createDeviceIdentifier(AntiLockBrakeSystem.INSTANCE);
       List actuatorTests = new ArrayList();
       if (this.testAvailability.isSpeedSensorAvailable$bdp_domain(SpeedSourceConfigurationEnum.ABS_REAR)) {
@@ -63,9 +63,9 @@ public final class BasTestFactory extends DiagnosableTestFactory {
          );
       }
 
-      ActuatorTestId var10003 = ActuatorTestId.ABS_WSS_TEST;
-      ActuatorTestStepId[] var4 = new ActuatorTestStepId[]{ActuatorTestStepId.ABS_WSS_FRONT_WHEEL, ActuatorTestStepId.ABS_WSS_REAR_WHEEL};
-      actuatorTests.add(new ActuatorTest(var10003, CollectionsKt.listOf(var4), typeVariant, deviceId));
+      ActuatorTestId absWssTestId = ActuatorTestId.ABS_WSS_TEST;
+      ActuatorTestStepId[] absWssStepIds = new ActuatorTestStepId[]{ActuatorTestStepId.ABS_WSS_FRONT_WHEEL, ActuatorTestStepId.ABS_WSS_REAR_WHEEL};
+      actuatorTests.add(new ActuatorTest(absWssTestId, CollectionsKt.listOf(absWssStepIds), typeVariant, deviceId));
       return new ComponentTest(AntiLockBrakeSystem.INSTANCE, actuatorTests);
    }
 }

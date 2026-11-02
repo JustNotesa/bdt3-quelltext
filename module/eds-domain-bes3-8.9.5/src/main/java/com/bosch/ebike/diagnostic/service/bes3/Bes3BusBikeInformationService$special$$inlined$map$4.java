@@ -33,17 +33,17 @@ public final class Bes3BusBikeInformationService$special$$inlined$map$4 implemen
    final Flow $this_unsafeTransform$inlined;
    final Bes3BusBikeInformationService this$0;
 
-   public Bes3BusBikeInformationService$special$$inlined$map$4(Flow var1, Bes3BusBikeInformationService var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public Bes3BusBikeInformationService$special$$inlined$map$4(Flow source, Bes3BusBikeInformationService service) {
+      this.$this_unsafeTransform$inlined = source;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object result = this.$this_unsafeTransform$inlined
          .collect(new Bes3BusBikeInformationService$special$$inlined$map$4$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

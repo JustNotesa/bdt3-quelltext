@@ -119,25 +119,25 @@ public final class BduApplications {
    }
 
    public static BduApplications copy$default(
-      BduApplications var0, BduApplication var1, BduApplication var2, BduApplication var3, Set var4, int var5, Object var6
+      BduApplications this$0, BduApplication product, BduApplication gearshift, BduApplication speedRegion, Set assistModes, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.product;
+      if ((mask & 1) != 0) {
+         product = this$0.product;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.gearshift;
+      if ((mask & 2) != 0) {
+         gearshift = this$0.gearshift;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.speedRegion;
+      if ((mask & 4) != 0) {
+         speedRegion = this$0.speedRegion;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.assistModes;
+      if ((mask & 8) != 0) {
+         assistModes = this$0.assistModes;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(product, gearshift, speedRegion, assistModes);
    }
 
    @NotNull
@@ -166,14 +166,14 @@ public final class BduApplications {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BduApplications var2)) {
+      } else if (!(other instanceof BduApplications otherBduApplications)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.product, var2.product)) {
+      } else if (!Intrinsics.areEqual(this.product, otherBduApplications.product)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.gearshift, var2.gearshift)) {
+      } else if (!Intrinsics.areEqual(this.gearshift, otherBduApplications.gearshift)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.speedRegion, var2.speedRegion) ? false : Intrinsics.areEqual(this.assistModes, var2.assistModes);
+         return !Intrinsics.areEqual(this.speedRegion, otherBduApplications.speedRegion) ? false : Intrinsics.areEqual(this.assistModes, otherBduApplications.assistModes);
       }
    }
 }

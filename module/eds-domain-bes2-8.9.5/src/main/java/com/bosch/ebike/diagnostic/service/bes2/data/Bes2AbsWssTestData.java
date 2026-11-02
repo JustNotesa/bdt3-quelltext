@@ -75,16 +75,16 @@ public final class Bes2AbsWssTestData {
       return new Bes2AbsWssTestData(wssTestFront, wssTestBack);
    }
 
-   public static Bes2AbsWssTestData copy$default(Bes2AbsWssTestData var0, AbsWssTestStatus var1, AbsWssTestStatus var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.wssTestFront;
+   public static Bes2AbsWssTestData copy$default(Bes2AbsWssTestData this$0, AbsWssTestStatus wssTestFront, AbsWssTestStatus wssTestBack, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         wssTestFront = this$0.wssTestFront;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.wssTestBack;
+      if ((mask & 2) != 0) {
+         wssTestBack = this$0.wssTestBack;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(wssTestFront, wssTestBack);
    }
 
    @NotNull
@@ -103,10 +103,10 @@ public final class Bes2AbsWssTestData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2AbsWssTestData var2)) {
+      } else if (!(other instanceof Bes2AbsWssTestData otherBes2AbsWssTestData)) {
          return false;
       } else {
-         return this.wssTestFront != var2.wssTestFront ? false : this.wssTestBack == var2.wssTestBack;
+         return this.wssTestFront != otherBes2AbsWssTestData.wssTestFront ? false : this.wssTestBack == otherBes2AbsWssTestData.wssTestBack;
       }
    }
 }

@@ -40,33 +40,33 @@ public final class Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2
    Object L$1;
    final Bes2BatteryInformationService this$0;
 
-   public Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2(Continuation $completion, Bes2BatteryInformationService var2) {
+   public Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2(Continuation $completion, Bes2BatteryInformationService service) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             Semver itx = (Semver)it;
-            Flow var10001 = itx == null
+            Flow stateOfChargeFlow = itx == null
                ? FlowKt.flowOf((Object)null)
                : (
                   itx.compareTo(Bes2BatteryInformationService.access$getStateOfChargeExternalSwVersionThreshold$cp()) >= 0
                      ? this.this$0.getAdapter().getExternalStateOfCharge()
                      : this.this$0.getAdapter().getStateOfCharge()
                );
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10001, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, stateOfChargeFlow, continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -81,9 +81,9 @@ public final class Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Byte> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2 var4 = new Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2(p3, this.this$0);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2 continuation = new Bes2BatteryInformationService$doInit$$inlined$flatMapLatest$2(p3, this.this$0);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

@@ -91,21 +91,21 @@ public final class Bes3BctConnectionState {
    }
 
    public static Bes3BctConnectionState copy$default(
-      Bes3BctConnectionState var0, boolean var1, String var2, SimpleProtocolTransport var3, int var4, Object var5
+      Bes3BctConnectionState this$0, boolean connected, String devicePath, SimpleProtocolTransport simpleProtocolTransport, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.connected;
+      if ((mask & 1) != 0) {
+         connected = this$0.connected;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.devicePath;
+      if ((mask & 2) != 0) {
+         devicePath = this$0.devicePath;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.simpleProtocolTransport;
+      if ((mask & 4) != 0) {
+         simpleProtocolTransport = this$0.simpleProtocolTransport;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(connected, devicePath, simpleProtocolTransport);
    }
 
    @NotNull
@@ -131,14 +131,14 @@ public final class Bes3BctConnectionState {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BctConnectionState var2)) {
+      } else if (!(other instanceof Bes3BctConnectionState otherBes3BctConnectionState)) {
          return false;
-      } else if (this.connected != var2.connected) {
+      } else if (this.connected != otherBes3BctConnectionState.connected) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.devicePath, var2.devicePath)
+         return !Intrinsics.areEqual(this.devicePath, otherBes3BctConnectionState.devicePath)
             ? false
-            : Intrinsics.areEqual(this.simpleProtocolTransport, var2.simpleProtocolTransport);
+            : Intrinsics.areEqual(this.simpleProtocolTransport, otherBes3BctConnectionState.simpleProtocolTransport);
       }
    }
 }

@@ -187,37 +187,37 @@ public final class LicenseTestDataDto {
    }
 
    public static LicenseTestDataDto copy$default(
-      LicenseTestDataDto var0, UUID var1, String var2, String var3, String var4, OffsetDateTime var5, OffsetDateTime var6, UUID var7, int var8, Object var9
+      LicenseTestDataDto self, UUID licenseId, String systemIdentifier, String deviceName, String contactEmail, OffsetDateTime firstAssigned, OffsetDateTime lastUsed, UUID accountId, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.licenseId;
+      if ((mask & 1) != 0) {
+         licenseId = self.licenseId;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.systemIdentifier;
+      if ((mask & 2) != 0) {
+         systemIdentifier = self.systemIdentifier;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.deviceName;
+      if ((mask & 4) != 0) {
+         deviceName = self.deviceName;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.contactEmail;
+      if ((mask & 8) != 0) {
+         contactEmail = self.contactEmail;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.firstAssigned;
+      if ((mask & 16) != 0) {
+         firstAssigned = self.firstAssigned;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.lastUsed;
+      if ((mask & 32) != 0) {
+         lastUsed = self.lastUsed;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.accountId;
+      if ((mask & 64) != 0) {
+         accountId = self.accountId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(licenseId, systemIdentifier, deviceName, contactEmail, firstAssigned, lastUsed, accountId);
    }
 
    @NotNull
@@ -255,20 +255,20 @@ public final class LicenseTestDataDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LicenseTestDataDto var2)) {
+      } else if (!(other instanceof LicenseTestDataDto otherLicenseTestDataDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.licenseId, var2.licenseId)) {
+      } else if (!Intrinsics.areEqual(this.licenseId, otherLicenseTestDataDto.licenseId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemIdentifier, var2.systemIdentifier)) {
+      } else if (!Intrinsics.areEqual(this.systemIdentifier, otherLicenseTestDataDto.systemIdentifier)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.deviceName, var2.deviceName)) {
+      } else if (!Intrinsics.areEqual(this.deviceName, otherLicenseTestDataDto.deviceName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactEmail, var2.contactEmail)) {
+      } else if (!Intrinsics.areEqual(this.contactEmail, otherLicenseTestDataDto.contactEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstAssigned, var2.firstAssigned)) {
+      } else if (!Intrinsics.areEqual(this.firstAssigned, otherLicenseTestDataDto.firstAssigned)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lastUsed, var2.lastUsed) ? false : Intrinsics.areEqual(this.accountId, var2.accountId);
+         return !Intrinsics.areEqual(this.lastUsed, otherLicenseTestDataDto.lastUsed) ? false : Intrinsics.areEqual(this.accountId, otherLicenseTestDataDto.accountId);
       }
    }
 }

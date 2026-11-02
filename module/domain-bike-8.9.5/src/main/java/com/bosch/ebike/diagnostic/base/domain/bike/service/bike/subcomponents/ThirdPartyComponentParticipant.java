@@ -77,7 +77,7 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
    public abstract CompletableFuture<Either<ErrorResult, Unit>> removeDevice();
 
    @NotNull
-   public abstract TYPE_VARIANT getTypeVariant(@Nullable T var1);
+   public abstract TYPE_VARIANT getTypeVariant(@Nullable T deviceInfo);
 
    @Override
    protected void doInit() {
@@ -87,13 +87,13 @@ public abstract class ThirdPartyComponentParticipant<A extends ThirdPartyCompone
 
    private final void readOrClear(T deviceInfo) {
       if ((deviceInfo != null ? deviceInfo.getAvailableAtSomePoint() : false) && !deviceInfo.isConnected()) {
-         DataPoint var4 = this.getBase().getDataPoints().getRuntimeStates();
-         ComponentRuntimeState[] var3 = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
-         this.update(var4, SetsKt.mutableSetOf(var3));
+         DataPoint runtimeStatesDp = this.getBase().getDataPoints().getRuntimeStates();
+         ComponentRuntimeState[] missingStates = new ComponentRuntimeState[]{ComponentRuntimeState.MISSING};
+         this.update(runtimeStatesDp, SetsKt.mutableSetOf(missingStates));
       } else {
-         DataPoint var10001 = this.getBase().getDataPoints().getRuntimeStates();
-         ComponentRuntimeState[] var2 = new ComponentRuntimeState[]{ComponentRuntimeState.NONE};
-         this.update(var10001, SetsKt.mutableSetOf(var2));
+         DataPoint runtimeStatesDp = this.getBase().getDataPoints().getRuntimeStates();
+         ComponentRuntimeState[] noneStates = new ComponentRuntimeState[]{ComponentRuntimeState.NONE};
+         this.update(runtimeStatesDp, SetsKt.mutableSetOf(noneStates));
       }
 
       this.update(this.getBase().getDataPoints().getIsConnected(), deviceInfo != null ? deviceInfo.isConnected() : false);

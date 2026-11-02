@@ -82,14 +82,20 @@ public final class UpdateSetIbdRequest {
    }
 
    public UpdateSetIbdRequest(
-      List var1, Client var2, String var3, BikeCategory var4, UpdateSetIbdRequestApplications var5, int var6, DefaultConstructorMarker var7
+      List components,
+      Client client,
+      String brandId,
+      BikeCategory bikeCategory,
+      UpdateSetIbdRequestApplications applications,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         (Client)((var6 & 2) != 0 ? null : var2),
-         (String)((var6 & 4) != 0 ? null : var3),
-         (BikeCategory)((var6 & 8) != 0 ? null : var4),
-         (UpdateSetIbdRequestApplications)((var6 & 16) != 0 ? null : var5)
+         components,
+         (Client)((mask & 2) != 0 ? null : client),
+         (String)((mask & 4) != 0 ? null : brandId),
+         (BikeCategory)((mask & 8) != 0 ? null : bikeCategory),
+         (UpdateSetIbdRequestApplications)((mask & 16) != 0 ? null : applications)
       );
    }
 
@@ -156,29 +162,36 @@ public final class UpdateSetIbdRequest {
    }
 
    public static UpdateSetIbdRequest copy$default(
-      UpdateSetIbdRequest var0, List var1, Client var2, String var3, BikeCategory var4, UpdateSetIbdRequestApplications var5, int var6, Object var7
+      UpdateSetIbdRequest self,
+      List components,
+      Client client,
+      String brandId,
+      BikeCategory bikeCategory,
+      UpdateSetIbdRequestApplications applications,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.components;
+      if ((mask & 1) != 0) {
+         components = self.components;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.client;
+      if ((mask & 2) != 0) {
+         client = self.client;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.brandId;
+      if ((mask & 4) != 0) {
+         brandId = self.brandId;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.bikeCategory;
+      if ((mask & 8) != 0) {
+         bikeCategory = self.bikeCategory;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.applications;
+      if ((mask & 16) != 0) {
+         applications = self.applications;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(components, client, brandId, bikeCategory, applications);
    }
 
    @NotNull
@@ -210,16 +223,18 @@ public final class UpdateSetIbdRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetIbdRequest var2)) {
+      } else if (!(other instanceof UpdateSetIbdRequest otherUpdateSetIbdRequest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.components, var2.components)) {
+      } else if (!Intrinsics.areEqual(this.components, otherUpdateSetIbdRequest.components)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.client, var2.client)) {
+      } else if (!Intrinsics.areEqual(this.client, otherUpdateSetIbdRequest.client)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brandId, var2.brandId)) {
+      } else if (!Intrinsics.areEqual(this.brandId, otherUpdateSetIbdRequest.brandId)) {
          return false;
       } else {
-         return this.bikeCategory != var2.bikeCategory ? false : Intrinsics.areEqual(this.applications, var2.applications);
+         return this.bikeCategory != otherUpdateSetIbdRequest.bikeCategory
+            ? false
+            : Intrinsics.areEqual(this.applications, otherUpdateSetIbdRequest.applications);
       }
    }
 }

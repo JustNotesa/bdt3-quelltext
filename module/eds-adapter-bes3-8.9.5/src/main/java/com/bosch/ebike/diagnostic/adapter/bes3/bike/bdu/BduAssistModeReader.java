@@ -131,148 +131,148 @@ public final class BduAssistModeReader {
    private final Object getDetails(
       List<ApplicationIdentifier> $this$getDetails,
       boolean inForeground,
-      Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> var3
+      Continuation<? super Either<ErrorResult, List<Triple<ApplicationIdentifier, AssistModeInformation, Integer>>>> $completion
    ) {
       BduAssistModeReader.getDetails$1 $continuation;
       label54: {
-         if (var3 instanceof BduAssistModeReader.getDetails$1) {
-            $continuation = (BduAssistModeReader.getDetails$1)var3;
+         if ($completion instanceof BduAssistModeReader.getDetails$1) {
+            $continuation = (BduAssistModeReader.getDetails$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label54;
             }
          }
 
-         $continuation = new BduAssistModeReader.getDetails$1(this, var3);
+         $continuation = new BduAssistModeReader.getDetails$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var21 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Collection destination$iv$iv;
-      Iterator var9;
+      Iterator iterator;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Iterable $this$map$iv = $this$getDetails;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            var9 = $this$mapTo$iv$iv.iterator();
+            iterator = $this$mapTo$iv$iv.iterator();
             break;
          }
          case 1: {
             inForeground = $continuation.Z$0;
-            Collection var37 = (Collection)$continuation.L$5;
-            Either var29 = (Either)$continuation.L$4;
+            Collection destinationCollection = (Collection)$continuation.L$5;
+            Either identifierResult = (Either)$continuation.L$4;
             Deferred strength = (Deferred)$continuation.L$3;
-            var9 = (Iterator)$continuation.L$2;
+            iterator = (Iterator)$continuation.L$2;
             destination$iv$iv = (Collection)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Either var33 = (Either)$result;
-            var29 = var29;
+            Either infoResult = (Either)$result;
+            identifierResult = identifierResult;
             $continuation.L$0 = this;
             $continuation.L$1 = destination$iv$iv;
-            $continuation.L$2 = var9;
-            $continuation.L$3 = var29;
-            $continuation.L$4 = var33;
-            $continuation.L$5 = var37;
+            $continuation.L$2 = iterator;
+            $continuation.L$3 = identifierResult;
+            $continuation.L$4 = infoResult;
+            $continuation.L$5 = destinationCollection;
             $continuation.Z$0 = inForeground;
             $continuation.label = 2;
-            Object var10000 = strength.await($continuation);
-            if (var10000 == var21) {
-               return var21;
+            Object strengthAwaitResult = strength.await($continuation);
+            if (strengthAwaitResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            Object var35 = var10000;
-            var37.add(var29.and(var33, (Either)var35));
+            Object strengthResult = strengthAwaitResult;
+            destinationCollection.add(identifierResult.and(infoResult, (Either)strengthResult));
             break;
          }
          case 2: {
             inForeground = $continuation.Z$0;
-            Collection var18 = (Collection)$continuation.L$5;
-            Either var16 = (Either)$continuation.L$4;
-            Either var15 = (Either)$continuation.L$3;
-            var9 = (Iterator)$continuation.L$2;
+            Collection resumedDestination = (Collection)$continuation.L$5;
+            Either resumedInfoResult = (Either)$continuation.L$4;
+            Either resumedIdentifierResult = (Either)$continuation.L$3;
+            iterator = (Iterator)$continuation.L$2;
             destination$iv$iv = (Collection)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Object var17 = $result;
-            var18.add(var15.and(var16, (Either)var17));
+            Object resumedStrengthResult = $result;
+            resumedDestination.add(resumedIdentifierResult.and(resumedInfoResult, (Either)resumedStrengthResult));
             break;
          }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var9.hasNext()) {
-         Object item$iv$iv = var9.next();
+      while (iterator.hasNext()) {
+         Object item$iv$iv = iterator.next();
          ApplicationIdentifier applicationIdentifier = (ApplicationIdentifier)item$iv$iv;
-         Collection var38 = destination$iv$iv;
+         Collection itemDestination = destination$iv$iv;
          Deferred info = KotlinBruecke.BuildersKt_async$default(
             this.scope, this.io, null, new BduAssistModeReader.getDetails$2$info$1(this, applicationIdentifier, inForeground, null), 2, null
          );
          Deferred strength = KotlinBruecke.BuildersKt_async$default(
             this.scope, this.io, null, new BduAssistModeReader.getDetails$2$strength$1(this, applicationIdentifier, inForeground, null), 2, null
          );
-         Either var31 = Either.right(applicationIdentifier);
+         Either identifierResultForItem = Either.right(applicationIdentifier);
          $continuation.L$0 = this;
          $continuation.L$1 = destination$iv$iv;
-         $continuation.L$2 = var9;
+         $continuation.L$2 = iterator;
          $continuation.L$3 = strength;
-         $continuation.L$4 = var31;
-         $continuation.L$5 = var38;
+         $continuation.L$4 = identifierResultForItem;
+         $continuation.L$5 = itemDestination;
          $continuation.Z$0 = inForeground;
          $continuation.label = 1;
-         Object var39 = info.await($continuation);
-         if (var39 == var21) {
-            return var21;
+         Object awaitResult = info.await($continuation);
+         if (awaitResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         Either var34 = (Either)var39;
-         var31 = var31;
+         Either infoResultForItem = (Either)awaitResult;
+         identifierResultForItem = identifierResultForItem;
          $continuation.L$0 = this;
          $continuation.L$1 = destination$iv$iv;
-         $continuation.L$2 = var9;
-         $continuation.L$3 = var31;
-         $continuation.L$4 = var34;
-         $continuation.L$5 = var38;
+         $continuation.L$2 = iterator;
+         $continuation.L$3 = identifierResultForItem;
+         $continuation.L$4 = infoResultForItem;
+         $continuation.L$5 = itemDestination;
          $continuation.Z$0 = inForeground;
          $continuation.label = 2;
-         var39 = strength.await($continuation);
-         if (var39 == var21) {
-            return var21;
+         awaitResult = strength.await($continuation);
+         if (awaitResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         Object var36 = var39;
-         var38.add(var31.and(var34, (Either)var36));
+         Object strengthResultForItem = awaitResult;
+         itemDestination.add(identifierResultForItem.and(infoResultForItem, (Either)strengthResultForItem));
       }
 
       return KEitherUtilsKt.flattenAsList((Iterable & List)destination$iv$iv);
    }
 
    @Nullable
-   public final Object getAssistModes$eds_adapter_bes3(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, List<BduAssistMode>>> var2) {
+   public final Object getAssistModes$eds_adapter_bes3(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, List<BduAssistMode>>> $completion) {
       BduAssistModeReader.getAssistModes$1 $continuation;
       label54: {
-         if (var2 instanceof BduAssistModeReader.getAssistModes$1) {
-            $continuation = (BduAssistModeReader.getAssistModes$1)var2;
+         if ($completion instanceof BduAssistModeReader.getAssistModes$1) {
+            $continuation = (BduAssistModeReader.getAssistModes$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label54;
             }
          }
 
-         $continuation = new BduAssistModeReader.getAssistModes$1(this, var2);
+         $continuation = new BduAssistModeReader.getAssistModes$1(this, $completion);
       }
 
-      Either var7;
-      Object var10000;
+      Either combinedResult;
+      Object awaitResult;
       label47: {
          Deferred activeAmsDeferred;
-         Object var10;
+         Object coroutineSuspended;
          label46: {
             Object $result = $continuation.result;
-            var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             Deferred assistModesUpper;
             switch ($continuation.label) {
                case 0:
@@ -289,88 +289,88 @@ public final class BduAssistModeReader {
                   $continuation.L$0 = assistModesUpper;
                   $continuation.L$1 = activeAmsDeferred;
                   $continuation.label = 1;
-                  var10000 = assistModesLower.await($continuation);
-                  if (var10000 == var10) {
-                     return var10;
+                  awaitResult = assistModesLower.await($continuation);
+                  if (awaitResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
                   activeAmsDeferred = (Deferred)$continuation.L$1;
                   assistModesUpper = (Deferred)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  awaitResult = $result;
                   break;
                case 2:
-                  var7 = (Either)$continuation.L$1;
+                  combinedResult = (Either)$continuation.L$1;
                   activeAmsDeferred = (Deferred)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  awaitResult = $result;
                   break label46;
                case 3:
-                  var7 = (Either)$continuation.L$0;
+                  combinedResult = (Either)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  awaitResult = $result;
                   break label47;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            var7 = (Either)var10000;
+            combinedResult = (Either)awaitResult;
             $continuation.L$0 = activeAmsDeferred;
-            $continuation.L$1 = var7;
+            $continuation.L$1 = combinedResult;
             $continuation.label = 2;
-            var10000 = assistModesUpper.await($continuation);
-            if (var10000 == var10) {
-               return var10;
+            awaitResult = assistModesUpper.await($continuation);
+            if (awaitResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         var7 = var7.and((Either)var10000).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$1((kotlin.Pair)lp$0));
-         $continuation.L$0 = var7;
+         combinedResult = combinedResult.and((Either)awaitResult).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$1((kotlin.Pair)lp$0));
+         $continuation.L$0 = combinedResult;
          $continuation.L$1 = null;
          $continuation.label = 3;
-         var10000 = activeAmsDeferred.await($continuation);
-         if (var10000 == var10) {
-            return var10;
+         awaitResult = activeAmsDeferred.await($continuation);
+         if (awaitResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Either result = var7.and((Either)var10000).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$3((kotlin.Pair)lp$0));
+      Either result = combinedResult.and((Either)awaitResult).mapRight(lp$0 -> BduAssistModeReader.getAssistModes$lambda$3((kotlin.Pair)lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
       return result;
    }
 
-   private static final List getAssistModes$lambda$1(Pair var0) {
-      List amLower = (List)var0.component1();
-      List amUpper = (List)var0.component2();
+   private static final List getAssistModes$lambda$1(Pair pair) {
+      List amLower = (List)pair.component1();
+      List amUpper = (List)pair.component2();
       Intrinsics.checkNotNullExpressionValue(amLower, "amLower");
-      Collection var10000 = amLower;
+      Collection amLowerCollection = amLower;
       Intrinsics.checkNotNullExpressionValue(amUpper, "amUpper");
-      return CollectionsKt.plus(var10000, amUpper);
+      return CollectionsKt.plus(amLowerCollection, amUpper);
    }
 
-   private static final List getAssistModes$lambda$3(Pair var0) {
-      List allAms = (List)var0.component1();
-      List activeAms = (List)var0.component2();
+   private static final List getAssistModes$lambda$3(Pair pair) {
+      List allAms = (List)pair.component1();
+      List activeAms = (List)pair.component2();
       Intrinsics.checkNotNullExpressionValue(allAms, "allAms");
       Iterable $this$map$iv = allAms;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Triple var10 = (Triple)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         ApplicationIdentifier identifier = (ApplicationIdentifier)var10.component1();
-         AssistModeInformation info = (AssistModeInformation)var10.component2();
-         int strength = ((Number)var10.component3()).intValue();
-         String var10002 = info.getNameShort();
-         Intrinsics.checkNotNullExpressionValue(var10002, "info.nameShort");
-         String var10003 = info.getNameLong();
-         Intrinsics.checkNotNullExpressionValue(var10003, "info.nameLong");
-         String var10004 = identifier.getConfigId().getValue();
-         Intrinsics.checkNotNullExpressionValue(var10004, "identifier.configId.value");
-         var15.add(
-            new BduAssistMode(var10002, var10003, var10004, identifier.getConfigVersion(), activeAms.contains(identifier.getConfigId().getValue()), strength)
+         Triple triple = (Triple)item$iv$iv;
+         Collection assistModes = destination$iv$iv;
+         ApplicationIdentifier identifier = (ApplicationIdentifier)triple.component1();
+         AssistModeInformation info = (AssistModeInformation)triple.component2();
+         int strength = ((Number)triple.component3()).intValue();
+         String nameShort = info.getNameShort();
+         Intrinsics.checkNotNullExpressionValue(nameShort, "info.nameShort");
+         String nameLong = info.getNameLong();
+         Intrinsics.checkNotNullExpressionValue(nameLong, "info.nameLong");
+         String configIdValue = identifier.getConfigId().getValue();
+         Intrinsics.checkNotNullExpressionValue(configIdValue, "identifier.configId.value");
+         assistModes.add(
+            new BduAssistMode(nameShort, nameLong, configIdValue, identifier.getConfigVersion(), activeAms.contains(identifier.getConfigId().getValue()), strength)
          );
       }
 
@@ -472,29 +472,29 @@ public final class BduAssistModeReader {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object updateResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = BduAssistModeReader.access$getActiveAssistModes$p(this.this$0);
-               boolean var10001 = this.$inForeground;
-               Continuation var10002 = this;
+               updateResult = BduAssistModeReader.access$getActiveAssistModes$p(this.this$0);
+               boolean inForeground = this.$inForeground;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = ((BikeStateImpl)var10000).forceUpdate(var10001, var10002);
-               if (var10000 == var2) {
-                  return var2;
+               updateResult = ((BikeStateImpl)updateResult).forceUpdate(inForeground, continuation);
+               if (updateResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (BikeStateImpl)$result;
+               updateResult = (BikeStateImpl)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return updateResult;
       }
 
       @NotNull
@@ -556,23 +556,23 @@ public final class BduAssistModeReader {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var11;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object updateResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               BikeStateImpl var12 = BduAssistModeReader.access$getAvailableAssistModesLower$p(this.this$0);
-               boolean var10001 = this.$inForeground;
-               Continuation var10002 = this;
+               BikeStateImpl assistModesLowerState = BduAssistModeReader.access$getAvailableAssistModesLower$p(this.this$0);
+               boolean forceUpdateInForeground = this.$inForeground;
+               Continuation continuation = this;
                this.label = 1;
-               var11 = var12.forceUpdate(var10001, var10002);
-               if (var11 == var8) {
-                  return var8;
+               updateResult = assistModesLowerState.forceUpdate(forceUpdateInForeground, continuation);
+               if (updateResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var11 = $result;
+               updateResult = $result;
                break;
             case 2:
                ResultKt.throwOnFailure($result);
@@ -581,18 +581,18 @@ public final class BduAssistModeReader {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either $this$andThenKt$iv = (Either)var11;
-         BduAssistModeReader var3 = this.this$0;
-         boolean var4 = this.$inForeground;
+         Either $this$andThenKt$iv = (Either)updateResult;
+         BduAssistModeReader reader = this.this$0;
+         boolean inForeground = this.$inForeground;
          if ($this$andThenKt$iv.isLeft()) {
-            Either var13 = $this$andThenKt$iv.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
-            return var13;
+            Either leftResult = $this$andThenKt$iv.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftResult, "{\n    this.coerceLeft()\n  }");
+            return leftResult;
          } else {
             List it = (List)$this$andThenKt$iv.getRight();
             this.label = 2;
-            var11 = BduAssistModeReader.access$getDetails(var3, it, var4, this);
-            return var11 == var8 ? var8 : (Either)var11;
+            updateResult = BduAssistModeReader.access$getDetails(reader, it, inForeground, this);
+            return updateResult == coroutineSuspended ? coroutineSuspended : (Either)updateResult;
          }
       }
 
@@ -658,23 +658,23 @@ public final class BduAssistModeReader {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var11;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object updateResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               BikeStateImpl var12 = BduAssistModeReader.access$getAvailableAssistModesUpper$p(this.this$0);
-               boolean var10001 = this.$inForeground;
-               Continuation var10002 = this;
+               BikeStateImpl assistModesUpperState = BduAssistModeReader.access$getAvailableAssistModesUpper$p(this.this$0);
+               boolean forceUpdateInForeground = this.$inForeground;
+               Continuation continuation = this;
                this.label = 1;
-               var11 = var12.forceUpdate(var10001, var10002);
-               if (var11 == var8) {
-                  return var8;
+               updateResult = assistModesUpperState.forceUpdate(forceUpdateInForeground, continuation);
+               if (updateResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var11 = $result;
+               updateResult = $result;
                break;
             case 2:
                ResultKt.throwOnFailure($result);
@@ -683,18 +683,18 @@ public final class BduAssistModeReader {
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either $this$andThenKt$iv = (Either)var11;
-         BduAssistModeReader var3 = this.this$0;
-         boolean var4 = this.$inForeground;
+         Either $this$andThenKt$iv = (Either)updateResult;
+         BduAssistModeReader reader = this.this$0;
+         boolean inForeground = this.$inForeground;
          if ($this$andThenKt$iv.isLeft()) {
-            Either var13 = $this$andThenKt$iv.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
-            return var13;
+            Either leftResult = $this$andThenKt$iv.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftResult, "{\n    this.coerceLeft()\n  }");
+            return leftResult;
          } else {
             List it = (List)$this$andThenKt$iv.getRight();
             this.label = 2;
-            var11 = BduAssistModeReader.access$getDetails(var3, it, var4, this);
-            return var11 == var8 ? var8 : (Either)var11;
+            updateResult = BduAssistModeReader.access$getDetails(reader, it, inForeground, this);
+            return updateResult == coroutineSuspended ? coroutineSuspended : (Either)updateResult;
          }
       }
 
@@ -794,31 +794,31 @@ public final class BduAssistModeReader {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object assistModeInfoResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0;
-               ConfigId var10001 = this.$applicationIdentifier.getConfigId();
-               Intrinsics.checkNotNullExpressionValue(var10001, "applicationIdentifier.configId");
-               boolean var10002 = this.$inForeground;
-               Continuation var10003 = this;
+               assistModeInfoResult = this.this$0;
+               ConfigId configId = this.$applicationIdentifier.getConfigId();
+               Intrinsics.checkNotNullExpressionValue(configId, "applicationIdentifier.configId");
+               boolean inForeground = this.$inForeground;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = BduAssistModeReader.access$getAssistModeInformation((BduAssistModeReader)var10000, var10001, var10002, var10003);
-               if (var10000 == var2) {
-                  return var2;
+               assistModeInfoResult = BduAssistModeReader.access$getAssistModeInformation((BduAssistModeReader)assistModeInfoResult, configId, inForeground, continuation);
+               if (assistModeInfoResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (BduAssistModeReader)$result;
+               assistModeInfoResult = (BduAssistModeReader)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return assistModeInfoResult;
       }
 
       @NotNull
@@ -873,31 +873,31 @@ public final class BduAssistModeReader {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object assistModeStrengthResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0;
-               ConfigId var10001 = this.$applicationIdentifier.getConfigId();
-               Intrinsics.checkNotNullExpressionValue(var10001, "applicationIdentifier.configId");
-               boolean var10002 = this.$inForeground;
-               Continuation var10003 = this;
+               assistModeStrengthResult = this.this$0;
+               ConfigId configId = this.$applicationIdentifier.getConfigId();
+               Intrinsics.checkNotNullExpressionValue(configId, "applicationIdentifier.configId");
+               boolean inForeground = this.$inForeground;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = BduAssistModeReader.access$getAssistModeStrength((BduAssistModeReader)var10000, var10001, var10002, var10003);
-               if (var10000 == var2) {
-                  return var2;
+               assistModeStrengthResult = BduAssistModeReader.access$getAssistModeStrength((BduAssistModeReader)assistModeStrengthResult, configId, inForeground, continuation);
+               if (assistModeStrengthResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (BduAssistModeReader)$result;
+               assistModeStrengthResult = (BduAssistModeReader)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return assistModeStrengthResult;
       }
 
       @NotNull

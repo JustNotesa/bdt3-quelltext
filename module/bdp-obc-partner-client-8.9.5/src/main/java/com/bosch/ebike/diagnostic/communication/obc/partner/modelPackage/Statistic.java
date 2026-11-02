@@ -64,12 +64,12 @@ public final class Statistic {
       this.lastAccountModifiedOn = lastAccountModifiedOn;
    }
 
-   public Statistic(long var1, long var3, OffsetDateTime var5, OffsetDateTime var6, int var7, DefaultConstructorMarker var8) {
+   public Statistic(long contacts, long accounts, OffsetDateTime lastContactModifiedOn, OffsetDateTime lastAccountModifiedOn, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         var3,
-         (OffsetDateTime)((var7 & 4) != 0 ? null : var5),
-         (OffsetDateTime)((var7 & 8) != 0 ? null : var6)
+         contacts,
+         accounts,
+         (OffsetDateTime)((mask & 4) != 0 ? null : lastContactModifiedOn),
+         (OffsetDateTime)((mask & 8) != 0 ? null : lastAccountModifiedOn)
       );
    }
 
@@ -119,24 +119,24 @@ public final class Statistic {
       return new Statistic(contacts, accounts, lastContactModifiedOn, lastAccountModifiedOn);
    }
 
-   public static Statistic copy$default(Statistic var0, long var1, long var3, OffsetDateTime var5, OffsetDateTime var6, int var7, Object var8) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.contacts;
+   public static Statistic copy$default(Statistic self, long contacts, long accounts, OffsetDateTime lastContactModifiedOn, OffsetDateTime lastAccountModifiedOn, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         contacts = self.contacts;
       }
 
-      if ((var7 & 2) != 0) {
-         var3 = var0.accounts;
+      if ((mask & 2) != 0) {
+         accounts = self.accounts;
       }
 
-      if ((var7 & 4) != 0) {
-         var5 = var0.lastContactModifiedOn;
+      if ((mask & 4) != 0) {
+         lastContactModifiedOn = self.lastContactModifiedOn;
       }
 
-      if ((var7 & 8) != 0) {
-         var6 = var0.lastAccountModifiedOn;
+      if ((mask & 8) != 0) {
+         lastAccountModifiedOn = self.lastAccountModifiedOn;
       }
 
-      return var0.copy(var1, var3, var5, var6);
+      return self.copy(contacts, accounts, lastContactModifiedOn, lastAccountModifiedOn);
    }
 
    @NotNull
@@ -165,16 +165,16 @@ public final class Statistic {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Statistic var2)) {
+      } else if (!(other instanceof Statistic otherStatistic)) {
          return false;
-      } else if (this.contacts != var2.contacts) {
+      } else if (this.contacts != otherStatistic.contacts) {
          return false;
-      } else if (this.accounts != var2.accounts) {
+      } else if (this.accounts != otherStatistic.accounts) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lastContactModifiedOn, var2.lastContactModifiedOn)
+         return !Intrinsics.areEqual(this.lastContactModifiedOn, otherStatistic.lastContactModifiedOn)
             ? false
-            : Intrinsics.areEqual(this.lastAccountModifiedOn, var2.lastAccountModifiedOn);
+            : Intrinsics.areEqual(this.lastAccountModifiedOn, otherStatistic.lastAccountModifiedOn);
       }
    }
 }

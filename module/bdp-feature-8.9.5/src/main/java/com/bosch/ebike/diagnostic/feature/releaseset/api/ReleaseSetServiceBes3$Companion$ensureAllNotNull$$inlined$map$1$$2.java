@@ -39,49 +39,49 @@ public final class ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1 $continuation;
       label44: {
-         if (var2 instanceof ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1) {
-            $continuation = (ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1) {
+            $continuation = (ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label44;
             }
          }
 
-         $continuation = new ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ReleaseSetServiceBes3$Companion$ensureAllNotNull$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             Sequence items = (Sequence)valuex;
             Sequence $this$all$iv = items;
 
-            boolean var10000;
+            boolean allNotNull;
             label36: {
-               for (Iterator var10002 = $this$all$iv.iterator(); var10002.hasNext(); ) {
-                  Object element$iv = var10002.next();
+               for (Iterator iterator = $this$all$iv.iterator(); iterator.hasNext(); ) {
+                  Object element$iv = iterator.next();
                   Object elem = element$iv;
                   if (elem == null) {
-                     var10000 = false;
+                     allNotNull = false;
                      break label36;
                   }
                }
 
-               var10000 = true;
+               allNotNull = true;
             }
 
-            Sequence var10001 = var10000 ? SequencesKt.map(items, ensureAllNotNull$1$2.INSTANCE) : (Sequence)null;
+            Sequence mappedItems = allNotNull ? SequencesKt.map(items, ensureAllNotNull$1$2.INSTANCE) : (Sequence)null;
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (collector.emit(mappedItems, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

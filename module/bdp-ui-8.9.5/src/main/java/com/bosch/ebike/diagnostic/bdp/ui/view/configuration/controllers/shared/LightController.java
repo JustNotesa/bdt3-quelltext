@@ -154,6 +154,6 @@ public class LightController<M extends HasDirty, W extends Wrapper<M> & Light> e
    }
 
    public interface Factory<M extends HasDirty, W extends Wrapper<M> & Light> {
-      LightController<M, W> get(LightTileViewModel var1);
+      LightController<M, W> get(LightTileViewModel model);
    }
 }

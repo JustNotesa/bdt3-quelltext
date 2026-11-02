@@ -58,13 +58,13 @@ public final class JsonApiRequestDocumentIbdContactPutDto {
    }
 
    public static JsonApiRequestDocumentIbdContactPutDto copy$default(
-      JsonApiRequestDocumentIbdContactPutDto var0, JsonApiRequestResourceIbdContactPutDto var1, int var2, Object var3
+      JsonApiRequestDocumentIbdContactPutDto instance, JsonApiRequestResourceIbdContactPutDto data, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      return var0.copy(var1);
+      return instance.copy(data);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class JsonApiRequestDocumentIbdContactPutDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof JsonApiRequestDocumentIbdContactPutDto var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof JsonApiRequestDocumentIbdContactPutDto otherJsonApiRequestDocumentIbdContactPutDto) ? false : Intrinsics.areEqual(this.data, otherJsonApiRequestDocumentIbdContactPutDto.data);
       }
    }
 }

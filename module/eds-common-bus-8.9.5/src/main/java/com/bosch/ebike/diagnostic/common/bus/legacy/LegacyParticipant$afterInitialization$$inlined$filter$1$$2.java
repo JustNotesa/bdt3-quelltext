@@ -35,22 +35,22 @@ public final class LegacyParticipant$afterInitialization$$inlined$filter$1$$2<T>
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1 $continuation;
       label33: {
-         if (var2 instanceof LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1) {
-            $continuation = (LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1)var2;
+         if (completion instanceof LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1) {
+            $continuation = (LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1(this, var2);
+         $continuation = new LegacyParticipant$afterInitialization$$inlined$filter$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
@@ -59,8 +59,8 @@ public final class LegacyParticipant$afterInitialization$$inlined$filter$1$$2<T>
             boolean it = (Boolean)valuex;
             if (it) {
                $continuation.label = 1;
-               if ($this$filter_u24lambda_u2d0.emit(valuex, $continuation) == var5) {
-                  return var5;
+               if ($this$filter_u24lambda_u2d0.emit(valuex, $continuation) == suspended) {
+                  return suspended;
                }
             }
             break;

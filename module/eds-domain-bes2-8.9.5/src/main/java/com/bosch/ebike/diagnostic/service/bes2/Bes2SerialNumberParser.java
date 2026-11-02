@@ -184,12 +184,12 @@ public final class Bes2SerialNumberParser {
       try {
          if (StringUtils.length(serialNumber) >= 26) {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
-            String var10001 = serialNumber.substring(11, 17);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            String var10000 = this.cryptDateDUymmdd(var10001);
-            var10001 = serialNumber.substring(7, 11);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            return var10000 + " " + var10001 + this.getProductlineDuVictor(serialNumber);
+            String dateOrTester = serialNumber.substring(11, 17);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            String encryptedDate = this.cryptDateDUymmdd(dateOrTester);
+            dateOrTester = serialNumber.substring(7, 11);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            return encryptedDate + " " + dateOrTester + this.getProductlineDuVictor(serialNumber);
          }
       } catch (NumberFormatException e) {
          LOGGER.error("Error parsing serial number {}", serialNumber, e);
@@ -207,12 +207,12 @@ public final class Bes2SerialNumberParser {
       try {
          if (StringUtils.length(serialNumber) >= 24) {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
-            String var10001 = serialNumber.substring(12, 18);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            String var10000 = this.cryptDateDUymmdd(var10001);
-            var10001 = serialNumber.substring(8, 12);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            return var10000 + " " + var10001 + this.getProductlineDuClassic(serialNumber);
+            String dateOrTester = serialNumber.substring(12, 18);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            String encryptedDate = this.cryptDateDUymmdd(dateOrTester);
+            dateOrTester = serialNumber.substring(8, 12);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            return encryptedDate + " " + dateOrTester + this.getProductlineDuClassic(serialNumber);
          }
       } catch (NumberFormatException e) {
          LOGGER.error("Error parsing serial number {}", serialNumber, e);
@@ -223,12 +223,12 @@ public final class Bes2SerialNumberParser {
    }
 
    private final String getProductlineDuVictor(String serialNumber) {
-      String var10000 = serialNumber.substring(0, 3);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      if (StringUtils.equals(var10000, "300")) {
-         var10000 = serialNumber.substring(3, 7);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         int tester = Integer.parseInt(var10000, CharsKt.checkRadix(10));
+      String productlineOrTester = serialNumber.substring(0, 3);
+      Intrinsics.checkNotNullExpressionValue(productlineOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      if (StringUtils.equals(productlineOrTester, "300")) {
+         productlineOrTester = serialNumber.substring(3, 7);
+         Intrinsics.checkNotNullExpressionValue(productlineOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         int tester = Integer.parseInt(productlineOrTester, CharsKt.checkRadix(10));
          switch (tester) {
             case 1:
             case 2:
@@ -239,12 +239,12 @@ public final class Bes2SerialNumberParser {
             case 7:
             case 8:
             case 9:
-               String var3 = " %s";
-               Object[] var4 = new Object[]{tester};
-               var4 = var4;
-               var10000 = String.format(var3, Arrays.copyOf(var4, var4.length));
-               Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-               return var10000;
+               String formatString = " %s";
+               Object[] formatArgs = new Object[]{tester};
+               formatArgs = formatArgs;
+               productlineOrTester = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+               Intrinsics.checkNotNullExpressionValue(productlineOrTester, "format(format, *args)");
+               return productlineOrTester;
             case 5039:
                return " 1";
             case 5043:
@@ -258,40 +258,40 @@ public final class Bes2SerialNumberParser {
    }
 
    private final String getProductlineDuClassic(String serialNumber) {
-      String var10000 = serialNumber.substring(1, 4);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      String var2 = var10000;
-      switch (var2.hashCode()) {
+      String productlineOrTester = serialNumber.substring(1, 4);
+      Intrinsics.checkNotNullExpressionValue(productlineOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      String productlineCode = productlineOrTester;
+      switch (productlineCode.hashCode()) {
          case 47757:
-            if (!var2.equals("030")) {
+            if (!productlineCode.equals("030")) {
                return "";
             }
             break;
          case 49624:
-            if (var2.equals("217")) {
+            if (productlineCode.equals("217")) {
                return " 9";
             }
 
             return "";
          case 49741:
-            if (var2.equals("250")) {
+            if (productlineCode.equals("250")) {
                return " 9";
             }
 
             return "";
          case 50547:
-            if (!var2.equals("300")) {
+            if (!productlineCode.equals("300")) {
                return "";
             }
             break;
          case 50738:
-            if (var2.equals("365")) {
+            if (productlineCode.equals("365")) {
                return " 8";
             }
 
             return "";
          case 56441:
-            if (!var2.equals("944")) {
+            if (!productlineCode.equals("944")) {
                return "";
             }
             break;
@@ -299,9 +299,9 @@ public final class Bes2SerialNumberParser {
             return "";
       }
 
-      var10000 = serialNumber.substring(4, 8);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      int tester = Integer.parseInt(var10000, CharsKt.checkRadix(10));
+      productlineOrTester = serialNumber.substring(4, 8);
+      Intrinsics.checkNotNullExpressionValue(productlineOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      int tester = Integer.parseInt(productlineOrTester, CharsKt.checkRadix(10));
       switch (tester) {
          case 1:
          case 2:
@@ -312,12 +312,12 @@ public final class Bes2SerialNumberParser {
          case 7:
          case 8:
          case 9:
-            String var4 = " %s";
-            Object[] var5 = new Object[]{tester};
-            var5 = var5;
-            var10000 = String.format(var4, Arrays.copyOf(var5, var5.length));
-            Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-            return var10000;
+            String formatString = " %s";
+            Object[] formatArgs = new Object[]{tester};
+            formatArgs = formatArgs;
+            productlineOrTester = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+            Intrinsics.checkNotNullExpressionValue(productlineOrTester, "format(format, *args)");
+            return productlineOrTester;
          case 5039:
             return " 1";
          case 5043:
@@ -338,20 +338,20 @@ public final class Bes2SerialNumberParser {
          if (StringUtils.length(serialNumber) >= 24) {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
             StringBuilder serialNoBuilder = this.getSerialNumberHeaderVictor(serialNumber);
-            String var10000 = serialNumber.substring(0, 4);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            int productPlant = Integer.parseInt(var10000, CharsKt.checkRadix(10));
-            var10000 = serialNumber.substring(4, 8);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            int tester = Integer.parseInt(var10000, CharsKt.checkRadix(10));
+            String serialNumberText = serialNumber.substring(0, 4);
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            int productPlant = Integer.parseInt(serialNumberText, CharsKt.checkRadix(10));
+            serialNumberText = serialNumber.substring(4, 8);
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            int tester = Integer.parseInt(serialNumberText, CharsKt.checkRadix(10));
             String productLine = this.getProductlineBmsClassic(productPlant, tester);
             if (StringUtils.isNotBlank(productLine)) {
                serialNoBuilder.append(" ").append(productLine);
             }
 
-            var10000 = serialNoBuilder.toString();
-            Intrinsics.checkNotNullExpressionValue(var10000, "serialNoBuilder.toString()");
-            return var10000;
+            serialNumberText = serialNoBuilder.toString();
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "serialNoBuilder.toString()");
+            return serialNumberText;
          }
       } catch (NumberFormatException e) {
          LOGGER.error("Error parsing serial number {}", serialNumber, e);
@@ -370,25 +370,25 @@ public final class Bes2SerialNumberParser {
          if (StringUtils.length(serialNumber) >= 24) {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
             StringBuilder serialNoBuilder = this.getSerialNumberHeaderVictor(serialNumber);
-            String var10000 = serialNumber.substring(0, 4);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            int productPlant = Integer.parseInt(var10000, CharsKt.checkRadix(10));
-            var10000 = serialNumber.substring(4, 8);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            int tester = Integer.parseInt(var10000, CharsKt.checkRadix(10));
-            var10000 = serialNumber.substring(16, 18);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            String var10001 = serialNumber.substring(14, 16);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            int date = Integer.parseInt(var10000 + var10001);
+            String serialNumberText = serialNumber.substring(0, 4);
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            int productPlant = Integer.parseInt(serialNumberText, CharsKt.checkRadix(10));
+            serialNumberText = serialNumber.substring(4, 8);
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            int tester = Integer.parseInt(serialNumberText, CharsKt.checkRadix(10));
+            serialNumberText = serialNumber.substring(16, 18);
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            String yearPart = serialNumber.substring(14, 16);
+            Intrinsics.checkNotNullExpressionValue(yearPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            int date = Integer.parseInt(serialNumberText + yearPart);
             String productLine = this.getProductlineBmsVictor(productPlant, tester, date);
             if (StringUtils.isNotBlank(productLine)) {
                serialNoBuilder.append(" ").append(productLine);
             }
 
-            var10000 = serialNoBuilder.toString();
-            Intrinsics.checkNotNullExpressionValue(var10000, "serialNoBuilder.toString()");
-            return var10000;
+            serialNumberText = serialNoBuilder.toString();
+            Intrinsics.checkNotNullExpressionValue(serialNumberText, "serialNoBuilder.toString()");
+            return serialNumberText;
          }
       } catch (NumberFormatException e) {
          LOGGER.error("Error parsing serial number {}", serialNumber, e);
@@ -400,9 +400,9 @@ public final class Bes2SerialNumberParser {
 
    private final StringBuilder getSerialNumberHeaderVictor(String serialNumber) {
       StringBuilder serialNoBuilder = new StringBuilder();
-      String var10002 = serialNumber.substring(12, 18);
-      Intrinsics.checkNotNullExpressionValue(var10002, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      serialNoBuilder.append(this.cryptDateYmmdd(var10002)).append(" ").append(serialNumber, 8, 12);
+      String datePart = serialNumber.substring(12, 18);
+      Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      serialNoBuilder.append(this.cryptDateYmmdd(datePart)).append(" ").append(serialNumber, 8, 12);
       return serialNoBuilder;
    }
 
@@ -422,21 +422,21 @@ public final class Bes2SerialNumberParser {
    public final String getSerialnumberBui27x(@NotNull String hexSerialNumber) {
       Intrinsics.checkNotNullParameter(hexSerialNumber, "hexSerialNumber");
       String serialNumber = StringUtils.replace(hexSerialNumber, "0x", "");
-      String var3;
+      String serialNumberText;
       if (StringUtils.length(serialNumber) >= 11) {
          Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
-         var3 = serialNumber.substring(0, 5);
-         Intrinsics.checkNotNullExpressionValue(var3, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         String var10001 = serialNumber.substring(5, 9);
-         Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         String var10002 = serialNumber.substring(9, 11);
-         Intrinsics.checkNotNullExpressionValue(var10002, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         var3 = var3 + " " + var10001 + " " + var10002;
+         serialNumberText = serialNumber.substring(0, 5);
+         Intrinsics.checkNotNullExpressionValue(serialNumberText, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         String dailyCounterPart = serialNumber.substring(5, 9);
+         Intrinsics.checkNotNullExpressionValue(dailyCounterPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         String productlinePart = serialNumber.substring(9, 11);
+         Intrinsics.checkNotNullExpressionValue(productlinePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         serialNumberText = serialNumberText + " " + dailyCounterPart + " " + productlinePart;
       } else {
-         var3 = serialNumber;
+         serialNumberText = serialNumber;
       }
 
-      return var3;
+      return serialNumberText;
    }
 
    @Nullable
@@ -454,14 +454,14 @@ public final class Bes2SerialNumberParser {
       try {
          if (StringUtils.length(serialNumber) >= 26) {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
-            String var10001 = serialNumber.substring(12, 18);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            String var10000 = this.cryptDateYmmdd(var10001);
-            var10001 = serialNumber.substring(8, 12);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            String var10002 = serialNumber.substring(4, 8);
-            Intrinsics.checkNotNullExpressionValue(var10002, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-            return var10000 + " " + var10001 + " " + var10002;
+            String dateOrTester = serialNumber.substring(12, 18);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            String encryptedDate = this.cryptDateYmmdd(dateOrTester);
+            dateOrTester = serialNumber.substring(8, 12);
+            Intrinsics.checkNotNullExpressionValue(dateOrTester, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            String plantPart = serialNumber.substring(4, 8);
+            Intrinsics.checkNotNullExpressionValue(plantPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+            return encryptedDate + " " + dateOrTester + " " + plantPart;
          }
       } catch (NumberFormatException e) {
          LOGGER.error("Error parsing serial number {}", serialNumber, e);
@@ -477,9 +477,9 @@ public final class Bes2SerialNumberParser {
       serialNumber = StringUtils.replace(serialNumber, " ", "");
       if (StringUtils.length(serialNumber) >= 12) {
          serialNumber = StringUtils.lowerCase(serialNumber);
-         String var10000 = StringUtils.substring(serialNumber, 0, 12);
-         Intrinsics.checkNotNullExpressionValue(var10000, "substring(serialNumber, \u2026FT_SHIMANO_STOP_TO_WRITE)");
-         return var10000;
+         String shimanoSerialNumber = StringUtils.substring(serialNumber, 0, 12);
+         Intrinsics.checkNotNullExpressionValue(shimanoSerialNumber, "substring(serialNumber, \u2026FT_SHIMANO_STOP_TO_WRITE)");
+         return shimanoSerialNumber;
       } else {
          return hexSerialNumber;
       }
@@ -493,21 +493,21 @@ public final class Bes2SerialNumberParser {
       if (StringUtils.length(serialNumber) >= 8) {
          serialNumber = StringUtils.substring(serialNumber, 0, 8);
 
-         String var3;
+         String serialNumberText;
          try {
             Intrinsics.checkNotNullExpressionValue(serialNumber, "serialNumber");
-            var3 = serialNumber;
+            serialNumberText = serialNumber;
             byte e = 16;
-            int var9 = Integer.parseInt(var3, CharsKt.checkRadix(e));
+            int serialNumberValue = Integer.parseInt(serialNumberText, CharsKt.checkRadix(e));
             e = 10;
-            String var10000 = Integer.toString(var9, CharsKt.checkRadix(e));
-            Intrinsics.checkNotNullExpressionValue(var10000, "toString(this, checkRadix(radix))");
-            var3 = var10000;
+            String decimalSerialNumber = Integer.toString(serialNumberValue, CharsKt.checkRadix(e));
+            Intrinsics.checkNotNullExpressionValue(decimalSerialNumber, "toString(this, checkRadix(radix))");
+            serialNumberText = decimalSerialNumber;
          } catch (NumberFormatException e) {
-            var3 = hexSerialNumber;
+            serialNumberText = hexSerialNumber;
          }
 
-         return var3;
+         return serialNumberText;
       } else {
          return hexSerialNumber;
       }
@@ -558,12 +558,12 @@ public final class Bes2SerialNumberParser {
          case 50:
          case 60:
          case 70:
-            String var3 = "1%d";
-            Object[] var4 = new Object[]{tester / 10};
-            var4 = var4;
-            String var10000 = String.format(var3, Arrays.copyOf(var4, var4.length));
-            Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-            productline = var10000;
+            String formatString = "1%d";
+            Object[] formatArgs = new Object[]{tester / 10};
+            formatArgs = formatArgs;
+            String formattedProductline = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+            Intrinsics.checkNotNullExpressionValue(formattedProductline, "format(format, *args)");
+            productline = formattedProductline;
          default:
             return productline;
       }
@@ -577,36 +577,36 @@ public final class Bes2SerialNumberParser {
             break;
          case 20:
          case 30:
-            String var10;
+            String productlineValue;
             if (dateYymm >= 1507) {
-               String var6 = "0%d";
-               Object[] var8 = new Object[]{tester / 10};
-               var8 = var8;
-               var10 = String.format(var6, Arrays.copyOf(var8, var8.length));
-               Intrinsics.checkNotNullExpressionValue(var10, "format(format, *args)");
+               String formatString = "0%d";
+               Object[] formatArgs = new Object[]{tester / 10};
+               formatArgs = formatArgs;
+               productlineValue = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+               Intrinsics.checkNotNullExpressionValue(productlineValue, "format(format, *args)");
             } else {
-               var10 = "";
+               productlineValue = "";
             }
 
-            productline = var10;
+            productline = productlineValue;
             break;
          case 40:
          case 50:
          case 60:
          case 70:
          case 80:
-            String var10000;
+            String productlineOffsetValue;
             if (dateYymm >= 1507) {
-               String var4 = "0%d";
-               Object[] var5 = new Object[]{tester / 10 + 1};
-               var5 = var5;
-               var10000 = String.format(var4, Arrays.copyOf(var5, var5.length));
-               Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
+               String formatString = "0%d";
+               Object[] formatArgs = new Object[]{tester / 10 + 1};
+               formatArgs = formatArgs;
+               productlineOffsetValue = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+               Intrinsics.checkNotNullExpressionValue(productlineOffsetValue, "format(format, *args)");
             } else {
-               var10000 = "";
+               productlineOffsetValue = "";
             }
 
-            productline = var10000;
+            productline = productlineOffsetValue;
             break;
          case 5011:
             if (dateYymm < 1404) {
@@ -628,12 +628,12 @@ public final class Bes2SerialNumberParser {
 
    private final String cryptDateYmmdd(String dateDdmmyy) {
       if (StringUtils.length(dateDdmmyy) >= 6) {
-         String var10000 = dateDdmmyy.substring(4, 6);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         int year = Integer.parseInt(var10000, CharsKt.checkRadix(10));
-         var10000 = dateDdmmyy.substring(2, 4);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         int month = Integer.parseInt(var10000, CharsKt.checkRadix(10));
+         String datePart = dateDdmmyy.substring(4, 6);
+         Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         int year = Integer.parseInt(datePart, CharsKt.checkRadix(10));
+         datePart = dateDdmmyy.substring(2, 4);
+         Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         int month = Integer.parseInt(datePart, CharsKt.checkRadix(10));
          int date = 0;
          if (year < 10) {
             date = year * 100 + month + 80;
@@ -647,42 +647,42 @@ public final class Bes2SerialNumberParser {
             date = month < 5 ? date + month + 36 : date + month + 68;
          }
 
-         String var6 = "%03d";
-         Object[] var7 = new Object[]{date};
-         var7 = var7;
-         var10000 = String.format(var6, Arrays.copyOf(var7, var7.length));
-         Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-         String code = var10000;
-         String var10001 = dateDdmmyy.substring(0, 2);
-         Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         return code + var10001;
+         String formatString = "%03d";
+         Object[] formatArgs = new Object[]{date};
+         formatArgs = formatArgs;
+         datePart = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+         Intrinsics.checkNotNullExpressionValue(datePart, "format(format, *args)");
+         String code = datePart;
+         String dayPart = dateDdmmyy.substring(0, 2);
+         Intrinsics.checkNotNullExpressionValue(dayPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         return code + dayPart;
       } else {
          return null;
       }
    }
 
    private final String cryptDateDUymmdd(String dateDdmmyy) {
-      String var10000 = dateDdmmyy.substring(4, 6);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      int year = Integer.parseInt(var10000, CharsKt.checkRadix(10));
-      var10000 = dateDdmmyy.substring(2, 4);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      int month = Integer.parseInt(var10000, CharsKt.checkRadix(10));
+      String datePart = dateDdmmyy.substring(4, 6);
+      Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      int year = Integer.parseInt(datePart, CharsKt.checkRadix(10));
+      datePart = dateDdmmyy.substring(2, 4);
+      Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      int month = Integer.parseInt(datePart, CharsKt.checkRadix(10));
       int date = 0;
       if (30 <= year ? year < 90 : false) {
-         char[] var17 = String.valueOf(year).toCharArray();
-         Intrinsics.checkNotNullExpressionValue(var17, "this as java.lang.String).toCharArray()");
-         char[] yearCharArray = var17;
+         char[] yearCharArrayRaw = String.valueOf(year).toCharArray();
+         Intrinsics.checkNotNullExpressionValue(yearCharArrayRaw, "this as java.lang.String).toCharArray()");
+         char[] yearCharArray = yearCharArrayRaw;
          int secondDigit = Character.getNumericValue(yearCharArray[0]) + 7;
          String yearMonth = yearCharArray[1] + Integer.toHexString(secondDigit) + Integer.toHexString(month);
-         String var14 = yearMonth;
-         Locale var18 = Locale.getDefault();
-         Intrinsics.checkNotNullExpressionValue(var18, "getDefault()");
-         var10000 = var14.toUpperCase(var18);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(locale)");
-         String var20 = dateDdmmyy.substring(0, 2);
-         Intrinsics.checkNotNullExpressionValue(var20, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-         return var10000 + var20;
+         String yearMonthValue = yearMonth;
+         Locale locale = Locale.getDefault();
+         Intrinsics.checkNotNullExpressionValue(locale, "getDefault()");
+         datePart = yearMonthValue.toUpperCase(locale);
+         Intrinsics.checkNotNullExpressionValue(datePart, "this as java.lang.String).toUpperCase(locale)");
+         String dayPart = dateDdmmyy.substring(0, 2);
+         Intrinsics.checkNotNullExpressionValue(dayPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+         return datePart + dayPart;
       }
 
       if (7 <= year ? year < 10 : false) {
@@ -704,13 +704,13 @@ public final class Bes2SerialNumberParser {
       }
 
       String yearMonth = "%03d";
-      Object[] var8 = new Object[]{date};
-      var8 = var8;
-      var10000 = String.format(yearMonth, Arrays.copyOf(var8, var8.length));
-      Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-      String code = var10000;
-      String var10001 = dateDdmmyy.substring(0, 2);
-      Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String\u2026ing(startIndex, endIndex)");
-      return code + var10001;
+      Object[] formatArgs = new Object[]{date};
+      formatArgs = formatArgs;
+      datePart = String.format(yearMonth, Arrays.copyOf(formatArgs, formatArgs.length));
+      Intrinsics.checkNotNullExpressionValue(datePart, "format(format, *args)");
+      String code = datePart;
+      String dayPart = dateDdmmyy.substring(0, 2);
+      Intrinsics.checkNotNullExpressionValue(dayPart, "this as java.lang.String\u2026ing(startIndex, endIndex)");
+      return code + dayPart;
    }
 }

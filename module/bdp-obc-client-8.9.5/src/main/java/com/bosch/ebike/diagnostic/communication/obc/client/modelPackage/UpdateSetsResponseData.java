@@ -62,11 +62,11 @@ public final class UpdateSetsResponseData {
       this.attributes = attributes;
    }
 
-   public UpdateSetsResponseData(UUID var1, UpdateSetsResponseData.Type var2, UpdateSetsResponseAttributes var3, int var4, DefaultConstructorMarker var5) {
+   public UpdateSetsResponseData(UUID id, UpdateSetsResponseData.Type type, UpdateSetsResponseAttributes attributes, int mask, DefaultConstructorMarker marker) {
       this(
-         (UUID)((var4 & 1) != 0 ? null : var1),
-         (UpdateSetsResponseData.Type)((var4 & 2) != 0 ? null : var2),
-         (UpdateSetsResponseAttributes)((var4 & 4) != 0 ? null : var3)
+         (UUID)((mask & 1) != 0 ? null : id),
+         (UpdateSetsResponseData.Type)((mask & 2) != 0 ? null : type),
+         (UpdateSetsResponseAttributes)((mask & 4) != 0 ? null : attributes)
       );
    }
 
@@ -110,21 +110,21 @@ public final class UpdateSetsResponseData {
    }
 
    public static UpdateSetsResponseData copy$default(
-      UpdateSetsResponseData var0, UUID var1, UpdateSetsResponseData.Type var2, UpdateSetsResponseAttributes var3, int var4, Object var5
+      UpdateSetsResponseData self, UUID id, UpdateSetsResponseData.Type type, UpdateSetsResponseAttributes attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -144,12 +144,12 @@ public final class UpdateSetsResponseData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsResponseData var2)) {
+      } else if (!(other instanceof UpdateSetsResponseData otherUpdateSetsResponseData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherUpdateSetsResponseData.id)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return this.type != otherUpdateSetsResponseData.type ? false : Intrinsics.areEqual(this.attributes, otherUpdateSetsResponseData.attributes);
       }
    }
 

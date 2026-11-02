@@ -137,17 +137,17 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI330.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI050.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI100.ordinal()] = 8;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI150.ordinal()] = 9;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI210.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI215.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI330.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI270.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI275.ordinal()] = 5;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BUI350.ordinal()] = 6;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI050.ordinal()] = 7;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI100.ordinal()] = 8;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_CUI150.ordinal()] = 9;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -306,51 +306,51 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          this.motor.getModelYear()
       };
       StateFlow[] dependencies = $this$flatMapLatest$iv;
-      Flow var4 = FlowKt.flowCombine(
+      Flow flow = FlowKt.flowCombine(
          this.motor.getConnectedState(), this.motor.getComponentConnectedAndReadOut(), new SystemDetailsSourceBes2.systemDetailsFlow$1(null)
       );
-      return FlowKt.transformLatest(var4, new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(null, dependencies, this));
+      return FlowKt.transformLatest(flow, new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(null, dependencies, this));
    }
 
    private final List<DiagnosticDetail<?>> getDisplayEntries(Bes2DisplayInformationService display) {
-      Bes2ComponentType var10000 = (Bes2ComponentType)display.getComponentType().getValue();
-      return switch (var10000 == null ? -1 : SystemDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      Bes2ComponentType componentType = (Bes2ComponentType)display.getComponentType().getValue();
+      return switch (componentType == null ? -1 : SystemDetailsSourceBes2.WhenMappings.$EnumSwitchMapping$0[componentType.ordinal()]) {
          case 1, 2 -> {
-            DiagnosticDetail[] var6 = new DiagnosticDetail[]{
+            DiagnosticDetail[] bui210And215Entries = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Units.INSTANCE, display.getDistanceUnit().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.TripDistance.INSTANCE, display.getTripDistance().getValue())
             };
-            yield CollectionsKt.listOf(var6);
+            yield CollectionsKt.listOf(bui210And215Entries);
          }
          case 3 -> {
-            DiagnosticDetail[] var5 = new DiagnosticDetail[]{
+            DiagnosticDetail[] bui330Entries = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Units.INSTANCE, display.getDistanceUnit().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Bes2Language.INSTANCE, display.getLanguage().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Time.INSTANCE, display.getDateTime().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.TimeFormat.INSTANCE, display.getTimeDisplayMode().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MaxSpeed.INSTANCE, display.getMaxSpeed().getValue())
             };
-            yield CollectionsKt.listOf(var5);
+            yield CollectionsKt.listOf(bui330Entries);
          }
          case 4, 5 -> {
-            DiagnosticDetail[] var4 = new DiagnosticDetail[]{
+            DiagnosticDetail[] bui270And275Entries = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Time.INSTANCE, display.getDateTime().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MaxSpeed.INSTANCE, display.getMaxSpeed().getValue())
             };
-            yield CollectionsKt.listOf(var4);
+            yield CollectionsKt.listOf(bui270And275Entries);
          }
          case 6 -> {
-            DiagnosticDetail[] var3 = new DiagnosticDetail[]{
+            DiagnosticDetail[] bui350Entries = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Units.INSTANCE, display.getDistanceUnit().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Bes2Language.INSTANCE, display.getLanguage().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Time.INSTANCE, display.getDateTime().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MaxSpeed.INSTANCE, display.getMaxSpeed().getValue())
             };
-            yield CollectionsKt.listOf(var3);
+            yield CollectionsKt.listOf(bui350Entries);
          }
          case 7, 8, 9 -> CollectionsKt.emptyList();
          default -> {
-            DiagnosticDetail[] var2 = new DiagnosticDetail[]{
+            DiagnosticDetail[] otherEntries = new DiagnosticDetail[]{
                new DiagnosticDetail<>(DiagnosticDetailId.Units.INSTANCE, display.getDistanceUnit().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Bes2Language.INSTANCE, display.getLanguage().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.Time.INSTANCE, display.getDateTime().getValue()),
@@ -359,7 +359,7 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
                new DiagnosticDetail<>(DiagnosticDetailId.TripDistance.INSTANCE, display.getTripDistance().getValue()),
                new DiagnosticDetail<>(DiagnosticDetailId.MaxSpeed.INSTANCE, display.getMaxSpeed().getValue())
             };
-            yield CollectionsKt.listOf(var2);
+            yield CollectionsKt.listOf(otherEntries);
          }
       };
    }
@@ -411,10 +411,10 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       flows$iv = flows$iv;
       // Kotlin-Varianz laesst sich in Java nicht ableiten (R waere List<? extends AssistModeChartData>);
       // Cast ueber Object ist verhaltensneutral (Erasure von Flow bleibt Flow).
-      Flow<List<? extends AssistModeChartData>> var10000 = FlowKt.flowCombine(
+      Flow<List<? extends AssistModeChartData>> assistModeChartFlow = FlowKt.flowCombine(
          new SystemDetailsSourceBes2$special$$inlined$combine$1(flows$iv), this.udams, new SystemDetailsSourceBes2.assistModeChart$2(null)
       );
-      return (Flow<List<AssistModeChartData>>)(Object)var10000;
+      return (Flow<List<AssistModeChartData>>)(Object)assistModeChartFlow;
    }
 
    private final AssistModeChartData.ActualAssistModeChartData createAssistMode$K5VMiEY(UInt dist, Double en, String text) {
@@ -424,23 +424,23 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
    }
 
    private final boolean showDriveOff(Bes2ComponentType motorType, Bes2BikeCategory bikeType) {
-      boolean var10000;
+      boolean isSpeedValue;
       if (bikeType != null) {
          Bes2BikeCategory it = bikeType;
-         var10000 = it == Bes2BikeCategory.SPEED_BIKE;
+         isSpeedValue = it == Bes2BikeCategory.SPEED_BIKE;
       } else {
-         var10000 = false;
+         isSpeedValue = false;
       }
 
-      boolean isSpeed = var10000;
+      boolean isSpeed = isSpeedValue;
       return this.isGen2(motorType) && isSpeed;
    }
 
    private final boolean isGen2(Bes2ComponentType motorType) {
       if (motorType != null) {
-         String var10000 = motorType.name();
-         if (var10000 != null) {
-            return KotlinBruecke.StringsKt_startsWith$default(var10000, "COMP_BDU2", false, 2, null);
+         String motorTypeName = motorType.name();
+         if (motorTypeName != null) {
+            return KotlinBruecke.StringsKt_startsWith$default(motorTypeName, "COMP_BDU2", false, 2, null);
          }
       }
 
@@ -449,9 +449,9 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
    private final boolean isGen3(Bes2ComponentType motorType) {
       if (motorType != null) {
-         String var10000 = motorType.name();
-         if (var10000 != null) {
-            return KotlinBruecke.StringsKt_startsWith$default(var10000, "COMP_BDU3", false, 2, null);
+         String motorTypeName = motorType.name();
+         if (motorTypeName != null) {
+            return KotlinBruecke.StringsKt_startsWith$default(motorTypeName, "COMP_BDU3", false, 2, null);
          }
       }
 
@@ -680,10 +680,10 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          @NotNull List<AssistModeChartData.ActualAssistModeChartData> p2,
          @Nullable Continuation<? super List<? extends AssistModeChartData>> p3
       ) {
-         SystemDetailsSourceBes2.assistModeChart$2 var4 = new SystemDetailsSourceBes2.assistModeChart$2(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes2.assistModeChart$2 lambda = new SystemDetailsSourceBes2.assistModeChart$2(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -766,13 +766,13 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
          @Nullable Duration p5,
          @Nullable Continuation<? super GeneralStatisticsData> p6
       ) {
-         SystemDetailsSourceBes2.generalStatistics$1 var7 = new SystemDetailsSourceBes2.generalStatistics$1(p6);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.L$2 = p3;
-         var7.L$3 = p4;
-         var7.L$4 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes2.generalStatistics$1 lambda = new SystemDetailsSourceBes2.generalStatistics$1(p6);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         lambda.L$3 = p4;
+         lambda.L$4 = p5;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // Bruecke wie im Bytecode: javac erzeugt die Object-Bruecke (invoke(Object x6)) selbst
@@ -824,10 +824,10 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
-         SystemDetailsSourceBes2.systemDetailsFlow$1 var4 = new SystemDetailsSourceBes2.systemDetailsFlow$1(p3);
-         var4.L$0 = p1;
-         var4.Z$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes2.systemDetailsFlow$1 lambda = new SystemDetailsSourceBes2.systemDetailsFlow$1(p3);
+         lambda.L$0 = p1;
+         lambda.Z$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override
@@ -893,13 +893,13 @@ public final class SystemDetailsSourceBes2 extends AbstractService implements Sy
       public final Object invoke$Axtf0Vo(
          @Nullable Bes2ComponentType p1, @Nullable UInt p2, @Nullable UInt p3, @Nullable UInt p4, @Nullable UInt p5, @Nullable Continuation<? super Boolean> p6
       ) {
-         SystemDetailsSourceBes2.udamsSupported$1 var7 = new SystemDetailsSourceBes2.udamsSupported$1(p6);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.L$2 = p3;
-         var7.L$3 = p4;
-         var7.L$4 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         SystemDetailsSourceBes2.udamsSupported$1 lambda = new SystemDetailsSourceBes2.udamsSupported$1(p6);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         lambda.L$3 = p4;
+         lambda.L$4 = p5;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // Bruecke wie im Bytecode: javac erzeugt die Object-Bruecke (invoke(Object x6)) selbst

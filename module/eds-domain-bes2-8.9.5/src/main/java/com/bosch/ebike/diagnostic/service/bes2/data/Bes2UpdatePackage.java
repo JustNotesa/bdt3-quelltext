@@ -92,16 +92,16 @@ public final class Bes2UpdatePackage {
    }
 
    public Bes2UpdatePackage(
-      Bes2UpdateStep var1,
-      Bes2ComponentType var2,
-      Semver var3,
-      Bes2FlashData var4,
-      Bes2DuProductLine var5,
-      String var6,
-      int var7,
-      DefaultConstructorMarker var8
+      Bes2UpdateStep step,
+      Bes2ComponentType componentType,
+      Semver softwareVersion,
+      Bes2FlashData flashData,
+      Bes2DuProductLine productLine,
+      String applicationId,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, (var7 & 16) != 0 ? null : var5, (var7 & 32) != 0 ? null : var6);
+      this(step, componentType, softwareVersion, flashData, (mask & 16) != 0 ? null : productLine, (mask & 32) != 0 ? null : applicationId);
    }
 
    @NotNull
@@ -137,17 +137,17 @@ public final class Bes2UpdatePackage {
    @NotNull
    @Override
    public String toString() {
-      Bes2UpdateStep var10000 = this.step;
-      Bes2ComponentType var10001 = this.componentType;
-      Semver var10002 = this.softwareVersion;
-      Bes2FlashDataSet var10003 = this.flashData.getFblData();
-      return var10000
+      Bes2UpdateStep step = this.step;
+      Bes2ComponentType componentType = this.componentType;
+      Semver softwareVersion = this.softwareVersion;
+      Bes2FlashDataSet fblData = this.flashData.getFblData();
+      return step
          + ", "
-         + var10001
+         + componentType
          + ", "
-         + var10002
+         + softwareVersion
          + ", Driver: "
-         + (var10003 != null ? var10003.getDataSize() : null)
+         + (fblData != null ? fblData.getDataSize() : null)
          + ", Firmware: "
          + this.flashData.getAppData().getDataSize();
    }
@@ -199,41 +199,41 @@ public final class Bes2UpdatePackage {
    }
 
    public static Bes2UpdatePackage copy$default(
-      Bes2UpdatePackage var0,
-      Bes2UpdateStep var1,
-      Bes2ComponentType var2,
-      Semver var3,
-      Bes2FlashData var4,
-      Bes2DuProductLine var5,
-      String var6,
-      int var7,
-      Object var8
+      Bes2UpdatePackage this$0,
+      Bes2UpdateStep step,
+      Bes2ComponentType componentType,
+      Semver softwareVersion,
+      Bes2FlashData flashData,
+      Bes2DuProductLine productLine,
+      String applicationId,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.step;
+      if ((mask & 1) != 0) {
+         step = this$0.step;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.componentType;
+      if ((mask & 2) != 0) {
+         componentType = this$0.componentType;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.softwareVersion;
+      if ((mask & 4) != 0) {
+         softwareVersion = this$0.softwareVersion;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.flashData;
+      if ((mask & 8) != 0) {
+         flashData = this$0.flashData;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.productLine;
+      if ((mask & 16) != 0) {
+         productLine = this$0.productLine;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.applicationId;
+      if ((mask & 32) != 0) {
+         applicationId = this$0.applicationId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return this$0.copy(step, componentType, softwareVersion, flashData, productLine, applicationId);
    }
 
    @Override
@@ -250,18 +250,18 @@ public final class Bes2UpdatePackage {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2UpdatePackage var2)) {
+      } else if (!(other instanceof Bes2UpdatePackage otherBes2UpdatePackage)) {
          return false;
-      } else if (this.step != var2.step) {
+      } else if (this.step != otherBes2UpdatePackage.step) {
          return false;
-      } else if (this.componentType != var2.componentType) {
+      } else if (this.componentType != otherBes2UpdatePackage.componentType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherBes2UpdatePackage.softwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.flashData, var2.flashData)) {
+      } else if (!Intrinsics.areEqual(this.flashData, otherBes2UpdatePackage.flashData)) {
          return false;
       } else {
-         return this.productLine != var2.productLine ? false : Intrinsics.areEqual(this.applicationId, var2.applicationId);
+         return this.productLine != otherBes2UpdatePackage.productLine ? false : Intrinsics.areEqual(this.applicationId, otherBes2UpdatePackage.applicationId);
       }
    }
 }

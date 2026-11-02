@@ -56,12 +56,12 @@ public final class SpDto {
       return new SpDto(name);
    }
 
-   public static SpDto copy$default(SpDto var0, String var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.name;
+   public static SpDto copy$default(SpDto self, String name, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = self.name;
       }
 
-      return var0.copy(var1);
+      return self.copy(name);
    }
 
    @NotNull
@@ -80,7 +80,7 @@ public final class SpDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof SpDto var2) ? false : Intrinsics.areEqual(this.name, var2.name);
+         return !(other instanceof SpDto otherSpDto) ? false : Intrinsics.areEqual(this.name, otherSpDto.name);
       }
    }
 }

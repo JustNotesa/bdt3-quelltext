@@ -56,6 +56,6 @@ public class BctNotResponsivePopup extends BdJavaViewPopup<BdSimplePopupView, Bd
    }
 
    public interface Provider {
-      BctNotResponsivePopup get(BctNotResponsiveId var1);
+      BctNotResponsivePopup get(BctNotResponsiveId bctNotResponsiveId);
    }
 }

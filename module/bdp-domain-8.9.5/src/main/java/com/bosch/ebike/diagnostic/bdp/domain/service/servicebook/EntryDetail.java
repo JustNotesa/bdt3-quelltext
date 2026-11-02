@@ -213,8 +213,8 @@ public abstract sealed class EntryDetail
          this.message = message;
       }
 
-      public ErroneousDetails(String var1, int var2, DefaultConstructorMarker var3) {
-         this(((var2 & 1) != 0 ? null : var1));
+      public ErroneousDetails(String message, int mask, DefaultConstructorMarker marker) {
+         this(((mask & 1) != 0 ? null : message));
       }
 
       @Nullable

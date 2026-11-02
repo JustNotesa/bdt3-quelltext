@@ -73,16 +73,16 @@ public final class DeactivatedServiceBookEntries {
       return new DeactivatedServiceBookEntries(number, nextDeletionTime);
    }
 
-   public static DeactivatedServiceBookEntries copy$default(DeactivatedServiceBookEntries var0, Integer var1, OffsetDateTime var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.number;
+   public static DeactivatedServiceBookEntries copy$default(DeactivatedServiceBookEntries this$0, Integer number, OffsetDateTime nextDeletionTime, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         number = this$0.number;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.nextDeletionTime;
+      if ((mask & 2) != 0) {
+         nextDeletionTime = this$0.nextDeletionTime;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(number, nextDeletionTime);
    }
 
    @NotNull
@@ -101,10 +101,10 @@ public final class DeactivatedServiceBookEntries {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DeactivatedServiceBookEntries var2)) {
+      } else if (!(other instanceof DeactivatedServiceBookEntries otherDeactivatedServiceBookEntries)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.number, var2.number) ? false : Intrinsics.areEqual(this.nextDeletionTime, var2.nextDeletionTime);
+         return !Intrinsics.areEqual(this.number, otherDeactivatedServiceBookEntries.number) ? false : Intrinsics.areEqual(this.nextDeletionTime, otherDeactivatedServiceBookEntries.nextDeletionTime);
       }
    }
 }

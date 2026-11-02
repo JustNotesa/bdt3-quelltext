@@ -125,15 +125,15 @@ public final class Bes2CffAdapter {
       Bes2ComponentType type = this.bbp1Adapter.getComponentType().getValue();
       Semver version = this.bbp1Adapter.getSoftwareVersion().getValue();
       if (type != null && version != null) {
-         Bes2ComponentType var10000;
+         Bes2ComponentType bbpTypeRaw;
          if (type == Bes2ComponentType.COMP_UNSPECIFIED) {
             LOGGER.warn("BES2 battery component type not readable, set to COMP_BBP200 as fallback");
-            var10000 = Bes2ComponentType.COMP_BBP200;
+            bbpTypeRaw = Bes2ComponentType.COMP_BBP200;
          } else {
-            var10000 = type;
+            bbpTypeRaw = type;
          }
 
-         Bes2ComponentType bbpType = var10000;
+         Bes2ComponentType bbpType = bbpTypeRaw;
          this.cffParser
             .getFirmwareWithFlashDriver(cff, bbpType, version, forceFlash)
             .handle(EitherUtils.log(LOGGER), lp$0 -> Bes2CffAdapter.addBbpUpdatePackage$lambda$1(updatePackages, bbpType, version, (com.bosch.ebike.diagnostic.service.bes2.data.Bes2FlashData)lp$0));
@@ -168,34 +168,34 @@ public final class Bes2CffAdapter {
    private static final void addBuiUpdatePackage$lambda$0(List $updatePackages, Bes2ComponentType $type, Semver $version, Bes2FlashData data) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       LOGGER.info("BES2 bike update - add BUI firmware package");
-      Bes2UpdateStep var10003 = Bes2UpdateStep.BUI_FIRMWARE;
+      Bes2UpdateStep step = Bes2UpdateStep.BUI_FIRMWARE;
       Intrinsics.checkNotNullExpressionValue(data, "data");
-      $updatePackages.add(new Bes2UpdatePackage(var10003, $type, $version, data, null, null, 48, null));
+      $updatePackages.add(new Bes2UpdatePackage(step, $type, $version, data, null, null, 48, null));
    }
 
    private static final void addBbpUpdatePackage$lambda$1(List $updatePackages, Bes2ComponentType $bbpType, Semver $version, Bes2FlashData data) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       Intrinsics.checkNotNullParameter($bbpType, "$bbpType");
       LOGGER.info("BES2 bike update - add BBP firmware package");
-      Bes2UpdateStep var10003 = Bes2UpdateStep.BBP_ONE_FIRMWARE;
+      Bes2UpdateStep step = Bes2UpdateStep.BBP_ONE_FIRMWARE;
       Intrinsics.checkNotNullExpressionValue(data, "data");
-      $updatePackages.add(new Bes2UpdatePackage(var10003, $bbpType, $version, data, null, null, 48, null));
+      $updatePackages.add(new Bes2UpdatePackage(step, $bbpType, $version, data, null, null, 48, null));
    }
 
    private static final void addBasUpdatePackage$lambda$2(List $updatePackages, Bes2ComponentType $type, Semver $version, Bes2FlashData data) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       LOGGER.info("BES2 bike update - add BAS firmware package");
-      Bes2UpdateStep var10003 = Bes2UpdateStep.BAS_FIRMWARE;
+      Bes2UpdateStep step = Bes2UpdateStep.BAS_FIRMWARE;
       Intrinsics.checkNotNullExpressionValue(data, "data");
-      $updatePackages.add(new Bes2UpdatePackage(var10003, $type, $version, data, null, null, 48, null));
+      $updatePackages.add(new Bes2UpdatePackage(step, $type, $version, data, null, null, 48, null));
    }
 
    private static final void addBduUpdatePackages$lambda$3(List $updatePackages, Bes2ComponentType $type, Semver $version, Bes2FlashData data) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       LOGGER.info("BES2 bike update - add BDU firmware package");
-      Bes2UpdateStep var10003 = Bes2UpdateStep.BDU_FIRMWARE;
+      Bes2UpdateStep step = Bes2UpdateStep.BDU_FIRMWARE;
       Intrinsics.checkNotNullExpressionValue(data, "data");
-      $updatePackages.add(new Bes2UpdatePackage(var10003, $type, $version, data, null, null, 48, null));
+      $updatePackages.add(new Bes2UpdatePackage(step, $type, $version, data, null, null, 48, null));
    }
 
    private static final void addBduUpdatePackages$lambda$4(
@@ -203,9 +203,9 @@ public final class Bes2CffAdapter {
    ) {
       Intrinsics.checkNotNullParameter($updatePackages, "$updatePackages");
       LOGGER.info("BES2 bike update - add BDU application package");
-      Bes2UpdateStep var10003 = Bes2UpdateStep.BDU_APPLICATION;
+      Bes2UpdateStep step = Bes2UpdateStep.BDU_APPLICATION;
       Intrinsics.checkNotNullExpressionValue(data, "data");
-      $updatePackages.add(new Bes2UpdatePackage(var10003, $type, $version, data, $productLine, $applicationId));
+      $updatePackages.add(new Bes2UpdatePackage(step, $type, $version, data, $productLine, $applicationId));
    }
 
    @Metadata(

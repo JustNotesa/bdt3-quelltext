@@ -55,9 +55,9 @@ public interface BctBbpGuaranteeService extends IService {
    @NotNull
    StateFlow<BatteryUsage> getBatteryUsage();
 
-   void forceInGuaranteeToNull(boolean var1);
+   void forceInGuaranteeToNull(boolean forced);
 
-   void setPurchasingDate(@Nullable LocalDate var1);
+   void setPurchasingDate(@Nullable LocalDate purchasingDate);
 
-   void setBatteryUsage(@Nullable BatteryUsage var1);
+   void setBatteryUsage(@Nullable BatteryUsage batteryUsage);
 }

@@ -39,9 +39,9 @@ public final class ProfileResponseDataAttributesSp {
       this.name = name;
    }
 
-   public ProfileResponseDataAttributesSp(String var1, int var2, DefaultConstructorMarker var3) {
+   public ProfileResponseDataAttributesSp(String name, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? null : var1)
+         (String)((mask & 1) != 0 ? null : name)
       );
    }
 
@@ -60,12 +60,14 @@ public final class ProfileResponseDataAttributesSp {
       return new ProfileResponseDataAttributesSp(name);
    }
 
-   public static ProfileResponseDataAttributesSp copy$default(ProfileResponseDataAttributesSp var0, String var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.name;
+   public static ProfileResponseDataAttributesSp copy$default(
+      ProfileResponseDataAttributesSp self, String name, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         name = self.name;
       }
 
-      return var0.copy(var1);
+      return self.copy(name);
    }
 
    @NotNull
@@ -84,7 +86,7 @@ public final class ProfileResponseDataAttributesSp {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof ProfileResponseDataAttributesSp var2) ? false : Intrinsics.areEqual(this.name, var2.name);
+         return !(other instanceof ProfileResponseDataAttributesSp otherProfileResponseDataAttributesSp) ? false : Intrinsics.areEqual(this.name, otherProfileResponseDataAttributesSp.name);
       }
    }
 

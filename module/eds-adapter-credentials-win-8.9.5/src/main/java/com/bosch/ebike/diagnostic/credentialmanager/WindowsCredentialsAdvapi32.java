@@ -7,9 +7,9 @@ import com.sun.jna.ptr.PointerByReference;
 import com.sun.jna.win32.StdCallLibrary;
 
 public interface WindowsCredentialsAdvapi32 extends StdCallLibrary {
-   boolean CredEnumerateW(String var1, int var2, IntByReference var3, PointerByReference var4) throws LastErrorException;
+   boolean CredEnumerateW(String filter, int flags, IntByReference count, PointerByReference credentials) throws LastErrorException;
 
-   boolean CredWriteW(RawCredentials var1, int var2) throws LastErrorException;
+   boolean CredWriteW(RawCredentials credential, int flags) throws LastErrorException;
 
-   boolean CredDeleteW(Pointer var1, int var2, int var3) throws LastErrorException;
+   boolean CredDeleteW(Pointer target, int type, int flags) throws LastErrorException;
 }

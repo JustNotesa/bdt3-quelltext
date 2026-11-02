@@ -1,7 +1,7 @@
 package com.bosch.ebike.diagnostic.bdp.ui.view.configuration.browser;
 
 public interface ConfigurationTableContextMenuListener {
-   void actionSelected(ConfigurationTableContextMenuListener.Action var1);
+   void actionSelected(ConfigurationTableContextMenuListener.Action action);
 
    enum Action {
       EDIT,

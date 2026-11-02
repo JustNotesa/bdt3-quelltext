@@ -52,13 +52,13 @@ public interface ProductNameService<T> extends IService {
    ProductNameService.Companion Companion = ProductNameService.Companion.$$INSTANCE;
 
    @NotNull
-   Flow<ProductName> productNames(T var1);
+   Flow<ProductName> productNames(T comp);
 
    @NotNull
-   ProductName getProductNameNow(T var1);
+   ProductName getProductNameNow(T comp);
 
    @NotNull
-   StateFlow<ProductName> latestKnownProductName(T var1);
+   StateFlow<ProductName> latestKnownProductName(T comp);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -109,8 +109,8 @@ public interface ProductNameService<T> extends IService {
          Intrinsics.checkNotNullParameter(serialNumber, "serialNumber");
          Intrinsics.checkNotNullParameter(context, "context");
          ConcurrentMap $this$getOrPut$iv = latestKnownProductNameStorage;
-         Object var10000 = $this$getOrPut$iv.get(comp);
-         if (var10000 == null) {
+         Object storedFlow = $this$getOrPut$iv.get(comp);
+         if (storedFlow == null) {
             MutableStateFlow result = AbstractService.Companion.state(ProductName.UnknownName.INSTANCE);
             Flow $this$flatMapLatest$iv = FlowKt.distinctUntilChanged(FlowKt.filterNotNull(serialNumber));
             Flow transformedFlow = FlowKt.transformLatest(
@@ -123,31 +123,31 @@ public interface ProductNameService<T> extends IService {
                scope, context, null, new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(transformedFlow, result, null), 2, null
             );
             Object default$iv = result;
-            var10000 = $this$getOrPut$iv.putIfAbsent(comp, default$iv);
-            if (var10000 == null) {
-               var10000 = default$iv;
+            storedFlow = $this$getOrPut$iv.putIfAbsent(comp, default$iv);
+            if (storedFlow == null) {
+               storedFlow = default$iv;
             }
          }
 
-         return (StateFlow<ProductName>)var10000;
+         return (StateFlow<ProductName>)storedFlow;
       }
 
       public static StateFlow latestKnownProductNameDefaultImpl$default(
-         ProductNameService.Companion var0,
-         ProductNameService var1,
-         ConcurrentMap var2,
-         CoroutineScope var3,
-         Flow var4,
-         Object var5,
-         CoroutineContext var6,
-         int var7,
-         Object var8
+         ProductNameService.Companion this$0,
+         ProductNameService service,
+         ConcurrentMap latestKnownProductNameStorage,
+         CoroutineScope scope,
+         Flow serialNumber,
+         Object comp,
+         CoroutineContext context,
+         int mask,
+         Object marker
       ) {
-         if ((var7 & 16) != 0) {
-            var6 = EmptyCoroutineContext.INSTANCE;
+         if ((mask & 16) != 0) {
+            context = EmptyCoroutineContext.INSTANCE;
          }
 
-         return var0.latestKnownProductNameDefaultImpl(var1, var2, var3, var4, var5, var6);
+         return this$0.latestKnownProductNameDefaultImpl(service, latestKnownProductNameStorage, scope, serialNumber, comp, context);
       }
 
       @DebugMetadata(
@@ -180,16 +180,16 @@ public interface ProductNameService<T> extends IService {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  Flow var10000 = this.$transformedFlow;
-                  FlowCollector var10001 = new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1.$1(this.$result);
-                  Continuation var10002 = this;
+                  Flow flow = this.$transformedFlow;
+                  FlowCollector collector = new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1.$1(this.$result);
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (var10000.collect(var10001, var10002) == var2) {
-                     return var2;
+                  if (flow.collect(collector, continuation) == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:
@@ -205,8 +205,9 @@ public interface ProductNameService<T> extends IService {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1 var3 = new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(this.$transformedFlow, this.$result, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1 continuation =
+               new ProductNameService.Companion.latestKnownProductNameDefaultImpl$1$1(this.$transformedFlow, this.$result, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface BbpGuaranteeService extends IService {
-   boolean isInGuarantee(@NotNull BbpGuaranteeDetails var1);
+   boolean isInGuarantee(@NotNull BbpGuaranteeDetails bbpGuaranteeDetails);
 
-   boolean isWithinSpec(int var1, int var2);
+   boolean isWithinSpec(int nominalCapacity, int measuredCapacity);
 }

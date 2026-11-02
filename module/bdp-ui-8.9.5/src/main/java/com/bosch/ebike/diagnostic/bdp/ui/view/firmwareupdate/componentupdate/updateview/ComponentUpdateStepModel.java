@@ -399,21 +399,21 @@ public final class ComponentUpdateStepModel extends BdModel {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeUpdateProgress softwareUpdateStatus = (BikeUpdateProgress)this.L$0;
-               BikeUpdateResult var10000 = softwareUpdateStatus.getUpdateFinished();
-               if (var10000 != null) {
-                  BikeUpdateResult var4 = var10000;
-                  ComponentUpdateStepModel var5 = this.this$0;
-                  Long var6 = this.$odometer;
-                  boolean var7 = this.$samegradeAllowed;
-                  IbdUpdateReleaseSetInfo var8 = this.$updateSet;
-                  BikeUpdateResult overallState = var4;
-                  ComponentUpdateStepModel.access$createSoftwareUpdateResult(var5, var6, var7, var8, overallState);
-                  var10000 = var4;
+               BikeUpdateResult updateFinished = softwareUpdateStatus.getUpdateFinished();
+               if (updateFinished != null) {
+                  BikeUpdateResult updateFinishedValue = updateFinished;
+                  ComponentUpdateStepModel service = this.this$0;
+                  Long odometer = this.$odometer;
+                  boolean samegradeAllowed = this.$samegradeAllowed;
+                  IbdUpdateReleaseSetInfo updateSet = this.$updateSet;
+                  BikeUpdateResult overallState = updateFinishedValue;
+                  ComponentUpdateStepModel.access$createSoftwareUpdateResult(service, odometer, samegradeAllowed, updateSet, overallState);
+                  updateFinished = updateFinishedValue;
                } else {
-                  var10000 = null;
+                  updateFinished = null;
                }
 
-               BikeUpdateResult softwareUpdateDone = var10000;
+               BikeUpdateResult softwareUpdateDone = updateFinished;
                return Boxing.boxBoolean(softwareUpdateDone == null);
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -423,11 +423,11 @@ public final class ComponentUpdateStepModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateStepModel.reportUpdateWhenComplete$1 var3 = new ComponentUpdateStepModel.reportUpdateWhenComplete$1(
+         ComponentUpdateStepModel.reportUpdateWhenComplete$1 continuation = new ComponentUpdateStepModel.reportUpdateWhenComplete$1(
             this.this$0, this.$odometer, this.$samegradeAllowed, this.$updateSet, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -490,11 +490,11 @@ public final class ComponentUpdateStepModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateStepModel.subscribeToComponentInfos$1 var3 = new ComponentUpdateStepModel.subscribeToComponentInfos$1(
+         ComponentUpdateStepModel.subscribeToComponentInfos$1 continuation = new ComponentUpdateStepModel.subscribeToComponentInfos$1(
             this.this$0, this.$component, this.$callback, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -594,11 +594,11 @@ public final class ComponentUpdateStepModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateStepModel.subscribeToUpdateState$1 var3 = new ComponentUpdateStepModel.subscribeToUpdateState$1(
+         ComponentUpdateStepModel.subscribeToUpdateState$1 continuation = new ComponentUpdateStepModel.subscribeToUpdateState$1(
             this.this$0, this.$forGeneration, this.$callback, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -650,15 +650,15 @@ public final class ComponentUpdateStepModel extends BdModel {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[BikeUpdateResult.BikeUpdateFinishedReason.values().length];
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
-         var0[BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         enumSwitchMapping[BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

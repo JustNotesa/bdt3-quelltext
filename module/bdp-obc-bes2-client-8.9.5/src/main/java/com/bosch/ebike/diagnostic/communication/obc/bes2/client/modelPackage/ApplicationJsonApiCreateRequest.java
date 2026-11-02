@@ -58,13 +58,13 @@ public final class ApplicationJsonApiCreateRequest {
    }
 
    public static ApplicationJsonApiCreateRequest copy$default(
-      ApplicationJsonApiCreateRequest var0, ApplicationCreateJsonApiResource var1, int var2, Object var3
+      ApplicationJsonApiCreateRequest self, ApplicationCreateJsonApiResource data, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -88,7 +88,7 @@ public final class ApplicationJsonApiCreateRequest {
          return false;
       }
 
-      ApplicationJsonApiCreateRequest var2 = (ApplicationJsonApiCreateRequest)other;
-      return Intrinsics.areEqual(this.data, var2.data);
+      ApplicationJsonApiCreateRequest otherRequest = (ApplicationJsonApiCreateRequest)other;
+      return Intrinsics.areEqual(this.data, otherRequest.data);
    }
 }

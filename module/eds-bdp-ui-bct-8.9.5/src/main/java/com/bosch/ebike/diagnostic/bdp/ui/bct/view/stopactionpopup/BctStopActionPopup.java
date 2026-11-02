@@ -57,6 +57,6 @@ public class BctStopActionPopup extends BdJavaViewPopup<BdSimplePopupView, BdSim
    }
 
    public interface Provider {
-      BctStopActionPopup get(Consumer<Boolean> var1, BctAction var2);
+      BctStopActionPopup get(Consumer<Boolean> consumer, BctAction bctAction);
    }
 }

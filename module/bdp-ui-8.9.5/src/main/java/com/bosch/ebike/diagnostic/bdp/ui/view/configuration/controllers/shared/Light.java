@@ -60,5 +60,5 @@ public interface Light {
 
    ObjectProperty<Boolean> multiPurposePortConfigurableIbdProperty();
 
-   void setMultiPurposePortConfigurableIbd(Boolean var1);
+   void setMultiPurposePortConfigurableIbd(Boolean multiPurposePortConfigurableIbd);
 }

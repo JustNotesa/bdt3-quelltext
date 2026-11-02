@@ -225,56 +225,56 @@ public final class ApplicationRestModel1 {
    }
 
    public static ApplicationRestModel1 copy$default(
-      ApplicationRestModel1 var0,
-      String var1,
-      String var2,
-      ApplicationRestModel1Files var3,
-      String var4,
-      BikeType var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      int var10,
-      Object var11
+      ApplicationRestModel1 self,
+      String id,
+      String version,
+      ApplicationRestModel1Files files,
+      String publicDescriptionI18n,
+      BikeType bikeType,
+      String productLine,
+      String eBikeManufacturer,
+      String eBikeModel,
+      String variant,
+      int mask,
+      Object marker
    ) {
-      if ((var10 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var10 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = self.version;
       }
 
-      if ((var10 & 4) != 0) {
-         var3 = var0.files;
+      if ((mask & 4) != 0) {
+         files = self.files;
       }
 
-      if ((var10 & 8) != 0) {
-         var4 = var0.publicDescriptionI18n;
+      if ((mask & 8) != 0) {
+         publicDescriptionI18n = self.publicDescriptionI18n;
       }
 
-      if ((var10 & 16) != 0) {
-         var5 = var0.bikeType;
+      if ((mask & 16) != 0) {
+         bikeType = self.bikeType;
       }
 
-      if ((var10 & 32) != 0) {
-         var6 = var0.productLine;
+      if ((mask & 32) != 0) {
+         productLine = self.productLine;
       }
 
-      if ((var10 & 64) != 0) {
-         var7 = var0.eBikeManufacturer;
+      if ((mask & 64) != 0) {
+         eBikeManufacturer = self.eBikeManufacturer;
       }
 
-      if ((var10 & 128) != 0) {
-         var8 = var0.eBikeModel;
+      if ((mask & 128) != 0) {
+         eBikeModel = self.eBikeModel;
       }
 
-      if ((var10 & 256) != 0) {
-         var9 = var0.variant;
+      if ((mask & 256) != 0) {
+         variant = self.variant;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      return self.copy(id, version, files, publicDescriptionI18n, bikeType, productLine, eBikeManufacturer, eBikeModel, variant);
    }
 
    @NotNull
@@ -321,23 +321,23 @@ public final class ApplicationRestModel1 {
       } else if (!(other instanceof ApplicationRestModel1)) {
          return false;
       } else {
-         ApplicationRestModel1 var2 = (ApplicationRestModel1)other;
-         if (!Intrinsics.areEqual(this.id, var2.id)) {
+         ApplicationRestModel1 otherModel = (ApplicationRestModel1)other;
+         if (!Intrinsics.areEqual(this.id, otherModel.id)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+         } else if (!Intrinsics.areEqual(this.version, otherModel.version)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.files, var2.files)) {
+         } else if (!Intrinsics.areEqual(this.files, otherModel.files)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.publicDescriptionI18n, var2.publicDescriptionI18n)) {
+         } else if (!Intrinsics.areEqual(this.publicDescriptionI18n, otherModel.publicDescriptionI18n)) {
             return false;
-         } else if (this.bikeType != var2.bikeType) {
+         } else if (this.bikeType != otherModel.bikeType) {
             return false;
-         } else if (!Intrinsics.areEqual(this.productLine, var2.productLine)) {
+         } else if (!Intrinsics.areEqual(this.productLine, otherModel.productLine)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.eBikeManufacturer, var2.eBikeManufacturer)) {
+         } else if (!Intrinsics.areEqual(this.eBikeManufacturer, otherModel.eBikeManufacturer)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.eBikeModel, var2.eBikeModel) ? false : Intrinsics.areEqual(this.variant, var2.variant);
+            return !Intrinsics.areEqual(this.eBikeModel, otherModel.eBikeModel) ? false : Intrinsics.areEqual(this.variant, otherModel.variant);
          }
       }
    }

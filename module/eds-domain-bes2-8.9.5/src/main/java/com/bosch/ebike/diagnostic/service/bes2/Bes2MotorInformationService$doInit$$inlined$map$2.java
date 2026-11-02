@@ -32,17 +32,17 @@ public final class Bes2MotorInformationService$doInit$$inlined$map$2 implements 
    final Flow $this_unsafeTransform$inlined;
    final Bes2MotorInformationService this$0;
 
-   public Bes2MotorInformationService$doInit$$inlined$map$2(Flow var1, Bes2MotorInformationService var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public Bes2MotorInformationService$doInit$$inlined$map$2(Flow upstream, Bes2MotorInformationService service) {
+      this.$this_unsafeTransform$inlined = upstream;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new Bes2MotorInformationService$doInit$$inlined$map$2$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

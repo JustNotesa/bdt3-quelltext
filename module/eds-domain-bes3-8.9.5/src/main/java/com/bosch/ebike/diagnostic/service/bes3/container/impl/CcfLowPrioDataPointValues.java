@@ -57,12 +57,12 @@ public final class CcfLowPrioDataPointValues {
       return new CcfLowPrioDataPointValues(assistModesHigher);
    }
 
-   public static CcfLowPrioDataPointValues copy$default(CcfLowPrioDataPointValues var0, ArrayOf8AssistModeIdentifier var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.assistModesHigher;
+   public static CcfLowPrioDataPointValues copy$default(CcfLowPrioDataPointValues this$0, ArrayOf8AssistModeIdentifier assistModesHigher, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         assistModesHigher = this$0.assistModesHigher;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(assistModesHigher);
    }
 
    @NotNull
@@ -81,7 +81,7 @@ public final class CcfLowPrioDataPointValues {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CcfLowPrioDataPointValues var2) ? false : Intrinsics.areEqual(this.assistModesHigher, var2.assistModesHigher);
+         return !(other instanceof CcfLowPrioDataPointValues otherCcfLowPrioDataPointValues) ? false : Intrinsics.areEqual(this.assistModesHigher, otherCcfLowPrioDataPointValues.assistModesHigher);
       }
    }
 }

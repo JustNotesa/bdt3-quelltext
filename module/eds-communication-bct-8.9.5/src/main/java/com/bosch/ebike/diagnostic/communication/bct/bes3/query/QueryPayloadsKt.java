@@ -15,20 +15,20 @@ public final class QueryPayloadsKt {
    @NotNull
    public static final QueryPayload createQueryPayload(@NotNull Object payload) {
       Intrinsics.checkNotNullParameter(payload, "payload");
-      Object var1 = payload;
-      QueryPayload var10000;
-      if (var1 instanceof Integer) {
-         var10000 = IntQueryPayload.box$impl(IntQueryPayload.constructor$impl(((Number)payload).intValue()));
-      } else if (var1 instanceof String) {
-         var10000 = StringQueryPayload.box$impl(StringQueryPayload.constructor$impl((String)payload));
+      Object payloadValue = payload;
+      QueryPayload queryPayload;
+      if (payloadValue instanceof Integer) {
+         queryPayload = IntQueryPayload.box$impl(IntQueryPayload.constructor$impl(((Number)payload).intValue()));
+      } else if (payloadValue instanceof String) {
+         queryPayload = StringQueryPayload.box$impl(StringQueryPayload.constructor$impl((String)payload));
       } else {
-         if (!(var1 instanceof QueryPayload)) {
+         if (!(payloadValue instanceof QueryPayload)) {
             throw new IllegalArgumentException("Can't create query payload from: " + payload);
          }
 
-         var10000 = (QueryPayload)payload;
+         queryPayload = (QueryPayload)payload;
       }
 
-      return var10000;
+      return queryPayload;
    }
 }

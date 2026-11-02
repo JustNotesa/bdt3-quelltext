@@ -210,35 +210,35 @@ public final class EntryDetailsActuatorTestStepStepResults {
    }
 
    public EntryDetailsActuatorTestStepStepResults(
-      StepResult var1,
-      StepResult var2,
-      StepResult var3,
-      StepResult var4,
-      StepResult var5,
-      StepResult var6,
-      StepResult var7,
-      StepResult var8,
-      StepResult var9,
-      StepResult var10,
-      StepResult var11,
-      StepResult var12,
-      StepResult var13,
-      StepResult var14,
-      StepResult var15,
-      StepResult var16,
-      StepResult var17,
-      StepResult var18,
-      StepResult var19,
-      StepResult var20,
-      StepResult var21,
-      StepResult var22,
-      StepResult var23,
-      StepResult var24,
-      StepResult var25,
-      int var26,
-      DefaultConstructorMarker var27
+      StepResult ABS_REAR_SENSOR_STEP,
+      StepResult ABS_WSS_FRONT_WHEEL,
+      StepResult ABS_WSS_REAR_WHEEL,
+      StepResult BBP_BATTERY_BUTTON_POWER,
+      StepResult BBP_LED_BLUE,
+      StepResult BDU_RIM_SENSOR,
+      StepResult BDU_REED_SENSOR,
+      StepResult BDU_LIGHT_POWER_PORT_STEP,
+      StepResult BRC_ILLUMINATE_SENSOR,
+      StepResult BRC_DARKEN_SENSOR,
+      StepResult BRC_BUTTON_PLUS,
+      StepResult BRC_BUTTON_MODE,
+      StepResult BRC_BUTTON_MINUS,
+      StepResult BRC_BUTTON_LEFT,
+      StepResult BRC_BUTTON_RIGHT,
+      StepResult BRC_BUTTON_CENTER,
+      StepResult BRC_BUTTON_POWER,
+      StepResult BRC_LED_RED,
+      StepResult BRC_LED_GREEN,
+      StepResult BRC_LED_BLUE,
+      StepResult BRC_LED_ORANGE,
+      StepResult BRC_LCD_RED,
+      StepResult BRC_LCD_GREEN,
+      StepResult BRC_LCD_BLUE,
+      StepResult BRC_LCD_WHITE,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var26 & 1) != 0 ? null : var1), ((var26 & 2) != 0 ? null : var2), ((var26 & 4) != 0 ? null : var3), ((var26 & 8) != 0 ? null : var4), ((var26 & 16) != 0 ? null : var5), ((var26 & 32) != 0 ? null : var6), ((var26 & 64) != 0 ? null : var7), ((var26 & 128) != 0 ? null : var8), ((var26 & 256) != 0 ? null : var9), ((var26 & 512) != 0 ? null : var10), ((var26 & 1024) != 0 ? null : var11), ((var26 & 2048) != 0 ? null : var12), ((var26 & 4096) != 0 ? null : var13), ((var26 & 8192) != 0 ? null : var14), ((var26 & 16384) != 0 ? null : var15), ((var26 & 32768) != 0 ? null : var16), ((var26 & 65536) != 0 ? null : var17), ((var26 & 131072) != 0 ? null : var18), ((var26 & 262144) != 0 ? null : var19), ((var26 & 524288) != 0 ? null : var20), ((var26 & 1048576) != 0 ? null : var21), ((var26 & 2097152) != 0 ? null : var22), ((var26 & 4194304) != 0 ? null : var23), ((var26 & 8388608) != 0 ? null : var24), ((var26 & 16777216) != 0 ? null : var25));
+      this(((mask & 1) != 0 ? null : ABS_REAR_SENSOR_STEP), ((mask & 2) != 0 ? null : ABS_WSS_FRONT_WHEEL), ((mask & 4) != 0 ? null : ABS_WSS_REAR_WHEEL), ((mask & 8) != 0 ? null : BBP_BATTERY_BUTTON_POWER), ((mask & 16) != 0 ? null : BBP_LED_BLUE), ((mask & 32) != 0 ? null : BDU_RIM_SENSOR), ((mask & 64) != 0 ? null : BDU_REED_SENSOR), ((mask & 128) != 0 ? null : BDU_LIGHT_POWER_PORT_STEP), ((mask & 256) != 0 ? null : BRC_ILLUMINATE_SENSOR), ((mask & 512) != 0 ? null : BRC_DARKEN_SENSOR), ((mask & 1024) != 0 ? null : BRC_BUTTON_PLUS), ((mask & 2048) != 0 ? null : BRC_BUTTON_MODE), ((mask & 4096) != 0 ? null : BRC_BUTTON_MINUS), ((mask & 8192) != 0 ? null : BRC_BUTTON_LEFT), ((mask & 16384) != 0 ? null : BRC_BUTTON_RIGHT), ((mask & 32768) != 0 ? null : BRC_BUTTON_CENTER), ((mask & 65536) != 0 ? null : BRC_BUTTON_POWER), ((mask & 131072) != 0 ? null : BRC_LED_RED), ((mask & 262144) != 0 ? null : BRC_LED_GREEN), ((mask & 524288) != 0 ? null : BRC_LED_BLUE), ((mask & 1048576) != 0 ? null : BRC_LED_ORANGE), ((mask & 2097152) != 0 ? null : BRC_LCD_RED), ((mask & 4194304) != 0 ? null : BRC_LCD_GREEN), ((mask & 8388608) != 0 ? null : BRC_LCD_BLUE), ((mask & 16777216) != 0 ? null : BRC_LCD_WHITE));
    }
 
    @Nullable
@@ -549,161 +549,161 @@ public final class EntryDetailsActuatorTestStepStepResults {
    }
 
    public static EntryDetailsActuatorTestStepStepResults copy$default(
-      EntryDetailsActuatorTestStepStepResults var0,
-      StepResult var1,
-      StepResult var2,
-      StepResult var3,
-      StepResult var4,
-      StepResult var5,
-      StepResult var6,
-      StepResult var7,
-      StepResult var8,
-      StepResult var9,
-      StepResult var10,
-      StepResult var11,
-      StepResult var12,
-      StepResult var13,
-      StepResult var14,
-      StepResult var15,
-      StepResult var16,
-      StepResult var17,
-      StepResult var18,
-      StepResult var19,
-      StepResult var20,
-      StepResult var21,
-      StepResult var22,
-      StepResult var23,
-      StepResult var24,
-      StepResult var25,
-      int var26,
-      Object var27
+      EntryDetailsActuatorTestStepStepResults instance,
+      StepResult ABS_REAR_SENSOR_STEP,
+      StepResult ABS_WSS_FRONT_WHEEL,
+      StepResult ABS_WSS_REAR_WHEEL,
+      StepResult BBP_BATTERY_BUTTON_POWER,
+      StepResult BBP_LED_BLUE,
+      StepResult BDU_RIM_SENSOR,
+      StepResult BDU_REED_SENSOR,
+      StepResult BDU_LIGHT_POWER_PORT_STEP,
+      StepResult BRC_ILLUMINATE_SENSOR,
+      StepResult BRC_DARKEN_SENSOR,
+      StepResult BRC_BUTTON_PLUS,
+      StepResult BRC_BUTTON_MODE,
+      StepResult BRC_BUTTON_MINUS,
+      StepResult BRC_BUTTON_LEFT,
+      StepResult BRC_BUTTON_RIGHT,
+      StepResult BRC_BUTTON_CENTER,
+      StepResult BRC_BUTTON_POWER,
+      StepResult BRC_LED_RED,
+      StepResult BRC_LED_GREEN,
+      StepResult BRC_LED_BLUE,
+      StepResult BRC_LED_ORANGE,
+      StepResult BRC_LCD_RED,
+      StepResult BRC_LCD_GREEN,
+      StepResult BRC_LCD_BLUE,
+      StepResult BRC_LCD_WHITE,
+      int mask,
+      Object marker
    ) {
-      if ((var26 & 1) != 0) {
-         var1 = var0.ABS_REAR_SENSOR_STEP;
+      if ((mask & 1) != 0) {
+         ABS_REAR_SENSOR_STEP = instance.ABS_REAR_SENSOR_STEP;
       }
 
-      if ((var26 & 2) != 0) {
-         var2 = var0.ABS_WSS_FRONT_WHEEL;
+      if ((mask & 2) != 0) {
+         ABS_WSS_FRONT_WHEEL = instance.ABS_WSS_FRONT_WHEEL;
       }
 
-      if ((var26 & 4) != 0) {
-         var3 = var0.ABS_WSS_REAR_WHEEL;
+      if ((mask & 4) != 0) {
+         ABS_WSS_REAR_WHEEL = instance.ABS_WSS_REAR_WHEEL;
       }
 
-      if ((var26 & 8) != 0) {
-         var4 = var0.BBP_BATTERY_BUTTON_POWER;
+      if ((mask & 8) != 0) {
+         BBP_BATTERY_BUTTON_POWER = instance.BBP_BATTERY_BUTTON_POWER;
       }
 
-      if ((var26 & 16) != 0) {
-         var5 = var0.BBP_LED_BLUE;
+      if ((mask & 16) != 0) {
+         BBP_LED_BLUE = instance.BBP_LED_BLUE;
       }
 
-      if ((var26 & 32) != 0) {
-         var6 = var0.BDU_RIM_SENSOR;
+      if ((mask & 32) != 0) {
+         BDU_RIM_SENSOR = instance.BDU_RIM_SENSOR;
       }
 
-      if ((var26 & 64) != 0) {
-         var7 = var0.BDU_REED_SENSOR;
+      if ((mask & 64) != 0) {
+         BDU_REED_SENSOR = instance.BDU_REED_SENSOR;
       }
 
-      if ((var26 & 128) != 0) {
-         var8 = var0.BDU_LIGHT_POWER_PORT_STEP;
+      if ((mask & 128) != 0) {
+         BDU_LIGHT_POWER_PORT_STEP = instance.BDU_LIGHT_POWER_PORT_STEP;
       }
 
-      if ((var26 & 256) != 0) {
-         var9 = var0.BRC_ILLUMINATE_SENSOR;
+      if ((mask & 256) != 0) {
+         BRC_ILLUMINATE_SENSOR = instance.BRC_ILLUMINATE_SENSOR;
       }
 
-      if ((var26 & 512) != 0) {
-         var10 = var0.BRC_DARKEN_SENSOR;
+      if ((mask & 512) != 0) {
+         BRC_DARKEN_SENSOR = instance.BRC_DARKEN_SENSOR;
       }
 
-      if ((var26 & 1024) != 0) {
-         var11 = var0.BRC_BUTTON_PLUS;
+      if ((mask & 1024) != 0) {
+         BRC_BUTTON_PLUS = instance.BRC_BUTTON_PLUS;
       }
 
-      if ((var26 & 2048) != 0) {
-         var12 = var0.BRC_BUTTON_MODE;
+      if ((mask & 2048) != 0) {
+         BRC_BUTTON_MODE = instance.BRC_BUTTON_MODE;
       }
 
-      if ((var26 & 4096) != 0) {
-         var13 = var0.BRC_BUTTON_MINUS;
+      if ((mask & 4096) != 0) {
+         BRC_BUTTON_MINUS = instance.BRC_BUTTON_MINUS;
       }
 
-      if ((var26 & 8192) != 0) {
-         var14 = var0.BRC_BUTTON_LEFT;
+      if ((mask & 8192) != 0) {
+         BRC_BUTTON_LEFT = instance.BRC_BUTTON_LEFT;
       }
 
-      if ((var26 & 16384) != 0) {
-         var15 = var0.BRC_BUTTON_RIGHT;
+      if ((mask & 16384) != 0) {
+         BRC_BUTTON_RIGHT = instance.BRC_BUTTON_RIGHT;
       }
 
-      if ((var26 & 32768) != 0) {
-         var16 = var0.BRC_BUTTON_CENTER;
+      if ((mask & 32768) != 0) {
+         BRC_BUTTON_CENTER = instance.BRC_BUTTON_CENTER;
       }
 
-      if ((var26 & 65536) != 0) {
-         var17 = var0.BRC_BUTTON_POWER;
+      if ((mask & 65536) != 0) {
+         BRC_BUTTON_POWER = instance.BRC_BUTTON_POWER;
       }
 
-      if ((var26 & 131072) != 0) {
-         var18 = var0.BRC_LED_RED;
+      if ((mask & 131072) != 0) {
+         BRC_LED_RED = instance.BRC_LED_RED;
       }
 
-      if ((var26 & 262144) != 0) {
-         var19 = var0.BRC_LED_GREEN;
+      if ((mask & 262144) != 0) {
+         BRC_LED_GREEN = instance.BRC_LED_GREEN;
       }
 
-      if ((var26 & 524288) != 0) {
-         var20 = var0.BRC_LED_BLUE;
+      if ((mask & 524288) != 0) {
+         BRC_LED_BLUE = instance.BRC_LED_BLUE;
       }
 
-      if ((var26 & 1048576) != 0) {
-         var21 = var0.BRC_LED_ORANGE;
+      if ((mask & 1048576) != 0) {
+         BRC_LED_ORANGE = instance.BRC_LED_ORANGE;
       }
 
-      if ((var26 & 2097152) != 0) {
-         var22 = var0.BRC_LCD_RED;
+      if ((mask & 2097152) != 0) {
+         BRC_LCD_RED = instance.BRC_LCD_RED;
       }
 
-      if ((var26 & 4194304) != 0) {
-         var23 = var0.BRC_LCD_GREEN;
+      if ((mask & 4194304) != 0) {
+         BRC_LCD_GREEN = instance.BRC_LCD_GREEN;
       }
 
-      if ((var26 & 8388608) != 0) {
-         var24 = var0.BRC_LCD_BLUE;
+      if ((mask & 8388608) != 0) {
+         BRC_LCD_BLUE = instance.BRC_LCD_BLUE;
       }
 
-      if ((var26 & 16777216) != 0) {
-         var25 = var0.BRC_LCD_WHITE;
+      if ((mask & 16777216) != 0) {
+         BRC_LCD_WHITE = instance.BRC_LCD_WHITE;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25
+      return instance.copy(
+         ABS_REAR_SENSOR_STEP,
+         ABS_WSS_FRONT_WHEEL,
+         ABS_WSS_REAR_WHEEL,
+         BBP_BATTERY_BUTTON_POWER,
+         BBP_LED_BLUE,
+         BDU_RIM_SENSOR,
+         BDU_REED_SENSOR,
+         BDU_LIGHT_POWER_PORT_STEP,
+         BRC_ILLUMINATE_SENSOR,
+         BRC_DARKEN_SENSOR,
+         BRC_BUTTON_PLUS,
+         BRC_BUTTON_MODE,
+         BRC_BUTTON_MINUS,
+         BRC_BUTTON_LEFT,
+         BRC_BUTTON_RIGHT,
+         BRC_BUTTON_CENTER,
+         BRC_BUTTON_POWER,
+         BRC_LED_RED,
+         BRC_LED_GREEN,
+         BRC_LED_BLUE,
+         BRC_LED_ORANGE,
+         BRC_LCD_RED,
+         BRC_LCD_GREEN,
+         BRC_LCD_BLUE,
+         BRC_LCD_WHITE
       );
    }
 
@@ -796,56 +796,56 @@ public final class EntryDetailsActuatorTestStepStepResults {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsActuatorTestStepStepResults var2)) {
+      } else if (!(other instanceof EntryDetailsActuatorTestStepStepResults otherEntryDetailsActuatorTestStepStepResults)) {
          return false;
-      } else if (this.ABS_REAR_SENSOR_STEP != var2.ABS_REAR_SENSOR_STEP) {
+      } else if (this.ABS_REAR_SENSOR_STEP != otherEntryDetailsActuatorTestStepStepResults.ABS_REAR_SENSOR_STEP) {
          return false;
-      } else if (this.ABS_WSS_FRONT_WHEEL != var2.ABS_WSS_FRONT_WHEEL) {
+      } else if (this.ABS_WSS_FRONT_WHEEL != otherEntryDetailsActuatorTestStepStepResults.ABS_WSS_FRONT_WHEEL) {
          return false;
-      } else if (this.ABS_WSS_REAR_WHEEL != var2.ABS_WSS_REAR_WHEEL) {
+      } else if (this.ABS_WSS_REAR_WHEEL != otherEntryDetailsActuatorTestStepStepResults.ABS_WSS_REAR_WHEEL) {
          return false;
-      } else if (this.BBP_BATTERY_BUTTON_POWER != var2.BBP_BATTERY_BUTTON_POWER) {
+      } else if (this.BBP_BATTERY_BUTTON_POWER != otherEntryDetailsActuatorTestStepStepResults.BBP_BATTERY_BUTTON_POWER) {
          return false;
-      } else if (this.BBP_LED_BLUE != var2.BBP_LED_BLUE) {
+      } else if (this.BBP_LED_BLUE != otherEntryDetailsActuatorTestStepStepResults.BBP_LED_BLUE) {
          return false;
-      } else if (this.BDU_RIM_SENSOR != var2.BDU_RIM_SENSOR) {
+      } else if (this.BDU_RIM_SENSOR != otherEntryDetailsActuatorTestStepStepResults.BDU_RIM_SENSOR) {
          return false;
-      } else if (this.BDU_REED_SENSOR != var2.BDU_REED_SENSOR) {
+      } else if (this.BDU_REED_SENSOR != otherEntryDetailsActuatorTestStepStepResults.BDU_REED_SENSOR) {
          return false;
-      } else if (this.BDU_LIGHT_POWER_PORT_STEP != var2.BDU_LIGHT_POWER_PORT_STEP) {
+      } else if (this.BDU_LIGHT_POWER_PORT_STEP != otherEntryDetailsActuatorTestStepStepResults.BDU_LIGHT_POWER_PORT_STEP) {
          return false;
-      } else if (this.BRC_ILLUMINATE_SENSOR != var2.BRC_ILLUMINATE_SENSOR) {
+      } else if (this.BRC_ILLUMINATE_SENSOR != otherEntryDetailsActuatorTestStepStepResults.BRC_ILLUMINATE_SENSOR) {
          return false;
-      } else if (this.BRC_DARKEN_SENSOR != var2.BRC_DARKEN_SENSOR) {
+      } else if (this.BRC_DARKEN_SENSOR != otherEntryDetailsActuatorTestStepStepResults.BRC_DARKEN_SENSOR) {
          return false;
-      } else if (this.BRC_BUTTON_PLUS != var2.BRC_BUTTON_PLUS) {
+      } else if (this.BRC_BUTTON_PLUS != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_PLUS) {
          return false;
-      } else if (this.BRC_BUTTON_MODE != var2.BRC_BUTTON_MODE) {
+      } else if (this.BRC_BUTTON_MODE != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_MODE) {
          return false;
-      } else if (this.BRC_BUTTON_MINUS != var2.BRC_BUTTON_MINUS) {
+      } else if (this.BRC_BUTTON_MINUS != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_MINUS) {
          return false;
-      } else if (this.BRC_BUTTON_LEFT != var2.BRC_BUTTON_LEFT) {
+      } else if (this.BRC_BUTTON_LEFT != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_LEFT) {
          return false;
-      } else if (this.BRC_BUTTON_RIGHT != var2.BRC_BUTTON_RIGHT) {
+      } else if (this.BRC_BUTTON_RIGHT != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_RIGHT) {
          return false;
-      } else if (this.BRC_BUTTON_CENTER != var2.BRC_BUTTON_CENTER) {
+      } else if (this.BRC_BUTTON_CENTER != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_CENTER) {
          return false;
-      } else if (this.BRC_BUTTON_POWER != var2.BRC_BUTTON_POWER) {
+      } else if (this.BRC_BUTTON_POWER != otherEntryDetailsActuatorTestStepStepResults.BRC_BUTTON_POWER) {
          return false;
-      } else if (this.BRC_LED_RED != var2.BRC_LED_RED) {
+      } else if (this.BRC_LED_RED != otherEntryDetailsActuatorTestStepStepResults.BRC_LED_RED) {
          return false;
-      } else if (this.BRC_LED_GREEN != var2.BRC_LED_GREEN) {
+      } else if (this.BRC_LED_GREEN != otherEntryDetailsActuatorTestStepStepResults.BRC_LED_GREEN) {
          return false;
-      } else if (this.BRC_LED_BLUE != var2.BRC_LED_BLUE) {
+      } else if (this.BRC_LED_BLUE != otherEntryDetailsActuatorTestStepStepResults.BRC_LED_BLUE) {
          return false;
-      } else if (this.BRC_LED_ORANGE != var2.BRC_LED_ORANGE) {
+      } else if (this.BRC_LED_ORANGE != otherEntryDetailsActuatorTestStepStepResults.BRC_LED_ORANGE) {
          return false;
-      } else if (this.BRC_LCD_RED != var2.BRC_LCD_RED) {
+      } else if (this.BRC_LCD_RED != otherEntryDetailsActuatorTestStepStepResults.BRC_LCD_RED) {
          return false;
-      } else if (this.BRC_LCD_GREEN != var2.BRC_LCD_GREEN) {
+      } else if (this.BRC_LCD_GREEN != otherEntryDetailsActuatorTestStepStepResults.BRC_LCD_GREEN) {
          return false;
       } else {
-         return this.BRC_LCD_BLUE != var2.BRC_LCD_BLUE ? false : this.BRC_LCD_WHITE == var2.BRC_LCD_WHITE;
+         return this.BRC_LCD_BLUE != otherEntryDetailsActuatorTestStepStepResults.BRC_LCD_BLUE ? false : this.BRC_LCD_WHITE == otherEntryDetailsActuatorTestStepStepResults.BRC_LCD_WHITE;
       }
    }
 

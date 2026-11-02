@@ -147,17 +147,17 @@ public abstract class ServicesInitializer extends AbstractService {
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
                Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(ServicesInitializer.access$getCollectedDependencies$p(this.this$0));
-               Sequence var10000 = SequencesKt.filter(
+               Sequence filteredSequence = SequencesKt.filter(
                   $this$filterIsInstance$iv, ServicesInitializer$doInit$1$invokeSuspend$$inlined$filterIsInstance$1.INSTANCE
                );
                Intrinsics.checkNotNull(
-                  var10000, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+                  filteredSequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
                );
-               Collection $this$toTypedArray$iv = SequencesKt.toList(SequencesKt.map(var10000, ServicesInitializer.doInit$1.$1.INSTANCE));
+               Collection $this$toTypedArray$iv = SequencesKt.toList(SequencesKt.map(filteredSequence, ServicesInitializer.doInit$1.$1.INSTANCE));
                Collection thisCollection$iv = $this$toTypedArray$iv;
-               Object[] var21 = thisCollection$iv.toArray(new StateFlow[0]);
-               Intrinsics.checkNotNull(var21, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
-               Flow[] flows$iv = (StateFlow[])var21;
+               Object[] initializationErrorsFlowsRaw = thisCollection$iv.toArray(new StateFlow[0]);
+               Intrinsics.checkNotNull(initializationErrorsFlowsRaw, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
+               Flow[] flows$iv = (StateFlow[])initializationErrorsFlowsRaw;
                flows$iv = Arrays.copyOf(flows$iv, flows$iv.length);
                FlowKt.launchIn(
                   FlowKt.onEach(
@@ -175,12 +175,12 @@ public abstract class ServicesInitializer extends AbstractService {
                );
                Collection $this$toTypedArray$ivx = servicesInitialized;
                Collection thisCollection$ivx = $this$toTypedArray$ivx;
-               Object[] var22 = thisCollection$ivx.toArray(new StateFlow[0]);
-               Intrinsics.checkNotNull(var22, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
-               StateFlow[] var12 = (StateFlow[])var22;
-               Flow[] var13 = Arrays.copyOf(var12, var12.length);
-               ServicesInitializer var17 = this.this$0;
-               FlowKt.launchIn(new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2(var13, var17, servicesInitialized), $this$launch);
+               Object[] initializedFlowsRaw = thisCollection$ivx.toArray(new StateFlow[0]);
+               Intrinsics.checkNotNull(initializedFlowsRaw, "null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
+               StateFlow[] initializedFlows = (StateFlow[])initializedFlowsRaw;
+               Flow[] initializedFlowsCopy = Arrays.copyOf(initializedFlows, initializedFlows.length);
+               ServicesInitializer initializer = this.this$0;
+               FlowKt.launchIn(new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2(initializedFlowsCopy, initializer, servicesInitialized), $this$launch);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -190,9 +190,9 @@ public abstract class ServicesInitializer extends AbstractService {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServicesInitializer.doInit$1 var3 = new ServicesInitializer.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         ServicesInitializer.doInit$1 continuation = new ServicesInitializer.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -259,9 +259,9 @@ public abstract class ServicesInitializer extends AbstractService {
          @NotNull
          @Override
          public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServicesInitializer.doInit$1.$3 var3 = new ServicesInitializer.doInit$1.$3(this.this$0, $completion);
-            var3.L$0 = value;
-            return var3;
+            ServicesInitializer.doInit$1.$3 continuation = new ServicesInitializer.doInit$1.$3(this.this$0, $completion);
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable
@@ -287,10 +287,10 @@ public abstract class ServicesInitializer extends AbstractService {
          @Nullable
          public final StateFlow<Boolean> invoke(@NotNull Initializable it) {
             Intrinsics.checkNotNullParameter(it, "it");
-            Initializable var2 = it;
-            return var2 instanceof ServicesInitializer
+            Initializable initializable = it;
+            return initializable instanceof ServicesInitializer
                ? ((ServicesInitializer)it).getAllServicesInitialized()
-               : (var2 instanceof IService ? ((IService)it).isInitialized() : null);
+               : (initializable instanceof IService ? ((IService)it).isInitialized() : null);
          }
       }
    }
@@ -319,10 +319,10 @@ public abstract class ServicesInitializer extends AbstractService {
       @NotNull
       public final Boolean invoke(@NotNull Initializable it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Initializable var2 = it;
-         return var2 instanceof ServicesInitializer
+         Initializable initializable = it;
+         return initializable instanceof ServicesInitializer
             ? ((ServicesInitializer)it).getAllServicesInitialized().getValue()
-            : (var2 instanceof IService ? ((IService)it).isInitialized().getValue() : true);
+            : (initializable instanceof IService ? ((IService)it).isInitialized().getValue() : true);
       }
    }
 
@@ -350,10 +350,10 @@ public abstract class ServicesInitializer extends AbstractService {
       @NotNull
       public final List<IService> invoke(@NotNull Initializable it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Initializable var2 = it;
-         return var2 instanceof ServicesInitializer
+         Initializable initializable = it;
+         return initializable instanceof ServicesInitializer
             ? (List<IService>)CollectionsKt.plus((Collection)CollectionsKt.listOf(it), (Iterable)((ServicesInitializer)it).getUninitialized())
-            : (var2 instanceof IService ? (List<IService>)(Object)CollectionsKt.listOf(it) : CollectionsKt.<IService>emptyList());
+            : (initializable instanceof IService ? (List<IService>)(Object)CollectionsKt.listOf(it) : CollectionsKt.<IService>emptyList());
       }
    }
 }

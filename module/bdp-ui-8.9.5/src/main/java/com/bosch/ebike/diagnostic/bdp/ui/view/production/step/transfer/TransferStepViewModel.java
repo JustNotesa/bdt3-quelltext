@@ -75,6 +75,6 @@ public class TransferStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      TransferStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2, CertificateCalloutBehaviour var3);
+      TransferStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner, CertificateCalloutBehaviour certificateCalloutBehaviour);
    }
 }

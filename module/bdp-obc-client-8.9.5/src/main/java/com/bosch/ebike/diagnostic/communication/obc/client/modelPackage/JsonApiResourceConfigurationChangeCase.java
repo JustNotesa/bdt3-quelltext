@@ -72,18 +72,18 @@ public final class JsonApiResourceConfigurationChangeCase {
    }
 
    public JsonApiResourceConfigurationChangeCase(
-      JsonApiResourceConfigurationChangeCase.Type var1,
-      String var2,
-      ConfigurationChangeCase var3,
-      JsonApiResourceConfigurationChangeCaseLinks var4,
-      int var5,
-      DefaultConstructorMarker var6
+      JsonApiResourceConfigurationChangeCase.Type type,
+      String id,
+      ConfigurationChangeCase attributes,
+      JsonApiResourceConfigurationChangeCaseLinks links,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         (String)((var5 & 2) != 0 ? null : var2),
-         (ConfigurationChangeCase)((var5 & 4) != 0 ? null : var3),
-         (JsonApiResourceConfigurationChangeCaseLinks)((var5 & 8) != 0 ? null : var4)
+         type,
+         (String)((mask & 2) != 0 ? null : id),
+         (ConfigurationChangeCase)((mask & 4) != 0 ? null : attributes),
+         (JsonApiResourceConfigurationChangeCaseLinks)((mask & 8) != 0 ? null : links)
       );
    }
 
@@ -139,31 +139,31 @@ public final class JsonApiResourceConfigurationChangeCase {
    }
 
    public static JsonApiResourceConfigurationChangeCase copy$default(
-      JsonApiResourceConfigurationChangeCase var0,
-      JsonApiResourceConfigurationChangeCase.Type var1,
-      String var2,
-      ConfigurationChangeCase var3,
-      JsonApiResourceConfigurationChangeCaseLinks var4,
-      int var5,
-      Object var6
+      JsonApiResourceConfigurationChangeCase self,
+      JsonApiResourceConfigurationChangeCase.Type type,
+      String id,
+      ConfigurationChangeCase attributes,
+      JsonApiResourceConfigurationChangeCaseLinks links,
+      int mask,
+      Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = self.type;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = self.id;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.links;
+      if ((mask & 8) != 0) {
+         links = self.links;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(type, id, attributes, links);
    }
 
    @NotNull
@@ -184,14 +184,14 @@ public final class JsonApiResourceConfigurationChangeCase {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiResourceConfigurationChangeCase var2)) {
+      } else if (!(other instanceof JsonApiResourceConfigurationChangeCase otherJsonApiResourceConfigurationChangeCase)) {
          return false;
-      } else if (this.type != var2.type) {
+      } else if (this.type != otherJsonApiResourceConfigurationChangeCase.type) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherJsonApiResourceConfigurationChangeCase.id)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.attributes, var2.attributes) ? false : Intrinsics.areEqual(this.links, var2.links);
+         return !Intrinsics.areEqual(this.attributes, otherJsonApiResourceConfigurationChangeCase.attributes) ? false : Intrinsics.areEqual(this.links, otherJsonApiResourceConfigurationChangeCase.links);
       }
    }
 

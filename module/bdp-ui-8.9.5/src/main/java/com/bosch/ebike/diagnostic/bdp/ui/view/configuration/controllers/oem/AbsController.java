@@ -544,6 +544,6 @@ public class AbsController extends ConfigurationDetailsController {
    }
 
    public interface Factory {
-      AbsController get(AbsTileViewModel var1);
+      AbsController get(AbsTileViewModel model);
    }
 }

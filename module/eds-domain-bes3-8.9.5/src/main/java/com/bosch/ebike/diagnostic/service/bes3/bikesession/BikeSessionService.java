@@ -148,11 +148,11 @@ public final class BikeSessionService extends AbstractService {
 
    private final void closeSessionIfOpen() {
       if (this.session.getSessionId() != null) {
-         UUID var10003 = this.session.getSessionId();
-         Intrinsics.checkNotNull(var10003);
-         UUID var10004 = this.session.getBikeId();
-         Intrinsics.checkNotNull(var10004);
-         this.updateSession(new BikeSession.Closing(var10003, var10004, BikeSession$Closing$SubState$Closing.INSTANCE));
+         UUID sessionId = this.session.getSessionId();
+         Intrinsics.checkNotNull(sessionId);
+         UUID bikeId = this.session.getBikeId();
+         Intrinsics.checkNotNull(bikeId);
+         this.updateSession(new BikeSession.Closing(sessionId, bikeId, BikeSession$Closing$SubState$Closing.INSTANCE));
          this.updateSession(new BikeSession.Closed(BikeSession$Closed$SubState$Closed.INSTANCE));
       }
    }
@@ -180,9 +180,9 @@ public final class BikeSessionService extends AbstractService {
          if (currSession instanceof BikeSession.Closed
             && Intrinsics.areEqual(((BikeSession.Closed)currSession).getSubState(), BikeSession.Closed.SubState.WaitingForBike.INSTANCE)) {
             this.setIdConflictSolved = null;
-            UUID var10003 = UUID.randomUUID();
-            Intrinsics.checkNotNullExpressionValue(var10003, "randomUUID()");
-            this.updateSession(new BikeSession.Passive(var10003, newBikeId, BikeSession.Passive.SubState.Disconnected.INSTANCE));
+            UUID newSessionId = UUID.randomUUID();
+            Intrinsics.checkNotNullExpressionValue(newSessionId, "randomUUID()");
+            this.updateSession(new BikeSession.Passive(newSessionId, newBikeId, BikeSession.Passive.SubState.Disconnected.INSTANCE));
             return true;
          }
       }
@@ -193,9 +193,9 @@ public final class BikeSessionService extends AbstractService {
    private final void update() {
       if (this.brcBikeId == null) {
          if (this.session instanceof BikeSession.Active) {
-            BikeSession var10000 = this.session;
+            BikeSession activeSessionRaw = this.session;
             Intrinsics.checkNotNull(this.session, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.service.bes3.bikesession.BikeSession.Active");
-            BikeSession.Active activeSession = (BikeSession.Active)var10000;
+            BikeSession.Active activeSession = (BikeSession.Active)activeSessionRaw;
             this.updateSession(
                new BikeSession.Passive(activeSession.getSessionId(), activeSession.getBikeId(), BikeSession.Passive.SubState.Disconnected.INSTANCE)
             );
@@ -212,27 +212,27 @@ public final class BikeSessionService extends AbstractService {
                this.closeSessionIfOpen();
             }
 
-            BikeSession.Active var10001;
-            UUID var2 = this.session.getSessionId();
-            if (var2 == null) {
-               var2 = UUID.randomUUID();
+            BikeSession.Active newActiveSession;
+            UUID sessionId = this.session.getSessionId();
+            if (sessionId == null) {
+               sessionId = UUID.randomUUID();
             }
 
-            Intrinsics.checkNotNullExpressionValue(var2, "session.sessionId?:UUID.randomUUID()");
-            UUID var3 = this.brcBikeId;
+            Intrinsics.checkNotNullExpressionValue(sessionId, "session.sessionId?:UUID.randomUUID()");
+            UUID brcBikeIdValue = this.brcBikeId;
             Intrinsics.checkNotNull(this.brcBikeId);
-            var10001 = new BikeSession.Active(var2, var3, BikeSession.Active.SubState.NoIdConflict.INSTANCE);
-            this.updateSession(var10001);
+            newActiveSession = new BikeSession.Active(sessionId, brcBikeIdValue, BikeSession.Active.SubState.NoIdConflict.INSTANCE);
+            this.updateSession(newActiveSession);
          } else if (this.session.getBikeId() != null
             && (Intrinsics.areEqual(this.session.getBikeId(), this.brcBikeId) || Intrinsics.areEqual(this.session.getBikeId(), this.bduBikeId))) {
-            UUID var10003 = this.session.getSessionId();
-            Intrinsics.checkNotNull(var10003);
-            UUID var10004 = this.session.getBikeId();
-            Intrinsics.checkNotNull(var10004);
+            UUID currentSessionId = this.session.getSessionId();
+            Intrinsics.checkNotNull(currentSessionId);
+            UUID currentBikeId = this.session.getBikeId();
+            Intrinsics.checkNotNull(currentBikeId);
             this.updateSession(
                new BikeSession.Active(
-                  var10003,
-                  var10004,
+                  currentSessionId,
+                  currentBikeId,
                   Intrinsics.areEqual(this.session.getBikeId(), this.brcBikeId)
                      ? BikeSession.Active.SubState.ConflictingBdu.INSTANCE
                      : BikeSession.Active.SubState.ConflictingBrc.INSTANCE

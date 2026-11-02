@@ -58,10 +58,10 @@ public abstract class Resource {
    public static final Resource.Companion Companion = new Resource.Companion(null);
 
    @NotNull
-   public abstract Either<ErrorResult, byte[]> getContents(int var1);
+   public abstract Either<ErrorResult, byte[]> getContents(int offset);
 
    @Nullable
-   public abstract ErrorResult writeBuffer(@NotNull ByteBuffer var1);
+   public abstract ErrorResult writeBuffer(@NotNull ByteBuffer b);
 
    @Nullable
    public abstract Long getSize();
@@ -181,9 +181,9 @@ public abstract class Resource {
       @NotNull
       @Override
       public Either<ErrorResult, byte[]> getContents(int offset) {
-         Either var10000 = Either.right(Resource.Companion.getPartial(this.content, offset));
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(getPartial(content, offset))");
-         return var10000;
+         Either rightValue = Either.right(Resource.Companion.getPartial(this.content, offset));
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right(getPartial(content, offset))");
+         return rightValue;
       }
 
       @NotNull
@@ -210,16 +210,16 @@ public abstract class Resource {
          return new Resource.Direct(id, content);
       }
 
-      public static Resource.Direct copy$default(Resource.Direct var0, String var1, byte[] var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.getId();
+      public static Resource.Direct copy$default(Resource.Direct this$0, String id, byte[] content, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            id = this$0.getId();
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.content;
+         if ((mask & 2) != 0) {
+            content = this$0.content;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(id, content);
       }
 
       @NotNull
@@ -238,10 +238,10 @@ public abstract class Resource {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Resource.Direct var2)) {
+         } else if (!(other instanceof Resource.Direct otherDirect)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getId(), var2.getId()) ? false : Intrinsics.areEqual(this.content, var2.content);
+            return !Intrinsics.areEqual(this.getId(), otherDirect.getId()) ? false : Intrinsics.areEqual(this.content, otherDirect.content);
          }
       }
    }
@@ -316,50 +316,50 @@ public abstract class Resource {
       @Nullable
       @Override
       public Long getSize() {
-         Long var1;
+         Long size;
          try {
-            var1 = Files.size(this.p);
+            size = Files.size(this.p);
          } catch (Exception e) {
-            var1 = (Long)null;
+            size = (Long)null;
          }
 
-         return var1;
+         return size;
       }
 
       @NotNull
       @Override
       public Either<ErrorResult, byte[]> getContents(int offset) {
-         Either var2;
+         Either result;
          try {
-            File var17 = this.p.toFile();
-            Intrinsics.checkNotNullExpressionValue(var17, "p.toFile()");
-            File var4 = var17;
-            FileInputStream stream = new FileInputStream(var4);
-            var var15 = stream;
-            Throwable var5 = null;
+            File file = this.p.toFile();
+            Intrinsics.checkNotNullExpressionValue(file, "p.toFile()");
+            File fileForStream = file;
+            FileInputStream stream = new FileInputStream(fileForStream);
+            var closeableStream = stream;
+            Throwable inputStreamThrowable = null;
 
-            Either var16;
+            Either rightValue;
             try {
-               FileInputStream it = var15;
+               FileInputStream it = closeableStream;
                stream.skip(offset);
-               var16 = Either.right(stream.readAllBytes());
-            } catch (Throwable var11) {
-               var5 = var11;
-               throw var11;
+               rightValue = Either.right(stream.readAllBytes());
+            } catch (Throwable caughtThrowable) {
+               inputStreamThrowable = caughtThrowable;
+               throw caughtThrowable;
             } finally {
-               CloseableKt.closeFinally(var15, var5);
+               CloseableKt.closeFinally(closeableStream, inputStreamThrowable);
             }
 
-            var2 = var16;
-            Intrinsics.checkNotNullExpressionValue(var2, "{\n        val stream = p\u2026ytes())\n        }\n      }");
-            var2 = var2;
+            result = rightValue;
+            Intrinsics.checkNotNullExpressionValue(result, "{\n        val stream = p\u2026ytes())\n        }\n      }");
+            result = result;
          } catch (Exception e) {
-            Either var10000 = Either.left(new ErrorResult.ExceptionThrown(e));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n        Either.left(Er\u2026ceptionThrown(e))\n      }");
-            var2 = var10000;
+            Either leftValue = Either.left(new ErrorResult.ExceptionThrown(e));
+            Intrinsics.checkNotNullExpressionValue(leftValue, "{\n        Either.left(Er\u2026ceptionThrown(e))\n      }");
+            result = leftValue;
          }
 
-         return var2;
+         return result;
       }
 
       @Nullable
@@ -367,29 +367,29 @@ public abstract class Resource {
       public ErrorResult writeBuffer(@NotNull ByteBuffer b) {
          Intrinsics.checkNotNullParameter(b, "b");
 
-         ErrorResult var2;
+         ErrorResult result;
          try {
-            Path var10000 = this.p;
-            OpenOption[] var12 = new OpenOption[]{StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING};
-            var var13 = Files.newByteChannel(var10000, var12);
+            Path path = this.p;
+            OpenOption[] options = new OpenOption[]{StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING};
+            var channel = Files.newByteChannel(path, options);
             Throwable e = null;
 
             try {
-               SeekableByteChannel openResourceForPushs = (SeekableByteChannel)var13;
-               int var14 = openResourceForPushs.write(b);
-            } catch (Throwable var9) {
-               e = var9;
-               throw var9;
+               SeekableByteChannel openResourceForPushs = (SeekableByteChannel)channel;
+               int writtenBytes = openResourceForPushs.write(b);
+            } catch (Throwable caughtThrowable) {
+               e = caughtThrowable;
+               throw caughtThrowable;
             } finally {
-               CloseableKt.closeFinally(var13, e);
+               CloseableKt.closeFinally(channel, e);
             }
 
-            var2 = (ErrorResult)null;
+            result = (ErrorResult)null;
          } catch (IOException e) {
-            var2 = new ErrorResult.ExceptionThrown(e);
+            result = new ErrorResult.ExceptionThrown(e);
          }
 
-         return var2;
+         return result;
       }
 
       @NotNull
@@ -409,16 +409,16 @@ public abstract class Resource {
          return new Resource.PathBased(id, p);
       }
 
-      public static Resource.PathBased copy$default(Resource.PathBased var0, String var1, Path var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.getId();
+      public static Resource.PathBased copy$default(Resource.PathBased this$0, String id, Path p, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            id = this$0.getId();
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.p;
+         if ((mask & 2) != 0) {
+            p = this$0.p;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(id, p);
       }
 
       @NotNull
@@ -437,10 +437,10 @@ public abstract class Resource {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Resource.PathBased var2)) {
+         } else if (!(other instanceof Resource.PathBased otherPathBased)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getId(), var2.getId()) ? false : Intrinsics.areEqual(this.p, var2.p);
+            return !Intrinsics.areEqual(this.getId(), otherPathBased.getId()) ? false : Intrinsics.areEqual(this.p, otherPathBased.p);
          }
       }
    }

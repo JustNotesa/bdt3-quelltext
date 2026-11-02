@@ -53,8 +53,8 @@ public final class UpdateSetJsonApiRequest {
       this.application = application;
    }
 
-   public UpdateSetJsonApiRequest(List var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(var1, ((var3 & 2) != 0 ? null : var2));
+   public UpdateSetJsonApiRequest(List components, String application, int mask, DefaultConstructorMarker marker) {
+      this(components, ((mask & 2) != 0 ? null : application));
    }
 
    @NotNull
@@ -85,16 +85,16 @@ public final class UpdateSetJsonApiRequest {
       return new UpdateSetJsonApiRequest(components, application);
    }
 
-   public static UpdateSetJsonApiRequest copy$default(UpdateSetJsonApiRequest var0, List var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.components;
+   public static UpdateSetJsonApiRequest copy$default(UpdateSetJsonApiRequest self, List components, String application, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         components = self.components;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.application;
+      if ((mask & 2) != 0) {
+         application = self.application;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(components, application);
    }
 
    @NotNull
@@ -119,7 +119,7 @@ public final class UpdateSetJsonApiRequest {
          return false;
       }
 
-      UpdateSetJsonApiRequest var2 = (UpdateSetJsonApiRequest)other;
-      return !Intrinsics.areEqual(this.components, var2.components) ? false : Intrinsics.areEqual(this.application, var2.application);
+      UpdateSetJsonApiRequest otherRequest = (UpdateSetJsonApiRequest)other;
+      return !Intrinsics.areEqual(this.components, otherRequest.components) ? false : Intrinsics.areEqual(this.application, otherRequest.application);
    }
 }

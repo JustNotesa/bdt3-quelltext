@@ -9,7 +9,12 @@ import org.jetbrains.annotations.Nullable;
 
 public interface ServiceIntervalPopupProvider {
    BdPopupControl<PopupResultSet> getServiceInterval(
-      Consumer<PopupResultSet> var1, @Nullable LocalDate var2, String var3, long var4, long var6, FocusRequestField var8
+      Consumer<PopupResultSet> consumer,
+      @Nullable LocalDate serviceDueDate,
+      String visualDistanceNextServiceDelta,
+      long meterCurrent,
+      long meterNextService,
+      FocusRequestField focusRequestField
    );
 
    BdPopupControl<Void> getServiceDueError();

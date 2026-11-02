@@ -281,17 +281,17 @@ public final class ConfigurationTreeModel extends BdModuleModel {
    @NotNull
    public final ConfigurationSet getConfigurationSet(@NotNull Configuration configuration) {
       Intrinsics.checkNotNullParameter(configuration, "configuration");
-      Object var10000 = this.getBus().read(configuration.getDataPoints().getParentId());
-      Intrinsics.checkNotNull(var10000);
-      return ConfigurationSetKt.GetConfigurationSet(((Number)var10000).longValue());
+      Object parentId = this.getBus().read(configuration.getDataPoints().getParentId());
+      Intrinsics.checkNotNull(parentId);
+      return ConfigurationSetKt.GetConfigurationSet(((Number)parentId).longValue());
    }
 
    @NotNull
    public final Brand getBrand(@NotNull ConfigurationSet configurationSet) {
       Intrinsics.checkNotNullParameter(configurationSet, "configurationSet");
-      Object var10000 = this.getBus().read(configurationSet.getDataPoints().getParentId());
-      Intrinsics.checkNotNull(var10000);
-      return BrandKt.GetBrand(((Number)var10000).longValue());
+      Object parentId = this.getBus().read(configurationSet.getDataPoints().getParentId());
+      Intrinsics.checkNotNull(parentId);
+      return BrandKt.GetBrand(((Number)parentId).longValue());
    }
 
    public final void subscribeAndReadForBrands(@NotNull Consumer<Brand> addBrand, @NotNull Consumer<Brand> removeBrand) {
@@ -416,9 +416,9 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
    @NotNull
    public final ConfigurationBrowserMode getBrowserMode() {
-      Object var10000 = this.browserMode.get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "browserMode.get()");
-      return (ConfigurationBrowserMode)var10000;
+      Object browserModeValue = this.browserMode.get();
+      Intrinsics.checkNotNullExpressionValue(browserModeValue, "browserMode.get()");
+      return (ConfigurationBrowserMode)browserModeValue;
    }
 
    @NotNull
@@ -438,9 +438,9 @@ public final class ConfigurationTreeModel extends BdModuleModel {
    }
 
    private final void initializeRecalculateCompatibilitySink() {
-      Channel var1 = KotlinBruecke.ChannelKt_Channel$default(1, BufferOverflow.DROP_OLDEST, null, 4, null);
-      Channel sendChannel = var1;
-      ConfigurationTreeModel var4 = this;
+      Channel channel = KotlinBruecke.ChannelKt_Channel$default(1, BufferOverflow.DROP_OLDEST, null, 4, null);
+      Channel sendChannel = channel;
+      ConfigurationTreeModel model = this;
       FlowKt.launchIn(
          FlowKt.flowOn(
             FlowKt.onEach(
@@ -454,7 +454,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
          ),
          CoroutineScopeKt.plus(this.getScope(), KotlinBruecke.JobKt_Job$default(null, 1, null))
       );
-      var4.recalculateCompatibilitySink = var1;
+      model.recalculateCompatibilitySink = channel;
    }
 
    @Metadata(
@@ -559,26 +559,26 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       }
 
       public static ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs copy$default(
-         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs var0,
-         ProductionConfiguration var1,
-         ProductionConfiguration.ContainerCompatibility var2,
-         List var3,
-         int var4,
-         Object var5
+         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs instance,
+         ProductionConfiguration config,
+         ProductionConfiguration.ContainerCompatibility compatibility,
+         List issues,
+         int mask,
+         Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.config;
+         if ((mask & 1) != 0) {
+            config = instance.config;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.compatibility;
+         if ((mask & 2) != 0) {
+            compatibility = instance.compatibility;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.issues;
+         if ((mask & 4) != 0) {
+            issues = instance.issues;
          }
 
-         return var0.copy(var1, var2, var3);
+         return instance.copy(config, compatibility, issues);
       }
 
       @NotNull
@@ -598,12 +598,12 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs var2)) {
+         } else if (!(other instanceof ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs otherArgs)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.config, var2.config)) {
+         } else if (!Intrinsics.areEqual(this.config, otherArgs.config)) {
             return false;
          } else {
-            return this.compatibility != var2.compatibility ? false : Intrinsics.areEqual(this.issues, var2.issues);
+            return this.compatibility != otherArgs.compatibility ? false : Intrinsics.areEqual(this.issues, otherArgs.issues);
          }
       }
    }
@@ -621,11 +621,11 @@ public final class ConfigurationTreeModel extends BdModuleModel {
    }
 
    public final void recalculateCompatibility(@Nullable ProductionConfiguration config) {
-      ProductionConfigurationHelper var10000 = this.productionConfigurationHelper;
-      ConfigurationData var10001 = this.bikeConfigurationCached;
+      ProductionConfigurationHelper configurationHelper = this.productionConfigurationHelper;
+      ConfigurationData bikeConfiguration = this.bikeConfigurationCached;
       Intrinsics.checkNotNull(config);
-      var10000.evaluateContainerCompatibility(
-         var10001, config, false, !this.isBikeConnectedAndReadOut(), (Map<Component, IdentificationData>)(Object)this.bikeDataCached
+      configurationHelper.evaluateContainerCompatibility(
+         bikeConfiguration, config, false, !this.isBikeConnectedAndReadOut(), (Map<Component, IdentificationData>)(Object)this.bikeDataCached
       );
    }
 
@@ -634,7 +634,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       brands.forEach($addBrand);
    }
 
-   private static final void subscribeAndReadForBrands$lambda$1(Consumer $addBrand, Either it, Throwable var2) {
+   private static final void subscribeAndReadForBrands$lambda$1(Consumer $addBrand, Either it, Throwable throwable) {
       Intrinsics.checkNotNullParameter($addBrand, "$addBrand");
       it.handle(EitherUtils.log(LOGGER), (brands) -> ConfigurationTreeModel.subscribeAndReadForBrands$lambda$1$lambda$0($addBrand, (Stream)brands));
    }
@@ -666,9 +666,9 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
    private static final Either getBikeDataLive$lambda$8$lambda$7(ConfigurationTreeModel this$0, Component component) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Bes3BusBikeInformationService var10000 = this$0.bikeInformationService;
+      Bes3BusBikeInformationService bikeInfoService = this$0.bikeInformationService;
       Intrinsics.checkNotNullExpressionValue(component, "component");
-      return var10000.getComponentAdapter(component).getIdentificationData().mapRight(
+      return bikeInfoService.getComponentAdapter(component).getIdentificationData().mapRight(
          (data) -> ConfigurationTreeModel.getBikeDataLive$lambda$8$lambda$7$lambda$6(component, data)
       );
    }
@@ -813,21 +813,21 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       }
 
       public static ConfigurationTreeModel.RecalculateCompatibilityStartArgs copy$default(
-         ConfigurationTreeModel.RecalculateCompatibilityStartArgs var0, ConfigurationData var1, Map var2, boolean var3, int var4, Object var5
+         ConfigurationTreeModel.RecalculateCompatibilityStartArgs instance, ConfigurationData bikeConfiguration, Map bikeData, boolean bikeConnectedAndReadOut, int mask, Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.bikeConfiguration;
+         if ((mask & 1) != 0) {
+            bikeConfiguration = instance.bikeConfiguration;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.bikeData;
+         if ((mask & 2) != 0) {
+            bikeData = instance.bikeData;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.bikeConnectedAndReadOut;
+         if ((mask & 4) != 0) {
+            bikeConnectedAndReadOut = instance.bikeConnectedAndReadOut;
          }
 
-         return var0.copy(var1, var2, var3);
+         return instance.copy(bikeConfiguration, bikeData, bikeConnectedAndReadOut);
       }
 
       @NotNull
@@ -846,22 +846,22 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       public int hashCode() {
          int result = this.bikeConfiguration == null ? 0 : this.bikeConfiguration.hashCode();
          result = result * 31 + (this.bikeData == null ? 0 : this.bikeData.hashCode());
-         int var10000 = result * 31;
-         int var10001 = this.bikeConnectedAndReadOut ? 1 : 0;
+         int partialHash = result * 31;
+         int booleanHash = this.bikeConnectedAndReadOut ? 1 : 0;
 
-         return var10000 + var10001;
+         return partialHash + booleanHash;
       }
 
       @Override
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ConfigurationTreeModel.RecalculateCompatibilityStartArgs var2)) {
+         } else if (!(other instanceof ConfigurationTreeModel.RecalculateCompatibilityStartArgs otherArgs)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bikeConfiguration, var2.bikeConfiguration)) {
+         } else if (!Intrinsics.areEqual(this.bikeConfiguration, otherArgs.bikeConfiguration)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.bikeData, var2.bikeData) ? false : this.bikeConnectedAndReadOut == var2.bikeConnectedAndReadOut;
+            return !Intrinsics.areEqual(this.bikeData, otherArgs.bikeData) ? false : this.bikeConnectedAndReadOut == otherArgs.bikeConnectedAndReadOut;
          }
       }
    }
@@ -902,23 +902,23 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               SendChannel var10000 = ConfigurationTreeModel.access$getRecalculateCompatibilitySink$p(this.this$0);
-               if (var10000 == null) {
+               SendChannel recalculateCompatibilitySink = ConfigurationTreeModel.access$getRecalculateCompatibilitySink$p(this.this$0);
+               if (recalculateCompatibilitySink == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("recalculateCompatibilitySink");
-                  var10000 = null;
+                  recalculateCompatibilitySink = null;
                }
 
-               ConfigurationTreeModel.RecalculateCompatibilityStartArgs var10001 = new ConfigurationTreeModel.RecalculateCompatibilityStartArgs(
+               ConfigurationTreeModel.RecalculateCompatibilityStartArgs startArgs = new ConfigurationTreeModel.RecalculateCompatibilityStartArgs(
                   this.$bikeConfiguration, this.$bikeData, this.$bikeConnectedAndReadOut
                );
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.send(var10001, var10002) == var2) {
-                  return var2;
+               if (recalculateCompatibilitySink.send(startArgs, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -990,7 +990,7 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var20 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          ConfigurationData bikeConfiguration;
          Map bikeData;
          boolean bikeConnectedAndReadOut;
@@ -1000,43 +1000,43 @@ public final class ConfigurationTreeModel extends BdModuleModel {
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               ConfigurationTreeModel.RecalculateCompatibilityStartArgs var2 = (ConfigurationTreeModel.RecalculateCompatibilityStartArgs)this.L$0;
-               bikeConfiguration = var2.component1();
-               bikeData = var2.component2();
-               bikeConnectedAndReadOut = var2.component3();
-               List var10000 = this.this$0.getRoot().stream(ConfigurationTreeItem.Order.PRE_ORDER).toList();
-               Intrinsics.checkNotNullExpressionValue(var10000, "root\n            .stream\u2026ER)\n            .toList()");
-               Iterable $this$filterIsInstance$iv = var10000;
-               Iterable var25 = $this$filterIsInstance$iv;
+               ConfigurationTreeModel.RecalculateCompatibilityStartArgs startArgs = (ConfigurationTreeModel.RecalculateCompatibilityStartArgs)this.L$0;
+               bikeConfiguration = startArgs.component1();
+               bikeData = startArgs.component2();
+               bikeConnectedAndReadOut = startArgs.component3();
+               List itemList = this.this$0.getRoot().stream(ConfigurationTreeItem.Order.PRE_ORDER).toList();
+               Intrinsics.checkNotNullExpressionValue(itemList, "root\n            .stream\u2026ER)\n            .toList()");
+               Iterable $this$filterIsInstance$iv = itemList;
+               Iterable itemsToFilter = $this$filterIsInstance$iv;
                var destination$iv$ivx = new ArrayList();
 
-               for (Object element$iv$ivx : var25) {
+               for (Object element$iv$ivx : itemsToFilter) {
                   if (element$iv$ivx instanceof FolderItem) {
                      destination$iv$ivx.add(element$iv$ivx);
                   }
                }
 
                $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivx;
-               var25 = $this$filterIsInstance$iv;
+               itemsToFilter = $this$filterIsInstance$iv;
                destination$iv$ivx = new ArrayList();
 
-               for (Object element$iv$ivx : var25) {
+               for (Object element$iv$ivx : itemsToFilter) {
                   FolderItem obj = (FolderItem)element$iv$ivx;
-                  var10000 = obj.getConfigurationsCopy();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "obj.configurationsCopy");
-                  Iterable list$iv$iv = var10000;
+                  itemList = obj.getConfigurationsCopy();
+                  Intrinsics.checkNotNullExpressionValue(itemList, "obj.configurationsCopy");
+                  Iterable list$iv$iv = itemList;
                   CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
                }
 
                $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivx;
                $i$f$flatMap = this.this$0;
-               Iterable var29 = $this$filterIsInstance$iv;
+               Iterable flatMapSource = $this$filterIsInstance$iv;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filterIsInstance$iv, 10));
-               element$iv$iv = var29.iterator();
+               element$iv$iv = flatMapSource.iterator();
                break;
             case 1:
                bikeConnectedAndReadOut = this.Z$0;
-               Collection var19 = (Collection)this.L$6;
+               Collection restoredResults = (Collection)this.L$6;
                ProductionConfiguration it = (ProductionConfiguration)this.L$5;
                element$iv$iv = (Iterator)this.L$4;
                destination$iv$iv = (Collection)this.L$3;
@@ -1044,14 +1044,14 @@ public final class ConfigurationTreeModel extends BdModuleModel {
                bikeData = (Map)this.L$1;
                bikeConfiguration = (ConfigurationData)this.L$0;
                ResultKt.throwOnFailure($result);
-               Pair var16 = ConfigurationTreeModel.access$getProductionConfigurationHelper$p($i$f$flatMap)
+               Pair compatibilityPair = ConfigurationTreeModel.access$getProductionConfigurationHelper$p($i$f$flatMap)
                   .evaluateContainerCompatibilityPure(bikeConfiguration, it, false, !bikeConnectedAndReadOut, bikeData);
-               ProductionConfiguration.ContainerCompatibility first = (ProductionConfiguration.ContainerCompatibility)var16.component1();
-               List second = (List)var16.component2();
+               ProductionConfiguration.ContainerCompatibility first = (ProductionConfiguration.ContainerCompatibility)compatibilityPair.component1();
+               List second = (List)compatibilityPair.component2();
                Intrinsics.checkNotNullExpressionValue(it, "it");
                Intrinsics.checkNotNullExpressionValue(first, "first");
                Intrinsics.checkNotNullExpressionValue(second, "second");
-               var19.add(new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs(it, first, second));
+               restoredResults.add(new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs(it, first, second));
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1059,29 +1059,29 @@ public final class ConfigurationTreeModel extends BdModuleModel {
 
          while (element$iv$iv.hasNext()) {
             Object item$iv$iv = element$iv$iv.next();
-            ProductionConfiguration var40 = (ProductionConfiguration)item$iv$iv;
-            Collection var45 = destination$iv$iv;
+            ProductionConfiguration productionConfig = (ProductionConfiguration)item$iv$iv;
+            Collection collectedResults = destination$iv$iv;
             this.L$0 = bikeConfiguration;
             this.L$1 = bikeData;
             this.L$2 = $i$f$flatMap;
             this.L$3 = destination$iv$iv;
             this.L$4 = element$iv$iv;
-            this.L$5 = var40;
-            this.L$6 = var45;
+            this.L$5 = productionConfig;
+            this.L$6 = collectedResults;
             this.Z$0 = bikeConnectedAndReadOut;
             this.label = 1;
-            if (KotlinBruecke.YieldKt_yield_(this) == var20) {
-               return var20;
+            if (KotlinBruecke.YieldKt_yield_(this) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            Pair var42 = ConfigurationTreeModel.access$getProductionConfigurationHelper$p($i$f$flatMap)
-               .evaluateContainerCompatibilityPure(bikeConfiguration, var40, false, !bikeConnectedAndReadOut, bikeData);
-            ProductionConfiguration.ContainerCompatibility first = (ProductionConfiguration.ContainerCompatibility)var42.component1();
-            List second = (List)var42.component2();
-            Intrinsics.checkNotNullExpressionValue(var40, "it");
+            Pair evaluatedCompatibilityPair = ConfigurationTreeModel.access$getProductionConfigurationHelper$p($i$f$flatMap)
+               .evaluateContainerCompatibilityPure(bikeConfiguration, productionConfig, false, !bikeConnectedAndReadOut, bikeData);
+            ProductionConfiguration.ContainerCompatibility first = (ProductionConfiguration.ContainerCompatibility)evaluatedCompatibilityPair.component1();
+            List second = (List)evaluatedCompatibilityPair.component2();
+            Intrinsics.checkNotNullExpressionValue(productionConfig, "it");
             Intrinsics.checkNotNullExpressionValue(first, "first");
             Intrinsics.checkNotNullExpressionValue(second, "second");
-            var45.add(new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs(var40, first, second));
+            collectedResults.add(new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs(productionConfig, first, second));
          }
 
          return CollectionsKt.toList((Iterable & List)destination$iv$iv);
@@ -1090,11 +1090,11 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1 var3 = new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1(
+         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1 continuation = new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$1(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1150,15 +1150,15 @@ public final class ConfigurationTreeModel extends BdModuleModel {
                Iterable $this$forEach$iv = it;
 
                for (Object element$iv : $this$forEach$iv) {
-                  ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs var7 = (ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs)element$iv;
-                  ProductionConfiguration config = var7.component1();
-                  ProductionConfiguration.ContainerCompatibility compatibility = var7.component2();
-                  List issues = var7.component3();
+                  ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs intermediateArgs = (ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$RecalculateCompatibilityIntermediateArgs)element$iv;
+                  ProductionConfiguration config = intermediateArgs.component1();
+                  ProductionConfiguration.ContainerCompatibility compatibility = intermediateArgs.component2();
+                  List issues = intermediateArgs.component3();
                   synchronized (config) {
                      config.getContainerCompatibilityIssues().clear();
                      config.setContainerCompatibility(compatibility);
                      config.getContainerCompatibilityIssues().addAll(issues);
-                     Unit var15 = Unit.INSTANCE;
+                     Unit unit = Unit.INSTANCE;
                   }
                }
 
@@ -1171,11 +1171,11 @@ public final class ConfigurationTreeModel extends BdModuleModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2 var3 = new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2(
+         ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2 continuation = new ConfigurationTreeModel.initializeRecalculateCompatibilitySink$1$2(
             $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

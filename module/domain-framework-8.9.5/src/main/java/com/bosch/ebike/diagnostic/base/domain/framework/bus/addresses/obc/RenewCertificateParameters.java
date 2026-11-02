@@ -129,25 +129,25 @@ public final class RenewCertificateParameters {
    }
 
    public static RenewCertificateParameters copy$default(
-      RenewCertificateParameters var0, byte[] var1, Bes3Certificate var2, String var3, Function1 var4, int var5, Object var6
+      RenewCertificateParameters this$0, byte[] publicKeyFromHsm, Bes3Certificate existingCertificate, String serialNumberHsm, Function1 calculateSignature, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.publicKeyFromHsm;
+      if ((mask & 1) != 0) {
+         publicKeyFromHsm = this$0.publicKeyFromHsm;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.existingCertificate;
+      if ((mask & 2) != 0) {
+         existingCertificate = this$0.existingCertificate;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.serialNumberHsm;
+      if ((mask & 4) != 0) {
+         serialNumberHsm = this$0.serialNumberHsm;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.calculateSignature;
+      if ((mask & 8) != 0) {
+         calculateSignature = this$0.calculateSignature;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(publicKeyFromHsm, existingCertificate, serialNumberHsm, calculateSignature);
    }
 
    @NotNull
@@ -176,16 +176,16 @@ public final class RenewCertificateParameters {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof RenewCertificateParameters var2)) {
+      } else if (!(other instanceof RenewCertificateParameters otherRenewCertificateParameters)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.publicKeyFromHsm, var2.publicKeyFromHsm)) {
+      } else if (!Intrinsics.areEqual(this.publicKeyFromHsm, otherRenewCertificateParameters.publicKeyFromHsm)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.existingCertificate, var2.existingCertificate)) {
+      } else if (!Intrinsics.areEqual(this.existingCertificate, otherRenewCertificateParameters.existingCertificate)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.serialNumberHsm, var2.serialNumberHsm)
+         return !Intrinsics.areEqual(this.serialNumberHsm, otherRenewCertificateParameters.serialNumberHsm)
             ? false
-            : Intrinsics.areEqual(this.calculateSignature, var2.calculateSignature);
+            : Intrinsics.areEqual(this.calculateSignature, otherRenewCertificateParameters.calculateSignature);
       }
    }
 }

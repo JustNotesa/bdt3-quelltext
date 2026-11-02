@@ -72,11 +72,11 @@ public enum Bes2VendorId {
 
       @NotNull
       public final Bes2VendorId fromId(byte id) {
-         Bes2VendorId[] var2 = Bes2VendorId.values();
-         int var3 = 0;
+         Bes2VendorId[] enumValues = Bes2VendorId.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2VendorId value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2VendorId value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

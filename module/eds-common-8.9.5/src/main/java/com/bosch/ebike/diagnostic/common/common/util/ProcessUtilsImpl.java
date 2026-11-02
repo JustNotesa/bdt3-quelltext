@@ -71,24 +71,24 @@ public final class ProcessUtilsImpl implements ProcessUtils {
 
    @Nullable
    @Override
-   public Object runCommand(long timeoutMs, @NotNull String[] args, @NotNull Continuation<? super Execution> var4) {
+   public Object runCommand(long timeoutMs, @NotNull String[] args, @NotNull Continuation<? super Execution> $completion) {
       ProcessUtilsImpl.runCommand$1 $continuation;
       label25: {
-         if (var4 instanceof ProcessUtilsImpl.runCommand$1) {
-            $continuation = (ProcessUtilsImpl.runCommand$1)var4;
+         if ($completion instanceof ProcessUtilsImpl.runCommand$1) {
+            $continuation = (ProcessUtilsImpl.runCommand$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new ProcessUtilsImpl.runCommand$1(this, var4);
+         $continuation = new ProcessUtilsImpl.runCommand$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Process p;
-      Object var10000;
+      Object queryFinishedValue;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -97,35 +97,35 @@ public final class ProcessUtilsImpl implements ProcessUtils {
             } catch (java.io.IOException $e) {
                throw ProcessUtilsImpl.<RuntimeException>$sneakyThrow($e);
             }
-            CoroutineContext var13 = this.io;
-            Function2 var10001 = new ProcessUtilsImpl.runCommand$queryFinished$1(p, timeoutMs, null);
+            CoroutineContext context = this.io;
+            Function2 block = new ProcessUtilsImpl.runCommand$queryFinished$1(p, timeoutMs, null);
             $continuation.L$0 = p;
             $continuation.label = 1;
-            var10000 = BuildersKt.withContext(var13, var10001, $continuation);
-            if (var10000 == var12) {
-               return var12;
+            queryFinishedValue = BuildersKt.withContext(context, block, $continuation);
+            if (queryFinishedValue == suspended) {
+               return suspended;
             }
             break;
          case 1:
             p = (Process)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            queryFinishedValue = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      boolean queryFinished = (Boolean)var10000;
-      int var14;
+      boolean queryFinished = (Boolean)queryFinishedValue;
+      int rawExitValue;
       if (!queryFinished) {
          LOGGER.error("Timeout running command");
          p.destroyForcibly();
-         var14 = -1;
+         rawExitValue = -1;
       } else {
-         var14 = p.exitValue();
+         rawExitValue = p.exitValue();
       }
 
-      int exitValue = var14;
+      int exitValue = rawExitValue;
       List output = new BufferedReader(new InputStreamReader(p.getInputStream(), Charset.defaultCharset())).lines().toList();
       List error = new BufferedReader(new InputStreamReader(p.getErrorStream(), Charset.defaultCharset())).lines().toList();
       Intrinsics.checkNotNullExpressionValue(output, "output");

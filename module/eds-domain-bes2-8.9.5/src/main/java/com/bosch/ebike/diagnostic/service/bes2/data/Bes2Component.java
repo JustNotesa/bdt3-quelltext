@@ -41,9 +41,9 @@ public abstract sealed class Bes2Component
    @NotNull
    @Override
    public String toString() {
-      String var10000 = this.getClass().getSimpleName();
-      Intrinsics.checkNotNullExpressionValue(var10000, "this.javaClass.simpleName");
-      return var10000;
+      String simpleName = this.getClass().getSimpleName();
+      Intrinsics.checkNotNullExpressionValue(simpleName, "this.javaClass.simpleName");
+      return simpleName;
    }
 
    public Bes2Component(DefaultConstructorMarker $constructor_marker) {

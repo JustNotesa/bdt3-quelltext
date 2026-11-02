@@ -27,6 +27,6 @@ public class ModuleErrorPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimpl
    }
 
    public interface Provider {
-      ModuleErrorPopup get(String var1, StringBinding var2);
+      ModuleErrorPopup get(String id, StringBinding errorText);
    }
 }

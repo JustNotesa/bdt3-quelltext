@@ -54,14 +54,14 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3600.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3100.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3800.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 6;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3600.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3100.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_BRC3800.ordinal()] = 3;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN.ordinal()] = 4;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 5;
+         switchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 6;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 
@@ -94,37 +94,37 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
    private final List<ActuatorTest> getBRC3600Tests(DeviceIdentifier deviceId) {
       List baseList = this.createTestList(TYPE_VARIANT.REMOTE_CONTROL_BRC3600, deviceId);
       List miniRemoteTests = this.getMiniRemoteTests();
-      List var4 = CollectionsKt.toMutableList(baseList);
-      List $this$getBRC3600Tests_u24lambda_u2d0 = var4;
+      List testList = CollectionsKt.toMutableList(baseList);
+      List $this$getBRC3600Tests_u24lambda_u2d0 = testList;
       $this$getBRC3600Tests_u24lambda_u2d0.addAll(miniRemoteTests);
-      return var4;
+      return testList;
    }
 
    private final List<ActuatorTest> getBRC3100Tests(DeviceIdentifier deviceId) {
       List baseList = this.createTestList(TYPE_VARIANT.REMOTE_CONTROL_BRC3100, deviceId);
       List miniRemoteTests = this.getMiniRemoteTests();
-      List var4 = CollectionsKt.toMutableList(baseList);
-      List $this$getBRC3100Tests_u24lambda_u2d1 = var4;
+      List testList = CollectionsKt.toMutableList(baseList);
+      List $this$getBRC3100Tests_u24lambda_u2d1 = testList;
       $this$getBRC3100Tests_u24lambda_u2d1.addAll(miniRemoteTests);
-      return var4;
+      return testList;
    }
 
    private final List<ActuatorTest> getBRC3800Tests(DeviceIdentifier deviceId) {
       List baseList = this.createTestList(TYPE_VARIANT.REMOTE_CONTROL_BRC3800, deviceId);
       List miniRemoteTests = this.getMiniRemoteTests();
-      List var4 = CollectionsKt.toMutableList(baseList);
-      List $this$getBRC3800Tests_u24lambda_u2d2 = var4;
+      List testList = CollectionsKt.toMutableList(baseList);
+      List $this$getBRC3800Tests_u24lambda_u2d2 = testList;
       $this$getBRC3800Tests_u24lambda_u2d2.addAll(miniRemoteTests);
-      return var4;
+      return testList;
    }
 
    private final List<ActuatorTest> getMiniRemoteTests() {
-      List var10000 = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getConfiguredMiniRemotes());
-      if (var10000 == null) {
-         var10000 = CollectionsKt.emptyList();
+      List configuredMiniRemotesValue = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getConfiguredMiniRemotes());
+      if (configuredMiniRemotesValue == null) {
+         configuredMiniRemotesValue = CollectionsKt.emptyList();
       }
 
-      List miniRemotes = var10000;
+      List miniRemotes = configuredMiniRemotesValue;
       Iterable $this$flatMap$iv = miniRemotes;
       Iterable $this$flatMapTo$iv$iv = $this$flatMap$iv;
       var destination$iv$iv = new ArrayList();
@@ -150,18 +150,18 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
    }
 
    private final List<ActuatorTest> createTestList(TYPE_VARIANT typeVariant, DeviceIdentifier deviceId) {
-      DeviceIdentifier var10000 = deviceId;
+      DeviceIdentifier deviceIdValue = deviceId;
       if (deviceId == null) {
-         var10000 = new IdentityDeviceIdentifier();
+         deviceIdValue = new IdentityDeviceIdentifier();
       }
 
-      DeviceIdentifier deviceIdNotNull = var10000;
+      DeviceIdentifier deviceIdNotNull = deviceIdValue;
 
       return switch (RemoteControlTestFactory.WhenMappings.$EnumSwitchMapping$0[typeVariant.ordinal()]) {
          case 1 -> {
-            ActuatorTest[] var8 = new ActuatorTest[3];
-            ActuatorTestId var23 = ActuatorTestId.BRC_BUTTON_TEST;
-            ActuatorTestStepId[] var14 = new ActuatorTestStepId[]{
+            ActuatorTest[] actuatorTests = new ActuatorTest[3];
+            ActuatorTestId actuatorTestId = ActuatorTestId.BRC_BUTTON_TEST;
+            ActuatorTestStepId[] stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_BUTTON_PLUS,
                ActuatorTestStepId.BRC_BUTTON_MINUS,
                ActuatorTestStepId.BRC_BUTTON_LEFT,
@@ -169,36 +169,36 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
                ActuatorTestStepId.BRC_BUTTON_CENTER,
                ActuatorTestStepId.BRC_BUTTON_POWER
             };
-            var8[0] = new ActuatorTest(var23, CollectionsKt.listOf(var14), typeVariant, deviceIdNotNull);
-            var23 = ActuatorTestId.BRC_LED_TEST;
-            var14 = new ActuatorTestStepId[]{
+            actuatorTests[0] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.BRC_LED_TEST;
+            stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_LED_RED, ActuatorTestStepId.BRC_LED_GREEN, ActuatorTestStepId.BRC_LED_BLUE, ActuatorTestStepId.BRC_LED_ORANGE
             };
-            var8[1] = new ActuatorTest(var23, CollectionsKt.listOf(var14), typeVariant, deviceIdNotNull);
-            var23 = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
-            var14 = new ActuatorTestStepId[]{ActuatorTestStepId.ILLUMINATE_SENSOR, ActuatorTestStepId.DARKEN_SENSOR};
-            var8[2] = new ActuatorTest(var23, CollectionsKt.listOf(var14), typeVariant, deviceIdNotNull);
-            yield CollectionsKt.listOf(var8);
+            actuatorTests[1] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
+            stepIds = new ActuatorTestStepId[]{ActuatorTestStepId.ILLUMINATE_SENSOR, ActuatorTestStepId.DARKEN_SENSOR};
+            actuatorTests[2] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            yield CollectionsKt.listOf(actuatorTests);
          }
          case 2 -> {
-            ActuatorTest[] var7 = new ActuatorTest[3];
-            ActuatorTestId var20 = ActuatorTestId.BRC_BUTTON_TEST;
-            ActuatorTestStepId[] var11 = new ActuatorTestStepId[]{ActuatorTestStepId.BRC_BUTTON_MODE, ActuatorTestStepId.BRC_BUTTON_POWER};
-            var7[0] = new ActuatorTest(var20, CollectionsKt.listOf(var11), typeVariant, deviceIdNotNull);
-            var20 = ActuatorTestId.BRC_LED_TEST;
-            var11 = new ActuatorTestStepId[]{
+            ActuatorTest[] actuatorTests = new ActuatorTest[3];
+            ActuatorTestId actuatorTestId = ActuatorTestId.BRC_BUTTON_TEST;
+            ActuatorTestStepId[] stepIds = new ActuatorTestStepId[]{ActuatorTestStepId.BRC_BUTTON_MODE, ActuatorTestStepId.BRC_BUTTON_POWER};
+            actuatorTests[0] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.BRC_LED_TEST;
+            stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_LED_RED, ActuatorTestStepId.BRC_LED_GREEN, ActuatorTestStepId.BRC_LED_BLUE, ActuatorTestStepId.BRC_LED_ORANGE
             };
-            var7[1] = new ActuatorTest(var20, CollectionsKt.listOf(var11), typeVariant, deviceIdNotNull);
-            var20 = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
-            var11 = new ActuatorTestStepId[]{ActuatorTestStepId.DARKEN_SENSOR, ActuatorTestStepId.ILLUMINATE_SENSOR};
-            var7[2] = new ActuatorTest(var20, CollectionsKt.listOf(var11), typeVariant, deviceIdNotNull);
-            yield CollectionsKt.listOf(var7);
+            actuatorTests[1] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
+            stepIds = new ActuatorTestStepId[]{ActuatorTestStepId.DARKEN_SENSOR, ActuatorTestStepId.ILLUMINATE_SENSOR};
+            actuatorTests[2] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            yield CollectionsKt.listOf(actuatorTests);
          }
          case 3 -> {
-            ActuatorTest[] var6 = new ActuatorTest[3];
-            ActuatorTestId var10004 = ActuatorTestId.BRC_BUTTON_TEST;
-            ActuatorTestStepId[] var5 = new ActuatorTestStepId[]{
+            ActuatorTest[] actuatorTests = new ActuatorTest[3];
+            ActuatorTestId actuatorTestId = ActuatorTestId.BRC_BUTTON_TEST;
+            ActuatorTestStepId[] stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_BUTTON_PLUS,
                ActuatorTestStepId.BRC_BUTTON_MINUS,
                ActuatorTestStepId.BRC_BUTTON_LEFT,
@@ -206,24 +206,24 @@ public final class RemoteControlTestFactory extends DiagnosableTestFactory {
                ActuatorTestStepId.BRC_BUTTON_CENTER,
                ActuatorTestStepId.BRC_BUTTON_POWER
             };
-            var6[0] = new ActuatorTest(var10004, CollectionsKt.listOf(var5), typeVariant, deviceIdNotNull);
-            var10004 = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
-            var5 = new ActuatorTestStepId[]{ActuatorTestStepId.ILLUMINATE_SENSOR, ActuatorTestStepId.DARKEN_SENSOR};
-            var6[1] = new ActuatorTest(var10004, CollectionsKt.listOf(var5), typeVariant, deviceIdNotNull);
-            var10004 = ActuatorTestId.BRC_LCD_TEST;
-            var5 = new ActuatorTestStepId[]{
+            actuatorTests[0] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST;
+            stepIds = new ActuatorTestStepId[]{ActuatorTestStepId.ILLUMINATE_SENSOR, ActuatorTestStepId.DARKEN_SENSOR};
+            actuatorTests[1] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            actuatorTestId = ActuatorTestId.BRC_LCD_TEST;
+            stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_LCD_RED, ActuatorTestStepId.BRC_LCD_GREEN, ActuatorTestStepId.BRC_LCD_BLUE, ActuatorTestStepId.BRC_LCD_WHITE
             };
-            var6[2] = new ActuatorTest(var10004, CollectionsKt.listOf(var5), typeVariant, deviceIdNotNull);
-            yield CollectionsKt.listOf(var6);
+            actuatorTests[2] = new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull);
+            yield CollectionsKt.listOf(actuatorTests);
          }
          default -> CollectionsKt.emptyList();
          case 5, 6 -> {
-            ActuatorTestId var10002 = ActuatorTestId.BRC3300_BUTTON_TEST;
-            ActuatorTestStepId[] var4 = new ActuatorTestStepId[]{
+            ActuatorTestId actuatorTestId = ActuatorTestId.BRC3300_BUTTON_TEST;
+            ActuatorTestStepId[] stepIds = new ActuatorTestStepId[]{
                ActuatorTestStepId.BRC_BUTTON_PLUS, ActuatorTestStepId.BRC_BUTTON_MINUS, ActuatorTestStepId.BRC_BUTTON_CENTER
             };
-            yield CollectionsKt.listOf(new ActuatorTest(var10002, CollectionsKt.listOf(var4), typeVariant, deviceIdNotNull));
+            yield CollectionsKt.listOf(new ActuatorTest(actuatorTestId, CollectionsKt.listOf(stepIds), typeVariant, deviceIdNotNull));
          }
       };
    }

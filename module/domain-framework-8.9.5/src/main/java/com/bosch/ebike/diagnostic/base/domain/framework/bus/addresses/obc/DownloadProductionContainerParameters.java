@@ -158,29 +158,29 @@ public final class DownloadProductionContainerParameters {
    }
 
    public static DownloadProductionContainerParameters copy$default(
-      DownloadProductionContainerParameters var0, String var1, UUID var2, DoubleConsumer var3, Consumer var4, Consumer var5, int var6, Object var7
+      DownloadProductionContainerParameters this$0, String brandId, UUID releaseSetId, DoubleConsumer onProgress, Consumer onFailure, Consumer onCompletion, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.brandId;
+      if ((mask & 1) != 0) {
+         brandId = this$0.brandId;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.releaseSetId;
+      if ((mask & 2) != 0) {
+         releaseSetId = this$0.releaseSetId;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.onProgress;
+      if ((mask & 4) != 0) {
+         onProgress = this$0.onProgress;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.onFailure;
+      if ((mask & 8) != 0) {
+         onFailure = this$0.onFailure;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.onCompletion;
+      if ((mask & 16) != 0) {
+         onCompletion = this$0.onCompletion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(brandId, releaseSetId, onProgress, onFailure, onCompletion);
    }
 
    @Override
@@ -196,16 +196,16 @@ public final class DownloadProductionContainerParameters {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DownloadProductionContainerParameters var2)) {
+      } else if (!(other instanceof DownloadProductionContainerParameters otherDownloadProductionContainerParameters)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brandId, var2.brandId)) {
+      } else if (!Intrinsics.areEqual(this.brandId, otherDownloadProductionContainerParameters.brandId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.releaseSetId, var2.releaseSetId)) {
+      } else if (!Intrinsics.areEqual(this.releaseSetId, otherDownloadProductionContainerParameters.releaseSetId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.onProgress, var2.onProgress)) {
+      } else if (!Intrinsics.areEqual(this.onProgress, otherDownloadProductionContainerParameters.onProgress)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.onFailure, var2.onFailure) ? false : Intrinsics.areEqual(this.onCompletion, var2.onCompletion);
+         return !Intrinsics.areEqual(this.onFailure, otherDownloadProductionContainerParameters.onFailure) ? false : Intrinsics.areEqual(this.onCompletion, otherDownloadProductionContainerParameters.onCompletion);
       }
    }
 }

@@ -53,8 +53,8 @@ public final class ExtendedServiceRecordResponseData {
       this.deactivatedRecords = deactivatedRecords;
    }
 
-   public ExtendedServiceRecordResponseData(List var1, DeactivatedRecords var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public ExtendedServiceRecordResponseData(List serviceRecords, DeactivatedRecords deactivatedRecords, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : serviceRecords), ((mask & 2) != 0 ? null : deactivatedRecords));
    }
 
    @Nullable
@@ -86,17 +86,17 @@ public final class ExtendedServiceRecordResponseData {
    }
 
    public static ExtendedServiceRecordResponseData copy$default(
-      ExtendedServiceRecordResponseData var0, List var1, DeactivatedRecords var2, int var3, Object var4
+      ExtendedServiceRecordResponseData instance, List serviceRecords, DeactivatedRecords deactivatedRecords, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.serviceRecords;
+      if ((mask & 1) != 0) {
+         serviceRecords = instance.serviceRecords;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.deactivatedRecords;
+      if ((mask & 2) != 0) {
+         deactivatedRecords = instance.deactivatedRecords;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(serviceRecords, deactivatedRecords);
    }
 
    @NotNull
@@ -115,10 +115,10 @@ public final class ExtendedServiceRecordResponseData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExtendedServiceRecordResponseData var2)) {
+      } else if (!(other instanceof ExtendedServiceRecordResponseData otherResponseData)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.serviceRecords, var2.serviceRecords) ? false : Intrinsics.areEqual(this.deactivatedRecords, var2.deactivatedRecords);
+         return !Intrinsics.areEqual(this.serviceRecords, otherResponseData.serviceRecords) ? false : Intrinsics.areEqual(this.deactivatedRecords, otherResponseData.deactivatedRecords);
       }
    }
 

@@ -89,16 +89,16 @@ public final class EntryDetailsActuatorTestStep {
    }
 
    public EntryDetailsActuatorTestStep(
-      ServiceBookTestName var1,
-      ServiceBookOverallResult var2,
-      EntryDetailsActuatorTestStepStepResults var3,
-      String var4,
-      String var5,
-      ServiceBookTypeVariant var6,
-      int var7,
-      DefaultConstructorMarker var8
+      ServiceBookTestName testName,
+      ServiceBookOverallResult overallResult,
+      EntryDetailsActuatorTestStepStepResults stepResults,
+      String note,
+      String productName,
+      ServiceBookTypeVariant typeVariant,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, ((var7 & 8) != 0 ? null : var4), ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? null : var6));
+      this(testName, overallResult, stepResults, ((mask & 8) != 0 ? null : note), ((mask & 16) != 0 ? null : productName), ((mask & 32) != 0 ? null : typeVariant));
    }
 
    @NotNull
@@ -177,41 +177,41 @@ public final class EntryDetailsActuatorTestStep {
    }
 
    public static EntryDetailsActuatorTestStep copy$default(
-      EntryDetailsActuatorTestStep var0,
-      ServiceBookTestName var1,
-      ServiceBookOverallResult var2,
-      EntryDetailsActuatorTestStepStepResults var3,
-      String var4,
-      String var5,
-      ServiceBookTypeVariant var6,
-      int var7,
-      Object var8
+      EntryDetailsActuatorTestStep instance,
+      ServiceBookTestName testName,
+      ServiceBookOverallResult overallResult,
+      EntryDetailsActuatorTestStepStepResults stepResults,
+      String note,
+      String productName,
+      ServiceBookTypeVariant typeVariant,
+      int mask,
+      Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.testName;
+      if ((mask & 1) != 0) {
+         testName = instance.testName;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.overallResult;
+      if ((mask & 2) != 0) {
+         overallResult = instance.overallResult;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.stepResults;
+      if ((mask & 4) != 0) {
+         stepResults = instance.stepResults;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.note;
+      if ((mask & 8) != 0) {
+         note = instance.note;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.productName;
+      if ((mask & 16) != 0) {
+         productName = instance.productName;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.typeVariant;
+      if ((mask & 32) != 0) {
+         typeVariant = instance.typeVariant;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return instance.copy(testName, overallResult, stepResults, note, productName, typeVariant);
    }
 
    @NotNull
@@ -246,18 +246,18 @@ public final class EntryDetailsActuatorTestStep {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsActuatorTestStep var2)) {
+      } else if (!(other instanceof EntryDetailsActuatorTestStep otherEntryDetailsActuatorTestStep)) {
          return false;
-      } else if (this.testName != var2.testName) {
+      } else if (this.testName != otherEntryDetailsActuatorTestStep.testName) {
          return false;
-      } else if (this.overallResult != var2.overallResult) {
+      } else if (this.overallResult != otherEntryDetailsActuatorTestStep.overallResult) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stepResults, var2.stepResults)) {
+      } else if (!Intrinsics.areEqual(this.stepResults, otherEntryDetailsActuatorTestStep.stepResults)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.note, var2.note)) {
+      } else if (!Intrinsics.areEqual(this.note, otherEntryDetailsActuatorTestStep.note)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.productName, var2.productName) ? false : this.typeVariant == var2.typeVariant;
+         return !Intrinsics.areEqual(this.productName, otherEntryDetailsActuatorTestStep.productName) ? false : this.typeVariant == otherEntryDetailsActuatorTestStep.typeVariant;
       }
    }
 }

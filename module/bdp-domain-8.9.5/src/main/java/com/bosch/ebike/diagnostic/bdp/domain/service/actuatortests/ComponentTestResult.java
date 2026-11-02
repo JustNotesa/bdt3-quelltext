@@ -82,8 +82,8 @@ public final class ComponentTestResult {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ActuatorTestResult it = (ActuatorTestResult)item$iv$iv;
-         Collection var13 = destination$iv$iv;
-         var13.add(it.getDeepCopy());
+         Collection destination = destination$iv$iv;
+         destination.add(it.getDeepCopy());
       }
 
       return (List)destination$iv$iv;
@@ -93,47 +93,47 @@ public final class ComponentTestResult {
    public final ActuatorTestResult getTestResult(@NotNull ActuatorTestStepId actuatorTestStepId, @Nullable DeviceIdentifier deviceId) {
       Intrinsics.checkNotNullParameter(actuatorTestStepId, "actuatorTestStepId");
       Iterable $this$firstOrNull$iv = this.actuatorTestResults;
-      Iterator var5 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object foundResult;
       while (true) {
-         if (!var5.hasNext()) {
-            var10000 = null;
+         if (!iterator.hasNext()) {
+            foundResult = null;
             break;
          }
 
-         Object element$iv = var5.next();
+         Object element$iv = iterator.next();
          ActuatorTestResult it = (ActuatorTestResult)element$iv;
          if (it.getStepResults().get(actuatorTestStepId) != null && (deviceId == null || Intrinsics.areEqual(it.getDeviceId(), deviceId))) {
-            var10000 = element$iv;
+            foundResult = element$iv;
             break;
          }
       }
 
-      return (ActuatorTestResult)var10000;
+      return (ActuatorTestResult)foundResult;
    }
 
    @Nullable
    public final ActuatorTestResult getTestResult(@NotNull ActuatorTestId actuatorTestId, @Nullable DeviceIdentifier deviceId) {
       Intrinsics.checkNotNullParameter(actuatorTestId, "actuatorTestId");
       Iterable $this$firstOrNull$iv = this.actuatorTestResults;
-      Iterator var5 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object foundResult;
       while (true) {
-         if (!var5.hasNext()) {
-            var10000 = null;
+         if (!iterator.hasNext()) {
+            foundResult = null;
             break;
          }
 
-         Object element$iv = var5.next();
+         Object element$iv = iterator.next();
          ActuatorTestResult it = (ActuatorTestResult)element$iv;
          if (it.getActuatorTestId() == actuatorTestId && (deviceId == null || Intrinsics.areEqual(it.getDeviceId(), deviceId))) {
-            var10000 = element$iv;
+            foundResult = element$iv;
             break;
          }
       }
 
-      return (ActuatorTestResult)var10000;
+      return (ActuatorTestResult)foundResult;
    }
 }

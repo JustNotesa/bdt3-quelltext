@@ -35,17 +35,17 @@ public final class BytesToBctResponseMapper {
    @NotNull
    public final BctResponse map(@NotNull byte[] byteArray) {
       Intrinsics.checkNotNullParameter(byteArray, "byteArray");
-      BctResponse var10000;
+      BctResponse response;
       if (byteArray.length == 0) {
-         var10000 = new BctResponse(BctCommand.UNKNOWN.ordinal(), true, byteArray);
+         response = new BctResponse(BctCommand.UNKNOWN.ordinal(), true, byteArray);
       } else {
-         byte var10002 = KotlinBruecke.UByte_constructor$impl(byteArray[0]);
-         byte[] var2 = byteArray;
-         byte var3 = 1;
-         int var4 = byteArray.length;
-         var10000 = new BctResponse(var10002, ArraysKt.copyOfRange(var2, var3, var4), null);
+         byte header = KotlinBruecke.UByte_constructor$impl(byteArray[0]);
+         byte[] bytes = byteArray;
+         byte fromIndex = 1;
+         int toIndex = byteArray.length;
+         response = new BctResponse(header, ArraysKt.copyOfRange(bytes, fromIndex, toIndex), null);
       }
 
-      return var10000;
+      return response;
    }
 }

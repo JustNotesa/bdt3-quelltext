@@ -102,21 +102,21 @@ public final class JsonApiResourceUpdateSetRestModel {
    }
 
    public static JsonApiResourceUpdateSetRestModel copy$default(
-      JsonApiResourceUpdateSetRestModel var0, UUID var1, String var2, UpdateSetRestModel var3, int var4, Object var5
+      JsonApiResourceUpdateSetRestModel self, UUID id, String type, UpdateSetRestModel attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -139,11 +139,11 @@ public final class JsonApiResourceUpdateSetRestModel {
       } else if (!(other instanceof JsonApiResourceUpdateSetRestModel)) {
          return false;
       } else {
-         JsonApiResourceUpdateSetRestModel var2 = (JsonApiResourceUpdateSetRestModel)other;
-         if (!Intrinsics.areEqual(this.id, var2.id)) {
+         JsonApiResourceUpdateSetRestModel otherResource = (JsonApiResourceUpdateSetRestModel)other;
+         if (!Intrinsics.areEqual(this.id, otherResource.id)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.type, var2.type) ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+            return !Intrinsics.areEqual(this.type, otherResource.type) ? false : Intrinsics.areEqual(this.attributes, otherResource.attributes);
          }
       }
    }

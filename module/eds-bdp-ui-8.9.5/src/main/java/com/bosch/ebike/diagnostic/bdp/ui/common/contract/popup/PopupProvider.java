@@ -5,7 +5,7 @@ import javafx.beans.binding.StringBinding;
 import javafx.beans.property.IntegerProperty;
 
 public interface PopupProvider {
-   BdPopupControl<Void> getCommunication(IntegerProperty var1, StringBinding var2);
+   BdPopupControl<Void> getCommunication(IntegerProperty remainingRequestsProperty, StringBinding headerText);
 
-   BdPopupControl<Void> getPdfPrinterError(ErrorResult var1);
+   BdPopupControl<Void> getPdfPrinterError(ErrorResult errorResult);
 }

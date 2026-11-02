@@ -52,11 +52,11 @@ public final class ProfileResponseDataAttributesIbd {
    }
 
    public ProfileResponseDataAttributesIbd(
-      ProfileResponseDataAttributesIbdLoggedInUser var1, ProfileResponseDataAttributesIbdShop var2, int var3, DefaultConstructorMarker var4
+      ProfileResponseDataAttributesIbdLoggedInUser loggedInUser, ProfileResponseDataAttributesIbdShop shop, int mask, DefaultConstructorMarker marker
    ) {
       this(
-         (ProfileResponseDataAttributesIbdLoggedInUser)((var3 & 1) != 0 ? null : var1),
-         (ProfileResponseDataAttributesIbdShop)((var3 & 2) != 0 ? null : var2)
+         (ProfileResponseDataAttributesIbdLoggedInUser)((mask & 1) != 0 ? null : loggedInUser),
+         (ProfileResponseDataAttributesIbdShop)((mask & 2) != 0 ? null : shop)
       );
    }
 
@@ -89,21 +89,21 @@ public final class ProfileResponseDataAttributesIbd {
    }
 
    public static ProfileResponseDataAttributesIbd copy$default(
-      ProfileResponseDataAttributesIbd var0,
-      ProfileResponseDataAttributesIbdLoggedInUser var1,
-      ProfileResponseDataAttributesIbdShop var2,
-      int var3,
-      Object var4
+      ProfileResponseDataAttributesIbd self,
+      ProfileResponseDataAttributesIbdLoggedInUser loggedInUser,
+      ProfileResponseDataAttributesIbdShop shop,
+      int mask,
+      Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.loggedInUser;
+      if ((mask & 1) != 0) {
+         loggedInUser = self.loggedInUser;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.shop;
+      if ((mask & 2) != 0) {
+         shop = self.shop;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(loggedInUser, shop);
    }
 
    @NotNull
@@ -122,10 +122,10 @@ public final class ProfileResponseDataAttributesIbd {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ProfileResponseDataAttributesIbd var2)) {
+      } else if (!(other instanceof ProfileResponseDataAttributesIbd otherProfileResponseDataAttributesIbd)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.loggedInUser, var2.loggedInUser) ? false : Intrinsics.areEqual(this.shop, var2.shop);
+         return !Intrinsics.areEqual(this.loggedInUser, otherProfileResponseDataAttributesIbd.loggedInUser) ? false : Intrinsics.areEqual(this.shop, otherProfileResponseDataAttributesIbd.shop);
       }
    }
 

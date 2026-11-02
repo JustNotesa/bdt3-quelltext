@@ -58,12 +58,12 @@ public final class BdpUpdateResponse {
       return new BdpUpdateResponse(v2);
    }
 
-   public static BdpUpdateResponse copy$default(BdpUpdateResponse var0, BdpUpdateResponseV2 var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.v2;
+   public static BdpUpdateResponse copy$default(BdpUpdateResponse this$0, BdpUpdateResponseV2 v2, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         v2 = this$0.v2;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(v2);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class BdpUpdateResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof BdpUpdateResponse var2) ? false : Intrinsics.areEqual(this.v2, var2.v2);
+         return !(other instanceof BdpUpdateResponse otherResponse) ? false : Intrinsics.areEqual(this.v2, otherResponse.v2);
       }
    }
 }

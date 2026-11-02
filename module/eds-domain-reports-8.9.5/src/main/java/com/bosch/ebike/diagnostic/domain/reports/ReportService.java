@@ -121,20 +121,20 @@ public final class ReportService {
 
    @NotNull
    public final Flow<ReportData> getCustomerReportFlow() {
-      Lazy var1 = this.customerReportFlow$delegate;
-      return (Flow<ReportData>)var1.getValue();
+      Lazy customerReportFlowDelegate = this.customerReportFlow$delegate;
+      return (Flow<ReportData>)customerReportFlowDelegate.getValue();
    }
 
    @NotNull
    public final Flow<ReportData> getDealerReportFlow() {
-      Lazy var1 = this.dealerReportFlow$delegate;
-      return (Flow<ReportData>)var1.getValue();
+      Lazy dealerReportFlowDelegate = this.dealerReportFlow$delegate;
+      return (Flow<ReportData>)dealerReportFlowDelegate.getValue();
    }
 
    @NotNull
    public final Flow<ReportData> getManufacturerReportFlow() {
-      Lazy var1 = this.manufacturerReportFlow$delegate;
-      return (Flow<ReportData>)var1.getValue();
+      Lazy manufacturerReportFlowDelegate = this.manufacturerReportFlow$delegate;
+      return (Flow<ReportData>)manufacturerReportFlowDelegate.getValue();
    }
 
    private final Flow<ReportData> getGenericReportFlow(ReportContentDefinition content) {
@@ -175,9 +175,9 @@ public final class ReportService {
    }
 
    private final Flow<ReportComponentData> getFilteredComponentFlow(DiagnosticOverviewComponent component, ReportContentDefinition content) {
-      TYPE var10001 = component.getType().getType();
-      Intrinsics.checkNotNullExpressionValue(var10001, "component.type.type");
-      Set idFilterSet = content.getComponentContentIds(var10001);
+      TYPE type = component.getType().getType();
+      Intrinsics.checkNotNullExpressionValue(type, "component.type.type");
+      Set idFilterSet = content.getComponentContentIds(type);
       Flow $this$map$iv = this.details.getDetailsFlow(component);
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
       return new ReportService$getFilteredComponentFlow$$inlined$map$1($this$unsafeTransform$iv$iv, component, this, idFilterSet);
@@ -190,8 +190,8 @@ public final class ReportService {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          DiagnosticDetailsGroup it = (DiagnosticDetailsGroup)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(new DiagnosticDetailsGroup(it.getType(), this.getFilteredDetailsList(it.getDetails(), idFilterSet)));
+         Collection destination = destination$iv$iv;
+         destination.add(new DiagnosticDetailsGroup(it.getType(), this.getFilteredDetailsList(it.getDetails(), idFilterSet)));
       }
 
       return (List<DiagnosticDetailsGroup>)destination$iv$iv;
@@ -459,13 +459,13 @@ public final class ReportService {
          @NotNull List<? extends DiagnosticDetail<?>> p5,
          @Nullable Continuation<? super ReportData> p6
       ) {
-         ReportService.getGenericReportFlow$1 var7 = new ReportService.getGenericReportFlow$1(this.$content, p6);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.L$2 = p3;
-         var7.L$3 = p4;
-         var7.L$4 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         ReportService.getGenericReportFlow$1 genericReportFlowLambda = new ReportService.getGenericReportFlow$1(this.$content, p6);
+         genericReportFlowLambda.L$0 = p1;
+         genericReportFlowLambda.L$1 = p2;
+         genericReportFlowLambda.L$2 = p3;
+         genericReportFlowLambda.L$3 = p4;
+         genericReportFlowLambda.L$4 = p5;
+         return genericReportFlowLambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -534,11 +534,12 @@ public final class ReportService {
          @Nullable AssistModeConfiguration p3,
          @Nullable Continuation<? super ReportService.AssistModes> p4
       ) {
-         ReportService.getGenericReportFlow$assistModeFlow$1 var5 = new ReportService.getGenericReportFlow$assistModeFlow$1(this.this$0, p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         ReportService.getGenericReportFlow$assistModeFlow$1 assistModeFlowLambda =
+            new ReportService.getGenericReportFlow$assistModeFlow$1(this.this$0, p4);
+         assistModeFlowLambda.L$0 = p1;
+         assistModeFlowLambda.L$1 = p2;
+         assistModeFlowLambda.L$2 = p3;
+         return assistModeFlowLambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -598,10 +599,11 @@ public final class ReportService {
       public final Object invoke(
          @Nullable GeneralStatisticsData p1, @Nullable RideStatisticsData p2, @Nullable Continuation<? super ReportService.Statistics> p3
       ) {
-         ReportService.getGenericReportFlow$statisticsFlow$1 var4 = new ReportService.getGenericReportFlow$statisticsFlow$1(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ReportService.getGenericReportFlow$statisticsFlow$1 statisticsFlowLambda =
+            new ReportService.getGenericReportFlow$statisticsFlow$1(this.this$0, p3);
+         statisticsFlowLambda.L$0 = p1;
+         statisticsFlowLambda.L$1 = p2;
+         return statisticsFlowLambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 

@@ -73,6 +73,6 @@ public class OemDriveUnitMultiPurposePortController extends ConfigurationDetails
    }
 
    public interface Factory {
-      OemDriveUnitMultiPurposePortController get(DriveUnitTileViewModel var1);
+      OemDriveUnitMultiPurposePortController get(DriveUnitTileViewModel model);
    }
 }

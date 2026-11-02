@@ -40,29 +40,29 @@ public final class Bes3FallbackTypeVariant {
    @NotNull
    public final TYPE_VARIANT getFallbackTypeVariant(@NotNull Diagnosable comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
-      Diagnosable var2 = comp;
-      TYPE_VARIANT var10000;
-      if (Intrinsics.areEqual(var2, RemoteControl.INSTANCE)) {
-         var10000 = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, HeadUnit.INSTANCE)) {
-         var10000 = TYPE_VARIANT.DISPLAY_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, DriveUnit.INSTANCE)) {
-         var10000 = TYPE_VARIANT.DRIVE_UNIT_UNKNOWN;
-      } else if (var2 instanceof Battery) {
-         var10000 = TYPE_VARIANT.BATTERY_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, AntiLockBrakeSystem.INSTANCE)) {
-         var10000 = TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, ConnectModule.INSTANCE)) {
-         var10000 = TYPE_VARIANT.CONNECT_MODULE_UNKNOWN;
+      Diagnosable component = comp;
+      TYPE_VARIANT typeVariant;
+      if (Intrinsics.areEqual(component, RemoteControl.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, HeadUnit.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.DISPLAY_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, DriveUnit.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.DRIVE_UNIT_UNKNOWN;
+      } else if (component instanceof Battery) {
+         typeVariant = TYPE_VARIANT.BATTERY_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, AntiLockBrakeSystem.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, ConnectModule.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.CONNECT_MODULE_UNKNOWN;
       } else {
-         if (!(var2 instanceof BleDevice)) {
-            String var3 = "implement this component: " + comp;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(component instanceof BleDevice)) {
+            String notImplementedMessage = "implement this component: " + comp;
+            throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
          }
 
-         var10000 = TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
+         typeVariant = TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN;
       }
 
-      return var10000;
+      return typeVariant;
    }
 }

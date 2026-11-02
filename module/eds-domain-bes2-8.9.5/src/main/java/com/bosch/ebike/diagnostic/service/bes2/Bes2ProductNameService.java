@@ -95,20 +95,20 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
    public ProductName getProductNameNow(@NotNull Bes2Component comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
       Bes2ComponentInformationService service = this.getInformationService(comp);
-      String var10000 = (String)service.getProductName().getValue();
-      if (var10000 == null) {
-         var10000 = (String)service.getProductCode().getValue();
+      String productNameOrCode = (String)service.getProductName().getValue();
+      if (productNameOrCode == null) {
+         productNameOrCode = (String)service.getProductCode().getValue();
       }
 
-      ProductName var5;
-      if (var10000 != null) {
-         String it = var10000;
-         var5 = new Given(it);
+      ProductName productName;
+      if (productNameOrCode != null) {
+         String it = productNameOrCode;
+         productName = new Given(it);
       } else {
-         var5 = UnknownName.INSTANCE;
+         productName = UnknownName.INSTANCE;
       }
 
-      return var5;
+      return productName;
    }
 
    @NotNull
@@ -161,20 +161,20 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
                ResultKt.throwOnFailure($result);
                String productName = (String)this.L$0;
                String productCode = (String)this.L$1;
-               String var10000 = productName;
+               String productNameOrCode = productName;
                if (productName == null) {
-                  var10000 = productCode;
+                  productNameOrCode = productCode;
                }
 
-               ProductName var6;
-               if (var10000 != null) {
-                  String it = var10000;
-                  var6 = new Given(it);
+               ProductName resultProductName;
+               if (productNameOrCode != null) {
+                  String it = productNameOrCode;
+                  resultProductName = new Given(it);
                } else {
-                  var6 = UnknownName.INSTANCE;
+                  resultProductName = UnknownName.INSTANCE;
                }
 
-               return var6;
+               return resultProductName;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -182,10 +182,10 @@ public final class Bes2ProductNameService extends Bes2CombiningBikeService imple
 
       @Nullable
       public final Object invoke(@Nullable String p1, @Nullable String p2, @Nullable Continuation<? super ProductName> p3) {
-         Bes2ProductNameService.productNames$1 var4 = new Bes2ProductNameService.productNames$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2ProductNameService.productNames$1 lambda = new Bes2ProductNameService.productNames$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 }

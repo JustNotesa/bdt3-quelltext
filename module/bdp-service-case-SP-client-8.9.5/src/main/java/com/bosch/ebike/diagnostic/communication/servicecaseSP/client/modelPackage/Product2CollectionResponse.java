@@ -62,11 +62,11 @@ public final class Product2CollectionResponse {
       this.response = response;
    }
 
-   public Product2CollectionResponse(Boolean var1, Object var2, List var3, int var4, DefaultConstructorMarker var5) {
+   public Product2CollectionResponse(Boolean success, Object input, List response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (List)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (List)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -109,20 +109,20 @@ public final class Product2CollectionResponse {
       return new Product2CollectionResponse(success, input, response);
    }
 
-   public static Product2CollectionResponse copy$default(Product2CollectionResponse var0, Boolean var1, Object var2, List var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+   public static Product2CollectionResponse copy$default(Product2CollectionResponse self, Boolean success, Object input, List response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class Product2CollectionResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Product2CollectionResponse var2)) {
+      } else if (!(other instanceof Product2CollectionResponse otherProduct2CollectionResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherProduct2CollectionResponse.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherProduct2CollectionResponse.input) ? false : Intrinsics.areEqual(this.response, otherProduct2CollectionResponse.response);
       }
    }
 

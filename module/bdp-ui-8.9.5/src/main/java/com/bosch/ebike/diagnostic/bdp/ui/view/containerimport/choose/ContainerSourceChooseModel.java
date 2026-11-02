@@ -127,82 +127,82 @@ public final class ContainerSourceChooseModel extends BdModel {
       return this.releaseSetsFetchState;
    }
 
-   private final Object getBrands(Continuation<? super Either<ErrorResult, List<BrandInfo>>> var1) {
+   private final Object getBrands(Continuation<? super Either<ErrorResult, List<BrandInfo>>> $completion) {
       ContainerSourceChooseModel.getBrands$1 $continuation;
       label20: {
-         if (var1 instanceof ContainerSourceChooseModel.getBrands$1) {
-            $continuation = (ContainerSourceChooseModel.getBrands$1)var1;
+         if ($completion instanceof ContainerSourceChooseModel.getBrands$1) {
+            $continuation = (ContainerSourceChooseModel.getBrands$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new ContainerSourceChooseModel.getBrands$1(this, var1);
+         $continuation = new ContainerSourceChooseModel.getBrands$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object brandsResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            var10000 = this.bus.rpcAsync(GetBrands.INSTANCE);
+            brandsResult = this.bus.rpcAsync(GetBrands.INSTANCE);
             $continuation.label = 1;
-            var10000 = FutureKt.await((CompletionStage)var10000, $continuation);
-            if (var10000 == var4) {
-               return var4;
+            brandsResult = FutureKt.await((CompletionStage)brandsResult, $continuation);
+            if (brandsResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            brandsResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcAsync(ProductionC\u2026ethods.GetBrands).await()");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(brandsResult, "bus.rpcAsync(ProductionC\u2026ethods.GetBrands).await()");
+      return brandsResult;
    }
 
-   private final Object getReleaseSets(String brandId, Continuation<? super Either<ErrorResult, List<ReleaseSetOemResponse>>> var2) {
+   private final Object getReleaseSets(String brandId, Continuation<? super Either<ErrorResult, List<ReleaseSetOemResponse>>> $completion) {
       ContainerSourceChooseModel.getReleaseSets$1 $continuation;
       label20: {
-         if (var2 instanceof ContainerSourceChooseModel.getReleaseSets$1) {
-            $continuation = (ContainerSourceChooseModel.getReleaseSets$1)var2;
+         if ($completion instanceof ContainerSourceChooseModel.getReleaseSets$1) {
+            $continuation = (ContainerSourceChooseModel.getReleaseSets$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new ContainerSourceChooseModel.getReleaseSets$1(this, var2);
+         $continuation = new ContainerSourceChooseModel.getReleaseSets$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object releaseSetsResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            var10000 = this.bus.rpcAsync(GetReleaseSets.INSTANCE, brandId);
+            releaseSetsResult = this.bus.rpcAsync(GetReleaseSets.INSTANCE, brandId);
             $continuation.label = 1;
-            var10000 = FutureKt.await((CompletionStage)var10000, $continuation);
-            if (var10000 == var5) {
-               return var5;
+            releaseSetsResult = FutureKt.await((CompletionStage)releaseSetsResult, $continuation);
+            if (releaseSetsResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            releaseSetsResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcAsync(ProductionC\u2026aseSets, brandId).await()");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(releaseSetsResult, "bus.rpcAsync(ProductionC\u2026aseSets, brandId).await()");
+      return releaseSetsResult;
    }
 
    @Override
@@ -360,21 +360,21 @@ public final class ContainerSourceChooseModel extends BdModel {
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
          FlowCollector $this$transformLatest;
-         Object var7;
-         Object var10000;
+         Object coroutineSuspended;
+         Object brandsResult;
          label39: {
-            var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   $this$transformLatest = (FlowCollector)this.L$0;
-                  FetchState var10001 = FetchState.fetching();
-                  Intrinsics.checkNotNullExpressionValue(var10001, "fetching()");
-                  Continuation var10002 = this;
+                  FetchState fetchingState = FetchState.fetching();
+                  Intrinsics.checkNotNullExpressionValue(fetchingState, "fetching()");
+                  Continuation continuation = this;
                   this.L$0 = $this$transformLatest;
                   this.label = 1;
-                  if ($this$transformLatest.emit(var10001, var10002) == var7) {
-                     return var7;
+                  if ($this$transformLatest.emit(fetchingState, continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
@@ -384,7 +384,7 @@ public final class ContainerSourceChooseModel extends BdModel {
                case 2:
                   $this$transformLatest = (FlowCollector)this.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  brandsResult = $result;
                   break label39;
                case 3: {
                   ResultKt.throwOnFailure($result);
@@ -398,32 +398,32 @@ public final class ContainerSourceChooseModel extends BdModel {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            ContainerSourceChooseModel var14 = this.this$0;
-            Continuation var15 = this;
+            ContainerSourceChooseModel model = this.this$0;
+            Continuation brandsContinuation = this;
             this.L$0 = $this$transformLatest;
             this.label = 2;
-            var10000 = ContainerSourceChooseModel.access$getBrands(var14, var15);
-            if (var10000 == var7) {
-               return var7;
+            brandsResult = ContainerSourceChooseModel.access$getBrands(model, brandsContinuation);
+            if (brandsResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         Either $this$handleKt$iv = (Either)var10000;
+         Either $this$handleKt$iv = (Either)brandsResult;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            FetchState.FetchError var17 = new FetchState.FetchError(e);
+            FetchState.FetchError fetchErrorState = new FetchState.FetchError(e);
             this.L$0 = null;
             this.label = 3;
-            if ($this$transformLatest.emit(var17, this) == var7) {
-               return var7;
+            if ($this$transformLatest.emit(fetchErrorState, this) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else {
             List it = (List)$this$handleKt$iv.getRight();
-            FetchState.FetchResult var16 = new FetchState.FetchResult(it);
+            FetchState.FetchResult fetchResultState = new FetchState.FetchResult(it);
             this.L$0 = null;
             this.label = 4;
-            if ($this$transformLatest.emit(var16, this) == var7) {
-               return var7;
+            if ($this$transformLatest.emit(fetchResultState, this) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -432,9 +432,9 @@ public final class ContainerSourceChooseModel extends BdModel {
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super FetchState<BrandInfo>> p1, boolean p2, @Nullable Continuation<? super Unit> p3) {
-         ContainerSourceChooseModel.startSubscriptions$1 var4 = new ContainerSourceChooseModel.startSubscriptions$1(this.this$0, p3);
-         var4.L$0 = p1;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ContainerSourceChooseModel.startSubscriptions$1 continuation = new ContainerSourceChooseModel.startSubscriptions$1(this.this$0, p3);
+         continuation.L$0 = p1;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override
@@ -495,9 +495,9 @@ public final class ContainerSourceChooseModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ContainerSourceChooseModel.startSubscriptions$2 var3 = new ContainerSourceChooseModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ContainerSourceChooseModel.startSubscriptions$2 continuation = new ContainerSourceChooseModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -547,10 +547,10 @@ public final class ContainerSourceChooseModel extends BdModel {
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
          FlowCollector $this$transformLatest;
-         Object var8;
-         Object var10000;
+         Object coroutineSuspended;
+         Object releaseSetsResult;
          label52: {
-            var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             String brandId;
             switch (this.label) {
                case 0:
@@ -558,25 +558,25 @@ public final class ContainerSourceChooseModel extends BdModel {
                   $this$transformLatest = (FlowCollector)this.L$0;
                   brandId = (String)this.L$1;
                   if (brandId == null) {
-                     FetchState.FetchResult var18 = new FetchState.FetchResult(CollectionsKt.emptyList());
-                     Continuation var20 = this;
+                     FetchState.FetchResult emptyResultState = new FetchState.FetchResult(CollectionsKt.emptyList());
+                     Continuation emptyListContinuation = this;
                      this.L$0 = null;
                      this.label = 1;
-                     if ($this$transformLatest.emit(var18, var20) == var8) {
-                        return var8;
+                     if ($this$transformLatest.emit(emptyResultState, emptyListContinuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   }
 
-                  FetchState var10001 = FetchState.fetching();
-                  Intrinsics.checkNotNullExpressionValue(var10001, "fetching()");
-                  Continuation var10002 = this;
+                  FetchState fetchingState = FetchState.fetching();
+                  Intrinsics.checkNotNullExpressionValue(fetchingState, "fetching()");
+                  Continuation continuation = this;
                   this.L$0 = $this$transformLatest;
                   this.L$1 = brandId;
                   this.label = 2;
-                  if ($this$transformLatest.emit(var10001, var10002) == var8) {
-                     return var8;
+                  if ($this$transformLatest.emit(fetchingState, continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
@@ -590,7 +590,7 @@ public final class ContainerSourceChooseModel extends BdModel {
                case 3:
                   $this$transformLatest = (FlowCollector)this.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  releaseSetsResult = $result;
                   break label52;
                case 4: {
                   ResultKt.throwOnFailure($result);
@@ -604,33 +604,33 @@ public final class ContainerSourceChooseModel extends BdModel {
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            ContainerSourceChooseModel var15 = this.this$0;
-            Continuation var19 = this;
+            ContainerSourceChooseModel model = this.this$0;
+            Continuation releaseSetsContinuation = this;
             this.L$0 = $this$transformLatest;
             this.L$1 = null;
             this.label = 3;
-            var10000 = ContainerSourceChooseModel.access$getReleaseSets(var15, brandId, var19);
-            if (var10000 == var8) {
-               return var8;
+            releaseSetsResult = ContainerSourceChooseModel.access$getReleaseSets(model, brandId, releaseSetsContinuation);
+            if (releaseSetsResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         Either $this$handleKt$iv = (Either)var10000;
+         Either $this$handleKt$iv = (Either)releaseSetsResult;
          if ($this$handleKt$iv.isLeft()) {
             ErrorResult e = (ErrorResult)$this$handleKt$iv.getLeft();
-            FetchState.FetchError var17 = new FetchState.FetchError(e);
+            FetchState.FetchError fetchErrorState = new FetchState.FetchError(e);
             this.L$0 = null;
             this.label = 4;
-            if ($this$transformLatest.emit(var17, this) == var8) {
-               return var8;
+            if ($this$transformLatest.emit(fetchErrorState, this) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else {
             List it = (List)$this$handleKt$iv.getRight();
-            FetchState.FetchResult var16 = new FetchState.FetchResult(it);
+            FetchState.FetchResult fetchResultState = new FetchState.FetchResult(it);
             this.L$0 = null;
             this.label = 5;
-            if ($this$transformLatest.emit(var16, this) == var8) {
-               return var8;
+            if ($this$transformLatest.emit(fetchResultState, this) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -641,10 +641,10 @@ public final class ContainerSourceChooseModel extends BdModel {
       public final Object invoke(
          @NotNull FlowCollector<? super FetchState<ReleaseSetOemResponse>> p1, @Nullable String p2, @Nullable Continuation<? super Unit> p3
       ) {
-         ContainerSourceChooseModel.startSubscriptions$3 var4 = new ContainerSourceChooseModel.startSubscriptions$3(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ContainerSourceChooseModel.startSubscriptions$3 continuation = new ContainerSourceChooseModel.startSubscriptions$3(this.this$0, p3);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -698,9 +698,9 @@ public final class ContainerSourceChooseModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ContainerSourceChooseModel.startSubscriptions$4 var3 = new ContainerSourceChooseModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ContainerSourceChooseModel.startSubscriptions$4 continuation = new ContainerSourceChooseModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -753,9 +753,9 @@ public final class ContainerSourceChooseModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ContainerSourceChooseModel.startSubscriptions$5 var3 = new ContainerSourceChooseModel.startSubscriptions$5(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ContainerSourceChooseModel.startSubscriptions$5 continuation = new ContainerSourceChooseModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

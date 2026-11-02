@@ -159,6 +159,6 @@ public class ArticleNumberStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      ArticleNumberStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      ArticleNumberStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

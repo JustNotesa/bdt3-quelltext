@@ -5,35 +5,35 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 public interface TaskCallbackRegistry<T, R extends TaskCallbackRegistry<T, R>> {
-   R onStart(Runnable var1);
+   R onStart(Runnable action);
 
-   R onStartUI(Runnable var1);
+   R onStartUI(Runnable action);
 
-   R onDone(Runnable var1);
+   R onDone(Runnable action);
 
-   R onDoneUI(Runnable var1);
+   R onDoneUI(Runnable action);
 
-   R onDone(BiConsumer<T, Throwable> var1);
+   R onDone(BiConsumer<T, Throwable> consumer);
 
-   R onDoneUI(BiConsumer<T, Throwable> var1);
+   R onDoneUI(BiConsumer<T, Throwable> consumer);
 
-   R onSuccess(Consumer<T> var1);
+   R onSuccess(Consumer<T> consumer);
 
-   R onSuccessUI(Consumer<T> var1);
+   R onSuccessUI(Consumer<T> consumer);
 
-   R onFailure(Consumer<Throwable> var1);
+   R onFailure(Consumer<Throwable> consumer);
 
-   R onFailureUI(Consumer<Throwable> var1);
+   R onFailureUI(Consumer<Throwable> consumer);
 
-   R onCancel(Runnable var1);
+   R onCancel(Runnable action);
 
-   R onCancelUI(Runnable var1);
+   R onCancelUI(Runnable action);
 
-   R onProgress(IntConsumer var1);
+   R onProgress(IntConsumer progressListener);
 
-   R onProgressUI(IntConsumer var1);
+   R onProgressUI(IntConsumer progressListener);
 
-   R onPublish(Consumer<?> var1);
+   R onPublish(Consumer<?> publisher);
 
-   R onPublishUI(Consumer<?> var1);
+   R onPublishUI(Consumer<?> publisher);
 }

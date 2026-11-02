@@ -105,9 +105,9 @@ public final class ComponentPanelModel extends BdModel {
    public void startSubscriptions() {
       super.startSubscriptions();
       if (this.diagnosable != null) {
-         Flow var10000 = this.getDiagnosableFlow();
-         Intrinsics.checkNotNull(var10000);
-         FlowKt.launchIn(FlowKt.onEach(FlowKt.conflate(var10000), new ComponentPanelModel.startSubscriptions$1(this, null)), this.getScope());
+         Flow diagnosableFlow = this.getDiagnosableFlow();
+         Intrinsics.checkNotNull(diagnosableFlow);
+         FlowKt.launchIn(FlowKt.onEach(FlowKt.conflate(diagnosableFlow), new ComponentPanelModel.startSubscriptions$1(this, null)), this.getScope());
       }
 
       FlowKt.launchIn(
@@ -118,15 +118,15 @@ public final class ComponentPanelModel extends BdModel {
 
    @Nullable
    public final Flow<DiagnosticOverviewComponent> getDiagnosableFlow() {
-      Flow var10000;
+      Flow overviewFlow;
       if (this.diagnosable != null) {
          DiagnosticOverviewComponent it = this.diagnosable;
-         var10000 = this.overviewService.getOverviewFlow(it.getIdObj());
+         overviewFlow = this.overviewService.getOverviewFlow(it.getIdObj());
       } else {
-         var10000 = null;
+         overviewFlow = null;
       }
 
-      return var10000;
+      return overviewFlow;
    }
 
    public static final CoroutineDispatcher access$getJavaFx(ComponentPanelModel $this) {
@@ -150,7 +150,7 @@ public final class ComponentPanelModel extends BdModel {
    )
    public interface Provider {
       @NotNull
-      ComponentPanelModel get(@NotNull DiagnosticOverviewComponent var1);
+      ComponentPanelModel get(@NotNull DiagnosticOverviewComponent diagnosable);
    }
 
    @DebugMetadata(
@@ -182,17 +182,17 @@ public final class ComponentPanelModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                DiagnosticOverviewComponent it = (DiagnosticOverviewComponent)this.L$0;
-               CoroutineContext var10000 = ComponentPanelModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ComponentPanelModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = ComponentPanelModel.access$getJavaFx(this.this$0);
+               Function2 block = new ComponentPanelModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation completion = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, completion) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -208,9 +208,9 @@ public final class ComponentPanelModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentPanelModel.startSubscriptions$1 var3 = new ComponentPanelModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ComponentPanelModel.startSubscriptions$1 continuation = new ComponentPanelModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -301,17 +301,17 @@ public final class ComponentPanelModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = ComponentPanelModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ComponentPanelModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = ComponentPanelModel.access$getJavaFx(this.this$0);
+               Function2 block = new ComponentPanelModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation completion = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, completion) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -327,9 +327,9 @@ public final class ComponentPanelModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentPanelModel.startSubscriptions$2 var3 = new ComponentPanelModel.startSubscriptions$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ComponentPanelModel.startSubscriptions$2 continuation = new ComponentPanelModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

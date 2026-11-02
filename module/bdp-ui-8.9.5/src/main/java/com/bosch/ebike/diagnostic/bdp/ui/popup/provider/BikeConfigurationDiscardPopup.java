@@ -47,6 +47,6 @@ public class BikeConfigurationDiscardPopup extends BdJavaViewPopup<BdSimplePopup
    }
 
    public interface Provider {
-      BikeConfigurationDiscardPopup get(Runnable var1);
+      BikeConfigurationDiscardPopup get(Runnable discardAction);
    }
 }

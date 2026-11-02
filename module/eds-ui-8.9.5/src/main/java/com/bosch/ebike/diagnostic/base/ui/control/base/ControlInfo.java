@@ -8,13 +8,13 @@ import javafx.scene.Node;
 public interface ControlInfo {
    ObjectProperty<Node> infoContentProperty();
 
-   void setInfoContent(Node var1);
+   void setInfoContent(Node infoContent);
 
    Node getInfoContent();
 
    StringProperty infoTextProperty();
 
-   void setInfoText(String var1);
+   void setInfoText(String infoText);
 
    String getInfoText();
 

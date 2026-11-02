@@ -71,12 +71,12 @@ public final class JsonApiCollectionDocumentBrandDto {
       this.included = included;
    }
 
-   public JsonApiCollectionDocumentBrandDto(List var1, Map var2, Map var3, List var4, int var5, DefaultConstructorMarker var6) {
+   public JsonApiCollectionDocumentBrandDto(List data, Map meta, Map links, List included, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         (Map)((var5 & 2) != 0 ? null : var2),
-         (Map)((var5 & 4) != 0 ? null : var3),
-         (List)((var5 & 8) != 0 ? null : var4)
+         data,
+         (Map)((mask & 2) != 0 ? null : meta),
+         (Map)((mask & 4) != 0 ? null : links),
+         (List)((mask & 8) != 0 ? null : included)
       );
    }
 
@@ -132,25 +132,25 @@ public final class JsonApiCollectionDocumentBrandDto {
    }
 
    public static JsonApiCollectionDocumentBrandDto copy$default(
-      JsonApiCollectionDocumentBrandDto var0, List var1, Map var2, Map var3, List var4, int var5, Object var6
+      JsonApiCollectionDocumentBrandDto instance, List data, Map meta, Map links, List included, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.meta;
+      if ((mask & 2) != 0) {
+         meta = instance.meta;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.links;
+      if ((mask & 4) != 0) {
+         links = instance.links;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.included;
+      if ((mask & 8) != 0) {
+         included = instance.included;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(data, meta, links, included);
    }
 
    @NotNull
@@ -171,14 +171,14 @@ public final class JsonApiCollectionDocumentBrandDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiCollectionDocumentBrandDto var2)) {
+      } else if (!(other instanceof JsonApiCollectionDocumentBrandDto otherJsonApiCollectionDocumentBrandDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.data, var2.data)) {
+      } else if (!Intrinsics.areEqual(this.data, otherJsonApiCollectionDocumentBrandDto.data)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.meta, var2.meta)) {
+      } else if (!Intrinsics.areEqual(this.meta, otherJsonApiCollectionDocumentBrandDto.meta)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.links, var2.links) ? false : Intrinsics.areEqual(this.included, var2.included);
+         return !Intrinsics.areEqual(this.links, otherJsonApiCollectionDocumentBrandDto.links) ? false : Intrinsics.areEqual(this.included, otherJsonApiCollectionDocumentBrandDto.included);
       }
    }
 }

@@ -48,10 +48,10 @@ public final class ExternalFileErrorResponse {
       this.message = message;
    }
 
-   public ExternalFileErrorResponse(Boolean var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public ExternalFileErrorResponse(Boolean success, String message, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (String)((mask & 2) != 0 ? null : message)
       );
    }
 
@@ -80,16 +80,16 @@ public final class ExternalFileErrorResponse {
       return new ExternalFileErrorResponse(success, message);
    }
 
-   public static ExternalFileErrorResponse copy$default(ExternalFileErrorResponse var0, Boolean var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.success;
+   public static ExternalFileErrorResponse copy$default(ExternalFileErrorResponse self, Boolean success, String message, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.message;
+      if ((mask & 2) != 0) {
+         message = self.message;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(success, message);
    }
 
    @NotNull
@@ -108,10 +108,10 @@ public final class ExternalFileErrorResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExternalFileErrorResponse var2)) {
+      } else if (!(other instanceof ExternalFileErrorResponse otherExternalFileErrorResponse)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.success, var2.success) ? false : Intrinsics.areEqual(this.message, var2.message);
+         return !Intrinsics.areEqual(this.success, otherExternalFileErrorResponse.success) ? false : Intrinsics.areEqual(this.message, otherExternalFileErrorResponse.message);
       }
    }
 

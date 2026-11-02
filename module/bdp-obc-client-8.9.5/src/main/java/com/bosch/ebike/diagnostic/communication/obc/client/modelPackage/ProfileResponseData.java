@@ -60,11 +60,13 @@ public final class ProfileResponseData {
       this.attributes = attributes;
    }
 
-   public ProfileResponseData(String var1, ProfileResponseData.Type var2, ProfileResponseDataAttributes var3, int var4, DefaultConstructorMarker var5) {
+   public ProfileResponseData(
+      String id, ProfileResponseData.Type type, ProfileResponseDataAttributes attributes, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var4 & 1) != 0 ? null : var1),
-         (ProfileResponseData.Type)((var4 & 2) != 0 ? null : var2),
-         (ProfileResponseDataAttributes)((var4 & 4) != 0 ? null : var3)
+         (String)((mask & 1) != 0 ? null : id),
+         (ProfileResponseData.Type)((mask & 2) != 0 ? null : type),
+         (ProfileResponseDataAttributes)((mask & 4) != 0 ? null : attributes)
       );
    }
 
@@ -108,21 +110,21 @@ public final class ProfileResponseData {
    }
 
    public static ProfileResponseData copy$default(
-      ProfileResponseData var0, String var1, ProfileResponseData.Type var2, ProfileResponseDataAttributes var3, int var4, Object var5
+      ProfileResponseData self, String id, ProfileResponseData.Type type, ProfileResponseDataAttributes attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -142,12 +144,12 @@ public final class ProfileResponseData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ProfileResponseData var2)) {
+      } else if (!(other instanceof ProfileResponseData otherProfileResponseData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherProfileResponseData.id)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return this.type != otherProfileResponseData.type ? false : Intrinsics.areEqual(this.attributes, otherProfileResponseData.attributes);
       }
    }
 

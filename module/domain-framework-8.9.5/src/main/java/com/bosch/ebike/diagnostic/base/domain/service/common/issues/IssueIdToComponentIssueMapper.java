@@ -61,9 +61,9 @@ public final class IssueIdToComponentIssueMapper {
 
       BctIssue id;
       try {
-         String var10000 = KotlinBruecke.UStringsKt_toString$V7xB4Y4(issueId, 16).toUpperCase(Locale.ROOT);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-         String idx = var10000;
+         String issueIdHex = KotlinBruecke.UStringsKt_toString$V7xB4Y4(issueId, 16).toUpperCase(Locale.ROOT);
+         Intrinsics.checkNotNullExpressionValue(issueIdHex, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+         String idx = issueIdHex;
          BctIssueMetaData metaData = new BctIssueMetaData(idx, occurrenceCounter & 65535, arguments);
          id = this.issueDetailsProvider.createBctIssue(metaData);
       } catch (UnsupportedOperationException e) {
@@ -74,18 +74,18 @@ public final class IssueIdToComponentIssueMapper {
       return id;
    }
 
-   public static BctIssue map$VpqY9s0$default(IssueIdToComponentIssueMapper var0, int var1, short var2, Object[] var3, int var4, Object var5) {
-      if ((var4 & 2) != 0) {
-         var2 = 1;
+   public static BctIssue map$VpqY9s0$default(IssueIdToComponentIssueMapper this$0, int issueId, short occurrenceCounter, Object[] arguments, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         occurrenceCounter = 1;
       }
 
-      return var0.map$VpqY9s0(var1, var2, var3);
+      return this$0.map$VpqY9s0(issueId, occurrenceCounter, arguments);
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(IssueIdToComponentIssueMapper.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(IssueIdToCompo\u2026tIssueMapper::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(IssueIdToComponentIssueMapper.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(IssueIdToCompo\u2026tIssueMapper::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

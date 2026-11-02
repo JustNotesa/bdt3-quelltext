@@ -111,51 +111,51 @@ public enum BikeCategory {
 
       @Nullable
       public final BikeCategory decode(@Nullable Object data) {
-         Object var13;
+         Object result;
          if (data != null) {
             Object it = data;
-            String var10000 = String.valueOf(it).toLowerCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toLowerCase(Locale.ROOT)");
-            String normalizedData = var10000;
+            String normalizedDataRaw = String.valueOf(it).toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(normalizedDataRaw, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+            String normalizedData = normalizedDataRaw;
             Object[] $this$firstOrNull$iv = BikeCategory.values();
-            int var7 = 0;
-            int var8 = $this$firstOrNull$iv.length;
+            int index = 0;
+            int size = $this$firstOrNull$iv.length;
 
             while (true) {
-               if (var7 >= var8) {
-                  var13 = null;
+               if (index >= size) {
+                  result = null;
                   break;
                }
 
                Object element$iv;
-               boolean var12;
+               boolean matches;
                label26: {
-                  element$iv = $this$firstOrNull$iv[var7];
+                  element$iv = $this$firstOrNull$iv[index];
                   BikeCategory value = (BikeCategory)element$iv;
                   if (it != value) {
-                     String var10001 = String.valueOf(value).toLowerCase(Locale.ROOT);
-                     Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).toLowerCase(Locale.ROOT)");
-                     if (!Intrinsics.areEqual(normalizedData, var10001)) {
-                        var12 = false;
+                     String categoryValueRaw = String.valueOf(value).toLowerCase(Locale.ROOT);
+                     Intrinsics.checkNotNullExpressionValue(categoryValueRaw, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+                     if (!Intrinsics.areEqual(normalizedData, categoryValueRaw)) {
+                        matches = false;
                         break label26;
                      }
                   }
 
-                  var12 = true;
+                  matches = true;
                }
 
-               if (var12) {
-                  var13 = element$iv;
+               if (matches) {
+                  result = element$iv;
                   break;
                }
 
-               var7++;
+               index++;
             }
          } else {
-            var13 = null;
+            result = null;
          }
 
-         return (BikeCategory)var13;
+         return (BikeCategory)result;
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {

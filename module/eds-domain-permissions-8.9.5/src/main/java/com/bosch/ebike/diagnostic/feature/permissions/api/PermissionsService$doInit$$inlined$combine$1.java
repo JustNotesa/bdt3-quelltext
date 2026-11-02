@@ -31,21 +31,21 @@ import org.jetbrains.annotations.Nullable;
 public final class PermissionsService$doInit$$inlined$combine$1 implements Flow<Permissions> {
    final Flow[] $flowArray$inlined;
 
-   public PermissionsService$doInit$$inlined$combine$1(Flow[] var1) {
-      this.$flowArray$inlined = var1;
+   public PermissionsService$doInit$$inlined$combine$1(Flow[] flowArray) {
+      this.$flowArray$inlined = flowArray;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new PermissionsService$doInit$$inlined$combine$1$$2(this.$flowArray$inlined),
          new PermissionsService$doInit$$inlined$combine$1$$3(null),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

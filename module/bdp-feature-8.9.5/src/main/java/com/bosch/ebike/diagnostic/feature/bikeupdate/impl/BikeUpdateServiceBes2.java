@@ -179,26 +179,26 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       public static final int[] $EnumSwitchMapping$2;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.PENDING.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.RUNNING.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.SUCCESS.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.FAILED.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
-         var1[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
-         $EnumSwitchMapping$1 = var1;
-         int[] var2 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
-         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
-         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
-         var2[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
-         $EnumSwitchMapping$2 = var2;
+         int[] updateStateMapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.values().length];
+         updateStateMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.PENDING.ordinal()] = 1;
+         updateStateMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.RUNNING.ordinal()] = 2;
+         updateStateMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.SUCCESS.ordinal()] = 3;
+         updateStateMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateState.FAILED.ordinal()] = 4;
+         $EnumSwitchMapping$0 = updateStateMapping;
+         int[] updateStepMapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
+         $EnumSwitchMapping$1 = updateStepMapping;
+         int[] productLineMapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
+         productLineMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
+         productLineMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
+         productLineMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
+         $EnumSwitchMapping$2 = productLineMapping;
       }
    }
 
@@ -296,7 +296,7 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
                   : this.toIbdUpdateComponentStatus(stepProgress)
             );
          int componentProgress = this.calculateComponentProgress(updateStep, stepProgress);
-         BikeUpdateComponentProgress var10000 = (BikeUpdateComponentProgress)componentProgresses.put(component, new BikeUpdateComponentProgress(componentProgress, componentStatus));
+         BikeUpdateComponentProgress previousComponentProgress = (BikeUpdateComponentProgress)componentProgresses.put(component, new BikeUpdateComponentProgress(componentProgress, componentStatus));
       }
 
       return new BikeUpdateProgress(overallProgress / 100.0, status, componentProgresses);
@@ -353,63 +353,63 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       LOGGER.info("BES2 update - Components:  {}", components);
       LOGGER.info("BES2 update - Force flash: {}", forceFlash);
       this.progress.setValue(new BikeUpdateProgress(0.0, null, MapsKt.emptyMap()));
-      Either var6;
+      Either transferResult;
       if (this.lastCffContainer != null) {
-         Bes2CffAdapter var10000 = this.bes2CffAdapter;
-         CffContainer var10001 = this.lastCffContainer;
+         Bes2CffAdapter cffAdapter = this.bes2CffAdapter;
+         CffContainer cffContainer = this.lastCffContainer;
          Intrinsics.checkNotNull(this.lastCffContainer);
-         var6 = Either.right(var10000.getUpdatePackages(var10001, forceFlash));
-         Intrinsics.checkNotNullExpressionValue(var6, "{\n      Either.right(bes\u2026ner!!, forceFlash))\n    }");
+         transferResult = Either.right(cffAdapter.getUpdatePackages(cffContainer, forceFlash));
+         Intrinsics.checkNotNullExpressionValue(transferResult, "{\n      Either.right(bes\u2026ner!!, forceFlash))\n    }");
       } else {
-         var6 = this.getUpdatePackages(artifacts, forceFlash);
+         transferResult = this.getUpdatePackages(artifacts, forceFlash);
       }
 
-      Either updatePackages = var6;
-      var6 = updatePackages.andThen(($a0) -> startTransfer$lambda$1(updatePackages, this, components, allowApplicationChange, (List)$a0));
-      Intrinsics.checkNotNullExpressionValue(var6, "updatePackages.andThen {\u2026 Either.right(Unit)\n    }");
-      return var6;
+      Either updatePackages = transferResult;
+      transferResult = updatePackages.andThen(($a0) -> startTransfer$lambda$1(updatePackages, this, components, allowApplicationChange, (List)$a0));
+      Intrinsics.checkNotNullExpressionValue(transferResult, "updatePackages.andThen {\u2026 Either.right(Unit)\n    }");
+      return transferResult;
    }
 
    private final Either<ErrorResult, List<Bes2UpdatePackage>> getUpdatePackages(List<Bes2UpdateDownloadArtifact> artifacts, boolean forceFlash) {
       List updatePackages = new ArrayList();
-      Either var10000 = this.getFirmwareUpdateStepData(artifacts, Bes2UpdateStep.BUI_FIRMWARE, false, forceFlash)
+      Either updatePackagesResult = this.getFirmwareUpdateStepData(artifacts, Bes2UpdateStep.BUI_FIRMWARE, false, forceFlash)
          .andThen(($a0) -> getUpdatePackages$lambda$3(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
          .andThen(($a0) -> getUpdatePackages$lambda$5(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
          .andThen(($a0) -> getUpdatePackages$lambda$7(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
          .andThen(($a0) -> getUpdatePackages$lambda$9(this, artifacts, forceFlash, updatePackages, (Bes2UpdatePackage)$a0))
          .andThen(($a0) -> getUpdatePackages$lambda$13(this, artifacts, updatePackages, (Bes2UpdatePackage)$a0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getFirmwareUpdateStepDat\u2026tePackages)\n      }\n    }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(updatePackagesResult, "getFirmwareUpdateStepDat\u2026tePackages)\n      }\n    }");
+      return updatePackagesResult;
    }
 
    private final Either<ErrorResult, Bes2UpdatePackage> getFirmwareUpdateStepData(
       List<Bes2UpdateDownloadArtifact> artifacts, Bes2UpdateStep step, boolean encrypted, boolean forceFlash
    ) {
       Bes2UpdateDownloadArtifact firmwareArtifact = this.getFirmwareArtifact(artifacts, step, forceFlash);
-      Either var10000;
+      Either stepData;
       if (firmwareArtifact != null) {
          Bes2UpdateDownloadArtifact it = firmwareArtifact;
-         var10000 = this.getFlashDataSet(it, encrypted);
+         stepData = this.getFlashDataSet(it, encrypted);
       } else {
-         var10000 = null;
+         stepData = null;
       }
 
-      Either firmware = var10000;
+      Either firmware = stepData;
       if (firmware == null) {
          LOGGER.warn("No firmware found for {}", step);
-         var10000 = Either.right(null);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(null)");
-         return var10000;
+         stepData = Either.right(null);
+         Intrinsics.checkNotNullExpressionValue(stepData, "right(null)");
+         return stepData;
       } else {
          Either driver = this.getFlashDriver(artifacts, step);
          if (driver != null ? driver.isLeft() : false) {
-            var10000 = Either.left(driver.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var10000, "left(driver.left)");
-            return var10000;
+            stepData = Either.left(driver.getLeft());
+            Intrinsics.checkNotNullExpressionValue(stepData, "left(driver.left)");
+            return stepData;
          } else {
-            var10000 = firmware.andThen(($a0) -> getFirmwareUpdateStepData$lambda$15(firmwareArtifact, step, driver, firmware, (Bes2FlashDataSet)$a0));
-            Intrinsics.checkNotNullExpressionValue(var10000, "firmware.andThen {\n     \u2026, firmware.right)))\n    }");
-            return var10000;
+            stepData = firmware.andThen(($a0) -> getFirmwareUpdateStepData$lambda$15(firmwareArtifact, step, driver, firmware, (Bes2FlashDataSet)$a0));
+            Intrinsics.checkNotNullExpressionValue(stepData, "firmware.andThen {\n     \u2026, firmware.right)))\n    }");
+            return stepData;
          }
       }
    }
@@ -417,58 +417,58 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    private final Either<ErrorResult, Bes2UpdatePackage> getApplicationUpdateStepData(List<Bes2UpdateDownloadArtifact> artifacts) {
       Bes2UpdateStep step = Bes2UpdateStep.BDU_APPLICATION;
       Bes2UpdateDownloadArtifact applicationArtifact = this.getApplicationArtifact(artifacts);
-      Either var10000;
+      Either stepData;
       if (applicationArtifact != null) {
          Bes2UpdateDownloadArtifact it = applicationArtifact;
-         var10000 = this.getFlashDataSet(it, true);
+         stepData = this.getFlashDataSet(it, true);
       } else {
-         var10000 = null;
+         stepData = null;
       }
 
-      Either application = var10000;
+      Either application = stepData;
       if (application == null) {
          LOGGER.warn("No application found for {}", step);
-         var10000 = Either.right(null);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(null)");
-         return var10000;
+         stepData = Either.right(null);
+         Intrinsics.checkNotNullExpressionValue(stepData, "right(null)");
+         return stepData;
       } else {
          Either driver = this.getFlashDriver(artifacts, step);
          if (driver != null ? driver.isLeft() : false) {
-            var10000 = Either.left(driver.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var10000, "left(driver.left)");
-            return var10000;
+            stepData = Either.left(driver.getLeft());
+            Intrinsics.checkNotNullExpressionValue(stepData, "left(driver.left)");
+            return stepData;
          } else {
-            var10000 = application.andThen(($a0) -> getApplicationUpdateStepData$lambda$17(applicationArtifact, step, this, driver, application, (Bes2FlashDataSet)$a0));
-            Intrinsics.checkNotNullExpressionValue(var10000, "application.andThen {\n  \u2026ctLine, info.name))\n    }");
-            return var10000;
+            stepData = application.andThen(($a0) -> getApplicationUpdateStepData$lambda$17(applicationArtifact, step, this, driver, application, (Bes2FlashDataSet)$a0));
+            Intrinsics.checkNotNullExpressionValue(stepData, "application.andThen {\n  \u2026ctLine, info.name))\n    }");
+            return stepData;
          }
       }
    }
 
    private final Either<ErrorResult, Bes2FlashDataSet> getFlashDriver(List<Bes2UpdateDownloadArtifact> artifacts, Bes2UpdateStep step) {
-      Either var7;
+      Either driverResult;
       if (this.needsDriver(step)) {
-         Bes2UpdateDownloadArtifact var10000 = this.getFlashDriverArtifact(artifacts, step);
-         if (var10000 != null) {
-            Bes2UpdateDownloadArtifact it = var10000;
-            var7 = this.getFlashDataSet(it, false);
+         Bes2UpdateDownloadArtifact driverArtifact = this.getFlashDriverArtifact(artifacts, step);
+         if (driverArtifact != null) {
+            Bes2UpdateDownloadArtifact it = driverArtifact;
+            driverResult = this.getFlashDataSet(it, false);
          } else {
-            var7 = null;
+            driverResult = null;
          }
 
-         Either driver = var7;
+         Either driver = driverResult;
          if (driver == null) {
             LOGGER.error("Flash driver missing for {}", step);
-            var7 = Either.left(new ErrorMessage("Flash driver missing for " + step));
-            Intrinsics.checkNotNullExpressionValue(var7, "{\n        LOGGER.error(\"\u2026sing for $step\"))\n      }");
+            driverResult = Either.left(new ErrorMessage("Flash driver missing for " + step));
+            Intrinsics.checkNotNullExpressionValue(driverResult, "{\n        LOGGER.error(\"\u2026sing for $step\"))\n      }");
          } else {
-            var7 = driver;
+            driverResult = driver;
          }
       } else {
-         var7 = (Either)null;
+         driverResult = (Either)null;
       }
 
-      return var7;
+      return driverResult;
    }
 
    private final boolean matchesStep(Bes2ComponentFirmware $this$matchesStep, Bes2UpdateStep step) {
@@ -485,40 +485,40 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    }
 
    private final boolean matchesComponentVersion(Bes2ComponentFirmware $this$matchesComponentVersion, Bes2UpdateStep step, boolean forceFlash) {
-      Semver var8;
+      Semver versionRaw;
       label52: {
-         Bes2ComponentInformationService var10000 = this.getComponentInformationService(step);
-         if (var10000 != null) {
-            StateFlow var7 = var10000.getSoftwareVersion();
-            if (var7 != null) {
-               var8 = (Semver)var7.getValue();
+         Bes2ComponentInformationService componentService = this.getComponentInformationService(step);
+         if (componentService != null) {
+            StateFlow softwareVersionFlow = componentService.getSoftwareVersion();
+            if (softwareVersionFlow != null) {
+               versionRaw = (Semver)softwareVersionFlow.getValue();
                break label52;
             }
          }
 
-         var8 = null;
+         versionRaw = null;
       }
 
-      Semver version = var8;
+      Semver version = versionRaw;
       if (version == null) {
          return false;
       }
 
-      EConnectedState var11;
+      EConnectedState connectedStateRaw;
       label46: {
-         Bes2ComponentInformationService var9 = this.getComponentInformationService(step);
-         if (var9 != null) {
-            StateFlow var10 = var9.getConnectedState();
-            if (var10 != null) {
-               var11 = (EConnectedState)var10.getValue();
+         Bes2ComponentInformationService componentService = this.getComponentInformationService(step);
+         if (componentService != null) {
+            StateFlow connectedStateFlow = componentService.getConnectedState();
+            if (connectedStateFlow != null) {
+               connectedStateRaw = (EConnectedState)connectedStateFlow.getValue();
                break label46;
             }
          }
 
-         var11 = null;
+         connectedStateRaw = null;
       }
 
-      EConnectedState connectedState = var11;
+      EConnectedState connectedState = connectedStateRaw;
       if (connectedState == null) {
          return false;
       }
@@ -595,87 +595,87 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    }
 
    private final Either<ErrorResult, List<Bes2FlashBlock>> getFlashBlocks(Bes2UpdateDownloadArtifact artifact) {
-      Either var2;
+      Either result;
       try {
          byte[] bytes = Files.readAllBytes(artifact.getPath());
          Intrinsics.checkNotNullExpressionValue(bytes, "bytes");
          String hexFile = new String(bytes, Charsets.UTF_8);
-         var2 = Either.right(IntelHexReader.readHexFile(hexFile, this.getBlockSizes(artifact)));
-         Intrinsics.checkNotNullExpressionValue(var2, "{\n      val bytes = File\u2026t.getBlockSizes()))\n    }");
-         var2 = var2;
+         result = Either.right(IntelHexReader.readHexFile(hexFile, this.getBlockSizes(artifact)));
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      val bytes = File\u2026t.getBlockSizes()))\n    }");
+         result = result;
       } catch (IOException e) {
          LOGGER.error("Parsing hex firmware failed", e);
-         Either var10000 = Either.left(new ErrorMessage("Parsing hex firmware failed"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Pa\u2026 firmware failed\"))\n    }");
-         var2 = var10000;
+         Either errorResult = Either.left(new ErrorMessage("Parsing hex firmware failed"));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "{\n      LOGGER.error(\"Pa\u2026 firmware failed\"))\n    }");
+         result = errorResult;
       }
 
-      return var2;
+      return result;
    }
 
    private final Either<ErrorResult, List<Bes2FlashBlock>> getBui330FirmwareAsFlashBlocks(Bes2UpdateDownloadArtifact artifact) {
-      Either var2;
+      Either result;
       try {
          byte[] bytes = Files.readAllBytes(artifact.getPath());
-         byte[] var10002 = new byte[0];
+         byte[] address = new byte[0];
          Intrinsics.checkNotNullExpressionValue(bytes, "bytes");
-         List blocks = CollectionsKt.listOf(new Bes2FlashBlock(var10002, bytes, bytes.length));
-         var2 = Either.right(blocks);
-         Intrinsics.checkNotNullExpressionValue(var2, "{\n      val bytes = File\u2026ither.right(blocks)\n    }");
-         var2 = var2;
+         List blocks = CollectionsKt.listOf(new Bes2FlashBlock(address, bytes, bytes.length));
+         result = Either.right(blocks);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      val bytes = File\u2026ither.right(blocks)\n    }");
+         result = result;
       } catch (IOException e) {
          LOGGER.error("Copying firmware failed", e);
-         Either var10000 = Either.left(new ErrorMessage("Copying firmware failed"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Co\u2026 firmware failed\"))\n    }");
-         var2 = var10000;
+         Either errorResult = Either.left(new ErrorMessage("Copying firmware failed"));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "{\n      LOGGER.error(\"Co\u2026 firmware failed\"))\n    }");
+         result = errorResult;
       }
 
-      return var2;
+      return result;
    }
 
    private final Either<ErrorResult, Bes2FlashDataSet> getFlashDataSet(Bes2UpdateDownloadArtifact artifact, boolean encrypted) {
-      Either var4;
+      Either result;
       label12: {
          if (artifact.getVersionInfo() instanceof Bes2ComponentFirmware) {
-            IbdVersionInfo var10000 = artifact.getVersionInfo();
+            IbdVersionInfo versionInfo = artifact.getVersionInfo();
             Intrinsics.checkNotNull(
-               var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2ComponentFirmware"
+               versionInfo, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2ComponentFirmware"
             );
-            if (((Bes2ComponentFirmware)var10000).getComponentType() == Bes2ComponentType.COMP_BUI330) {
-               var4 = this.getBui330FirmwareAsFlashBlocks(artifact);
+            if (((Bes2ComponentFirmware)versionInfo).getComponentType() == Bes2ComponentType.COMP_BUI330) {
+               result = this.getBui330FirmwareAsFlashBlocks(artifact);
                break label12;
             }
          }
 
-         var4 = this.getFlashBlocks(artifact);
+         result = this.getFlashBlocks(artifact);
       }
 
-      Either flashBlocks = var4;
-      var4 = flashBlocks.andThen(($a0) -> getFlashDataSet$lambda$19(artifact, this, encrypted, (List)$a0));
-      Intrinsics.checkNotNullExpressionValue(var4, "flashBlocks.andThen {\n  \u2026ture(), encrypted))\n    }");
-      return var4;
+      Either flashBlocks = result;
+      result = flashBlocks.andThen(($a0) -> getFlashDataSet$lambda$19(artifact, this, encrypted, (List)$a0));
+      Intrinsics.checkNotNullExpressionValue(result, "flashBlocks.andThen {\n  \u2026ture(), encrypted))\n    }");
+      return result;
    }
 
    private final List<Integer> getBlockSizes(Bes2UpdateDownloadArtifact $this$getBlockSizes) {
       IbdVersionInfo info = $this$getBlockSizes.getVersionInfo();
-      List var10000;
+      List blockSizes;
       if (info instanceof Bes2ComponentFirmware) {
-         var10000 = ((Bes2ComponentFirmware)info).getSegments();
+         blockSizes = ((Bes2ComponentFirmware)info).getSegments();
       } else if (info instanceof Bes2DuApplication) {
          switch (BikeUpdateServiceBes2.WhenMappings.$EnumSwitchMapping$2[((Bes2DuApplication)info).getProductLine().ordinal()]) {
             case 1:
             case 2:
             case 3:
-               var10000 = CollectionsKt.listOf(844);
+               blockSizes = CollectionsKt.listOf(844);
                break;
             default:
-               var10000 = CollectionsKt.listOf(1070);
+               blockSizes = CollectionsKt.listOf(1070);
          }
       } else {
-         var10000 = CollectionsKt.emptyList();
+         blockSizes = CollectionsKt.emptyList();
       }
 
-      return var10000;
+      return blockSizes;
    }
 
    private final byte[] getSignature(Bes2UpdateDownloadArtifact $this$getSignature) {
@@ -784,17 +784,17 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       Bes2UpdateDownloadArtifact $firmwareArtifact, Bes2UpdateStep $step, Either $driver, Either $firmware, Bes2FlashDataSet it
    ) {
       Intrinsics.checkNotNullParameter($step, "$step");
-      IbdVersionInfo var10000 = $firmwareArtifact.getVersionInfo();
+      IbdVersionInfo versionInfo = $firmwareArtifact.getVersionInfo();
       Intrinsics.checkNotNull(
-         var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2ComponentFirmware"
+         versionInfo, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2ComponentFirmware"
       );
-      Bes2ComponentFirmware info = (Bes2ComponentFirmware)var10000;
-      Bes2ComponentType var10003 = info.getComponentType();
-      Semver var10004 = info.getVersion();
-      Bes2FlashDataSet var10007 = $driver != null ? (Bes2FlashDataSet)$driver.getRight() : null;
-      Object var10008 = $firmware.getRight();
-      Intrinsics.checkNotNullExpressionValue(var10008, "firmware.right");
-      return Either.right(new Bes2UpdatePackage($step, var10003, var10004, new Bes2FlashData(var10007, (Bes2FlashDataSet)var10008), null, null, 48, null));
+      Bes2ComponentFirmware info = (Bes2ComponentFirmware)versionInfo;
+      Bes2ComponentType componentType = info.getComponentType();
+      Semver version = info.getVersion();
+      Bes2FlashDataSet driverDataSet = $driver != null ? (Bes2FlashDataSet)$driver.getRight() : null;
+      Object firmwareDataSet = $firmware.getRight();
+      Intrinsics.checkNotNullExpressionValue(firmwareDataSet, "firmware.right");
+      return Either.right(new Bes2UpdatePackage($step, componentType, version, new Bes2FlashData(driverDataSet, (Bes2FlashDataSet)firmwareDataSet), null, null, 48, null));
    }
 
    private static final Either getApplicationUpdateStepData$lambda$17(
@@ -807,33 +807,33 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
    ) {
       Intrinsics.checkNotNullParameter($step, "$step");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      IbdVersionInfo var10000 = $applicationArtifact.getVersionInfo();
+      IbdVersionInfo versionInfo = $applicationArtifact.getVersionInfo();
       Intrinsics.checkNotNull(
-         var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2DuApplication"
+         versionInfo, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2DuApplication"
       );
-      Bes2DuApplication info = (Bes2DuApplication)var10000;
-      Bes2UpdatePackage var7;
-      Bes2ComponentType var10003 = this$0.motor.getComponentType().getValue();
-      if (var10003 == null) {
-         var10003 = Bes2ComponentType.COMP_UNSPECIFIED;
+      Bes2DuApplication info = (Bes2DuApplication)versionInfo;
+      Bes2UpdatePackage updatePackage;
+      Bes2ComponentType componentType = this$0.motor.getComponentType().getValue();
+      if (componentType == null) {
+         componentType = Bes2ComponentType.COMP_UNSPECIFIED;
       }
 
-      Semver var10004 = info.getVersion();
-      Bes2FlashDataSet var10007 = $driver != null ? (Bes2FlashDataSet)$driver.getRight() : null;
-      Object var10008 = $application.getRight();
-      Intrinsics.checkNotNullExpressionValue(var10008, "application.right");
-      var7 = new Bes2UpdatePackage(
-         $step, var10003, var10004, new Bes2FlashData(var10007, (Bes2FlashDataSet)var10008), info.getProductLine(), info.getName()
+      Semver version = info.getVersion();
+      Bes2FlashDataSet driverDataSet = $driver != null ? (Bes2FlashDataSet)$driver.getRight() : null;
+      Object applicationDataSet = $application.getRight();
+      Intrinsics.checkNotNullExpressionValue(applicationDataSet, "application.right");
+      updatePackage = new Bes2UpdatePackage(
+         $step, componentType, version, new Bes2FlashData(driverDataSet, (Bes2FlashDataSet)applicationDataSet), info.getProductLine(), info.getName()
       );
-      return Either.right(var7);
+      return Either.right(updatePackage);
    }
 
    private static final Either getFlashDataSet$lambda$19(Bes2UpdateDownloadArtifact $artifact, BikeUpdateServiceBes2 this$0, boolean $encrypted, List it) {
       Intrinsics.checkNotNullParameter($artifact, "$artifact");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Semver var10002 = $artifact.getVersionInfo().getVersion();
+      Semver version = $artifact.getVersionInfo().getVersion();
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return Either.right(new Bes2FlashDataSet(var10002, it, this$0.getSignature($artifact), $encrypted));
+      return Either.right(new Bes2FlashDataSet(version, it, this$0.getSignature($artifact), $encrypted));
    }
 
    public static final BikeUpdateProgress access$mapBikeUpdateProgressToIbdUpdateProgress(
@@ -913,32 +913,32 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Bes2BikeUpdateService var10000 = BikeUpdateServiceBes2.access$getBikeUpdateService$p(this.this$0);
-               List var10001 = this.$updatePackages.getRight();
-               Intrinsics.checkNotNullExpressionValue(var10001, "updatePackages.right");
-               var10001 = var10001;
+               Bes2BikeUpdateService bikeUpdateService = BikeUpdateServiceBes2.access$getBikeUpdateService$p(this.this$0);
+               List updatePackages = this.$updatePackages.getRight();
+               Intrinsics.checkNotNullExpressionValue(updatePackages, "updatePackages.right");
+               updatePackages = updatePackages;
                Iterable $this$map$iv = this.$components;
-               List var12 = var10001;
-               Bes2BikeUpdateService var11 = var10000;
+               List packages = updatePackages;
+               Bes2BikeUpdateService updateService = bikeUpdateService;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   IbdUpdateComponentIdBes2 it = (IbdUpdateComponentIdBes2)item$iv$iv;
-                  Collection var13 = destination$iv$iv;
-                  var13.add(it.getBase());
+                  Collection baseComponents = destination$iv$iv;
+                  baseComponents.add(it.getBase());
                }
 
-               List var15 = (List)destination$iv$iv;
-               boolean var10003 = this.$allowApplicationChange;
-               Continuation var10004 = this;
+               List baseComponentList = (List)destination$iv$iv;
+               boolean allowApplicationChange = this.$allowApplicationChange;
+               Continuation continuation = this;
                this.label = 1;
-               if (var11.startUpdate(var12, var15, var10003, var10004) == var14) {
-                  return var14;
+               if (updateService.startUpdate(packages, baseComponentList, allowApplicationChange, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1036,13 +1036,13 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
          @NotNull Bes2ComponentUpdateState p5,
          @Nullable Continuation<? super BikeUpdateProgress> p6
       ) {
-         BikeUpdateServiceBes2.subscribeBikeUpdateProgress$1 var7 = new BikeUpdateServiceBes2.subscribeBikeUpdateProgress$1(this.this$0, p6);
-         var7.L$0 = p1;
-         var7.I$0 = p2;
-         var7.L$1 = p3;
-         var7.I$1 = p4;
-         var7.L$2 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         BikeUpdateServiceBes2.subscribeBikeUpdateProgress$1 lambda = new BikeUpdateServiceBes2.subscribeBikeUpdateProgress$1(this.this$0, p6);
+         lambda.L$0 = p1;
+         lambda.I$0 = p2;
+         lambda.L$1 = p3;
+         lambda.I$1 = p4;
+         lambda.L$2 = p5;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       @Override
@@ -1095,9 +1095,9 @@ public final class BikeUpdateServiceBes2 extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2 var3 = new BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2 lambda = new BikeUpdateServiceBes2.subscribeBikeUpdateProgress$2(this.this$0, $completion);
+         lambda.L$0 = value;
+         return (Continuation<Unit>)(Object)lambda;
       }
 
       @Nullable

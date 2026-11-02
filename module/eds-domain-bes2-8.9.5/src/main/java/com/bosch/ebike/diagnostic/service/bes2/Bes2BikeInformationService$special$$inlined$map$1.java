@@ -30,16 +30,16 @@ import org.jetbrains.annotations.Nullable;
 public final class Bes2BikeInformationService$special$$inlined$map$1 implements Flow<Boolean> {
    final Flow $this_unsafeTransform$inlined;
 
-   public Bes2BikeInformationService$special$$inlined$map$1(Flow var1) {
-      this.$this_unsafeTransform$inlined = var1;
+   public Bes2BikeInformationService$special$$inlined$map$1(Flow upstream) {
+      this.$this_unsafeTransform$inlined = upstream;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new Bes2BikeInformationService$special$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

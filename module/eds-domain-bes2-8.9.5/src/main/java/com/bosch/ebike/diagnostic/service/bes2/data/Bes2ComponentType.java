@@ -199,11 +199,11 @@ public enum Bes2ComponentType {
 
       @NotNull
       public final Bes2ComponentType fromId(byte id) {
-         Bes2ComponentType[] var2 = Bes2ComponentType.values();
-         int var3 = 0;
+         Bes2ComponentType[] enumValues = Bes2ComponentType.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2ComponentType value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2ComponentType value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

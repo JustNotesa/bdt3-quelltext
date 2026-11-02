@@ -39,23 +39,23 @@ public interface BikeState<T> extends StateFlow<T> {
    Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion);
 
    @Nullable
-   Object forceUpdate(boolean var1, @NotNull Continuation<? super Either<ErrorResult, T>> var2);
+   Object forceUpdate(boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, T>> $completion);
 
    @NotNull
    StateFlow<Object> getRawValue();
 
    @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
    final class DefaultImpls {
-      public static Object forceUpdate$default(BikeState var0, boolean var1, Continuation var2, int var3, Object var4) {
-         if (var4 != null) {
+      public static Object forceUpdate$default(BikeState this$0, boolean inForeground, Continuation $completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: forceUpdate");
          }
 
-         if ((var3 & 1) != 0) {
-            var1 = true;
+         if ((mask & 1) != 0) {
+            inForeground = true;
          }
 
-         return var0.forceUpdate(var1, var2);
+         return this$0.forceUpdate(inForeground, $completion);
       }
    }
 }

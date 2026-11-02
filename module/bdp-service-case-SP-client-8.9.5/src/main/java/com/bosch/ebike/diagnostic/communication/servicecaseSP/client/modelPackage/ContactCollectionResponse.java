@@ -62,11 +62,11 @@ public final class ContactCollectionResponse {
       this.response = response;
    }
 
-   public ContactCollectionResponse(Boolean var1, Object var2, List var3, int var4, DefaultConstructorMarker var5) {
+   public ContactCollectionResponse(Boolean success, Object input, List response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (List)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (List)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -109,20 +109,20 @@ public final class ContactCollectionResponse {
       return new ContactCollectionResponse(success, input, response);
    }
 
-   public static ContactCollectionResponse copy$default(ContactCollectionResponse var0, Boolean var1, Object var2, List var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+   public static ContactCollectionResponse copy$default(ContactCollectionResponse self, Boolean success, Object input, List response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class ContactCollectionResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ContactCollectionResponse var2)) {
+      } else if (!(other instanceof ContactCollectionResponse otherContactCollectionResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherContactCollectionResponse.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherContactCollectionResponse.input) ? false : Intrinsics.areEqual(this.response, otherContactCollectionResponse.response);
       }
    }
 

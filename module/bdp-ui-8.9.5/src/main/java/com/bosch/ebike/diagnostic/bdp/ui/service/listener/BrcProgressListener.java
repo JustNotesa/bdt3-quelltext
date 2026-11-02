@@ -145,9 +145,9 @@ public final class BrcProgressListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BrcProgressListener.doInit$1 var3 = new BrcProgressListener.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BrcProgressListener.doInit$1 continuation = new BrcProgressListener.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -188,9 +188,9 @@ public final class BrcProgressListener extends AbstractUiService {
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               BdPopupControl var10000 = BrcProgressListener.access$getPopup$p(this.this$0);
-               Intrinsics.checkNotNull(var10000);
-               var10000.close(null);
+               BdPopupControl currentPopup = BrcProgressListener.access$getPopup$p(this.this$0);
+               Intrinsics.checkNotNull(currentPopup);
+               currentPopup.close(null);
                BrcProgressListener.access$setPopup$p(this.this$0, null);
                return Unit.INSTANCE;
             default:

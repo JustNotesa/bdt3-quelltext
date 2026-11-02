@@ -71,16 +71,16 @@ public final class Bes3MultiPurposePortConfiguration {
       return new Bes3MultiPurposePortConfiguration(productCode, multiPurposePortConfigurableByIbd);
    }
 
-   public static Bes3MultiPurposePortConfiguration copy$default(Bes3MultiPurposePortConfiguration var0, String var1, boolean var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.productCode;
+   public static Bes3MultiPurposePortConfiguration copy$default(Bes3MultiPurposePortConfiguration this$0, String productCode, boolean multiPurposePortConfigurableByIbd, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         productCode = this$0.productCode;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.multiPurposePortConfigurableByIbd;
+      if ((mask & 2) != 0) {
+         multiPurposePortConfigurableByIbd = this$0.multiPurposePortConfigurableByIbd;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(productCode, multiPurposePortConfigurableByIbd);
    }
 
    @NotNull
@@ -96,22 +96,22 @@ public final class Bes3MultiPurposePortConfiguration {
    @Override
    public int hashCode() {
       int result = this.productCode == null ? 0 : this.productCode.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.multiPurposePortConfigurableByIbd ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte multiPurposePortConfigurableByIbdFlag = (byte)(this.multiPurposePortConfigurableByIbd ? 1 : 0);
 
-      return var10000 + var10001;
+      return resultTimes31 + multiPurposePortConfigurableByIbdFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3MultiPurposePortConfiguration var2)) {
+      } else if (!(other instanceof Bes3MultiPurposePortConfiguration otherBes3MultiPurposePortConfiguration)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.productCode, var2.productCode)
+         return !Intrinsics.areEqual(this.productCode, otherBes3MultiPurposePortConfiguration.productCode)
             ? false
-            : this.multiPurposePortConfigurableByIbd == var2.multiPurposePortConfigurableByIbd;
+            : this.multiPurposePortConfigurableByIbd == otherBes3MultiPurposePortConfiguration.multiPurposePortConfigurableByIbd;
       }
    }
 

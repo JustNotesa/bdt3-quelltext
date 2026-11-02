@@ -153,16 +153,16 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               CoroutineContext var10000 = CustomerCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerCapacityReportModel.startSubscriptions$2.$1(this.this$0, null);
-               Continuation var10002 = this;
+               CoroutineContext context = CustomerCapacityReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerCapacityReportModel.startSubscriptions$2.$1(this.this$0, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var2) {
-                  return var2;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -277,22 +277,22 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                CapacityTestResultReportCumulatedData capacityTestInfo = (CapacityTestResultReportCumulatedData)this.L$0;
                BbpDetails bbpDetails = (BbpDetails)this.L$1;
                CustomerCapacityReportCumulatedData customerCapacityReportCumulatedData = new CustomerCapacityReportCumulatedData();
-               CoroutineContext var10000 = CustomerCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CustomerCapacityReportModel.startSubscriptions$dataChanged$1.$1(
+               CoroutineContext context = CustomerCapacityReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new CustomerCapacityReportModel.startSubscriptions$dataChanged$1.$1(
                   customerCapacityReportCumulatedData, capacityTestInfo, bbpDetails, this.this$0, null
                );
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.L$0 = null;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var5) {
-                  return var5;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -307,10 +307,10 @@ public final class CustomerCapacityReportModel extends AbstractCapacityReportMod
 
       @Nullable
       public final Object invoke(@NotNull CapacityTestResultReportCumulatedData p1, @Nullable BbpDetails p2, @Nullable Continuation<? super Unit> p3) {
-         CustomerCapacityReportModel.startSubscriptions$dataChanged$1 var4 = new CustomerCapacityReportModel.startSubscriptions$dataChanged$1(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         CustomerCapacityReportModel.startSubscriptions$dataChanged$1 continuation = new CustomerCapacityReportModel.startSubscriptions$dataChanged$1(this.this$0, p3);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(

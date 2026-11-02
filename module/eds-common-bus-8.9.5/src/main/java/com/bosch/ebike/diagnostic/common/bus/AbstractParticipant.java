@@ -235,13 +235,13 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    @NotNull
    @Override
    public Set<Event<?>> getAllOpenSubscriptions() {
-      HashSet var10000;
+      HashSet result;
       synchronized (this._allOpenSubscriptions) {
-         HashSet var4 = new HashSet<>(this._allOpenSubscriptions);
-         var10000 = var4;
+         HashSet subscriptions = new HashSet<>(this._allOpenSubscriptions);
+         result = subscriptions;
       }
 
-      return var10000;
+      return result;
    }
 
    @Nullable
@@ -266,7 +266,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public void noticeSubscription(@NotNull Event<?> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this._allOpenSubscriptions) {
-         boolean var5 = this._allOpenSubscriptions.add(e);
+         boolean added = this._allOpenSubscriptions.add(e);
       }
    }
 
@@ -275,15 +275,15 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public void noticeUnsubscription(@NotNull Event<?> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this._allOpenSubscriptions) {
-         boolean var5 = this._allOpenSubscriptions.remove(e);
+         boolean removed = this._allOpenSubscriptions.remove(e);
       }
    }
 
    protected <T> void update(@NotNull DataPoint<T> d, @Nullable T data) {
       Intrinsics.checkNotNullParameter(d, "d");
-      AbstractParticipant.SilentUpdateMessage var10000 = this.silentUpdate(d, data);
-      if (var10000 != null) {
-         AbstractParticipant.SilentUpdateMessage it = var10000;
+      AbstractParticipant.SilentUpdateMessage silentUpdateMessage = this.silentUpdate(d, data);
+      if (silentUpdateMessage != null) {
+         AbstractParticipant.SilentUpdateMessage it = silentUpdateMessage;
          this.publishSilencedUpdate(it);
       }
    }
@@ -317,18 +317,18 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    @Override
    public <ArgType, ReturnType> Either<ErrorResult, ReturnType> call(@NotNull Method<ArgType, ReturnType> m, ArgType arg) {
       Intrinsics.checkNotNullParameter(m, "m");
-      Object var3 = this.methodHandlers.get(m);
-      Function1 var10000 = TypeIntrinsics.isFunctionOfArity(var3, 1) ? (Function1)var3 : null;
-      if (var10000 != null) {
-         Either var4 = (Either)var10000.invoke(arg);
-         if (var4 != null) {
-            return var4;
+      Object rawHandler = this.methodHandlers.get(m);
+      Function1 handler = TypeIntrinsics.isFunctionOfArity(rawHandler, 1) ? (Function1)rawHandler : null;
+      if (handler != null) {
+         Either result = (Either)handler.invoke(arg);
+         if (result != null) {
+            return result;
          }
       }
 
-      Either var5 = Either.left(new BusErrorResult.NotSupported(m));
-      Intrinsics.checkNotNullExpressionValue(var5, "left<ErrorResult, Return\u2026orResult.NotSupported(m))");
-      return var5;
+      Either notSupported = Either.left(new BusErrorResult.NotSupported(m));
+      Intrinsics.checkNotNullExpressionValue(notSupported, "left<ErrorResult, Return\u2026orResult.NotSupported(m))");
+      return notSupported;
    }
 
    // $VF: Extended synchronized range to monitorexit
@@ -336,12 +336,12 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    public final <PayloadType> List<Function1<PayloadType, ?>> getSubscriptionCallbacks(@NotNull Event<PayloadType> e) {
       Intrinsics.checkNotNullParameter(e, "e");
       synchronized (this.subscriptionCallbacks) {
-         Object var10000 = this.subscriptionCallbacks.computeIfAbsent(e, AbstractParticipant::getSubscriptionCallbacks$lambda$7$lambda$6);
+         Object callbacks = this.subscriptionCallbacks.computeIfAbsent(e, AbstractParticipant::getSubscriptionCallbacks$lambda$7$lambda$6);
          Intrinsics.checkNotNull(
-            var10000,
+            callbacks,
             "null cannot be cast to non-null type kotlin.collections.MutableList<kotlin.Function1<PayloadType of com.bosch.ebike.diagnostic.common.bus.AbstractParticipant.getSubscriptionCallbacks$lambda-7?, *>>"
          );
-         return TypeIntrinsics.asMutableList(var10000);
+         return TypeIntrinsics.asMutableList(callbacks);
       }
    }
 
@@ -477,7 +477,7 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       Intrinsics.checkNotNullParameter(e, "e");
       this.getBus().unsubscribe(e, this);
       synchronized (this.subscriptionCallbacks) {
-         List var5 = this.subscriptionCallbacks.remove(e);
+         List removedCallbacks = this.subscriptionCallbacks.remove(e);
       }
    }
 
@@ -507,16 +507,16 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    @Override
    public void init() {
       synchronized (this) {
-         Object var10000 = this.readOwn(new InitDone(this.addressBook));
-         Intrinsics.checkNotNull(var10000);
-         if (!(Boolean)var10000) {
+         Object initDone = this.readOwn(new InitDone(this.addressBook));
+         Intrinsics.checkNotNull(initDone);
+         if (!(Boolean)initDone) {
             this.getBus().addParticipant(this);
             this.doInit();
             this.selfInitDone = true;
             this.update(new InitDone(this.addressBook), this.calculateInitDone());
          }
 
-         Unit var4 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
    }
 
@@ -536,9 +536,9 @@ public abstract class AbstractParticipant implements Participant, Initializable 
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(AbstractParticipant.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(AbstractParticipant::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(AbstractParticipant.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(AbstractParticipant::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -629,17 +629,17 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       }
 
       public static AbstractParticipant.SilentUpdateMessage copy$default(
-         AbstractParticipant.SilentUpdateMessage var0, NewValue var1, Object var2, int var3, Object var4
+         AbstractParticipant.SilentUpdateMessage this$0, NewValue event, Object value, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.event;
+         if ((mask & 1) != 0) {
+            event = this$0.event;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.value;
+         if ((mask & 2) != 0) {
+            value = this$0.value;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(event, value);
       }
 
       @NotNull
@@ -658,10 +658,10 @@ public abstract class AbstractParticipant implements Participant, Initializable 
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof AbstractParticipant.SilentUpdateMessage var2)) {
+         } else if (!(other instanceof AbstractParticipant.SilentUpdateMessage otherSilentUpdateMessage)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.event, var2.event) ? false : Intrinsics.areEqual(this.value, var2.value);
+            return !Intrinsics.areEqual(this.event, otherSilentUpdateMessage.event) ? false : Intrinsics.areEqual(this.value, otherSilentUpdateMessage.value);
          }
       }
    }
@@ -755,15 +755,15 @@ public abstract class AbstractParticipant implements Participant, Initializable 
 
       @NotNull
       public final Either<ErrorResult, ReturnType> invoke(ArgType it) {
-         Either var2;
+         Either result;
          try {
-            var2 = Either.right(this.$f.invoke((ArgType)it));
+            result = Either.right(this.$f.invoke((ArgType)it));
          } catch (Throwable e) {
-            var2 = Either.left(new ExceptionThrown(e));
+            result = Either.left(new ExceptionThrown(e));
          }
 
-         Intrinsics.checkNotNullExpressionValue(var2, "try {\n        Either.rig\u2026ceptionThrown(e))\n      }");
-         return var2;
+         Intrinsics.checkNotNullExpressionValue(result, "try {\n        Either.rig\u2026ceptionThrown(e))\n      }");
+         return result;
       }
    }
 

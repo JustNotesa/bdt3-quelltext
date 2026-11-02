@@ -51,7 +51,7 @@ public class ChangeRequestRejectionPopup extends BdJavaViewPopup<BdSimplePopupVi
    }
 
    public interface Provider {
-      ChangeRequestRejectionPopup get(Consumer<String> var1);
+      ChangeRequestRejectionPopup get(Consumer<String> listener);
    }
 
    @Bundle(tag = "diagnostic", prefix = "RejectRequest")

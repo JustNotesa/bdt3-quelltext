@@ -87,8 +87,8 @@ public final class GoogleAnalyticsApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public GoogleAnalyticsApi(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
+   public GoogleAnalyticsApi(String basePath, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath));
    }
 
    public final void sendEvent(
@@ -123,30 +123,30 @@ public final class GoogleAnalyticsApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var12;
-            StringBuilder var13 = new StringBuilder().append("Client error : ").append(localVarError.getStatusCode()).append(' ');
-            String var14 = localVarError.getMessage();
-            if (var14 == null) {
-               var14 = "";
+            ClientException clientException;
+            StringBuilder clientErrorMessage = new StringBuilder().append("Client error : ").append(localVarError.getStatusCode()).append(' ');
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var12 = new ClientException(var13.append(var14).toString(), localVarError.getStatusCode(), localVarResponse);
-            throw var12;
+            clientException = new ClientException(clientErrorMessage.append(clientErrorText).toString(), localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            StringBuilder var10002 = new StringBuilder().append("Server error : ").append(localVarServerError.getStatusCode()).append(' ');
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            StringBuilder serverErrorMessage = new StringBuilder().append("Server error : ").append(localVarServerError.getStatusCode()).append(' ');
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(var10002.append(var10003).toString(), localVarServerError.getStatusCode(), localVarResponse);
-            throw var10000;
+            serverException = new ServerException(serverErrorMessage.append(serverErrorText).toString(), localVarServerError.getStatusCode(), localVarResponse);
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -204,23 +204,23 @@ public final class GoogleAnalyticsApi extends ApiClient {
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/json");
-      String var16 = contentType;
-      String $this$sendEventRequestConfig_u24lambda_u2d1 = var16;
+      String contentTypeValue = contentType;
+      String $this$sendEventRequestConfig_u24lambda_u2d1 = contentTypeValue;
       localVariableHeaders.put("Content-Type", $this$sendEventRequestConfig_u24lambda_u2d1.toString());
-      String var17 = accept;
-      String $this$sendEventRequestConfig_u24lambda_u2d2 = var17;
+      String acceptValue = accept;
+      String $this$sendEventRequestConfig_u24lambda_u2d2 = acceptValue;
       localVariableHeaders.put("Accept", $this$sendEventRequestConfig_u24lambda_u2d2.toString());
-      String var18 = acceptEncoding;
-      String $this$sendEventRequestConfig_u24lambda_u2d3 = var18;
+      String acceptEncodingValue = acceptEncoding;
+      String $this$sendEventRequestConfig_u24lambda_u2d3 = acceptEncodingValue;
       localVariableHeaders.put("Accept-Encoding", $this$sendEventRequestConfig_u24lambda_u2d3.toString());
-      String var19 = origin;
-      String $this$sendEventRequestConfig_u24lambda_u2d4 = var19;
+      String originValue = origin;
+      String $this$sendEventRequestConfig_u24lambda_u2d4 = originValue;
       localVariableHeaders.put("Origin", $this$sendEventRequestConfig_u24lambda_u2d4.toString());
-      String var20 = referer;
-      String $this$sendEventRequestConfig_u24lambda_u2d5 = var20;
+      String refererValue = referer;
+      String $this$sendEventRequestConfig_u24lambda_u2d5 = refererValue;
       localVariableHeaders.put("Referer", $this$sendEventRequestConfig_u24lambda_u2d5.toString());
-      RequestMethod var21 = RequestMethod.POST;
-      return new RequestConfig<>(var21, "/mp/collect", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/mp/collect", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public GoogleAnalyticsApi() {
@@ -261,10 +261,10 @@ public final class GoogleAnalyticsApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = GoogleAnalyticsApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = GoogleAnalyticsApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -303,13 +303,13 @@ public final class GoogleAnalyticsApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.ga.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

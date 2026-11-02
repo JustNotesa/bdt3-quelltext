@@ -43,7 +43,7 @@ public abstract class Constraint<T> {
    }
 
    @Nullable
-   public abstract String getMessage(T var1);
+   public abstract String getMessage(T t);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -145,12 +145,12 @@ public abstract class Constraint<T> {
             return "Both " + this.left.getMessage((T)t) + " and " + this.right.getMessage((T)t);
          }
 
-         String var10000 = this.left.getMessage((T)t);
-         if (var10000 == null) {
-            var10000 = this.right.getMessage((T)t);
+         String message = this.left.getMessage((T)t);
+         if (message == null) {
+            message = this.right.getMessage((T)t);
          }
 
-         return var10000;
+         return message;
       }
 
       @NotNull
@@ -170,16 +170,16 @@ public abstract class Constraint<T> {
          return new Constraint.And<>(left, right);
       }
 
-      public static Constraint.And copy$default(Constraint.And var0, Constraint var1, Constraint var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.left;
+      public static Constraint.And copy$default(Constraint.And this$0, Constraint left, Constraint right, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            left = this$0.left;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.right;
+         if ((mask & 2) != 0) {
+            right = this$0.right;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(left, right);
       }
 
       @NotNull
@@ -198,10 +198,10 @@ public abstract class Constraint<T> {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Constraint.And var2)) {
+         } else if (!(other instanceof Constraint.And otherAnd)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.left, var2.left) ? false : Intrinsics.areEqual(this.right, var2.right);
+            return !Intrinsics.areEqual(this.left, otherAnd.left) ? false : Intrinsics.areEqual(this.right, otherAnd.right);
          }
       }
    }
@@ -310,20 +310,20 @@ public abstract class Constraint<T> {
          return new Constraint.DependsOn<>(bus, otherDataPoint, otherConstraint);
       }
 
-      public static Constraint.DependsOn copy$default(Constraint.DependsOn var0, Bus var1, DataPoint var2, Constraint var3, int var4, Object var5) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.bus;
+      public static Constraint.DependsOn copy$default(Constraint.DependsOn this$0, Bus bus, DataPoint otherDataPoint, Constraint otherConstraint, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            bus = this$0.bus;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.otherDataPoint;
+         if ((mask & 2) != 0) {
+            otherDataPoint = this$0.otherDataPoint;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.otherConstraint;
+         if ((mask & 4) != 0) {
+            otherConstraint = this$0.otherConstraint;
          }
 
-         return var0.copy(var1, var2, var3);
+         return this$0.copy(bus, otherDataPoint, otherConstraint);
       }
 
       @NotNull
@@ -343,12 +343,12 @@ public abstract class Constraint<T> {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Constraint.DependsOn var2)) {
+         } else if (!(other instanceof Constraint.DependsOn otherDependsOn)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bus, var2.bus)) {
+         } else if (!Intrinsics.areEqual(this.bus, otherDependsOn.bus)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.otherDataPoint, var2.otherDataPoint) ? false : Intrinsics.areEqual(this.otherConstraint, var2.otherConstraint);
+            return !Intrinsics.areEqual(this.otherDataPoint, otherDependsOn.otherDataPoint) ? false : Intrinsics.areEqual(this.otherConstraint, otherDependsOn.otherConstraint);
          }
       }
    }
@@ -411,12 +411,12 @@ public abstract class Constraint<T> {
          return new Constraint.Gt((T)limit);
       }
 
-      public static Constraint.Gt copy$default(Constraint.Gt var0, Number var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.limit;
+      public static Constraint.Gt copy$default(Constraint.Gt this$0, Number limit, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            limit = this$0.limit;
          }
 
-         return var0.copy((Number)var1);
+         return this$0.copy((Number)limit);
       }
 
       @NotNull
@@ -435,7 +435,7 @@ public abstract class Constraint<T> {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Constraint.Gt var2) ? false : Intrinsics.areEqual(this.limit, var2.limit);
+            return !(other instanceof Constraint.Gt otherGt) ? false : Intrinsics.areEqual(this.limit, otherGt.limit);
          }
       }
    }
@@ -498,12 +498,12 @@ public abstract class Constraint<T> {
          return new Constraint.GtE((T)limit);
       }
 
-      public static Constraint.GtE copy$default(Constraint.GtE var0, Number var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.limit;
+      public static Constraint.GtE copy$default(Constraint.GtE this$0, Number limit, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            limit = this$0.limit;
          }
 
-         return var0.copy((Number)var1);
+         return this$0.copy((Number)limit);
       }
 
       @NotNull
@@ -522,7 +522,7 @@ public abstract class Constraint<T> {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Constraint.GtE var2) ? false : Intrinsics.areEqual(this.limit, var2.limit);
+            return !(other instanceof Constraint.GtE otherGtE) ? false : Intrinsics.areEqual(this.limit, otherGtE.limit);
          }
       }
    }
@@ -595,16 +595,16 @@ public abstract class Constraint<T> {
          return new Constraint.Length(lowerLimitInclusive, upperLimitInclusive);
       }
 
-      public static Constraint.Length copy$default(Constraint.Length var0, int var1, int var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.lowerLimitInclusive;
+      public static Constraint.Length copy$default(Constraint.Length this$0, int lowerLimitInclusive, int upperLimitInclusive, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            lowerLimitInclusive = this$0.lowerLimitInclusive;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.upperLimitInclusive;
+         if ((mask & 2) != 0) {
+            upperLimitInclusive = this$0.upperLimitInclusive;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(lowerLimitInclusive, upperLimitInclusive);
       }
 
       @NotNull
@@ -623,10 +623,10 @@ public abstract class Constraint<T> {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Constraint.Length var2)) {
+         } else if (!(other instanceof Constraint.Length otherLength)) {
             return false;
          } else {
-            return this.lowerLimitInclusive != var2.lowerLimitInclusive ? false : this.upperLimitInclusive == var2.upperLimitInclusive;
+            return this.lowerLimitInclusive != otherLength.lowerLimitInclusive ? false : this.upperLimitInclusive == otherLength.upperLimitInclusive;
          }
       }
    }
@@ -719,12 +719,12 @@ public abstract class Constraint<T> {
          return new Constraint.Lt((T)limit);
       }
 
-      public static Constraint.Lt copy$default(Constraint.Lt var0, Number var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.limit;
+      public static Constraint.Lt copy$default(Constraint.Lt this$0, Number limit, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            limit = this$0.limit;
          }
 
-         return var0.copy((Number)var1);
+         return this$0.copy((Number)limit);
       }
 
       @NotNull
@@ -743,7 +743,7 @@ public abstract class Constraint<T> {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Constraint.Lt var2) ? false : Intrinsics.areEqual(this.limit, var2.limit);
+            return !(other instanceof Constraint.Lt otherLt) ? false : Intrinsics.areEqual(this.limit, otherLt.limit);
          }
       }
    }
@@ -806,12 +806,12 @@ public abstract class Constraint<T> {
          return new Constraint.LtE((T)limit);
       }
 
-      public static Constraint.LtE copy$default(Constraint.LtE var0, Number var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.limit;
+      public static Constraint.LtE copy$default(Constraint.LtE this$0, Number limit, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            limit = this$0.limit;
          }
 
-         return var0.copy((Number)var1);
+         return this$0.copy((Number)limit);
       }
 
       @NotNull
@@ -830,7 +830,7 @@ public abstract class Constraint<T> {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Constraint.LtE var2) ? false : Intrinsics.areEqual(this.limit, var2.limit);
+            return !(other instanceof Constraint.LtE otherLtE) ? false : Intrinsics.areEqual(this.limit, otherLtE.limit);
          }
       }
    }
@@ -921,16 +921,16 @@ public abstract class Constraint<T> {
          return new Constraint.Or<>(left, right);
       }
 
-      public static Constraint.Or copy$default(Constraint.Or var0, Constraint var1, Constraint var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.left;
+      public static Constraint.Or copy$default(Constraint.Or this$0, Constraint left, Constraint right, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            left = this$0.left;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.right;
+         if ((mask & 2) != 0) {
+            right = this$0.right;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(left, right);
       }
 
       @NotNull
@@ -949,10 +949,10 @@ public abstract class Constraint<T> {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Constraint.Or var2)) {
+         } else if (!(other instanceof Constraint.Or otherOr)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.left, var2.left) ? false : Intrinsics.areEqual(this.right, var2.right);
+            return !Intrinsics.areEqual(this.left, otherOr.left) ? false : Intrinsics.areEqual(this.right, otherOr.right);
          }
       }
    }
@@ -1044,16 +1044,16 @@ public abstract class Constraint<T> {
          return new Constraint.Range((T)lowerLimit, (T)upperLimit);
       }
 
-      public static Constraint.Range copy$default(Constraint.Range var0, Number var1, Number var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.lowerLimit;
+      public static Constraint.Range copy$default(Constraint.Range this$0, Number lowerLimit, Number upperLimit, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            lowerLimit = this$0.lowerLimit;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.upperLimit;
+         if ((mask & 2) != 0) {
+            upperLimit = this$0.upperLimit;
          }
 
-         return var0.copy((Number)var1, (Number)var2);
+         return this$0.copy((Number)lowerLimit, (Number)upperLimit);
       }
 
       @NotNull
@@ -1072,10 +1072,10 @@ public abstract class Constraint<T> {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Constraint.Range var2)) {
+         } else if (!(other instanceof Constraint.Range otherRange)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.lowerLimit, var2.lowerLimit) ? false : Intrinsics.areEqual(this.upperLimit, var2.upperLimit);
+            return !Intrinsics.areEqual(this.lowerLimit, otherRange.lowerLimit) ? false : Intrinsics.areEqual(this.upperLimit, otherRange.upperLimit);
          }
       }
    }

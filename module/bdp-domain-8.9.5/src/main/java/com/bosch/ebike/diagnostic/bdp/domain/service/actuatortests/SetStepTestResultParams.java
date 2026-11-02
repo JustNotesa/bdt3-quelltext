@@ -59,8 +59,8 @@ public final class SetStepTestResultParams {
       this.deviceId = deviceId;
    }
 
-   public SetStepTestResultParams(ActuatorTestStepId var1, ActuatorTestStepResult var2, DeviceIdentifier var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public SetStepTestResultParams(ActuatorTestStepId stepId, ActuatorTestStepResult stepResult, DeviceIdentifier deviceId, int mask, DefaultConstructorMarker marker) {
+      this(stepId, stepResult, ((mask & 4) != 0 ? null : deviceId));
    }
 
    @NotNull
@@ -103,21 +103,21 @@ public final class SetStepTestResultParams {
    }
 
    public static SetStepTestResultParams copy$default(
-      SetStepTestResultParams var0, ActuatorTestStepId var1, ActuatorTestStepResult var2, DeviceIdentifier var3, int var4, Object var5
+      SetStepTestResultParams this$0, ActuatorTestStepId stepId, ActuatorTestStepResult stepResult, DeviceIdentifier deviceId, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.stepId;
+      if ((mask & 1) != 0) {
+         stepId = this$0.stepId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.stepResult;
+      if ((mask & 2) != 0) {
+         stepResult = this$0.stepResult;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.deviceId;
+      if ((mask & 4) != 0) {
+         deviceId = this$0.deviceId;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(stepId, stepResult, deviceId);
    }
 
    @NotNull
@@ -137,12 +137,12 @@ public final class SetStepTestResultParams {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SetStepTestResultParams var2)) {
+      } else if (!(other instanceof SetStepTestResultParams otherParams)) {
          return false;
-      } else if (this.stepId != var2.stepId) {
+      } else if (this.stepId != otherParams.stepId) {
          return false;
       } else {
-         return this.stepResult != var2.stepResult ? false : Intrinsics.areEqual(this.deviceId, var2.deviceId);
+         return this.stepResult != otherParams.stepResult ? false : Intrinsics.areEqual(this.deviceId, otherParams.deviceId);
       }
    }
 }

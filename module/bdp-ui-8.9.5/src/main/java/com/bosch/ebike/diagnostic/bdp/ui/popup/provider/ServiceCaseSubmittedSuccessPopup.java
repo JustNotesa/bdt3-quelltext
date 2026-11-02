@@ -24,6 +24,6 @@ public class ServiceCaseSubmittedSuccessPopup extends BdJavaViewPopup<ServiceCas
    }
 
    public interface Provider {
-      ServiceCaseSubmittedSuccessPopup get(String var1, ObjectProperty<Runnable> var2, Consumer<Void> var3);
+      ServiceCaseSubmittedSuccessPopup get(String fileName, ObjectProperty<Runnable> linkActionProperty, Consumer<Void> consumer);
    }
 }

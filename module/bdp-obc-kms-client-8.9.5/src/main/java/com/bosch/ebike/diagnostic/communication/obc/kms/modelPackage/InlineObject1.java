@@ -97,17 +97,17 @@ public final class InlineObject1 {
    }
 
    public InlineObject1(
-      InlineObject1.TypeOfCertificate var1,
-      String var2,
-      String var3,
-      IssueLiveCertificateDeviceAttributes var4,
-      InlineObject1.FormatOfCertificate var5,
-      String var6,
-      InlineObject1.Validity var7,
-      int var8,
-      DefaultConstructorMarker var9
+      InlineObject1.TypeOfCertificate typeOfCertificate,
+      String ownerId,
+      String publicKey,
+      IssueLiveCertificateDeviceAttributes deviceAttributes,
+      InlineObject1.FormatOfCertificate formatOfCertificate,
+      String signingRequest,
+      InlineObject1.Validity validity,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, ((var8 & 2) != 0 ? null : var2), ((var8 & 4) != 0 ? null : var3), ((var8 & 8) != 0 ? null : var4), ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
+      this(typeOfCertificate, ((mask & 2) != 0 ? null : ownerId), ((mask & 4) != 0 ? null : publicKey), ((mask & 8) != 0 ? null : deviceAttributes), ((mask & 16) != 0 ? null : formatOfCertificate), ((mask & 32) != 0 ? null : signingRequest), ((mask & 64) != 0 ? null : validity));
    }
 
    @NotNull
@@ -195,46 +195,46 @@ public final class InlineObject1 {
    }
 
    public static InlineObject1 copy$default(
-      InlineObject1 var0,
-      InlineObject1.TypeOfCertificate var1,
-      String var2,
-      String var3,
-      IssueLiveCertificateDeviceAttributes var4,
-      InlineObject1.FormatOfCertificate var5,
-      String var6,
-      InlineObject1.Validity var7,
-      int var8,
-      Object var9
+      InlineObject1 self,
+      InlineObject1.TypeOfCertificate typeOfCertificate,
+      String ownerId,
+      String publicKey,
+      IssueLiveCertificateDeviceAttributes deviceAttributes,
+      InlineObject1.FormatOfCertificate formatOfCertificate,
+      String signingRequest,
+      InlineObject1.Validity validity,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.typeOfCertificate;
+      if ((mask & 1) != 0) {
+         typeOfCertificate = self.typeOfCertificate;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.ownerId;
+      if ((mask & 2) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.publicKey;
+      if ((mask & 4) != 0) {
+         publicKey = self.publicKey;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.deviceAttributes;
+      if ((mask & 8) != 0) {
+         deviceAttributes = self.deviceAttributes;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.formatOfCertificate;
+      if ((mask & 16) != 0) {
+         formatOfCertificate = self.formatOfCertificate;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.signingRequest;
+      if ((mask & 32) != 0) {
+         signingRequest = self.signingRequest;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.validity;
+      if ((mask & 64) != 0) {
+         validity = self.validity;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(typeOfCertificate, ownerId, publicKey, deviceAttributes, formatOfCertificate, signingRequest, validity);
    }
 
    @NotNull
@@ -272,20 +272,20 @@ public final class InlineObject1 {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InlineObject1 var2)) {
+      } else if (!(other instanceof InlineObject1 otherInlineObject1)) {
          return false;
-      } else if (this.typeOfCertificate != var2.typeOfCertificate) {
+      } else if (this.typeOfCertificate != otherInlineObject1.typeOfCertificate) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherInlineObject1.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.publicKey, var2.publicKey)) {
+      } else if (!Intrinsics.areEqual(this.publicKey, otherInlineObject1.publicKey)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.deviceAttributes, var2.deviceAttributes)) {
+      } else if (!Intrinsics.areEqual(this.deviceAttributes, otherInlineObject1.deviceAttributes)) {
          return false;
-      } else if (this.formatOfCertificate != var2.formatOfCertificate) {
+      } else if (this.formatOfCertificate != otherInlineObject1.formatOfCertificate) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.signingRequest, var2.signingRequest) ? false : this.validity == var2.validity;
+         return !Intrinsics.areEqual(this.signingRequest, otherInlineObject1.signingRequest) ? false : this.validity == otherInlineObject1.validity;
       }
    }
 

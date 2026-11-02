@@ -342,22 +342,22 @@ public abstract sealed class ReportContentDefinition
 
       @NotNull
       public final Set<DiagnosticDetailId<?>> getBasicHardwareIds() {
-         WrappedHardwareDetailId[] var1 = new WrappedHardwareDetailId[]{
+         WrappedHardwareDetailId[] basicHardwareIds = new WrappedHardwareDetailId[]{
             this.hwId(PartNumber.INSTANCE), this.hwId(SerialNumber.INSTANCE), this.hwId(SoftwareVersion.INSTANCE)
          };
-         return SetsKt.setOf(var1);
+         return SetsKt.setOf(basicHardwareIds);
       }
 
       @NotNull
       public final Set<DiagnosticDetailId<?>> getExtendedHardwareIds() {
-         Set var10000 = this.getBasicHardwareIds();
-         WrappedHardwareDetailId[] var1 = new WrappedHardwareDetailId[]{
+         Set basicHardwareIds = this.getBasicHardwareIds();
+         WrappedHardwareDetailId[] extendedHardwareIds = new WrappedHardwareDetailId[]{
             this.hwId(ProductCode.INSTANCE),
             this.hwId(HardwareVersion.INSTANCE),
             this.hwId(HardwareSoftwareVersion.INSTANCE),
             this.hwId(BootloaderSoftwareVersion.INSTANCE)
          };
-         return SetsKt.plus(var10000, SetsKt.setOf(var1));
+         return SetsKt.plus(basicHardwareIds, SetsKt.setOf(extendedHardwareIds));
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {
@@ -410,7 +410,7 @@ public abstract sealed class ReportContentDefinition
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
       // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
       private static Set[] init$args() {
-         DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
+         DiagnosticDetailId[] detailIds = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
             OemBrandName.INSTANCE,
@@ -434,15 +434,15 @@ public abstract sealed class ReportContentDefinition
             SystemLockFeatureEnabled.INSTANCE,
             SystemLocked.INSTANCE
          };
-         Set var10001 = SetsKt.setOf(var1);
-         Set var10002 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set systemContentIds = SetsKt.setOf(detailIds);
+         Set bduContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             BduLockFeatureEnabled.INSTANCE, BduLocked.INSTANCE, StartupAssistModeConfiguration.INSTANCE, BduMaximumMotorTorque.INSTANCE
          };
-         var10002 = SetsKt.plus(var10002, SetsKt.setOf(var1));
-         Set var10003 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         Set var10004 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         bduContentList = SetsKt.plus(bduContentList, SetsKt.setOf(detailIds));
+         Set bhuContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         Set bbpContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             PresentCellVoltage.INSTANCE,
             DeliveredWhOverLifetime.INSTANCE,
             PresentCellTemperature.INSTANCE,
@@ -451,11 +451,11 @@ public abstract sealed class ReportContentDefinition
             NumberOfChargeCycles.INSTANCE,
             StateOfChargeBbp.INSTANCE
          };
-         var10004 = SetsKt.plus(var10004, SetsKt.setOf(var1));
-         Set var10005 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         Set var10006 = SetsKt.plus(ReportContentDefinition.Companion.getBasicHardwareIds(), AbsMode.INSTANCE);
-         Set var10007 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         bbpContentList = SetsKt.plus(bbpContentList, SetsKt.setOf(detailIds));
+         Set brcContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         Set basContentList = SetsKt.plus(ReportContentDefinition.Companion.getBasicHardwareIds(), AbsMode.INSTANCE);
+         Set bcmContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ModemFirmwareVersion.INSTANCE,
             BcmShippingMode.INSTANCE,
             BcmTransportationModeConfiguration.INSTANCE,
@@ -463,8 +463,8 @@ public abstract sealed class ReportContentDefinition
             BcmAlarmFeatureSettingsMotionAlarm.INSTANCE,
             BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE
          };
-         var10007 = SetsKt.plus(var10007, SetsKt.setOf(var1));
-         var1 = new DiagnosticDetailId[]{
+         bcmContentList = SetsKt.plus(bcmContentList, SetsKt.setOf(detailIds));
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(PartNumber.INSTANCE),
             ReportContentDefinition.Companion.hwId(SerialNumber.INSTANCE),
             BleVendorId.INSTANCE,
@@ -474,14 +474,14 @@ public abstract sealed class ReportContentDefinition
             BleBatteryCharge.INSTANCE
          };
          return new Set[]{
-            var10001,
-            var10002,
-            var10003,
-            var10004,
-            var10005,
-            var10006,
-            var10007,
-            SetsKt.setOf(var1),
+            systemContentIds,
+            bduContentList,
+            bhuContentList,
+            bbpContentList,
+            brcContentList,
+            basContentList,
+            bcmContentList,
+            SetsKt.setOf(detailIds),
             SetsKt.plus(ReportContentDefinition.Companion.getBasicHardwareIds(), ManufacturerName.INSTANCE),
             ReportContentDefinition.Companion.getBasicHardwareIds(),
             SetsKt.emptySet(),
@@ -536,7 +536,7 @@ public abstract sealed class ReportContentDefinition
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
       // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
       private static Set[] init$args() {
-         DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
+         DiagnosticDetailId[] detailIds = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
             OemBrandName.INSTANCE,
@@ -577,9 +577,9 @@ public abstract sealed class ReportContentDefinition
             SystemLockFeatureEnabled.INSTANCE,
             SystemLocked.INSTANCE
          };
-         Set var10001 = SetsKt.setOf(var1);
-         Set var10002 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set systemContentIds = SetsKt.setOf(detailIds);
+         Set bduContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             HighPowerPortActive.INSTANCE,
             LowPowerPortActive.INSTANCE,
             MultiPurposePowerPort.INSTANCE,
@@ -590,10 +590,10 @@ public abstract sealed class ReportContentDefinition
             BduSystemId.INSTANCE,
             BduMaximumMotorTorque.INSTANCE
          };
-         var10002 = SetsKt.plus(var10002, SetsKt.setOf(var1));
-         Set var10003 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         Set var10004 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         bduContentList = SetsKt.plus(bduContentList, SetsKt.setOf(detailIds));
+         Set bhuContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         Set bbpContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             PresentCellVoltage.INSTANCE,
             DeliveredWhOverLifetime.INSTANCE,
             DurationInThermalProtection.INSTANCE,
@@ -604,12 +604,12 @@ public abstract sealed class ReportContentDefinition
             NumberOfChargeCycles.INSTANCE,
             StateOfChargeBbp.INSTANCE
          };
-         var10004 = SetsKt.plus(var10004, SetsKt.setOf(var1));
-         Set var10005 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{BrcSystemId.INSTANCE, BrcBatterySoc.INSTANCE};
-         var10005 = SetsKt.plus(var10005, SetsKt.setOf(var1));
-         Set var10006 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         bbpContentList = SetsKt.plus(bbpContentList, SetsKt.setOf(detailIds));
+         Set brcContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{BrcSystemId.INSTANCE, BrcBatterySoc.INSTANCE};
+         brcContentList = SetsKt.plus(brcContentList, SetsKt.setOf(detailIds));
+         Set basContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             FrontWheelCircumference.INSTANCE,
             AbsBrakeDiskSizeFront.INSTANCE,
             AbsBrakeFoundationFront.INSTANCE,
@@ -621,9 +621,9 @@ public abstract sealed class ReportContentDefinition
             FrontWheelSpeedSensorAssemblyTest.INSTANCE,
             RearWheelSpeedSensorAssemblyTest.INSTANCE
          };
-         var10006 = SetsKt.plus(var10006, SetsKt.setOf(var1));
-         Set var10007 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         basContentList = SetsKt.plus(basContentList, SetsKt.setOf(detailIds));
+         Set bcmContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ModemFirmwareVersion.INSTANCE,
             BcmShippingMode.INSTANCE,
             BcmTransportationModeConfiguration.INSTANCE,
@@ -634,8 +634,8 @@ public abstract sealed class ReportContentDefinition
             BcmAlarmFeatureSettingsMotionAlarm.INSTANCE,
             BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE
          };
-         var10007 = SetsKt.plus(var10007, SetsKt.setOf(var1));
-         var1 = new DiagnosticDetailId[]{
+         bcmContentList = SetsKt.plus(bcmContentList, SetsKt.setOf(detailIds));
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(PartNumber.INSTANCE),
             ReportContentDefinition.Companion.hwId(ProductCode.INSTANCE),
             ReportContentDefinition.Companion.hwId(SerialNumber.INSTANCE),
@@ -647,12 +647,12 @@ public abstract sealed class ReportContentDefinition
             BleMacAddress.INSTANCE,
             BleBatteryCharge.INSTANCE
          };
-         Set var10008 = SetsKt.setOf(var1);
-         Set var10009 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         var1 = new DiagnosticDetailId[]{ReportContentDefinition.Companion.hwId(HardwareVersion.INSTANCE), ManufacturerName.INSTANCE};
-         var10009 = SetsKt.plus(var10009, SetsKt.setOf(var1));
-         Set var10010 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set bleContentList = SetsKt.setOf(detailIds);
+         Set eShiftContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         detailIds = new DiagnosticDetailId[]{ReportContentDefinition.Companion.hwId(HardwareVersion.INSTANCE), ManufacturerName.INSTANCE};
+         eShiftContentList = SetsKt.plus(eShiftContentList, SetsKt.setOf(detailIds));
+         Set bes2DisplayContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             FrontendSoftwareVersion.INSTANCE,
             BackendSoftwareVersion.INSTANCE,
             MapSoftwareVersion.INSTANCE,
@@ -660,16 +660,16 @@ public abstract sealed class ReportContentDefinition
             NyonBatteryChargeValue.INSTANCE
          };
          return new Set[]{
-            var10001,
-            var10002,
-            var10003,
-            var10004,
-            var10005,
-            var10006,
-            var10007,
-            var10008,
-            var10009,
-            SetsKt.plus(var10010, SetsKt.setOf(var1)),
+            systemContentIds,
+            bduContentList,
+            bhuContentList,
+            bbpContentList,
+            brcContentList,
+            basContentList,
+            bcmContentList,
+            bleContentList,
+            eShiftContentList,
+            SetsKt.plus(bes2DisplayContentList, SetsKt.setOf(detailIds)),
             SetsKt.emptySet(),
             SetsKt.emptySet(),
             SetsKt.emptySet()
@@ -722,7 +722,7 @@ public abstract sealed class ReportContentDefinition
       // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht);
       // liefert die 13 Set-Argumente in der Original-Auswertungsreihenfolge
       private static Set[] init$args() {
-         DiagnosticDetailId[] var1 = new DiagnosticDetailId[]{
+         DiagnosticDetailId[] detailIds = new DiagnosticDetailId[]{
             OemBikeId.INSTANCE,
             OemBikeModelId.INSTANCE,
             OemBrandName.INSTANCE,
@@ -764,9 +764,9 @@ public abstract sealed class ReportContentDefinition
             SystemLockFeatureEnabled.INSTANCE,
             SystemLocked.INSTANCE
          };
-         Set var10001 = SetsKt.setOf(var1);
-         Set var10002 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set systemContentIds = SetsKt.setOf(detailIds);
+         Set bduContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE),
             HighPowerPortActive.INSTANCE,
             LowPowerPortActive.INSTANCE,
@@ -779,12 +779,12 @@ public abstract sealed class ReportContentDefinition
             BduComponentLockNonce.INSTANCE,
             BduMaximumMotorTorque.INSTANCE
          };
-         var10002 = SetsKt.plus(var10002, SetsKt.setOf(var1));
-         Set var10003 = SetsKt.plus(
+         bduContentList = SetsKt.plus(bduContentList, SetsKt.setOf(detailIds));
+         Set bhuContentList = SetsKt.plus(
             ReportContentDefinition.Companion.getExtendedHardwareIds(), ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE)
          );
-         Set var10004 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set bbpContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE),
             PresentCellVoltage.INSTANCE,
             DeliveredWhOverLifetime.INSTANCE,
@@ -796,14 +796,14 @@ public abstract sealed class ReportContentDefinition
             NumberOfChargeCycles.INSTANCE,
             StateOfChargeBbp.INSTANCE
          };
-         var10004 = SetsKt.plus(var10004, SetsKt.setOf(var1));
-         Set var10005 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         bbpContentList = SetsKt.plus(bbpContentList, SetsKt.setOf(detailIds));
+         Set brcContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE), BrcSystemId.INSTANCE, BrcSystemId.INSTANCE, BrcBatterySoc.INSTANCE
          };
-         var10005 = SetsKt.plus(var10005, SetsKt.setOf(var1));
-         Set var10006 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         brcContentList = SetsKt.plus(brcContentList, SetsKt.setOf(detailIds));
+         Set basContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE),
             FrontWheelCircumference.INSTANCE,
             AbsBrakeDiskSizeFront.INSTANCE,
@@ -816,9 +816,9 @@ public abstract sealed class ReportContentDefinition
             FrontWheelSpeedSensorAssemblyTest.INSTANCE,
             RearWheelSpeedSensorAssemblyTest.INSTANCE
          };
-         var10006 = SetsKt.plus(var10006, SetsKt.setOf(var1));
-         Set var10007 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         basContentList = SetsKt.plus(basContentList, SetsKt.setOf(detailIds));
+         Set bcmContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(ManufacturingDate.INSTANCE),
             ModemFirmwareVersion.INSTANCE,
             BcmShippingMode.INSTANCE,
@@ -830,8 +830,8 @@ public abstract sealed class ReportContentDefinition
             BcmAlarmFeatureSettingsMotionAlarm.INSTANCE,
             BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE
          };
-         var10007 = SetsKt.plus(var10007, SetsKt.setOf(var1));
-         var1 = new DiagnosticDetailId[]{
+         bcmContentList = SetsKt.plus(bcmContentList, SetsKt.setOf(detailIds));
+         detailIds = new DiagnosticDetailId[]{
             ReportContentDefinition.Companion.hwId(PartNumber.INSTANCE),
             ReportContentDefinition.Companion.hwId(ProductCode.INSTANCE),
             ReportContentDefinition.Companion.hwId(SerialNumber.INSTANCE),
@@ -844,12 +844,12 @@ public abstract sealed class ReportContentDefinition
             BleMacAddress.INSTANCE,
             BleBatteryCharge.INSTANCE
          };
-         Set var10008 = SetsKt.setOf(var1);
-         Set var10009 = ReportContentDefinition.Companion.getBasicHardwareIds();
-         var1 = new DiagnosticDetailId[]{ReportContentDefinition.Companion.hwId(HardwareVersion.INSTANCE), ManufacturerName.INSTANCE};
-         var10009 = SetsKt.plus(var10009, SetsKt.setOf(var1));
-         Set var10010 = ReportContentDefinition.Companion.getExtendedHardwareIds();
-         var1 = new DiagnosticDetailId[]{
+         Set bleContentList = SetsKt.setOf(detailIds);
+         Set eShiftContentList = ReportContentDefinition.Companion.getBasicHardwareIds();
+         detailIds = new DiagnosticDetailId[]{ReportContentDefinition.Companion.hwId(HardwareVersion.INSTANCE), ManufacturerName.INSTANCE};
+         eShiftContentList = SetsKt.plus(eShiftContentList, SetsKt.setOf(detailIds));
+         Set bes2DisplayContentList = ReportContentDefinition.Companion.getExtendedHardwareIds();
+         detailIds = new DiagnosticDetailId[]{
             FrontendSoftwareVersion.INSTANCE,
             BackendSoftwareVersion.INSTANCE,
             MapSoftwareVersion.INSTANCE,
@@ -859,16 +859,16 @@ public abstract sealed class ReportContentDefinition
             ComponentType.INSTANCE
          };
          return new Set[]{
-            var10001,
-            var10002,
-            var10003,
-            var10004,
-            var10005,
-            var10006,
-            var10007,
-            var10008,
-            var10009,
-            SetsKt.plus(var10010, SetsKt.setOf(var1)),
+            systemContentIds,
+            bduContentList,
+            bhuContentList,
+            bbpContentList,
+            brcContentList,
+            basContentList,
+            bcmContentList,
+            bleContentList,
+            eShiftContentList,
+            SetsKt.plus(bes2DisplayContentList, SetsKt.setOf(detailIds)),
             SetsKt.emptySet(),
             SetsKt.emptySet(),
             SetsKt.emptySet()
@@ -882,20 +882,20 @@ public abstract sealed class ReportContentDefinition
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DRIVE_UNIT.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DISPLAY.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BATTERY.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.REMOTE_CONTROL.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.CONNECT_MODULE.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BOSCH_BLE_DEVICE.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_DISPLAY.ordinal()] = 8;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_MOTOR.ordinal()] = 9;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_BATTERY.ordinal()] = 10;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 11;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.THIRD_PARTY_DEVICE.ordinal()] = 12;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DRIVE_UNIT.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.DISPLAY.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BATTERY.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.REMOTE_CONTROL.ordinal()] = 4;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 5;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.CONNECT_MODULE.ordinal()] = 6;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BOSCH_BLE_DEVICE.ordinal()] = 7;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_DISPLAY.ordinal()] = 8;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_MOTOR.ordinal()] = 9;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_BATTERY.ordinal()] = 10;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.BES2_ANTI_LOCK_BRAKE_SYSTEM.ordinal()] = 11;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE.THIRD_PARTY_DEVICE.ordinal()] = 12;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

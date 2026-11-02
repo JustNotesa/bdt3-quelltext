@@ -56,12 +56,12 @@ public abstract sealed class Bes3Component
    @NotNull
    @Override
    public String toString() {
-      String var10000 = Reflection.getOrCreateKotlinClass(this.getClass()).getSimpleName();
-      if (var10000 == null) {
-         var10000 = super.toString();
+      String simpleName = Reflection.getOrCreateKotlinClass(this.getClass()).getSimpleName();
+      if (simpleName == null) {
+         simpleName = super.toString();
       }
 
-      return var10000;
+      return simpleName;
    }
 
    public Bes3Component(DefaultConstructorMarker $constructor_marker) {
@@ -175,7 +175,7 @@ public abstract sealed class Bes3Component
 
       @NotNull
       public final List<Bes3Component> getValues() {
-         Bes3Component[] var1 = new Bes3Component[]{
+         Bes3Component[] components = new Bes3Component[]{
             Bes3Component.RemoteControl.INSTANCE,
             Bes3Component.Display.INSTANCE,
             Bes3Component.Motor.INSTANCE,
@@ -185,7 +185,7 @@ public abstract sealed class Bes3Component
             Bes3Component.AntiLockBrakeSystem.INSTANCE,
             Bes3Component.ConnectModule.INSTANCE
          };
-         return CollectionsKt.listOf(var1);
+         return CollectionsKt.listOf(components);
       }
 
       public Companion(DefaultConstructorMarker $constructor_marker) {

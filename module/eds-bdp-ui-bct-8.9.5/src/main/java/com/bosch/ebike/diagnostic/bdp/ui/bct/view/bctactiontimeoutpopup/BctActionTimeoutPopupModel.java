@@ -139,9 +139,9 @@ public final class BctActionTimeoutPopupModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctActionTimeoutPopupModel.startSubscriptions$1 var3 = new BctActionTimeoutPopupModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctActionTimeoutPopupModel.startSubscriptions$1 continuation = new BctActionTimeoutPopupModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -193,9 +193,9 @@ public final class BctActionTimeoutPopupModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            BctActionTimeoutPopupModel.startSubscriptions$1.$1 var3 = new BctActionTimeoutPopupModel.startSubscriptions$1.$1(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            BctActionTimeoutPopupModel.startSubscriptions$1.$1 continuation = new BctActionTimeoutPopupModel.startSubscriptions$1.$1(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

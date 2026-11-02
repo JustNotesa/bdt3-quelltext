@@ -201,7 +201,7 @@ public abstract class AbstractService implements IService {
          synchronized (this) {
             if (!this.initCalled) {
                this.initCalled = true;
-               Unit var5 = Unit.INSTANCE;
+               Unit unitResult = Unit.INSTANCE;
                break label37;
             }
          }
@@ -227,52 +227,52 @@ public abstract class AbstractService implements IService {
    protected final <T> Either<ErrorResult, T> safe(@NotNull Function0<? extends Either<ErrorResult, T>> actual) {
       Intrinsics.checkNotNullParameter(actual, "actual");
 
-      Either var3;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         var3 = (Either)actual.invoke();
+         result = (Either)actual.invoke();
       } catch (InterruptedException e) {
          Thread.currentThread().interrupt();
          String msg = "call was interrupted";
          Companion.getLOGGER().warn(msg, e);
-         Either var8 = Either.left(new Interrupted(msg));
-         Intrinsics.checkNotNullExpressionValue(var8, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var3 = var8;
+         Either interruptedResult = Either.left(new Interrupted(msg));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e) {
          Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
-         Either var10000 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var3 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var3;
+      return result;
    }
 
    @NotNull
    protected final <T> Either<ErrorResult, T> safeWrap(@NotNull Function0<? extends T> actual) {
       Intrinsics.checkNotNullParameter(actual, "actual");
 
-      Either var6;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         Either var11 = Either.right(actual.invoke());
-         Intrinsics.checkNotNullExpressionValue(var11, "right(actual())");
-         var6 = var11;
+         Either rightResult = Either.right(actual.invoke());
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv) {
          Thread.currentThread().interrupt();
          String msg$iv = "call was interrupted";
          Companion.getLOGGER().warn(msg$iv, e$iv);
-         Either var10 = Either.left(new Interrupted(msg$iv));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var6 = var10;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv) {
          Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var6 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var6;
+      return result;
    }
 
    @NotNull
@@ -378,7 +378,7 @@ public abstract class AbstractService implements IService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -388,8 +388,8 @@ public abstract class AbstractService implements IService {
 
                for (Object item$iv$iv : $this$unsafeTransform$iv$iv) {
                   IService $i$a$$foldRight$AbstractService$init$2$2 = (IService)item$iv$iv;
-                  Collection var11 = destination$iv$iv;
-                  var11.add($i$a$$foldRight$AbstractService$init$2$2.isInitialized());
+                  Collection destination = destination$iv$iv;
+                  destination.add($i$a$$foldRight$AbstractService$init$2$2.isInitialized());
                }
 
                List $this$foldRight$iv = (List)destination$iv$iv;
@@ -399,22 +399,22 @@ public abstract class AbstractService implements IService {
                   ListIterator iterator$iv = $this$foldRight$iv.listIterator($this$foldRight$iv.size());
 
                   while (iterator$iv.hasPrevious()) {
-                     Object var10000 = iterator$iv.previous();
-                     Object var23 = accumulator$iv;
-                     StateFlow f1 = (StateFlow)var10000;
+                     Object flow = iterator$iv.previous();
+                     Object accumulatedFlow = accumulator$iv;
+                     StateFlow f1 = (StateFlow)flow;
                      int $i$a$$foldRight$AbstractService$init$2$2 = 0;
-                     accumulator$iv = FlowKt.flowCombine((Flow)f1, (Flow)var23, (Function3)new AbstractService.init$2.$2$1(null));
+                     accumulator$iv = FlowKt.flowCombine((Flow)f1, (Flow)accumulatedFlow, (Function3)new AbstractService.init$2.$2$1(null));
                   }
                }
 
                Flow $this$filter$iv = (Flow)accumulator$iv;
                Flow $this$unsafeTransform$iv$ivx = $this$filter$iv;
-               Flow var26 = FlowKt.take(new AbstractService$init$2$invokeSuspend$$inlined$filter$1($this$unsafeTransform$iv$ivx), 1);
-               FlowCollector var10001 = new AbstractService.init$2.$4(this.this$0);
-               Continuation var10002 = this;
+               Flow takenFlow = FlowKt.take(new AbstractService$init$2$invokeSuspend$$inlined$filter$1($this$unsafeTransform$iv$ivx), 1);
+               FlowCollector collector = new AbstractService.init$2.$4(this.this$0);
+               Continuation continuation = this;
                this.label = 1;
-               if (var26.collect(var10001, var10002) == var12) {
-                  return var12;
+               if (takenFlow.collect(collector, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -480,10 +480,10 @@ public abstract class AbstractService implements IService {
 
          @Nullable
          public final Object invoke(boolean p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
-            AbstractService.init$2.$2$1 var4 = new AbstractService.init$2.$2$1(p3);
-            var4.Z$0 = p1;
-            var4.Z$1 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            AbstractService.init$2.$2$1 lambda = new AbstractService.init$2.$2$1(p3);
+            lambda.Z$0 = p1;
+            lambda.Z$1 = p2;
+            return lambda.invokeSuspend(Unit.INSTANCE);
          }
 
          // Brücke wie im Original-Bytecode (invoke(Object,Object,Object))
@@ -510,32 +510,32 @@ public abstract class AbstractService implements IService {
          @Nullable
          public final Object emit(boolean it, @NotNull Continuation<? super Unit> $completion) {
             AbstractService this_$iv$iv = this.this$0;
-            AbstractService var4 = this.this$0;
+            AbstractService service = this.this$0;
 
-            Either var10;
+            Either result;
             try {
                if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-               var4.doInit();
-               AbstractService.access$get_isInitialized$p(var4).setValue(Boxing.boxBoolean(true));
-               AbstractService.Companion.getLOGGER().info("{} init done", Reflection.getOrCreateKotlinClass(var4.getClass()).getSimpleName());
-               Either var15 = Either.right(Unit.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var15, "right(actual())");
-               var10 = var15;
+               service.doInit();
+               AbstractService.access$get_isInitialized$p(service).setValue(Boxing.boxBoolean(true));
+               AbstractService.Companion.getLOGGER().info("{} init done", Reflection.getOrCreateKotlinClass(service.getClass()).getSimpleName());
+               Either rightResult = Either.right(Unit.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+               result = rightResult;
             } catch (InterruptedException e$iv$iv) {
                Thread.currentThread().interrupt();
                String msg$iv$iv = "call was interrupted";
                AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-               Either var14 = Either.left(new Interrupted(msg$iv$iv));
-               Intrinsics.checkNotNullExpressionValue(var14, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               var10 = var14;
+               Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+               Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+               result = interruptedResult;
             } catch (Throwable e$iv$iv) {
                AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-               Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-               Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-               var10 = var10000;
+               Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+               Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+               result = exceptionResult;
             }
 
-            var10.handleLeft(e -> AbstractService.init$2.$4.emit$lambda$2(this.this$0, (ErrorResult)e));
+            result.handleLeft(e -> AbstractService.init$2.$4.emit$lambda$2(this.this$0, (ErrorResult)e));
             return Unit.INSTANCE;
          }
 
@@ -555,9 +555,9 @@ public abstract class AbstractService implements IService {
             do {
                prevValue$iv = $this$update$iv.getValue();
                nextValue$iv = (List)prevValue$iv;
-               Collection var10000 = (Collection)nextValue$iv;
+               Collection existingErrors = (Collection)nextValue$iv;
                Intrinsics.checkNotNullExpressionValue(e, "e");
-               nextValue$iv = CollectionsKt.plus(var10000, e);
+               nextValue$iv = CollectionsKt.plus(existingErrors, e);
             } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
          }
       }

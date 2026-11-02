@@ -92,60 +92,60 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
 
    @Override
    protected void doInitialize() {
-      BdTableColumnPrefWidthManager var10001;
-      BdTable var10003 = this.tblModes;
+      BdTableColumnPrefWidthManager prefWidthManager;
+      BdTable modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var10003 = null;
+         modesTable = null;
       }
 
-      var10001 = new BdTableColumnPrefWidthManager(var10003);
-      this.columnPrefWidthManager = var10001;
-      BdButtonProperty var10000 = this.viewModel.getBtnCancelProperty();
-      BdButton var6 = this.btnCancel;
+      prefWidthManager = new BdTableColumnPrefWidthManager(modesTable);
+      this.columnPrefWidthManager = prefWidthManager;
+      BdButtonProperty buttonProperty = this.viewModel.getBtnCancelProperty();
+      BdButton cancelButton = this.btnCancel;
       if (this.btnCancel == null) {
          Intrinsics.throwUninitializedPropertyAccessException("btnCancel");
-         var6 = null;
+         cancelButton = null;
       }
 
-      var10000.assign(var6);
-      var10000 = this.viewModel.getBtnStartTransferProperty();
-      BdButton var7 = this.btnStartTransfer;
+      buttonProperty.assign(cancelButton);
+      buttonProperty = this.viewModel.getBtnStartTransferProperty();
+      BdButton startTransferButton = this.btnStartTransfer;
       if (this.btnStartTransfer == null) {
          Intrinsics.throwUninitializedPropertyAccessException("btnStartTransfer");
-         var7 = null;
+         startTransferButton = null;
       }
 
-      var10000.assign(var7);
-      BdIconView var2 = this.icoClose;
+      buttonProperty.assign(startTransferButton);
+      BdIconView closeIcon = this.icoClose;
       if (this.icoClose == null) {
          Intrinsics.throwUninitializedPropertyAccessException("icoClose");
-         var2 = null;
+         closeIcon = null;
       }
 
-      var2.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> Bes2AssistModeTransferSummaryView.doInitialize$lambda$0(this, event));
-      BdText var3 = this.txtTitle;
+      closeIcon.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> Bes2AssistModeTransferSummaryView.doInitialize$lambda$0(this, event));
+      BdText titleText = this.txtTitle;
       if (this.txtTitle == null) {
          Intrinsics.throwUninitializedPropertyAccessException("txtTitle");
-         var3 = null;
+         titleText = null;
       }
 
-      var3.textProperty().bind(this.viewModel.titleTextBinding());
-      BdCalloutProperty var4 = this.viewModel.getCalInfoProperty();
-      BdCallout var8 = this.calInfo;
+      titleText.textProperty().bind(this.viewModel.titleTextBinding());
+      BdCalloutProperty calInfoProperty = this.viewModel.getCalInfoProperty();
+      BdCallout calInfoCallout = this.calInfo;
       if (this.calInfo == null) {
          Intrinsics.throwUninitializedPropertyAccessException("calInfo");
-         var8 = null;
+         calInfoCallout = null;
       }
 
-      var4.assign(var8);
-      BdCallout var5 = this.calInfo;
+      calInfoProperty.assign(calInfoCallout);
+      BdCallout labelCallout = this.calInfo;
       if (this.calInfo == null) {
          Intrinsics.throwUninitializedPropertyAccessException("calInfo");
-         var5 = null;
+         labelCallout = null;
       }
 
-      var5.labelTextProperty().bind(this.viewModel.infoText());
+      labelCallout.labelTextProperty().bind(this.viewModel.infoText());
       this.initTable();
    }
 
@@ -157,56 +157,56 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
       this.columnTwo.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$2);
       this.columnThree.setCellValueFactory(Bes2AssistModeTransferSummaryView::initTable$lambda$3);
       TableColumn[] $this$forEach$iv = new TableColumn[]{this.columnOne, this.columnTwo, this.columnThree};
-      Iterable var7 = CollectionsKt.listOf($this$forEach$iv);
+      Iterable columns = CollectionsKt.listOf($this$forEach$iv);
 
-      for (Object element$iv : var7) {
+      for (Object element$iv : columns) {
          TableColumn it = (TableColumn)element$iv;
-         BdTable var10000 = this.tblModes;
+         BdTable columnsTable = this.tblModes;
          if (this.tblModes == null) {
             Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-            var10000 = null;
+            columnsTable = null;
          }
 
-         var10000.getColumns().add(it);
+         columnsTable.getColumns().add(it);
          it.setResizable(false);
       }
 
-      BdTable var8 = this.tblModes;
+      BdTable modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var8 = null;
+         modesTable = null;
       }
 
-      var8.setItems(this.viewModel.getAssistModeTransferList());
+      modesTable.setItems(this.viewModel.getAssistModeTransferList());
       this.viewModel.getAssistModeTransferList().addListener((ListChangeListener<Bes2AssistModeTransfer>) change -> Bes2AssistModeTransferSummaryView.initTable$lambda$5(this, change));
-      var8 = this.tblModes;
+      modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var8 = null;
+         modesTable = null;
       }
 
-      var8.setDisableSelection(true);
-      var8 = this.tblModes;
+      modesTable.setDisableSelection(true);
+      modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var8 = null;
+         modesTable = null;
       }
 
-      var8.setAutoRowHeight(true);
-      var8 = this.tblModes;
+      modesTable.setAutoRowHeight(true);
+      modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var8 = null;
+         modesTable = null;
       }
 
-      var8.setMaxHeight(320.0);
-      var8 = this.tblModes;
+      modesTable.setMaxHeight(320.0);
+      modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var8 = null;
+         modesTable = null;
       }
 
-      var8.setMinHeight(320.0);
+      modesTable.setMinHeight(320.0);
    }
 
    private final void initializeLabelColumn(TableColumn<Bes2AssistModeTransfer, String> column, StringExpression columnHeaderStringExpression, int maxLines) {
@@ -214,24 +214,24 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
       column.setCellFactory(BdTable.createLabelCellFactory(label -> Bes2AssistModeTransferSummaryView.initializeLabelColumn$lambda$6(maxLines, label)));
       column.setReorderable(false);
       column.setSortable(false);
-      DoubleProperty var10000 = column.minWidthProperty();
-      BdTable var10001 = this.tblModes;
+      DoubleProperty minWidth = column.minWidthProperty();
+      BdTable modesTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var10001 = null;
+         modesTable = null;
       }
 
-      var10000.bind(var10001.evaluatedColumnMinWidthProperty(column));
-      BdTable var5 = this.tblModes;
+      minWidth.bind(modesTable.evaluatedColumnMinWidthProperty(column));
+      BdTable prefWidthTable = this.tblModes;
       if (this.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var5 = null;
+         prefWidthTable = null;
       }
 
-      ReadOnlyDoubleProperty columnPrefWidthProperty = var5.evaluatedColumnPrefWidthProperty(column);
-      BdTableColumnPrefWidthManager var6 = this.columnPrefWidthManager;
+      ReadOnlyDoubleProperty columnPrefWidthProperty = prefWidthTable.evaluatedColumnPrefWidthProperty(column);
+      BdTableColumnPrefWidthManager prefWidthManager = this.columnPrefWidthManager;
       Intrinsics.checkNotNull(this.columnPrefWidthManager);
-      var6.setTargetPrefWidthProperty(column, columnPrefWidthProperty);
+      prefWidthManager.setTargetPrefWidthProperty(column, columnPrefWidthProperty);
       column.maxWidthProperty().bind(columnPrefWidthProperty);
    }
 
@@ -260,13 +260,13 @@ public final class Bes2AssistModeTransferSummaryView extends BdView<Bes2AssistMo
 
    private static final void initTable$lambda$5(Bes2AssistModeTransferSummaryView this$0, Change it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      BdTable var10000 = this$0.tblModes;
+      BdTable modesTable = this$0.tblModes;
       if (this$0.tblModes == null) {
          Intrinsics.throwUninitializedPropertyAccessException("tblModes");
-         var10000 = null;
+         modesTable = null;
       }
 
-      var10000.refreshLater();
+      modesTable.refreshLater();
    }
 
    private static final void initializeLabelColumn$lambda$6(int $maxLines, BdLabel label) {

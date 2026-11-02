@@ -139,12 +139,12 @@ public final class BdDetailInfo<T, S> {
       this.tooltipVisibility = tooltipVisibility;
       this.visibility = visibility;
       this.numberFormat = numberFormat;
-      Set var10001 = Collections.unmodifiableSet(new HashSet<>(globalStateFilterDependencies));
-      Intrinsics.checkNotNullExpressionValue(var10001, "unmodifiableSet(HashSet(\u2026StateFilterDependencies))");
-      this.globalStateFilterDependencies = var10001;
-      var10001 = Collections.unmodifiableSet(new HashSet<>(globalVisibilityDependencies));
-      Intrinsics.checkNotNullExpressionValue(var10001, "unmodifiableSet(HashSet(\u2026lVisibilityDependencies))");
-      this.globalVisibilityDependencies = var10001;
+      Set dependenciesValue = Collections.unmodifiableSet(new HashSet<>(globalStateFilterDependencies));
+      Intrinsics.checkNotNullExpressionValue(dependenciesValue, "unmodifiableSet(HashSet(\u2026StateFilterDependencies))");
+      this.globalStateFilterDependencies = dependenciesValue;
+      dependenciesValue = Collections.unmodifiableSet(new HashSet<>(globalVisibilityDependencies));
+      Intrinsics.checkNotNullExpressionValue(dependenciesValue, "unmodifiableSet(HashSet(\u2026lVisibilityDependencies))");
+      this.globalVisibilityDependencies = dependenciesValue;
    }
 
    @NotNull

@@ -30,20 +30,20 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface BikeStateWritable<T> extends BikeState<T> {
    @Nullable
-   Object write(T var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3);
+   Object write(T newValue, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 
    @Metadata(mv = {1, 7, 1}, k = 3, xi = 48)
    final class DefaultImpls {
-      public static Object write$default(BikeStateWritable var0, Object var1, boolean var2, Continuation var3, int var4, Object var5) {
-         if (var5 != null) {
+      public static Object write$default(BikeStateWritable this$0, Object newValue, boolean inForeground, Continuation $completion, int mask, Object marker) {
+         if (marker != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: write");
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = true;
+         if ((mask & 2) != 0) {
+            inForeground = true;
          }
 
-         return var0.write(var1, var2, var3);
+         return this$0.write(newValue, inForeground, $completion);
       }
    }
 }

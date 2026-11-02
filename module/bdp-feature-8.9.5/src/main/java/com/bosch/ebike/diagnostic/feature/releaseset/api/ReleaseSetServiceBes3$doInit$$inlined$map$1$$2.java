@@ -38,55 +38,55 @@ public final class ReleaseSetServiceBes3$doInit$$inlined$map$1$$2<T> implements 
    final FlowCollector $this_unsafeFlow;
    final ReleaseSetServiceBes3 this$0;
 
-   public ReleaseSetServiceBes3$doInit$$inlined$map$1$$2(FlowCollector $receiver, ReleaseSetServiceBes3 var2) {
+   public ReleaseSetServiceBes3$doInit$$inlined$map$1$$2(FlowCollector $receiver, ReleaseSetServiceBes3 service) {
       this.$this_unsafeFlow = $receiver;
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1 $continuation;
       label25: {
-         if (var2 instanceof ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1) {
-            $continuation = (ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1) {
+            $continuation = (ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ReleaseSetServiceBes3$doInit$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
-            ReleaseSetServiceBes3.InternalBikeInfos var10 = (ReleaseSetServiceBes3.InternalBikeInfos)valuex;
-            Map componentInfos = var10.component1();
-            BduApplications bduAppls = var10.component2();
-            String brandId = var10.component3();
-            Pair idPair = var10.component4();
-            BikeCategoryEnum bikeCategory = var10.component5();
-            BikeInformation var10000;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
+            ReleaseSetServiceBes3.InternalBikeInfos internalBikeInfos = (ReleaseSetServiceBes3.InternalBikeInfos)valuex;
+            Map componentInfos = internalBikeInfos.component1();
+            BduApplications bduAppls = internalBikeInfos.component2();
+            String brandId = internalBikeInfos.component3();
+            Pair idPair = internalBikeInfos.component4();
+            BikeCategoryEnum bikeCategory = internalBikeInfos.component5();
+            BikeInformation bikeInformation;
             if (componentInfos != null) {
-               UUID var10005 = (UUID)idPair.getFirst();
-               String var10006 = (String)idPair.getSecond();
-               Semver var10008 = ReleaseSetServiceBes3.access$getBdpVersion(this.this$0);
-               Intrinsics.checkNotNullExpressionValue(var10008, "getBdpVersion()");
-               var10000 = new BikeInformation(componentInfos, bduAppls, brandId, var10005, var10006, bikeCategory, var10008);
+               UUID bikeId = (UUID)idPair.getFirst();
+               String oemBikeId = (String)idPair.getSecond();
+               Semver bdpVersion = ReleaseSetServiceBes3.access$getBdpVersion(this.this$0);
+               Intrinsics.checkNotNullExpressionValue(bdpVersion, "getBdpVersion()");
+               bikeInformation = new BikeInformation(componentInfos, bduAppls, brandId, bikeId, oemBikeId, bikeCategory, bdpVersion);
             } else {
-               var10000 = (BikeInformation)null;
+               bikeInformation = (BikeInformation)null;
             }
 
             $continuation.label = 1;
-            if (var9.emit(var10000, $continuation) == var5) {
-               return var5;
+            if (collector.emit(bikeInformation, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

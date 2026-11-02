@@ -5,5 +5,5 @@ import java.util.List;
 public interface TableSelectionModel {
    void clearSelection();
 
-   void selectConfigurationsById(List<Long> var1);
+   void selectConfigurationsById(List<Long> configDbIds);
 }

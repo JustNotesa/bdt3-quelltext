@@ -189,7 +189,7 @@ public abstract class ConfigurationTreeItem {
 
    protected abstract List<ConfigurationTreeItem> getChildrenUnmodifiable();
 
-   public abstract void removeChild(ConfigurationTreeItem var1);
+   public abstract void removeChild(ConfigurationTreeItem child);
 
    public boolean isParentOf(ConfigurationTreeItem item) {
       while (item != null) {

@@ -141,28 +141,28 @@ public final class UpdateSetRestModel {
       return new UpdateSetRestModel(releaseSetIndex, name, minimumBdpVersion, applications, software);
    }
 
-   public static UpdateSetRestModel copy$default(UpdateSetRestModel var0, int var1, String var2, String var3, List var4, List var5, int var6, Object var7) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.releaseSetIndex;
+   public static UpdateSetRestModel copy$default(UpdateSetRestModel self, int releaseSetIndex, String name, String minimumBdpVersion, List applications, List software, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         releaseSetIndex = self.releaseSetIndex;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = self.name;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.minimumBdpVersion;
+      if ((mask & 4) != 0) {
+         minimumBdpVersion = self.minimumBdpVersion;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.applications;
+      if ((mask & 8) != 0) {
+         applications = self.applications;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.software;
+      if ((mask & 16) != 0) {
+         software = self.software;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(releaseSetIndex, name, minimumBdpVersion, applications, software);
    }
 
    @NotNull
@@ -197,15 +197,15 @@ public final class UpdateSetRestModel {
       } else if (!(other instanceof UpdateSetRestModel)) {
          return false;
       } else {
-         UpdateSetRestModel var2 = (UpdateSetRestModel)other;
-         if (this.releaseSetIndex != var2.releaseSetIndex) {
+         UpdateSetRestModel otherModel = (UpdateSetRestModel)other;
+         if (this.releaseSetIndex != otherModel.releaseSetIndex) {
             return false;
-         } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+         } else if (!Intrinsics.areEqual(this.name, otherModel.name)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, var2.minimumBdpVersion)) {
+         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, otherModel.minimumBdpVersion)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.applications, var2.applications) ? false : Intrinsics.areEqual(this.software, var2.software);
+            return !Intrinsics.areEqual(this.applications, otherModel.applications) ? false : Intrinsics.areEqual(this.software, otherModel.software);
          }
       }
    }

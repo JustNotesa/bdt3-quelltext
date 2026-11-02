@@ -43,38 +43,38 @@ public final class ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$in
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1 $continuation;
       label63: {
-         if (var2 instanceof ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1) {
-            $continuation = (ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1) {
+            $continuation = (ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label63;
             }
          }
 
-         $continuation = new ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
-            FlowCollector var9;
-            boolean var30;
+            FlowCollector collector;
+            boolean hasResultRaw;
             label56: {
                ResultKt.throwOnFailure($result);
                Object valuex = value;
                FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-               var9 = $this$map_u24lambda_u2d4;
+               collector = $this$map_u24lambda_u2d4;
                ServiceInspectionResult inspectionResult = (ServiceInspectionResult)valuex;
                if (inspectionResult != null) {
-                  Map var10000 = inspectionResult.getInspections();
-                  if (var10000 != null) {
-                     Collection var29 = var10000.values();
-                     if (var29 != null) {
-                        Iterable $this$flatMap$iv = var29;
+                  Map inspections = inspectionResult.getInspections();
+                  if (inspections != null) {
+                     Collection inspectionValues = inspections.values();
+                     if (inspectionValues != null) {
+                        Iterable $this$flatMap$iv = inspectionValues;
                         Iterable $i$f$any = $this$flatMap$iv;
                         var destination$iv$iv = new ArrayList();
 
@@ -86,31 +86,31 @@ public final class ServiceInspectionModel$startSubscriptions$4$invokeSuspend$$in
 
                         var $this$any$iv = (Iterable & List)destination$iv$iv;
                         if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
-                           var30 = false;
+                           hasResultRaw = false;
                            break label56;
                         }
 
                         for (Object element$iv : $this$any$iv) {
                            ServiceActionResult it = (ServiceActionResult)element$iv;
                            if (it != ServiceActionResult.NOT_CHECKED) {
-                              var30 = true;
+                              hasResultRaw = true;
                               break label56;
                            }
                         }
 
-                        var30 = false;
+                        hasResultRaw = false;
                         break label56;
                      }
                   }
                }
 
-               var30 = false;
+               hasResultRaw = false;
             }
 
-            Boolean var10001 = Boxing.boxBoolean(var30);
+            Boolean hasResult = Boxing.boxBoolean(hasResultRaw);
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (collector.emit(hasResult, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

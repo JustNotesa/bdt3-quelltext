@@ -171,9 +171,9 @@ public final class BctActionPopupModel extends BdModel {
       int totalRuntime = this.totalRuntimeActivity.get();
       this.runtimePercentage
          .set(remainingRuntime >= 0 && totalRuntime >= 1 ? Math.max(MathKt.roundToInt(100.0 * (1.0 - (double)remainingRuntime / totalRuntime)), 0) : 0);
-      Logger var10000 = AbstractService.Companion.getLOGGER();
-      Object[] var3 = new Object[]{this.runtimePercentage.get(), totalRuntime, remainingRuntime};
-      var10000.debug("Percentage: {} Total runtime: {} Remaining runtime: {}", var3);
+      Logger logger = AbstractService.Companion.getLOGGER();
+      Object[] logArguments = new Object[]{this.runtimePercentage.get(), totalRuntime, remainingRuntime};
+      logger.debug("Percentage: {} Total runtime: {} Remaining runtime: {}", logArguments);
    }
 
    private final Flow<BctStatusInfo> getStatusFlow() {
@@ -242,17 +242,17 @@ public final class BctActionPopupModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                int it = this.I$0;
-               CoroutineContext var10000 = BctActionPopupModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctActionPopupModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctActionPopupModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctActionPopupModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -268,9 +268,9 @@ public final class BctActionPopupModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctActionPopupModel.startSubscriptions$1 var3 = new BctActionPopupModel.startSubscriptions$1(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return (Continuation<Unit>)(Object)var3;
+         BctActionPopupModel.startSubscriptions$1 continuation = new BctActionPopupModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -369,17 +369,17 @@ public final class BctActionPopupModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                int it = this.I$0;
-               CoroutineContext var10000 = BctActionPopupModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctActionPopupModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctActionPopupModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctActionPopupModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -395,9 +395,9 @@ public final class BctActionPopupModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctActionPopupModel.startSubscriptions$2 var3 = new BctActionPopupModel.startSubscriptions$2(this.this$0, $completion);
-         var3.I$0 = ((Number)value).intValue();
-         return (Continuation<Unit>)(Object)var3;
+         BctActionPopupModel.startSubscriptions$2 continuation = new BctActionPopupModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.I$0 = ((Number)value).intValue();
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -495,17 +495,17 @@ public final class BctActionPopupModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
-               CoroutineContext var10000 = BctActionPopupModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctActionPopupModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctActionPopupModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctActionPopupModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -521,9 +521,9 @@ public final class BctActionPopupModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctActionPopupModel.startSubscriptions$3 var3 = new BctActionPopupModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctActionPopupModel.startSubscriptions$3 continuation = new BctActionPopupModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -614,17 +614,17 @@ public final class BctActionPopupModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BbpDetails it = (BbpDetails)this.L$0;
-               CoroutineContext var10000 = BctActionPopupModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctActionPopupModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctActionPopupModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctActionPopupModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -640,9 +640,9 @@ public final class BctActionPopupModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctActionPopupModel.startSubscriptions$4 var3 = new BctActionPopupModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctActionPopupModel.startSubscriptions$4 continuation = new BctActionPopupModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

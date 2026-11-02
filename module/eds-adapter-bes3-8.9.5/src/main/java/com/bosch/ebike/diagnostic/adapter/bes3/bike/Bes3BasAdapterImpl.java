@@ -220,8 +220,8 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
    }
 
    static {
-      MainUseCase[] var0 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      diagnosisAndConfig = SetsKt.setOf(var0);
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      diagnosisAndConfig = SetsKt.setOf(mainUseCases);
    }
 
    @Metadata(
@@ -372,9 +372,9 @@ public final class Bes3BasAdapterImpl extends Bes3SubAdapterImpl implements Bes3
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BasAdapterImpl.doInit$1 var3 = new Bes3BasAdapterImpl.doInit$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return var3;
+         Bes3BasAdapterImpl.doInit$1 continuation = new Bes3BasAdapterImpl.doInit$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return continuation;
       }
 
       @Nullable

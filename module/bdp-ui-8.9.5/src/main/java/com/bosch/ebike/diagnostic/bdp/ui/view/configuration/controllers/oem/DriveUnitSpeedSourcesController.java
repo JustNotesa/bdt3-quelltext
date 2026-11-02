@@ -224,6 +224,6 @@ public class DriveUnitSpeedSourcesController extends ConfigurationDetailsControl
    }
 
    public interface Factory {
-      DriveUnitSpeedSourcesController get(DriveUnitTileViewModel var1);
+      DriveUnitSpeedSourcesController get(DriveUnitTileViewModel model);
    }
 }

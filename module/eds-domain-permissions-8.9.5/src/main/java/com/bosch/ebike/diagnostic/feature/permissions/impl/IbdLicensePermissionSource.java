@@ -74,8 +74,8 @@ public final class IbdLicensePermissionSource extends PermissionSource {
 
    @Override
    protected void doInit() {
-      Set var3;
-      Permissions var10001;
+      Set permissionSet;
+      Permissions ibdPermissionsValue;
       label11: {
          ObjectMapper deserializer = new ObjectMapper();
          Map rawMap;
@@ -89,19 +89,19 @@ public final class IbdLicensePermissionSource extends PermissionSource {
             throw IbdLicensePermissionSource.<RuntimeException>sneakyThrow($e);
          }
 
-         List var10003 = (List)rawMap.get(RoleType.IBD);
-         if (var10003 != null) {
-            var3 = CollectionsKt.toSet(var10003);
-            if (var3 != null) {
+         List rawPermissions = (List)rawMap.get(RoleType.IBD);
+         if (rawPermissions != null) {
+            permissionSet = CollectionsKt.toSet(rawPermissions);
+            if (permissionSet != null) {
                break label11;
             }
          }
 
-         var3 = SetsKt.emptySet();
+         permissionSet = SetsKt.emptySet();
       }
 
-      var10001 = new Permissions(var3);
-      this.ibdPermissions = var10001;
+      ibdPermissionsValue = new Permissions(permissionSet);
+      this.ibdPermissions = ibdPermissionsValue;
       this.setupPermissionsState();
    }
 
@@ -123,18 +123,18 @@ public final class IbdLicensePermissionSource extends PermissionSource {
    @NotNull
    @Override
    protected Permissions computePermissions() {
-      Permissions var10000;
+      Permissions permissions;
       if (this.bus.read(CurrentLicenseState.INSTANCE) == LicenseState.LICENSE_VALID && this.stateService.getCurrentContextNow() == Context.IBD) {
-         var10000 = this.ibdPermissions;
+         permissions = this.ibdPermissions;
          if (this.ibdPermissions == null) {
             Intrinsics.throwUninitializedPropertyAccessException("ibdPermissions");
-            var10000 = null;
+            permissions = null;
          }
       } else {
-         var10000 = Permissions.Companion.getNONE();
+         permissions = Permissions.Companion.getNONE();
       }
 
-      return var10000;
+      return permissions;
    }
 
    @Metadata(

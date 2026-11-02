@@ -377,23 +377,23 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
    }
 
    @Nullable
-   public final Object changeContext(@Nullable Bes2ComponentContext context, @NotNull Continuation<? super Unit> var2) {
+   public final Object changeContext(@Nullable Bes2ComponentContext context, @NotNull Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.changeContext$1 $continuation;
       label37: {
-         if (var2 instanceof Bes2BbpAdapterImpl.changeContext$1) {
-            $continuation = (Bes2BbpAdapterImpl.changeContext$1)var2;
+         if ($completion instanceof Bes2BbpAdapterImpl.changeContext$1) {
+            $continuation = (Bes2BbpAdapterImpl.changeContext$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.changeContext$1(this, var2);
+         $continuation = new Bes2BbpAdapterImpl.changeContext$1(this, $completion);
       }
 
       label30: {
          Object $result = $continuation.result;
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -404,8 +404,8 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
                $continuation.L$0 = this;
                $continuation.label = 1;
-               if (this.onConnectedInContext(context, $continuation) == var5) {
-                  return var5;
+               if (this.onConnectedInContext(context, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -422,8 +422,8 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
          $continuation.L$0 = this;
          $continuation.label = 2;
-         if (this.afterBaseReadout($continuation) == var5) {
-            return var5;
+         if (this.afterBaseReadout($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -444,29 +444,29 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    @Nullable
    @Override
-   public Object afterBaseReadout(@NotNull Continuation<? super Unit> var1) {
+   public Object afterBaseReadout(@NotNull Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.afterBaseReadout$1 $continuation;
       label27: {
-         if (var1 instanceof Bes2BbpAdapterImpl.afterBaseReadout$1) {
-            $continuation = (Bes2BbpAdapterImpl.afterBaseReadout$1)var1;
+         if ($completion instanceof Bes2BbpAdapterImpl.afterBaseReadout$1) {
+            $continuation = (Bes2BbpAdapterImpl.afterBaseReadout$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.afterBaseReadout$1(this, var1);
+         $continuation = new Bes2BbpAdapterImpl.afterBaseReadout$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = this;
             $continuation.label = 1;
-            if (super.afterBaseReadout($continuation) == var4) {
-               return var4;
+            if (super.afterBaseReadout($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -480,10 +480,10 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Semver var10001 = this.getSoftwareVersion().getValue();
+      Semver softwareVersion = this.getSoftwareVersion().getValue();
       $continuation.L$0 = null;
       $continuation.label = 2;
-      return this.readBatteryCode(var10001, $continuation) == var4 ? var4 : Unit.INSTANCE;
+      return this.readBatteryCode(softwareVersion, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    @Override
@@ -491,36 +491,36 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
       this._batteryCode.setValue(null);
    }
 
-   private final Object readBatteryCode(Semver swVersion, Continuation<? super Unit> var2) {
+   private final Object readBatteryCode(Semver swVersion, Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.readBatteryCode$1 $continuation;
       label39: {
-         if (var2 instanceof Bes2BbpAdapterImpl.readBatteryCode$1) {
-            $continuation = (Bes2BbpAdapterImpl.readBatteryCode$1)var2;
+         if ($completion instanceof Bes2BbpAdapterImpl.readBatteryCode$1) {
+            $continuation = (Bes2BbpAdapterImpl.readBatteryCode$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label39;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.readBatteryCode$1(this, var2);
+         $continuation = new Bes2BbpAdapterImpl.readBatteryCode$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             if (swVersion != null && swVersion.compareTo(MY18_VERSION) >= 0) {
                $continuation.L$0 = this;
                $continuation.label = 1;
-               if (this.readBatteryCodeMy18($continuation) == var5) {
-                  return var5;
+               if (this.readBatteryCodeMy18($continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else {
                $continuation.L$0 = this;
                $continuation.label = 2;
-               if (this.readBatteryCodeLegacy($continuation) == var5) {
-                  return var5;
+               if (this.readBatteryCodeLegacy($continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
             break;
@@ -541,71 +541,71 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object readBatteryCodeMy18(Continuation<? super Unit> var1) {
+   private final Object readBatteryCodeMy18(Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.readBatteryCodeMy18$1 $continuation;
       label73: {
-         if (var1 instanceof Bes2BbpAdapterImpl.readBatteryCodeMy18$1) {
-            $continuation = (Bes2BbpAdapterImpl.readBatteryCodeMy18$1)var1;
+         if ($completion instanceof Bes2BbpAdapterImpl.readBatteryCodeMy18$1) {
+            $continuation = (Bes2BbpAdapterImpl.readBatteryCodeMy18$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label73;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.readBatteryCodeMy18$1(this, var1);
+         $continuation = new Bes2BbpAdapterImpl.readBatteryCodeMy18$1(this, $completion);
       }
 
-      byte[] var10000;
+      byte[] batteryCodeRaw;
       label81: {
          Collection destination$iv$iv;
          Iterator p0;
-         Object var19;
+         Object coroutineSuspended;
          label76: {
             Object $result = $continuation.result;
-            var19 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Object var34;
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object blockCountReadResult;
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  Bes2GatewaySharedView var35 = this.getGateway();
-                  Bes2UdsDataPoint.IReadable var10001 = this.getBase().getStatisticComponentCodeBlockCount();
+                  Bes2GatewaySharedView gateway = this.getGateway();
+                  Bes2UdsDataPoint.IReadable blockCountDataPoint = this.getBase().getStatisticComponentCodeBlockCount();
                   $continuation.L$0 = this;
                   $continuation.label = 1;
-                  var34 = var35.read(var10001, $continuation);
-                  if (var34 == var19) {
-                     return var19;
+                  blockCountReadResult = gateway.read(blockCountDataPoint, $continuation);
+                  if (blockCountReadResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
 
                   ResultKt.throwOnFailure($result);
-                  var34 = $result;
+                  blockCountReadResult = $result;
                   break;
                case 2:
                   int it = $continuation.I$0;
-                  Collection var14 = (Collection)$continuation.L$3;
+                  Collection savedParts = (Collection)$continuation.L$3;
                   p0 = (Iterator)$continuation.L$2;
                   destination$iv$iv = (Collection)$continuation.L$1;
 
                   ResultKt.throwOnFailure($result);
-                  byte[] var16 = (byte[])((Either)$result)
+                  byte[] codePart = (byte[])((Either)$result)
                      .observeLeft(EitherUtils.log(LOGGER, "error getting battery code part " + it))
                      .mapRight(lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeMy18$lambda$2$lambda$1$lambda$0((kotlin.reflect.KProperty1)Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1.INSTANCE, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult)lp$0))
                      .orElse(null);
-                  if (var16 == null) {
-                     var10000 = null;
+                  if (codePart == null) {
+                     batteryCodeRaw = null;
                      break label81;
                   }
 
-                  var14.add(var16);
+                  savedParts.add(codePart);
                   break label76;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Byte blockCountResponse = (Byte)((Either)var34).observeLeft(EitherUtils.log(LOGGER, "error getting block count")).orElse(null);
+            Byte blockCountResponse = (Byte)((Either)blockCountReadResult).observeLeft(EitherUtils.log(LOGGER, "error getting block count")).orElse(null);
             if (blockCountResponse == null) {
-               var10000 = null;
+               batteryCodeRaw = null;
                break label81;
             }
 
@@ -618,32 +618,32 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
          while (p0.hasNext()) {
             Object item$iv$iv = ((IntIterator)p0).nextInt();
-            Object var30 = item$iv$iv;
-            Collection var31 = destination$iv$iv;
-            Bes2GatewaySharedView var36 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var38 = this.getBase().getStatisticComponentCode();
-            StatisticComponentCodeArgs var10002 = new StatisticComponentCodeArgs((byte)var30, true);
+            Object codePartIndex = item$iv$iv;
+            Collection parts = destination$iv$iv;
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable codeDataPoint = this.getBase().getStatisticComponentCode();
+            StatisticComponentCodeArgs codeArgs = new StatisticComponentCodeArgs((byte)codePartIndex, true);
             $continuation.L$0 = this;
             $continuation.L$1 = destination$iv$iv;
             $continuation.L$2 = p0;
-            $continuation.L$3 = var31;
-            $continuation.I$0 = (int)var30;
+            $continuation.L$3 = parts;
+            $continuation.I$0 = (int)codePartIndex;
             $continuation.label = 2;
-            Object var37 = var36.call(var38, var10002, $continuation);
-            if (var37 == var19) {
-               return var19;
+            Object callResult = gateway.call(codeDataPoint, codeArgs, $continuation);
+            if (callResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            byte[] var33 = (byte[])((Either)var37)
-               .observeLeft(EitherUtils.log(LOGGER, "error getting battery code part " + var30))
+            byte[] codePart = (byte[])((Either)callResult)
+               .observeLeft(EitherUtils.log(LOGGER, "error getting battery code part " + codePartIndex))
                .mapRight(lp$0 -> Bes2BbpAdapterImpl.readBatteryCodeMy18$lambda$2$lambda$1$lambda$0((kotlin.reflect.KProperty1)Bes2BbpAdapterImpl.readBatteryCodeMy18$batteryCode$1$1$1.INSTANCE, (com.bosch.ebike.diagnostic.adapter.bes2.bike.gateway.uds.StatisticComponentCodeResult)lp$0))
                .orElse(null);
-            if (var33 == null) {
-               var10000 = null;
+            if (codePart == null) {
+               batteryCodeRaw = null;
                break label81;
             }
 
-            var31.add(var33);
+            parts.add(codePart);
          }
 
          var $this$reduce$iv = (Iterable & List)destination$iv$iv;
@@ -655,76 +655,76 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          Object accumulator$iv = iterator$iv.next();
 
          while (iterator$iv.hasNext()) {
-            byte[] var27 = (byte[])iterator$iv.next();
+            byte[] nextPart = (byte[])iterator$iv.next();
             byte[] p0x = (byte[])accumulator$iv;
-            accumulator$iv = ArraysKt.plus(p0x, var27);
+            accumulator$iv = ArraysKt.plus(p0x, nextPart);
          }
 
-         var10000 = (byte[])accumulator$iv;
+         batteryCodeRaw = (byte[])accumulator$iv;
       }
 
-      byte[] batteryCode = var10000;
+      byte[] batteryCode = batteryCodeRaw;
       this._batteryCode.setValue(batteryCode);
       return Unit.INSTANCE;
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object readBatteryCodeLegacy(Continuation<? super Unit> var1) {
+   private final Object readBatteryCodeLegacy(Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.readBatteryCodeLegacy$1 $continuation;
       label33: {
-         if (var1 instanceof Bes2BbpAdapterImpl.readBatteryCodeLegacy$1) {
-            $continuation = (Bes2BbpAdapterImpl.readBatteryCodeLegacy$1)var1;
+         if ($completion instanceof Bes2BbpAdapterImpl.readBatteryCodeLegacy$1) {
+            $continuation = (Bes2BbpAdapterImpl.readBatteryCodeLegacy$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.readBatteryCodeLegacy$1(this, var1);
+         $continuation = new Bes2BbpAdapterImpl.readBatteryCodeLegacy$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Collection destination$iv$iv;
-      Iterator var7;
+      Iterator iterator;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Iterable $this$map$iv = new IntRange(1, 3);
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-            var7 = $this$mapTo$iv$iv.iterator();
+            iterator = $this$mapTo$iv$iv.iterator();
             break;
          }
          case 1: {
-            Collection var10 = (Collection)$continuation.L$3;
-            var7 = (Iterator)$continuation.L$2;
+            Collection savedParts = (Collection)$continuation.L$3;
+            iterator = (Iterator)$continuation.L$2;
             destination$iv$iv = (Collection)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10.add((Either)$result);
+            savedParts.add((Either)$result);
             break;
          }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var7.hasNext()) {
-         Object item$iv$iv = ((IntIterator)var7).nextInt();
-         Collection var17 = destination$iv$iv;
-         Bes2GatewaySharedView var10000 = this.getGateway();
-         Bes2UdsDataPoint.IReadable var10001 = this.getBase().getBatteryCode();
+      while (iterator.hasNext()) {
+         Object item$iv$iv = ((IntIterator)iterator).nextInt();
+         Collection parts = destination$iv$iv;
+         Bes2GatewaySharedView gateway = this.getGateway();
+         Bes2UdsDataPoint.IReadable batteryCodeDataPoint = this.getBase().getBatteryCode();
          $continuation.L$0 = this;
          $continuation.L$1 = destination$iv$iv;
-         $continuation.L$2 = var7;
-         $continuation.L$3 = var17;
+         $continuation.L$2 = iterator;
+         $continuation.L$3 = parts;
          $continuation.label = 1;
-         Object var18 = var10000.read(var10001, $continuation);
-         if (var18 == var13) {
-            return var13;
+         Object readResult = gateway.read(batteryCodeDataPoint, $continuation);
+         if (readResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         var17.add((Either)var18);
+         parts.add((Either)readResult);
       }
 
       KEitherUtilsKt.flattenAsList((Iterable & List)destination$iv$iv)
@@ -734,34 +734,34 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    @Nullable
    @Override
-   protected Object doFblInitialization(@NotNull Continuation<? super Unit> var1) {
+   protected Object doFblInitialization(@NotNull Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.doFblInitialization$1 $continuation;
       label64: {
-         if (var1 instanceof Bes2BbpAdapterImpl.doFblInitialization$1) {
-            $continuation = (Bes2BbpAdapterImpl.doFblInitialization$1)var1;
+         if ($completion instanceof Bes2BbpAdapterImpl.doFblInitialization$1) {
+            $continuation = (Bes2BbpAdapterImpl.doFblInitialization$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label64;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.doFblInitialization$1(this, var1);
+         $continuation = new Bes2BbpAdapterImpl.doFblInitialization$1(this, $completion);
       }
 
-      Object var5;
+      Object coroutineSuspended;
       label75: {
          label52: {
             label51: {
                Object $result = $continuation.result;
-               var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
-                     UdsSession var10001 = UdsSession.EXTENDED_SESSION;
+                     UdsSession extendedSession = UdsSession.EXTENDED_SESSION;
                      $continuation.L$0 = this;
                      $continuation.label = 1;
-                     if (this.startSession(var10001, $continuation) == var5) {
-                        return var5;
+                     if (this.startSession(extendedSession, $continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -787,41 +787,41 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               Bes2GatewaySharedView var10000 = this.getGateway();
-               Bes2UdsDataPoint.ICallable var8 = this.getBase().getDtcSettingOff();
-               Unit var10002 = Unit.INSTANCE;
+               Bes2GatewaySharedView gateway = this.getGateway();
+               Bes2UdsDataPoint.ICallable dtcSettingOff = this.getBase().getDtcSettingOff();
+               Unit dtcSettingOffArgs = Unit.INSTANCE;
                $continuation.L$0 = this;
                $continuation.label = 2;
-               if (var10000.call(var8, var10002, $continuation) == var5) {
-                  return var5;
+               if (gateway.call(dtcSettingOff, dtcSettingOffArgs, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            Bes2GatewaySharedView var7 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var9 = this.getBase().getCheckProgrammingPreconditions();
-            Unit var12 = Unit.INSTANCE;
+            Bes2GatewaySharedView gateway = this.getGateway();
+            Bes2UdsDataPoint.ICallable checkProgrammingPreconditions = this.getBase().getCheckProgrammingPreconditions();
+            Unit checkProgrammingPreconditionsArgs = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.label = 3;
-            if (var7.call(var9, var12, $continuation) == var5) {
-               return var5;
+            if (gateway.call(checkProgrammingPreconditions, checkProgrammingPreconditionsArgs, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         UdsSession var10 = UdsSession.PROGRAMMING_SESSION;
+         UdsSession programmingSession = UdsSession.PROGRAMMING_SESSION;
          $continuation.L$0 = this;
          $continuation.label = 4;
-         if (this.startSession(var10, $continuation) == var5) {
-            return var5;
+         if (this.startSession(programmingSession, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
       if (this.getAccessLevelForUserState() != null) {
-         AccessLevel var11 = AccessLevel.LEVEL0;
-         Bes2Device var13 = this.getObcDeviceType(null);
+         AccessLevel accessLevel = AccessLevel.LEVEL0;
+         Bes2Device deviceType = this.getObcDeviceType(null);
          $continuation.L$0 = null;
          $continuation.label = 5;
-         if (this.authenticate(var11, var13, $continuation) == var5) {
-            return var5;
+         if (this.authenticate(accessLevel, deviceType, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -830,24 +830,24 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    @Nullable
    @Override
-   protected Object doFblIdentificationReading(@NotNull Continuation<? super Unit> var1) {
+   protected Object doFblIdentificationReading(@NotNull Continuation<? super Unit> $completion) {
       Bes2BbpAdapterImpl.doFblIdentificationReading$1 $continuation;
       label46: {
-         if (var1 instanceof Bes2BbpAdapterImpl.doFblIdentificationReading$1) {
-            $continuation = (Bes2BbpAdapterImpl.doFblIdentificationReading$1)var1;
+         if ($completion instanceof Bes2BbpAdapterImpl.doFblIdentificationReading$1) {
+            $continuation = (Bes2BbpAdapterImpl.doFblIdentificationReading$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label46;
             }
          }
 
-         $continuation = new Bes2BbpAdapterImpl.doFblIdentificationReading$1(this, var1);
+         $continuation = new Bes2BbpAdapterImpl.doFblIdentificationReading$1(this, $completion);
       }
 
-      Object var9;
+      Object coroutineSuspended;
       label38: {
          Object $result = $continuation.result;
-         var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -861,11 +861,11 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                   nextValue$iv = Boxing.boxInt(it$iv + 3);
                } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
 
-               UdsDataPointMapping var10002 = this.getFblComponentTypeMapping();
+               UdsDataPointMapping componentTypeMapping = this.getFblComponentTypeMapping();
                $continuation.L$0 = this;
                $continuation.label = 1;
-               if (this.readFromEeprom$_TFR7lA((short)79, var10002, $continuation) == var9) {
-                  return var9;
+               if (this.readFromEeprom$_TFR7lA((short)79, componentTypeMapping, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -883,18 +883,18 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         UdsDataPointMapping var11 = this.getFblSoftwareVersionMapping();
+         UdsDataPointMapping softwareVersionMapping = this.getFblSoftwareVersionMapping();
          $continuation.L$0 = this;
          $continuation.label = 2;
-         if (this.readFromEeprom$_TFR7lA((short)71, var11, $continuation) == var9) {
-            return var9;
+         if (this.readFromEeprom$_TFR7lA((short)71, softwareVersionMapping, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      UdsDataPointMapping var12 = this.getFblHardwareVersionMapping();
+      UdsDataPointMapping hardwareVersionMapping = this.getFblHardwareVersionMapping();
       $continuation.L$0 = null;
       $continuation.label = 3;
-      return this.readFromEeprom$_TFR7lA((short)70, var12, $continuation) == var9 ? var9 : Unit.INSTANCE;
+      return this.readFromEeprom$_TFR7lA((short)70, hardwareVersionMapping, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    private static final byte[] readBatteryCodeMy18$lambda$2$lambda$1$lambda$0(KProperty1 $tmp0, StatisticComponentCodeResult p0) {
@@ -910,10 +910,10 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    private static final void readBatteryCodeLegacy$lambda$6(Bes2BbpAdapterImpl this$0, List it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      MutableStateFlow var10000 = this$0._batteryCode;
+      MutableStateFlow batteryCodeStateRaw = this$0._batteryCode;
       Intrinsics.checkNotNullExpressionValue(it, "it");
       Iterable $this$reduce$iv = it;
-      MutableStateFlow var9 = var10000;
+      MutableStateFlow batteryCodeState = batteryCodeStateRaw;
       Iterator iterator$iv = $this$reduce$iv.iterator();
       if (!iterator$iv.hasNext()) {
          throw new UnsupportedOperationException("Empty collection can't be reduced.");
@@ -927,7 +927,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
          accumulator$iv = ArraysKt.plus(p0, p1);
       }
 
-      var9.setValue(accumulator$iv);
+      batteryCodeState.setValue(accumulator$iv);
    }
 
    public static final Object access$readBatteryCode(Bes2BbpAdapterImpl $this, Semver swVersion, Continuation $completion) {
@@ -985,7 +985,7 @@ public final class Bes2BbpAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
    )
    public interface Provider {
       @NotNull
-      Bes2BbpAdapterImpl get(@NotNull Bes2Uds.BBP var1);
+      Bes2BbpAdapterImpl get(@NotNull Bes2Uds.BBP base);
    }
 
    @DebugMetadata(

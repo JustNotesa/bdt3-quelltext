@@ -68,11 +68,11 @@ public enum Bes2BuiPurionBatteryChargeState {
 
       @NotNull
       public final Bes2BuiPurionBatteryChargeState fromId(byte id) {
-         Bes2BuiPurionBatteryChargeState[] var2 = Bes2BuiPurionBatteryChargeState.values();
-         int var3 = 0;
+         Bes2BuiPurionBatteryChargeState[] enumValues = Bes2BuiPurionBatteryChargeState.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2BuiPurionBatteryChargeState value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2BuiPurionBatteryChargeState value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

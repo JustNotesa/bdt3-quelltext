@@ -114,6 +114,6 @@ public class BleController extends ConfigurationDetailsController {
    }
 
    public interface Factory {
-      BleController get(BleTileViewModel var1);
+      BleController get(BleTileViewModel model);
    }
 }

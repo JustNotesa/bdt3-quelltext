@@ -55,11 +55,13 @@ public final class ProfileResponseDataAttributesIbdLoggedInUser {
       this.phoneNumber = phoneNumber;
    }
 
-   public ProfileResponseDataAttributesIbdLoggedInUser(String var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
+   public ProfileResponseDataAttributesIbdLoggedInUser(
+      String firstName, String lastName, String phoneNumber, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var4 & 1) != 0 ? null : var1),
-         (String)((var4 & 2) != 0 ? null : var2),
-         (String)((var4 & 4) != 0 ? null : var3)
+         (String)((mask & 1) != 0 ? null : firstName),
+         (String)((mask & 2) != 0 ? null : lastName),
+         (String)((mask & 4) != 0 ? null : phoneNumber)
       );
    }
 
@@ -103,21 +105,21 @@ public final class ProfileResponseDataAttributesIbdLoggedInUser {
    }
 
    public static ProfileResponseDataAttributesIbdLoggedInUser copy$default(
-      ProfileResponseDataAttributesIbdLoggedInUser var0, String var1, String var2, String var3, int var4, Object var5
+      ProfileResponseDataAttributesIbdLoggedInUser self, String firstName, String lastName, String phoneNumber, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.firstName;
+      if ((mask & 1) != 0) {
+         firstName = self.firstName;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.lastName;
+      if ((mask & 2) != 0) {
+         lastName = self.lastName;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.phoneNumber;
+      if ((mask & 4) != 0) {
+         phoneNumber = self.phoneNumber;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(firstName, lastName, phoneNumber);
    }
 
    @NotNull
@@ -143,12 +145,12 @@ public final class ProfileResponseDataAttributesIbdLoggedInUser {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ProfileResponseDataAttributesIbdLoggedInUser var2)) {
+      } else if (!(other instanceof ProfileResponseDataAttributesIbdLoggedInUser otherProfileResponseDataAttributesIbdLoggedInUser)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstName, var2.firstName)) {
+      } else if (!Intrinsics.areEqual(this.firstName, otherProfileResponseDataAttributesIbdLoggedInUser.firstName)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lastName, var2.lastName) ? false : Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber);
+         return !Intrinsics.areEqual(this.lastName, otherProfileResponseDataAttributesIbdLoggedInUser.lastName) ? false : Intrinsics.areEqual(this.phoneNumber, otherProfileResponseDataAttributesIbdLoggedInUser.phoneNumber);
       }
    }
 

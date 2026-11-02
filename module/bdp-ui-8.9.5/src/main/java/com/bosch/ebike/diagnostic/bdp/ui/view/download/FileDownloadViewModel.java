@@ -110,14 +110,14 @@ public final class FileDownloadViewModel implements BdViewModel {
       BdViewModel.super.init();
       this.progressBarProperty.iconProperty().set(BdIcon.CLOUD_DOWNLOAD);
       this.progressBarProperty.stateProperty().set(State.ACTIVE);
-      StringProperty var10000 = this.coInfoTextProperty.labelTextProperty();
-      FileDownloadViewModel.ComponentUpdateTexts var10001 = this.componentUpdateTexts;
+      StringProperty labelTextProperty = this.coInfoTextProperty.labelTextProperty();
+      FileDownloadViewModel.ComponentUpdateTexts componentUpdateTextsValue = this.componentUpdateTexts;
       if (this.componentUpdateTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("componentUpdateTexts");
-         var10001 = null;
+         componentUpdateTextsValue = null;
       }
 
-      var10000.bind(var10001.downloadHint());
+      labelTextProperty.bind(componentUpdateTextsValue.downloadHint());
       this.coInfoTextProperty.typeProperty().set(CalloutType.INFO);
       this.btnToolbarCloseProperty.onActionProperty().set((EventHandler<ActionEvent>)(event -> FileDownloadViewModel.init$lambda$0(this, event)));
    }
@@ -131,13 +131,13 @@ public final class FileDownloadViewModel implements BdViewModel {
 
    @NotNull
    public final StringBinding txtToolbarTitleProperty() {
-      FileDownloadViewModel.FileDownloadTexts var10000 = this.fileDownloadTexts;
+      FileDownloadViewModel.FileDownloadTexts fileDownloadTextsValue = this.fileDownloadTexts;
       if (this.fileDownloadTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("fileDownloadTexts");
-         var10000 = null;
+         fileDownloadTextsValue = null;
       }
 
-      return var10000.downloading();
+      return fileDownloadTextsValue.downloading();
    }
 
    private static final void init$lambda$0(FileDownloadViewModel this$0, ActionEvent it) {
@@ -164,14 +164,14 @@ public final class FileDownloadViewModel implements BdViewModel {
       if (error != null) {
          this$0.progressBarProperty.stateProperty().set(State.ERROR);
          this$0.coInfoTextProperty.typeProperty().set(CalloutType.ERROR);
-         StringProperty var10000 = this$0.coInfoTextProperty.labelTextProperty();
-         FileDownloadViewModel.ComponentUpdateTexts var10001 = this$0.componentUpdateTexts;
+         StringProperty labelTextProperty = this$0.coInfoTextProperty.labelTextProperty();
+         FileDownloadViewModel.ComponentUpdateTexts componentUpdateTextsValue = this$0.componentUpdateTexts;
          if (this$0.componentUpdateTexts == null) {
             Intrinsics.throwUninitializedPropertyAccessException("componentUpdateTexts");
-            var10001 = null;
+            componentUpdateTextsValue = null;
          }
 
-         var10000.bind(var10001.errorDownloadAborted());
+         labelTextProperty.bind(componentUpdateTextsValue.errorDownloadAborted());
       }
    }
 

@@ -59,12 +59,12 @@ public final class JsonApiErrorDocument {
       return new JsonApiErrorDocument(errors);
    }
 
-   public static JsonApiErrorDocument copy$default(JsonApiErrorDocument var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.errors;
+   public static JsonApiErrorDocument copy$default(JsonApiErrorDocument self, List errors, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         errors = self.errors;
       }
 
-      return var0.copy(var1);
+      return self.copy(errors);
    }
 
    @NotNull
@@ -88,7 +88,7 @@ public final class JsonApiErrorDocument {
          return false;
       }
 
-      JsonApiErrorDocument var2 = (JsonApiErrorDocument)other;
-      return Intrinsics.areEqual(this.errors, var2.errors);
+      JsonApiErrorDocument otherDocument = (JsonApiErrorDocument)other;
+      return Intrinsics.areEqual(this.errors, otherDocument.errors);
    }
 }

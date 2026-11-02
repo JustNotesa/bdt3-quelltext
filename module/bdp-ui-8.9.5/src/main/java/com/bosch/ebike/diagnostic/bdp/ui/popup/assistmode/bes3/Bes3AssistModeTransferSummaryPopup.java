@@ -38,7 +38,7 @@ public class Bes3AssistModeTransferSummaryPopup extends BdViewPopup<Bes3AssistMo
 
    public interface Provider {
       Bes3AssistModeTransferSummaryPopup get(
-         @Assisted("install") List<AssistMode> var1, @Assisted("remove") List<AssistMode> var2, Consumer<Set<AssistMode>> var3
+         @Assisted("install") List<AssistMode> installables, @Assisted("remove") List<AssistMode> removables, Consumer<Set<AssistMode>> toTransfer
       );
    }
 }

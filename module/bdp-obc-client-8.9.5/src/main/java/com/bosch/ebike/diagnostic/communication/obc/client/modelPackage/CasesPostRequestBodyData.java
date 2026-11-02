@@ -51,10 +51,10 @@ public final class CasesPostRequestBodyData {
       this.attributes = attributes;
    }
 
-   public CasesPostRequestBodyData(CasesPostRequestBodyData.Type var1, CasesPostRequestBodyDataAttributes var2, int var3, DefaultConstructorMarker var4) {
+   public CasesPostRequestBodyData(CasesPostRequestBodyData.Type type, CasesPostRequestBodyDataAttributes attributes, int mask, DefaultConstructorMarker marker) {
       this(
-         (CasesPostRequestBodyData.Type)((var3 & 1) != 0 ? null : var1),
-         (CasesPostRequestBodyDataAttributes)((var3 & 2) != 0 ? null : var2)
+         (CasesPostRequestBodyData.Type)((mask & 1) != 0 ? null : type),
+         (CasesPostRequestBodyDataAttributes)((mask & 2) != 0 ? null : attributes)
       );
    }
 
@@ -86,17 +86,17 @@ public final class CasesPostRequestBodyData {
    }
 
    public static CasesPostRequestBodyData copy$default(
-      CasesPostRequestBodyData var0, CasesPostRequestBodyData.Type var1, CasesPostRequestBodyDataAttributes var2, int var3, Object var4
+      CasesPostRequestBodyData self, CasesPostRequestBodyData.Type type, CasesPostRequestBodyDataAttributes attributes, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = self.type;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.attributes;
+      if ((mask & 2) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(type, attributes);
    }
 
    @NotNull
@@ -115,10 +115,10 @@ public final class CasesPostRequestBodyData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPostRequestBodyData var2)) {
+      } else if (!(other instanceof CasesPostRequestBodyData otherCasesPostRequestBodyData)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return this.type != otherCasesPostRequestBodyData.type ? false : Intrinsics.areEqual(this.attributes, otherCasesPostRequestBodyData.attributes);
       }
    }
 

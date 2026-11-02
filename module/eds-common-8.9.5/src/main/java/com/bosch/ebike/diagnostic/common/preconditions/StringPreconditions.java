@@ -117,16 +117,16 @@ public final class StringPreconditions {
 
       @NotNull
       public final Either<ErrorResult, T> invoke(T it) {
-         Either var10000;
+         Either result;
          if (!Intrinsics.areEqual(this.$expected, it)) {
-            var10000 = Either.left(new ErrorResult.ErrorMessage("\"Value does not match! expected \"" + this.$expected + "\" != \"" + it + "\" actual"));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026= \"$it\" actual\"\"\"))\n    }");
+            result = Either.left(new ErrorResult.ErrorMessage("\"Value does not match! expected \"" + this.$expected + "\" != \"" + it + "\" actual"));
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026= \"$it\" actual\"\"\"))\n    }");
          } else {
-            var10000 = Either.right(it);
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(it)\n    }");
+            result = Either.right(it);
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(it)\n    }");
          }
 
-         return var10000;
+         return result;
       }
    }
 
@@ -154,16 +154,16 @@ public final class StringPreconditions {
       @NotNull
       public final Either<ErrorResult, String> invoke(@NotNull String it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Either var10000;
+         Either result;
          if (StringPreconditions.access$getHexChars$p().matches(it)) {
-            var10000 = Either.right(it);
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(it)\n    }");
+            result = Either.right(it);
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(it)\n    }");
          } else {
-            var10000 = Either.left(new ErrorResult.ErrorMessage("Value contains invalid characters! " + it));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026 characters! $it\"))\n    }");
+            result = Either.left(new ErrorResult.ErrorMessage("Value contains invalid characters! " + it));
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026 characters! $it\"))\n    }");
          }
 
-         return var10000;
+         return result;
       }
    }
 
@@ -192,9 +192,9 @@ public final class StringPreconditions {
       @NotNull
       public final Either<ErrorResult, String> invoke(@NotNull String it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Either var10000;
+         Either result;
          if (it.length() > this.$maxLength) {
-            var10000 = Either.left(
+            result = Either.left(
                new ErrorResult.ErrorMessage(
                   "Value too long! Maximum length: "
                      + this.$maxLength
@@ -202,13 +202,13 @@ public final class StringPreconditions {
                      + StringPreconditions.access$ellipsize(StringPreconditions.INSTANCE, this.$maxLength, it)
                )
             );
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(\n   \u2026(maxLength, it)}\"))\n    }");
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(\n   \u2026(maxLength, it)}\"))\n    }");
          } else {
-            var10000 = Either.right(it);
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(it)\n    }");
+            result = Either.right(it);
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(it)\n    }");
          }
 
-         return var10000;
+         return result;
       }
    }
 
@@ -237,16 +237,16 @@ public final class StringPreconditions {
       @NotNull
       public final Either<ErrorResult, String> invoke(@NotNull String it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Either var10000;
+         Either result;
          if (it.length() < this.$minLength) {
-            var10000 = Either.left(new ErrorResult.ErrorMessage("Value too short! Minimum length: " + this.$minLength + ", actual: " + it));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026gth, actual: $it\"))\n    }");
+            result = Either.left(new ErrorResult.ErrorMessage("Value too short! Minimum length: " + this.$minLength + ", actual: " + it));
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Erro\u2026gth, actual: $it\"))\n    }");
          } else {
-            var10000 = Either.right(it);
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(it)\n    }");
+            result = Either.right(it);
+            Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.right(it)\n    }");
          }
 
-         return var10000;
+         return result;
       }
    }
 
@@ -276,13 +276,13 @@ public final class StringPreconditions {
       public final Either<ErrorResult, String> invoke(@NotNull String s) {
          Intrinsics.checkNotNullParameter(s, "s");
          int totalExpectedLength = 33 + this.$expectedExtension.length();
-         Either var10000 = StringPreconditions.INSTANCE
+         Either result = StringPreconditions.INSTANCE
             .checkMaxLength(totalExpectedLength)
             .invoke(s)
             .andThen(StringPreconditions.checkResourceName$1.$andThenMinLength(StringPreconditions.INSTANCE.checkMinLength(totalExpectedLength)))
             .also(it -> StringPreconditions.checkResourceName$1.invoke$lambda$3(s, this.$expectedExtension, (String)it));
-         Intrinsics.checkNotNullExpressionValue(var10000, "checkMaxLength(totalExpe\u2026nsion)(extension) }\n    }");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(result, "checkMaxLength(totalExpe\u2026nsion)(extension) }\n    }");
+         return result;
       }
 
       // REKONSTRUIERT aus Bytecode: Vineflower hatte den eingefangenen Wert checkMinLength(totalExpectedLength) verloren
@@ -310,9 +310,9 @@ public final class StringPreconditions {
          Intrinsics.checkNotNullParameter($expectedExtension, "$expectedExtension");
          String fileName = StringsKt.substring($s, RangesKt.until((int)0, (int)32));
          char dot = $s.charAt(32);
-         String var10000 = $s.substring(33);
-         Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).substring(startIndex)");
-         String extension = var10000;
+         String extensionRaw = $s.substring(33);
+         Intrinsics.checkNotNullExpressionValue(extensionRaw, "this as java.lang.String).substring(startIndex)");
+         String extension = extensionRaw;
          return StringPreconditions.INSTANCE
             .checkHexChars()
             .invoke(fileName)

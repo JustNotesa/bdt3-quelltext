@@ -237,740 +237,740 @@ public final class DiagnosticDetailFormatterListNew {
    public final <T> BdDetailInfoNew<T, ?> getDetailInfo(@NotNull DiagnosticDetail<T> detail) {
       Intrinsics.checkNotNullParameter(detail, "detail");
       DiagnosticDetailId d = detail.getDetail();
-      BdDetailInfoNew var10000;
+      BdDetailInfoNew resultRaw;
       if (d instanceof WrappedHardwareDetailId) {
-         var10000 = this.hardwareDetailFormatterList.getDetailInfo(new HardwareDetail<>(((WrappedHardwareDetailId)d).getHardwareDetailId(), detail.getValue()));
+         resultRaw = this.hardwareDetailFormatterList.getDetailInfo(new HardwareDetail<>(((WrappedHardwareDetailId)d).getHardwareDetailId(), detail.getValue()));
       } else if (d instanceof BleMacAddress) {
-         BdDetailInfoListNew var422 = this.list;
+         BdDetailInfoListNew detailInfoList = this.list;
          Object it$iv = detail.getValue();
-         BdDetailInfoNew it$ivx = var422.getBleMacAddress(it$iv instanceof byte[] ? (byte[])it$iv : null);
-         var10000 = it$ivx;
+         BdDetailInfoNew it$ivx = detailInfoList.getBleMacAddress(it$iv instanceof byte[] ? (byte[])it$iv : null);
+         resultRaw = it$ivx;
       } else if (d instanceof BleVendorId) {
-         BdDetailInfoListNew var423 = this.list;
-         Object var8 = detail.getValue();
-         BdDetailInfoNew it$iv = var423.getBleVendorId(var8 instanceof Integer ? (Integer)var8 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBleVendorId(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BleComponentId) {
-         BdDetailInfoListNew var424 = this.list;
-         Object var10 = detail.getValue();
-         BdDetailInfoNew it$iv = var424.getBleComponentId(var10 instanceof Integer ? (Integer)var10 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBleComponentId(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof HardwareVersionStr) {
-         BdDetailInfoListNew var425 = this.list;
-         Object var12 = detail.getValue();
-         BdDetailInfoNew it$iv = var425.getBleHwVersion(var12 instanceof String ? (String)var12 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBleHwVersion(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ModemFirmwareVersion) {
-         BdDetailInfoListNew var426 = this.list;
-         Object var14 = detail.getValue();
-         BdDetailInfoNew it$iv = var426.getModemFirmwareVersion(var14 instanceof String ? (String)var14 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getModemFirmwareVersion(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof SoftwareVersionStr) {
-         BdDetailInfoListNew var427 = this.list;
-         Object var16 = detail.getValue();
-         BdDetailInfoNew it$iv = var427.getBleSwVersion(var16 instanceof String ? (String)var16 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBleSwVersion(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof HighPowerPortActive) {
-         BdDetailInfoListNew var428 = this.list;
-         Object var18 = detail.getValue();
-         BdDetailInfoNew it$iv = var428.getHighPowerPortActive(var18 instanceof Boolean ? (Boolean)var18 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getHighPowerPortActive(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BduLockFeatureEnabled) {
-         BdDetailInfoListNew var429 = this.list;
-         Object var20 = detail.getValue();
-         BdDetailInfoNew it$iv = var429.getBduLockFeatureEnabled(var20 instanceof Boolean ? (Boolean)var20 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBduLockFeatureEnabled(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BduLocked) {
-         BdDetailInfoListNew var430 = this.list;
-         Object var22 = detail.getValue();
-         BdDetailInfoNew it$iv = var430.getComponentLockedBdu(var22 instanceof Boolean ? (Boolean)var22 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getComponentLockedBdu(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof LowPowerPortActive) {
-         BdDetailInfoListNew var431 = this.list;
-         Object var24 = detail.getValue();
-         BdDetailInfoNew it$iv = var431.getLowPowerPortActive(var24 instanceof Boolean ? (Boolean)var24 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getLowPowerPortActive(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MultiPurposePowerPort) {
-         BdDetailInfoListNew var432 = this.list;
-         Object var26 = detail.getValue();
-         BdDetailInfoNew it$iv = var432.getMultiPurposePowerPort(
-            var26 instanceof MultiPurposePortConfigurationEnum ? (MultiPurposePortConfigurationEnum)var26 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMultiPurposePowerPort(
+            detailValue instanceof MultiPurposePortConfigurationEnum ? (MultiPurposePortConfigurationEnum)detailValue : null
          );
-         var10000 = it$iv;
+         resultRaw = it$iv;
       } else if (d instanceof PrimarySpeedSource) {
-         BdDetailInfoListNew var433 = this.list;
-         Object var28 = detail.getValue();
-         BdDetailInfoNew var29 = var433.getPrimarySpeedSource(var28 instanceof SpeedSourceConfigurationEnum ? (SpeedSourceConfigurationEnum)var28 : null);
-         var10000 = var29;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getPrimarySpeedSource(detailValue instanceof SpeedSourceConfigurationEnum ? (SpeedSourceConfigurationEnum)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof SecondarySpeedSource) {
-         BdDetailInfoListNew var434 = this.list;
-         Object var30 = detail.getValue();
-         BdDetailInfoNew it$iv = var434.getSecondarySpeedSource(var30 instanceof OemSpeedSourceConfiguration ? (OemSpeedSourceConfiguration)var30 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSecondarySpeedSource(detailValue instanceof OemSpeedSourceConfiguration ? (OemSpeedSourceConfiguration)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsBrakeDiskSizeFront) {
-         BdDetailInfoListNew var435 = this.list;
-         Object var32 = detail.getValue();
-         BdDetailInfoNew it$iv = var435.getFrontBrakeDiscSize(var32 instanceof Integer ? (Integer)var32 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getFrontBrakeDiscSize(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsBrakeFoundationFront) {
-         BdDetailInfoListNew var436 = this.list;
-         Object var34 = detail.getValue();
-         BdDetailInfoNew it$iv = var436.getFrontBrakeFoundation(var34 instanceof String ? (String)var34 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getFrontBrakeFoundation(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsBrakeHoseLengthFromCaliper) {
-         BdDetailInfoListNew var437 = this.list;
-         Object var36 = detail.getValue();
-         BdDetailInfoNew var37 = var437.getBrakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper(var36 instanceof Integer ? (Integer)var36 : null);
-         var10000 = var37;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getBrakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof AbsBrakeHoseLengthFromMasterCylinder) {
-         BdDetailInfoListNew var438 = this.list;
-         Object var38 = detail.getValue();
-         BdDetailInfoNew var39 = var438.getBrakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem(var38 instanceof Integer ? (Integer)var38 : null);
-         var10000 = var39;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getBrakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof AbsCalibrationType) {
-         BdDetailInfoListNew var439 = this.list;
-         Object var40 = detail.getValue();
-         BdDetailInfoNew it$iv = var439.getAbsCalibrationType(var40 instanceof String ? (String)var40 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsCalibrationType(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BduComponentLockNonce) {
-         BdDetailInfoListNew var440 = this.list;
-         Object var42 = detail.getValue();
-         BdDetailInfoNew it$iv = var440.getComponentLockNonceBdu(var42 instanceof ComponentLockConfiguration ? (ComponentLockConfiguration)var42 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getComponentLockNonceBdu(detailValue instanceof ComponentLockConfiguration ? (ComponentLockConfiguration)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BduMaximumMotorTorque) {
-         BdDetailInfoListNew var441 = this.list;
-         Object var44 = detail.getValue();
-         BdDetailInfoNew it$iv = var441.getMaximumAvailableMotorTorque(var44 instanceof MaximumMotorTorque ? (MaximumMotorTorque)var44 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaximumAvailableMotorTorque(detailValue instanceof MaximumMotorTorque ? (MaximumMotorTorque)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BduSystemId) {
-         BdDetailInfoListNew var442 = this.list;
-         Object var46 = detail.getValue();
-         BdDetailInfoNew it$iv = var442.getSystemIdBdu(var46 instanceof UUID ? (UUID)var46 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSystemIdBdu(detailValue instanceof UUID ? (UUID)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BrcBatterySoc) {
-         BdDetailInfoListNew var443 = this.list;
-         Object var48 = detail.getValue();
-         BdDetailInfoNew it$iv = var443.getInternalBatteryVoltageBrc(var48 instanceof Integer ? (Integer)var48 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getInternalBatteryVoltageBrc(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BrcSystemId) {
-         BdDetailInfoListNew var444 = this.list;
-         Object var50 = detail.getValue();
-         BdDetailInfoNew it$iv = var444.getSystemIdBrc(var50 instanceof UUID ? (UUID)var50 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSystemIdBrc(detailValue instanceof UUID ? (UUID)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BrcTime) {
-         BdDetailInfoListNew var445 = this.list;
-         Object var52 = detail.getValue();
-         BdDetailInfoNew it$iv = var445.getTimeBrcOld(var52 instanceof Timestamp ? (Timestamp)var52 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTimeBrcOld(detailValue instanceof Timestamp ? (Timestamp)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BcmShippingMode) {
-         BdDetailInfoListNew var446 = this.list;
-         Object var54 = detail.getValue();
-         BdDetailInfoNew it$iv = var446.getShippingMode(var54 instanceof Boolean ? (Boolean)var54 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getShippingMode(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BcmTransportationModeConfiguration) {
-         BdDetailInfoListNew var447 = this.list;
-         Object var56 = detail.getValue();
-         BdDetailInfoNew var57 = var447.getTransportationModeConfiguration(
-            var56 instanceof TransportationModeConfiguration ? (TransportationModeConfiguration)var56 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getTransportationModeConfiguration(
+            detailValue instanceof TransportationModeConfiguration ? (TransportationModeConfiguration)detailValue : null
          );
-         var10000 = var57;
+         resultRaw = infoToCheck;
       } else if (d instanceof BcmBatteryStatus) {
-         BdDetailInfoListNew var448 = this.list;
-         Object var58 = detail.getValue();
-         BdDetailInfoNew it$iv = var448.getBatteryStatusBcm(var58 instanceof InternalBatteryStatus ? (InternalBatteryStatus)var58 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBatteryStatusBcm(detailValue instanceof InternalBatteryStatus ? (InternalBatteryStatus)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BcmBatteryVoltage) {
-         BdDetailInfoListNew var449 = this.list;
-         Object var60 = detail.getValue();
-         BdDetailInfoNew it$iv = var449.getBatteryVoltageBcm(var60 instanceof Integer ? (Integer)var60 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBatteryVoltageBcm(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BcmLatestGnssTimestamp) {
-         BdDetailInfoListNew var450 = this.list;
-         Object var62 = detail.getValue();
-         BdDetailInfoNew it$iv = var450.getLatestGnssTimestamp(var62 instanceof Long ? (Long)var62 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getLatestGnssTimestamp(detailValue instanceof Long ? (Long)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BcmAlarmFeatureEnabledConfiguration) {
-         BdDetailInfoListNew var451 = this.list;
-         Object var64 = detail.getValue();
-         BdDetailInfoNew var65 = var451.getAlarmFeatureEnabledConfiguration(var64 instanceof Boolean ? (Boolean)var64 : null);
-         var10000 = var65;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getAlarmFeatureEnabledConfiguration(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof BcmAlarmFeatureSettingsMotionAlarm) {
-         BdDetailInfoListNew var452 = this.list;
-         Object var66 = detail.getValue();
-         BdDetailInfoNew var67 = var452.getAlarmFeatureSettingsMotionAlarm(var66 instanceof AlarmFeatureSetting ? (AlarmFeatureSetting)var66 : null);
-         var10000 = var67;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getAlarmFeatureSettingsMotionAlarm(detailValue instanceof AlarmFeatureSetting ? (AlarmFeatureSetting)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof BcmAlarmFeatureSettingsSignificantMotionAlarm) {
-         BdDetailInfoListNew var453 = this.list;
-         Object var68 = detail.getValue();
-         BdDetailInfoNew var69 = var453.getAlarmFeatureSettingsSignificantMotionAlarm(var68 instanceof AlarmFeatureSetting ? (AlarmFeatureSetting)var68 : null);
-         var10000 = var69;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getAlarmFeatureSettingsSignificantMotionAlarm(detailValue instanceof AlarmFeatureSetting ? (AlarmFeatureSetting)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof AbsMode) {
-         BdDetailInfoListNew var454 = this.list;
-         Object var70 = detail.getValue();
-         BdDetailInfoNew it$iv = var454.getAbsMode(var70 instanceof String ? (String)var70 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsMode(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsReleasedAfterAssembly) {
-         BdDetailInfoListNew var455 = this.list;
-         Object var72 = detail.getValue();
-         BdDetailInfoNew it$iv = var455.getAbsReleasedAfterAssembly(var72 instanceof Boolean ? (Boolean)var72 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsReleasedAfterAssembly(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof FrontWheelSpeedSensorAssemblyTest) {
-         BdDetailInfoListNew var456 = this.list;
-         Object var74 = detail.getValue();
-         BdDetailInfoNew var75 = var456.getFrontWheelSpeedSensorAssemblyTest(var74 instanceof TestResultEnum ? (TestResultEnum)var74 : null);
-         var10000 = var75;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getFrontWheelSpeedSensorAssemblyTest(detailValue instanceof TestResultEnum ? (TestResultEnum)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof RearWheelSpeedSensorAssemblyTest) {
-         BdDetailInfoListNew var457 = this.list;
-         Object var76 = detail.getValue();
-         BdDetailInfoNew var77 = var457.getRearWheelSpeedSensorAssemblyTest(var76 instanceof TestResultEnum ? (TestResultEnum)var76 : null);
-         var10000 = var77;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getRearWheelSpeedSensorAssemblyTest(detailValue instanceof TestResultEnum ? (TestResultEnum)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof PresentCellVoltage) {
-         BdDetailInfoListNew var458 = this.list;
-         Object var78 = detail.getValue();
-         BdDetailInfoNew it$iv = var458.getPresentCellVoltage(var78 instanceof Double ? (Double)var78 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getPresentCellVoltage(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MinimumCellVoltage) {
-         BdDetailInfoListNew var459 = this.list;
-         Object var80 = detail.getValue();
-         BdDetailInfoNew it$iv = var459.getMinimumCellVoltage(var80 instanceof Double ? (Double)var80 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMinimumCellVoltage(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof DeliveredWhOverLifetime) {
-         BdDetailInfoListNew var460 = this.list;
-         Object var82 = detail.getValue();
-         BdDetailInfoNew it$iv = var460.getDeliveredWhOverLifetime(var82 instanceof Long ? (Long)var82 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDeliveredWhOverLifetime(detailValue instanceof Long ? (Long)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof DurationInThermalProtection) {
-         BdDetailInfoListNew var461 = this.list;
-         Object var84 = detail.getValue();
-         BdDetailInfoNew it$iv = var461.getDurationInThermalProtection(var84 instanceof Long ? (Long)var84 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDurationInThermalProtection(detailValue instanceof Long ? (Long)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MaximumChargingCurrent) {
-         BdDetailInfoListNew var462 = this.list;
-         Object var86 = detail.getValue();
-         BdDetailInfoNew it$iv = var462.getMaximumChargingCurrent(var86 instanceof Double ? (Double)var86 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaximumChargingCurrent(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof PresentCellTemperature) {
-         BdDetailInfoListNew var463 = this.list;
-         Object var88 = detail.getValue();
-         BdDetailInfoNew it$iv = var463.getPresentCellTemperature(var88 instanceof Double ? (Double)var88 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getPresentCellTemperature(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MaximumPackTemperature) {
-         BdDetailInfoListNew var464 = this.list;
-         Object var90 = detail.getValue();
-         BdDetailInfoNew it$iv = var464.getMaximumPackTemperature(var90 instanceof Double ? (Double)var90 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaximumPackTemperature(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MinimumPackTemperature) {
-         BdDetailInfoListNew var465 = this.list;
-         Object var92 = detail.getValue();
-         BdDetailInfoNew it$iv = var465.getMinimumPackTemperature(var92 instanceof Double ? (Double)var92 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMinimumPackTemperature(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NumberOfChargeCycles) {
-         BdDetailInfoListNew var466 = this.list;
-         Object var94 = detail.getValue();
-         BdDetailInfoNew it$iv = var466.getNumberOfChargeCycles(var94 instanceof Double ? (Double)var94 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getNumberOfChargeCycles(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof StateOfChargeBbp) {
-         BdDetailInfoListNew var467 = this.list;
-         Object var96 = detail.getValue();
-         BdDetailInfoNew it$iv = var467.getStateOfChargeBbp(var96 instanceof Short ? (Short)var96 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getStateOfChargeBbp(detailValue instanceof Short ? (Short)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BleBatteryCharge) {
-         BdDetailInfoListNew var468 = this.list;
-         Object var98 = detail.getValue();
-         BdDetailInfoNew it$iv = var468.getBleBatteryCharge(var98 instanceof Integer ? (Integer)var98 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBleBatteryCharge(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AutoGearEnabled) {
-         BdDetailInfoListNew var469 = this.list;
-         Object var100 = detail.getValue();
-         BdDetailInfoNew it$iv = var469.getAutoGearEnabled(var100 instanceof Boolean ? (Boolean)var100 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAutoGearEnabled(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AutoDownShift) {
-         BdDetailInfoListNew var470 = this.list;
-         Object var102 = detail.getValue();
-         BdDetailInfoNew it$iv = var470.getAutoDownShift(var102 instanceof Boolean ? (Boolean)var102 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAutoDownShift(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof DefaultGear) {
-         BdDetailInfoListNew var471 = this.list;
-         Object var104 = detail.getValue();
-         BdDetailInfoNew it$iv = var471.getDefaultGear(var104 instanceof Integer ? (Integer)var104 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDefaultGear(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxHwVersion) {
-         BdDetailInfoListNew var472 = this.list;
-         Object var106 = detail.getValue();
-         BdDetailInfoNew it$iv = var472.getGearboxHwVersion(var106 instanceof Semver ? (Semver)var106 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxHwVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxProductId) {
-         BdDetailInfoListNew var473 = this.list;
-         Object var108 = detail.getValue();
-         BdDetailInfoNew it$iv = var473.getGearboxProductId(var108 instanceof Integer ? (Integer)var108 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxProductId(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxSerialNumber) {
-         BdDetailInfoListNew var474 = this.list;
-         Object var110 = detail.getValue();
-         BdDetailInfoNew it$iv = var474.getGearboxSerialNumber(var110 instanceof String ? (String)var110 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxSerialNumber(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxSwVersion) {
-         BdDetailInfoListNew var475 = this.list;
-         Object var112 = detail.getValue();
-         BdDetailInfoNew it$iv = var475.getGearboxSoftwareVersion(var112 instanceof Semver ? (Semver)var112 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxSoftwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxVendorId) {
-         BdDetailInfoListNew var476 = this.list;
-         Object var114 = detail.getValue();
-         BdDetailInfoNew it$iv = var476.getGearboxVendorId(var114 instanceof Bes2VendorId ? (Bes2VendorId)var114 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxVendorId(detailValue instanceof Bes2VendorId ? (Bes2VendorId)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof GearboxType) {
-         BdDetailInfoListNew var477 = this.list;
-         Object var116 = detail.getValue();
-         BdDetailInfoNew it$iv = var477.getGearboxType(var116 instanceof Bes2GearboxType ? (Bes2GearboxType)var116 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getGearboxType(detailValue instanceof Bes2GearboxType ? (Bes2GearboxType)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NumberOfGears) {
-         BdDetailInfoListNew var478 = this.list;
-         Object var118 = detail.getValue();
-         BdDetailInfoNew it$iv = var478.getNumberOfGears(var118 instanceof Integer ? (Integer)var118 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getNumberOfGears(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof EbikeDisablerFunction) {
-         BdDetailInfoListNew var479 = this.list;
-         Object var120 = detail.getValue();
-         BdDetailInfoNew it$iv = var479.getDisablerFunction(var120 instanceof Boolean ? (Boolean)var120 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDisablerFunction(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof StatusDisablerFunction) {
-         BdDetailInfoListNew var480 = this.list;
-         Object var122 = detail.getValue();
-         BdDetailInfoNew it$iv = var480.getDisablerFunctionStatus(var122 instanceof Boolean ? (Boolean)var122 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDisablerFunctionStatus(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof EbikeRecoveryIdentifier) {
-         BdDetailInfoListNew var481 = this.list;
-         Object var124 = detail.getValue();
-         BdDetailInfoNew it$iv = var481.getDisablerRecoveryIdentifier(var124 instanceof String ? (String)var124 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDisablerRecoveryIdentifier(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BatteryCode) {
-         BdDetailInfoListNew var482 = this.list;
-         Object var126 = detail.getValue();
-         BdDetailInfoNew it$iv = var482.getBatteryCode(var126 instanceof byte[] ? (byte[])var126 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBatteryCode(detailValue instanceof byte[] ? (byte[])detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ComponentType) {
-         BdDetailInfoListNew var483 = this.list;
-         Object var128 = detail.getValue();
-         BdDetailInfoNew it$iv = var483.getComponentType(var128 instanceof Bes2ComponentType ? (Bes2ComponentType)var128 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getComponentType(detailValue instanceof Bes2ComponentType ? (Bes2ComponentType)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ManufacturingDateUnformatted) {
-         BdDetailInfoListNew var484 = this.list;
-         Object var130 = detail.getValue();
-         BdDetailInfoNew it$iv = var484.getManufacturingDateUnformatted(var130 instanceof LocalDate ? (LocalDate)var130 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getManufacturingDateUnformatted(detailValue instanceof LocalDate ? (LocalDate)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof DeliveredAhOverLifetime) {
-         BdDetailInfoListNew var485 = this.list;
-         Object var132 = detail.getValue();
-         BdDetailInfoNew it$iv = var485.getDeliveredAhOverLifetime(var132 instanceof Double ? (Double)var132 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDeliveredAhOverLifetime(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationGearshiftName) {
-         BdDetailInfoListNew var486 = this.list;
-         Object var134 = detail.getValue();
-         BdDetailInfoNew it$iv = var486.getApplicationGearshiftCurrentName(var134 instanceof String ? (String)var134 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationGearshiftCurrentName(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationGearshiftId) {
-         BdDetailInfoListNew var487 = this.list;
-         Object var136 = detail.getValue();
-         BdDetailInfoNew it$iv = var487.getApplicationGearshiftCurrentId(var136 instanceof String ? (String)var136 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationGearshiftCurrentId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BatteryKeyLockNumber) {
-         BdDetailInfoListNew var488 = this.list;
-         Object var138 = detail.getValue();
-         BdDetailInfoNew it$iv = var488.getBatteryKeyLockNumber(var138 instanceof String ? (String)var138 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBatteryKeyLockNumber(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof FrontWheelCircumference) {
-         BdDetailInfoListNew var489 = this.list;
-         Object var140 = detail.getValue();
-         BdDetailInfoNew it$iv = var489.getFrontWheelCircumference(var140 instanceof Double ? (Double)var140 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getFrontWheelCircumference(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof WalkAssistanceMaxSpeed) {
-         BdDetailInfoListNew var490 = this.list;
-         Object var142 = detail.getValue();
-         BdDetailInfoNew it$iv = var490.getWalkAssistConfigurationMaximumSpeed(var142 instanceof Double ? (Double)var142 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getWalkAssistConfigurationMaximumSpeed(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MaxAssistanceSpeed) {
-         BdDetailInfoListNew var491 = this.list;
-         Object var144 = detail.getValue();
-         BdDetailInfoNew it$iv = var491.getMaxAssistantSpeed(var144 instanceof Double ? (Double)var144 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaxAssistantSpeed(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MaximumGearRatio) {
-         BdDetailInfoListNew var492 = this.list;
-         Object var146 = detail.getValue();
-         BdDetailInfoNew it$iv = var492.getMaximumGearRatio(var146 instanceof Double ? (Double)var146 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaximumGearRatio(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemBikeId) {
-         BdDetailInfoListNew var493 = this.list;
-         Object var148 = detail.getValue();
-         BdDetailInfoNew it$iv = var493.getOemBikeId(var148 instanceof String ? (String)var148 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemBikeId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemBikeModelId) {
-         BdDetailInfoListNew var494 = this.list;
-         Object var150 = detail.getValue();
-         BdDetailInfoNew it$iv = var494.getOemBikeModelId(var150 instanceof String ? (String)var150 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemBikeModelId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemBrandName) {
-         BdDetailInfoListNew var495 = this.list;
-         Object var152 = detail.getValue();
-         BdDetailInfoNew it$iv = var495.getOemBrandName(var152 instanceof String ? (String)var152 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemBrandName(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemManufacturingDate) {
-         BdDetailInfoListNew var496 = this.list;
-         Object var154 = detail.getValue();
-         BdDetailInfoNew it$iv = var496.getOemManufacturingDate(var154 instanceof LocalDate ? (LocalDate)var154 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemManufacturingDate(detailValue instanceof LocalDate ? (LocalDate)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemManufacturingLine) {
-         BdDetailInfoListNew var497 = this.list;
-         Object var156 = detail.getValue();
-         BdDetailInfoNew it$iv = var497.getOemManufacturingLine(var156 instanceof String ? (String)var156 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemManufacturingLine(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof OemManufacturingLocation) {
-         BdDetailInfoListNew var498 = this.list;
-         Object var158 = detail.getValue();
-         BdDetailInfoNew it$iv = var498.getOemManufacturingLocation(var158 instanceof String ? (String)var158 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemManufacturingLocation(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof RearWheelCircumferenceOem) {
-         BdDetailInfoListNew var499 = this.list;
-         Object var160 = detail.getValue();
-         BdDetailInfoNew it$iv = var499.getRearWheelCircumferenceOem(var160 instanceof Double ? (Double)var160 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getRearWheelCircumferenceOem(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof RearWheelCircumferenceUser) {
-         BdDetailInfoListNew var500 = this.list;
-         Object var162 = detail.getValue();
-         BdDetailInfoNew it$iv = var500.getRearWheelCircumferenceUser(var162 instanceof Double ? (Double)var162 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getRearWheelCircumferenceUser(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof SystemId) {
-         BdDetailInfoListNew var501 = this.list;
-         Object var164 = detail.getValue();
-         BdDetailInfoNew it$iv = var501.getSystemIdBdu(var164 instanceof UUID ? (UUID)var164 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSystemIdBdu(detailValue instanceof UUID ? (UUID)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof TuningFlag) {
-         BdDetailInfoListNew var502 = this.list;
-         Object var166 = detail.getValue();
-         BdDetailInfoNew it$iv = var502.getSpeedManipulation(var166 instanceof Boolean ? (Boolean)var166 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSpeedManipulation(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof WalkAssistConfigurableIbd) {
-         BdDetailInfoListNew var503 = this.list;
-         Object var168 = detail.getValue();
-         BdDetailInfoNew it$iv = var503.getWalkAssistConfigurableIbd(var168 instanceof Boolean ? (Boolean)var168 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getWalkAssistConfigurableIbd(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof WalkAssistEnabledIbd) {
-         BdDetailInfoListNew var504 = this.list;
-         Object var170 = detail.getValue();
-         BdDetailInfoNew it$iv = var504.getWalkAssistEnabled(var170 instanceof Boolean ? (Boolean)var170 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getWalkAssistEnabled(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationProductId) {
-         BdDetailInfoListNew var505 = this.list;
-         Object var172 = detail.getValue();
-         BdDetailInfoNew it$iv = var505.getApplicationProductCurrentId(var172 instanceof String ? (String)var172 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationProductCurrentId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationProductName) {
-         BdDetailInfoListNew var506 = this.list;
-         Object var174 = detail.getValue();
-         BdDetailInfoNew it$iv = var506.getApplicationProductCurrentName(var174 instanceof String ? (String)var174 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationProductCurrentName(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationRegioSpeedId) {
-         BdDetailInfoListNew var507 = this.list;
-         Object var176 = detail.getValue();
-         BdDetailInfoNew it$iv = var507.getApplicationRegioSpeedCurrentId(var176 instanceof String ? (String)var176 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationRegioSpeedCurrentId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationRegioSpeedName) {
-         BdDetailInfoListNew var508 = this.list;
-         Object var178 = detail.getValue();
-         BdDetailInfoNew it$iv = var508.getApplicationRegioSpeedCurrentName(var178 instanceof String ? (String)var178 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationRegioSpeedCurrentName(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Bes3BikeCategory) {
-         BdDetailInfoListNew var509 = this.list;
-         Object var180 = detail.getValue();
-         BdDetailInfoNew var181 = var509.getBikeCategory(
-            var180 instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeCategory
-               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeCategory)var180
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getBikeCategory(
+            detailValue instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeCategory
+               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeCategory)detailValue
                : null
          );
-         var10000 = var181;
+         resultRaw = infoToCheck;
       } else if (d instanceof BikeLightAvailable) {
-         BdDetailInfoListNew var510 = this.list;
-         Object var182 = detail.getValue();
-         BdDetailInfoNew it$iv = var510.getBikeLightAvailable(var182 instanceof Boolean ? (Boolean)var182 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBikeLightAvailable(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BikeLightConfigurableIbd) {
-         BdDetailInfoListNew var511 = this.list;
-         Object var184 = detail.getValue();
-         BdDetailInfoNew it$iv = var511.getBikeLightConfigurableIbd(var184 instanceof Boolean ? (Boolean)var184 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBikeLightConfigurableIbd(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Bes3BikeLightConfiguration) {
-         BdDetailInfoListNew var512 = this.list;
-         Object var186 = detail.getValue();
-         BdDetailInfoNew it$iv = var512.getBikeLightConfiguration(
-            var186 instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration
-               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration)var186
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBikeLightConfiguration(
+            detailValue instanceof com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration
+               ? (com.bosch.ebike.diagnostic.service.bes3.data.Bes3BikeLightConfiguration)detailValue
                : null
          );
-         var10000 = it$iv;
+         resultRaw = it$iv;
       } else if (d instanceof BikeLightPower) {
-         BdDetailInfoListNew var513 = this.list;
-         Object var188 = detail.getValue();
-         BdDetailInfoNew it$iv = var513.getBikeLightPower(var188 instanceof Double ? (Double)var188 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBikeLightPower(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof HighPowerPortConfigurableByIbd) {
-         BdDetailInfoListNew var514 = this.list;
-         Object var190 = detail.getValue();
-         BdDetailInfoNew var191 = var514.getHighPowerPortConfigurableByIbd(var190 instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)var190 : null);
-         var10000 = var191;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getHighPowerPortConfigurableByIbd(detailValue instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof Language) {
-         BdDetailInfoListNew var515 = this.list;
-         Object var192 = detail.getValue();
-         BdDetailInfoNew it$iv = var515.getLanguage(var192 instanceof String ? (String)var192 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getLanguage(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof LowPowerPortConfigurableByIbd) {
-         BdDetailInfoListNew var516 = this.list;
-         Object var194 = detail.getValue();
-         BdDetailInfoNew var195 = var516.getLowPowerPortConfigurableByIbd(var194 instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)var194 : null);
-         var10000 = var195;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getLowPowerPortConfigurableByIbd(detailValue instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)detailValue : null);
+         resultRaw = infoToCheck;
       } else if (d instanceof MultiPurposePortConfigurableByIbd) {
-         BdDetailInfoListNew var517 = this.list;
-         Object var196 = detail.getValue();
-         BdDetailInfoNew var197 = var517.getMultiPurposePortConfigurableByIbd(
-            var196 instanceof Bes3MultiPurposePortConfiguration ? (Bes3MultiPurposePortConfiguration)var196 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getMultiPurposePortConfigurableByIbd(
+            detailValue instanceof Bes3MultiPurposePortConfiguration ? (Bes3MultiPurposePortConfiguration)detailValue : null
          );
-         var10000 = var197;
+         resultRaw = infoToCheck;
       } else if (d instanceof OemFreeTextField) {
-         BdDetailInfoListNew var518 = this.list;
-         Object var198 = detail.getValue();
-         BdDetailInfoNew it$iv = var518.getOemFreeTextField(var198 instanceof String ? (String)var198 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getOemFreeTextField(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Time) {
-         BdDetailInfoListNew var519 = this.list;
-         Object var200 = detail.getValue();
-         BdDetailInfoNew it$iv = var519.getTimeBrc(var200 instanceof Instant ? (Instant)var200 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTimeBrc(detailValue instanceof Instant ? (Instant)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof TimeFormat) {
-         BdDetailInfoListNew var520 = this.list;
-         Object var202 = detail.getValue();
-         BdDetailInfoNew it$iv = var520.getTimeFormat(var202 instanceof BikeTimeFormat ? (BikeTimeFormat)var202 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTimeFormat(detailValue instanceof BikeTimeFormat ? (BikeTimeFormat)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof TimeZone) {
-         BdDetailInfoListNew var521 = this.list;
-         Object var204 = detail.getValue();
-         BdDetailInfoNew it$iv = var521.getTimeZone(var204 instanceof String ? (String)var204 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTimeZone(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Units) {
-         BdDetailInfoListNew var522 = this.list;
-         Object var206 = detail.getValue();
-         BdDetailInfoNew it$iv = var522.getUnits(var206 instanceof BikeUnits ? (BikeUnits)var206 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getUnits(detailValue instanceof BikeUnits ? (BikeUnits)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ConnectModuleReady) {
-         BdDetailInfoListNew var523 = this.list;
-         Object var208 = detail.getValue();
-         BdDetailInfoNew it$iv = var523.getConnectModuleReady(var208 instanceof Boolean ? (Boolean)var208 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getConnectModuleReady(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof SystemLockFeatureEnabled) {
-         BdDetailInfoListNew var524 = this.list;
-         Object var210 = detail.getValue();
-         BdDetailInfoNew it$iv = var524.getSystemLockFeatureEnabled(var210 instanceof Boolean ? (Boolean)var210 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSystemLockFeatureEnabled(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof SystemLocked) {
-         BdDetailInfoListNew var525 = this.list;
-         Object var212 = detail.getValue();
-         BdDetailInfoNew it$iv = var525.getSystemLocked(var212 instanceof Boolean ? (Boolean)var212 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getSystemLocked(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof RangeExtenderReady) {
-         BdDetailInfoListNew var526 = this.list;
-         Object var214 = detail.getValue();
-         BdDetailInfoNew it$iv = var526.getRangeExtenderReady(var214 instanceof Boolean ? (Boolean)var214 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getRangeExtenderReady(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof PurionBatteryChargeState) {
-         BdDetailInfoListNew var527 = this.list;
-         Object var216 = detail.getValue();
-         BdDetailInfoNew var217 = var527.getPurionBatteryChargeState(
-            var216 instanceof Bes2BuiPurionBatteryChargeState ? (Bes2BuiPurionBatteryChargeState)var216 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getPurionBatteryChargeState(
+            detailValue instanceof Bes2BuiPurionBatteryChargeState ? (Bes2BuiPurionBatteryChargeState)detailValue : null
          );
-         var10000 = var217;
+         resultRaw = infoToCheck;
       } else if (d instanceof AbsVariantChecksum) {
-         BdDetailInfoListNew var528 = this.list;
-         Object var218 = detail.getValue();
-         BdDetailInfoNew it$iv = var528.getAbsVariantChecksum$3swpYEE(var218 instanceof UByte ? (UByte)var218 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsVariantChecksum$3swpYEE(detailValue instanceof UByte ? (UByte)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsVariantId) {
-         BdDetailInfoListNew var529 = this.list;
-         Object var220 = detail.getValue();
-         BdDetailInfoNew it$iv = var529.getAbsVariantId$3swpYEE(var220 instanceof UByte ? (UByte)var220 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsVariantId$3swpYEE(detailValue instanceof UByte ? (UByte)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ApplicationId) {
-         BdDetailInfoListNew var530 = this.list;
-         Object var222 = detail.getValue();
-         BdDetailInfoNew it$iv = var530.getApplicationId(var222 instanceof String ? (String)var222 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getApplicationId(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Bes2BikeCategory) {
-         BdDetailInfoListNew var531 = this.list;
-         Object var224 = detail.getValue();
-         BdDetailInfoNew it$iv = var531.getBes2BikeCategory(
-            var224 instanceof com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeCategory
-               ? (com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeCategory)var224
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBes2BikeCategory(
+            detailValue instanceof com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeCategory
+               ? (com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeCategory)detailValue
                : null
          );
-         var10000 = it$iv;
+         resultRaw = it$iv;
       } else if (d instanceof BikeLightOutput) {
-         BdDetailInfoListNew var532 = this.list;
-         Object var226 = detail.getValue();
-         BdDetailInfoNew it$iv = var532.getBikeLightOutput(var226 instanceof Bes2BduLightOutput ? (Bes2BduLightOutput)var226 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBikeLightOutput(detailValue instanceof Bes2BduLightOutput ? (Bes2BduLightOutput)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Bes2BikeLightConfiguration) {
-         BdDetailInfoListNew var533 = this.list;
-         Object var228 = detail.getValue();
-         BdDetailInfoNew var229 = var533.getBes2BikeLightConfiguration(
-            var228 instanceof com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeLightConfiguration
-               ? (com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeLightConfiguration)var228
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getBes2BikeLightConfiguration(
+            detailValue instanceof com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeLightConfiguration
+               ? (com.bosch.ebike.diagnostic.service.bes2.data.Bes2BikeLightConfiguration)detailValue
                : null
          );
-         var10000 = var229;
+         resultRaw = infoToCheck;
       } else if (d instanceof DriveOffEnabled) {
-         BdDetailInfoListNew var534 = this.list;
-         Object var230 = detail.getValue();
-         BdDetailInfoNew it$iv = var534.getDriveOffEnabled(var230 instanceof Boolean ? (Boolean)var230 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getDriveOffEnabled(detailValue instanceof Boolean ? (Boolean)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MinimumGearRatio) {
-         BdDetailInfoListNew var535 = this.list;
-         Object var232 = detail.getValue();
-         BdDetailInfoNew it$iv = var535.getMinimumGearRatio(var232 instanceof Double ? (Double)var232 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMinimumGearRatio(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof ModelYear) {
-         BdDetailInfoListNew var536 = this.list;
-         Object var234 = detail.getValue();
-         BdDetailInfoNew it$iv = var536.getModelYear(var234 instanceof Bes2ModelYear ? (Bes2ModelYear)var234 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getModelYear(detailValue instanceof Bes2ModelYear ? (Bes2ModelYear)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof RearWheelCircumferenceChecksum) {
-         BdDetailInfoListNew var537 = this.list;
-         Object var236 = detail.getValue();
-         BdDetailInfoNew it$iv = var537.getRearWheelCircumferenceChecksum$ffyZV3s(var236 instanceof UShort ? (UShort)var236 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getRearWheelCircumferenceChecksum$ffyZV3s(detailValue instanceof UShort ? (UShort)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof Bes2Language) {
-         BdDetailInfoListNew var538 = this.list;
-         Object var238 = detail.getValue();
-         BdDetailInfoNew it$iv = var538.getBes2language(var238 instanceof Bes2BuiLanguage ? (Bes2BuiLanguage)var238 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBes2language(detailValue instanceof Bes2BuiLanguage ? (Bes2BuiLanguage)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NyonBatteryChargeValue) {
-         BdDetailInfoListNew var539 = this.list;
-         Object var240 = detail.getValue();
-         BdDetailInfoNew it$iv = var539.getNyonBatteryChargeValue(var240 instanceof Integer ? (Integer)var240 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getNyonBatteryChargeValue(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof BackendSoftwareVersion) {
-         BdDetailInfoListNew var540 = this.list;
-         Object var242 = detail.getValue();
-         BdDetailInfoNew it$iv = var540.getBackendSoftwareVersion(var242 instanceof Semver ? (Semver)var242 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getBackendSoftwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof FrontendSoftwareVersion) {
-         BdDetailInfoListNew var541 = this.list;
-         Object var244 = detail.getValue();
-         BdDetailInfoNew it$iv = var541.getFrontendSoftwareVersion(var244 instanceof Semver ? (Semver)var244 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getFrontendSoftwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MapSoftwareVersion) {
-         BdDetailInfoListNew var542 = this.list;
-         Object var246 = detail.getValue();
-         BdDetailInfoNew it$iv = var542.getMapSoftwareVersion(var246 instanceof Semver ? (Semver)var246 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMapSoftwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof TripTime) {
-         BdDetailInfoListNew var543 = this.list;
-         Object var248 = detail.getValue();
-         BdDetailInfoNew it$iv = var543.getTripTime$BwNAW2A(var248 instanceof Duration ? (Duration)var248 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTripTime$BwNAW2A(detailValue instanceof Duration ? (Duration)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof TripDistance) {
-         BdDetailInfoListNew var544 = this.list;
-         Object var250 = detail.getValue();
-         BdDetailInfoNew it$iv = var544.getTripDistance(var250 instanceof Double ? (Double)var250 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getTripDistance(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof MaxSpeed) {
-         BdDetailInfoListNew var545 = this.list;
-         Object var252 = detail.getValue();
-         BdDetailInfoNew it$iv = var545.getMaxSpeed(var252 instanceof Double ? (Double)var252 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getMaxSpeed(detailValue instanceof Double ? (Double)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsPartNumberKit) {
-         BdDetailInfoListNew var546 = this.list;
-         Object var254 = detail.getValue();
-         BdDetailInfoNew it$iv = var546.getAbsPartNumberKit(var254 instanceof String ? (String)var254 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsPartNumberKit(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsPartNumberHydraulicUnit) {
-         BdDetailInfoListNew var547 = this.list;
-         Object var256 = detail.getValue();
-         BdDetailInfoNew it$iv = var547.getAbsPartNumberHydraulicUnit(var256 instanceof String ? (String)var256 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsPartNumberHydraulicUnit(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsManufactureDate) {
-         BdDetailInfoListNew var548 = this.list;
-         Object var258 = detail.getValue();
-         BdDetailInfoNew it$iv = var548.getAbsManufactureDate(var258 instanceof LocalDate ? (LocalDate)var258 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsManufactureDate(detailValue instanceof LocalDate ? (LocalDate)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsSerialNumber) {
-         BdDetailInfoListNew var549 = this.list;
-         Object var260 = detail.getValue();
-         BdDetailInfoNew it$iv = var549.getAbsSerialNumber(var260 instanceof String ? (String)var260 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsSerialNumber(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsSoftwareVersion) {
-         BdDetailInfoListNew var550 = this.list;
-         Object var262 = detail.getValue();
-         BdDetailInfoNew it$iv = var550.getAbsSoftwareVersion(var262 instanceof Semver ? (Semver)var262 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsSoftwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsHardwareVersion) {
-         BdDetailInfoListNew var551 = this.list;
-         Object var264 = detail.getValue();
-         BdDetailInfoNew it$iv = var551.getAbsHardwareVersion(var264 instanceof Semver ? (Semver)var264 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsHardwareVersion(detailValue instanceof Semver ? (Semver)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NumberOfAbsControls) {
-         BdDetailInfoListNew var552 = this.list;
-         Object var266 = detail.getValue();
-         BdDetailInfoNew it$iv = var552.getAbsNumberOfControls(var266 instanceof Integer ? (Integer)var266 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsNumberOfControls(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NumberOfFrontWheelSlipEvents) {
-         BdDetailInfoListNew var553 = this.list;
-         Object var268 = detail.getValue();
-         BdDetailInfoNew it$iv = var553.getAbsNumberOfFrontWheelSlipEvents(var268 instanceof Integer ? (Integer)var268 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsNumberOfFrontWheelSlipEvents(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof NumberOfRearWheelLiftEvents) {
-         BdDetailInfoListNew var554 = this.list;
-         Object var270 = detail.getValue();
-         BdDetailInfoNew it$iv = var554.getAbsNumberOfRearWheelLiftEvents(var270 instanceof Integer ? (Integer)var270 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsNumberOfRearWheelLiftEvents(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof AbsSynchronizationStatus) {
-         BdDetailInfoListNew var555 = this.list;
-         Object var272 = detail.getValue();
-         BdDetailInfoNew var273 = var555.getBes2AbsSynchronizationStatus(
-            var272 instanceof Bes2AbsSynchronizationStatus ? (Bes2AbsSynchronizationStatus)var272 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew infoToCheck = detailInfoList.getBes2AbsSynchronizationStatus(
+            detailValue instanceof Bes2AbsSynchronizationStatus ? (Bes2AbsSynchronizationStatus)detailValue : null
          );
-         var10000 = var273;
+         resultRaw = infoToCheck;
       } else if (d instanceof AbsNumberOfSoftwareUpdates) {
-         BdDetailInfoListNew var556 = this.list;
-         Object var274 = detail.getValue();
-         BdDetailInfoNew it$iv = var556.getAbsNumberOfSoftwareUpdates(var274 instanceof Integer ? (Integer)var274 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsNumberOfSoftwareUpdates(detailValue instanceof Integer ? (Integer)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof WssTestStatusFront) {
-         BdDetailInfoListNew var557 = this.list;
-         Object var276 = detail.getValue();
-         BdDetailInfoNew it$iv = var557.getAbsWssTestStatusFront(var276 instanceof AbsWssTestStatus ? (AbsWssTestStatus)var276 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsWssTestStatusFront(detailValue instanceof AbsWssTestStatus ? (AbsWssTestStatus)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof WssTestStatusBack) {
-         BdDetailInfoListNew var558 = this.list;
-         Object var278 = detail.getValue();
-         BdDetailInfoNew it$iv = var558.getAbsWssTestStatusBack(var278 instanceof AbsWssTestStatus ? (AbsWssTestStatus)var278 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getAbsWssTestStatusBack(detailValue instanceof AbsWssTestStatus ? (AbsWssTestStatus)detailValue : null);
+         resultRaw = it$iv;
       } else if (d instanceof StartupAssistModeConfiguration) {
-         BdDetailInfoListNew var559 = this.list;
-         Object var280 = detail.getValue();
-         BdDetailInfoNew it$iv = var559.getStartAssistModeConfiguration(
-            var280 instanceof StartAssistModePositionEnum ? (StartAssistModePositionEnum)var280 : null
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getStartAssistModeConfiguration(
+            detailValue instanceof StartAssistModePositionEnum ? (StartAssistModePositionEnum)detailValue : null
          );
-         var10000 = it$iv;
+         resultRaw = it$iv;
       } else if (d instanceof ManufacturerName) {
-         BdDetailInfoListNew var560 = this.list;
-         Object var282 = detail.getValue();
-         BdDetailInfoNew it$iv = var560.getManufacturerName(var282 instanceof String ? (String)var282 : null);
-         var10000 = it$iv;
+         BdDetailInfoListNew detailInfoList = this.list;
+         Object detailValue = detail.getValue();
+         BdDetailInfoNew it$iv = detailInfoList.getManufacturerName(detailValue instanceof String ? (String)detailValue : null);
+         resultRaw = it$iv;
       } else {
-         BdDetailInfoBuilderNew.Companion var561 = BdDetailInfoBuilderNew.Companion;
+         BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
          StringBinding this_$iv = Bindings.createStringBinding(DiagnosticDetailFormatterListNew::getDetailInfo$lambda$0);
          Intrinsics.checkNotNullExpressionValue(this_$iv, "createStringBinding({ \"\" })");
-         var10000 = var561.create(d, this_$iv, null).build();
+         resultRaw = builderCompanion.create(d, this_$iv, null).build();
       }
 
-      BdDetailInfoNew result = var10000;
+      BdDetailInfoNew result = resultRaw;
       Intrinsics.checkNotNull(
          result,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.ui.data.details.provider.BdDetailInfoNew<T of com.bosch.ebike.diagnostic.bdp.ui.view.diagnosticoverview.details.formatter.DiagnosticDetailFormatterListNew.getDetailInfo, *>"

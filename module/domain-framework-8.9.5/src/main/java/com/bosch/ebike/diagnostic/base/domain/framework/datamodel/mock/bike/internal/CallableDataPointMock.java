@@ -151,16 +151,16 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
    public CompletableFuture<R> callFuture(A value) {
       if (this.futureCallback != null) {
          Function1 it = this.futureCallback;
-         CompletableFuture var10000 = (CompletableFuture)it.invoke(value);
-         if (var10000 != null) {
-            return var10000;
+         CompletableFuture callbackFuture = (CompletableFuture)it.invoke(value);
+         if (callbackFuture != null) {
+            return callbackFuture;
          }
       }
 
-      CompletableFuture var2 = new CompletableFuture();
-      CompletableFuture f = var2;
+      CompletableFuture pendingFuture = new CompletableFuture();
+      CompletableFuture f = pendingFuture;
       this.pendingFutures.add(new CallableDataPointMock.callFuture$2$1<>(value, f));
-      return var2;
+      return pendingFuture;
    }
 
    @Nullable
@@ -171,23 +171,23 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   static Object invoke$WPwdCS8$suspendImpl(CallableDataPointMock $this, Object argument, long timeout, int var4, boolean var5, Continuation var6) {
+   static Object invoke$WPwdCS8$suspendImpl(CallableDataPointMock $this, Object argument, long timeout, int maxAttempts, boolean retryOnTimeout, Continuation $completion) {
       CallableDataPointMock.invoke$1 $continuation;
       label33: {
-         if (var6 instanceof CallableDataPointMock.invoke$1) {
-            $continuation = (CallableDataPointMock.invoke$1)var6;
+         if ($completion instanceof CallableDataPointMock.invoke$1) {
+            $continuation = (CallableDataPointMock.invoke$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new CallableDataPointMock.invoke$1($this, var6);
+         $continuation = new CallableDataPointMock.invoke$1($this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object value;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -195,30 +195,30 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
             try {
                // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
                try {
-                  var10000 = FieldUtils.readField($this.getAppGateway(), "scope", true);
+                  value = FieldUtils.readField($this.getAppGateway(), "scope", true);
                } catch (IllegalAccessException e) {
                   throw sneakyThrow(e);
                }
-               Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-               CoroutineScope scope = (CoroutineScope)var10000;
-               var10000 = scope.getCoroutineContext();
-               Function2 var10001 = new CallableDataPointMock.invoke$result$1(timeout, $this, argument, null);
+               Intrinsics.checkNotNull(value, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+               CoroutineScope scope = (CoroutineScope)value;
+               value = scope.getCoroutineContext();
+               Function2 block = new CallableDataPointMock.invoke$result$1(timeout, $this, argument, null);
                $continuation.label = 1;
-               var10000 = BuildersKt.withContext((CoroutineContext)var10000, var10001, $continuation);
-            } catch (TimeoutCancellationException var14) {
+               value = BuildersKt.withContext((CoroutineContext)value, block, $continuation);
+            } catch (TimeoutCancellationException timeoutException) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
 
-            if (var10000 == var11) {
-               return var11;
+            if (value == suspendedResult) {
+               return suspendedResult;
             }
             break;
          case 1:
             try {
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               value = $result;
                break;
-            } catch (TimeoutCancellationException var13) {
+            } catch (TimeoutCancellationException timeoutException) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
          default:
@@ -226,9 +226,9 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       }
 
       try {
-         Object result = var10000;
+         Object result = value;
          return new Success<>(result);
-      } catch (TimeoutCancellationException var12) {
+      } catch (TimeoutCancellationException timeoutException) {
          return new Failure(ResponseMessageStatusCode.TIMEOUT);
       }
    }
@@ -335,33 +335,33 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object value;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               long var2 = this.$timeout;
-               int var4 = KotlinBruecke.Duration_getNanosecondsComponent$impl(var2);
-               long var5 = KotlinBruecke.Duration_getInWholeSeconds$impl(var2);
-               var10000 = Duration.ofSeconds(var5, var4);
-               Intrinsics.checkNotNullExpressionValue(var10000, "toJavaDuration-LRDsOJo");
-               Function2 var10001 = new CallableDataPointMock.invoke$result$1.$1(this.this$0, this.$argument, null);
-               Continuation var10002 = this;
+               long timeoutMillis = this.$timeout;
+               int nanoseconds = KotlinBruecke.Duration_getNanosecondsComponent$impl(timeoutMillis);
+               long wholeSeconds = KotlinBruecke.Duration_getInWholeSeconds$impl(timeoutMillis);
+               value = Duration.ofSeconds(wholeSeconds, nanoseconds);
+               Intrinsics.checkNotNullExpressionValue(value, "toJavaDuration-LRDsOJo");
+               Function2 block = new CallableDataPointMock.invoke$result$1.$1(this.this$0, this.$argument, null);
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = TimeKt.withTimeout((Duration)var10000, var10001, var10002);
-               if (var10000 == var7) {
-                  return var7;
+               value = TimeKt.withTimeout((Duration)value, block, continuation);
+               if (value == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               value = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return value;
       }
 
       @NotNull
@@ -405,29 +405,29 @@ public class CallableDataPointMock<A, R> implements CallableDataPoint<A, R> {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Object var10000;
+            Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object value;
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   CompletableFuture future = this.this$0.callFuture(this.$argument);
-                  var10000 = future;
-                  Continuation var10001 = this;
+                  value = future;
+                  Continuation continuation = this;
                   this.label = 1;
-                  var10000 = FutureKt.await((CompletionStage)var10000, var10001);
-                  if (var10000 == var3) {
-                     return var3;
+                  value = FutureKt.await((CompletionStage)value, continuation);
+                  if (value == suspendedResult) {
+                     return suspendedResult;
                   }
                   break;
                case 1:
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  value = $result;
                   break;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            return var10000;
+            return value;
          }
 
          @NotNull

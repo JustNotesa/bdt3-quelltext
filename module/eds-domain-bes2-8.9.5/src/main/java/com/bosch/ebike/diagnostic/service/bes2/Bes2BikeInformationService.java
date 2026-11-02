@@ -149,17 +149,17 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
    private final List<Bes2Component> getConfiguredComponentsNow() {
       Iterable $this$map$iv = this.bike.getConnectedCanComponents().getValue();
-      Bes2BikeInformationService var10 = this;
+      Bes2BikeInformationService service = this;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2UdsComponent p0 = (Bes2UdsComponent)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(this.toBes2Component(p0));
+         Collection destination = destination$iv$iv;
+         destination.add(this.toBes2Component(p0));
       }
 
-      return var10.atLeastCoreComponents((List<? extends Bes2Component>)destination$iv$iv);
+      return service.atLeastCoreComponents((List<? extends Bes2Component>)destination$iv$iv);
    }
 
    @NotNull
@@ -177,8 +177,8 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes2UdsComponent it = (Bes2UdsComponent)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(this.toBes2Component(it));
+         Collection destination = destination$iv$iv;
+         destination.add(this.toBes2Component(it));
       }
 
       return (List<Bes2Component>)destination$iv$iv;
@@ -202,20 +202,20 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
    @NotNull
    public final List<Bes2Component> getCoreComponentsNow() {
-      List var10000;
+      List coreComponents;
       if (this.isAbsConfigured()) {
-         Bes2Component[] var1 = new Bes2Component[]{Bes2Component.Motor.INSTANCE, Bes2Component.ABS.INSTANCE};
-         var10000 = CollectionsKt.listOf(var1);
+         Bes2Component[] coreComponentsArray = new Bes2Component[]{Bes2Component.Motor.INSTANCE, Bes2Component.ABS.INSTANCE};
+         coreComponents = CollectionsKt.listOf(coreComponentsArray);
       } else {
-         var10000 = CollectionsKt.listOf(Bes2Component.Motor.INSTANCE);
+         coreComponents = CollectionsKt.listOf(Bes2Component.Motor.INSTANCE);
       }
 
-      return var10000;
+      return coreComponents;
    }
 
    private final List<Bes2Component> atLeastCoreComponents(List<? extends Bes2Component> connectedComponents) {
-      Bes2Component[] var3 = new Bes2Component[]{Bes2Component.Display.INSTANCE, Bes2Component.Motor.INSTANCE, Bes2Component.BatteryOne.INSTANCE};
-      List result = CollectionsKt.mutableListOf(var3);
+      Bes2Component[] coreComponentsArray = new Bes2Component[]{Bes2Component.Display.INSTANCE, Bes2Component.Motor.INSTANCE, Bes2Component.BatteryOne.INSTANCE};
+      List result = CollectionsKt.mutableListOf(coreComponentsArray);
       if (connectedComponents.contains(Bes2Component.BatteryTwo.INSTANCE)) {
          result.add(Bes2Component.BatteryTwo.INSTANCE);
       }
@@ -230,8 +230,8 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
    private final boolean isAbsConfigured() {
       UByte absVariantId = this.getMotor().getAbsVariantId().getValue();
       if (absVariantId != null) {
-         byte var2 = KotlinBruecke.UByte_constructor$impl((byte)0);
-         if (KotlinBruecke.UByte_unbox$impl(absVariantId) != var2) {
+         byte zeroUByte = KotlinBruecke.UByte_constructor$impl((byte)0);
+         if (KotlinBruecke.UByte_unbox$impl(absVariantId) != zeroUByte) {
             return true;
          }
       }
@@ -347,10 +347,10 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(boolean p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
-         Bes2BikeInformationService.combineConnectedAndReadOut$1 var4 = new Bes2BikeInformationService.combineConnectedAndReadOut$1(p3);
-         var4.Z$0 = p1;
-         var4.Z$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2BikeInformationService.combineConnectedAndReadOut$1 continuation = new Bes2BikeInformationService.combineConnectedAndReadOut$1(p3);
+         continuation.Z$0 = p1;
+         continuation.Z$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -404,12 +404,12 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, boolean p2, @Nullable Continuation<? super Boolean> p3) {
-         Bes2BikeInformationService.combineConnectedAndReadOut$componentConnectedImpliesReadOut$1 var4 = new Bes2BikeInformationService.combineConnectedAndReadOut$componentConnectedImpliesReadOut$1(
+         Bes2BikeInformationService.combineConnectedAndReadOut$componentConnectedImpliesReadOut$1 continuation = new Bes2BikeInformationService.combineConnectedAndReadOut$componentConnectedImpliesReadOut$1(
             p3
          );
-         var4.L$0 = p1;
-         var4.Z$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         continuation.L$0 = p1;
+         continuation.Z$0 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -461,10 +461,10 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(int p1, int p2, @Nullable Continuation<? super Integer> p3) {
-         Bes2BikeInformationService.openRequestCount$1 var4 = new Bes2BikeInformationService.openRequestCount$1(p3);
-         var4.I$0 = p1;
-         var4.I$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2BikeInformationService.openRequestCount$1 continuation = new Bes2BikeInformationService.openRequestCount$1(p3);
+         continuation.I$0 = p1;
+         continuation.I$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -516,10 +516,10 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(int p1, int p2, @Nullable Continuation<? super Integer> p3) {
-         Bes2BikeInformationService.openRequestCount$2 var4 = new Bes2BikeInformationService.openRequestCount$2(p3);
-         var4.I$0 = p1;
-         var4.I$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2BikeInformationService.openRequestCount$2 continuation = new Bes2BikeInformationService.openRequestCount$2(p3);
+         continuation.I$0 = p1;
+         continuation.I$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -571,10 +571,10 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(int p1, int p2, @Nullable Continuation<? super Integer> p3) {
-         Bes2BikeInformationService.openRequestCount$3 var4 = new Bes2BikeInformationService.openRequestCount$3(p3);
-         var4.I$0 = p1;
-         var4.I$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2BikeInformationService.openRequestCount$3 continuation = new Bes2BikeInformationService.openRequestCount$3(p3);
+         continuation.I$0 = p1;
+         continuation.I$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -626,10 +626,10 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
 
       @Nullable
       public final Object invoke(int p1, int p2, @Nullable Continuation<? super Integer> p3) {
-         Bes2BikeInformationService.openRequestCount$4 var4 = new Bes2BikeInformationService.openRequestCount$4(p3);
-         var4.I$0 = p1;
-         var4.I$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2BikeInformationService.openRequestCount$4 continuation = new Bes2BikeInformationService.openRequestCount$4(p3);
+         continuation.I$0 = p1;
+         continuation.I$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -639,13 +639,13 @@ public final class Bes2BikeInformationService extends Bes2CombiningBikeService i
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BUI.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP1.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP2.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BDU.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BAS.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BUI.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP1.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BBP2.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BDU.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.Bes2UdsComponent.BAS.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

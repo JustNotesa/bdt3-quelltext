@@ -38,20 +38,20 @@ public final class DiagnosticOverviewSourceBes2$createComponent$$inlined$combine
    final Bes2BasicComponentInformationService $service$inlined;
 
    public DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1(
-      Flow[] var1, DiagnosticOverviewSourceBes2 var2, Bes2Component var3, TYPE_VARIANT var4, Bes2BasicComponentInformationService var5
+      Flow[] flows, DiagnosticOverviewSourceBes2 source, Bes2Component base, TYPE_VARIANT type, Bes2BasicComponentInformationService service
    ) {
-      this.$flowArray$inlined = var1;
-      this.this$0 = var2;
-      this.$base$inlined = var3;
-      this.$type$inlined = var4;
-      this.$service$inlined = var5;
+      this.$flowArray$inlined = flows;
+      this.this$0 = source;
+      this.$base$inlined = base;
+      this.$type$inlined = type;
+      this.$service$inlined = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1$$2(this.$flowArray$inlined),
@@ -60,6 +60,6 @@ public final class DiagnosticOverviewSourceBes2$createComponent$$inlined$combine
          ),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

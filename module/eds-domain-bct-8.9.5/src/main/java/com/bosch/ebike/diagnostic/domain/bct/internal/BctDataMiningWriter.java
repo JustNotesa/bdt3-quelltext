@@ -85,14 +85,14 @@ public final class BctDataMiningWriter {
          int $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1;
          try {
             $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1 = 0;
-            String var10000 = jacksonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(MapsKt.mapOf(TuplesKt.to("BikeId", bikeId)));
-            Intrinsics.checkNotNullExpressionValue(var10000, "jacksonObjectMapper.writ\u2026f(KEY_BIKE_ID to bikeId))");
-            jsonData = var10000;
+            String jsonDataRaw = jacksonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(MapsKt.mapOf(TuplesKt.to("BikeId", bikeId)));
+            Intrinsics.checkNotNullExpressionValue(jsonDataRaw, "jacksonObjectMapper.writ\u2026f(KEY_BIKE_ID to bikeId))");
+            jsonData = jsonDataRaw;
             $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(
                Files.writeString(Paths.get(jsonFilePathBctBikeId), (CharSequence)jsonData)
             );
-         } catch (Throwable var8) {
-            $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(ResultKt.createFailure(var8));
+         } catch (Throwable caughtThrowable) {
+            $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(ResultKt.createFailure(caughtThrowable));
          }
 
          Object resultWriting = $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1;
@@ -100,10 +100,10 @@ public final class BctDataMiningWriter {
             LOGGER.debug("BikeId {} was written to JSON file {} successfully.", jsonData, jsonFilePathBctBikeId);
          } else {
             $i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1 = (int)resultWriting;
-            Throwable var12 = KotlinBruecke.Result_exceptionOrNull$impl($i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1);
-            if (var12 != null) {
-               Throwable var5 = var12;
-               Throwable exception = var5;
+            Throwable exceptionOrNull = KotlinBruecke.Result_exceptionOrNull$impl($i$a$$runCatching$BctDataMiningWriter$writeBikeId$resultWriting$1);
+            if (exceptionOrNull != null) {
+               Throwable nonNullException = exceptionOrNull;
+               Throwable exception = nonNullException;
                LOGGER.error(exception.toString());
             }
 
@@ -123,21 +123,21 @@ public final class BctDataMiningWriter {
          int $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1;
          try {
             $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = 0;
-            ObjectNode var7 = jacksonObjectMapper.createObjectNode();
-            ObjectNode $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2 = var7;
+            ObjectNode jsonObjectRaw = jacksonObjectMapper.createObjectNode();
+            ObjectNode $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2 = jsonObjectRaw;
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BCT_SERIAL_NUMBER", jacksonObjectMapper.valueToTree(bctSerialNumber));
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BCT_DATA_MINING", jacksonObjectMapper.valueToTree(dataMiningMap));
             $this$writeDataMining_u24lambda_u2d3_u24lambda_u2d2.set("BBP_DATA", jacksonObjectMapper.valueToTree(batteryMap));
-            Intrinsics.checkNotNullExpressionValue(var7, "jacksonObjectMapper.crea\u2026 // @formatter:on\n      }");
-            ObjectNode jsonObject = var7;
-            String var10000 = jacksonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObject);
-            Intrinsics.checkNotNullExpressionValue(var10000, "jacksonObjectMapper.writ\u2026ValueAsString(jsonObject)");
-            jsonData = var10000;
+            Intrinsics.checkNotNullExpressionValue(jsonObjectRaw, "jacksonObjectMapper.crea\u2026 // @formatter:on\n      }");
+            ObjectNode jsonObject = jsonObjectRaw;
+            String jsonDataRaw = jacksonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObject);
+            Intrinsics.checkNotNullExpressionValue(jsonDataRaw, "jacksonObjectMapper.writ\u2026ValueAsString(jsonObject)");
+            jsonData = jsonDataRaw;
             $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(
                Files.writeString(Paths.get(jsonFilePathBctDataMining), (CharSequence)jsonData)
             );
-         } catch (Throwable var11) {
-            $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(ResultKt.createFailure(var11));
+         } catch (Throwable caughtThrowable) {
+            $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = (int)KotlinBruecke.Result_constructor$impl(ResultKt.createFailure(caughtThrowable));
          }
 
          Object resultWriting = $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1;
@@ -145,10 +145,10 @@ public final class BctDataMiningWriter {
             LOGGER.debug("DataMining data {} was written to JSON file {} successfully.", jsonData, jsonFilePathBctDataMining);
          } else {
             $i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1 = (int)resultWriting;
-            Throwable var18 = KotlinBruecke.Result_exceptionOrNull$impl($i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1);
-            if (var18 != null) {
-               Throwable var15 = var18;
-               Throwable exception = var15;
+            Throwable exceptionOrNull = KotlinBruecke.Result_exceptionOrNull$impl($i$a$$runCatching$BctDataMiningWriter$writeDataMining$resultWriting$1);
+            if (exceptionOrNull != null) {
+               Throwable nonNullException = exceptionOrNull;
+               Throwable exception = nonNullException;
                LOGGER.error(exception.toString());
             }
 
@@ -172,15 +172,15 @@ public final class BctDataMiningWriter {
    }
 
    static {
-      String var10000 = System.getenv("ProgramData");
-      String[] var0 = new String[]{"BoschDiagnosticTool3", "data"};
-      programData = Path.of(var10000, var0).toString();
-      var10000 = programData;
-      var0 = new String[]{"bctBikeId.json"};
-      jsonFilePathBctBikeId = Path.of(var10000, var0).toString();
-      var10000 = programData;
-      var0 = new String[]{"bctDataMining.json"};
-      jsonFilePathBctDataMining = Path.of(var10000, var0).toString();
+      String basePath = System.getenv("ProgramData");
+      String[] pathSegments = new String[]{"BoschDiagnosticTool3", "data"};
+      programData = Path.of(basePath, pathSegments).toString();
+      basePath = programData;
+      pathSegments = new String[]{"bctBikeId.json"};
+      jsonFilePathBctBikeId = Path.of(basePath, pathSegments).toString();
+      basePath = programData;
+      pathSegments = new String[]{"bctDataMining.json"};
+      jsonFilePathBctDataMining = Path.of(basePath, pathSegments).toString();
    }
 
    @Metadata(

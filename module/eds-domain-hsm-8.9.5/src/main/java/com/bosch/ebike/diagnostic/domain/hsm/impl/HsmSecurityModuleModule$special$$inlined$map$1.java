@@ -32,17 +32,17 @@ public final class HsmSecurityModuleModule$special$$inlined$map$1 implements Flo
    final Flow $this_unsafeTransform$inlined;
    final HsmSecurityModuleModule this$0;
 
-   public HsmSecurityModuleModule$special$$inlined$map$1(Flow var1, HsmSecurityModuleModule var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public HsmSecurityModuleModule$special$$inlined$map$1(Flow flow, HsmSecurityModuleModule service) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new HsmSecurityModuleModule$special$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

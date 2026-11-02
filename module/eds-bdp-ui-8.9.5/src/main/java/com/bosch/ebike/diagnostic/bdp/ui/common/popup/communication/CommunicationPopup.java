@@ -45,6 +45,6 @@ public class CommunicationPopup extends BdViewPopup<CommunicationView, Communica
    }
 
    public interface Provider {
-      CommunicationPopup get(@Nullable ReadOnlyIntegerProperty var1, StringBinding var2);
+      CommunicationPopup get(@Nullable ReadOnlyIntegerProperty remainingRequestsProperty, StringBinding headerText);
    }
 }

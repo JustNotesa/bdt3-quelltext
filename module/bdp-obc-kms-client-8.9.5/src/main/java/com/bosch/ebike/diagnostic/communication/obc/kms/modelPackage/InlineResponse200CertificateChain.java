@@ -45,8 +45,8 @@ public final class InlineResponse200CertificateChain {
       this.certificate = certificate;
    }
 
-   public InlineResponse200CertificateChain(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public InlineResponse200CertificateChain(String ownerId, String certificate, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : ownerId), ((mask & 2) != 0 ? null : certificate));
    }
 
    @Nullable
@@ -76,16 +76,16 @@ public final class InlineResponse200CertificateChain {
       return new InlineResponse200CertificateChain(ownerId, certificate);
    }
 
-   public static InlineResponse200CertificateChain copy$default(InlineResponse200CertificateChain var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.ownerId;
+   public static InlineResponse200CertificateChain copy$default(InlineResponse200CertificateChain self, String ownerId, String certificate, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificate;
+      if ((mask & 2) != 0) {
+         certificate = self.certificate;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(ownerId, certificate);
    }
 
    @NotNull
@@ -104,10 +104,10 @@ public final class InlineResponse200CertificateChain {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InlineResponse200CertificateChain var2)) {
+      } else if (!(other instanceof InlineResponse200CertificateChain otherInlineResponse200CertificateChain)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.ownerId, var2.ownerId) ? false : Intrinsics.areEqual(this.certificate, var2.certificate);
+         return !Intrinsics.areEqual(this.ownerId, otherInlineResponse200CertificateChain.ownerId) ? false : Intrinsics.areEqual(this.certificate, otherInlineResponse200CertificateChain.certificate);
       }
    }
 

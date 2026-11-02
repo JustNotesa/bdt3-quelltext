@@ -53,6 +53,6 @@ public class DeleteIssuesOnBikePopup extends BdJavaViewPopup<BdSimplePopupView, 
    }
 
    public interface Provider {
-      DeleteIssuesOnBikePopup get(Consumer<Boolean> var1);
+      DeleteIssuesOnBikePopup get(Consumer<Boolean> consumer);
    }
 }

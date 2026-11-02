@@ -85,20 +85,20 @@ public final class UdsRequest {
       return new UdsRequest(receiver, sender, data);
    }
 
-   public static UdsRequest copy$default(UdsRequest var0, short var1, short var2, byte[] var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.receiver;
+   public static UdsRequest copy$default(UdsRequest original, short receiver, short sender, byte[] data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         receiver = original.receiver;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.sender;
+      if ((mask & 2) != 0) {
+         sender = original.sender;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.data;
+      if ((mask & 4) != 0) {
+         data = original.data;
       }
 
-      return var0.copy(var1, var2, var3);
+      return original.copy(receiver, sender, data);
    }
 
    @NotNull
@@ -118,12 +118,12 @@ public final class UdsRequest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UdsRequest var2)) {
+      } else if (!(other instanceof UdsRequest udsRequest)) {
          return false;
-      } else if (this.receiver != var2.receiver) {
+      } else if (this.receiver != udsRequest.receiver) {
          return false;
       } else {
-         return this.sender != var2.sender ? false : Intrinsics.areEqual(this.data, var2.data);
+         return this.sender != udsRequest.sender ? false : Intrinsics.areEqual(this.data, udsRequest.data);
       }
    }
 }

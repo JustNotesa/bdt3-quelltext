@@ -123,12 +123,12 @@ public final class BctDataMiningService extends AbstractService {
 
    private final void prepareDataAndWrite(BctStatusInfo status, EnumMap<BctDatamining, Integer> bctDatamining) {
       String bctSerialNumber = this.bctService.getBctDetails().getSerialNumber();
-      BbpDetails var10000 = this.bus.read(BctAddress.DataPoints.BbpDetails.INSTANCE);
-      if (var10000 == null) {
-         var10000 = new BbpDetails(null, null, null, null, null, null, null, null, null, null, null, 2047, null);
+      BbpDetails bbpDetailsValue = this.bus.read(BctAddress.DataPoints.BbpDetails.INSTANCE);
+      if (bbpDetailsValue == null) {
+         bbpDetailsValue = new BbpDetails(null, null, null, null, null, null, null, null, null, null, null, 2047, null);
       }
 
-      BbpDetails bbpDetails = var10000;
+      BbpDetails bbpDetails = bbpDetailsValue;
       KProperty1[] $this$associateBy$iv = new KProperty1[]{
          BctDataMiningService.prepareDataAndWrite$bbpDetailsDataMiningMap$1.INSTANCE,
          BctDataMiningService.prepareDataAndWrite$bbpDetailsDataMiningMap$2.INSTANCE,
@@ -138,20 +138,20 @@ public final class BctDataMiningService extends AbstractService {
          BctDataMiningService.prepareDataAndWrite$bbpDetailsDataMiningMap$6.INSTANCE,
          BctDataMiningService.prepareDataAndWrite$bbpDetailsDataMiningMap$7.INSTANCE
       };
-      Iterable var19 = CollectionsKt.listOf($this$associateBy$iv);
-      int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(var19, 10)), 16);
-      Iterable $this$associateByTo$iv$iv = var19;
+      Iterable properties = CollectionsKt.listOf($this$associateBy$iv);
+      int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(properties, 10)), 16);
+      Iterable $this$associateByTo$iv$iv = properties;
       Map destination$iv$iv = new LinkedHashMap(capacity$iv);
 
       for (Object element$iv$iv : $this$associateByTo$iv$iv) {
          KProperty1 it = (KProperty1)element$iv$iv;
-         Map var16 = destination$iv$iv;
-         String var10001 = this.propertyToName(it);
+         Map destination = destination$iv$iv;
+         String propertyNameRaw = this.propertyToName(it);
          it = (KProperty1)element$iv$iv;
-         String var17 = var10001;
-         var16 = var16;
-         Object var18 = it.get(bbpDetails);
-         var16.put(var17, var18);
+         String propertyName = propertyNameRaw;
+         destination = destination;
+         Object propertyValue = it.get(bbpDetails);
+         destination.put(propertyName, propertyValue);
       }
 
       Map bbpDetailsDataMiningMap = MapsKt.toMutableMap(destination$iv$iv);
@@ -170,9 +170,9 @@ public final class BctDataMiningService extends AbstractService {
    }
 
    private final String propertyToName(KProperty<?> prop) {
-      String var10000 = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE, prop.getName());
-      Intrinsics.checkNotNullExpressionValue(var10000, "LOWER_CAMEL.to(CaseForma\u2026ER_UNDERSCORE, prop.name)");
-      return var10000;
+      String upperUnderscoreName = CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE, prop.getName());
+      Intrinsics.checkNotNullExpressionValue(upperUnderscoreName, "LOWER_CAMEL.to(CaseForma\u2026ER_UNDERSCORE, prop.name)");
+      return upperUnderscoreName;
    }
 
    private static final void lastBikeIdDataMining$lambda$2(BctError it) {
@@ -206,9 +206,9 @@ public final class BctDataMiningService extends AbstractService {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(BctDataMiningService.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctDataMiningService::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(BctDataMiningService.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctDataMiningService::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -311,11 +311,11 @@ public final class BctDataMiningService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull BctStatusInfo p1, boolean p2, @NotNull Context p3, @Nullable Continuation<? super Unit> p4) {
-         BctDataMiningService.doInit$1 var5 = new BctDataMiningService.doInit$1(this.this$0, p4);
-         var5.L$0 = p1;
-         var5.Z$0 = p2;
-         var5.L$1 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         BctDataMiningService.doInit$1 continuation = new BctDataMiningService.doInit$1(this.this$0, p4);
+         continuation.L$0 = p1;
+         continuation.Z$0 = p2;
+         continuation.L$1 = p3;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       private static final void invokeSuspend$lambda$0(BctDataMiningService this$0, BctStatusInfo $status, EnumMap it) {

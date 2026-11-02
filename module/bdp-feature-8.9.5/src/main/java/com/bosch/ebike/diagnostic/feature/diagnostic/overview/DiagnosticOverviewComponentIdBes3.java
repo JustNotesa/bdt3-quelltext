@@ -58,12 +58,12 @@ public final class DiagnosticOverviewComponentIdBes3 implements DiagnosticOvervi
       return new DiagnosticOverviewComponentIdBes3(base);
    }
 
-   public static DiagnosticOverviewComponentIdBes3 copy$default(DiagnosticOverviewComponentIdBes3 var0, Diagnosable var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.base;
+   public static DiagnosticOverviewComponentIdBes3 copy$default(DiagnosticOverviewComponentIdBes3 instance, Diagnosable baseComponent, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         baseComponent = instance.base;
       }
 
-      return var0.copy(var1);
+      return instance.copy(baseComponent);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class DiagnosticOverviewComponentIdBes3 implements DiagnosticOvervi
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof DiagnosticOverviewComponentIdBes3 var2) ? false : Intrinsics.areEqual(this.base, var2.base);
+         return !(other instanceof DiagnosticOverviewComponentIdBes3 that) ? false : Intrinsics.areEqual(this.base, that.base);
       }
    }
 }

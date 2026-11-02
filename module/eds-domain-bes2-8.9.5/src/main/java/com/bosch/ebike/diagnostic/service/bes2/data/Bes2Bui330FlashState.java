@@ -75,20 +75,20 @@ public final class Bes2Bui330FlashState {
       return new Bes2Bui330FlashState(running, progress, errorCode);
    }
 
-   public static Bes2Bui330FlashState copy$default(Bes2Bui330FlashState var0, boolean var1, int var2, int var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.running;
+   public static Bes2Bui330FlashState copy$default(Bes2Bui330FlashState this$0, boolean running, int progress, int errorCode, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         running = this$0.running;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.progress;
+      if ((mask & 2) != 0) {
+         progress = this$0.progress;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.errorCode;
+      if ((mask & 4) != 0) {
+         errorCode = this$0.errorCode;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(running, progress, errorCode);
    }
 
    @NotNull
@@ -99,12 +99,12 @@ public final class Bes2Bui330FlashState {
 
    @Override
    public int hashCode() {
-      byte var10000 = (byte)(this.running ? 1 : 0);
+      byte booleanFlag = (byte)(this.running ? 1 : 0);
       if (this.running) {
-         var10000 = 1;
+         booleanFlag = 1;
       }
 
-      int result = var10000;
+      int result = booleanFlag;
       result = result * 31 + Integer.hashCode(this.progress);
       return result * 31 + Integer.hashCode(this.errorCode);
    }
@@ -113,12 +113,12 @@ public final class Bes2Bui330FlashState {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2Bui330FlashState var2)) {
+      } else if (!(other instanceof Bes2Bui330FlashState otherBes2Bui330FlashState)) {
          return false;
-      } else if (this.running != var2.running) {
+      } else if (this.running != otherBes2Bui330FlashState.running) {
          return false;
       } else {
-         return this.progress != var2.progress ? false : this.errorCode == var2.errorCode;
+         return this.progress != otherBes2Bui330FlashState.progress ? false : this.errorCode == otherBes2Bui330FlashState.errorCode;
       }
    }
 }

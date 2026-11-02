@@ -82,41 +82,41 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
 
    @Nullable
    @Override
-   public Object writeApplicationId(@NotNull String id, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2) {
+   public Object writeApplicationId(@NotNull String id, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BduFlashAdapter.writeApplicationId$1 $continuation;
       label37: {
-         if (var2 instanceof Bes2BduFlashAdapter.writeApplicationId$1) {
-            $continuation = (Bes2BduFlashAdapter.writeApplicationId$1)var2;
+         if ($completion instanceof Bes2BduFlashAdapter.writeApplicationId$1) {
+            $continuation = (Bes2BduFlashAdapter.writeApplicationId$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new Bes2BduFlashAdapter.writeApplicationId$1(this, var2);
+         $continuation = new Bes2BduFlashAdapter.writeApplicationId$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var11;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object securityAccessResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            AccessLevel var10001 = AccessLevel.LEVEL1;
-            Bes2Device var10002 = Bes2Device.BDU;
+            AccessLevel level = AccessLevel.LEVEL1;
+            Bes2Device obcDeviceType = Bes2Device.BDU;
             $continuation.L$0 = this;
             $continuation.L$1 = id;
             $continuation.label = 1;
-            var11 = this.securityAccess(var10001, var10002, $continuation);
-            if (var11 == var8) {
-               return var8;
+            securityAccessResult = this.securityAccess(level, obcDeviceType, $continuation);
+            if (securityAccessResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             id = (String)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var11 = $result;
+            securityAccessResult = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -125,71 +125,71 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either $this$andThenKt$iv = (Either)var11;
+      Either $this$andThenKt$iv = (Either)securityAccessResult;
       if ($this$andThenKt$iv.isLeft()) {
-         Either var14 = $this$andThenKt$iv.coerceLeft();
-         Intrinsics.checkNotNullExpressionValue(var14, "{\n    this.coerceLeft()\n  }");
-         return var14;
+         Either leftResult = $this$andThenKt$iv.coerceLeft();
+         Intrinsics.checkNotNullExpressionValue(leftResult, "{\n    this.coerceLeft()\n  }");
+         return leftResult;
       } else {
-         Unit var12 = (Unit)$this$andThenKt$iv.getRight();
-         Bes2GatewayPriorityView var13 = this.getGateway();
-         Bes2UdsDataPoint.IWritable var15 = this.getBase().getApplicationIdIbd();
+         Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+         Bes2GatewayPriorityView gatewayView = this.getGateway();
+         Bes2UdsDataPoint.IWritable applicationIdPoint = this.getBase().getApplicationIdIbd();
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 2;
-         Object var10000 = var13.writePriority(var15, id, $continuation);
-         return var10000 == var8 ? var8 : (Either)var10000;
+         Object writeResult = gatewayView.writePriority(applicationIdPoint, id, $continuation);
+         return writeResult == coroutineSuspended ? coroutineSuspended : (Either)writeResult;
       }
    }
 
    @Nullable
    @Override
-   public Object readComponentType(@NotNull Continuation<? super Either<ErrorResult, Bes2ComponentType>> var1) {
+   public Object readComponentType(@NotNull Continuation<? super Either<ErrorResult, Bes2ComponentType>> $completion) {
       Bes2BduFlashAdapter.readComponentType$1 $continuation;
       label60: {
-         if (var1 instanceof Bes2BduFlashAdapter.readComponentType$1) {
-            $continuation = (Bes2BduFlashAdapter.readComponentType$1)var1;
+         if ($completion instanceof Bes2BduFlashAdapter.readComponentType$1) {
+            $continuation = (Bes2BduFlashAdapter.readComponentType$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label60;
             }
          }
 
-         $continuation = new Bes2BduFlashAdapter.readComponentType$1(this, var1);
+         $continuation = new Bes2BduFlashAdapter.readComponentType$1(this, $completion);
       }
 
       Either componentType;
-      Object var10000;
+      Object suspendResult;
       label64: {
          Object $result = $continuation.result;
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Bes2GatewayPriorityView var9 = this.getGateway();
-               Bes2UdsDataPoint.IReadable var10001 = this.getBase().getComponentType();
+               Bes2GatewayPriorityView gatewayView = this.getGateway();
+               Bes2UdsDataPoint.IReadable componentTypePoint = this.getBase().getComponentType();
                $continuation.L$0 = this;
                $continuation.label = 1;
-               var10000 = var9.readPriority(var10001, $continuation);
-               if (var10000 == var7) {
-                  return var7;
+               suspendResult = gatewayView.readPriority(componentTypePoint, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
 
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               suspendResult = $result;
                break;
             case 2:
                componentType = (Either)$continuation.L$0;
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               suspendResult = $result;
                break label64;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         componentType = (Either)var10000;
+         componentType = (Either)suspendResult;
          if (!componentType.isRight() || componentType.getRight() != Bes2ComponentType.COMP_UNSPECIFIED) {
             return componentType;
          }
@@ -197,13 +197,13 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
          LOGGER.warn("Drive unit component type could not be read, try mapping via product line");
          $continuation.L$0 = componentType;
          $continuation.label = 2;
-         var10000 = this.readProductLine($continuation);
-         if (var10000 == var7) {
-            return var7;
+         suspendResult = this.readProductLine($continuation);
+         if (suspendResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Bes2DuProductLine productLine = (Bes2DuProductLine)((Either)var10000).mapRight(lp$0 -> Bes2BduFlashAdapter.readComponentType$lambda$1((com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine)lp$0)).orElse(null);
+      Bes2DuProductLine productLine = (Bes2DuProductLine)((Either)suspendResult).mapRight(lp$0 -> Bes2BduFlashAdapter.readComponentType$lambda$1((com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine)lp$0)).orElse(null);
 
       Bes2ComponentType type = switch (productLine == null ? -1 : Bes2BduFlashAdapter.WhenMappings.$EnumSwitchMapping$0[productLine.ordinal()]) {
          case 1 -> Bes2ComponentType.COMP_BDU250;
@@ -218,9 +218,9 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
       };
       if (type != null) {
          LOGGER.info("Component type mapped to {} by product line {}.", type, productLine);
-         Either var11 = Either.right(type);
-         Intrinsics.checkNotNullExpressionValue(var11, "right(type)");
-         return var11;
+         Either rightResult = Either.right(type);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(type)");
+         return rightResult;
       } else {
          LOGGER.error("Component type could not be mapped to product line {}.", productLine);
          return componentType;
@@ -272,7 +272,7 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
    )
    public interface Provider {
       @NotNull
-      Bes2BduFlashAdapter get(@NotNull Bes2Uds.BDU var1);
+      Bes2BduFlashAdapter get(@NotNull Bes2Uds.BDU base);
    }
 
    @DebugMetadata(
@@ -345,16 +345,16 @@ public final class Bes2BduFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BDU> 
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE40_GEN3.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE50_GEN3.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_GEN4_LINE.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN4_LINE.ordinal()] = 8;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_COMFORT_LINE.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_LINE.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_LINE.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE40_GEN3.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_ACTIVE50_GEN3.ordinal()] = 5;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN3_LINE.ordinal()] = 6;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_X_GEN4_LINE.ordinal()] = 7;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2DuProductLine.PRDL_PERFORMANCE_GEN4_LINE.ordinal()] = 8;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

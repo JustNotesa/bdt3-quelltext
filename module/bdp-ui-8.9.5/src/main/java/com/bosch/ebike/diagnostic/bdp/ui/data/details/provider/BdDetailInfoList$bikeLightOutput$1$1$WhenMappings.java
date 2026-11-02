@@ -9,10 +9,10 @@ public final class BdDetailInfoList$bikeLightOutput$1$1$WhenMappings {
    public static final int[] $EnumSwitchMapping$0;
 
    static {
-      int[] var0 = new int[Bes2BduLightOutput.values().length];
-      var0[Bes2BduLightOutput.INVALID.ordinal()] = 1;
-      var0[Bes2BduLightOutput._6V.ordinal()] = 2;
-      var0[Bes2BduLightOutput._12V.ordinal()] = 3;
-      $EnumSwitchMapping$0 = var0;
+      int[] bikeLightOutputMapping = new int[Bes2BduLightOutput.values().length];
+      bikeLightOutputMapping[Bes2BduLightOutput.INVALID.ordinal()] = 1;
+      bikeLightOutputMapping[Bes2BduLightOutput._6V.ordinal()] = 2;
+      bikeLightOutputMapping[Bes2BduLightOutput._12V.ordinal()] = 3;
+      $EnumSwitchMapping$0 = bikeLightOutputMapping;
    }
 }

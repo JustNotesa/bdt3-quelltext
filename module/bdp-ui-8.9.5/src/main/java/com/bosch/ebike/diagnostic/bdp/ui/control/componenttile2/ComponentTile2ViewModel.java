@@ -285,6 +285,6 @@ public class ComponentTile2ViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      ComponentTile2ViewModel get(ComponentTileProperty var1);
+      ComponentTile2ViewModel get(ComponentTileProperty tileProperty);
    }
 }

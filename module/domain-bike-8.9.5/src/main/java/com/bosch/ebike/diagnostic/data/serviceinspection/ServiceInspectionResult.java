@@ -48,8 +48,8 @@ public final class ServiceInspectionResult {
       this.inspections = (Map)inspections;
    }
 
-   public ServiceInspectionResult(String var1, Map var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? "" : var1), ((var3 & 2) != 0 ? new LinkedHashMap() : var2));
+   public ServiceInspectionResult(String note, Map inspections, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? "" : note), ((mask & 2) != 0 ? new LinkedHashMap() : inspections));
    }
 
    @NotNull

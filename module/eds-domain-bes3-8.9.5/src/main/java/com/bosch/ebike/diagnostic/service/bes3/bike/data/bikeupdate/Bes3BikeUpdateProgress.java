@@ -107,20 +107,20 @@ public final class Bes3BikeUpdateProgress {
       return new Bes3BikeUpdateProgress(overallProgress, overallState, progressPerComponent);
    }
 
-   public static Bes3BikeUpdateProgress copy$default(Bes3BikeUpdateProgress var0, double var1, Bes3OverallUpdateState var3, Map var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.overallProgress;
+   public static Bes3BikeUpdateProgress copy$default(Bes3BikeUpdateProgress this$0, double overallProgress, Bes3OverallUpdateState overallState, Map progressPerComponent, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         overallProgress = this$0.overallProgress;
       }
 
-      if ((var5 & 2) != 0) {
-         var3 = var0.overallState;
+      if ((mask & 2) != 0) {
+         overallState = this$0.overallState;
       }
 
-      if ((var5 & 4) != 0) {
-         var4 = var0.progressPerComponent;
+      if ((mask & 4) != 0) {
+         progressPerComponent = this$0.progressPerComponent;
       }
 
-      return var0.copy(var1, var3, var4);
+      return this$0.copy(overallProgress, overallState, progressPerComponent);
    }
 
    @NotNull
@@ -146,12 +146,12 @@ public final class Bes3BikeUpdateProgress {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BikeUpdateProgress var2)) {
+      } else if (!(other instanceof Bes3BikeUpdateProgress otherBes3BikeUpdateProgress)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)Double.valueOf(this.overallProgress), (Object)Double.valueOf(var2.overallProgress))) {
+      } else if (!Intrinsics.areEqual((Object)Double.valueOf(this.overallProgress), (Object)Double.valueOf(otherBes3BikeUpdateProgress.overallProgress))) {
          return false;
       } else {
-         return this.overallState != var2.overallState ? false : Intrinsics.areEqual(this.progressPerComponent, var2.progressPerComponent);
+         return this.overallState != otherBes3BikeUpdateProgress.overallState ? false : Intrinsics.areEqual(this.progressPerComponent, otherBes3BikeUpdateProgress.progressPerComponent);
       }
    }
 }

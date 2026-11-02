@@ -142,117 +142,117 @@ public final class Bes2AssistModeTransferSummaryViewModel implements BdViewModel
    @Override
    public void init() {
       this.btnCancelProperty.setOnAction(event -> init$lambda$0(this, event));
-      StringProperty var10000 = this.btnCancelProperty.labelTextProperty();
-      AssistModeTransferSummaryTexts.SharedTexts var10001 = this.sharedTexts;
+      StringProperty buttonLabelText = this.btnCancelProperty.labelTextProperty();
+      AssistModeTransferSummaryTexts.SharedTexts sharedTextsValue = this.sharedTexts;
       if (this.sharedTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("sharedTexts");
-         var10001 = null;
+         sharedTextsValue = null;
       }
 
-      var10000.bind(var10001.cancel());
+      buttonLabelText.bind(sharedTextsValue.cancel());
       this.btnCancelProperty.typeProperty().set(ButtonType.SECONDARY);
       this.btnStartTransferProperty.setOnAction(event -> init$lambda$1(this, event));
-      var10000 = this.btnStartTransferProperty.labelTextProperty();
-      AssistModeTransferSummaryTexts.TransferTexts var2 = this.transferViewTexts;
+      buttonLabelText = this.btnStartTransferProperty.labelTextProperty();
+      AssistModeTransferSummaryTexts.TransferTexts transferViewTextsValue = this.transferViewTexts;
       if (this.transferViewTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("transferViewTexts");
-         var2 = null;
+         transferViewTextsValue = null;
       }
 
-      var10000.bind(var2.transferToBike());
+      buttonLabelText.bind(transferViewTextsValue.transferToBike());
       this.btnStartTransferProperty.typeProperty().set(ButtonType.PRIMARY);
       this.calInfoProperty.typeProperty().set(CalloutType.INFO);
    }
 
    @NotNull
    public final StringBinding titleTextBinding() {
-      AssistModeTransferSummaryTexts.TransferTexts var10000 = this.transferViewTexts;
+      AssistModeTransferSummaryTexts.TransferTexts transferViewTextsValue = this.transferViewTexts;
       if (this.transferViewTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("transferViewTexts");
-         var10000 = null;
+         transferViewTextsValue = null;
       }
 
-      StringBinding var1 = var10000.transferToBike();
-      Intrinsics.checkNotNullExpressionValue(var1, "transferViewTexts.transferToBike()");
-      return var1;
+      StringBinding textBinding = transferViewTextsValue.transferToBike();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "transferViewTexts.transferToBike()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding infoText() {
-      AssistModeTransferSummaryTexts.AssistModeTransferTexts var10000 = this.transferTexts;
+      AssistModeTransferSummaryTexts.AssistModeTransferTexts transferTextsValue = this.transferTexts;
       if (this.transferTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("transferTexts");
-         var10000 = null;
+         transferTextsValue = null;
       }
 
-      StringBinding var1 = var10000.hintBikeShutdown();
-      Intrinsics.checkNotNullExpressionValue(var1, "transferTexts.hintBikeShutdown()");
-      return var1;
+      StringBinding textBinding = transferTextsValue.hintBikeShutdown();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "transferTexts.hintBikeShutdown()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding firstColumTitle() {
-      Bes2ApplicationsTableTexts var10000 = this.bes2TableTexts;
+      Bes2ApplicationsTableTexts bes2TableTextsValue = this.bes2TableTexts;
       if (this.bes2TableTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bes2TableTexts");
-         var10000 = null;
+         bes2TableTextsValue = null;
       }
 
-      StringBinding var1 = var10000.headingId();
-      Intrinsics.checkNotNullExpressionValue(var1, "bes2TableTexts.headingId()");
-      return var1;
+      StringBinding textBinding = bes2TableTextsValue.headingId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bes2TableTexts.headingId()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding secondColumnTitle() {
-      Bes2ApplicationsTableTexts var10000 = this.bes2TableTexts;
+      Bes2ApplicationsTableTexts bes2TableTextsValue = this.bes2TableTexts;
       if (this.bes2TableTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bes2TableTexts");
-         var10000 = null;
+         bes2TableTextsValue = null;
       }
 
-      StringBinding var1 = var10000.headingName();
-      Intrinsics.checkNotNullExpressionValue(var1, "bes2TableTexts.headingName()");
-      return var1;
+      StringBinding textBinding = bes2TableTextsValue.headingName();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bes2TableTexts.headingName()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding thirdColumnTitle() {
-      Bes2ApplicationsTableTexts var10000 = this.bes2TableTexts;
+      Bes2ApplicationsTableTexts bes2TableTextsValue = this.bes2TableTexts;
       if (this.bes2TableTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bes2TableTexts");
-         var10000 = null;
+         bes2TableTextsValue = null;
       }
 
-      StringBinding var1 = var10000.headingDescription();
-      Intrinsics.checkNotNullExpressionValue(var1, "bes2TableTexts.headingDescription()");
-      return var1;
+      StringBinding textBinding = bes2TableTextsValue.headingDescription();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bes2TableTexts.headingDescription()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding actionInstallText() {
-      AssistModeTransferSummaryTexts.TableTexts var10000 = this.infoTexts;
+      AssistModeTransferSummaryTexts.TableTexts infoTextsValue = this.infoTexts;
       if (this.infoTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("infoTexts");
-         var10000 = null;
+         infoTextsValue = null;
       }
 
-      StringBinding var1 = var10000.install();
-      Intrinsics.checkNotNullExpressionValue(var1, "infoTexts.install()");
-      return var1;
+      StringBinding textBinding = infoTextsValue.install();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "infoTexts.install()");
+      return textBinding;
    }
 
    @NotNull
    public final StringBinding actionDeinstallText() {
-      AssistModeTransferSummaryTexts.TableTexts var10000 = this.infoTexts;
+      AssistModeTransferSummaryTexts.TableTexts infoTextsValue = this.infoTexts;
       if (this.infoTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("infoTexts");
-         var10000 = null;
+         infoTextsValue = null;
       }
 
-      StringBinding var1 = var10000.deinstall();
-      Intrinsics.checkNotNullExpressionValue(var1, "infoTexts.deinstall()");
-      return var1;
+      StringBinding textBinding = infoTextsValue.deinstall();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "infoTexts.deinstall()");
+      return textBinding;
    }
 
    private static final void init$lambda$0(Bes2AssistModeTransferSummaryViewModel this$0, ActionEvent it) {

@@ -117,9 +117,9 @@ public final class ProductionModel extends BdModel {
       this.bikeConnectedAndReadOut = new SimpleBooleanProperty();
       this.remoteInApplication = new SimpleBooleanProperty();
       this.connectedBikeComponents = new SimpleObjectProperty<>();
-      BooleanBinding var10001 = this.bikeConnectedAndReadOut.and(this.remoteInApplication);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bikeConnectedAndReadOut.and(remoteInApplication)");
-      this.bikeReadOutAndRemoteInApplication = var10001;
+      BooleanBinding bikeReadOutAndRemoteInApplicationValue = this.bikeConnectedAndReadOut.and(this.remoteInApplication);
+      Intrinsics.checkNotNullExpressionValue(bikeReadOutAndRemoteInApplicationValue, "bikeConnectedAndReadOut.and(remoteInApplication)");
+      this.bikeReadOutAndRemoteInApplication = bikeReadOutAndRemoteInApplicationValue;
       this.currentSubscribableProgress = new SimpleObjectProperty<>();
    }
 
@@ -194,8 +194,8 @@ public final class ProductionModel extends BdModel {
    }
 
    public final boolean isFlashInProgress() {
-      Bes3BikeUpdate var10000 = this.bikeFlashService.getCurrentProgress().getValue();
-      return (var10000 != null ? var10000.getProgress() : null) != null;
+      Bes3BikeUpdate currentProgress = this.bikeFlashService.getCurrentProgress().getValue();
+      return (currentProgress != null ? currentProgress.getProgress() : null) != null;
    }
 
    public static final CoroutineDispatcher access$getJavaFx(ProductionModel $this) {
@@ -252,8 +252,8 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.setMainUseCaseToProduction$1 var3 = new ProductionModel.setMainUseCaseToProduction$1(this.this$0, $completion);
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.setMainUseCaseToProduction$1 continuation = new ProductionModel.setMainUseCaseToProduction$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -318,11 +318,11 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1 var3 = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1(
+         ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1 continuation = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -371,8 +371,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1 var3 = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1(this.this$0, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1 continuation = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$1(this.this$0, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -416,30 +416,30 @@ public final class ProductionModel extends BdModel {
                   ResultKt.throwOnFailure($result);
                   String it = (String)this.L$0;
                   if (it != null) {
-                     String var3 = it;
-                     ProductionModel var4 = this.this$0;
-                     String itx = var3;
-                     if (!Intrinsics.areEqual(itx, var4.getLastConnectedBrcId())) {
-                        boolean var8;
+                     String serialNumber = it;
+                     ProductionModel model = this.this$0;
+                     String itx = serialNumber;
+                     if (!Intrinsics.areEqual(itx, model.getLastConnectedBrcId())) {
+                        boolean flashCompleted;
                         label28: {
-                           Bes3BikeUpdate var10000 = ProductionModel.access$getBikeFlashService$p(var4).getCurrentProgress().getValue();
-                           if (var10000 != null) {
-                              SubscribableProgress var7 = var10000.getProgress();
-                              if (var7 != null) {
-                                 var8 = var7.isCompleted();
+                           Bes3BikeUpdate currentProgress = ProductionModel.access$getBikeFlashService$p(model).getCurrentProgress().getValue();
+                           if (currentProgress != null) {
+                              SubscribableProgress progress = currentProgress.getProgress();
+                              if (progress != null) {
+                                 flashCompleted = progress.isCompleted();
                                  break label28;
                               }
                            }
 
-                           var8 = false;
+                           flashCompleted = false;
                         }
 
-                        if (var8) {
-                           ProductionModel.access$getBikeFlashService$p(var4).clearProgress();
+                        if (flashCompleted) {
+                           ProductionModel.access$getBikeFlashService$p(model).clearProgress();
                         }
                      }
 
-                     var4.setLastConnectedBrcId(itx);
+                     model.setLastConnectedBrcId(itx);
                   }
 
                   return Unit.INSTANCE;
@@ -451,11 +451,11 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2 var3 = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2(
+            ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2 continuation = new ProductionModel.startAutoCloseOnConnectNewBikeSubscription$1.$2(
                this.this$0, $completion
             );
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -494,17 +494,17 @@ public final class ProductionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = ProductionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ProductionModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ProductionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ProductionModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -520,9 +520,9 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startSubscriptions$1 var3 = new ProductionModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.startSubscriptions$1 continuation = new ProductionModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -579,8 +579,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startSubscriptions$1.$1 var3 = new ProductionModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductionModel.startSubscriptions$1.$1 continuation = new ProductionModel.startSubscriptions$1.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -619,17 +619,17 @@ public final class ProductionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                List it = (List)this.L$0;
-               CoroutineContext var10000 = ProductionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ProductionModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ProductionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ProductionModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -645,9 +645,9 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startSubscriptions$2 var3 = new ProductionModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.startSubscriptions$2 continuation = new ProductionModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -699,8 +699,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startSubscriptions$2.$1 var3 = new ProductionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductionModel.startSubscriptions$2.$1 continuation = new ProductionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -753,8 +753,8 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startSubscriptions$3 var3 = new ProductionModel.startSubscriptions$3(this.this$0, $completion);
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.startSubscriptions$3 continuation = new ProductionModel.startSubscriptions$3(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -792,17 +792,17 @@ public final class ProductionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = ProductionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ProductionModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ProductionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ProductionModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -818,9 +818,9 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startSubscriptions$4 var3 = new ProductionModel.startSubscriptions$4(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.startSubscriptions$4 continuation = new ProductionModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -877,8 +877,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startSubscriptions$4.$1 var3 = new ProductionModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductionModel.startSubscriptions$4.$1 continuation = new ProductionModel.startSubscriptions$4.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -917,17 +917,17 @@ public final class ProductionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Bes3BikeUpdate it = (Bes3BikeUpdate)this.L$0;
-               CoroutineContext var10000 = ProductionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ProductionModel.startSubscriptions$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ProductionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ProductionModel.startSubscriptions$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -943,9 +943,9 @@ public final class ProductionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProductionModel.startSubscriptions$5 var3 = new ProductionModel.startSubscriptions$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ProductionModel.startSubscriptions$5 continuation = new ProductionModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -997,8 +997,8 @@ public final class ProductionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ProductionModel.startSubscriptions$5.$1 var3 = new ProductionModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ProductionModel.startSubscriptions$5.$1 continuation = new ProductionModel.startSubscriptions$5.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

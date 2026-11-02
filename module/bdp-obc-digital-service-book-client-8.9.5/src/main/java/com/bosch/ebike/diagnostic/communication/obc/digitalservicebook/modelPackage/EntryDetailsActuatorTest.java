@@ -86,8 +86,8 @@ public final class EntryDetailsActuatorTest {
       this.connectModule = connectModule;
    }
 
-   public EntryDetailsActuatorTest(List var1, List var2, List var3, List var4, List var5, List var6, List var7, int var8, DefaultConstructorMarker var9) {
-      this(((var8 & 1) != 0 ? null : var1), ((var8 & 2) != 0 ? null : var2), ((var8 & 4) != 0 ? null : var3), ((var8 & 8) != 0 ? null : var4), ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
+   public EntryDetailsActuatorTest(List remoteControl, List driveUnit, List battery1, List battery2, List headUnit, List antiLockBrakeSystem, List connectModule, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : remoteControl), ((mask & 2) != 0 ? null : driveUnit), ((mask & 4) != 0 ? null : battery1), ((mask & 8) != 0 ? null : battery2), ((mask & 16) != 0 ? null : headUnit), ((mask & 32) != 0 ? null : antiLockBrakeSystem), ((mask & 64) != 0 ? null : connectModule));
    }
 
    @Nullable
@@ -174,37 +174,37 @@ public final class EntryDetailsActuatorTest {
    }
 
    public static EntryDetailsActuatorTest copy$default(
-      EntryDetailsActuatorTest var0, List var1, List var2, List var3, List var4, List var5, List var6, List var7, int var8, Object var9
+      EntryDetailsActuatorTest instance, List remoteControl, List driveUnit, List battery1, List battery2, List headUnit, List antiLockBrakeSystem, List connectModule, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.remoteControl;
+      if ((mask & 1) != 0) {
+         remoteControl = instance.remoteControl;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.driveUnit;
+      if ((mask & 2) != 0) {
+         driveUnit = instance.driveUnit;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.battery1;
+      if ((mask & 4) != 0) {
+         battery1 = instance.battery1;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.battery2;
+      if ((mask & 8) != 0) {
+         battery2 = instance.battery2;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.headUnit;
+      if ((mask & 16) != 0) {
+         headUnit = instance.headUnit;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.antiLockBrakeSystem;
+      if ((mask & 32) != 0) {
+         antiLockBrakeSystem = instance.antiLockBrakeSystem;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.connectModule;
+      if ((mask & 64) != 0) {
+         connectModule = instance.connectModule;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return instance.copy(remoteControl, driveUnit, battery1, battery2, headUnit, antiLockBrakeSystem, connectModule);
    }
 
    @NotNull
@@ -242,20 +242,20 @@ public final class EntryDetailsActuatorTest {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsActuatorTest var2)) {
+      } else if (!(other instanceof EntryDetailsActuatorTest otherEntryDetailsActuatorTest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.remoteControl, var2.remoteControl)) {
+      } else if (!Intrinsics.areEqual(this.remoteControl, otherEntryDetailsActuatorTest.remoteControl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.driveUnit, var2.driveUnit)) {
+      } else if (!Intrinsics.areEqual(this.driveUnit, otherEntryDetailsActuatorTest.driveUnit)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.battery1, var2.battery1)) {
+      } else if (!Intrinsics.areEqual(this.battery1, otherEntryDetailsActuatorTest.battery1)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.battery2, var2.battery2)) {
+      } else if (!Intrinsics.areEqual(this.battery2, otherEntryDetailsActuatorTest.battery2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.headUnit, var2.headUnit)) {
+      } else if (!Intrinsics.areEqual(this.headUnit, otherEntryDetailsActuatorTest.headUnit)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.antiLockBrakeSystem, var2.antiLockBrakeSystem) ? false : Intrinsics.areEqual(this.connectModule, var2.connectModule);
+         return !Intrinsics.areEqual(this.antiLockBrakeSystem, otherEntryDetailsActuatorTest.antiLockBrakeSystem) ? false : Intrinsics.areEqual(this.connectModule, otherEntryDetailsActuatorTest.connectModule);
       }
    }
 

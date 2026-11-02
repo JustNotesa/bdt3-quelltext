@@ -52,9 +52,9 @@ public class BctBulkMessage extends BulkMessage {
 
    private BctBulkMessage(byte header, byte[] payload) {
       super(header, payload, null);
-      Logger var10001 = LoggerFactory.getLogger(BctBulkMessage.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "getLogger(BctBulkMessage::class.java)");
-      this.LOGGER = var10001;
+      Logger logger = LoggerFactory.getLogger(BctBulkMessage.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctBulkMessage::class.java)");
+      this.LOGGER = logger;
    }
 
    public BctBulkMessage(@NotNull BctCommand command, boolean error, @NotNull byte[] payload) {
@@ -67,15 +67,15 @@ public class BctBulkMessage extends BulkMessage {
    public final BctCommand bctCommand() {
       BctCommand[] values = BctCommand.values();
       int commandId = this.commandId();
-      BctCommand var10000;
+      BctCommand command;
       if (commandId < values.length - 1) {
-         var10000 = values[commandId];
+         command = values[commandId];
       } else {
          this.LOGGER.error("CommandId : " + commandId + " not found, thus returning BctCommand.UNKNOWN");
-         var10000 = BctCommand.UNKNOWN;
+         command = BctCommand.UNKNOWN;
       }
 
-      return var10000;
+      return command;
    }
 
    @Override
@@ -91,8 +91,8 @@ public class BctBulkMessage extends BulkMessage {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{KotlinBruecke.UByte_box$impl(this.getHeader$w2LRezQ()), Arrays.hashCode(this.getPayload())};
-      return Objects.hash(var1);
+      Object[] hashArguments = new Object[]{KotlinBruecke.UByte_box$impl(this.getHeader$w2LRezQ()), Arrays.hashCode(this.getPayload())};
+      return Objects.hash(hashArguments);
    }
 
    public BctBulkMessage(byte header, byte[] payload, DefaultConstructorMarker $constructor_marker) {

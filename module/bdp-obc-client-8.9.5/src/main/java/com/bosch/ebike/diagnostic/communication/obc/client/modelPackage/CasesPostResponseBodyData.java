@@ -61,12 +61,12 @@ public final class CasesPostResponseBodyData {
    }
 
    public CasesPostResponseBodyData(
-      CasesPostResponseBodyData.Type var1, String var2, CasesPostResponseBodyDataAttributes var3, int var4, DefaultConstructorMarker var5
+      CasesPostResponseBodyData.Type type, String id, CasesPostResponseBodyDataAttributes attributes, int mask, DefaultConstructorMarker marker
    ) {
       this(
-         (CasesPostResponseBodyData.Type)((var4 & 1) != 0 ? null : var1),
-         (String)((var4 & 2) != 0 ? null : var2),
-         (CasesPostResponseBodyDataAttributes)((var4 & 4) != 0 ? null : var3)
+         (CasesPostResponseBodyData.Type)((mask & 1) != 0 ? null : type),
+         (String)((mask & 2) != 0 ? null : id),
+         (CasesPostResponseBodyDataAttributes)((mask & 4) != 0 ? null : attributes)
       );
    }
 
@@ -110,21 +110,21 @@ public final class CasesPostResponseBodyData {
    }
 
    public static CasesPostResponseBodyData copy$default(
-      CasesPostResponseBodyData var0, CasesPostResponseBodyData.Type var1, String var2, CasesPostResponseBodyDataAttributes var3, int var4, Object var5
+      CasesPostResponseBodyData self, CasesPostResponseBodyData.Type type, String id, CasesPostResponseBodyDataAttributes attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(type, id, attributes);
    }
 
    @NotNull
@@ -144,12 +144,12 @@ public final class CasesPostResponseBodyData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPostResponseBodyData var2)) {
+      } else if (!(other instanceof CasesPostResponseBodyData otherCasesPostResponseBodyData)) {
          return false;
-      } else if (this.type != var2.type) {
+      } else if (this.type != otherCasesPostResponseBodyData.type) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return !Intrinsics.areEqual(this.id, otherCasesPostResponseBodyData.id) ? false : Intrinsics.areEqual(this.attributes, otherCasesPostResponseBodyData.attributes);
       }
    }
 

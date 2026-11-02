@@ -63,8 +63,8 @@ public abstract class IssueMetaData {
       this.bikeGeneration = bikeGeneration;
    }
 
-   public IssueMetaData(String var1, Instant var2, int var3, BikeGeneration var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? 1 : var3), ((var5 & 8) != 0 ? BikeGeneration.NONE : var4));
+   public IssueMetaData(String issueId, Instant lastOccurrence, int numberOfOccurrences, BikeGeneration bikeGeneration, int mask, DefaultConstructorMarker marker) {
+      this(issueId, ((mask & 2) != 0 ? null : lastOccurrence), ((mask & 4) != 0 ? 1 : numberOfOccurrences), ((mask & 8) != 0 ? BikeGeneration.NONE : bikeGeneration));
    }
 
    @NotNull
@@ -103,8 +103,8 @@ public abstract class IssueMetaData {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{this.issueId, this.lastOccurrence, this.numberOfOccurrences, this.bikeGeneration};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{this.issueId, this.lastOccurrence, this.numberOfOccurrences, this.bikeGeneration};
+      return Objects.hash(hashValues);
    }
 
    @NotNull

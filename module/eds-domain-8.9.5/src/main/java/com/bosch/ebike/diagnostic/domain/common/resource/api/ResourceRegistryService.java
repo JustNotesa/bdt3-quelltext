@@ -48,13 +48,13 @@ public interface ResourceRegistryService extends IService {
    StateFlow<Map<String, Resource>> getResources();
 
    @NotNull
-   Either<ErrorResult, Resource> getResourceById(@NotNull String var1);
+   Either<ErrorResult, Resource> getResourceById(@NotNull String id);
 
    @NotNull
-   Either<ErrorResult, Resource> registerResource(@NotNull Resource var1);
+   Either<ErrorResult, Resource> registerResource(@NotNull Resource resource);
 
-   void unregisterResource(@NotNull Resource var1);
+   void unregisterResource(@NotNull Resource resource);
 
    @NotNull
-   Either<ErrorResult, Resource> createResourceForLbtpPushToDataPoint$vckuEUM(short var1, @NotNull String var2);
+   Either<ErrorResult, Resource> createResourceForLbtpPushToDataPoint$vckuEUM(short address, @NotNull String id);
 }

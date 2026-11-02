@@ -109,24 +109,24 @@ public final class ImportReport {
       return new ImportReport(total, processed, errorCount, errors);
    }
 
-   public static ImportReport copy$default(ImportReport var0, int var1, int var2, int var3, List var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.total;
+   public static ImportReport copy$default(ImportReport instance, int total, int processed, int errorCount, List errors, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         total = instance.total;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.processed;
+      if ((mask & 2) != 0) {
+         processed = instance.processed;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.errorCount;
+      if ((mask & 4) != 0) {
+         errorCount = instance.errorCount;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.errors;
+      if ((mask & 8) != 0) {
+         errors = instance.errors;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(total, processed, errorCount, errors);
    }
 
    @NotNull
@@ -147,14 +147,14 @@ public final class ImportReport {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ImportReport var2)) {
+      } else if (!(other instanceof ImportReport otherImportReport)) {
          return false;
-      } else if (this.total != var2.total) {
+      } else if (this.total != otherImportReport.total) {
          return false;
-      } else if (this.processed != var2.processed) {
+      } else if (this.processed != otherImportReport.processed) {
          return false;
       } else {
-         return this.errorCount != var2.errorCount ? false : Intrinsics.areEqual(this.errors, var2.errors);
+         return this.errorCount != otherImportReport.errorCount ? false : Intrinsics.areEqual(this.errors, otherImportReport.errors);
       }
    }
 }

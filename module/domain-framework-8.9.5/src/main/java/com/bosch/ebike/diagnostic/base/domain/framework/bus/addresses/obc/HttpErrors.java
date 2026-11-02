@@ -64,12 +64,12 @@ public final class HttpErrors {
          return new HttpErrors.BadStatusCode(code);
       }
 
-      public static HttpErrors.BadStatusCode copy$default(HttpErrors.BadStatusCode var0, int var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.code;
+      public static HttpErrors.BadStatusCode copy$default(HttpErrors.BadStatusCode this$0, int code, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            code = this$0.code;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(code);
       }
 
       @NotNull
@@ -88,7 +88,7 @@ public final class HttpErrors {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof HttpErrors.BadStatusCode var2) ? false : this.code == var2.code;
+            return !(other instanceof HttpErrors.BadStatusCode otherBadStatusCode) ? false : this.code == otherBadStatusCode.code;
          }
       }
    }

@@ -136,6 +136,6 @@ public class BctComponentDetailsViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      BctComponentDetailsViewModel get(BctDomainElement var1, Flow<BctHardwareDetails> var2);
+      BctComponentDetailsViewModel get(BctDomainElement bctDomainElement, Flow<BctHardwareDetails> bctFlow);
    }
 }

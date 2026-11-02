@@ -19,15 +19,15 @@ public final class MathUtilsKt {
       return new BigDecimal(d).setScale(scale, roundingMode).doubleValue();
    }
 
-   public static double decimalRound$default(double var0, RoundingMode var2, int var3, int var4, Object var5) {
-      if ((var4 & 2) != 0) {
-         var2 = RoundingMode.HALF_EVEN;
+   public static double decimalRound$default(double d, RoundingMode roundingMode, int scale, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         roundingMode = RoundingMode.HALF_EVEN;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = 2;
+      if ((mask & 4) != 0) {
+         scale = 2;
       }
 
-      return decimalRound(var0, var2, var3);
+      return decimalRound(d, roundingMode, scale);
    }
 }

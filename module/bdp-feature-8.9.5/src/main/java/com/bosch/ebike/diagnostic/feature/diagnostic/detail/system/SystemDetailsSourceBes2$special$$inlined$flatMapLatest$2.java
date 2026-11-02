@@ -44,35 +44,35 @@ public final class SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2
    final StateFlow[] $dependencies$inlined;
    final SystemDetailsSourceBes2 this$0;
 
-   public SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(Continuation $completion, StateFlow[] var2, SystemDetailsSourceBes2 var3) {
+   public SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(Continuation $completion, StateFlow[] dependencies, SystemDetailsSourceBes2 service) {
       super(3, $completion);
-      this.$dependencies$inlined = var2;
-      this.this$0 = var3;
+      this.$dependencies$inlined = dependencies;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             boolean itx = (Boolean)it;
-            Flow var10000;
+            Flow flow;
             if (!itx) {
-               var10000 = FlowKt.flowOf(CollectionsKt.emptyList());
+               flow = FlowKt.flowOf(CollectionsKt.emptyList());
             } else {
                Flow[] flows$iv = Arrays.copyOf(this.$dependencies$inlined, this.$dependencies$inlined.length);
-               var10000 = new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1(flows$iv, this.this$0);
+               flow = new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1(flows$iv, this.this$0);
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10000, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, flow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -87,11 +87,11 @@ public final class SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super List<? extends DiagnosticDetail<?>>> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2 var4 = new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(
+      SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2 lambda = new SystemDetailsSourceBes2$special$$inlined$flatMapLatest$2(
          p3, this.$dependencies$inlined, this.this$0
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

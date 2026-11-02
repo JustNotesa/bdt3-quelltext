@@ -67,40 +67,40 @@ public final class SoftwareUpdateStatusConverter {
    @NotNull
    public final Bes3BikeUpdateProgress fromMessageBus(@NotNull SoftwareUpdateStatus value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      double var10002 = value.getOverallProgress() / 100.0;
-      OverallUpdateStateEnum var10004 = value.getOverallState();
-      Intrinsics.checkNotNullExpressionValue(var10004, "value.overallState");
-      Bes3OverallUpdateState var10003 = this.fromMessageBus(var10004);
-      Pair[] var2 = new Pair[7];
-      Bes3Component var10007 = RemoteControl.INSTANCE;
-      ComponentSoftwareUpdateStatus var10009 = value.getRemoteControlUpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.remoteControlUpdateStatus");
-      var2[0] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = Motor.INSTANCE;
-      var10009 = value.getDriveUnitUpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.driveUnitUpdateStatus");
-      var2[1] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = BatteryOne.INSTANCE;
-      var10009 = value.getBatteryPack1UpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.batteryPack1UpdateStatus");
-      var2[2] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = BatteryTwo.INSTANCE;
-      var10009 = value.getBatteryPack2UpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.batteryPack2UpdateStatus");
-      var2[3] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = Display.INSTANCE;
-      var10009 = value.getHeadUnitUpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.headUnitUpdateStatus");
-      var2[4] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = AntiLockBrakeSystem.INSTANCE;
-      var10009 = value.getAntiLockBrakeSystemUpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.antiLockBrakeSystemUpdateStatus");
-      var2[5] = this.fromMessageBus(var10007, value, var10009);
-      var10007 = ConnectModule.INSTANCE;
-      var10009 = value.getConnectModuleUpdateStatus();
-      Intrinsics.checkNotNullExpressionValue(var10009, "value.connectModuleUpdateStatus");
-      var2[6] = this.fromMessageBus(var10007, value, var10009);
-      return new Bes3BikeUpdateProgress(var10002, var10003, MapsKt.mapOf(var2));
+      double overallProgress = value.getOverallProgress() / 100.0;
+      OverallUpdateStateEnum overallState = value.getOverallState();
+      Intrinsics.checkNotNullExpressionValue(overallState, "value.overallState");
+      Bes3OverallUpdateState overallUpdateState = this.fromMessageBus(overallState);
+      Pair[] componentProgressPairs = new Pair[7];
+      Bes3Component componentName = RemoteControl.INSTANCE;
+      ComponentSoftwareUpdateStatus componentStatus = value.getRemoteControlUpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.remoteControlUpdateStatus");
+      componentProgressPairs[0] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = Motor.INSTANCE;
+      componentStatus = value.getDriveUnitUpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.driveUnitUpdateStatus");
+      componentProgressPairs[1] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = BatteryOne.INSTANCE;
+      componentStatus = value.getBatteryPack1UpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.batteryPack1UpdateStatus");
+      componentProgressPairs[2] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = BatteryTwo.INSTANCE;
+      componentStatus = value.getBatteryPack2UpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.batteryPack2UpdateStatus");
+      componentProgressPairs[3] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = Display.INSTANCE;
+      componentStatus = value.getHeadUnitUpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.headUnitUpdateStatus");
+      componentProgressPairs[4] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = AntiLockBrakeSystem.INSTANCE;
+      componentStatus = value.getAntiLockBrakeSystemUpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.antiLockBrakeSystemUpdateStatus");
+      componentProgressPairs[5] = this.fromMessageBus(componentName, value, componentStatus);
+      componentName = ConnectModule.INSTANCE;
+      componentStatus = value.getConnectModuleUpdateStatus();
+      Intrinsics.checkNotNullExpressionValue(componentStatus, "value.connectModuleUpdateStatus");
+      componentProgressPairs[6] = this.fromMessageBus(componentName, value, componentStatus);
+      return new Bes3BikeUpdateProgress(overallProgress, overallUpdateState, MapsKt.mapOf(componentProgressPairs));
    }
 
    private final Bes3OverallUpdateState fromMessageBus(OverallUpdateStateEnum value) {
@@ -143,15 +143,15 @@ public final class SoftwareUpdateStatusConverter {
    private final Pair<Bes3Component, Bes3BikeUpdateComponentProgress> fromMessageBus(
       Bes3Component componentName, SoftwareUpdateStatus value, ComponentSoftwareUpdateStatus component
    ) {
-      double var10003 = component.getUpdateProgress() / 100.0;
-      ComponentUpdateStateEnum var10005 = component.getUpdateState();
-      Intrinsics.checkNotNullExpressionValue(var10005, "component.updateState");
-      Bes3BikeUpdateComponentStatus var10004 = this.fromMessageBus(var10005);
-      ComponentUpdateStepEnum var10006 = component.getUpdateStep();
-      Intrinsics.checkNotNullExpressionValue(var10006, "component.updateStep");
+      double updateProgress = component.getUpdateProgress() / 100.0;
+      ComponentUpdateStateEnum updateState = component.getUpdateState();
+      Intrinsics.checkNotNullExpressionValue(updateState, "component.updateState");
+      Bes3BikeUpdateComponentStatus updateStatus = this.fromMessageBus(updateState);
+      ComponentUpdateStepEnum updateStep = component.getUpdateStep();
+      Intrinsics.checkNotNullExpressionValue(updateStep, "component.updateStep");
       return TuplesKt.to(
          componentName,
-         new Bes3BikeUpdateComponentProgress(var10003, var10004, this.fromMessageBus(var10006), this.composeErrorMessage(componentName, value, component))
+         new Bes3BikeUpdateComponentProgress(updateProgress, updateStatus, this.fromMessageBus(updateStep), this.composeErrorMessage(componentName, value, component))
       );
    }
 
@@ -180,31 +180,31 @@ public final class SoftwareUpdateStatusConverter {
       public static final int[] $EnumSwitchMapping$2;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_NOT_RUNNING.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_RUNNING.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.UNRECOGNIZED.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
-         var1[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
-         $EnumSwitchMapping$1 = var1;
-         int[] var2 = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.values().length];
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNKNOWN_UPDATE_STEP.ordinal()] = 1;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.START_PROGRAMMING_SESSION.ordinal()] = 2;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.ERASE_MEMORY.ordinal()] = 3;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.PROGRAM.ordinal()] = 4;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.VERIFY.ordinal()] = 5;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.CONFIGURE.ordinal()] = 6;
-         var2[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNRECOGNIZED.ordinal()] = 7;
-         $EnumSwitchMapping$2 = var2;
+         int[] overallStateMapping = new int[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.values().length];
+         overallStateMapping[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_NOT_RUNNING.ordinal()] = 1;
+         overallStateMapping[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_RUNNING.ordinal()] = 2;
+         overallStateMapping[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 3;
+         overallStateMapping[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 4;
+         overallStateMapping[com.bosch.ebike.bes3.messagebus.OverallUpdateStateEnumType.OverallUpdateStateEnum.UNRECOGNIZED.ordinal()] = 5;
+         $EnumSwitchMapping$0 = overallStateMapping;
+         int[] componentStateMapping = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.values().length];
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.COMPONENT_NOT_AVAILABLE.ordinal()] = 1;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_NOT_AVAILABLE.ordinal()] = 2;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_PENDING.ordinal()] = 3;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_RUNNING.ordinal()] = 4;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 5;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UPDATE_FINISHED_ERROR.ordinal()] = 6;
+         componentStateMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStateEnumType.ComponentUpdateStateEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$1 = componentStateMapping;
+         int[] componentStepMapping = new int[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.values().length];
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNKNOWN_UPDATE_STEP.ordinal()] = 1;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.START_PROGRAMMING_SESSION.ordinal()] = 2;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.ERASE_MEMORY.ordinal()] = 3;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.PROGRAM.ordinal()] = 4;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.VERIFY.ordinal()] = 5;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.CONFIGURE.ordinal()] = 6;
+         componentStepMapping[com.bosch.ebike.bes3.messagebus.ComponentUpdateStepEnumType.ComponentUpdateStepEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$2 = componentStepMapping;
       }
    }
 }

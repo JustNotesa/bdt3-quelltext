@@ -43,42 +43,42 @@ public final class BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$
    Object L$1;
    final BikeUpdateServiceBes3 this$0;
 
-   public BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1(Continuation $completion, BikeUpdateServiceBes3 var2) {
+   public BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1(Continuation $completion, BikeUpdateServiceBes3 receiver) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = receiver;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
-            FlowCollector var5;
-            Flow var10000;
+            FlowCollector collector;
+            Flow combinedFlow;
             label17: {
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                Object it = this.L$1;
-               var5 = $this$transformLatest;
+               collector = $this$transformLatest;
                Bes3BikeUpdate itx = (Bes3BikeUpdate)it;
                if (itx != null) {
                   Bes3BikeUpdate bes3BikeUpdate = itx;
                   Flow state = FlowKt.callbackFlow(new BikeUpdateServiceBes3.overallProgress$1$1$state$1(bes3BikeUpdate, this.this$0, null));
                   Flow progress = FlowKt.callbackFlow(new BikeUpdateServiceBes3.overallProgress$1$1$progress$1(bes3BikeUpdate, this.this$0, null));
-                  var10000 = FlowKt.combine(state, progress, BikeUpdateServiceBes3.overallProgress$1$1$2.INSTANCE);
-                  if (var10000 != null) {
+                  combinedFlow = FlowKt.combine(state, progress, BikeUpdateServiceBes3.overallProgress$1$1$2.INSTANCE);
+                  if (combinedFlow != null) {
                      break label17;
                   }
                }
 
-               var10000 = FlowKt.flowOf(TuplesKt.to(null, Boxing.boxDouble(0.0)));
+               combinedFlow = FlowKt.flowOf(TuplesKt.to(null, Boxing.boxDouble(0.0)));
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10000, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, combinedFlow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -95,9 +95,9 @@ public final class BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$
    public final Object invoke(
       @NotNull FlowCollector<? super Pair<? extends BikeUpdateResult, ? extends Double>> p1, Object p2, @Nullable Continuation<? super Unit> p3
    ) {
-      BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1 var4 = new BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1(p3, this.this$0);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1 lambda = new BikeUpdateServiceBes3$overallProgress$$inlined$flatMapLatest$1(p3, this.this$0);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

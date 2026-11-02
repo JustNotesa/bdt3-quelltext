@@ -179,25 +179,25 @@ public final class AssistModeAddress extends AddressBook {
       }
 
       public static AssistModeAddress.AssistModeTransferDetails copy$default(
-         AssistModeAddress.AssistModeTransferDetails var0, Collection var1, Collection var2, List var3, UpdatePlan var4, int var5, Object var6
+         AssistModeAddress.AssistModeTransferDetails this$0, Collection toInstall, Collection toRemove, List involvedComponents, UpdatePlan updatePlan, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.toInstall;
+         if ((mask & 1) != 0) {
+            toInstall = this$0.toInstall;
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.toRemove;
+         if ((mask & 2) != 0) {
+            toRemove = this$0.toRemove;
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.involvedComponents;
+         if ((mask & 4) != 0) {
+            involvedComponents = this$0.involvedComponents;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.updatePlan;
+         if ((mask & 8) != 0) {
+            updatePlan = this$0.updatePlan;
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return this$0.copy(toInstall, toRemove, involvedComponents, updatePlan);
       }
 
       @NotNull
@@ -226,14 +226,14 @@ public final class AssistModeAddress extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof AssistModeAddress.AssistModeTransferDetails var2)) {
+         } else if (!(other instanceof AssistModeAddress.AssistModeTransferDetails otherTransferDetails)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.toInstall, var2.toInstall)) {
+         } else if (!Intrinsics.areEqual(this.toInstall, otherTransferDetails.toInstall)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.toRemove, var2.toRemove)) {
+         } else if (!Intrinsics.areEqual(this.toRemove, otherTransferDetails.toRemove)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.involvedComponents, var2.involvedComponents) ? false : Intrinsics.areEqual(this.updatePlan, var2.updatePlan);
+            return !Intrinsics.areEqual(this.involvedComponents, otherTransferDetails.involvedComponents) ? false : Intrinsics.areEqual(this.updatePlan, otherTransferDetails.updatePlan);
          }
       }
    }

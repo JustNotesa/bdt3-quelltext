@@ -154,15 +154,15 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          boolean bikeLightSupplier = node.get("bikeLightSupplier").asBoolean();
          boolean userDataStorage = node.get("userDataStorage").asBoolean();
          boolean crashDetection = node.get("crashDetection").asBoolean();
-         DriveUnitFeaturePropertiesRelease1 var10000 = DriveUnitFeaturePropertiesRelease1.newBuilder()
+         DriveUnitFeaturePropertiesRelease1 featureProperties = DriveUnitFeaturePropertiesRelease1.newBuilder()
             .setBikeLightSupplier(bikeLightSupplier)
             .setUserDataStorage(userDataStorage)
             .setCrashDetection(crashDetection)
             .setWalkAssist(walkAssist)
             .setComponentLockingSupport(componentLockingSupport)
             .build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder()\n          .\u2026pport)\n          .build()");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(featureProperties, "newBuilder()\n          .\u2026pport)\n          .build()");
+         return featureProperties;
       }
    }
 
@@ -231,9 +231,9 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          Intrinsics.checkNotNullParameter(deserializationContext, "deserializationContext");
          JsonNode node = jsonParser.getCodec().readTree(jsonParser);
          boolean lightAvailable = node.get("lightAvailable").asBoolean();
-         String var10000 = node.get("value").asText();
-         Intrinsics.checkNotNullExpressionValue(var10000, "node.get(\"value\").asText()");
-         Bes3BikeLightConfigurationEnum lightConfig = Bes3BikeLightConfigurationEnum.valueOf(var10000);
+         String value = node.get("value").asText();
+         Intrinsics.checkNotNullExpressionValue(value, "node.get(\"value\").asText()");
+         Bes3BikeLightConfigurationEnum lightConfig = Bes3BikeLightConfigurationEnum.valueOf(value);
          return new Bes3BikeLightConfiguration(lightAvailable, lightConfig);
       }
    }
@@ -267,13 +267,13 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          int availableAssistModes = node.get("availableAssistModes").asInt();
          int selectedAssistMode = node.get("selectedAssistMode").asInt();
          int productLine = node.get("productLine").asInt();
-         MaximumAvailableMotorTorque var10000 = MaximumAvailableMotorTorque.newBuilder()
+         MaximumAvailableMotorTorque motorTorque = MaximumAvailableMotorTorque.newBuilder()
             .setAvailableAssistModes(availableAssistModes)
             .setSelectedAssistMode(selectedAssistMode)
             .setProductLine(productLine)
             .build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder()\n          .\u2026tLine)\n          .build()");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(motorTorque, "newBuilder()\n          .\u2026tLine)\n          .build()");
+         return motorTorque;
       }
    }
 
@@ -340,9 +340,9 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          Intrinsics.checkNotNullParameter(deserializationContext, "deserializationContext");
          JsonNode node = jsonParser.getCodec().readTree(jsonParser);
          boolean systemLocking = node.get("systemLocking").asBoolean();
-         RemoteControlFeaturePropertiesRelease2 var10000 = RemoteControlFeaturePropertiesRelease2.newBuilder().setSystemLocking(systemLocking).build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setSystemLo\u2026ng(systemLocking).build()");
-         return var10000;
+         RemoteControlFeaturePropertiesRelease2 featureProperties = RemoteControlFeaturePropertiesRelease2.newBuilder().setSystemLocking(systemLocking).build();
+         Intrinsics.checkNotNullExpressionValue(featureProperties, "newBuilder().setSystemLo\u2026ng(systemLocking).build()");
+         return featureProperties;
       }
    }
 
@@ -411,15 +411,15 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          int totalDistance = node.get("totalDistanceMeter").asInt();
          int totalDistanceInOffMode = node.get("totalDistanceInOffModeMeter").asInt();
          long lastReset = node.get("lastReset").asLong();
-         RideStatistics var10000 = RideStatistics.newBuilder()
+         RideStatistics rideStatistics = RideStatistics.newBuilder()
             .setConsumedEnergyMotorSupport(consumedEnergyMotorSupport)
             .setConsumedEnergyOthers(consumedEnergyOthers)
             .setTotalDistance(totalDistance)
             .setLastResetTimestamp(Timestamp.newBuilder().setValue(lastReset).build())
             .setTotalDistanceInOffMode(totalDistanceInOffMode)
             .build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder()\n          .\u2026fMode)\n          .build()");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(rideStatistics, "newBuilder()\n          .\u2026fMode)\n          .build()");
+         return rideStatistics;
       }
    }
 
@@ -517,12 +517,12 @@ public final class ServiceBookCustomerReportDeserializer extends SimpleModule {
          JsonNode node = jsonParser.getCodec().readTree(jsonParser);
          boolean transportationMode = node.get("transportationMode").asBoolean();
          long nonce = node.get("nonce").asLong();
-         TransportationModeConfiguration var10000 = TransportationModeConfiguration.newBuilder()
+         TransportationModeConfiguration transportationModeConfiguration = TransportationModeConfiguration.newBuilder()
             .setTransportationMode(transportationMode)
             .setNonce(Nonce.newBuilder().setValue(nonce).build())
             .build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder()\n          .\u2026ild())\n          .build()");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(transportationModeConfiguration, "newBuilder()\n          .\u2026ild())\n          .build()");
+         return transportationModeConfiguration;
       }
    }
 

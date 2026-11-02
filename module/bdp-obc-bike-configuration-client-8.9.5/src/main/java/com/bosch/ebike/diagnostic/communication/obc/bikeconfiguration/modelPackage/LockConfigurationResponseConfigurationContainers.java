@@ -62,8 +62,8 @@ public final class LockConfigurationResponseConfigurationContainers {
       this.configuration = configuration;
    }
 
-   public LockConfigurationResponseConfigurationContainers(String var1, String var2, String var3, String var4, int var5, DefaultConstructorMarker var6) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public LockConfigurationResponseConfigurationContainers(String productCode, String serialNumber, String partNumber, String configuration, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : productCode), ((mask & 2) != 0 ? null : serialNumber), ((mask & 4) != 0 ? null : partNumber), ((mask & 8) != 0 ? null : configuration));
    }
 
    @Nullable
@@ -117,25 +117,25 @@ public final class LockConfigurationResponseConfigurationContainers {
    }
 
    public static LockConfigurationResponseConfigurationContainers copy$default(
-      LockConfigurationResponseConfigurationContainers var0, String var1, String var2, String var3, String var4, int var5, Object var6
+      LockConfigurationResponseConfigurationContainers containers, String productCode, String serialNumber, String partNumber, String configuration, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = containers.productCode;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.serialNumber;
+      if ((mask & 2) != 0) {
+         serialNumber = containers.serialNumber;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.partNumber;
+      if ((mask & 4) != 0) {
+         partNumber = containers.partNumber;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.configuration;
+      if ((mask & 8) != 0) {
+         configuration = containers.configuration;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return containers.copy(productCode, serialNumber, partNumber, configuration);
    }
 
    @NotNull
@@ -164,14 +164,14 @@ public final class LockConfigurationResponseConfigurationContainers {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LockConfigurationResponseConfigurationContainers var2)) {
+      } else if (!(other instanceof LockConfigurationResponseConfigurationContainers otherContainers)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherContainers.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.serialNumber, var2.serialNumber)) {
+      } else if (!Intrinsics.areEqual(this.serialNumber, otherContainers.serialNumber)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.partNumber, var2.partNumber) ? false : Intrinsics.areEqual(this.configuration, var2.configuration);
+         return !Intrinsics.areEqual(this.partNumber, otherContainers.partNumber) ? false : Intrinsics.areEqual(this.configuration, otherContainers.configuration);
       }
    }
 

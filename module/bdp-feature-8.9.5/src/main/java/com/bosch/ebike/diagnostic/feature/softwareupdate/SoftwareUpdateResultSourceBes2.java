@@ -124,10 +124,10 @@ public final class SoftwareUpdateResultSourceBes2 extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull String p1, @NotNull String p2, @Nullable Continuation<? super BikeIdentifier.Bes2BikeIdentifier> p3) {
-         SoftwareUpdateResultSourceBes2.getBikeIdentifier$1 var4 = new SoftwareUpdateResultSourceBes2.getBikeIdentifier$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         SoftwareUpdateResultSourceBes2.getBikeIdentifier$1 lambda = new SoftwareUpdateResultSourceBes2.getBikeIdentifier$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 }

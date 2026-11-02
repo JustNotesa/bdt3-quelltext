@@ -100,12 +100,12 @@ public sealed interface InspectionCategoryName
          return new InspectionCategoryName.Given(name);
       }
 
-      public static InspectionCategoryName.Given copy$default(InspectionCategoryName.Given var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.name;
+      public static InspectionCategoryName.Given copy$default(InspectionCategoryName.Given given, String name, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            name = given.name;
          }
 
-         return var0.copy(var1);
+         return given.copy(name);
       }
 
       @NotNull
@@ -124,7 +124,7 @@ public sealed interface InspectionCategoryName
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof InspectionCategoryName.Given var2) ? false : Intrinsics.areEqual(this.name, var2.name);
+            return !(other instanceof InspectionCategoryName.Given given) ? false : Intrinsics.areEqual(this.name, given.name);
          }
       }
    }

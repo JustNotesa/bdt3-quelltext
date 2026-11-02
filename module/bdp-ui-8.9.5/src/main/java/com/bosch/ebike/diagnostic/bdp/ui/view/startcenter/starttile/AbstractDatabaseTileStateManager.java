@@ -82,12 +82,12 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       super(bdPropertiesFactory, uiParticipantMixin);
       Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(AbstractDatabaseTileStateManager.DatabaseTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.databaseTileTexts = (AbstractDatabaseTileStateManager.DatabaseTileTextProperties)var10001;
-      var10001 = bdPropertiesFactory.createTextProperties(StartTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.startTileTextProperties = (StartTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(AbstractDatabaseTileStateManager.DatabaseTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.databaseTileTexts = (AbstractDatabaseTileStateManager.DatabaseTileTextProperties)textProperties;
+      textProperties = bdPropertiesFactory.createTextProperties(StartTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.startTileTextProperties = (StartTileTextProperties)textProperties;
    }
 
    @Override
@@ -113,8 +113,8 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
    }
 
    private final Object doUpdateTileState(Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(this.isDbInitDone(), this.readDatabaseInitializationErrors()), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(this.isDbInitDone(), this.readDatabaseInitializationErrors()), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    @Nullable
@@ -124,8 +124,8 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
    }
 
    static Object doUpdateTileState$suspendImpl(AbstractDatabaseTileStateManager $this, States state, Continuation $completion) {
-      Object var10000 = $this.updateTileState($this.getTileState($this.isDbInitDone(), $this.readDatabaseInitializationErrors()), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = $this.updateTileState($this.getTileState($this.isDbInitDone(), $this.readDatabaseInitializationErrors()), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    protected boolean disableIfDongleMissing() {
@@ -159,12 +159,12 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
    }
 
    private final List<ErrorResult> readDatabaseInitializationErrors() {
-      List var10000 = this.getUiParticipantMixin().getBus().read(new InitializationErrors(Database.INSTANCE));
-      if (var10000 == null) {
-         var10000 = CollectionsKt.emptyList();
+      List initializationErrors = this.getUiParticipantMixin().getBus().read(new InitializationErrors(Database.INSTANCE));
+      if (initializationErrors == null) {
+         initializationErrors = CollectionsKt.emptyList();
       }
 
-      return var10000;
+      return initializationErrors;
    }
 
    @Override
@@ -186,7 +186,7 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       }
    }
 
-   private static final void doInit$lambda$0(AbstractDatabaseTileStateManager this$0, Boolean var1) {
+   private static final void doInit$lambda$0(AbstractDatabaseTileStateManager this$0, Boolean hasValidCertificate) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       KotlinBruecke.BuildersKt_launch$default(this$0.getScope(), null, null, new AbstractDatabaseTileStateManager.doInit$3$1(this$0, null), 3, null);
    }
@@ -246,15 +246,15 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractDatabaseTileStateManager var10000 = this.this$0;
-               Continuation var10001 = this;
+               AbstractDatabaseTileStateManager manager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(var10000, var10001) == var2) {
-                  return var2;
+               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(manager, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -307,15 +307,15 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractDatabaseTileStateManager var10000 = this.this$0;
-               Continuation var10001 = this;
+               AbstractDatabaseTileStateManager manager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(var10000, var10001) == var2) {
-                  return var2;
+               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(manager, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -368,15 +368,15 @@ public abstract class AbstractDatabaseTileStateManager extends AbstractStartTile
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               AbstractDatabaseTileStateManager var10000 = this.this$0;
-               Continuation var10001 = this;
+               AbstractDatabaseTileStateManager manager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(var10000, var10001) == var2) {
-                  return var2;
+               if (AbstractDatabaseTileStateManager.access$doUpdateTileState(manager, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:

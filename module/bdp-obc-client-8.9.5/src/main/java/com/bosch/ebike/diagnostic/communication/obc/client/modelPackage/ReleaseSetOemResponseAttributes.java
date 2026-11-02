@@ -73,13 +73,21 @@ public final class ReleaseSetOemResponseAttributes {
       this.updateArtifacts = updateArtifacts;
    }
 
-   public ReleaseSetOemResponseAttributes(String var1, String var2, String var3, String var4, List var5, int var6, DefaultConstructorMarker var7) {
+   public ReleaseSetOemResponseAttributes(
+      String language,
+      String localizedDescription,
+      String name,
+      String minimumBdpVersion,
+      List updateArtifacts,
+      int mask,
+      DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var6 & 1) != 0 ? null : var1),
-         (String)((var6 & 2) != 0 ? null : var2),
-         (String)((var6 & 4) != 0 ? null : var3),
-         (String)((var6 & 8) != 0 ? null : var4),
-         (List)((var6 & 16) != 0 ? null : var5)
+         (String)((mask & 1) != 0 ? null : language),
+         (String)((mask & 2) != 0 ? null : localizedDescription),
+         (String)((mask & 4) != 0 ? null : name),
+         (String)((mask & 8) != 0 ? null : minimumBdpVersion),
+         (List)((mask & 16) != 0 ? null : updateArtifacts)
       );
    }
 
@@ -145,29 +153,36 @@ public final class ReleaseSetOemResponseAttributes {
    }
 
    public static ReleaseSetOemResponseAttributes copy$default(
-      ReleaseSetOemResponseAttributes var0, String var1, String var2, String var3, String var4, List var5, int var6, Object var7
+      ReleaseSetOemResponseAttributes self,
+      String language,
+      String localizedDescription,
+      String name,
+      String minimumBdpVersion,
+      List updateArtifacts,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.language;
+      if ((mask & 1) != 0) {
+         language = self.language;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.localizedDescription;
+      if ((mask & 2) != 0) {
+         localizedDescription = self.localizedDescription;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.name;
+      if ((mask & 4) != 0) {
+         name = self.name;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.minimumBdpVersion;
+      if ((mask & 8) != 0) {
+         minimumBdpVersion = self.minimumBdpVersion;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.updateArtifacts;
+      if ((mask & 16) != 0) {
+         updateArtifacts = self.updateArtifacts;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(language, localizedDescription, name, minimumBdpVersion, updateArtifacts);
    }
 
    @NotNull
@@ -199,16 +214,16 @@ public final class ReleaseSetOemResponseAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReleaseSetOemResponseAttributes var2)) {
+      } else if (!(other instanceof ReleaseSetOemResponseAttributes otherReleaseSetOemResponseAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.language, var2.language)) {
+      } else if (!Intrinsics.areEqual(this.language, otherReleaseSetOemResponseAttributes.language)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.localizedDescription, var2.localizedDescription)) {
+      } else if (!Intrinsics.areEqual(this.localizedDescription, otherReleaseSetOemResponseAttributes.localizedDescription)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherReleaseSetOemResponseAttributes.name)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.minimumBdpVersion, var2.minimumBdpVersion) ? false : Intrinsics.areEqual(this.updateArtifacts, var2.updateArtifacts);
+         return !Intrinsics.areEqual(this.minimumBdpVersion, otherReleaseSetOemResponseAttributes.minimumBdpVersion) ? false : Intrinsics.areEqual(this.updateArtifacts, otherReleaseSetOemResponseAttributes.updateArtifacts);
       }
    }
 

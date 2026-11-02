@@ -58,8 +58,8 @@ public final class EntryDetailsCustomerReportMetaData {
       this.dataModelVersion = dataModelVersion;
    }
 
-   public EntryDetailsCustomerReportMetaData(OffsetDateTime var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public EntryDetailsCustomerReportMetaData(OffsetDateTime toolCreationTimestamp, String toolVersion, String dataModelVersion, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : toolCreationTimestamp), ((mask & 2) != 0 ? null : toolVersion), ((mask & 4) != 0 ? null : dataModelVersion));
    }
 
    @Nullable
@@ -102,21 +102,21 @@ public final class EntryDetailsCustomerReportMetaData {
    }
 
    public static EntryDetailsCustomerReportMetaData copy$default(
-      EntryDetailsCustomerReportMetaData var0, OffsetDateTime var1, String var2, String var3, int var4, Object var5
+      EntryDetailsCustomerReportMetaData instance, OffsetDateTime toolCreationTimestamp, String toolVersion, String dataModelVersion, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.toolCreationTimestamp;
+      if ((mask & 1) != 0) {
+         toolCreationTimestamp = instance.toolCreationTimestamp;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.toolVersion;
+      if ((mask & 2) != 0) {
+         toolVersion = instance.toolVersion;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.dataModelVersion;
+      if ((mask & 4) != 0) {
+         dataModelVersion = instance.dataModelVersion;
       }
 
-      return var0.copy(var1, var2, var3);
+      return instance.copy(toolCreationTimestamp, toolVersion, dataModelVersion);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class EntryDetailsCustomerReportMetaData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsCustomerReportMetaData var2)) {
+      } else if (!(other instanceof EntryDetailsCustomerReportMetaData otherEntryDetailsCustomerReportMetaData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.toolCreationTimestamp, var2.toolCreationTimestamp)) {
+      } else if (!Intrinsics.areEqual(this.toolCreationTimestamp, otherEntryDetailsCustomerReportMetaData.toolCreationTimestamp)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.toolVersion, var2.toolVersion) ? false : Intrinsics.areEqual(this.dataModelVersion, var2.dataModelVersion);
+         return !Intrinsics.areEqual(this.toolVersion, otherEntryDetailsCustomerReportMetaData.toolVersion) ? false : Intrinsics.areEqual(this.dataModelVersion, otherEntryDetailsCustomerReportMetaData.dataModelVersion);
       }
    }
 

@@ -299,24 +299,24 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       this.hardwareVersion = bikeState$default(
          this, this.messageBusWrapper.getHardwareVersion(), null, null, Bes3ComponentAdapterImpl.hardwareVersion$1.INSTANCE, 4, null
       );
-      ReadableDataPoint var10002 = this.messageBusWrapper.getManufacturingDate();
-      MainUseCase[] var6 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      this.manufacturingDate = (BikeState<String>)this.bikeState(var10002, null, SetsKt.setOf(var6), Bes3ComponentAdapterImpl.manufacturingDate$1.INSTANCE);
-      var10002 = this.messageBusWrapper.getProductName();
-      var6 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      this.productName = (BikeState<String>)this.bikeState(var10002, null, SetsKt.setOf(var6), Bes3ComponentAdapterImpl.productName$1.INSTANCE);
+      ReadableDataPoint dataPoint = this.messageBusWrapper.getManufacturingDate();
+      MainUseCase[] useCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      this.manufacturingDate = (BikeState<String>)this.bikeState(dataPoint, null, SetsKt.setOf(useCases), Bes3ComponentAdapterImpl.manufacturingDate$1.INSTANCE);
+      dataPoint = this.messageBusWrapper.getProductName();
+      useCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      this.productName = (BikeState<String>)this.bikeState(dataPoint, null, SetsKt.setOf(useCases), Bes3ComponentAdapterImpl.productName$1.INSTANCE);
    }
 
    public Bes3ComponentAdapterImpl(
-      ComponentMessageBusWrapper var1,
-      MessageBusSchedulerService var2,
-      CoroutineDispatcher var3,
-      DataPointCacheManager.Factory var4,
-      List var5,
-      int var6,
-      DefaultConstructorMarker var7
+      ComponentMessageBusWrapper messageBusWrapper,
+      MessageBusSchedulerService messageBusScheduler,
+      CoroutineDispatcher singleThreadedDispatcher,
+      DataPointCacheManager.Factory dataPointCacheManagerFactory,
+      List additionalDependencies,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, (var6 & 16) != 0 ? CollectionsKt.emptyList() : var5);
+      this(messageBusWrapper, messageBusScheduler, singleThreadedDispatcher, dataPointCacheManagerFactory, (mask & 16) != 0 ? CollectionsKt.emptyList() : additionalDependencies);
    }
 
    @NotNull
@@ -332,7 +332,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
    public abstract MessageBusSchedulerComponent getMessageBusSchedulerComponent$eds_adapter_bes3();
 
    @Nullable
-   public abstract Object readBootloaderState(@NotNull Continuation<? super Unit> var1);
+   public abstract Object readBootloaderState(@NotNull Continuation<? super Unit> $completion);
 
    @NotNull
    @Override
@@ -411,7 +411,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Semver hardwareVersion = this.getHardwareVersion().getValue();
       Semver bootloaderVersion = this.getBootloaderVersion().getValue();
       if (serialNumber != null && productCode != null && softwareVersion != null && hardwareSoftwareVersion != null && bootloaderVersion != null) {
-         Either var10 = Either.right(
+         Either identificationData = Either.right(
             new IdentificationData(
                serialNumber,
                partNumber,
@@ -423,15 +423,15 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
                this.getConnectedState().getValue() == EConnectedState.BOOTLOADER
             )
          );
-         Intrinsics.checkNotNullExpressionValue(var10, "right(\n      Identificat\u2026nnectedState.BOOTLOADER))");
-         return var10;
+         Intrinsics.checkNotNullExpressionValue(identificationData, "right(\n      Identificat\u2026nnectedState.BOOTLOADER))");
+         return identificationData;
       } else {
-         Logger var10000 = LOGGER;
-         Object[] var8 = new Object[]{this.getComponentId(), serialNumber, productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion};
-         var10000.error("One of these is null for {}: {} | {} | {} | {} | {}", var8);
-         Either var9 = Either.left(new ErrorMessage("Base identification data could not be read for " + this.getComponentId()));
-         Intrinsics.checkNotNullExpressionValue(var9, "left(ErrorResult.ErrorMe\u2026 read for $componentId\"))");
-         return var9;
+         Logger logger = LOGGER;
+         Object[] logArguments = new Object[]{this.getComponentId(), serialNumber, productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion};
+         logger.error("One of these is null for {}: {} | {} | {} | {} | {}", logArguments);
+         Either errorResult = Either.left(new ErrorMessage("Base identification data could not be read for " + this.getComponentId()));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "left(ErrorResult.ErrorMe\u2026 read for $componentId\"))");
+         return errorResult;
       }
    }
 
@@ -441,99 +441,99 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       return deleteAllIssues$suspendImpl(this, issueRole, $completion);
    }
 
-   static Object deleteAllIssues$suspendImpl(Bes3ComponentAdapterImpl $this, IssueRole issueRole, Continuation var2) {
+   static Object deleteAllIssues$suspendImpl(Bes3ComponentAdapterImpl $this, IssueRole issueRole, Continuation $completion) {
       Bes3ComponentAdapterImpl.deleteAllIssues$1 $continuation;
       label37: {
-         if (var2 instanceof Bes3ComponentAdapterImpl.deleteAllIssues$1) {
-            $continuation = (Bes3ComponentAdapterImpl.deleteAllIssues$1)var2;
+         if ($completion instanceof Bes3ComponentAdapterImpl.deleteAllIssues$1) {
+            $continuation = (Bes3ComponentAdapterImpl.deleteAllIssues$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new Bes3ComponentAdapterImpl.deleteAllIssues$1($this, var2);
+         $continuation = new Bes3ComponentAdapterImpl.deleteAllIssues$1($this, $completion);
       }
 
-      Bes3ComponentAdapterImpl var16;
-      Either var18;
+      Bes3ComponentAdapterImpl finalReceiver;
+      Either result;
       label31: {
-         Bes3ComponentAdapterImpl var6;
-         Object var10000;
+         Bes3ComponentAdapterImpl receiver;
+         Object deleteAllIssuesResultRaw;
          label40: {
             Object $result = $continuation.result;
-            Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            Bes3ComponentAdapterImpl var7;
-            Object var15;
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Bes3ComponentAdapterImpl andThenReceiver;
+            Object blockReportingResultRaw;
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  var7 = $this;
-                  var6 = $this;
+                  andThenReceiver = $this;
+                  receiver = $this;
                   $continuation.L$0 = $this;
                   $continuation.L$1 = issueRole;
-                  $continuation.L$2 = var6;
-                  $continuation.L$3 = var7;
+                  $continuation.L$2 = receiver;
+                  $continuation.L$3 = andThenReceiver;
                   $continuation.label = 1;
-                  var15 = $this.blockReporting(issueRole, $continuation);
-                  if (var15 == var11) {
-                     return var11;
+                  blockReportingResultRaw = $this.blockReporting(issueRole, $continuation);
+                  if (blockReportingResultRaw == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
-                  var7 = (Bes3ComponentAdapterImpl)$continuation.L$3;
-                  var6 = (Bes3ComponentAdapterImpl)$continuation.L$2;
+                  andThenReceiver = (Bes3ComponentAdapterImpl)$continuation.L$3;
+                  receiver = (Bes3ComponentAdapterImpl)$continuation.L$2;
                   issueRole = (IssueRole)$continuation.L$1;
                   $this = (Bes3ComponentAdapterImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var15 = $result;
+                  blockReportingResultRaw = $result;
                   break;
                case 2:
-                  var6 = (Bes3ComponentAdapterImpl)$continuation.L$0;
+                  receiver = (Bes3ComponentAdapterImpl)$continuation.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  deleteAllIssuesResultRaw = $result;
                   break label40;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Object var8 = var15;
-            var16 = var6;
-            Either $this$andThenKt$iv = var7.guardIssueReturn((Either<ErrorResult, ExecuteInformationManagerCommandReturn>)var8);
+            Object blockReportingResult = blockReportingResultRaw;
+            finalReceiver = receiver;
+            Either $this$andThenKt$iv = andThenReceiver.guardIssueReturn((Either<ErrorResult, ExecuteInformationManagerCommandReturn>)blockReportingResult);
             if ($this$andThenKt$iv.isLeft()) {
-               var18 = $this$andThenKt$iv.coerceLeft();
-               Intrinsics.checkNotNullExpressionValue(var18, "{\n    this.coerceLeft()\n  }");
+               result = $this$andThenKt$iv.coerceLeft();
+               Intrinsics.checkNotNullExpressionValue(result, "{\n    this.coerceLeft()\n  }");
                break label31;
             }
 
-            ExecuteInformationManagerCommandReturn var10001 = (ExecuteInformationManagerCommandReturn)$this$andThenKt$iv.getRight();
-            var6 = var6;
-            $continuation.L$0 = var6;
+            ExecuteInformationManagerCommandReturn commandReturn = (ExecuteInformationManagerCommandReturn)$this$andThenKt$iv.getRight();
+            receiver = receiver;
+            $continuation.L$0 = receiver;
             $continuation.L$1 = null;
             $continuation.L$2 = null;
             $continuation.L$3 = null;
             $continuation.label = 2;
-            var10000 = $this.deleteAllIssuesCommand(issueRole, $continuation);
-            if (var10000 == var11) {
-               return var11;
+            deleteAllIssuesResultRaw = $this.deleteAllIssuesCommand(issueRole, $continuation);
+            if (deleteAllIssuesResultRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         var18 = (Either)var10000;
-         var16 = var6;
+         result = (Either)deleteAllIssuesResultRaw;
+         finalReceiver = receiver;
       }
 
-      Either var17 = var16.guardIssueReturn(var18).discard();
-      Intrinsics.checkNotNullExpressionValue(var17, "blockReporting(issueRole\u2026rdIssueReturn().discard()");
-      return var17;
+      Either discardedResult = finalReceiver.guardIssueReturn(result).discard();
+      Intrinsics.checkNotNullExpressionValue(discardedResult, "blockReporting(issueRole\u2026rdIssueReturn().discard()");
+      return discardedResult;
    }
 
    private final Either<ErrorResult, ExecuteInformationManagerCommandReturn> guardIssueReturn(
       Either<ErrorResult, ExecuteInformationManagerCommandReturn> $this$guardIssueReturn
    ) {
-      Either var10000 = $this$guardIssueReturn.guard(Bes3ComponentAdapterImpl::guardIssueReturn$lambda$1, Bes3ComponentAdapterImpl::guardIssueReturn$lambda$2);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this.guard({ it.returnVa\u2026ror(it.returnValue)\n    }");
-      return var10000;
+      Either guardedResult = $this$guardIssueReturn.guard(Bes3ComponentAdapterImpl::guardIssueReturn$lambda$1, Bes3ComponentAdapterImpl::guardIssueReturn$lambda$2);
+      Intrinsics.checkNotNullExpressionValue(guardedResult, "this.guard({ it.returnVa\u2026ror(it.returnValue)\n    }");
+      return guardedResult;
    }
 
    private final Object blockReporting(IssueRole issueRole, Continuation<? super Either<ErrorResult, ExecuteInformationManagerCommandReturn>> $completion) {
@@ -615,7 +615,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes3ComponentAdapterImpl $this = this;
       boolean connectedInApplication = false;
       Mutex $this$withLock_u24default$iv;
@@ -634,8 +634,8 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
             $continuation.L$2 = $this$withLock_u24default$iv;
             $continuation.I$0 = connectedInApplication ? 1 : 0;
             $continuation.label = 1;
-            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var11) {
-               return var11;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             step = 1;
@@ -669,13 +669,13 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       try {
          if (step == 1 || step == 2) {
             if (step == 1) {
-               DataPointCacheManager var12 = $this.dataPointCacheManager;
+               DataPointCacheManager cacheManager = $this.dataPointCacheManager;
                $continuation.L$0 = $this;
                $continuation.L$1 = newConnected;
                $continuation.L$2 = $this$withLock_u24default$iv;
                $continuation.label = 2;
-               if (var12.connectedEvent(connectedInApplication, $continuation) == var11) {
-                  return var11;
+               if (cacheManager.connectedEvent(connectedInApplication, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             } else {
                ResultKt.throwOnFailure($result);
@@ -686,8 +686,8 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
                $continuation.L$1 = newConnected;
                $continuation.L$2 = $this$withLock_u24default$iv;
                $continuation.label = 3;
-               if ($this.readBootloaderState($continuation) == var11) {
-                  return var11;
+               if ($this.readBootloaderState($continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
          } else if (step == 3) {
@@ -695,22 +695,22 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          }
 
          if (step != 4) {
-            MainUseCase var13 = $this.currentUseCase;
+            MainUseCase useCase = $this.currentUseCase;
             $continuation.L$0 = $this$withLock_u24default$iv;
             $continuation.L$1 = null;
             $continuation.L$2 = null;
             $continuation.label = 4;
-            if ($this.onUseCaseChanged(newConnected, var13, $continuation) == var11) {
-               return var11;
+            if ($this.onUseCaseChanged(newConnected, useCase, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else {
             ResultKt.throwOnFailure($result);
          }
 
-         Unit var7 = Unit.INSTANCE;
-      } catch (Throwable var14) {
+         Unit unit = Unit.INSTANCE;
+      } catch (Throwable throwable) {
          $this$withLock_u24default$iv.unlock(owner$iv);
-         throw var14;
+         throw throwable;
       }
 
       $this$withLock_u24default$iv.unlock(owner$iv);
@@ -741,7 +741,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       }
 
       Object $result = $continuation.result;
-      Object var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes3ComponentAdapterImpl $this = this;
       Mutex $this$withLock_u24default$iv;
       Object owner$iv;
@@ -756,8 +756,8 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
             $continuation.L$1 = newUseCase;
             $continuation.L$2 = $this$withLock_u24default$iv;
             $continuation.label = 1;
-            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == var10) {
-               return var10;
+            if ($this$withLock_u24default$iv.lock(owner$iv, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             step = 1;
@@ -789,35 +789,35 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       try {
          if (step == 1) {
             $this.currentUseCase = newUseCase;
-            DataPointCacheManager var11 = $this.dataPointCacheManager;
+            DataPointCacheManager cacheManager = $this.dataPointCacheManager;
             $continuation.L$0 = $this;
             $continuation.L$1 = newUseCase;
             $continuation.L$2 = $this$withLock_u24default$iv;
             $continuation.label = 2;
-            if (var11.mainUseCaseEvent(newUseCase, $continuation) == var10) {
-               return var10;
+            if (cacheManager.mainUseCaseEvent(newUseCase, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else if (step == 2) {
             ResultKt.throwOnFailure($result);
          }
 
          if (step != 3) {
-            EConnectedState var12 = (EConnectedState)$this.getConnectedState().getValue();
+            EConnectedState connectedState = (EConnectedState)$this.getConnectedState().getValue();
             $continuation.L$0 = $this$withLock_u24default$iv;
             $continuation.L$1 = null;
             $continuation.L$2 = null;
             $continuation.label = 3;
-            if ($this.onUseCaseChanged(var12, newUseCase, $continuation) == var10) {
-               return var10;
+            if ($this.onUseCaseChanged(connectedState, newUseCase, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          } else {
             ResultKt.throwOnFailure($result);
          }
 
-         Unit var6 = Unit.INSTANCE;
-      } catch (Throwable var13) {
+         Unit unit = Unit.INSTANCE;
+      } catch (Throwable throwable) {
          $this$withLock_u24default$iv.unlock(owner$iv);
-         throw var13;
+         throw throwable;
       }
 
       $this$withLock_u24default$iv.unlock(owner$iv);
@@ -843,26 +843,26 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(dp, "dp");
       Intrinsics.checkNotNullParameter(useCases, "useCases");
       Intrinsics.checkNotNullParameter(readTransformer, "readTransformer");
-      BikeStateImpl var5 = new BikeStateImpl<>(
+      BikeStateImpl bikeStateImpl = new BikeStateImpl<>(
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, useCases, readTransformer
       );
-      BikeStateImpl p0 = var5;
+      BikeStateImpl p0 = bikeStateImpl;
       this.dataPointCreated(p0);
-      return var5;
+      return bikeStateImpl;
    }
 
    public static BikeStateImpl bikeState$default(
-      Bes3ComponentAdapterImpl var0, ReadableDataPoint var1, Object var2, Set var3, Function1 var4, int var5, Object var6
+      Bes3ComponentAdapterImpl $this, ReadableDataPoint dp, Object defaultValue, Set useCases, Function1 readTransformer, int mask, Object marker
    ) {
-      if (var6 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: bikeState");
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = SetsKt.emptySet();
+      if ((mask & 4) != 0) {
+         useCases = SetsKt.emptySet();
       }
 
-      return var0.bikeState(var1, var2, var3, var4);
+      return $this.bikeState(dp, defaultValue, useCases, readTransformer);
    }
 
    @NotNull
@@ -877,26 +877,26 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(writeTransformer, "writeTransformer");
       Intrinsics.checkNotNullParameter(useCases, "useCases");
       Intrinsics.checkNotNullParameter(readTransformer, "readTransformer");
-      BikeStateImplWritable var6 = new BikeStateImplWritable<>(
+      BikeStateImplWritable bikeStateWritableImpl = new BikeStateImplWritable<>(
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, writeTransformer, useCases, readTransformer
       );
-      BikeStateImpl p0 = var6;
+      BikeStateImpl p0 = bikeStateWritableImpl;
       this.dataPointCreated(p0);
-      return var6;
+      return bikeStateWritableImpl;
    }
 
    public static BikeStateImplWritable bikeStateWritable$default(
-      Bes3ComponentAdapterImpl var0, ReadableWritableDataPoint var1, Object var2, Function1 var3, Set var4, Function1 var5, int var6, Object var7
+      Bes3ComponentAdapterImpl $this, ReadableWritableDataPoint dp, Object defaultValue, Function1 writeTransformer, Set useCases, Function1 readTransformer, int mask, Object marker
    ) {
-      if (var7 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: bikeStateWritable");
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = SetsKt.emptySet();
+      if ((mask & 8) != 0) {
+         useCases = SetsKt.emptySet();
       }
 
-      return var0.bikeStateWritable(var1, var2, var3, var4, var5);
+      return $this.bikeStateWritable(dp, defaultValue, writeTransformer, useCases, readTransformer);
    }
 
    @NotNull
@@ -909,26 +909,26 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(dp, "dp");
       Intrinsics.checkNotNullParameter(useCases, "useCases");
       Intrinsics.checkNotNullParameter(readTransformer, "readTransformer");
-      BikeStateImplSubscribable var5 = new BikeStateImplSubscribable<>(
+      BikeStateImplSubscribable bikeStateSubscribableImpl = new BikeStateImplSubscribable<>(
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, useCases, readTransformer
       );
-      BikeStateImpl p0 = var5;
+      BikeStateImpl p0 = bikeStateSubscribableImpl;
       this.dataPointCreated(p0);
-      return var5;
+      return bikeStateSubscribableImpl;
    }
 
    public static BikeStateImplSubscribable bikeStateSubscribable$default(
-      Bes3ComponentAdapterImpl var0, ReadableSubscribableDataPoint var1, Object var2, Set var3, Function1 var4, int var5, Object var6
+      Bes3ComponentAdapterImpl $this, ReadableSubscribableDataPoint dp, Object defaultValue, Set useCases, Function1 readTransformer, int mask, Object marker
    ) {
-      if (var6 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: bikeStateSubscribable");
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = SetsKt.emptySet();
+      if ((mask & 4) != 0) {
+         useCases = SetsKt.emptySet();
       }
 
-      return var0.bikeStateSubscribable(var1, var2, var3, var4);
+      return $this.bikeStateSubscribable(dp, defaultValue, useCases, readTransformer);
    }
 
    @NotNull
@@ -943,35 +943,35 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       Intrinsics.checkNotNullParameter(writeTransformer, "writeTransformer");
       Intrinsics.checkNotNullParameter(useCases, "useCases");
       Intrinsics.checkNotNullParameter(readTransformer, "readTransformer");
-      BikeStateImplWritableSubscribable var6 = new BikeStateImplWritableSubscribable<>(
+      BikeStateImplWritableSubscribable bikeStateWritableSubscribableImpl = new BikeStateImplWritableSubscribable<>(
          this.getConnectedState(), this.singleThreadedDispatcher, this.messageBusScheduler, dp, defaultValue, writeTransformer, useCases, readTransformer
       );
-      BikeStateImpl p0 = var6;
+      BikeStateImpl p0 = bikeStateWritableSubscribableImpl;
       this.dataPointCreated(p0);
-      return var6;
+      return bikeStateWritableSubscribableImpl;
    }
 
    public static BikeStateImplWritableSubscribable bikeStateWritableSubscribable$default(
-      Bes3ComponentAdapterImpl var0, ReadableWritableSubscribableDataPoint var1, Object var2, Function1 var3, Set var4, Function1 var5, int var6, Object var7
+      Bes3ComponentAdapterImpl $this, ReadableWritableSubscribableDataPoint dp, Object defaultValue, Function1 writeTransformer, Set useCases, Function1 readTransformer, int mask, Object marker
    ) {
-      if (var7 != null) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: bikeStateWritableSubscribable");
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = SetsKt.emptySet();
+      if ((mask & 8) != 0) {
+         useCases = SetsKt.emptySet();
       }
 
-      return var0.bikeStateWritableSubscribable(var1, var2, var3, var4, var5);
+      return $this.bikeStateWritableSubscribable(dp, defaultValue, writeTransformer, useCases, readTransformer);
    }
 
    @Nullable
    protected final <K, T> Object callMessageBusRpc(
       @NotNull CallableDataPoint<K, T> dp, K arg, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, T>> $completion
    ) {
-      Continuation var5 = $completion;
-      SafeContinuation var6 = new SafeContinuation(IntrinsicsKt.intercepted(var5));
-      Continuation cont = var6;
+      Continuation completion = $completion;
+      SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(completion));
+      Continuation cont = safeContinuation;
       this.messageBusScheduler
          .receiveRequest(
             (RequestSuspend<?>)(
@@ -985,12 +985,12 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
                )
             )
          );
-      Object var10000 = var6.getOrThrow();
-      if (var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+      Object result = safeContinuation.getOrThrow();
+      if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
          DebugProbesKt.probeCoroutineSuspended($completion);
       }
 
-      return var10000;
+      return result;
    }
 
    protected final void subscribe(@NotNull BikeStateSubscriber $this$subscribe) {
@@ -1003,9 +1003,9 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
    }
 
    private static final ErrorResult guardIssueReturn$lambda$2(ExecuteInformationManagerCommandReturn it) {
-      DiagnosticReturnValueEnum var10002 = it.getReturnValue();
-      Intrinsics.checkNotNullExpressionValue(var10002, "it.returnValue");
-      return new Bes3ComponentAdapterImpl.InformationManagerError(var10002);
+      DiagnosticReturnValueEnum returnValue = it.getReturnValue();
+      Intrinsics.checkNotNullExpressionValue(returnValue, "it.returnValue");
+      return new Bes3ComponentAdapterImpl.InformationManagerError(returnValue);
    }
 
    public static final Object access$blockReporting(Bes3ComponentAdapterImpl $this, IssueRole issueRole, Continuation $completion) {
@@ -1124,13 +1124,13 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       }
 
       public static Bes3ComponentAdapterImpl.InformationManagerError copy$default(
-         Bes3ComponentAdapterImpl.InformationManagerError var0, DiagnosticReturnValueEnum var1, int var2, Object var3
+         Bes3ComponentAdapterImpl.InformationManagerError $this, DiagnosticReturnValueEnum e, int mask, Object marker
       ) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.e;
+         if ((mask & 1) != 0) {
+            e = $this.e;
          }
 
-         return var0.copy(var1);
+         return $this.copy(e);
       }
 
       @NotNull
@@ -1149,7 +1149,7 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof Bes3ComponentAdapterImpl.InformationManagerError var2) ? false : this.e == var2.e;
+            return !(other instanceof Bes3ComponentAdapterImpl.InformationManagerError otherError) ? false : this.e == otherError.e;
          }
       }
    }
@@ -1227,9 +1227,9 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3ComponentAdapterImpl.callMessageBusRpc$2$1 var3 = new Bes3ComponentAdapterImpl.callMessageBusRpc$2$1(this.$cont, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes3ComponentAdapterImpl.callMessageBusRpc$2$1 continuation = new Bes3ComponentAdapterImpl.callMessageBusRpc$2$1(this.$cont, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -1522,12 +1522,12 @@ public abstract class Bes3ComponentAdapterImpl extends AbstractService implement
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.values().length];
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.BOSCH.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.OEM.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.SP.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.IssueRole.IBD.ordinal()] = 4;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

@@ -88,9 +88,9 @@ public final class HardwareDetailFormatterNew {
    @NotNull
    public final String getDescription(@NotNull BdDetailInfoNew<?, ?> bdDetailInfo) {
       Intrinsics.checkNotNullParameter(bdDetailInfo, "bdDetailInfo");
-      String var10000 = bdDetailInfo.getLabel().get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bdDetailInfo.label.get()");
-      return var10000;
+      String label = bdDetailInfo.getLabel().get();
+      Intrinsics.checkNotNullExpressionValue(label, "bdDetailInfo.label.get()");
+      return label;
    }
 
    @NotNull
@@ -111,23 +111,23 @@ public final class HardwareDetailFormatterNew {
       // Kotlin-Enum-when (WhenMappings.$EnumSwitchMapping$0): NOT_AVAILABLE->1, NOT_APPLICABLE->2, PASSED->3, sonst 'default'
       switch (this.detailFormatterFilter.filterDetail(bdDetailInfo, bdDetailList, dependencies)) {
          case NOT_AVAILABLE:
-            String var9 = this.sharedPropertiesTexts.notAvailable().get();
-            Intrinsics.checkNotNullExpressionValue(var9, "sharedPropertiesTexts.notAvailable().get()");
-            return var9;
+            String notAvailableText = this.sharedPropertiesTexts.notAvailable().get();
+            Intrinsics.checkNotNullExpressionValue(notAvailableText, "sharedPropertiesTexts.notAvailable().get()");
+            return notAvailableText;
          case NOT_APPLICABLE:
-            String var8 = this.configurationDetailsI18n.getTranslation().defaultValue().get();
-            Intrinsics.checkNotNullExpressionValue(var8, "configurationDetailsI18n\u2026tion.defaultValue().get()");
-            return var8;
+            String notApplicableText = this.configurationDetailsI18n.getTranslation().defaultValue().get();
+            Intrinsics.checkNotNullExpressionValue(notApplicableText, "configurationDetailsI18n\u2026tion.defaultValue().get()");
+            return notApplicableText;
          case PASSED:
          default:
             if (rawValue == null) {
-               String var7 = this.sharedPropertiesTexts.notAvailable().get();
-               Intrinsics.checkNotNullExpressionValue(var7, "sharedPropertiesTexts.notAvailable().get()");
-               return var7;
+               String notAvailableTextForNullValue = this.sharedPropertiesTexts.notAvailable().get();
+               Intrinsics.checkNotNullExpressionValue(notAvailableTextForNullValue, "sharedPropertiesTexts.notAvailable().get()");
+               return notAvailableTextForNullValue;
             } else {
-               Object var10000 = bdDetailInfo.getConverter().invoke(rawValue);
-               Intrinsics.checkNotNull(var10000);
-               Object value = var10000;
+               Object convertedValue = bdDetailInfo.getConverter().invoke(rawValue);
+               Intrinsics.checkNotNull(convertedValue);
+               Object value = convertedValue;
                UnitHint unitHint = bdDetailInfo.getUnitHint();
                return value instanceof Number
                   ? this.unitWrapper.formatNumberWithUnit((Number)value, unitHint, bdDetailInfo.getNumberFormat())
@@ -137,27 +137,27 @@ public final class HardwareDetailFormatterNew {
    }
 
    private final String translateByType(Object value) {
-      String var10000;
+      String translatedText;
       if (value instanceof BooleanText) {
-         var10000 = this.translateBooleanText((BooleanText)value);
+         translatedText = this.translateBooleanText((BooleanText)value);
       } else {
          if (value instanceof Semver && ((Semver)value).getBuild() != null) {
-            var10000 = ((Semver)value).getBuild();
-            Intrinsics.checkNotNullExpressionValue(var10000, "value.build");
-            if (var10000.length() > 0) {
+            translatedText = ((Semver)value).getBuild();
+            Intrinsics.checkNotNullExpressionValue(translatedText, "value.build");
+            if (translatedText.length() > 0) {
                return ((Semver)value).getMajor() + "." + ((Semver)value).getMinor() + "." + ((Semver)value).getPatch() + "." + ((Semver)value).getBuild();
             }
          }
 
-         var10000 = value.toString();
+         translatedText = value.toString();
       }
 
-      return var10000;
+      return translatedText;
    }
 
    private final String translateBooleanText(BooleanText value) {
-      String var10000 = this.configurationDetailsI18n.translate(value).get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n.translate(value).get()");
-      return var10000;
+      String translatedText = this.configurationDetailsI18n.translate(value).get();
+      Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n.translate(value).get()");
+      return translatedText;
    }
 }

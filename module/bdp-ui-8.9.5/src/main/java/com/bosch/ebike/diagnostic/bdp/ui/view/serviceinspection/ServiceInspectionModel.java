@@ -129,9 +129,9 @@ public final class ServiceInspectionModel extends BdModel {
 
    @NotNull
    public final ReadOnlyObjectProperty<ServiceInspectionResult> getServiceInspectionResult() {
-      ReadOnlyObjectProperty var10000 = this._serviceInspectionResult.getReadOnlyProperty();
-      Intrinsics.checkNotNullExpressionValue(var10000, "_serviceInspectionResult.readOnlyProperty");
-      return var10000;
+      ReadOnlyObjectProperty serviceInspectionResultProperty = this._serviceInspectionResult.getReadOnlyProperty();
+      Intrinsics.checkNotNullExpressionValue(serviceInspectionResultProperty, "_serviceInspectionResult.readOnlyProperty");
+      return serviceInspectionResultProperty;
    }
 
    @NotNull
@@ -242,8 +242,8 @@ public final class ServiceInspectionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionModel.setMainUseCase$1 var3 = new ServiceInspectionModel.setMainUseCase$1(this.this$0, $completion);
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionModel.setMainUseCase$1 continuation = new ServiceInspectionModel.setMainUseCase$1(this.this$0, $completion);
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -308,10 +308,10 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull List<InspectionCategory> p2,
          @Nullable Continuation<? super Pair<? extends BikeIdentifier, ? extends List<InspectionCategory>>> p3
       ) {
-         ServiceInspectionModel.startSubscriptions$1 var4 = new ServiceInspectionModel.startSubscriptions$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ServiceInspectionModel.startSubscriptions$1 continuation = new ServiceInspectionModel.startSubscriptions$1(p3);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -354,19 +354,19 @@ public final class ServiceInspectionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          Pair it;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                it = (Pair)this.L$0;
-               CoroutineContext var10000 = ServiceInspectionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ServiceInspectionModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ServiceInspectionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ServiceInspectionModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.L$0 = it;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -383,13 +383,13 @@ public final class ServiceInspectionModel extends BdModel {
          if (it.getFirst() == null) {
             AbstractService.Companion.getLOGGER().error("No bike id available on changed components.");
          } else {
-            CoroutineContext var4 = ServiceInspectionModel.access$getJavaFx(this.this$0);
-            Function2 var5 = new ServiceInspectionModel.startSubscriptions$2.$2(this.this$0, it, null);
-            Continuation var6 = this;
+            CoroutineContext categoriesContext = ServiceInspectionModel.access$getJavaFx(this.this$0);
+            Function2 categoriesBlock = new ServiceInspectionModel.startSubscriptions$2.$2(this.this$0, it, null);
+            Continuation categoriesContinuation = this;
             this.L$0 = null;
             this.label = 2;
-            if (BuildersKt.withContext(var4, var5, var6) == var3) {
-               return var3;
+            if (BuildersKt.withContext(categoriesContext, categoriesBlock, categoriesContinuation) == suspended) {
+               return suspended;
             }
          }
 
@@ -399,9 +399,9 @@ public final class ServiceInspectionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionModel.startSubscriptions$2 var3 = new ServiceInspectionModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionModel.startSubscriptions$2 continuation = new ServiceInspectionModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -453,8 +453,8 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceInspectionModel.startSubscriptions$2.$1 var3 = new ServiceInspectionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ServiceInspectionModel.startSubscriptions$2.$1 continuation = new ServiceInspectionModel.startSubscriptions$2.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -497,11 +497,11 @@ public final class ServiceInspectionModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  ObjectProperty var10000 = this.this$0.getBikeInspectionCategories();
-                  List var10003 = this.$it.getSecond();
-                  Object var10004 = this.$it.getFirst();
-                  Intrinsics.checkNotNull(var10004);
-                  var10000.setValue(new BikeInspectionCategories(var10003, (BikeIdentifier)var10004));
+                  ObjectProperty bikeInspectionCategoriesProperty = this.this$0.getBikeInspectionCategories();
+                  List components = this.$it.getSecond();
+                  Object bikeIdentifier = this.$it.getFirst();
+                  Intrinsics.checkNotNull(bikeIdentifier);
+                  bikeInspectionCategoriesProperty.setValue(new BikeInspectionCategories(components, (BikeIdentifier)bikeIdentifier));
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -511,8 +511,8 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceInspectionModel.startSubscriptions$2.$2 var3 = new ServiceInspectionModel.startSubscriptions$2.$2(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ServiceInspectionModel.startSubscriptions$2.$2 continuation = new ServiceInspectionModel.startSubscriptions$2.$2(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -551,17 +551,17 @@ public final class ServiceInspectionModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                ServiceInspectionResult it = (ServiceInspectionResult)this.L$0;
-               CoroutineContext var10000 = ServiceInspectionModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ServiceInspectionModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ServiceInspectionModel.access$getJavaFx(this.this$0);
+               Function2 block = new ServiceInspectionModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -577,9 +577,9 @@ public final class ServiceInspectionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionModel.startSubscriptions$3 var3 = new ServiceInspectionModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionModel.startSubscriptions$3 continuation = new ServiceInspectionModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -631,8 +631,8 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceInspectionModel.startSubscriptions$3.$1 var3 = new ServiceInspectionModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ServiceInspectionModel.startSubscriptions$3.$1 continuation = new ServiceInspectionModel.startSubscriptions$3.$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -689,9 +689,9 @@ public final class ServiceInspectionModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceInspectionModel.startSubscriptions$4 var3 = new ServiceInspectionModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ServiceInspectionModel.startSubscriptions$4 continuation = new ServiceInspectionModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -728,17 +728,17 @@ public final class ServiceInspectionModel extends BdModel {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   boolean it = this.Z$0;
-                  CoroutineContext var10000 = ServiceInspectionModel.access$getJavaFx(this.this$0);
-                  Function2 var10001 = new ServiceInspectionModel.startSubscriptions$4.$1$$1(this.this$0, it, null);
-                  Continuation var10002 = this;
+                  CoroutineContext context = ServiceInspectionModel.access$getJavaFx(this.this$0);
+                  Function2 block = new ServiceInspectionModel.startSubscriptions$4.$1$$1(this.this$0, it, null);
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                     return var3;
+                  if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:
@@ -754,9 +754,9 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceInspectionModel.startSubscriptions$4.$1 var3 = new ServiceInspectionModel.startSubscriptions$4.$1(this.this$0, $completion);
-            var3.Z$0 = (Boolean)value;
-            return (Continuation<Unit>)(Object)var3;
+            ServiceInspectionModel.startSubscriptions$4.$1 continuation = new ServiceInspectionModel.startSubscriptions$4.$1(this.this$0, $completion);
+            continuation.Z$0 = (Boolean)value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -814,8 +814,8 @@ public final class ServiceInspectionModel extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceInspectionModel.startSubscriptions$4.$1$$1 var3 = new ServiceInspectionModel.startSubscriptions$4.$1$$1(this.this$0, this.$it, $completion);
-            return (Continuation<Unit>)(Object)var3;
+            ServiceInspectionModel.startSubscriptions$4.$1$$1 continuation = new ServiceInspectionModel.startSubscriptions$4.$1$$1(this.this$0, this.$it, $completion);
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

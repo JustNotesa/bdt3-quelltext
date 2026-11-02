@@ -45,8 +45,8 @@ public final class CustomerReportDataPointValue {
       this.value = value;
    }
 
-   public CustomerReportDataPointValue(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public CustomerReportDataPointValue(String id, String value, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : id), ((mask & 2) != 0 ? null : value));
    }
 
    @Nullable
@@ -74,16 +74,16 @@ public final class CustomerReportDataPointValue {
       return new CustomerReportDataPointValue(id, value);
    }
 
-   public static CustomerReportDataPointValue copy$default(CustomerReportDataPointValue var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.id;
+   public static CustomerReportDataPointValue copy$default(CustomerReportDataPointValue instance, String id, String value, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = instance.id;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.value;
+      if ((mask & 2) != 0) {
+         value = instance.value;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(id, value);
    }
 
    @NotNull
@@ -102,10 +102,10 @@ public final class CustomerReportDataPointValue {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CustomerReportDataPointValue var2)) {
+      } else if (!(other instanceof CustomerReportDataPointValue otherDataPointValue)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.value, var2.value);
+         return !Intrinsics.areEqual(this.id, otherDataPointValue.id) ? false : Intrinsics.areEqual(this.value, otherDataPointValue.value);
       }
    }
 

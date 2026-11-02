@@ -58,8 +58,8 @@ public final class CoroutinesModule extends AbstractModule {
    }
 
    static {
-      Key var1 = CoroutineExceptionHandler.Key;
-      coroutineExceptionHandler = new CoroutinesModule$special$$inlined$CoroutineExceptionHandler$1(var1);
+      Key key = CoroutineExceptionHandler.Key;
+      coroutineExceptionHandler = new CoroutinesModule$special$$inlined$CoroutineExceptionHandler$1(key);
    }
 
    @Metadata(

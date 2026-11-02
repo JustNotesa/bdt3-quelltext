@@ -45,6 +45,6 @@ public class ConfigurationConfirmPopup extends BdJavaViewPopup<ConfigurationConf
    }
 
    public interface Provider {
-      ConfigurationConfirmPopup get(Consumer<ConfigurationMovingUserChoice> var1, CompletableFuture<ConfigurationMovingUserChoice> var2, ConfigurationData var3);
+      ConfigurationConfirmPopup get(Consumer<ConfigurationMovingUserChoice> consumer, CompletableFuture<ConfigurationMovingUserChoice> future, ConfigurationData data);
    }
 }

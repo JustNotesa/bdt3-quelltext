@@ -175,12 +175,12 @@ public abstract sealed class BctDetailId<T>
          return new BctDetailId.WrappedHardwareDetailId<>(hardwareDetailId);
       }
 
-      public static BctDetailId.WrappedHardwareDetailId copy$default(BctDetailId.WrappedHardwareDetailId var0, HardwareDetailId var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.hardwareDetailId;
+      public static BctDetailId.WrappedHardwareDetailId copy$default(BctDetailId.WrappedHardwareDetailId this$0, HardwareDetailId hardwareDetailId, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            hardwareDetailId = this$0.hardwareDetailId;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(hardwareDetailId);
       }
 
       @NotNull
@@ -199,7 +199,7 @@ public abstract sealed class BctDetailId<T>
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BctDetailId.WrappedHardwareDetailId var2) ? false : Intrinsics.areEqual(this.hardwareDetailId, var2.hardwareDetailId);
+            return !(other instanceof BctDetailId.WrappedHardwareDetailId otherWrappedHardwareDetailId) ? false : Intrinsics.areEqual(this.hardwareDetailId, otherWrappedHardwareDetailId.hardwareDetailId);
          }
       }
    }

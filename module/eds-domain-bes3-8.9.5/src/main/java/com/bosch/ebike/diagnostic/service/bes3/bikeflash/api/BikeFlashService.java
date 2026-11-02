@@ -54,19 +54,19 @@ public interface BikeFlashService extends IService {
    StateFlow<Bes3BikeUpdate> getCurrentProgress();
 
    @NotNull
-   Either<ErrorResult, Bes3BikeUpdate> uploadConfiguration(@NotNull BikeFlashUploadArgs.Configuration var1);
+   Either<ErrorResult, Bes3BikeUpdate> uploadConfiguration(@NotNull BikeFlashUploadArgs.Configuration configArgs);
 
    @NotNull
-   Either<ErrorResult, Bes3BikeUpdate> uploadAndApplyResources(@NotNull BikeFlashUploadArgs.Direct var1, @Nullable TransferDetails var2);
+   Either<ErrorResult, Bes3BikeUpdate> uploadAndApplyResources(@NotNull BikeFlashUploadArgs.Direct directArgs, @Nullable TransferDetails customDetails);
 
    @NotNull
-   Either<ErrorResult, Bes3BikeUpdate> uploadAndApplyResources(@NotNull BikeFlashUploadArgs.Direct var1);
+   Either<ErrorResult, Bes3BikeUpdate> uploadAndApplyResources(@NotNull BikeFlashUploadArgs.Direct directArgs);
 
    @NotNull
-   Either<ErrorResult, Bes3BikeUpdate> uploadConfigurationContainers(@NotNull BikeFlashUploadArgs.ConfigurationContainers var1);
+   Either<ErrorResult, Bes3BikeUpdate> uploadConfigurationContainers(@NotNull BikeFlashUploadArgs.ConfigurationContainers configContainers);
 
    @NotNull
-   Either<ErrorResult, Unit> createErrorProgress(@NotNull ErrorResult var1);
+   Either<ErrorResult, Unit> createErrorProgress(@NotNull ErrorResult e);
 
    @NotNull
    Either<ErrorResult, Unit> clearProgress();

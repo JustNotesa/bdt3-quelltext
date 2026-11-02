@@ -47,10 +47,10 @@ public final class GetOrRenewCertificateResponseDataAttributesCertificateAuthori
       this.certificate = certificate;
    }
 
-   public GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain(String var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain(String ownerId, String certificate, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : ownerId),
+         (String)((mask & 2) != 0 ? null : certificate)
       );
    }
 
@@ -82,17 +82,17 @@ public final class GetOrRenewCertificateResponseDataAttributesCertificateAuthori
    }
 
    public static GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain copy$default(
-      GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain var0, String var1, String var2, int var3, Object var4
+      GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain self, String ownerId, String certificate, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.ownerId;
+      if ((mask & 1) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificate;
+      if ((mask & 2) != 0) {
+         certificate = self.certificate;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(ownerId, certificate);
    }
 
    @NotNull
@@ -111,10 +111,10 @@ public final class GetOrRenewCertificateResponseDataAttributesCertificateAuthori
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain var2)) {
+      } else if (!(other instanceof GetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain otherGetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.ownerId, var2.ownerId) ? false : Intrinsics.areEqual(this.certificate, var2.certificate);
+         return !Intrinsics.areEqual(this.ownerId, otherGetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain.ownerId) ? false : Intrinsics.areEqual(this.certificate, otherGetOrRenewCertificateResponseDataAttributesCertificateAuthorityChain.certificate);
       }
    }
 

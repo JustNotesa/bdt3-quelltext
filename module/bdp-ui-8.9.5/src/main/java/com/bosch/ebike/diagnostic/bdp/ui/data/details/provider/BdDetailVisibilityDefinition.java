@@ -155,10 +155,10 @@ public abstract sealed class BdDetailVisibilityDefinition
          }
 
          @NotNull
-         public final Boolean invoke(@NotNull List<? extends DiagnosticDetail<?>> var1, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4) {
-            Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
+         public final Boolean invoke(@NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings) {
+            Intrinsics.checkNotNullParameter(diagnosticDetailList, "<anonymous parameter 0>");
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
             return true;
          }
       }
@@ -209,35 +209,35 @@ public abstract sealed class BdDetailVisibilityDefinition
       }
 
       private final BdDetailVisibilityDefinition getVisibilityDefinition(DiagnosticDetailId<?> detailId) {
-         DiagnosticDetailId var2 = detailId;
-         return Intrinsics.areEqual(var2, HighPowerPortActive.INSTANCE)
+         DiagnosticDetailId comparedDetailId = detailId;
+         return Intrinsics.areEqual(comparedDetailId, HighPowerPortActive.INSTANCE)
             ? BdDetailVisibilityDefinition.LowHighPowerPortVisibilityOld.INSTANCE
             : (
-               Intrinsics.areEqual(var2, LowPowerPortActive.INSTANCE)
+               Intrinsics.areEqual(comparedDetailId, LowPowerPortActive.INSTANCE)
                   ? BdDetailVisibilityDefinition.LowHighPowerPortVisibilityOld.INSTANCE
                   : (
-                     Intrinsics.areEqual(var2, MultiPurposePowerPort.INSTANCE)
+                     Intrinsics.areEqual(comparedDetailId, MultiPurposePowerPort.INSTANCE)
                         ? BdDetailVisibilityDefinition.MultiPurposePortVisibilityOld.INSTANCE
                         : (
-                           Intrinsics.areEqual(var2, MultiPurposePortConfigurableByIbd.INSTANCE)
+                           Intrinsics.areEqual(comparedDetailId, MultiPurposePortConfigurableByIbd.INSTANCE)
                               ? BdDetailVisibilityDefinition.MultiPurposePortVisibility.INSTANCE
                               : (
-                                 Intrinsics.areEqual(var2, BduComponentLockNonce.INSTANCE)
+                                 Intrinsics.areEqual(comparedDetailId, BduComponentLockNonce.INSTANCE)
                                     ? BdDetailVisibilityDefinition.ComponentLockFeatureEnabledVisibility.INSTANCE
                                     : (
-                                       Intrinsics.areEqual(var2, HighPowerPortConfigurableByIbd.INSTANCE)
+                                       Intrinsics.areEqual(comparedDetailId, HighPowerPortConfigurableByIbd.INSTANCE)
                                           ? BdDetailVisibilityDefinition.HighPowerPortFilterVisibility.INSTANCE
                                           : (
-                                             Intrinsics.areEqual(var2, LowPowerPortConfigurableByIbd.INSTANCE)
+                                             Intrinsics.areEqual(comparedDetailId, LowPowerPortConfigurableByIbd.INSTANCE)
                                                 ? BdDetailVisibilityDefinition.LowPowerPortFilterVisibility.INSTANCE
                                                 : (
-                                                   Intrinsics.areEqual(var2, ConnectModuleReady.INSTANCE)
+                                                   Intrinsics.areEqual(comparedDetailId, ConnectModuleReady.INSTANCE)
                                                       ? BdDetailVisibilityDefinition.ConnectModuleReadyVisibility.INSTANCE
                                                       : (
-                                                         Intrinsics.areEqual(var2, EbikeRecoveryIdentifier.INSTANCE)
+                                                         Intrinsics.areEqual(comparedDetailId, EbikeRecoveryIdentifier.INSTANCE)
                                                             ? BdDetailVisibilityDefinition.EBikeRecoveryIdentifierVisibility.INSTANCE
                                                             : (
-                                                               Intrinsics.areEqual(var2, WalkAssistanceMaxSpeed.INSTANCE)
+                                                               Intrinsics.areEqual(comparedDetailId, WalkAssistanceMaxSpeed.INSTANCE)
                                                                   ? BdDetailVisibilityDefinition.WalkAssistanceMaxSpeedVisibility.INSTANCE
                                                                   : BdDetailVisibilityDefinition.AlwaysVisible.INSTANCE
                                                             )
@@ -305,35 +305,35 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var8 = diagnosticDetailList;
-            Iterator var9 = var8.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var9.hasNext()) {
-                  Object var10 = var9.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var10;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), BduComponentLockNonce.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var10;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            DiagnosticDetail var7 = (DiagnosticDetail)var10000;
-            Object var6 = var7 != null ? var7.getValue() : null;
-            ComponentLockConfiguration var5 = var6 instanceof ComponentLockConfiguration ? (ComponentLockConfiguration)var6 : null;
-            return var5 != null ? var5.getComponentLockFeatureEnabled() : false;
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedValue = matchedDetail != null ? matchedDetail.getValue() : null;
+            ComponentLockConfiguration componentLockConfiguration = matchedValue instanceof ComponentLockConfiguration ? (ComponentLockConfiguration)matchedValue : null;
+            return componentLockConfiguration != null ? componentLockConfiguration.getComponentLockFeatureEnabled() : false;
          }
       }
    }
@@ -387,33 +387,33 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
             Intrinsics.checkNotNullParameter(context, "context");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var7 = diagnosticDetailList;
-            Iterator var8 = var7.iterator();
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var8.hasNext()) {
-                  Object var9 = var8.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var9;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), ConnectModuleReady.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var9;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            Object var6 = (DiagnosticDetail)var10000 != null ? ((DiagnosticDetail)var10000).getValue() : null;
-            boolean connectModuleReady = (var6 instanceof Boolean ? (Boolean)var6 : null) != null ? var6 instanceof Boolean ? (Boolean)var6 : null : false;
+            Object matchedValue = (DiagnosticDetail)matchedDetailRaw != null ? ((DiagnosticDetail)matchedDetailRaw).getValue() : null;
+            boolean connectModuleReady = (matchedValue instanceof Boolean ? (Boolean)matchedValue : null) != null ? matchedValue instanceof Boolean ? (Boolean)matchedValue : null : false;
             return !isCustomerReport && context != Context.IBD || connectModuleReady;
          }
       }
@@ -468,33 +468,33 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var7 = diagnosticDetailList;
-            Iterator var8 = var7.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var8.hasNext()) {
-                  Object var9 = var8.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var9;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), EbikeRecoveryIdentifier.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var9;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            Object var6 = (DiagnosticDetail)var10000 != null ? ((DiagnosticDetail)var10000).getValue() : null;
-            String recoveryIdentifier = var6 instanceof String ? (String)var6 : null;
+            Object matchedValue = (DiagnosticDetail)matchedDetailRaw != null ? ((DiagnosticDetail)matchedDetailRaw).getValue() : null;
+            String recoveryIdentifier = matchedValue instanceof String ? (String)matchedValue : null;
             return recoveryIdentifier == null || recoveryIdentifier.length() > 0;
          }
       }
@@ -549,35 +549,35 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var8 = diagnosticDetailList;
-            Iterator var9 = var8.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var9.hasNext()) {
-                  Object var10 = var9.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var10;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), HighPowerPortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var10;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            DiagnosticDetail var7 = (DiagnosticDetail)var10000;
-            Object var6 = var7 != null ? var7.getValue() : null;
-            Bes3OemPortConfiguration var5 = var6 instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)var6 : null;
-            return !Bike.hasMultiPurposePort(var5 != null ? var5.getProductCode() : null);
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedValue = matchedDetail != null ? matchedDetail.getValue() : null;
+            Bes3OemPortConfiguration oemPortConfiguration = matchedValue instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)matchedValue : null;
+            return !Bike.hasMultiPurposePort(oemPortConfiguration != null ? oemPortConfiguration.getProductCode() : null);
          }
       }
    }
@@ -631,51 +631,51 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var7 = diagnosticDetailList;
-            Iterator var8 = var7.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var14;
-            boolean var13;
+            Object matchedDetailRaw;
+            boolean isDriveUnitMatch;
             while (true) {
-               if (!var8.hasNext()) {
-                  var14 = null;
+               if (!detailIterator.hasNext()) {
+                  matchedDetailRaw = null;
                   break;
                }
 
-               Object var9;
+               Object currentDetailRaw;
                label45: {
-                  var9 = var8.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var9;
+                  currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (Intrinsics.areEqual(it.getDetail(), new WrappedHardwareDetailId<>(ProductCode.INSTANCE))) {
-                     Object var12 = it.getValue();
-                     String var10000 = var12 instanceof String ? (String)var12 : null;
-                     if ((var12 instanceof String ? (String)var12 : null) == null) {
-                        var10000 = "";
+                     Object productCodeRaw = it.getValue();
+                     String productCode = productCodeRaw instanceof String ? (String)productCodeRaw : null;
+                     if ((productCodeRaw instanceof String ? (String)productCodeRaw : null) == null) {
+                        productCode = "";
                      }
 
-                     if (Intrinsics.areEqual(Bike.getComponent(var10000), DriveUnit.INSTANCE)) {
-                        var13 = true;
+                     if (Intrinsics.areEqual(Bike.getComponent(productCode), DriveUnit.INSTANCE)) {
+                        isDriveUnitMatch = true;
                         break label45;
                      }
                   }
 
-                  var13 = false;
+                  isDriveUnitMatch = false;
                }
 
-               if (var13) {
-                  var14 = var9;
+               if (isDriveUnitMatch) {
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
             }
 
-            DiagnosticDetail var6 = (DiagnosticDetail)var14;
-            Object var5 = var6 != null ? var6.getValue() : null;
-            return !Bike.hasMultiPurposePort(var5 instanceof String ? (String)var5 : null);
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedProductCode = matchedDetail != null ? matchedDetail.getValue() : null;
+            return !Bike.hasMultiPurposePort(matchedProductCode instanceof String ? (String)matchedProductCode : null);
          }
       }
    }
@@ -729,35 +729,35 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var8 = diagnosticDetailList;
-            Iterator var9 = var8.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var9.hasNext()) {
-                  Object var10 = var9.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var10;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), LowPowerPortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var10;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            DiagnosticDetail var7 = (DiagnosticDetail)var10000;
-            Object var6 = var7 != null ? var7.getValue() : null;
-            Bes3OemPortConfiguration var5 = var6 instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)var6 : null;
-            return !Bike.hasMultiPurposePort(var5 != null ? var5.getProductCode() : null);
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedValue = matchedDetail != null ? matchedDetail.getValue() : null;
+            Bes3OemPortConfiguration oemPortConfiguration = matchedValue instanceof Bes3OemPortConfiguration ? (Bes3OemPortConfiguration)matchedValue : null;
+            return !Bike.hasMultiPurposePort(oemPortConfiguration != null ? oemPortConfiguration.getProductCode() : null);
          }
       }
    }
@@ -811,35 +811,35 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var8 = diagnosticDetailList;
-            Iterator var9 = var8.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var9.hasNext()) {
-                  Object var10 = var9.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var10;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), MultiPurposePortConfigurableByIbd.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var10;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            DiagnosticDetail var7 = (DiagnosticDetail)var10000;
-            Object var6 = var7 != null ? var7.getValue() : null;
-            Bes3MultiPurposePortConfiguration var5 = var6 instanceof Bes3MultiPurposePortConfiguration ? (Bes3MultiPurposePortConfiguration)var6 : null;
-            return Bike.hasMultiPurposePort(var5 != null ? var5.getProductCode() : null);
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedValue = matchedDetail != null ? matchedDetail.getValue() : null;
+            Bes3MultiPurposePortConfiguration multiPurposePortConfiguration = matchedValue instanceof Bes3MultiPurposePortConfiguration ? (Bes3MultiPurposePortConfiguration)matchedValue : null;
+            return Bike.hasMultiPurposePort(multiPurposePortConfiguration != null ? multiPurposePortConfiguration.getProductCode() : null);
          }
       }
    }
@@ -893,51 +893,51 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean var2, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var7 = diagnosticDetailList;
-            Iterator var8 = var7.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var14;
-            boolean var13;
+            Object matchedDetailRaw;
+            boolean isDriveUnitMatch;
             while (true) {
-               if (!var8.hasNext()) {
-                  var14 = null;
+               if (!detailIterator.hasNext()) {
+                  matchedDetailRaw = null;
                   break;
                }
 
-               Object var9;
+               Object currentDetailRaw;
                label40: {
-                  var9 = var8.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var9;
+                  currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (Intrinsics.areEqual(it.getDetail(), new WrappedHardwareDetailId<>(ProductCode.INSTANCE))) {
-                     Object var12 = it.getValue();
-                     String var10000 = var12 instanceof String ? (String)var12 : null;
-                     if ((var12 instanceof String ? (String)var12 : null) == null) {
-                        var10000 = "";
+                     Object productCodeRaw = it.getValue();
+                     String productCode = productCodeRaw instanceof String ? (String)productCodeRaw : null;
+                     if ((productCodeRaw instanceof String ? (String)productCodeRaw : null) == null) {
+                        productCode = "";
                      }
 
-                     if (Intrinsics.areEqual(Bike.getComponent(var10000), DriveUnit.INSTANCE)) {
-                        var13 = true;
+                     if (Intrinsics.areEqual(Bike.getComponent(productCode), DriveUnit.INSTANCE)) {
+                        isDriveUnitMatch = true;
                         break label40;
                      }
                   }
 
-                  var13 = false;
+                  isDriveUnitMatch = false;
                }
 
-               if (var13) {
-                  var14 = var9;
+               if (isDriveUnitMatch) {
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
             }
 
-            DiagnosticDetail var6 = (DiagnosticDetail)var14;
-            Object var5 = var6 != null ? var6.getValue() : null;
-            return Bike.hasMultiPurposePort(var5 instanceof String ? (String)var5 : null);
+            DiagnosticDetail matchedDetail = (DiagnosticDetail)matchedDetailRaw;
+            Object matchedProductCode = matchedDetail != null ? matchedDetail.getValue() : null;
+            return Bike.hasMultiPurposePort(matchedProductCode instanceof String ? (String)matchedProductCode : null);
          }
       }
    }
@@ -991,33 +991,33 @@ public abstract sealed class BdDetailVisibilityDefinition
 
          @NotNull
          public final Boolean invoke(
-            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context var3, @NotNull Settings var4
+            @NotNull List<? extends DiagnosticDetail<?>> diagnosticDetailList, @Nullable Boolean isCustomerReport, @NotNull Context context, @NotNull Settings settings
          ) {
             Intrinsics.checkNotNullParameter(diagnosticDetailList, "diagnosticDetailList");
-            Intrinsics.checkNotNullParameter(var3, "<anonymous parameter 2>");
-            Intrinsics.checkNotNullParameter(var4, "<anonymous parameter 3>");
-            Iterable var7 = diagnosticDetailList;
-            Iterator var8 = var7.iterator();
+            Intrinsics.checkNotNullParameter(context, "<anonymous parameter 2>");
+            Intrinsics.checkNotNullParameter(settings, "<anonymous parameter 3>");
+            Iterable detailList = diagnosticDetailList;
+            Iterator detailIterator = detailList.iterator();
 
-            Object var10000;
+            Object matchedDetailRaw;
             while (true) {
-               if (var8.hasNext()) {
-                  Object var9 = var8.next();
-                  DiagnosticDetail it = (DiagnosticDetail)var9;
+               if (detailIterator.hasNext()) {
+                  Object currentDetailRaw = detailIterator.next();
+                  DiagnosticDetail it = (DiagnosticDetail)currentDetailRaw;
                   if (!Intrinsics.areEqual(it.getDetail(), WalkAssistEnabledIbd.INSTANCE)) {
                      continue;
                   }
 
-                  var10000 = var9;
+                  matchedDetailRaw = currentDetailRaw;
                   break;
                }
 
-               var10000 = null;
+               matchedDetailRaw = null;
                break;
             }
 
-            Object var6 = (DiagnosticDetail)var10000 != null ? ((DiagnosticDetail)var10000).getValue() : null;
-            boolean walkAssistEnabled = (var6 instanceof Boolean ? (Boolean)var6 : null) != null ? var6 instanceof Boolean ? (Boolean)var6 : null : false;
+            Object matchedValue = (DiagnosticDetail)matchedDetailRaw != null ? ((DiagnosticDetail)matchedDetailRaw).getValue() : null;
+            boolean walkAssistEnabled = (matchedValue instanceof Boolean ? (Boolean)matchedValue : null) != null ? matchedValue instanceof Boolean ? (Boolean)matchedValue : null : false;
             return !isCustomerReport || walkAssistEnabled;
          }
       }

@@ -42,6 +42,6 @@ public class ServiceBookErrorPopup extends BdJavaViewPopup<BdSimplePopupView, Bd
    }
 
    public interface Provider {
-      ServiceBookErrorPopup get(Consumer<Void> var1);
+      ServiceBookErrorPopup get(Consumer<Void> consumer);
    }
 }

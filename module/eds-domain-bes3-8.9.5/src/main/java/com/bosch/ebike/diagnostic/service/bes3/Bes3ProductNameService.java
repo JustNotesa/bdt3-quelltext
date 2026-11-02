@@ -91,11 +91,11 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
    }
 
    private final Flow<ProductName> getProductNameImpl(Component comp) {
-      DataPoint[] var3 = new DataPoint[]{
+      DataPoint[] dataPoints = new DataPoint[]{
          comp.getDataPoints().getConnectedState(), comp.getDataPoints().getComponentConnectedAndFullyReadOut(), comp.getDataPoints().getProductCode()
       };
       List dependencies = CollectionsKt.plus(
-         CollectionsKt.listOf(var3),
+         CollectionsKt.listOf(dataPoints),
          Intrinsics.areEqual(comp, DriveUnit.INSTANCE)
             ? CollectionsKt.listOf(DriveUnit.INSTANCE.getDataPoints().getProductApplicationAvailable())
             : CollectionsKt.listOf(comp.getDataPoints().getProductName())
@@ -104,11 +104,11 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
    }
 
    private final Flow<ProductName> getProductNameImpl(BleDevice comp) {
-      DataPoint[] var3 = new DataPoint[]{
+      DataPoint[] dataPoints = new DataPoint[]{
          comp.getDataPoints().getConnectionState(), comp.getDataPoints().getReadingDataFromDevice(), comp.getDataPoints().getProductName()
       };
       List dependencies = CollectionsKt.plus(
-         CollectionsKt.listOf(var3),
+         CollectionsKt.listOf(dataPoints),
          comp instanceof BoschBleDevice ? CollectionsKt.listOf(((BoschBleDevice)comp).getDataPoints().getProductCode()) : CollectionsKt.emptyList()
       );
       return BusFlowKt.busFlow(this.bus, dependencies, new Bes3ProductNameService.getProductNameImpl$2(this, comp, null));
@@ -122,43 +122,43 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
    @NotNull
    public Flow<ProductName> productNames(@NotNull Diagnosable comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
-      Diagnosable var2 = comp;
-      Flow var10000;
-      if (var2 instanceof Component) {
-         var10000 = this.getProductNameImpl((Component)comp);
-      } else if (var2 instanceof BleDevice) {
-         var10000 = this.getProductNameImpl((BleDevice)comp);
+      Diagnosable diagnosable = comp;
+      Flow productNameFlow;
+      if (diagnosable instanceof Component) {
+         productNameFlow = this.getProductNameImpl((Component)comp);
+      } else if (diagnosable instanceof BleDevice) {
+         productNameFlow = this.getProductNameImpl((BleDevice)comp);
       } else {
-         if (!(var2 instanceof ThirdPartyComponent)) {
-            String var3 = "implement this diagnosable: " + comp;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(diagnosable instanceof ThirdPartyComponent)) {
+            String notImplementedMessage = "implement this diagnosable: " + comp;
+            throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
          }
 
-         var10000 = this.getProductNameImpl((ThirdPartyComponent<?>)comp);
+         productNameFlow = this.getProductNameImpl((ThirdPartyComponent<?>)comp);
       }
 
-      return var10000;
+      return productNameFlow;
    }
 
    @NotNull
    public ProductName getProductNameNow(@NotNull Diagnosable comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
-      Diagnosable var2 = comp;
-      ProductName var10000;
-      if (var2 instanceof Component) {
-         var10000 = this.getProductNameValue((Component)comp);
-      } else if (var2 instanceof BleDevice) {
-         var10000 = this.getProductNameValue((BleDevice)comp);
+      Diagnosable diagnosable = comp;
+      ProductName productName;
+      if (diagnosable instanceof Component) {
+         productName = this.getProductNameValue((Component)comp);
+      } else if (diagnosable instanceof BleDevice) {
+         productName = this.getProductNameValue((BleDevice)comp);
       } else {
-         if (!(var2 instanceof ThirdPartyComponent)) {
-            String var3 = "implement this diagnosable: " + comp;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!(diagnosable instanceof ThirdPartyComponent)) {
+            String notImplementedMessage = "implement this diagnosable: " + comp;
+            throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
          }
 
-         var10000 = this.getProductNameValue((ThirdPartyComponent<?>)comp);
+         productName = this.getProductNameValue((ThirdPartyComponent<?>)comp);
       }
 
-      return var10000;
+      return productName;
    }
 
    @NotNull
@@ -182,15 +182,15 @@ public final class Bes3ProductNameService extends AbstractService implements Pro
          return NotAvailable.INSTANCE;
       }
 
-      String var4;
+      String normalNameRaw;
       if (Intrinsics.areEqual(comp, DriveUnit.INSTANCE)) {
-         IdentifierAvailableApplication var10000 = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getProductApplicationAvailable());
-         var4 = var10000 != null ? var10000.getName() : null;
+         IdentifierAvailableApplication productApplicationAvailable = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getProductApplicationAvailable());
+         normalNameRaw = productApplicationAvailable != null ? productApplicationAvailable.getName() : null;
       } else {
-         var4 = this.bus.read(comp.getDataPoints().getProductName());
+         normalNameRaw = this.bus.read(comp.getDataPoints().getProductName());
       }
 
-      String normalName = var4;
+      String normalName = normalNameRaw;
       if (normalName != null) {
          return new Given(normalName);
       }

@@ -74,12 +74,12 @@ public final class ProxyService extends AbstractService {
    }
 
    public final void setState(@Nullable ProxyState newState) {
-      ProxyMode var10002 = newState != null ? newState.getProxyMode() : null;
-      if (var10002 == null) {
-         var10002 = ProxyMode.DISABLE;
+      ProxyMode proxyMode = newState != null ? newState.getProxyMode() : null;
+      if (proxyMode == null) {
+         proxyMode = ProxyMode.DISABLE;
       }
 
-      this.settings.put(Setting.ProxyMode, var10002);
+      this.settings.put(Setting.ProxyMode, proxyMode);
       this.settings.put(Setting.ProxyAddress, newState != null ? newState.getCustomProxyAddress() : null);
       this.settings.put(Setting.ProxyPort, newState != null ? newState.getCustomProxyPort() : null);
       Credentials credentials = newState != null ? newState.getCustomCredentials() : null;
@@ -93,17 +93,17 @@ public final class ProxyService extends AbstractService {
    @NotNull
    public final ProxyState getProxySettings() {
       Credentials creds = this.credentialManager.getCredentialsByName("632748d8-575a-4860-8641-4ede57539752");
-      ProxyState var10000;
-      Provider var10002 = this.defaultProxySelectorProvider;
+      ProxyState proxyState;
+      Provider proxySelectorProvider = this.defaultProxySelectorProvider;
       if (this.defaultProxySelectorProvider == null) {
          Intrinsics.throwUninitializedPropertyAccessException("defaultProxySelectorProvider");
-         var10002 = null;
+         proxySelectorProvider = null;
       }
 
-      var10000 = new ProxyState(
-         var10002, this.settings.get(Setting.ProxyMode), this.settings.get(Setting.ProxyAddress), this.settings.get(Setting.ProxyPort), creds
+      proxyState = new ProxyState(
+         proxySelectorProvider, this.settings.get(Setting.ProxyMode), this.settings.get(Setting.ProxyAddress), this.settings.get(Setting.ProxyPort), creds
       );
-      ProxyState result = var10000;
+      ProxyState result = proxyState;
       LOGGER.debug("Proxy settings: {}", result);
       return result;
    }

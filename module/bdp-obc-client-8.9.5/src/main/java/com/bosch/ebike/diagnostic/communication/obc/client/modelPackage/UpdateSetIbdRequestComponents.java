@@ -89,16 +89,24 @@ public final class UpdateSetIbdRequestComponents {
    }
 
    public UpdateSetIbdRequestComponents(
-      String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9
+      String productCode,
+      String softwareVersion,
+      String hardwareSoftwareVersion,
+      String bootloaderVersion,
+      String partNumber,
+      String serialNumber,
+      String hardwareVersion,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         (String)((var8 & 16) != 0 ? null : var5),
-         (String)((var8 & 32) != 0 ? null : var6),
-         (String)((var8 & 64) != 0 ? null : var7)
+         productCode,
+         softwareVersion,
+         hardwareSoftwareVersion,
+         bootloaderVersion,
+         (String)((mask & 16) != 0 ? null : partNumber),
+         (String)((mask & 32) != 0 ? null : serialNumber),
+         (String)((mask & 64) != 0 ? null : hardwareVersion)
       );
    }
 
@@ -192,37 +200,46 @@ public final class UpdateSetIbdRequestComponents {
    }
 
    public static UpdateSetIbdRequestComponents copy$default(
-      UpdateSetIbdRequestComponents var0, String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, Object var9
+      UpdateSetIbdRequestComponents self,
+      String productCode,
+      String softwareVersion,
+      String hardwareSoftwareVersion,
+      String bootloaderVersion,
+      String partNumber,
+      String serialNumber,
+      String hardwareVersion,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.softwareVersion;
+      if ((mask & 2) != 0) {
+         softwareVersion = self.softwareVersion;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.hardwareSoftwareVersion;
+      if ((mask & 4) != 0) {
+         hardwareSoftwareVersion = self.hardwareSoftwareVersion;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.bootloaderVersion;
+      if ((mask & 8) != 0) {
+         bootloaderVersion = self.bootloaderVersion;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.partNumber;
+      if ((mask & 16) != 0) {
+         partNumber = self.partNumber;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.serialNumber;
+      if ((mask & 32) != 0) {
+         serialNumber = self.serialNumber;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.hardwareVersion;
+      if ((mask & 64) != 0) {
+         hardwareVersion = self.hardwareVersion;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(productCode, softwareVersion, hardwareSoftwareVersion, bootloaderVersion, partNumber, serialNumber, hardwareVersion);
    }
 
    @NotNull
@@ -260,20 +277,22 @@ public final class UpdateSetIbdRequestComponents {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetIbdRequestComponents var2)) {
+      } else if (!(other instanceof UpdateSetIbdRequestComponents otherUpdateSetIbdRequestComponents)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherUpdateSetIbdRequestComponents.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.softwareVersion, otherUpdateSetIbdRequestComponents.softwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hardwareSoftwareVersion, var2.hardwareSoftwareVersion)) {
+      } else if (!Intrinsics.areEqual(this.hardwareSoftwareVersion, otherUpdateSetIbdRequestComponents.hardwareSoftwareVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bootloaderVersion, var2.bootloaderVersion)) {
+      } else if (!Intrinsics.areEqual(this.bootloaderVersion, otherUpdateSetIbdRequestComponents.bootloaderVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherUpdateSetIbdRequestComponents.partNumber)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.serialNumber, var2.serialNumber) ? false : Intrinsics.areEqual(this.hardwareVersion, var2.hardwareVersion);
+         return !Intrinsics.areEqual(this.serialNumber, otherUpdateSetIbdRequestComponents.serialNumber)
+            ? false
+            : Intrinsics.areEqual(this.hardwareVersion, otherUpdateSetIbdRequestComponents.hardwareVersion);
       }
    }
 }

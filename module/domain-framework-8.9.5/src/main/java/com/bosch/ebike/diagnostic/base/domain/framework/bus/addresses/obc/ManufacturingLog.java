@@ -225,13 +225,13 @@ public final class ManufacturingLog extends AddressBook {
          }
 
          public static ManufacturingLog.Errors.CloudExportFailed copy$default(
-            ManufacturingLog.Errors.CloudExportFailed var0, ErrorResult var1, int var2, Object var3
+            ManufacturingLog.Errors.CloudExportFailed this$0, ErrorResult inner, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.inner;
+            if ((mask & 1) != 0) {
+               inner = this$0.inner;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(inner);
          }
 
          @NotNull
@@ -250,7 +250,7 @@ public final class ManufacturingLog extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ManufacturingLog.Errors.CloudExportFailed var2) ? false : Intrinsics.areEqual(this.inner, var2.inner);
+               return !(other instanceof ManufacturingLog.Errors.CloudExportFailed otherCloudExportFailed) ? false : Intrinsics.areEqual(this.inner, otherCloudExportFailed.inner);
             }
          }
       }
@@ -308,13 +308,13 @@ public final class ManufacturingLog extends AddressBook {
          }
 
          public static ManufacturingLog.Errors.LocalExportFailed copy$default(
-            ManufacturingLog.Errors.LocalExportFailed var0, ErrorResult var1, int var2, Object var3
+            ManufacturingLog.Errors.LocalExportFailed this$0, ErrorResult inner, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.inner;
+            if ((mask & 1) != 0) {
+               inner = this$0.inner;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(inner);
          }
 
          @NotNull
@@ -333,7 +333,7 @@ public final class ManufacturingLog extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ManufacturingLog.Errors.LocalExportFailed var2) ? false : Intrinsics.areEqual(this.inner, var2.inner);
+               return !(other instanceof ManufacturingLog.Errors.LocalExportFailed otherLocalExportFailed) ? false : Intrinsics.areEqual(this.inner, otherLocalExportFailed.inner);
             }
          }
       }

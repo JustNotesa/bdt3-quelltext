@@ -81,10 +81,10 @@ public interface Bes2BikeConnectionStateService extends IService {
       }
 
       static {
-         Integer[] var0 = new Integer[]{385, 386, 340, 341, 342, 343, 373, 390, 392, 391, 402, 403, 420, 419, 441, 440, 395, 396};
-         boschBes2PidList = CollectionsKt.listOf(var0);
-         var0 = new Integer[]{447, 448, 451, 452, 453, 454, 461, 462};
-         boschBes3PidList = CollectionsKt.listOf(var0);
+         Integer[] pidArray = new Integer[]{385, 386, 340, 341, 342, 343, 373, 390, 392, 391, 402, 403, 420, 419, 441, 440, 395, 396};
+         boschBes2PidList = CollectionsKt.listOf(pidArray);
+         pidArray = new Integer[]{447, 448, 451, 452, 453, 454, 461, 462};
+         boschBes3PidList = CollectionsKt.listOf(pidArray);
       }
    }
 }

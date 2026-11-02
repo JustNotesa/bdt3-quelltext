@@ -30,11 +30,11 @@ public final class AntiLockBrakeSystemControlProductCodeTypeVariantMapper extend
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0() {
-      Pair[] var1 = new Pair[]{
+      Pair[] productCodeTypeVariantPairs = new Pair[]{
          TuplesKt.to("BAS32xx", TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_BAS32XX), TuplesKt.to("BAS33xx", TYPE_VARIANT.ANTI_LOCK_BRAKE_SYSTEM_BAS33XX)
       };
-      Stream var10001 = Stream.of(var1);
-      Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BAS32xx\" to TYPE_VA\u2026CK_BRAKE_SYSTEM_BAS33XX))");
-      return (T)(var10001);
+      Stream productCodeTypeVariants = Stream.of(productCodeTypeVariantPairs);
+      Intrinsics.checkNotNullExpressionValue(productCodeTypeVariants, "of((\"BAS32xx\" to TYPE_VA\u2026CK_BRAKE_SYSTEM_BAS33XX))");
+      return (T)(productCodeTypeVariants);
    }
 }

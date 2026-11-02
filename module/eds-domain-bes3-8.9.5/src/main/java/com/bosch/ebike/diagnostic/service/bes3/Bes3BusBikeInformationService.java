@@ -294,22 +294,22 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Diagnosable it = (Diagnosable)element$iv$iv;
-         Diagnosable var11 = it;
-         boolean var12;
-         if (var11 instanceof Component) {
-            Boolean var10000 = this.bus.read(((Component)it).getDataPoints().getComponentConnectedAndFullyReadOut());
-            var12 = var10000 != null ? var10000 : false;
+         Diagnosable diagnosable = it;
+         boolean connectedAndFullyReadOut;
+         if (diagnosable instanceof Component) {
+            Boolean connectedAndReadOut = this.bus.read(((Component)it).getDataPoints().getComponentConnectedAndFullyReadOut());
+            connectedAndFullyReadOut = connectedAndReadOut != null ? connectedAndReadOut : false;
          } else {
-            var12 = var11 instanceof BleDevice
+            connectedAndFullyReadOut = diagnosable instanceof BleDevice
                ? Intrinsics.areEqual(this.bus.read(((BleDevice)it).getDataPoints().getReadingDataFromDevice()), false)
                : (
-                  var11 instanceof ThirdPartyComponent
+                  diagnosable instanceof ThirdPartyComponent
                      ? Intrinsics.areEqual(this.bus.read(((ThirdPartyComponent)it).getDataPoints().getIsConnected()), true)
                      : false
                );
          }
 
-         if (var12) {
+         if (connectedAndFullyReadOut) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
@@ -329,14 +329,14 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
       for (Object element$iv$iv : $this$filterTo$iv$iv) {
          Diagnosable it = (Diagnosable)element$iv$iv;
-         Diagnosable var11 = it;
-         if (var11 instanceof Component
+         Diagnosable diagnosable = it;
+         if (diagnosable instanceof Component
             ? EConnectedState.Companion.isConnected(this.bus.read(((Component)it).getDataPoints().getConnectedState()))
             : (
-               var11 instanceof BleDevice
+               diagnosable instanceof BleDevice
                   ? this.bus.read(((BleDevice)it).getDataPoints().getConnectionState()) == BleConnectionStateEnum.BLE_CONNECTED
                   : (
-                     var11 instanceof ThirdPartyComponent
+                     diagnosable instanceof ThirdPartyComponent
                         ? Intrinsics.areEqual(this.bus.read(((ThirdPartyComponent)it).getDataPoints().getIsConnected()), true)
                         : false
                   )
@@ -349,11 +349,11 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
    }
 
    private final List<Diagnosable> getBikeComponents() {
-      Object var10000 = this.bus
+      Object bikeComponents = this.bus
          .rpcSync(Bike.INSTANCE.getMethods().getGetBikeComponents())
          .orElseGet(Bes3BusBikeInformationService::getBikeComponents$lambda$6);
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(Bike.Methods\u2026)\n    mutableListOf()\n  }");
-      return CollectionsKt.plus(CollectionsKt.plus((Collection<? extends Diagnosable>)var10000, this.getBleDevices()), this.getThirdPartyDevices());
+      Intrinsics.checkNotNullExpressionValue(bikeComponents, "bus.rpcSync(Bike.Methods\u2026)\n    mutableListOf()\n  }");
+      return CollectionsKt.plus(CollectionsKt.plus((Collection<? extends Diagnosable>)bikeComponents, this.getBleDevices()), this.getThirdPartyDevices());
    }
 
    private final void emitBikeComponents(ProducerScope<? super List<? extends Diagnosable>> $this$emitBikeComponents, CoroutineContext context) {
@@ -363,12 +363,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
    }
 
    private final List<Diagnosable> getBleDevices() {
-      List var10000 = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
-      if (var10000 == null) {
-         var10000 = CollectionsKt.emptyList();
+      List bleDevices = this.bus.read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
+      if (bleDevices == null) {
+         bleDevices = CollectionsKt.emptyList();
       }
 
-      return var10000;
+      return bleDevices;
    }
 
    private final List<ThirdPartyComponent<?>> getThirdPartyDevices() {
@@ -478,7 +478,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -517,11 +517,11 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                   CanEShift.INSTANCE.getDataPoints().getFullInfo(),
                   new Bes3BusBikeInformationService.configuredComponents$1.$6(this.this$0, $this$channelFlow, context)
                );
-               Function0 var10001 = new Bes3BusBikeInformationService.configuredComponents$1.$7(mixin, bleMixin, context);
-               Continuation var10002 = this;
+               Function0 awaitCloseBlock = new Bes3BusBikeInformationService.configuredComponents$1.$7(mixin, bleMixin, context);
+               Continuation continuation = this;
                this.label = 1;
-               if (ProduceKt.awaitClose($this$channelFlow, var10001, var10002) == var7) {
-                  return var7;
+               if (ProduceKt.awaitClose($this$channelFlow, awaitCloseBlock, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -537,9 +537,9 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BusBikeInformationService.configuredComponents$1 var3 = new Bes3BusBikeInformationService.configuredComponents$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes3BusBikeInformationService.configuredComponents$1 continuation = new Bes3BusBikeInformationService.configuredComponents$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -705,31 +705,31 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
 
          public final void invoke(@Nullable List<? extends BleDevice> bleDevices) {
             Iterable $this$forEach$iv = this.$bleMixin.getAllOpenSubscriptions();
-            ParticipantMixin var3 = this.$bleMixin;
+            ParticipantMixin bleMixin = this.$bleMixin;
 
             for (Object element$iv : $this$forEach$iv) {
                Event dp = (Event)element$iv;
-               var3.unsubscribeAll(dp);
+               bleMixin.unsubscribeAll(dp);
             }
 
-            List var10000 = bleDevices;
+            List bleDevicesValue = bleDevices;
             if (bleDevices == null) {
-               var10000 = CollectionsKt.emptyList();
+               bleDevicesValue = CollectionsKt.emptyList();
             }
 
-            $this$forEach$iv = var10000;
-            var3 = this.$bleMixin;
-            Bes3BusBikeInformationService var14 = this.this$0;
-            ProducerScope var15 = this.$$this$channelFlow;
-            CompletableJob var16 = this.$context;
+            $this$forEach$iv = bleDevicesValue;
+            bleMixin = this.$bleMixin;
+            Bes3BusBikeInformationService service = this.this$0;
+            ProducerScope producerScope = this.$$this$channelFlow;
+            CompletableJob context = this.$context;
 
             for (Object element$iv : $this$forEach$iv) {
                BleDevice bleDevice = (BleDevice)element$iv;
-               var3.subscribeToDataPoint(
-                  bleDevice.getDataPoints().getReadingDataFromDevice(), new Bes3BusBikeInformationService.configuredComponents$1.$5.$2$1(var14, var15, var16)
+               bleMixin.subscribeToDataPoint(
+                  bleDevice.getDataPoints().getReadingDataFromDevice(), new Bes3BusBikeInformationService.configuredComponents$1.$5.$2$1(service, producerScope, context)
                );
-               var3.subscribeToDataPoint(
-                  bleDevice.getDataPoints().getConnectionState(), new Bes3BusBikeInformationService.configuredComponents$1.$5.$2$2(var14, var15, var16)
+               bleMixin.subscribeToDataPoint(
+                  bleDevice.getDataPoints().getConnectionState(), new Bes3BusBikeInformationService.configuredComponents$1.$5.$2$2(service, producerScope, context)
                );
             }
 
@@ -830,7 +830,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
             this.$context = $context;
          }
 
-         public final void invoke(@Nullable ThirdPartyDeviceInfo var1) {
+         public final void invoke(@Nullable ThirdPartyDeviceInfo thirdPartyDeviceInfo) {
             Bes3BusBikeInformationService.access$emitBikeComponents(this.this$0, this.$$this$channelFlow, this.$context);
          }
 
@@ -863,19 +863,19 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
          // Kotlin: void invoke() + Bridge Object invoke() – in Java nicht beides möglich, daher zusammengelegt
          public final Object invoke() {
             Iterable $this$forEach$iv = this.$mixin.getAllOpenSubscriptions();
-            ParticipantMixin var2 = this.$mixin;
+            ParticipantMixin mixin = this.$mixin;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               var2.unsubscribeAll(it);
+               mixin.unsubscribeAll(it);
             }
 
             $this$forEach$iv = this.$bleMixin.getAllOpenSubscriptions();
-            var2 = this.$bleMixin;
+            mixin = this.$bleMixin;
 
             for (Object element$iv : $this$forEach$iv) {
                Event it = (Event)element$iv;
-               var2.unsubscribeAll(it);
+               mixin.unsubscribeAll(it);
             }
 
             KotlinBruecke.Job_DefaultImpls_cancel$default(this.$context, null, 1, null);
@@ -945,21 +945,21 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                MainUseCase it = (MainUseCase)this.L$0;
-               Bes3BikeAdapter var10000 = Bes3BusBikeInformationService.access$getBike$p(this.this$0);
-               MainUseCase var10001 = it;
+               Bes3BikeAdapter bike = Bes3BusBikeInformationService.access$getBike$p(this.this$0);
+               MainUseCase mainUseCase = it;
                if (it == null) {
-                  var10001 = MainUseCase.START_CENTER;
+                  mainUseCase = MainUseCase.START_CENTER;
                }
 
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.setMainUseCase(var10001, var10002) == var3) {
-                  return var3;
+               if (bike.setMainUseCase(mainUseCase, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -975,9 +975,9 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BusBikeInformationService.doInit$1 var3 = new Bes3BusBikeInformationService.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes3BusBikeInformationService.doInit$1 continuation = new Bes3BusBikeInformationService.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -1016,16 +1016,16 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               ProducerScope var10000 = this.$this_emitBikeComponents;
-               List var10001 = Bes3BusBikeInformationService.access$getBikeComponents(this.this$0);
-               Continuation var10002 = this;
+               ProducerScope producerScope = this.$this_emitBikeComponents;
+               List bikeComponents = Bes3BusBikeInformationService.access$getBikeComponents(this.this$0);
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.send(var10001, var10002) == var2) {
-                  return var2;
+               if (producerScope.send(bikeComponents, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1078,7 +1078,7 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          FlowCollector $this$transformLatest;
          boolean keyExchangePending;
          switch (this.label) {
@@ -1087,12 +1087,12 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                $this$transformLatest = (FlowCollector)this.L$0;
                keyExchangePending = this.Z$0;
                if (!keyExchangePending) {
-                  Continuation var10001 = this;
+                  Continuation continuation = this;
                   this.L$0 = $this$transformLatest;
                   this.Z$0 = keyExchangePending;
                   this.label = 1;
-                  if (DelayKt.delay(200L, var10001) == var4) {
-                     return var4;
+                  if (DelayKt.delay(200L, continuation) == suspended) {
+                     return suspended;
                   }
                }
                break;
@@ -1108,19 +1108,19 @@ public final class Bes3BusBikeInformationService extends Bes3BaseBikeInformation
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Boolean var5 = Boxing.boxBoolean(keyExchangePending);
-         Continuation var10002 = this;
+         Boolean keyExchangePendingValue = Boxing.boxBoolean(keyExchangePending);
+         Continuation continuation = this;
          this.L$0 = null;
          this.label = 2;
-         return $this$transformLatest.emit(var5, var10002) == var4 ? var4 : Unit.INSTANCE;
+         return $this$transformLatest.emit(keyExchangePendingValue, continuation) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super Boolean> p1, boolean p2, @Nullable Continuation<? super Unit> p3) {
-         Bes3BusBikeInformationService.readingOutOther$1 var4 = new Bes3BusBikeInformationService.readingOutOther$1(p3);
-         var4.L$0 = p1;
-         var4.Z$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes3BusBikeInformationService.readingOutOther$1 continuation = new Bes3BusBikeInformationService.readingOutOther$1(p3);
+         continuation.L$0 = p1;
+         continuation.Z$0 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode

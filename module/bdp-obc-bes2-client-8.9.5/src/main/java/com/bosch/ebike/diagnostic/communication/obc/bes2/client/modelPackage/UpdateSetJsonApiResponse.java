@@ -59,12 +59,12 @@ public final class UpdateSetJsonApiResponse {
       return new UpdateSetJsonApiResponse(data);
    }
 
-   public static UpdateSetJsonApiResponse copy$default(UpdateSetJsonApiResponse var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static UpdateSetJsonApiResponse copy$default(UpdateSetJsonApiResponse self, List data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -88,7 +88,7 @@ public final class UpdateSetJsonApiResponse {
          return false;
       }
 
-      UpdateSetJsonApiResponse var2 = (UpdateSetJsonApiResponse)other;
-      return Intrinsics.areEqual(this.data, var2.data);
+      UpdateSetJsonApiResponse otherResponse = (UpdateSetJsonApiResponse)other;
+      return Intrinsics.areEqual(this.data, otherResponse.data);
    }
 }

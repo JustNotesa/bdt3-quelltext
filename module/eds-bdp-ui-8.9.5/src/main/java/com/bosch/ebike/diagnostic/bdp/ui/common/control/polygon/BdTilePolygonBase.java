@@ -6,13 +6,13 @@ import javafx.scene.paint.Paint;
 public interface BdTilePolygonBase {
    ObjectProperty<Paint> fillProperty();
 
-   void setFill(Paint var1);
+   void setFill(Paint color);
 
    Paint getFill();
 
    ObjectProperty<BdTilePolygonBase.SizeType> sizeTypeProperty();
 
-   void setSizeType(BdTilePolygonBase.SizeType var1);
+   void setSizeType(BdTilePolygonBase.SizeType sizeType);
 
    BdTilePolygonBase.SizeType getSizeType();
 

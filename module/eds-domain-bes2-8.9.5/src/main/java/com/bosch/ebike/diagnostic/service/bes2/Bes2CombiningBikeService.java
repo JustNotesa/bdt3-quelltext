@@ -124,48 +124,48 @@ public abstract class Bes2CombiningBikeService extends AbstractService {
    @NotNull
    public final Bes2ComponentInformationService<? extends Bes2ComponentAdapter> getInformationService(@NotNull Bes2Component comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
-      Bes2Component var2 = comp;
-      Bes2ComponentInformationService var10000;
-      if (Intrinsics.areEqual(var2, Bes2Component.Display.INSTANCE)) {
-         var10000 = this.display;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.Motor.INSTANCE)) {
-         var10000 = this.motor;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryOne.INSTANCE)) {
-         var10000 = this.battery1;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryTwo.INSTANCE)) {
-         var10000 = this.battery2;
+      Bes2Component component = comp;
+      Bes2ComponentInformationService informationService;
+      if (Intrinsics.areEqual(component, Bes2Component.Display.INSTANCE)) {
+         informationService = this.display;
+      } else if (Intrinsics.areEqual(component, Bes2Component.Motor.INSTANCE)) {
+         informationService = this.motor;
+      } else if (Intrinsics.areEqual(component, Bes2Component.BatteryOne.INSTANCE)) {
+         informationService = this.battery1;
+      } else if (Intrinsics.areEqual(component, Bes2Component.BatteryTwo.INSTANCE)) {
+         informationService = this.battery2;
       } else {
-         if (!Intrinsics.areEqual(var2, Bes2Component.ABS.INSTANCE)) {
+         if (!Intrinsics.areEqual(component, Bes2Component.ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.abs;
+         informationService = this.abs;
       }
 
-      return var10000;
+      return informationService;
    }
 
    @NotNull
    protected final TYPE_VARIANT getFallbackTypeVariant(@NotNull Bes2Component comp) {
       Intrinsics.checkNotNullParameter(comp, "comp");
-      Bes2Component var2 = comp;
-      TYPE_VARIANT var10000;
-      if (Intrinsics.areEqual(var2, Bes2Component.Display.INSTANCE)) {
-         var10000 = TYPE_VARIANT.BES2_DISPLAY_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.Motor.INSTANCE)) {
-         var10000 = TYPE_VARIANT.BES2_MOTOR_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryOne.INSTANCE)) {
-         var10000 = TYPE_VARIANT.BES2_BATTERY_UNKNOWN;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryTwo.INSTANCE)) {
-         var10000 = TYPE_VARIANT.BES2_BATTERY_UNKNOWN;
+      Bes2Component component = comp;
+      TYPE_VARIANT typeVariant;
+      if (Intrinsics.areEqual(component, Bes2Component.Display.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.BES2_DISPLAY_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, Bes2Component.Motor.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.BES2_MOTOR_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, Bes2Component.BatteryOne.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.BES2_BATTERY_UNKNOWN;
+      } else if (Intrinsics.areEqual(component, Bes2Component.BatteryTwo.INSTANCE)) {
+         typeVariant = TYPE_VARIANT.BES2_BATTERY_UNKNOWN;
       } else {
-         if (!Intrinsics.areEqual(var2, Bes2Component.ABS.INSTANCE)) {
+         if (!Intrinsics.areEqual(component, Bes2Component.ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = TYPE_VARIANT.BES2_ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
+         typeVariant = TYPE_VARIANT.BES2_ANTI_LOCK_BRAKE_SYSTEM_UNKNOWN;
       }
 
-      return var10000;
+      return typeVariant;
    }
 }

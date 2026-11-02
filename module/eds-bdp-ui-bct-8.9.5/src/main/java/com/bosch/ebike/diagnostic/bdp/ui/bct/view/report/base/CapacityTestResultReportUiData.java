@@ -271,66 +271,66 @@ public final class CapacityTestResultReportUiData {
    }
 
    public static CapacityTestResultReportUiData copy$default(
-      CapacityTestResultReportUiData var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      Integer var9,
-      String var10,
-      String var11,
-      int var12,
-      Object var13
+      CapacityTestResultReportUiData this$0,
+      String labelCapacityTest,
+      String labelFullChargeCycles,
+      String fullChargeCycles,
+      String labelNominalEnergyCapacity,
+      String nominalEnergyCapacity,
+      String labelAvailableCapacity,
+      String labelNominalValue,
+      String labelTestResult,
+      Integer measuredCapacityPercentage,
+      String measuredEnergyCapacity,
+      String errorText,
+      int mask,
+      Object marker
    ) {
-      if ((var12 & 1) != 0) {
-         var1 = var0.labelCapacityTest;
+      if ((mask & 1) != 0) {
+         labelCapacityTest = this$0.labelCapacityTest;
       }
 
-      if ((var12 & 2) != 0) {
-         var2 = var0.labelFullChargeCycles;
+      if ((mask & 2) != 0) {
+         labelFullChargeCycles = this$0.labelFullChargeCycles;
       }
 
-      if ((var12 & 4) != 0) {
-         var3 = var0.fullChargeCycles;
+      if ((mask & 4) != 0) {
+         fullChargeCycles = this$0.fullChargeCycles;
       }
 
-      if ((var12 & 8) != 0) {
-         var4 = var0.labelNominalEnergyCapacity;
+      if ((mask & 8) != 0) {
+         labelNominalEnergyCapacity = this$0.labelNominalEnergyCapacity;
       }
 
-      if ((var12 & 16) != 0) {
-         var5 = var0.nominalEnergyCapacity;
+      if ((mask & 16) != 0) {
+         nominalEnergyCapacity = this$0.nominalEnergyCapacity;
       }
 
-      if ((var12 & 32) != 0) {
-         var6 = var0.labelAvailableCapacity;
+      if ((mask & 32) != 0) {
+         labelAvailableCapacity = this$0.labelAvailableCapacity;
       }
 
-      if ((var12 & 64) != 0) {
-         var7 = var0.labelNominalValue;
+      if ((mask & 64) != 0) {
+         labelNominalValue = this$0.labelNominalValue;
       }
 
-      if ((var12 & 128) != 0) {
-         var8 = var0.labelTestResult;
+      if ((mask & 128) != 0) {
+         labelTestResult = this$0.labelTestResult;
       }
 
-      if ((var12 & 256) != 0) {
-         var9 = var0.measuredCapacityPercentage;
+      if ((mask & 256) != 0) {
+         measuredCapacityPercentage = this$0.measuredCapacityPercentage;
       }
 
-      if ((var12 & 512) != 0) {
-         var10 = var0.measuredEnergyCapacity;
+      if ((mask & 512) != 0) {
+         measuredEnergyCapacity = this$0.measuredEnergyCapacity;
       }
 
-      if ((var12 & 1024) != 0) {
-         var11 = var0.errorText;
+      if ((mask & 1024) != 0) {
+         errorText = this$0.errorText;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
+      return this$0.copy(labelCapacityTest, labelFullChargeCycles, fullChargeCycles, labelNominalEnergyCapacity, nominalEnergyCapacity, labelAvailableCapacity, labelNominalValue, labelTestResult, measuredCapacityPercentage, measuredEnergyCapacity, errorText);
    }
 
    @NotNull
@@ -380,28 +380,28 @@ public final class CapacityTestResultReportUiData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CapacityTestResultReportUiData var2)) {
+      } else if (!(other instanceof CapacityTestResultReportUiData otherCapacityTestResultReportUiData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelCapacityTest, var2.labelCapacityTest)) {
+      } else if (!Intrinsics.areEqual(this.labelCapacityTest, otherCapacityTestResultReportUiData.labelCapacityTest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelFullChargeCycles, var2.labelFullChargeCycles)) {
+      } else if (!Intrinsics.areEqual(this.labelFullChargeCycles, otherCapacityTestResultReportUiData.labelFullChargeCycles)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fullChargeCycles, var2.fullChargeCycles)) {
+      } else if (!Intrinsics.areEqual(this.fullChargeCycles, otherCapacityTestResultReportUiData.fullChargeCycles)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelNominalEnergyCapacity, var2.labelNominalEnergyCapacity)) {
+      } else if (!Intrinsics.areEqual(this.labelNominalEnergyCapacity, otherCapacityTestResultReportUiData.labelNominalEnergyCapacity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nominalEnergyCapacity, var2.nominalEnergyCapacity)) {
+      } else if (!Intrinsics.areEqual(this.nominalEnergyCapacity, otherCapacityTestResultReportUiData.nominalEnergyCapacity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelAvailableCapacity, var2.labelAvailableCapacity)) {
+      } else if (!Intrinsics.areEqual(this.labelAvailableCapacity, otherCapacityTestResultReportUiData.labelAvailableCapacity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelNominalValue, var2.labelNominalValue)) {
+      } else if (!Intrinsics.areEqual(this.labelNominalValue, otherCapacityTestResultReportUiData.labelNominalValue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.labelTestResult, var2.labelTestResult)) {
+      } else if (!Intrinsics.areEqual(this.labelTestResult, otherCapacityTestResultReportUiData.labelTestResult)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.measuredCapacityPercentage, var2.measuredCapacityPercentage)) {
+      } else if (!Intrinsics.areEqual(this.measuredCapacityPercentage, otherCapacityTestResultReportUiData.measuredCapacityPercentage)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.measuredEnergyCapacity, var2.measuredEnergyCapacity) ? false : Intrinsics.areEqual(this.errorText, var2.errorText);
+         return !Intrinsics.areEqual(this.measuredEnergyCapacity, otherCapacityTestResultReportUiData.measuredEnergyCapacity) ? false : Intrinsics.areEqual(this.errorText, otherCapacityTestResultReportUiData.errorText);
       }
    }
 }

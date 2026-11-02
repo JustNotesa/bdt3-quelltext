@@ -58,12 +58,12 @@ public final class BctError extends ErrorResult {
       return new BctError(status);
    }
 
-   public static BctError copy$default(BctError var0, BctStatusInfo var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.status;
+   public static BctError copy$default(BctError this$0, BctStatusInfo status, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         status = this$0.status;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(status);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class BctError extends ErrorResult {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof BctError var2) ? false : Intrinsics.areEqual(this.status, var2.status);
+         return !(other instanceof BctError otherBctError) ? false : Intrinsics.areEqual(this.status, otherBctError.status);
       }
    }
 }

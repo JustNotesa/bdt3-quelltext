@@ -317,24 +317,24 @@ public final class Bes2AbsSpeedCounter {
       return new Bes2AbsSpeedCounter(freezeTime, generals, wscEvents, rlcEvents, null);
    }
 
-   public static Bes2AbsSpeedCounter copy$iS9p6sc$default(Bes2AbsSpeedCounter var0, int var1, byte[] var2, short[] var3, short[] var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.freezeTime;
+   public static Bes2AbsSpeedCounter copy$iS9p6sc$default(Bes2AbsSpeedCounter this$0, int freezeTime, byte[] generals, short[] wscEvents, short[] rlcEvents, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         freezeTime = this$0.freezeTime;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.generals;
+      if ((mask & 2) != 0) {
+         generals = this$0.generals;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.wscEvents;
+      if ((mask & 4) != 0) {
+         wscEvents = this$0.wscEvents;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.rlcEvents;
+      if ((mask & 8) != 0) {
+         rlcEvents = this$0.rlcEvents;
       }
 
-      return var0.copy$iS9p6sc(var1, var2, var3, var4);
+      return this$0.copy$iS9p6sc(freezeTime, generals, wscEvents, rlcEvents);
    }
 
    @NotNull

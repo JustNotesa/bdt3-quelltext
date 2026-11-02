@@ -112,13 +112,13 @@ public class ReportsFormatter {
       this.baseFormatter.addBaseServiceBookData(data, report, true, context);
       this.customerFormatter.addCustomerSpecificData(data, report);
       this.customerFormatter.addDeactivatedServiceBookEntriesCallout(deactivatedServiceBookEntries, report);
-      BasicReportData var10001 = report;
-      NextServiceData var10002 = nextServiceData;
+      BasicReportData basicReportData = report;
+      NextServiceData effectiveNextServiceData = nextServiceData;
       if (nextServiceData == null) {
-         var10002 = new NextServiceData(null, null, null, 7, null);
+         effectiveNextServiceData = new NextServiceData(null, null, null, 7, null);
       }
 
-      this.pdfReportUtils.addNextServiceInformation(var10001, var10002);
+      this.pdfReportUtils.addNextServiceInformation(basicReportData, effectiveNextServiceData);
       return report;
    }
 

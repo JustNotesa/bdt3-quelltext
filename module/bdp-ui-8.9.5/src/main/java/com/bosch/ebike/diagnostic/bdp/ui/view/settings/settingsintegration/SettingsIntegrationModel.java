@@ -132,9 +132,9 @@ public final class SettingsIntegrationModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SettingsIntegrationModel.startSubscriptions$1 var3 = new SettingsIntegrationModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         SettingsIntegrationModel.startSubscriptions$1 continuation = new SettingsIntegrationModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -193,9 +193,9 @@ public final class SettingsIntegrationModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SettingsIntegrationModel.startSubscriptions$2 var3 = new SettingsIntegrationModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SettingsIntegrationModel.startSubscriptions$2 continuation = new SettingsIntegrationModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

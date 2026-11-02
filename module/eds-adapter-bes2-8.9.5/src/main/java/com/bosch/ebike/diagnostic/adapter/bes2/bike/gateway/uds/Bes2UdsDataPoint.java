@@ -164,18 +164,18 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public CallableDp(
-         String var1,
-         Bes2ComponentAddresses var2,
-         byte[] var3,
-         Bes2UdsDataType var4,
-         TypeReference var5,
-         Bes2UdsDataType var6,
-         TypeReference var7,
-         int var8,
-         int var9,
-         DefaultConstructorMarker var10
+         String name,
+         Bes2ComponentAddresses bes2ComponentAddresses,
+         byte[] address,
+         Bes2UdsDataType argTypeEnum,
+         TypeReference argType,
+         Bes2UdsDataType retTypeEnum,
+         TypeReference retType,
+         int responseHeaderSize,
+         int mask,
+         DefaultConstructorMarker marker
       ) {
-         this(var1, var2, var3, var4, var5, var6, var7, (var9 & 128) != 0 ? 1 : var8);
+         this(name, bes2ComponentAddresses, address, argTypeEnum, argType, retTypeEnum, retType, (mask & 128) != 0 ? 1 : responseHeaderSize);
       }
 
       @NotNull
@@ -286,51 +286,51 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public static Bes2UdsDataPoint.CallableDp copy$default(
-         Bes2UdsDataPoint.CallableDp var0,
-         String var1,
-         Bes2ComponentAddresses var2,
-         byte[] var3,
-         Bes2UdsDataType var4,
-         TypeReference var5,
-         Bes2UdsDataType var6,
-         TypeReference var7,
-         int var8,
-         int var9,
-         Object var10
+         Bes2UdsDataPoint.CallableDp this$0,
+         String name,
+         Bes2ComponentAddresses bes2ComponentAddresses,
+         byte[] address,
+         Bes2UdsDataType argTypeEnum,
+         TypeReference argType,
+         Bes2UdsDataType retTypeEnum,
+         TypeReference retType,
+         int responseHeaderSize,
+         int mask,
+         Object marker
       ) {
-         if ((var9 & 1) != 0) {
-            var1 = var0.getName();
+         if ((mask & 1) != 0) {
+            name = this$0.getName();
          }
 
-         if ((var9 & 2) != 0) {
-            var2 = var0.getBes2ComponentAddresses();
+         if ((mask & 2) != 0) {
+            bes2ComponentAddresses = this$0.getBes2ComponentAddresses();
          }
 
-         if ((var9 & 4) != 0) {
-            var3 = var0.getAddress();
+         if ((mask & 4) != 0) {
+            address = this$0.getAddress();
          }
 
-         if ((var9 & 8) != 0) {
-            var4 = var0.getArgTypeEnum();
+         if ((mask & 8) != 0) {
+            argTypeEnum = this$0.getArgTypeEnum();
          }
 
-         if ((var9 & 16) != 0) {
-            var5 = var0.getArgType();
+         if ((mask & 16) != 0) {
+            argType = this$0.getArgType();
          }
 
-         if ((var9 & 32) != 0) {
-            var6 = var0.getRetTypeEnum();
+         if ((mask & 32) != 0) {
+            retTypeEnum = this$0.getRetTypeEnum();
          }
 
-         if ((var9 & 64) != 0) {
-            var7 = var0.getRetType();
+         if ((mask & 64) != 0) {
+            retType = this$0.getRetType();
          }
 
-         if ((var9 & 128) != 0) {
-            var8 = var0.getResponseHeaderSize();
+         if ((mask & 128) != 0) {
+            responseHeaderSize = this$0.getResponseHeaderSize();
          }
 
-         return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+         return this$0.copy(name, bes2ComponentAddresses, address, argTypeEnum, argType, retTypeEnum, retType, responseHeaderSize);
       }
 
       @NotNull
@@ -371,22 +371,22 @@ public sealed interface Bes2UdsDataPoint
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Bes2UdsDataPoint.CallableDp var2)) {
+         } else if (!(other instanceof Bes2UdsDataPoint.CallableDp otherCallableDp)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getName(), var2.getName())) {
+         } else if (!Intrinsics.areEqual(this.getName(), otherCallableDp.getName())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), var2.getBes2ComponentAddresses())) {
+         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), otherCallableDp.getBes2ComponentAddresses())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getAddress(), var2.getAddress())) {
+         } else if (!Intrinsics.areEqual(this.getAddress(), otherCallableDp.getAddress())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getArgTypeEnum(), var2.getArgTypeEnum())) {
+         } else if (!Intrinsics.areEqual(this.getArgTypeEnum(), otherCallableDp.getArgTypeEnum())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getArgType(), var2.getArgType())) {
+         } else if (!Intrinsics.areEqual(this.getArgType(), otherCallableDp.getArgType())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getRetTypeEnum(), var2.getRetTypeEnum())) {
+         } else if (!Intrinsics.areEqual(this.getRetTypeEnum(), otherCallableDp.getRetTypeEnum())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getRetType(), var2.getRetType()) ? false : this.getResponseHeaderSize() == var2.getResponseHeaderSize();
+            return !Intrinsics.areEqual(this.getRetType(), otherCallableDp.getRetType()) ? false : this.getResponseHeaderSize() == otherCallableDp.getResponseHeaderSize();
          }
       }
    }
@@ -510,10 +510,10 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter(argType, "argType");
          Intrinsics.checkNotNullParameter(retType, "retType");
          Intrinsics.needClassReification();
-         TypeReference var10006 = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$1();
+         TypeReference argTypeReference = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$1();
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.CallableDp<>(
-            name, $this$CallableDp, address, argType, var10006, retType, new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$2(), 0, 128, null
+            name, $this$CallableDp, address, argType, argTypeReference, retType, new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$2(), 0, 128, null
          );
       }
 
@@ -526,14 +526,14 @@ public sealed interface Bes2UdsDataPoint
          Intrinsics.checkNotNullParameter(argType, "argType");
          Intrinsics.checkNotNullParameter(retType, "retType");
          Intrinsics.needClassReification();
-         TypeReference var10006 = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$3();
+         TypeReference argTypeReference = new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$3();
          Intrinsics.needClassReification();
          return new Bes2UdsDataPoint.CallableDp<>(
             name,
             $this$CallableDp,
             address,
             argType,
-            var10006,
+            argTypeReference,
             retType,
             new Bes2UdsDataPoint$Companion$CallableDp$$inlined$jacksonTypeRef$4<>(),
             responseHeaderSize
@@ -748,9 +748,9 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public ReadableDp(
-         String var1, Bes2ComponentAddresses var2, short var3, Bes2UdsDataType var4, TypeReference var5, int var6, int var7, DefaultConstructorMarker var8
+         String name, Bes2ComponentAddresses bes2ComponentAddresses, short address, Bes2UdsDataType typeEnum, TypeReference type, int responseHeaderSize, int mask, DefaultConstructorMarker marker
       ) {
-         this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? 3 : var6, null);
+         this(name, bes2ComponentAddresses, address, typeEnum, type, (mask & 32) != 0 ? 3 : responseHeaderSize, null);
       }
 
       @NotNull
@@ -832,41 +832,41 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public static Bes2UdsDataPoint.ReadableDp copy$i7TeM3c$default(
-         Bes2UdsDataPoint.ReadableDp var0,
-         String var1,
-         Bes2ComponentAddresses var2,
-         short var3,
-         Bes2UdsDataType var4,
-         TypeReference var5,
-         int var6,
-         int var7,
-         Object var8
+         Bes2UdsDataPoint.ReadableDp this$0,
+         String name,
+         Bes2ComponentAddresses bes2ComponentAddresses,
+         short address,
+         Bes2UdsDataType typeEnum,
+         TypeReference type,
+         int responseHeaderSize,
+         int mask,
+         Object marker
       ) {
-         if ((var7 & 1) != 0) {
-            var1 = var0.getName();
+         if ((mask & 1) != 0) {
+            name = this$0.getName();
          }
 
-         if ((var7 & 2) != 0) {
-            var2 = var0.getBes2ComponentAddresses();
+         if ((mask & 2) != 0) {
+            bes2ComponentAddresses = this$0.getBes2ComponentAddresses();
          }
 
-         if ((var7 & 4) != 0) {
-            var3 = var0.getAddress$Mh2AYeg();
+         if ((mask & 4) != 0) {
+            address = this$0.getAddress$Mh2AYeg();
          }
 
-         if ((var7 & 8) != 0) {
-            var4 = var0.getTypeEnum();
+         if ((mask & 8) != 0) {
+            typeEnum = this$0.getTypeEnum();
          }
 
-         if ((var7 & 16) != 0) {
-            var5 = var0.getType();
+         if ((mask & 16) != 0) {
+            type = this$0.getType();
          }
 
-         if ((var7 & 32) != 0) {
-            var6 = var0.getResponseHeaderSize();
+         if ((mask & 32) != 0) {
+            responseHeaderSize = this$0.getResponseHeaderSize();
          }
 
-         return var0.copy$i7TeM3c(var1, var2, var3, var4, var5, var6);
+         return this$0.copy$i7TeM3c(name, bes2ComponentAddresses, address, typeEnum, type, responseHeaderSize);
       }
 
       @NotNull
@@ -901,18 +901,18 @@ public sealed interface Bes2UdsDataPoint
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Bes2UdsDataPoint.ReadableDp var2)) {
+         } else if (!(other instanceof Bes2UdsDataPoint.ReadableDp otherReadableDp)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getName(), var2.getName())) {
+         } else if (!Intrinsics.areEqual(this.getName(), otherReadableDp.getName())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), var2.getBes2ComponentAddresses())) {
+         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), otherReadableDp.getBes2ComponentAddresses())) {
             return false;
-         } else if (this.getAddress$Mh2AYeg() != var2.getAddress$Mh2AYeg()) {
+         } else if (this.getAddress$Mh2AYeg() != otherReadableDp.getAddress$Mh2AYeg()) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getTypeEnum(), var2.getTypeEnum())) {
+         } else if (!Intrinsics.areEqual(this.getTypeEnum(), otherReadableDp.getTypeEnum())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getType(), var2.getType()) ? false : this.getResponseHeaderSize() == var2.getResponseHeaderSize();
+            return !Intrinsics.areEqual(this.getType(), otherReadableDp.getType()) ? false : this.getResponseHeaderSize() == otherReadableDp.getResponseHeaderSize();
          }
       }
 
@@ -1009,9 +1009,9 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public ReadableWritableDp(
-         String var1, Bes2ComponentAddresses var2, short var3, Bes2UdsDataType var4, TypeReference var5, int var6, int var7, DefaultConstructorMarker var8
+         String name, Bes2ComponentAddresses bes2ComponentAddresses, short address, Bes2UdsDataType typeEnum, TypeReference type, int responseHeaderSize, int mask, DefaultConstructorMarker marker
       ) {
-         this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? 3 : var6, null);
+         this(name, bes2ComponentAddresses, address, typeEnum, type, (mask & 32) != 0 ? 3 : responseHeaderSize, null);
       }
 
       @NotNull
@@ -1093,41 +1093,41 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public static Bes2UdsDataPoint.ReadableWritableDp copy$i7TeM3c$default(
-         Bes2UdsDataPoint.ReadableWritableDp var0,
-         String var1,
-         Bes2ComponentAddresses var2,
-         short var3,
-         Bes2UdsDataType var4,
-         TypeReference var5,
-         int var6,
-         int var7,
-         Object var8
+         Bes2UdsDataPoint.ReadableWritableDp this$0,
+         String name,
+         Bes2ComponentAddresses bes2ComponentAddresses,
+         short address,
+         Bes2UdsDataType typeEnum,
+         TypeReference type,
+         int responseHeaderSize,
+         int mask,
+         Object marker
       ) {
-         if ((var7 & 1) != 0) {
-            var1 = var0.getName();
+         if ((mask & 1) != 0) {
+            name = this$0.getName();
          }
 
-         if ((var7 & 2) != 0) {
-            var2 = var0.getBes2ComponentAddresses();
+         if ((mask & 2) != 0) {
+            bes2ComponentAddresses = this$0.getBes2ComponentAddresses();
          }
 
-         if ((var7 & 4) != 0) {
-            var3 = var0.getAddress$Mh2AYeg();
+         if ((mask & 4) != 0) {
+            address = this$0.getAddress$Mh2AYeg();
          }
 
-         if ((var7 & 8) != 0) {
-            var4 = var0.getTypeEnum();
+         if ((mask & 8) != 0) {
+            typeEnum = this$0.getTypeEnum();
          }
 
-         if ((var7 & 16) != 0) {
-            var5 = var0.getType();
+         if ((mask & 16) != 0) {
+            type = this$0.getType();
          }
 
-         if ((var7 & 32) != 0) {
-            var6 = var0.getResponseHeaderSize();
+         if ((mask & 32) != 0) {
+            responseHeaderSize = this$0.getResponseHeaderSize();
          }
 
-         return var0.copy$i7TeM3c(var1, var2, var3, var4, var5, var6);
+         return this$0.copy$i7TeM3c(name, bes2ComponentAddresses, address, typeEnum, type, responseHeaderSize);
       }
 
       @NotNull
@@ -1162,18 +1162,18 @@ public sealed interface Bes2UdsDataPoint
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Bes2UdsDataPoint.ReadableWritableDp var2)) {
+         } else if (!(other instanceof Bes2UdsDataPoint.ReadableWritableDp otherReadableWritableDp)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getName(), var2.getName())) {
+         } else if (!Intrinsics.areEqual(this.getName(), otherReadableWritableDp.getName())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), var2.getBes2ComponentAddresses())) {
+         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), otherReadableWritableDp.getBes2ComponentAddresses())) {
             return false;
-         } else if (this.getAddress$Mh2AYeg() != var2.getAddress$Mh2AYeg()) {
+         } else if (this.getAddress$Mh2AYeg() != otherReadableWritableDp.getAddress$Mh2AYeg()) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getTypeEnum(), var2.getTypeEnum())) {
+         } else if (!Intrinsics.areEqual(this.getTypeEnum(), otherReadableWritableDp.getTypeEnum())) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getType(), var2.getType()) ? false : this.getResponseHeaderSize() == var2.getResponseHeaderSize();
+            return !Intrinsics.areEqual(this.getType(), otherReadableWritableDp.getType()) ? false : this.getResponseHeaderSize() == otherReadableWritableDp.getResponseHeaderSize();
          }
       }
 
@@ -1329,36 +1329,36 @@ public sealed interface Bes2UdsDataPoint
       }
 
       public static Bes2UdsDataPoint.WritableDp copy$o2CYthU$default(
-         Bes2UdsDataPoint.WritableDp var0,
-         String var1,
-         Bes2ComponentAddresses var2,
-         short var3,
-         Bes2UdsDataType var4,
-         TypeReference var5,
-         int var6,
-         Object var7
+         Bes2UdsDataPoint.WritableDp this$0,
+         String name,
+         Bes2ComponentAddresses bes2ComponentAddresses,
+         short address,
+         Bes2UdsDataType typeEnum,
+         TypeReference type,
+         int mask,
+         Object marker
       ) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.getName();
+         if ((mask & 1) != 0) {
+            name = this$0.getName();
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.getBes2ComponentAddresses();
+         if ((mask & 2) != 0) {
+            bes2ComponentAddresses = this$0.getBes2ComponentAddresses();
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.getAddress$Mh2AYeg();
+         if ((mask & 4) != 0) {
+            address = this$0.getAddress$Mh2AYeg();
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.getTypeEnum();
+         if ((mask & 8) != 0) {
+            typeEnum = this$0.getTypeEnum();
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.getType();
+         if ((mask & 16) != 0) {
+            type = this$0.getType();
          }
 
-         return var0.copy$o2CYthU(var1, var2, var3, var4, var5);
+         return this$0.copy$o2CYthU(name, bes2ComponentAddresses, address, typeEnum, type);
       }
 
       @NotNull
@@ -1390,16 +1390,16 @@ public sealed interface Bes2UdsDataPoint
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Bes2UdsDataPoint.WritableDp var2)) {
+         } else if (!(other instanceof Bes2UdsDataPoint.WritableDp otherWritableDp)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getName(), var2.getName())) {
+         } else if (!Intrinsics.areEqual(this.getName(), otherWritableDp.getName())) {
             return false;
-         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), var2.getBes2ComponentAddresses())) {
+         } else if (!Intrinsics.areEqual(this.getBes2ComponentAddresses(), otherWritableDp.getBes2ComponentAddresses())) {
             return false;
-         } else if (this.getAddress$Mh2AYeg() != var2.getAddress$Mh2AYeg()) {
+         } else if (this.getAddress$Mh2AYeg() != otherWritableDp.getAddress$Mh2AYeg()) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.getTypeEnum(), var2.getTypeEnum()) ? false : Intrinsics.areEqual(this.getType(), var2.getType());
+            return !Intrinsics.areEqual(this.getTypeEnum(), otherWritableDp.getTypeEnum()) ? false : Intrinsics.areEqual(this.getType(), otherWritableDp.getType());
          }
       }
 

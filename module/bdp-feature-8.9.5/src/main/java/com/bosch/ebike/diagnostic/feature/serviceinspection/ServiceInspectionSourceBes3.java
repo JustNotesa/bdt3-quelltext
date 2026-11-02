@@ -78,11 +78,11 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BHU3200.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3300.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.data.TypeVariant.TYPE_VARIANT.BOSCH_BLE_DEVICE_BRC3310.ordinal()] = 3;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -123,43 +123,43 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
 
    private final Flow<InspectionCategory> toServiceInspectionComponent(Diagnosable comp) {
       Diagnosable typeVariant = comp;
-      InspectionCategoryType var10000;
+      InspectionCategoryType categoryValue;
       if (typeVariant instanceof Component) {
-         var10000 = this.toCategory((Component)comp);
+         categoryValue = this.toCategory((Component)comp);
       } else {
          if (!(typeVariant instanceof BleDevice)) {
-            String var13 = "implement this diagnosable: " + comp;
-            throw new NotImplementedError("An operation is not implemented: " + var13);
+            String notImplementedMessage = "implement this diagnosable: " + comp;
+            throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
          }
 
-         var10000 = this.toCategory((BleDevice)comp);
+         categoryValue = this.toCategory((BleDevice)comp);
       }
 
-      InspectionCategoryType category = var10000;
-      TYPE_VARIANT var14 = this.bus.read(comp.getDataPoints().getTypeVariant());
-      if (var14 == null) {
-         var14 = Bes3FallbackTypeVariant.INSTANCE.getFallbackTypeVariant(comp);
+      InspectionCategoryType category = categoryValue;
+      TYPE_VARIANT typeVariantValue = this.bus.read(comp.getDataPoints().getTypeVariant());
+      if (typeVariantValue == null) {
+         typeVariantValue = Bes3FallbackTypeVariant.INSTANCE.getFallbackTypeVariant(comp);
       }
 
-      TYPE_VARIANT typeVariantx = var14;
+      TYPE_VARIANT typeVariantx = typeVariantValue;
       String serialNumber = this.bus.read(comp.getDataPoints().getSerialNumber());
-      Flow var15;
+      Flow componentFlow;
       if (category != null) {
          Flow $this$map$iv = this.productNameService.latestKnownProductName(comp);
          Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-         var15 = new ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1(
+         componentFlow = new ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1(
             $this$unsafeTransform$iv$iv, category, typeVariantx, serialNumber
          );
       } else {
-         var15 = null;
+         componentFlow = null;
       }
 
-      return var15;
+      return componentFlow;
    }
 
    private final InspectionCategoryType toCategory(BleDevice it) {
-      TYPE_VARIANT var10000 = (TYPE_VARIANT)this.bus.read(it.getDataPoints().getTypeVariant());
-      return switch (var10000 == null ? -1 : ServiceInspectionSourceBes3.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      TYPE_VARIANT typeVariant = (TYPE_VARIANT)this.bus.read(it.getDataPoints().getTypeVariant());
+      return switch (typeVariant == null ? -1 : ServiceInspectionSourceBes3.WhenMappings.$EnumSwitchMapping$0[typeVariant.ordinal()]) {
          case 1 -> InspectionCategoryType.HEAD_UNIT_BLE;
          case 2 -> InspectionCategoryType.REMOTE_BLE;
          case 3 -> InspectionCategoryType.REMOTE_BLE;
@@ -168,28 +168,28 @@ public final class ServiceInspectionSourceBes3 extends AbstractService {
    }
 
    private final InspectionCategoryType toCategory(Component it) {
-      Component var2 = it;
-      InspectionCategoryType var10000;
-      if (Intrinsics.areEqual(var2, RemoteControl.INSTANCE)) {
-         var10000 = InspectionCategoryType.REMOTE;
-      } else if (Intrinsics.areEqual(var2, DriveUnit.INSTANCE)) {
-         var10000 = InspectionCategoryType.DRIVE_UNIT;
-      } else if (Intrinsics.areEqual(var2, HeadUnit.INSTANCE)) {
-         var10000 = InspectionCategoryType.HEAD_UNIT;
-      } else if (var2 instanceof Battery) {
-         var10000 = InspectionCategoryType.BATTERY;
-      } else if (Intrinsics.areEqual(var2, AntiLockBrakeSystem.INSTANCE)) {
-         var10000 = InspectionCategoryType.ABS;
+      Component component = it;
+      InspectionCategoryType category;
+      if (Intrinsics.areEqual(component, RemoteControl.INSTANCE)) {
+         category = InspectionCategoryType.REMOTE;
+      } else if (Intrinsics.areEqual(component, DriveUnit.INSTANCE)) {
+         category = InspectionCategoryType.DRIVE_UNIT;
+      } else if (Intrinsics.areEqual(component, HeadUnit.INSTANCE)) {
+         category = InspectionCategoryType.HEAD_UNIT;
+      } else if (component instanceof Battery) {
+         category = InspectionCategoryType.BATTERY;
+      } else if (Intrinsics.areEqual(component, AntiLockBrakeSystem.INSTANCE)) {
+         category = InspectionCategoryType.ABS;
       } else {
-         if (!Intrinsics.areEqual(var2, ConnectModule.INSTANCE)) {
-            String var3 = "implement this diagnosable: " + it;
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+         if (!Intrinsics.areEqual(component, ConnectModule.INSTANCE)) {
+            String notImplementedMessage = "implement this diagnosable: " + it;
+            throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
          }
 
-         var10000 = InspectionCategoryType.BCM;
+         category = InspectionCategoryType.BCM;
       }
 
-      return var10000;
+      return category;
    }
 
    @Override

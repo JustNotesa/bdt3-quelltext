@@ -166,9 +166,9 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
    @NotNull
    @Override
    public String getProductNameForReport() {
-      Object var10000 = this.productName.get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "productName.get()");
-      return (String)var10000;
+      Object productNameValue = this.productName.get();
+      Intrinsics.checkNotNullExpressionValue(productNameValue, "productName.get()");
+      return (String)productNameValue;
    }
 
    public static final void access$updateName(DiagnosticOverviewComponentProductNameService $this, ProductName newProductName) {
@@ -193,7 +193,7 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
    )
    public interface Provider {
       @NotNull
-      DiagnosticOverviewComponentProductNameService get(@NotNull Flow<? extends DiagnosticOverviewComponent> var1);
+      DiagnosticOverviewComponentProductNameService get(@NotNull Flow<? extends DiagnosticOverviewComponent> componentFlow);
    }
 
    @DebugMetadata(
@@ -240,11 +240,11 @@ public final class DiagnosticOverviewComponentProductNameService implements Prod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         DiagnosticOverviewComponentProductNameService.startSubscriptions$2 var3 = new DiagnosticOverviewComponentProductNameService.startSubscriptions$2(
+         DiagnosticOverviewComponentProductNameService.startSubscriptions$2 continuation = new DiagnosticOverviewComponentProductNameService.startSubscriptions$2(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

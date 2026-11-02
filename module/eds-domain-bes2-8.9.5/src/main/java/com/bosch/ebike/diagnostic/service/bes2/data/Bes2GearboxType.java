@@ -74,11 +74,11 @@ public enum Bes2GearboxType {
 
       @NotNull
       public final Bes2GearboxType fromId(byte id) {
-         Bes2GearboxType[] var2 = Bes2GearboxType.values();
-         int var3 = 0;
+         Bes2GearboxType[] enumValues = Bes2GearboxType.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2GearboxType value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2GearboxType value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

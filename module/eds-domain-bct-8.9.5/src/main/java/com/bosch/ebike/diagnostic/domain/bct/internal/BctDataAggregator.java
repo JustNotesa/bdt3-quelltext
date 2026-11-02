@@ -51,13 +51,13 @@ public final class BctDataAggregator {
       Integer nominalCapacity = KEitherUtilsKt.nonNegativeOrNull(bct.getNomCapacity());
       Double fullChargeCycles = KEitherUtilsKt.nonNegativeOrNull(bct.getFullChargeCycles());
       Integer soc = this.getSoc(bct);
-      Logger var10000 = LOGGER;
-      Object[] var13 = new Object[]{
+      Logger logger = LOGGER;
+      Object[] arguments = new Object[]{
          productName, partNumber, productCode, serialNumber, manufacturingDate, hwVersion, swVersion, bootloaderVersion, nominalCapacity, fullChargeCycles, soc
       };
-      var10000.debug(
+      logger.debug(
          "getBbpDetails() was called,\nproductName: {}, \npartNumber: {}, \nproductCode: {}, \nserialNumber: {}, \nmanufacturingDate: {}, \nhwVersion: {}, \nswVersion: {}, \nbootloaderVersion: {}, \nnominalCapacity: {}, \nfullChargeCycles {},\nsoc {}",
-         var13
+         arguments
       );
       return new BbpDetails(
          productName, partNumber, productCode, serialNumber, manufacturingDate, hwVersion, swVersion, bootloaderVersion, nominalCapacity, fullChargeCycles, soc
@@ -75,9 +75,9 @@ public final class BctDataAggregator {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(BctDataAggregator.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctDataAggregator::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(BctDataAggregator.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctDataAggregator::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

@@ -40,12 +40,12 @@ public final class BctDomainElementToNameMapper implements Function1<BctDomainEl
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -58,39 +58,39 @@ public final class BctDomainElementToNameMapper implements Function1<BctDomainEl
    public BctDomainElementToNameMapper(@NotNull BdPropertiesFactory propertiesFactory) {
       super();
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
-      TextProperties var10001 = propertiesFactory.createTextProperties(TxtProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
-      this.sharedTxtProperties = (TxtProperties)var10001;
-      var10001 = propertiesFactory.createTextProperties(BctOverviewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026verviewTexts::class.java)");
-      this.bctOverviewTexts = (BctOverviewTexts)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.sharedTxtProperties = (TxtProperties)textProperties;
+      textProperties = propertiesFactory.createTextProperties(BctOverviewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026verviewTexts::class.java)");
+      this.bctOverviewTexts = (BctOverviewTexts)textProperties;
    }
 
    @NotNull
    public StringBinding invoke(@Nullable BctDomainElement bctDomainElement) {
-      StringBinding var10000;
+      StringBinding nameBinding;
       switch (bctDomainElement == null ? -1 : BctDomainElementToNameMapper.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
          case 1:
-            var10000 = this.sharedTxtProperties.bct();
-            Intrinsics.checkNotNullExpressionValue(var10000, "sharedTxtProperties.bct()");
+            nameBinding = this.sharedTxtProperties.bct();
+            Intrinsics.checkNotNullExpressionValue(nameBinding, "sharedTxtProperties.bct()");
             break;
          case 2:
-            var10000 = this.sharedTxtProperties.battery();
-            Intrinsics.checkNotNullExpressionValue(var10000, "sharedTxtProperties.battery()");
+            nameBinding = this.sharedTxtProperties.battery();
+            Intrinsics.checkNotNullExpressionValue(nameBinding, "sharedTxtProperties.battery()");
             break;
          case 3:
-            var10000 = this.bctOverviewTexts.batteryCapacityTest();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.batteryCapacityTest()");
+            nameBinding = this.bctOverviewTexts.batteryCapacityTest();
+            Intrinsics.checkNotNullExpressionValue(nameBinding, "bctOverviewTexts.batteryCapacityTest()");
             break;
          case 4:
-            var10000 = this.bctOverviewTexts.prepareWinterStorage();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.prepareWinterStorage()");
+            nameBinding = this.bctOverviewTexts.prepareWinterStorage();
+            Intrinsics.checkNotNullExpressionValue(nameBinding, "bctOverviewTexts.prepareWinterStorage()");
             break;
          default:
-            var10000 = this.sharedTxtProperties.unknown();
-            Intrinsics.checkNotNullExpressionValue(var10000, "sharedTxtProperties.unknown()");
+            nameBinding = this.sharedTxtProperties.unknown();
+            Intrinsics.checkNotNullExpressionValue(nameBinding, "sharedTxtProperties.unknown()");
       }
 
-      return var10000;
+      return nameBinding;
    }
 }

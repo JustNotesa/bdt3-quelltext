@@ -114,15 +114,15 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         mapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -170,42 +170,42 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
          );
    }
 
-   private final Object waitForBikeData(List<? extends Bes2Component> expectedComponents, Continuation<? super List<? extends Bes2BikeComponent>> var2) {
+   private final Object waitForBikeData(List<? extends Bes2Component> expectedComponents, Continuation<? super List<? extends Bes2BikeComponent>> completion) {
       IbdBikeUpdateServiceBes2.waitForBikeData$1 $continuation;
       label20: {
-         if (var2 instanceof IbdBikeUpdateServiceBes2.waitForBikeData$1) {
-            $continuation = (IbdBikeUpdateServiceBes2.waitForBikeData$1)var2;
+         if (completion instanceof IbdBikeUpdateServiceBes2.waitForBikeData$1) {
+            $continuation = (IbdBikeUpdateServiceBes2.waitForBikeData$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new IbdBikeUpdateServiceBes2.waitForBikeData$1(this, var2);
+         $continuation = new IbdBikeUpdateServiceBes2.waitForBikeData$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object bikeComponents;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Function2 var10001 = new IbdBikeUpdateServiceBes2.waitForBikeData$result$1(this, expectedComponents, null);
+            Function2 timeoutBlock = new IbdBikeUpdateServiceBes2.waitForBikeData$result$1(this, expectedComponents, null);
             $continuation.label = 1;
-            var10000 = TimeoutKt.withTimeoutOrNull(10000L, var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            bikeComponents = TimeoutKt.withTimeoutOrNull(10000L, timeoutBlock, $continuation);
+            if (bikeComponents == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            bikeComponents = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      return (List)var10000;
+      return (List)bikeComponents;
    }
 
    // $VF: Handled exception range with multiple entry points by splitting it
@@ -215,37 +215,37 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       @NotNull IbdUpdateReleaseSetInfoBes2 updateSet,
       @NotNull BikeUpdateProgress softwareUpdateStatus,
       @NotNull BikeUpdateResult overallState,
-      @NotNull Continuation<? super Either<ErrorResult, Unit>> var4
+      @NotNull Continuation<? super Either<ErrorResult, Unit>> completion
    ) {
       IbdBikeUpdateServiceBes2.reportInstallationResult$1 $continuation;
       label114: {
-         if (var4 instanceof IbdBikeUpdateServiceBes2.reportInstallationResult$1) {
-            $continuation = (IbdBikeUpdateServiceBes2.reportInstallationResult$1)var4;
+         if (completion instanceof IbdBikeUpdateServiceBes2.reportInstallationResult$1) {
+            $continuation = (IbdBikeUpdateServiceBes2.reportInstallationResult$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label114;
             }
          }
 
-         $continuation = new IbdBikeUpdateServiceBes2.reportInstallationResult$1(this, var4);
+         $continuation = new IbdBikeUpdateServiceBes2.reportInstallationResult$1(this, completion);
       }
 
-      BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport var109;
+      BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport installationReport;
       // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs (waitForBikeData) wird NICHT
       // sofort gecastet, sondern zuerst mit COROUTINE_SUSPENDED verglichen (Original-Bytecode:
       // 231/435/656 invokespecial waitForBikeData; danach dup; aload 39; if_acmpne - kein checkcast).
       // Der Cast auf List erfolgt erst danach (Original-Bytecode 312/526/747 checkcast java/util/List).
-      Object var10010;
+      Object bikeData;
       label107: {
          label106: {
-            BikeUpdateProgress var10;
-            Bes2IbdUpdateInstallationResultStatus var11;
-            IbdUpdateReleaseSetInfoBes2 var12;
+            BikeUpdateProgress progress;
+            Bes2IbdUpdateInstallationResultStatus installationStatus;
+            IbdUpdateReleaseSetInfoBes2 updateSetInfo;
             String msg;
             label105: {
                label104: {
                   Object $result = $continuation.result;
-                  Object var39 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                  Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                   switch ($continuation.label) {
                      case 0:
                         ResultKt.throwOnFailure($result);
@@ -256,16 +256,16 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                               try {
                                  switch (IbdBikeUpdateServiceBes2.WhenMappings.$EnumSwitchMapping$0[overallState.getReason().ordinal()]) {
                                     case 1:
-                                       var10 = softwareUpdateStatus;
-                                       var11 = Bes2IbdUpdateInstallationResultStatus.SUCCESSFUL;
-                                       var12 = updateSet;
-                                       List var120 = updateSet.getRequestedComponents();
+                                       progress = softwareUpdateStatus;
+                                       installationStatus = Bes2IbdUpdateInstallationResultStatus.SUCCESSFUL;
+                                       updateSetInfo = updateSet;
+                                       List requestedComponents = updateSet.getRequestedComponents();
                                        $continuation.L$0 = this;
-                                       $continuation.L$1 = var10;
-                                       $continuation.L$2 = var11;
-                                       $continuation.L$3 = var12;
+                                       $continuation.L$1 = progress;
+                                       $continuation.L$2 = installationStatus;
+                                       $continuation.L$3 = updateSetInfo;
                                        $continuation.label = 1;
-                                       var10010 = this.waitForBikeData(var120, $continuation);
+                                       bikeData = this.waitForBikeData(requestedComponents, $continuation);
                                        break label118;
                                     case 2:
                                     case 3:
@@ -283,52 +283,52 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                                     Thread.currentThread().interrupt();
                                     String msg$iv$iv = "call was interrupted";
                                     AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-                                    Either var102 = Either.left(new Interrupted(msg$iv$iv));
-                                    Intrinsics.checkNotNullExpressionValue(var102, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                                    Either var128 = var102;
-                                    return var128;
+                                    Either interruptedRaw = Either.left(new Interrupted(msg$iv$iv));
+                                    Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                                    Either interrupted = interruptedRaw;
+                                    return interrupted;
                                  }
 
                                  AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-                                 Either var101 = Either.left(new ExceptionThrown(e$iv$iv));
-                                 Intrinsics.checkNotNullExpressionValue(var101, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                                 Either var127 = var101;
-                                 return var127;
+                                 Either exceptionThrownRaw = Either.left(new ExceptionThrown(e$iv$iv));
+                                 Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                                 Either exceptionThrown = exceptionThrownRaw;
+                                 return exceptionThrown;
                               }
 
                               try {
                                  msg = overallState.getReason().name();
-                                 var10 = softwareUpdateStatus;
-                                 var11 = Bes2IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS;
-                                 var12 = updateSet;
-                                 List var119 = this.bike.getConnectedComponentsNow();
+                                 progress = softwareUpdateStatus;
+                                 installationStatus = Bes2IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS;
+                                 updateSetInfo = updateSet;
+                                 List connectedComponents = this.bike.getConnectedComponentsNow();
                                  $continuation.L$0 = this;
-                                 $continuation.L$1 = var10;
-                                 $continuation.L$2 = var11;
-                                 $continuation.L$3 = var12;
+                                 $continuation.L$1 = progress;
+                                 $continuation.L$2 = installationStatus;
+                                 $continuation.L$3 = updateSetInfo;
                                  $continuation.L$4 = msg;
                                  $continuation.label = 2;
-                                 var10010 = this.waitForBikeData(var119, $continuation);
-                              } catch (Throwable var53) {
-                                 if (var53 instanceof InterruptedException) {
+                                 bikeData = this.waitForBikeData(connectedComponents, $continuation);
+                              } catch (Throwable e) {
+                                 if (e instanceof InterruptedException) {
                                     Thread.currentThread().interrupt();
-                                    String var89 = "call was interrupted";
-                                    AbstractService.Companion.getLOGGER().warn(var89, var53);
-                                    Either var111 = Either.left(new Interrupted(var89));
-                                    Intrinsics.checkNotNullExpressionValue(var111, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                                    Either var136 = var111;
-                                    return var136;
+                                    String interruptedMsg = "call was interrupted";
+                                    AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                                    Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                                    Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                                    Either interrupted = interruptedRaw;
+                                    return interrupted;
                                  }
 
-                                 AbstractService.Companion.getLOGGER().error("call threw {}", var53.getClass().getSimpleName(), var53);
-                                 Either var110 = Either.left(new ExceptionThrown(var53));
-                                 Intrinsics.checkNotNullExpressionValue(var110, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                                 Either var135 = var110;
-                                 return var135;
+                                 AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                                 Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                                 Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                                 Either exceptionThrown = exceptionThrownRaw;
+                                 return exceptionThrown;
                               }
 
-                              if (var10010 == var39) {
-                                 return var39;
+                              if (bikeData == coroutineSuspended) {
+                                 return coroutineSuspended;
                               }
                               break label104;
                            }
@@ -336,273 +336,273 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
                            try {
                               msg = overallState.getReason().name();
                               Bes2IbdUpdateInstallationResultStatus error = this.getFailedComponent(softwareUpdateStatus);
-                              var10 = softwareUpdateStatus;
-                              var11 = error;
-                              var12 = updateSet;
-                              List var10001 = this.bike.getConnectedComponentsNow();
+                              progress = softwareUpdateStatus;
+                              installationStatus = error;
+                              updateSetInfo = updateSet;
+                              List connectedComponents = this.bike.getConnectedComponentsNow();
                               $continuation.L$0 = this;
-                              $continuation.L$1 = var10;
-                              $continuation.L$2 = var11;
-                              $continuation.L$3 = var12;
+                              $continuation.L$1 = progress;
+                              $continuation.L$2 = installationStatus;
+                              $continuation.L$3 = updateSetInfo;
                               $continuation.L$4 = msg;
                               $continuation.label = 3;
-                              var10010 = this.waitForBikeData(var10001, $continuation);
-                           } catch (Throwable var47) {
-                              if (var47 instanceof InterruptedException) {
+                              bikeData = this.waitForBikeData(connectedComponents, $continuation);
+                           } catch (Throwable e) {
+                              if (e instanceof InterruptedException) {
                                  Thread.currentThread().interrupt();
-                                 String var87 = "call was interrupted";
-                                 AbstractService.Companion.getLOGGER().warn(var87, var47);
-                                 Either var106 = Either.left(new Interrupted(var87));
-                                 Intrinsics.checkNotNullExpressionValue(var106, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                                 Either var132 = var106;
-                                 return var132;
+                                 String interruptedMsg = "call was interrupted";
+                                 AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                                 Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                                 Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                                 Either interrupted = interruptedRaw;
+                                 return interrupted;
                               }
 
-                              AbstractService.Companion.getLOGGER().error("call threw {}", var47.getClass().getSimpleName(), var47);
-                              Either var105 = Either.left(new ExceptionThrown(var47));
-                              Intrinsics.checkNotNullExpressionValue(var105, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                              Either var131 = var105;
-                              return var131;
+                              AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                              Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                              Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                              Either exceptionThrown = exceptionThrownRaw;
+                              return exceptionThrown;
                            }
 
-                           if (var10010 == var39) {
-                              return var39;
+                           if (bikeData == coroutineSuspended) {
+                              return coroutineSuspended;
                            }
                            break label105;
                         }
 
-                        if (var10010 == var39) {
-                           return var39;
+                        if (bikeData == coroutineSuspended) {
+                           return coroutineSuspended;
                         }
                         break;
                      case 1:
-                        var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
-                        var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
-                        var10 = (BikeUpdateProgress)$continuation.L$1;
+                        updateSetInfo = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
+                        installationStatus = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
+                        progress = (BikeUpdateProgress)$continuation.L$1;
 
 
-                        Either var126;
+                        Either successfulResult;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var10010 = $result;
+                           bikeData = $result;
                            break;
-                        } catch (Throwable var59) {
-                           if (var59 instanceof InterruptedException) {
+                        } catch (Throwable e) {
+                           if (e instanceof InterruptedException) {
                               Thread.currentThread().interrupt();
-                              String var84 = "call was interrupted";
-                              AbstractService.Companion.getLOGGER().warn(var84, var59);
-                              Either var99 = Either.left(new Interrupted(var84));
-                              Intrinsics.checkNotNullExpressionValue(var99, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                              var126 = var99;
+                              String interruptedMsg = "call was interrupted";
+                              AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                              Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                              Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                              successfulResult = interruptedRaw;
                            } else {
-                              AbstractService.Companion.getLOGGER().error("call threw {}", var59.getClass().getSimpleName(), var59);
-                              Either var98 = Either.left(new ExceptionThrown(var59));
-                              Intrinsics.checkNotNullExpressionValue(var98, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                              var126 = var98;
+                              AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                              Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                              Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                              successfulResult = exceptionThrownRaw;
                            }
                         }
 
-                        return var126;
+                        return successfulResult;
                      case 2:
                         msg = (String)$continuation.L$4;
-                        var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
-                        var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
-                        var10 = (BikeUpdateProgress)$continuation.L$1;
+                        updateSetInfo = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
+                        installationStatus = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
+                        progress = (BikeUpdateProgress)$continuation.L$1;
 
 
-                        Either var125;
+                        Either preconditionFailedResult;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var10010 = $result;
+                           bikeData = $result;
                            break label104;
-                        } catch (Throwable var55) {
-                           if (var55 instanceof InterruptedException) {
+                        } catch (Throwable e) {
+                           if (e instanceof InterruptedException) {
                               Thread.currentThread().interrupt();
-                              String var83 = "call was interrupted";
-                              AbstractService.Companion.getLOGGER().warn(var83, var55);
-                              Either var96 = Either.left(new Interrupted(var83));
-                              Intrinsics.checkNotNullExpressionValue(var96, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                              var125 = var96;
+                              String interruptedMsg = "call was interrupted";
+                              AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                              Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                              Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                              preconditionFailedResult = interruptedRaw;
                            } else {
-                              AbstractService.Companion.getLOGGER().error("call threw {}", var55.getClass().getSimpleName(), var55);
-                              Either var95 = Either.left(new ExceptionThrown(var55));
-                              Intrinsics.checkNotNullExpressionValue(var95, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                              var125 = var95;
+                              AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                              Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                              Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                              preconditionFailedResult = exceptionThrownRaw;
                            }
                         }
 
-                        return var125;
+                        return preconditionFailedResult;
                      case 3:
                         msg = (String)$continuation.L$4;
-                        var12 = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
-                        var11 = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
-                        var10 = (BikeUpdateProgress)$continuation.L$1;
+                        updateSetInfo = (IbdUpdateReleaseSetInfoBes2)$continuation.L$3;
+                        installationStatus = (Bes2IbdUpdateInstallationResultStatus)$continuation.L$2;
+                        progress = (BikeUpdateProgress)$continuation.L$1;
 
 
-                        Either var17;
+                        Either failedComponentResult;
                         try {
                            ResultKt.throwOnFailure($result);
-                           var10010 = $result;
+                           bikeData = $result;
                            break label105;
-                        } catch (Throwable var49) {
-                           if (var49 instanceof InterruptedException) {
+                        } catch (Throwable e) {
+                           if (e instanceof InterruptedException) {
                               Thread.currentThread().interrupt();
                               String msg$iv$iv = "call was interrupted";
-                              AbstractService.Companion.getLOGGER().warn(msg$iv$iv, var49);
-                              Either var93 = Either.left(new Interrupted(msg$iv$iv));
-                              Intrinsics.checkNotNullExpressionValue(var93, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                              var17 = var93;
+                              AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e);
+                              Either interruptedRaw = Either.left(new Interrupted(msg$iv$iv));
+                              Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                              failedComponentResult = interruptedRaw;
                            } else {
-                              AbstractService.Companion.getLOGGER().error("call threw {}", var49.getClass().getSimpleName(), var49);
-                              Either var10000 = Either.left(new ExceptionThrown(var49));
-                              Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                              var17 = var10000;
+                              AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                              Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                              Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                              failedComponentResult = exceptionThrownRaw;
                            }
                         }
 
-                        return var17;
+                        return failedComponentResult;
                      default:
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                   }
 
                   try {
-                     Object var81 = var10010;
-                     List var122 = (List)var81;
-                     String var124 = this.getMotor().getApplicationId().getValue();
-                     Object var21 = null;
-                     String var22 = var124;
-                     List var23 = var122;
-                     BikeUpdateProgress var24 = var10;
-                     Bes2IbdUpdateInstallationResultStatus var25 = var11;
-                     IbdUpdateReleaseSetInfoBes2 var26 = var12;
-                     var109 = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(var26, var25, var24, var23, var22, (String)var21);
+                     Object bikeDataResult = bikeData;
+                     List bikeComponents = (List)bikeDataResult;
+                     String motorApplicationId = this.getMotor().getApplicationId().getValue();
+                     Object reportMsg = null;
+                     String installedApplication = motorApplicationId;
+                     List bikeAfterInstallation = bikeComponents;
+                     BikeUpdateProgress reportProgress = progress;
+                     Bes2IbdUpdateInstallationResultStatus reportStatus = installationStatus;
+                     IbdUpdateReleaseSetInfoBes2 reportUpdateSet = updateSetInfo;
+                     installationReport = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(reportUpdateSet, reportStatus, reportProgress, bikeAfterInstallation, installedApplication, (String)reportMsg);
                      break label107;
-                  } catch (Throwable var57) {
-                     if (var57 instanceof InterruptedException) {
+                  } catch (Throwable e) {
+                     if (e instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
-                        String var91 = "call was interrupted";
-                        AbstractService.Companion.getLOGGER().warn(var91, var57);
-                        Either var115 = Either.left(new Interrupted(var91));
-                        Intrinsics.checkNotNullExpressionValue(var115, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                        Either var140 = var115;
-                        return var140;
+                        String interruptedMsg = "call was interrupted";
+                        AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                        Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                        Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                        Either interrupted = interruptedRaw;
+                        return interrupted;
                      }
 
-                     AbstractService.Companion.getLOGGER().error("call threw {}", var57.getClass().getSimpleName(), var57);
-                     Either var114 = Either.left(new ExceptionThrown(var57));
-                     Intrinsics.checkNotNullExpressionValue(var114, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                     Either var139 = var114;
-                     return var139;
+                     AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                     Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                     Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                     Either exceptionThrown = exceptionThrownRaw;
+                     return exceptionThrown;
                   }
                }
 
                try {
-                  Object var80 = var10010;
-                  List var121 = (List)var80;
-                  String var123 = this.getMotor().getApplicationId().getValue();
-                  String var27 = msg;
-                  String var28 = var123;
-                  List var29 = var121;
-                  BikeUpdateProgress var30 = var10;
-                  Bes2IbdUpdateInstallationResultStatus var31 = var11;
-                  IbdUpdateReleaseSetInfoBes2 var32 = var12;
-                  var109 = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(var32, var31, var30, var29, var28, var27);
+                  Object bikeDataResult = bikeData;
+                  List bikeComponents = (List)bikeDataResult;
+                  String motorApplicationId = this.getMotor().getApplicationId().getValue();
+                  String reportMsg = msg;
+                  String installedApplication = motorApplicationId;
+                  List bikeAfterInstallation = bikeComponents;
+                  BikeUpdateProgress reportProgress = progress;
+                  Bes2IbdUpdateInstallationResultStatus reportStatus = installationStatus;
+                  IbdUpdateReleaseSetInfoBes2 reportUpdateSet = updateSetInfo;
+                  installationReport = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(reportUpdateSet, reportStatus, reportProgress, bikeAfterInstallation, installedApplication, reportMsg);
                   break label107;
-               } catch (Throwable var51) {
-                  if (var51 instanceof InterruptedException) {
+               } catch (Throwable e) {
+                  if (e instanceof InterruptedException) {
                      Thread.currentThread().interrupt();
-                     String var90 = "call was interrupted";
-                     AbstractService.Companion.getLOGGER().warn(var90, var51);
-                     Either var113 = Either.left(new Interrupted(var90));
-                     Intrinsics.checkNotNullExpressionValue(var113, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                     Either var138 = var113;
-                     return var138;
+                     String interruptedMsg = "call was interrupted";
+                     AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                     Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                     Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                     Either interrupted = interruptedRaw;
+                     return interrupted;
                   }
 
-                  AbstractService.Companion.getLOGGER().error("call threw {}", var51.getClass().getSimpleName(), var51);
-                  Either var112 = Either.left(new ExceptionThrown(var51));
-                  Intrinsics.checkNotNullExpressionValue(var112, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                  Either var137 = var112;
-                  return var137;
+                  AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+                  Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+                  Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                  Either exceptionThrown = exceptionThrownRaw;
+                  return exceptionThrown;
                }
             }
 
             try {
-               Object var13 = var10010;
-               List var10003 = (List)var13;
-               String var10004 = this.getMotor().getApplicationId().getValue();
-               String var33 = msg;
-               String var34 = var10004;
-               List var35 = var10003;
-               BikeUpdateProgress var36 = var10;
-               Bes2IbdUpdateInstallationResultStatus var37 = var11;
-               IbdUpdateReleaseSetInfoBes2 var38 = var12;
-               var109 = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(var38, var37, var36, var35, var34, var33);
+               Object bikeDataResult = bikeData;
+               List bikeComponents = (List)bikeDataResult;
+               String motorApplicationId = this.getMotor().getApplicationId().getValue();
+               String reportMsg = msg;
+               String installedApplication = motorApplicationId;
+               List bikeAfterInstallation = bikeComponents;
+               BikeUpdateProgress reportProgress = progress;
+               Bes2IbdUpdateInstallationResultStatus reportStatus = installationStatus;
+               IbdUpdateReleaseSetInfoBes2 reportUpdateSet = updateSetInfo;
+               installationReport = new BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport(reportUpdateSet, reportStatus, reportProgress, bikeAfterInstallation, installedApplication, reportMsg);
                break label107;
-            } catch (Throwable var45) {
-               if (var45 instanceof InterruptedException) {
+            } catch (Throwable e) {
+               if (e instanceof InterruptedException) {
                   Thread.currentThread().interrupt();
-                  String var88 = "call was interrupted";
-                  AbstractService.Companion.getLOGGER().warn(var88, var45);
-                  Either var108 = Either.left(new Interrupted(var88));
-                  Intrinsics.checkNotNullExpressionValue(var108, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                  Either var134 = var108;
-                  return var134;
+                  String interruptedMsg = "call was interrupted";
+                  AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+                  Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+                  Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  Either interrupted = interruptedRaw;
+                  return interrupted;
                }
 
-               AbstractService.Companion.getLOGGER().error("call threw {}", var45.getClass().getSimpleName(), var45);
-               Either var107 = Either.left(new ExceptionThrown(var45));
-               Intrinsics.checkNotNullExpressionValue(var107, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-               Either var133 = var107;
-               return var133;
+               AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+               Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+               Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+               Either exceptionThrown = exceptionThrownRaw;
+               return exceptionThrown;
             }
          }
 
          try {
             throw new NoWhenBranchMatchedException();
-         } catch (Throwable var43) {
-            if (var43 instanceof InterruptedException) {
+         } catch (Throwable e) {
+            if (e instanceof InterruptedException) {
                Thread.currentThread().interrupt();
-               String var86 = "call was interrupted";
-               AbstractService.Companion.getLOGGER().warn(var86, var43);
-               Either var104 = Either.left(new Interrupted(var86));
-               Intrinsics.checkNotNullExpressionValue(var104, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-               Either var130 = var104;
-               return var130;
+               String interruptedMsg = "call was interrupted";
+               AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+               Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+               Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+               Either interrupted = interruptedRaw;
+               return interrupted;
             }
 
-            AbstractService.Companion.getLOGGER().error("call threw {}", var43.getClass().getSimpleName(), var43);
-            Either var103 = Either.left(new ExceptionThrown(var43));
-            Intrinsics.checkNotNullExpressionValue(var103, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            Either var129 = var103;
-            return var129;
+            AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+            Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            Either exceptionThrown = exceptionThrownRaw;
+            return exceptionThrown;
          }
       }
 
-      Either var141;
+      Either result;
       try {
-         BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport report = var109;
+         BikeUpdateInstallationReport.Bes2BikeUpdateInstallationReport report = installationReport;
          this.reportInstallationResult(report);
-         Either var118 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var118, "right(actual())");
-         var141 = var118;
-      } catch (Throwable var41) {
-         if (var41 instanceof InterruptedException) {
+         Either rightRaw = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightRaw, "right(actual())");
+         result = rightRaw;
+      } catch (Throwable e) {
+         if (e instanceof InterruptedException) {
             Thread.currentThread().interrupt();
-            String var92 = "call was interrupted";
-            AbstractService.Companion.getLOGGER().warn(var92, var41);
-            Either var117 = Either.left(new Interrupted(var92));
-            Intrinsics.checkNotNullExpressionValue(var117, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var141 = var117;
+            String interruptedMsg = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(interruptedMsg, e);
+            Either interruptedRaw = Either.left(new Interrupted(interruptedMsg));
+            Intrinsics.checkNotNullExpressionValue(interruptedRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedRaw;
          } else {
-            AbstractService.Companion.getLOGGER().error("call threw {}", var41.getClass().getSimpleName(), var41);
-            Either var116 = Either.left(new ExceptionThrown(var41));
-            Intrinsics.checkNotNullExpressionValue(var116, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var141 = var116;
+            AbstractService.Companion.getLOGGER().error("call threw {}", e.getClass().getSimpleName(), e);
+            Either exceptionThrownRaw = Either.left(new ExceptionThrown(e));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrownRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionThrownRaw;
          }
       }
 
-      return var141;
+      return result;
    }
 
    private final Bes2IbdUpdateInstallationResultStatus getFailedComponent(BikeUpdateProgress $this$getFailedComponent) {
@@ -623,10 +623,10 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Entry var34 = (Entry)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         IbdUpdateComponentId it = (IbdUpdateComponentId)var34.getKey();
-         var12.add(it);
+         Entry entry = (Entry)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         IbdUpdateComponentId it = (IbdUpdateComponentId)entry.getKey();
+         destination.add(it);
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
@@ -644,35 +644,35 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         IbdUpdateComponentIdBes2 var35 = (IbdUpdateComponentIdBes2)item$iv$iv;
-         Collection var40 = destination$iv$iv;
-         Bes2Component var39 = var35.getBase();
-         Bes2IbdUpdateInstallationResultStatus var10000;
-         if (Intrinsics.areEqual(var39, ABS.INSTANCE)) {
-            var10000 = Bes2IbdUpdateInstallationResultStatus.BAS_FAILED;
-         } else if (Intrinsics.areEqual(var39, BatteryOne.INSTANCE)) {
-            var10000 = Bes2IbdUpdateInstallationResultStatus.BBP1_FAILED;
-         } else if (Intrinsics.areEqual(var39, BatteryTwo.INSTANCE)) {
-            var10000 = Bes2IbdUpdateInstallationResultStatus.BBP2_FAILED;
-         } else if (Intrinsics.areEqual(var39, Display.INSTANCE)) {
-            var10000 = Bes2IbdUpdateInstallationResultStatus.BUI_FAILED;
+         IbdUpdateComponentIdBes2 componentId = (IbdUpdateComponentIdBes2)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         Bes2Component baseComponent = componentId.getBase();
+         Bes2IbdUpdateInstallationResultStatus failedStatus;
+         if (Intrinsics.areEqual(baseComponent, ABS.INSTANCE)) {
+            failedStatus = Bes2IbdUpdateInstallationResultStatus.BAS_FAILED;
+         } else if (Intrinsics.areEqual(baseComponent, BatteryOne.INSTANCE)) {
+            failedStatus = Bes2IbdUpdateInstallationResultStatus.BBP1_FAILED;
+         } else if (Intrinsics.areEqual(baseComponent, BatteryTwo.INSTANCE)) {
+            failedStatus = Bes2IbdUpdateInstallationResultStatus.BBP2_FAILED;
+         } else if (Intrinsics.areEqual(baseComponent, Display.INSTANCE)) {
+            failedStatus = Bes2IbdUpdateInstallationResultStatus.BUI_FAILED;
          } else {
-            if (!Intrinsics.areEqual(var39, Motor.INSTANCE)) {
+            if (!Intrinsics.areEqual(baseComponent, Motor.INSTANCE)) {
                throw new NoWhenBranchMatchedException();
             }
 
-            var10000 = Bes2IbdUpdateInstallationResultStatus.BDU_FAILED;
+            failedStatus = Bes2IbdUpdateInstallationResultStatus.BDU_FAILED;
          }
 
-         var40.add(var10000);
+         destination.add(failedStatus);
       }
 
-      Bes2IbdUpdateInstallationResultStatus var41 = CollectionsKt.firstOrNull((List<? extends Bes2IbdUpdateInstallationResultStatus>)destination$iv$iv);
-      if (var41 == null) {
-         var41 = Bes2IbdUpdateInstallationResultStatus.ERROR_GENERAL;
+      Bes2IbdUpdateInstallationResultStatus resultStatus = CollectionsKt.firstOrNull((List<? extends Bes2IbdUpdateInstallationResultStatus>)destination$iv$iv);
+      if (resultStatus == null) {
+         resultStatus = Bes2IbdUpdateInstallationResultStatus.ERROR_GENERAL;
       }
 
-      return var41;
+      return resultStatus;
    }
 
    public static final Object access$waitForBikeData(IbdBikeUpdateServiceBes2 $this, List expectedComponents, Continuation $completion) {
@@ -794,32 +794,32 @@ public final class IbdBikeUpdateServiceBes2 extends Bes2CombiningBikeService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object bikeComponent;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = FlowKt.filterNotNull(
+               bikeComponent = FlowKt.filterNotNull(
                   IbdBikeUpdateServiceBes2.access$getReleaseSetService$p(this.this$0).getInfosForComponents(this.$expectedComponents)
                );
-               Continuation var10001 = this;
+               Continuation flowCompletion = this;
                this.label = 1;
-               var10000 = FlowKt.firstOrNull((Flow)var10000, var10001);
-               if (var10000 == var2) {
-                  return var2;
+               bikeComponent = FlowKt.firstOrNull((Flow)bikeComponent, flowCompletion);
+               if (bikeComponent == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
                // REKONSTRUIERT aus Bytecode: das Resume-Ergebnis von firstOrNull wird NICHT
                // gecastet (Original-Bytecode 72: aload_1; 76: aload_1; 77: areturn - kein checkcast).
-               var10000 = $result;
+               bikeComponent = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return bikeComponent;
       }
 
       @NotNull

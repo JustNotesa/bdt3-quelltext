@@ -138,9 +138,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$1 var3 = new HsmParticipant.doInit$1$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$1 continuation = new HsmParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -441,9 +441,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$2 var3 = new HsmParticipant.doInit$1$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$2 continuation = new HsmParticipant.doInit$1$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -496,9 +496,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$3 var3 = new HsmParticipant.doInit$1$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$3 continuation = new HsmParticipant.doInit$1$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -551,9 +551,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$4 var3 = new HsmParticipant.doInit$1$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$4 continuation = new HsmParticipant.doInit$1$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -606,9 +606,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$5 var3 = new HsmParticipant.doInit$1$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$5 continuation = new HsmParticipant.doInit$1$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -661,9 +661,9 @@ public class HsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmParticipant.doInit$1$6 var3 = new HsmParticipant.doInit$1$6(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmParticipant.doInit$1$6 continuation = new HsmParticipant.doInit$1$6(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

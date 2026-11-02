@@ -61,16 +61,16 @@ public final class PowerPortsConfigurable {
       return new PowerPortsConfigurable(lppConfigurable, hppConfigurable);
    }
 
-   public static PowerPortsConfigurable copy$default(PowerPortsConfigurable var0, boolean var1, boolean var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.lppConfigurable;
+   public static PowerPortsConfigurable copy$default(PowerPortsConfigurable this$0, boolean lppConfigurable, boolean hppConfigurable, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         lppConfigurable = this$0.lppConfigurable;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.hppConfigurable;
+      if ((mask & 2) != 0) {
+         hppConfigurable = this$0.hppConfigurable;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(lppConfigurable, hppConfigurable);
    }
 
    @NotNull
@@ -81,29 +81,29 @@ public final class PowerPortsConfigurable {
 
    @Override
    public int hashCode() {
-      int var10000 = (int)(this.lppConfigurable ? 1 : 0);
+      int resultTimes31 = (int)(this.lppConfigurable ? 1 : 0);
       if (this.lppConfigurable) {
-         var10000 = 1;
+         resultTimes31 = 1;
       }
 
-      int result = var10000;
-      var10000 = result * 31;
-      byte var10001 = (byte)(this.hppConfigurable ? 1 : 0);
+      int result = resultTimes31;
+      resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.hppConfigurable ? 1 : 0);
       if (this.hppConfigurable) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof PowerPortsConfigurable var2)) {
+      } else if (!(other instanceof PowerPortsConfigurable otherPowerPortsConfigurable)) {
          return false;
       } else {
-         return this.lppConfigurable != var2.lppConfigurable ? false : this.hppConfigurable == var2.hppConfigurable;
+         return this.lppConfigurable != otherPowerPortsConfigurable.lppConfigurable ? false : this.hppConfigurable == otherPowerPortsConfigurable.hppConfigurable;
       }
    }
 }

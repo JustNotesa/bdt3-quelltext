@@ -100,19 +100,19 @@ public final class ReportsCustomerFormatter {
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(report, "report");
       report.setTitle(this.componentTestTextsProvider.customerReportTitle());
-      Map var10000 = report.getEBikeInformationsMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "report.eBikeInformationsMap");
-      Map var3 = var10000;
-      String var4 = this.generalStatisticsTexts.totalDistance().get();
-      KilometerMilesUnitSystemWrapper var6 = this.kmMiUnitSystemWrapper;
-      GeneralStatisticsData var10003 = data.getGeneralStatistics();
-      String var5 = var6.getFormattedLongBinding(
-            new SimpleObjectProperty<>(var10003 != null ? var10003.getTotalDistanceDriven() : null),
+      Map eBikeInformationsMapRaw = report.getEBikeInformationsMap();
+      Intrinsics.checkNotNullExpressionValue(eBikeInformationsMapRaw, "report.eBikeInformationsMap");
+      Map eBikeInformationsMap = eBikeInformationsMapRaw;
+      String totalDistanceText = this.generalStatisticsTexts.totalDistance().get();
+      KilometerMilesUnitSystemWrapper kmMiUnitSystemWrapperValue = this.kmMiUnitSystemWrapper;
+      GeneralStatisticsData generalStatistics = data.getGeneralStatistics();
+      String formattedTotalDistance = kmMiUnitSystemWrapperValue.getFormattedLongBinding(
+            new SimpleObjectProperty<>(generalStatistics != null ? generalStatistics.getTotalDistanceDriven() : null),
             1000.0,
             this.sharedProperties.getTextProperty().notAvailable().get()
          )
          .get();
-      var3.put(var4, var5);
+      eBikeInformationsMap.put(totalDistanceText, formattedTotalDistance);
       report.setStatisticsTitle(this.componentTestTextsProvider.eBikeStatisticTitle());
    }
 
@@ -121,28 +121,28 @@ public final class ReportsCustomerFormatter {
    ) {
       Intrinsics.checkNotNullParameter(report, "report");
       if ((deactivatedServiceBookEntries != null ? deactivatedServiceBookEntries.getNumber() : null) != null) {
-         Integer var10000 = deactivatedServiceBookEntries.getNumber();
-         Intrinsics.checkNotNull(var10000);
-         if (var10000 > 0) {
-            StringBinding var8;
+         Integer number = deactivatedServiceBookEntries.getNumber();
+         Intrinsics.checkNotNull(number);
+         if (number > 0) {
+            StringBinding nextDeletionTimeRaw;
             if (deactivatedServiceBookEntries.getNextDeletionTime() != null) {
-               BdFormatter var7 = this.formatter;
-               OffsetDateTime var10001 = deactivatedServiceBookEntries.getNextDeletionTime();
-               Intrinsics.checkNotNull(var10001);
-               var8 = var7.localizeDate(var10001.toZonedDateTime(), FormatStyle.MEDIUM);
+               BdFormatter formatterValue = this.formatter;
+               OffsetDateTime nextDeletionDate = deactivatedServiceBookEntries.getNextDeletionTime();
+               Intrinsics.checkNotNull(nextDeletionDate);
+               nextDeletionTimeRaw = formatterValue.localizeDate(nextDeletionDate.toZonedDateTime(), FormatStyle.MEDIUM);
             } else {
-               var8 = Bindings.createStringBinding(ReportsCustomerFormatter::addDeactivatedServiceBookEntriesCallout$lambda$0);
+               nextDeletionTimeRaw = Bindings.createStringBinding(ReportsCustomerFormatter::addDeactivatedServiceBookEntriesCallout$lambda$0);
             }
 
-            StringBinding nextDeletionTime = var8;
-            String var9 = this.customerReportsTexts.deactivatedServiceBookItems().get();
-            Intrinsics.checkNotNullExpressionValue(var9, "customerReportsTexts\n   \u2026ookItems()\n        .get()");
-            String var4 = var9;
-            Object[] var5 = new Object[]{nextDeletionTime.get()};
-            var5 = var5;
-            var9 = String.format(var4, Arrays.copyOf(var5, var5.length));
-            Intrinsics.checkNotNullExpressionValue(var9, "format(this, *args)");
-            report.setErrorDeactivatedServiceEntries(var9);
+            StringBinding nextDeletionTime = nextDeletionTimeRaw;
+            String deactivatedServiceBookItemsText = this.customerReportsTexts.deactivatedServiceBookItems().get();
+            Intrinsics.checkNotNullExpressionValue(deactivatedServiceBookItemsText, "customerReportsTexts\n   \u2026ookItems()\n        .get()");
+            String formatPattern = deactivatedServiceBookItemsText;
+            Object[] formatArgs = new Object[]{nextDeletionTime.get()};
+            formatArgs = formatArgs;
+            deactivatedServiceBookItemsText = String.format(formatPattern, Arrays.copyOf(formatArgs, formatArgs.length));
+            Intrinsics.checkNotNullExpressionValue(deactivatedServiceBookItemsText, "format(this, *args)");
+            report.setErrorDeactivatedServiceEntries(deactivatedServiceBookItemsText);
          }
       }
    }

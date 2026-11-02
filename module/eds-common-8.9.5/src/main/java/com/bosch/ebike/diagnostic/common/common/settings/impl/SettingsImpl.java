@@ -87,96 +87,96 @@ public final class SettingsImpl implements Settings {
    private final <T> List<Consumer<? super T>> getSubscribers(SettingBase<T> key) {
       Map $this$getOrPut$iv = this.subscribers;
       Object value$iv = $this$getOrPut$iv.get(key);
-      Object var10000;
+      Object subscribersValue;
       if (value$iv == null) {
          Object answer$iv = new ArrayList();
          $this$getOrPut$iv.put(key, answer$iv);
-         var10000 = answer$iv;
+         subscribersValue = answer$iv;
       } else {
-         var10000 = value$iv;
+         subscribersValue = value$iv;
       }
 
-      return TypeIntrinsics.asMutableList(var10000);
+      return TypeIntrinsics.asMutableList(subscribersValue);
    }
 
    @Override
    public <T> T get(@NotNull SettingBase<T> key) {
       Intrinsics.checkNotNullParameter(key, "key");
-      SettingBase var2 = key;
-      Object var10000;
-      if (var2 instanceof SettingBase.SettingBoolean) {
-         var10000 = SettingsPropertiesWrapper.getBooleanOrElse(key.getBase(), (Boolean)((SettingBase.SettingBoolean)key).getDefaultValue());
-      } else if (var2 instanceof SettingBase.SettingEnum) {
-         var10000 = this.getEnum((SettingBase.SettingEnum<?>)key);
-      } else if (var2 instanceof SettingBase.SettingEnumOrNull) {
-         var10000 = this.getEnumOrNull((SettingBase.SettingEnumOrNull<?>)key);
-      } else if (var2 instanceof SettingBase.SettingInt) {
-         var10000 = SettingsPropertiesWrapper.getInt(key.getBase(), ((Number)((SettingBase.SettingInt)key).getDefaultValue()).intValue());
-      } else if (var2 instanceof SettingBase.SettingIntOrNull) {
-         var10000 = this.getIntOrNull((SettingBase.SettingIntOrNull)key);
-      } else if (var2 instanceof SettingBase.SettingLong) {
-         var10000 = SettingsPropertiesWrapper.getLong(key.getBase(), ((Number)((SettingBase.SettingLong)key).getDefaultValue()).longValue());
-      } else if (var2 instanceof SettingBase.SettingObj) {
-         var10000 = this.deserialize((SettingBase.SettingObj<T>)key);
-      } else if (var2 instanceof SettingBase.SettingDouble) {
-         var10000 = SettingsPropertiesWrapper.getDouble(key.getBase(), ((Number)((SettingBase.SettingDouble)key).getDefaultValue()).doubleValue());
-      } else if (var2 instanceof SettingBase.SettingString) {
-         var10000 = SettingsPropertiesWrapper.get(key.getBase());
-         if (var10000 == null) {
-            var10000 = (String)((SettingBase.SettingString)key).getDefaultValue();
+      SettingBase setting = key;
+      Object value;
+      if (setting instanceof SettingBase.SettingBoolean) {
+         value = SettingsPropertiesWrapper.getBooleanOrElse(key.getBase(), (Boolean)((SettingBase.SettingBoolean)key).getDefaultValue());
+      } else if (setting instanceof SettingBase.SettingEnum) {
+         value = this.getEnum((SettingBase.SettingEnum<?>)key);
+      } else if (setting instanceof SettingBase.SettingEnumOrNull) {
+         value = this.getEnumOrNull((SettingBase.SettingEnumOrNull<?>)key);
+      } else if (setting instanceof SettingBase.SettingInt) {
+         value = SettingsPropertiesWrapper.getInt(key.getBase(), ((Number)((SettingBase.SettingInt)key).getDefaultValue()).intValue());
+      } else if (setting instanceof SettingBase.SettingIntOrNull) {
+         value = this.getIntOrNull((SettingBase.SettingIntOrNull)key);
+      } else if (setting instanceof SettingBase.SettingLong) {
+         value = SettingsPropertiesWrapper.getLong(key.getBase(), ((Number)((SettingBase.SettingLong)key).getDefaultValue()).longValue());
+      } else if (setting instanceof SettingBase.SettingObj) {
+         value = this.deserialize((SettingBase.SettingObj<T>)key);
+      } else if (setting instanceof SettingBase.SettingDouble) {
+         value = SettingsPropertiesWrapper.getDouble(key.getBase(), ((Number)((SettingBase.SettingDouble)key).getDefaultValue()).doubleValue());
+      } else if (setting instanceof SettingBase.SettingString) {
+         value = SettingsPropertiesWrapper.get(key.getBase());
+         if (value == null) {
+            value = (String)((SettingBase.SettingString)key).getDefaultValue();
          }
 
-         var10000 = var10000;
-      } else if (var2 instanceof SettingBase.SettingStringOrNull) {
-         var10000 = this.getStringOrNull((SettingBase.SettingStringOrNull)key);
-      } else if (var2 instanceof SettingBase.SettingPathOrNull) {
-         var10000 = this.getPathOrNull((SettingBase.SettingPathOrNull)key);
+         value = value;
+      } else if (setting instanceof SettingBase.SettingStringOrNull) {
+         value = this.getStringOrNull((SettingBase.SettingStringOrNull)key);
+      } else if (setting instanceof SettingBase.SettingPathOrNull) {
+         value = this.getPathOrNull((SettingBase.SettingPathOrNull)key);
       } else {
-         if (!(var2 instanceof SettingBase.SettingConst)) {
+         if (!(setting instanceof SettingBase.SettingConst)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = ((SettingBase.SettingConst)key).getConstantValue();
+         value = ((SettingBase.SettingConst)key).getConstantValue();
       }
 
-      return (T)var10000;
+      return (T)value;
    }
 
    private final Integer getIntOrNull(SettingBase.SettingIntOrNull key) {
-      String var10000 = SettingsPropertiesWrapper.get(key.getBase());
-      return var10000 != null ? StringsKt.toIntOrNull(var10000) : null;
+      String storedValue = SettingsPropertiesWrapper.get(key.getBase());
+      return storedValue != null ? StringsKt.toIntOrNull(storedValue) : null;
    }
 
    private final String getStringOrNull(SettingBase.SettingStringOrNull key) {
-      String var10000 = SettingsPropertiesWrapper.get(key.getBase());
-      if (var10000 == null) {
+      String storedValue = SettingsPropertiesWrapper.get(key.getBase());
+      if (storedValue == null) {
          return null;
       }
 
-      String baseStr = var10000;
+      String baseStr = storedValue;
       return !key.getAllowEmpty() && baseStr.length() == 0 ? null : baseStr;
    }
 
    private final Path getPathOrNull(SettingBase.SettingPathOrNull key) {
-      String var10000 = SettingsPropertiesWrapper.get(key.getBase());
-      if (var10000 == null) {
+      String storedValue = SettingsPropertiesWrapper.get(key.getBase());
+      if (storedValue == null) {
          return null;
       }
 
-      String pathStr = var10000;
+      String pathStr = storedValue;
       if (!key.getAllowEmpty() && pathStr.length() == 0) {
          return null;
       }
 
-      Path var3;
+      Path path;
       try {
-         var3 = Path.of(pathStr);
+         path = Path.of(pathStr);
       } catch (InvalidPathException e) {
          LOGGER.error("Error getting path for {}", key.getBase(), e);
-         var3 = (Path)null;
+         path = (Path)null;
       }
 
-      return var3;
+      return path;
    }
 
    private final Object getEnum(SettingBase.SettingEnum<?> key) {
@@ -200,30 +200,30 @@ public final class SettingsImpl implements Settings {
          }
       } else {
          try {
-            SettingBase var10 = key;
-            if (var10 instanceof SettingBase.SettingBoolean) {
+            SettingBase setting = key;
+            if (setting instanceof SettingBase.SettingBoolean) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingEnum) {
+            } else if (setting instanceof SettingBase.SettingEnum) {
                SettingsPropertiesWrapper.put(key.getBase(), ((Enum)value).name());
-            } else if (var10 instanceof SettingBase.SettingEnumOrNull) {
+            } else if (setting instanceof SettingBase.SettingEnumOrNull) {
                SettingsPropertiesWrapper.put(key.getBase(), ((Enum)value).name());
-            } else if (var10 instanceof SettingBase.SettingInt) {
+            } else if (setting instanceof SettingBase.SettingInt) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingIntOrNull) {
+            } else if (setting instanceof SettingBase.SettingIntOrNull) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingLong) {
+            } else if (setting instanceof SettingBase.SettingLong) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingObj) {
+            } else if (setting instanceof SettingBase.SettingObj) {
                SettingsPropertiesWrapper.put(key.getBase(), deSerializer.writeValueAsString(value));
-            } else if (var10 instanceof SettingBase.SettingDouble) {
+            } else if (setting instanceof SettingBase.SettingDouble) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingString) {
+            } else if (setting instanceof SettingBase.SettingString) {
                SettingsPropertiesWrapper.put(key.getBase(), (String)value);
-            } else if (var10 instanceof SettingBase.SettingStringOrNull) {
+            } else if (setting instanceof SettingBase.SettingStringOrNull) {
                SettingsPropertiesWrapper.put(key.getBase(), (String)value);
-            } else if (var10 instanceof SettingBase.SettingPathOrNull) {
+            } else if (setting instanceof SettingBase.SettingPathOrNull) {
                SettingsPropertiesWrapper.put(key.getBase(), value.toString());
-            } else if (var10 instanceof SettingBase.SettingConst) {
+            } else if (setting instanceof SettingBase.SettingConst) {
                LOGGER.debug("Ignoring set of constant setting " + key.getBase());
             }
 
@@ -262,28 +262,28 @@ public final class SettingsImpl implements Settings {
    }
 
    private final <T> T deserialize(SettingBase.SettingObj<T> key) {
-      String var10000 = SettingsPropertiesWrapper.get(key.getBase());
-      if (var10000 == null) {
+      String storedValue = SettingsPropertiesWrapper.get(key.getBase());
+      if (storedValue == null) {
          return (T)key.getDefaultValue();
       }
 
-      String rawValue = var10000;
+      String rawValue = storedValue;
 
-      Object var3;
+      Object value;
       try {
-         var3 = deSerializer.readValue(rawValue, key.getTypeReference());
+         value = deSerializer.readValue(rawValue, key.getTypeReference());
       } catch (JacksonException e) {
          LOGGER.error("Error deserializing setting {}", key.getBase(), e);
-         var3 = key.getDefaultValue();
+         value = key.getDefaultValue();
       }
 
-      return (T)var3;
+      return (T)value;
    }
 
    private static final <T extends Enum<T>> T getEnum$helper(SettingBase.SettingEnum<T> key) {
-      Enum var10000 = SettingsPropertiesWrapper.getEnum(key.getBase(), (Class)key.getType(), (Enum)key.getDefaultValue());
-      Intrinsics.checkNotNullExpressionValue(var10000, "getEnum(key.base, key.type, key.defaultValue)");
-      return (T)var10000;
+      Enum result = SettingsPropertiesWrapper.getEnum(key.getBase(), (Class)key.getType(), (Enum)key.getDefaultValue());
+      Intrinsics.checkNotNullExpressionValue(result, "getEnum(key.base, key.type, key.defaultValue)");
+      return (T)result;
    }
 
    private static final <T extends Enum<T>> T getEnumOrNull$helper$1(SettingBase.SettingEnumOrNull<T> key) {

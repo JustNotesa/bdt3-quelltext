@@ -58,6 +58,6 @@ public class EnterServicesPopup extends BdJavaViewPopup<BdSimplePopupView, BdSim
    }
 
    public interface Provider {
-      EnterServicesPopup get(Consumer<Boolean> var1);
+      EnterServicesPopup get(Consumer<Boolean> consumer);
    }
 }

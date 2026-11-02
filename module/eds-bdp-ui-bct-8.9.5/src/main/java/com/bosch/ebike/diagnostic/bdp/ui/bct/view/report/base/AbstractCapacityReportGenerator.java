@@ -131,77 +131,77 @@ public abstract class AbstractCapacityReportGenerator {
             );
       }
 
-      String var4;
-      CapacityTestResultReportUiData var10000;
-      String var10002;
-      String var10003;
+      String fullChargeCyclesText;
+      CapacityTestResultReportUiData result;
+      String labelCapacityTest;
+      String labelFullChargeCycles;
       label54: {
 
-         var10002 = this.getCapacityReportTexts().capacityReportTitle().get();
-         Intrinsics.checkNotNullExpressionValue(var10002, "capacityReportTexts.capacityReportTitle().get()");
-         var10003 = this.getCapacityReportTexts().numberOfChargeCycles().get();
-         Intrinsics.checkNotNullExpressionValue(var10003, "capacityReportTexts.numberOfChargeCycles().get()");
+         labelCapacityTest = this.getCapacityReportTexts().capacityReportTitle().get();
+         Intrinsics.checkNotNullExpressionValue(labelCapacityTest, "capacityReportTexts.capacityReportTitle().get()");
+         labelFullChargeCycles = this.getCapacityReportTexts().numberOfChargeCycles().get();
+         Intrinsics.checkNotNullExpressionValue(labelFullChargeCycles, "capacityReportTexts.numberOfChargeCycles().get()");
          if (cumulatedData != null) {
-            Integer var10004 = cumulatedData.getFullChargeCycles();
-            if (var10004 != null) {
-               var4 = var10004.toString();
-               if (var4 != null) {
+            Integer fullChargeCycles = cumulatedData.getFullChargeCycles();
+            if (fullChargeCycles != null) {
+               fullChargeCyclesText = fullChargeCycles.toString();
+               if (fullChargeCyclesText != null) {
                   break label54;
                }
             }
          }
 
-         var4 = "";
+         fullChargeCyclesText = "";
       }
 
-      String var10005 = this.getCapacityReportTexts().nominalCapacity().get();
-      Intrinsics.checkNotNullExpressionValue(var10005, "capacityReportTexts.nominalCapacity().get()");
-      String var10006 = (cumulatedData != null ? cumulatedData.getNominalCapacity() : null) != null
+      String labelNominalEnergyCapacity = this.getCapacityReportTexts().nominalCapacity().get();
+      Intrinsics.checkNotNullExpressionValue(labelNominalEnergyCapacity, "capacityReportTexts.nominalCapacity().get()");
+      String nominalEnergyCapacity = (cumulatedData != null ? cumulatedData.getNominalCapacity() : null) != null
          ? cumulatedData.getNominalCapacity() + UnitHint.WATT_HOURS.getUnitString()
          : " ";
-      String var10007 = this.getCapacityReportTexts().availableCapacity().get();
-      Intrinsics.checkNotNullExpressionValue(var10007, "capacityReportTexts.availableCapacity().get()");
-      String var10008 = this.getCapacityReportTexts().nominalValue().get();
-      Intrinsics.checkNotNullExpressionValue(var10008, "capacityReportTexts.nominalValue().get()");
-      String var10009 = this.getCapacityReportTexts().testResultTitle().get();
-      Intrinsics.checkNotNullExpressionValue(var10009, "capacityReportTexts.testResultTitle().get()");
-      var10000 = new CapacityTestResultReportUiData(
-         var10002,
-         var10003,
-         var4,
-         var10005,
-         var10006,
-         var10007,
-         var10008,
-         var10009,
+      String labelAvailableCapacity = this.getCapacityReportTexts().availableCapacity().get();
+      Intrinsics.checkNotNullExpressionValue(labelAvailableCapacity, "capacityReportTexts.availableCapacity().get()");
+      String labelNominalValue = this.getCapacityReportTexts().nominalValue().get();
+      Intrinsics.checkNotNullExpressionValue(labelNominalValue, "capacityReportTexts.nominalValue().get()");
+      String labelTestResult = this.getCapacityReportTexts().testResultTitle().get();
+      Intrinsics.checkNotNullExpressionValue(labelTestResult, "capacityReportTexts.testResultTitle().get()");
+      result = new CapacityTestResultReportUiData(
+         labelCapacityTest,
+         labelFullChargeCycles,
+         fullChargeCyclesText,
+         labelNominalEnergyCapacity,
+         nominalEnergyCapacity,
+         labelAvailableCapacity,
+         labelNominalValue,
+         labelTestResult,
          cumulatedData != null ? cumulatedData.getMeasuredCapacityPercentage() : null,
          (cumulatedData != null ? cumulatedData.getMeasuredCapacity() : null) != null
             ? cumulatedData.getMeasuredCapacity() + UnitHint.WATT_HOURS.getUnitString()
             : " ",
          errorText
       );
-      return var10000;
+      return result;
    }
 
    @NotNull
-   public abstract ComponentReportData generateBbpInfoData(@Nullable BbpDetails var1);
+   public abstract ComponentReportData generateBbpInfoData(@Nullable BbpDetails bbpDetails);
 
    @NotNull
    public final ComponentReportData generateBasicBbpInfoData(@Nullable BbpDetails bbpDetails) {
       String componentName = this.getCapacityReportTexts().battery().get() + " " + (bbpDetails != null ? bbpDetails.getProductName() : null);
       ComponentReportData bbpReportData = new ComponentReportData(componentName);
-      Map var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      Map var4 = var10000;
-      String var5 = this.getCapacityReportTexts().partNumber().get();
-      String var6 = bbpDetails != null ? bbpDetails.getPartNumber() : null;
-      var4.put(var5, var6);
-      var10000 = bbpReportData.getComponentDataMap();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bbpReportData.componentDataMap");
-      var4 = var10000;
-      var5 = this.getCapacityReportTexts().serialNumber().get();
-      var6 = bbpDetails != null ? bbpDetails.getSerialNumber() : null;
-      var4.put(var5, var6);
+      Map componentDataMap = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMap, "bbpReportData.componentDataMap");
+      Map dataMap = componentDataMap;
+      String key = this.getCapacityReportTexts().partNumber().get();
+      String value = bbpDetails != null ? bbpDetails.getPartNumber() : null;
+      dataMap.put(key, value);
+      componentDataMap = bbpReportData.getComponentDataMap();
+      Intrinsics.checkNotNullExpressionValue(componentDataMap, "bbpReportData.componentDataMap");
+      dataMap = componentDataMap;
+      key = this.getCapacityReportTexts().serialNumber().get();
+      value = bbpDetails != null ? bbpDetails.getSerialNumber() : null;
+      dataMap.put(key, value);
       return bbpReportData;
    }
 }

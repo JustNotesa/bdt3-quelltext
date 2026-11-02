@@ -84,9 +84,9 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public InstallationAssociateLicenseControllerApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public InstallationAssociateLicenseControllerApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -112,32 +112,32 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var7 = localVarError.getStatusCode();
-            String var8 = localVarError.getMessage();
-            if (var8 == null) {
-               var8 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var6 = new ClientException("Client error : " + var7 + " " + var8, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -162,11 +162,11 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "*/*");
       localVariableHeaders.put("Content-Type", "application/json");
-      RequestMethod var6 = RequestMethod.PUT;
-      String var7 = KotlinBruecke.StringsKt_replace$default(
+      RequestMethod requestMethod = RequestMethod.PUT;
+      String path = KotlinBruecke.StringsKt_replace$default(
          "/bdp/installation/{systemIdentifier}/associate-license", "{systemIdentifier}", String.valueOf(systemIdentifier), false, 4, null
       );
-      return new RequestConfig<>(var6, var7, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, path, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @Nullable
@@ -192,32 +192,32 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var8 = localVarError.getStatusCode();
-            String var9 = localVarError.getMessage();
-            if (var9 == null) {
-               var9 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var7 = new ClientException("Client error : " + var8 + " " + var9, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -248,14 +248,14 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "*/*");
       localVariableHeaders.put("Content-Type", "application/json");
-      String var7 = userAgent;
-      String $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0 = var7;
+      String userAgentValue = userAgent;
+      String $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var10 = RequestMethod.PUT;
+      RequestMethod requestMethod = RequestMethod.PUT;
       $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
          "/v1/bdp/installation/{systemIdentifier}/associate-license", "{systemIdentifier}", String.valueOf(systemIdentifier), false, 4, null
       );
-      return new RequestConfig<>(var10, $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, $this$bdpAssociateLicense1RequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public InstallationAssociateLicenseControllerApi() {
@@ -296,10 +296,10 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = InstallationAssociateLicenseControllerApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = InstallationAssociateLicenseControllerApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -337,13 +337,13 @@ public final class InstallationAssociateLicenseControllerApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[ResponseType.values().length];
+         enumSwitchMapping[ResponseType.Success.ordinal()] = 1;
+         enumSwitchMapping[ResponseType.Informational.ordinal()] = 2;
+         enumSwitchMapping[ResponseType.Redirection.ordinal()] = 3;
+         enumSwitchMapping[ResponseType.ClientError.ordinal()] = 4;
+         enumSwitchMapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
 
       private WhenMappings() {

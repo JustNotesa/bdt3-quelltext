@@ -32,17 +32,17 @@ public final class PermissionsService$hasPermission$$inlined$map$1 implements Fl
    final Flow $this_unsafeTransform$inlined;
    final Permission $p$inlined;
 
-   public PermissionsService$hasPermission$$inlined$map$1(Flow var1, Permission var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$p$inlined = var2;
+   public PermissionsService$hasPermission$$inlined$map$1(Flow flow, Permission permission) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.$p$inlined = permission;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object result = this.$this_unsafeTransform$inlined
          .collect(new PermissionsService$hasPermission$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.$p$inlined), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

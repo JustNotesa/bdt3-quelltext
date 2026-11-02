@@ -74,7 +74,7 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    private static final Map<TYPE_VARIANT, ServiceBookTypeVariant> bdpTypeVariantToObcTypeVariant;
 
    @NotNull
-   public abstract EntryDetails toObcDetails(@NotNull T var1, @Nullable String var2, @Nullable String var3, @Nullable String var4);
+   public abstract EntryDetails toObcDetails(@NotNull T entryDetails, @Nullable String bdpVersion, @Nullable String brandName, @Nullable String oemBikeId);
 
    @NotNull
    public final EntryDetail toBdpDetails(@NotNull ServiceRecordResponseItem item) {
@@ -85,7 +85,7 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    }
 
    @NotNull
-   protected abstract T toBdpDetailsFromVersionOne(@NotNull ServiceRecordResponseItem var1);
+   protected abstract T toBdpDetailsFromVersionOne(@NotNull ServiceRecordResponseItem item);
 
    private final boolean versionIsOneOrTwo(ServiceRecordResponseItem item) {
       return new IntRange(1, 2).contains(item.getAttributes().getDetails().getVersion());
@@ -104,26 +104,26 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    @Nullable
    protected final TYPE_VARIANT fromObcTypeVariant(@Nullable ServiceBookTypeVariant typeVariant) {
       Iterable $this$firstOrNull$iv = bdpTypeVariantToObcTypeVariant.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != typeVariant) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (TYPE_VARIANT)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (TYPE_VARIANT)((Entry)matchingEntry).getKey() : null;
    }
 
    @Nullable
@@ -134,26 +134,26 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    @Nullable
    protected final ComponentRuntimeState toBdpSpecialState(@Nullable SpecialState specialState) {
       Iterable $this$firstOrNull$iv = bdpSpecialStateToObcSpecialState.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != specialState) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (ComponentRuntimeState)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (ComponentRuntimeState)((Entry)matchingEntry).getKey() : null;
    }
 
    public static final Map access$getBdpSpecialStateToObcSpecialState$cp() {
@@ -165,7 +165,7 @@ public abstract class DetailsConverter<T extends EntryDetail> {
    }
 
    static {
-      Pair[] var0 = new Pair[]{
+      Pair[] pairs = new Pair[]{
          TuplesKt.to(ComponentRuntimeState.MISSING, SpecialState.mISSING),
          TuplesKt.to(ComponentRuntimeState.RECALLED, SpecialState.rECALLED),
          TuplesKt.to(ComponentRuntimeState.STOLEN, SpecialState.sTOLEN),
@@ -181,8 +181,8 @@ public abstract class DetailsConverter<T extends EntryDetail> {
          TuplesKt.to(ComponentRuntimeState.FLIGHT_MODE, SpecialState.fLIGHTMODE),
          TuplesKt.to(ComponentRuntimeState.NONE, SpecialState.nONE)
       };
-      bdpSpecialStateToObcSpecialState = MapsKt.mapOf(var0);
-      var0 = new Pair[]{
+      bdpSpecialStateToObcSpecialState = MapsKt.mapOf(pairs);
+      pairs = new Pair[]{
          TuplesKt.to(TYPE_VARIANT.DRIVE_UNIT_ACTIVE_LINE_BDU332X, ServiceBookTypeVariant.dRIVEUNITACTIVELINEBDU332X),
          TuplesKt.to(TYPE_VARIANT.DRIVE_UNIT_ACTIVE_LINE_PLUS_BDU334X, ServiceBookTypeVariant.dRIVEUNITACTIVELINEPLUSBDU334X),
          TuplesKt.to(TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SX_BDU314X, ServiceBookTypeVariant.dRIVEUNITPERFORMANCELINESXBDU314X),
@@ -278,7 +278,7 @@ public abstract class DetailsConverter<T extends EntryDetail> {
          TuplesKt.to(TYPE_VARIANT.CAN_E_SHIFT_DEVICE, ServiceBookTypeVariant.cANESHIFTDEVICE),
          TuplesKt.to(TYPE_VARIANT.THIRD_PARTY_DEVICE_UNKNOWN, ServiceBookTypeVariant.tHIRDPARTYDEVICEUNKNOWN)
       };
-      bdpTypeVariantToObcTypeVariant = MapsKt.mapOf(var0);
+      bdpTypeVariantToObcTypeVariant = MapsKt.mapOf(pairs);
    }
 
    @Metadata(

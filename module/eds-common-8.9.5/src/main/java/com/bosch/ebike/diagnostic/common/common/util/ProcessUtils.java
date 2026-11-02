@@ -28,5 +28,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface ProcessUtils {
    @Nullable
-   Object runCommand(long var1, @NotNull String[] var3, @NotNull Continuation<? super Execution> var4);
+   Object runCommand(long timeoutMs, @NotNull String[] args, @NotNull Continuation<? super Execution> $completion);
 }

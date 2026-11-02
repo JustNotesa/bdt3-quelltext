@@ -168,14 +168,14 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
    private static final void createUpdateButton$lambda$0(BdMenuButton $updateButton, ToolUpdateButtonProvider this$0, Boolean loggedIn) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       if (!loggedIn) {
-         StringProperty var10000 = $updateButton.deactivationTextProperty();
-         ToolUpdateTexts var10001 = this$0.toolUpdateTexts;
+         StringProperty deactivationTextProperty = $updateButton.deactivationTextProperty();
+         ToolUpdateTexts toolUpdateTextsValue = this$0.toolUpdateTexts;
          if (this$0.toolUpdateTexts == null) {
             Intrinsics.throwUninitializedPropertyAccessException("toolUpdateTexts");
-            var10001 = null;
+            toolUpdateTextsValue = null;
          }
 
-         var10000.bind(var10001.youAreNotLoggedIn());
+         deactivationTextProperty.bind(toolUpdateTextsValue.youAreNotLoggedIn());
       } else {
          $updateButton.deactivationTextProperty().unbind();
          $updateButton.deactivationTextProperty().setValue((String)null);
@@ -223,17 +223,17 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = ToolUpdateButtonProvider.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ToolUpdateButtonProvider.doInit$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ToolUpdateButtonProvider.access$getJavaFx(this.this$0);
+               Function2 block = new ToolUpdateButtonProvider.doInit$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -249,9 +249,9 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ToolUpdateButtonProvider.doInit$1 var3 = new ToolUpdateButtonProvider.doInit$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ToolUpdateButtonProvider.doInit$1 continuation = new ToolUpdateButtonProvider.doInit$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -348,17 +348,17 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = ToolUpdateButtonProvider.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ToolUpdateButtonProvider.doInit$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ToolUpdateButtonProvider.access$getJavaFx(this.this$0);
+               Function2 block = new ToolUpdateButtonProvider.doInit$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -374,9 +374,9 @@ public final class ToolUpdateButtonProvider extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ToolUpdateButtonProvider.doInit$2 var3 = new ToolUpdateButtonProvider.doInit$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ToolUpdateButtonProvider.doInit$2 continuation = new ToolUpdateButtonProvider.doInit$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

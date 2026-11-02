@@ -93,6 +93,6 @@ public class IbdDriveUnitPowerPortsController extends WorkshopConfigurationContr
    }
 
    public interface Factory {
-      IbdDriveUnitPowerPortsController get(DriveUnitTileViewModel var1);
+      IbdDriveUnitPowerPortsController get(DriveUnitTileViewModel model);
    }
 }

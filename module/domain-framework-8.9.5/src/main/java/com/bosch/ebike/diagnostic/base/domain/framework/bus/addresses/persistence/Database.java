@@ -321,12 +321,12 @@ public final class Database extends AddressBook {
             return new Database.Errors.UnmanagedClass(cls);
          }
 
-         public static Database.Errors.UnmanagedClass copy$default(Database.Errors.UnmanagedClass var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.cls;
+         public static Database.Errors.UnmanagedClass copy$default(Database.Errors.UnmanagedClass this$0, Class cls, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               cls = this$0.cls;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(cls);
          }
 
          @NotNull
@@ -345,7 +345,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Errors.UnmanagedClass var2) ? false : Intrinsics.areEqual(this.cls, var2.cls);
+               return !(other instanceof Database.Errors.UnmanagedClass otherUnmanagedClass) ? false : Intrinsics.areEqual(this.cls, otherUnmanagedClass.cls);
             }
          }
       }
@@ -401,12 +401,12 @@ public final class Database extends AddressBook {
             return new Database.Errors.UpdatedBySomeoneElse(newValue);
          }
 
-         public static Database.Errors.UpdatedBySomeoneElse copy$default(Database.Errors.UpdatedBySomeoneElse var0, Object var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.newValue;
+         public static Database.Errors.UpdatedBySomeoneElse copy$default(Database.Errors.UpdatedBySomeoneElse this$0, Object newValue, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               newValue = this$0.newValue;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(newValue);
          }
 
          @NotNull
@@ -425,7 +425,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Errors.UpdatedBySomeoneElse var2) ? false : Intrinsics.areEqual(this.newValue, var2.newValue);
+               return !(other instanceof Database.Errors.UpdatedBySomeoneElse otherUpdatedBySomeoneElse) ? false : Intrinsics.areEqual(this.newValue, otherUpdatedBySomeoneElse.newValue);
             }
          }
       }
@@ -490,8 +490,8 @@ public final class Database extends AddressBook {
          this.skipChecksumCheck = skipChecksumCheck;
       }
 
-      public GetOrCreateArgs(Function3 var1, Function0 var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         this(var1, var2, ((var4 & 4) != 0 ? false : var3));
+      public GetOrCreateArgs(Function3 query, Function0 supplier, boolean skipChecksumCheck, int mask, DefaultConstructorMarker marker) {
+         this(query, supplier, ((mask & 4) != 0 ? false : skipChecksumCheck));
       }
 
       @NotNull
@@ -533,20 +533,20 @@ public final class Database extends AddressBook {
          return new Database.GetOrCreateArgs<>(query, supplier, skipChecksumCheck);
       }
 
-      public static Database.GetOrCreateArgs copy$default(Database.GetOrCreateArgs var0, Function3 var1, Function0 var2, boolean var3, int var4, Object var5) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.query;
+      public static Database.GetOrCreateArgs copy$default(Database.GetOrCreateArgs this$0, Function3 query, Function0 supplier, boolean skipChecksumCheck, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            query = this$0.query;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.supplier;
+         if ((mask & 2) != 0) {
+            supplier = this$0.supplier;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.skipChecksumCheck;
+         if ((mask & 4) != 0) {
+            skipChecksumCheck = this$0.skipChecksumCheck;
          }
 
-         return var0.copy(var1, var2, var3);
+         return this$0.copy(query, supplier, skipChecksumCheck);
       }
 
       @NotNull
@@ -559,25 +559,25 @@ public final class Database extends AddressBook {
       public int hashCode() {
          int result = this.query.hashCode();
          result = result * 31 + this.supplier.hashCode();
-         int var10000 = result * 31;
-         byte var10001 = (byte)(this.skipChecksumCheck ? 1 : 0);
+         int resultTimes31 = result * 31;
+         byte skipChecksumCheckFlag = (byte)(this.skipChecksumCheck ? 1 : 0);
          if (this.skipChecksumCheck) {
-            var10001 = 1;
+            skipChecksumCheckFlag = 1;
          }
 
-         return var10000 + var10001;
+         return resultTimes31 + skipChecksumCheckFlag;
       }
 
       @Override
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof Database.GetOrCreateArgs var2)) {
+         } else if (!(other instanceof Database.GetOrCreateArgs otherGetOrCreateArgs)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.query, var2.query)) {
+         } else if (!Intrinsics.areEqual(this.query, otherGetOrCreateArgs.query)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.supplier, var2.supplier) ? false : this.skipChecksumCheck == var2.skipChecksumCheck;
+            return !Intrinsics.areEqual(this.supplier, otherGetOrCreateArgs.supplier) ? false : this.skipChecksumCheck == otherGetOrCreateArgs.skipChecksumCheck;
          }
       }
 
@@ -761,12 +761,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.DeleteById<>(clazz);
          }
 
-         public static Database.Methods.DeleteById copy$default(Database.Methods.DeleteById var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.DeleteById copy$default(Database.Methods.DeleteById this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -785,7 +785,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.DeleteById var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.DeleteById otherDeleteById) ? false : Intrinsics.areEqual(this.clazz, otherDeleteById.clazz);
             }
          }
       }
@@ -846,12 +846,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetAll<>(clazz);
          }
 
-         public static Database.Methods.GetAll copy$default(Database.Methods.GetAll var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetAll copy$default(Database.Methods.GetAll this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -870,7 +870,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetAll var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetAll otherGetAll) ? false : Intrinsics.areEqual(this.clazz, otherGetAll.clazz);
             }
          }
       }
@@ -930,12 +930,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetById<>(clazz);
          }
 
-         public static Database.Methods.GetById copy$default(Database.Methods.GetById var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetById copy$default(Database.Methods.GetById this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -954,7 +954,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetById var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetById otherGetById) ? false : Intrinsics.areEqual(this.clazz, otherGetById.clazz);
             }
          }
       }
@@ -1020,12 +1020,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetByIdAndTransform<>(clazz);
          }
 
-         public static Database.Methods.GetByIdAndTransform copy$default(Database.Methods.GetByIdAndTransform var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetByIdAndTransform copy$default(Database.Methods.GetByIdAndTransform this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1044,7 +1044,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetByIdAndTransform var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetByIdAndTransform otherGetByIdAndTransform) ? false : Intrinsics.areEqual(this.clazz, otherGetByIdAndTransform.clazz);
             }
          }
       }
@@ -1105,12 +1105,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetChildren<>(clazz);
          }
 
-         public static Database.Methods.GetChildren copy$default(Database.Methods.GetChildren var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetChildren copy$default(Database.Methods.GetChildren this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1129,7 +1129,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetChildren var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetChildren otherGetChildren) ? false : Intrinsics.areEqual(this.clazz, otherGetChildren.clazz);
             }
          }
       }
@@ -1192,12 +1192,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetDeleted<>(clazz);
          }
 
-         public static Database.Methods.GetDeleted copy$default(Database.Methods.GetDeleted var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetDeleted copy$default(Database.Methods.GetDeleted this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1216,7 +1216,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetDeleted var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetDeleted otherGetDeleted) ? false : Intrinsics.areEqual(this.clazz, otherGetDeleted.clazz);
             }
          }
       }
@@ -1302,12 +1302,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetModified<>(clazz);
          }
 
-         public static Database.Methods.GetModified copy$default(Database.Methods.GetModified var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetModified copy$default(Database.Methods.GetModified this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1326,7 +1326,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetModified var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetModified otherGetModified) ? false : Intrinsics.areEqual(this.clazz, otherGetModified.clazz);
             }
          }
       }
@@ -1387,12 +1387,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetNew<>(clazz);
          }
 
-         public static Database.Methods.GetNew copy$default(Database.Methods.GetNew var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetNew copy$default(Database.Methods.GetNew this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1411,7 +1411,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetNew var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetNew otherGetNew) ? false : Intrinsics.areEqual(this.clazz, otherGetNew.clazz);
             }
          }
       }
@@ -1471,12 +1471,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetOrCreate<>(clazz);
          }
 
-         public static Database.Methods.GetOrCreate copy$default(Database.Methods.GetOrCreate var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetOrCreate copy$default(Database.Methods.GetOrCreate this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1495,7 +1495,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetOrCreate var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetOrCreate otherGetOrCreate) ? false : Intrinsics.areEqual(this.clazz, otherGetOrCreate.clazz);
             }
          }
       }
@@ -1584,12 +1584,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetWhereEquals<>(clazz);
          }
 
-         public static Database.Methods.GetWhereEquals copy$default(Database.Methods.GetWhereEquals var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetWhereEquals copy$default(Database.Methods.GetWhereEquals this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1608,7 +1608,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetWhereEquals var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetWhereEquals otherGetWhereEquals) ? false : Intrinsics.areEqual(this.clazz, otherGetWhereEquals.clazz);
             }
          }
       }
@@ -1673,12 +1673,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.GetWithCustomQuery<>(clazz);
          }
 
-         public static Database.Methods.GetWithCustomQuery copy$default(Database.Methods.GetWithCustomQuery var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.GetWithCustomQuery copy$default(Database.Methods.GetWithCustomQuery this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1697,7 +1697,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetWithCustomQuery var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetWithCustomQuery otherGetWithCustomQuery) ? false : Intrinsics.areEqual(this.clazz, otherGetWithCustomQuery.clazz);
             }
          }
       }
@@ -1763,13 +1763,13 @@ public final class Database extends AddressBook {
          }
 
          public static Database.Methods.GetWithCustomQueryNoChecksum copy$default(
-            Database.Methods.GetWithCustomQueryNoChecksum var0, Class var1, int var2, Object var3
+            Database.Methods.GetWithCustomQueryNoChecksum this$0, Class clazz, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1788,7 +1788,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.GetWithCustomQueryNoChecksum var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.GetWithCustomQueryNoChecksum otherGetWithCustomQueryNoChecksum) ? false : Intrinsics.areEqual(this.clazz, otherGetWithCustomQueryNoChecksum.clazz);
             }
          }
       }
@@ -1892,12 +1892,12 @@ public final class Database extends AddressBook {
             return new Database.Methods.Update<>(clazz);
          }
 
-         public static Database.Methods.Update copy$default(Database.Methods.Update var0, Class var1, int var2, Object var3) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.clazz;
+         public static Database.Methods.Update copy$default(Database.Methods.Update this$0, Class clazz, int mask, Object marker) {
+            if ((mask & 1) != 0) {
+               clazz = this$0.clazz;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(clazz);
          }
 
          @NotNull
@@ -1916,7 +1916,7 @@ public final class Database extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof Database.Methods.Update var2) ? false : Intrinsics.areEqual(this.clazz, var2.clazz);
+               return !(other instanceof Database.Methods.Update otherUpdate) ? false : Intrinsics.areEqual(this.clazz, otherUpdate.clazz);
             }
          }
       }

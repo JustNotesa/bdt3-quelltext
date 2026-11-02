@@ -65,12 +65,12 @@ public final class IbdUpdateComponentIdBes3 implements IbdUpdateComponentId {
       return new IbdUpdateComponentIdBes3(base);
    }
 
-   public static IbdUpdateComponentIdBes3 copy$default(IbdUpdateComponentIdBes3 var0, Bes3Component var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.base;
+   public static IbdUpdateComponentIdBes3 copy$default(IbdUpdateComponentIdBes3 this$0, Bes3Component base, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         base = this$0.base;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(base);
    }
 
    @Override
@@ -83,7 +83,7 @@ public final class IbdUpdateComponentIdBes3 implements IbdUpdateComponentId {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof IbdUpdateComponentIdBes3 var2) ? false : Intrinsics.areEqual(this.base, var2.base);
+         return !(other instanceof IbdUpdateComponentIdBes3 otherIbdUpdateComponentIdBes3) ? false : Intrinsics.areEqual(this.base, otherIbdUpdateComponentIdBes3.base);
       }
    }
 }

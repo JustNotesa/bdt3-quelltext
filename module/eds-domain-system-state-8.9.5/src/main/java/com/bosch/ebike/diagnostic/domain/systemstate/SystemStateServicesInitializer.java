@@ -33,7 +33,7 @@ public final class SystemStateServicesInitializer extends ServicesInitializer {
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(ContextService contextService, SystemStateService systemStateService) {
-      IService[] var3 = new IService[]{contextService, systemStateService};
-      return (T)(CollectionsKt.listOf(var3));
+      IService[] servicesRaw = new IService[]{contextService, systemStateService};
+      return (T)(CollectionsKt.listOf(servicesRaw));
    }
 }

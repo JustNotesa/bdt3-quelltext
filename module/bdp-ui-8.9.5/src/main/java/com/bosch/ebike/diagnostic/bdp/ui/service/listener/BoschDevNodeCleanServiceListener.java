@@ -78,14 +78,14 @@ public final class BoschDevNodeCleanServiceListener extends AbstractUiService {
          case NO_APPLICABLE_BUI_CONNECTED:
             break;
          case MISSING:
-            BdPopupControl var3 = this.popupProvider.getBoschDevNodeCleanServiceMissingPopup();
-            Intrinsics.checkNotNullExpressionValue(var3, "popupProvider.boschDevNodeCleanServiceMissingPopup");
-            this.replacePopup(var3);
+            BdPopupControl missingPopup = this.popupProvider.getBoschDevNodeCleanServiceMissingPopup();
+            Intrinsics.checkNotNullExpressionValue(missingPopup, "popupProvider.boschDevNodeCleanServiceMissingPopup");
+            this.replacePopup(missingPopup);
             break;
          case STARTING:
-            BdPopupControl var2 = this.popupProvider.getBoschDevNodeCleanServiceStartingPopup();
-            Intrinsics.checkNotNullExpressionValue(var2, "popupProvider.boschDevNo\u2026CleanServiceStartingPopup");
-            this.replacePopup(var2);
+            BdPopupControl startingPopup = this.popupProvider.getBoschDevNodeCleanServiceStartingPopup();
+            Intrinsics.checkNotNullExpressionValue(startingPopup, "popupProvider.boschDevNo\u2026CleanServiceStartingPopup");
+            this.replacePopup(startingPopup);
             break;
          case RUNNING:
             if (this.currentPopup != null) {
@@ -93,9 +93,9 @@ public final class BoschDevNodeCleanServiceListener extends AbstractUiService {
             }
             break;
          case START_ERROR:
-            BdPopupControl var10001 = this.popupProvider.getBoschDevNodeCleanServiceStartFailedPopup();
-            Intrinsics.checkNotNullExpressionValue(var10001, "popupProvider.boschDevNo\u2026anServiceStartFailedPopup");
-            this.replacePopup(var10001);
+            BdPopupControl startFailedPopup = this.popupProvider.getBoschDevNodeCleanServiceStartFailedPopup();
+            Intrinsics.checkNotNullExpressionValue(startFailedPopup, "popupProvider.boschDevNo\u2026anServiceStartFailedPopup");
+            this.replacePopup(startFailedPopup);
       }
    }
 
@@ -156,9 +156,9 @@ public final class BoschDevNodeCleanServiceListener extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BoschDevNodeCleanServiceListener.doInit$1 var3 = new BoschDevNodeCleanServiceListener.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BoschDevNodeCleanServiceListener.doInit$1 continuation = new BoschDevNodeCleanServiceListener.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

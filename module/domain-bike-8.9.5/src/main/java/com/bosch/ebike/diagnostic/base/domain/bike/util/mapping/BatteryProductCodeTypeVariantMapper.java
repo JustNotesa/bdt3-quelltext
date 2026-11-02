@@ -30,7 +30,7 @@ public final class BatteryProductCodeTypeVariantMapper extends AbstractProductCo
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0() {
-      Pair[] var1 = new Pair[]{
+      Pair[] productCodeTypeVariantPairs = new Pair[]{
          TuplesKt.to("BBP377x", TYPE_VARIANT.BATTERY_POWER_TUBE_750_BBP377X),
          TuplesKt.to("BBP324x", TYPE_VARIANT.BATTERY_COMPACT_TUBE_400_BBP324X),
          TuplesKt.to("BBP334x", TYPE_VARIANT.BATTERY_POWER_PACK_RACK_400_BBP334X),
@@ -49,8 +49,8 @@ public final class BatteryProductCodeTypeVariantMapper extends AbstractProductCo
          TuplesKt.to("BBP35xx", TYPE_VARIANT.BATTERY_POWER_PACK_FRAME_UNKNOWN),
          TuplesKt.to("BBP37xx", TYPE_VARIANT.BATTERY_POWER_TUBE_UNKNOWN)
       };
-      Stream var10001 = Stream.of(var1);
-      Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BBP377x\" to TYPE_VA\u2026TERY_POWER_TUBE_UNKNOWN))");
-      return (T)(var10001);
+      Stream productCodeTypeVariants = Stream.of(productCodeTypeVariantPairs);
+      Intrinsics.checkNotNullExpressionValue(productCodeTypeVariants, "of((\"BBP377x\" to TYPE_VA\u2026TERY_POWER_TUBE_UNKNOWN))");
+      return (T)(productCodeTypeVariants);
    }
 }

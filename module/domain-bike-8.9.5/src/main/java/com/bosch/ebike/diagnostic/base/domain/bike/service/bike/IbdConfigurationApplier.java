@@ -125,234 +125,234 @@ public final class IbdConfigurationApplier {
       Builder walkAssistConfig = WalkAssistConfiguration.newBuilder();
       walkAssistConfig.setEnabled(Intrinsics.areEqual(config.getWalkAssistanceEnabled(), true));
       if (config.getWalkAssistanceSpeed() != null && Intrinsics.areEqual(config.getWalkAssistanceEnabled(), true)) {
-         double var10001 = 100;
-         Double var10002 = config.getWalkAssistanceSpeed();
-         Intrinsics.checkNotNull(var10002);
-         walkAssistConfig.setMaximumSpeed((int)(var10001 * var10002));
+         double percentFactor = 100;
+         Double walkAssistSpeed = config.getWalkAssistanceSpeed();
+         Intrinsics.checkNotNull(walkAssistSpeed);
+         walkAssistConfig.setMaximumSpeed((int)(percentFactor * walkAssistSpeed));
       }
 
       boolean hasMpp = Bike.hasMultiPurposePort(this.bus.read(duDps.getProductCode()));
       CompletableFuture[] result = new CompletableFuture[14];
-      CompletableFuture[] var10000 = result;
-      byte var126 = 0;
+      CompletableFuture[] onlyIfArray = result;
+      byte onlyIfIndex = 0;
       boolean condition$iv = !hasMpp && Intrinsics.areEqual(config.getLowPowerPortConfigurableIbd(), true);
-      CompletableFuture var148;
+      CompletableFuture onlyIfFuture;
       if (condition$iv) {
-         byte var17 = 0;
-         CompletableFuture[] var16 = result;
-         Bus var105 = this.bus;
-         Method var127 = duDps.getLowPowerPortActive().getSet();
-         var var148$s = config.getLowPowerPortStatus();
-         Intrinsics.checkNotNull(var148$s);
-         CompletableFuture var18 = var105.rpcAsyncNative(var127, var148$s.getValue());
-         var10000 = var16;
-         var126 = var17;
-         var148 = var18;
+         byte lowPowerPortIndex = 0;
+         CompletableFuture[] lowPowerPortFutures = result;
+         Bus lowPowerPortBus = this.bus;
+         Method lowPowerPortSetMethod = duDps.getLowPowerPortActive().getSet();
+         var lowPowerPortStatus = config.getLowPowerPortStatus();
+         Intrinsics.checkNotNull(lowPowerPortStatus);
+         CompletableFuture lowPowerPortFuture = lowPowerPortBus.rpcAsyncNative(lowPowerPortSetMethod, lowPowerPortStatus.getValue());
+         onlyIfArray = lowPowerPortFutures;
+         onlyIfIndex = lowPowerPortIndex;
+         onlyIfFuture = lowPowerPortFuture;
       } else {
-         var148 = CompletableFuture.<Either>completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.<Either>completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
-      var10000 = result;
-      var126 = 1;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 1;
       condition$iv = !hasMpp && Intrinsics.areEqual(config.getHighPowerPortConfigurableIbd(), true);
       if (condition$iv) {
-         byte var79 = 1;
-         CompletableFuture[] var66 = result;
-         Bus var107 = this.bus;
-         Method var129 = duDps.getHighPowerPortActive().getSet();
-         var var148$s = config.getHighPowerPortStatus();
-         Intrinsics.checkNotNull(var148$s);
-         CompletableFuture var92 = var107.rpcAsyncNative(var129, var148$s.getValue());
-         var10000 = var66;
-         var126 = var79;
-         var148 = var92;
+         byte highPowerPortIndex = 1;
+         CompletableFuture[] highPowerPortFutures = result;
+         Bus highPowerPortBus = this.bus;
+         Method highPowerPortSetMethod = duDps.getHighPowerPortActive().getSet();
+         var highPowerPortStatus = config.getHighPowerPortStatus();
+         Intrinsics.checkNotNull(highPowerPortStatus);
+         CompletableFuture highPowerPortFuture = highPowerPortBus.rpcAsyncNative(highPowerPortSetMethod, highPowerPortStatus.getValue());
+         onlyIfArray = highPowerPortFutures;
+         onlyIfIndex = highPowerPortIndex;
+         onlyIfFuture = highPowerPortFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
-      var10000 = result;
-      var126 = 2;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 2;
       condition$iv = hasMpp && Intrinsics.areEqual(config.getMultiPurposePortConfigurableIbd(), true);
       if (condition$iv) {
-         byte var80 = 2;
-         CompletableFuture[] var67 = result;
-         Bus var109 = this.bus;
-         Method var131 = duDps.getMultiPurposePortStatus().getSet();
-         MultiPurposePortStatus var151 = config.getMultiPurposePortStatus();
-         Intrinsics.checkNotNull(var151);
-         CompletableFuture var93 = var109.rpcAsyncNative(var131, var151.getMbValue());
-         var10000 = var67;
-         var126 = var80;
-         var148 = var93;
+         byte multiPurposePortIndex = 2;
+         CompletableFuture[] multiPurposePortFutures = result;
+         Bus multiPurposePortBus = this.bus;
+         Method multiPurposePortSetMethod = duDps.getMultiPurposePortStatus().getSet();
+         MultiPurposePortStatus multiPurposePortStatus = config.getMultiPurposePortStatus();
+         Intrinsics.checkNotNull(multiPurposePortStatus);
+         CompletableFuture multiPurposePortFuture = multiPurposePortBus.rpcAsyncNative(multiPurposePortSetMethod, multiPurposePortStatus.getMbValue());
+         onlyIfArray = multiPurposePortFutures;
+         onlyIfIndex = multiPurposePortIndex;
+         onlyIfFuture = multiPurposePortFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
-      var10000 = result;
-      var126 = 3;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 3;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true);
       if (condition$iv) {
-         byte var81 = 3;
-         CompletableFuture[] var68 = result;
-         CompletableFuture var94 = this.bus.rpcAsyncNative(duDps.getBikeLightAvailable().getSet(), Intrinsics.areEqual(config.getLightAttached(), true));
-         var10000 = var68;
-         var126 = var81;
-         var148 = var94;
+         byte bikeLightAvailableIndex = 3;
+         CompletableFuture[] bikeLightAvailableFutures = result;
+         CompletableFuture bikeLightAvailableFuture = this.bus.rpcAsyncNative(duDps.getBikeLightAvailable().getSet(), Intrinsics.areEqual(config.getLightAttached(), true));
+         onlyIfArray = bikeLightAvailableFutures;
+         onlyIfIndex = bikeLightAvailableIndex;
+         onlyIfFuture = bikeLightAvailableFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
-      var10000 = result;
-      var126 = 4;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 4;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true) && Intrinsics.areEqual(config.getLightAttached(), true);
       if (condition$iv) {
-         byte var82 = 4;
-         CompletableFuture[] var69 = result;
-         Bus var112 = this.bus;
-         Method var134 = duDps.getBikeLightConfiguration().getSet();
-         BikeLightConfigurationEnum var154 = config.getLightStatus();
-         Intrinsics.checkNotNull(var154);
-         CompletableFuture var95 = var112.rpcAsyncNative(var134, var154);
-         var10000 = var69;
-         var126 = var82;
-         var148 = var95;
+         byte bikeLightConfigurationIndex = 4;
+         CompletableFuture[] bikeLightConfigurationFutures = result;
+         Bus bikeLightConfigurationBus = this.bus;
+         Method bikeLightConfigurationSetMethod = duDps.getBikeLightConfiguration().getSet();
+         BikeLightConfigurationEnum lightStatus = config.getLightStatus();
+         Intrinsics.checkNotNull(lightStatus);
+         CompletableFuture bikeLightConfigurationFuture = bikeLightConfigurationBus.rpcAsyncNative(bikeLightConfigurationSetMethod, lightStatus);
+         onlyIfArray = bikeLightConfigurationFutures;
+         onlyIfIndex = bikeLightConfigurationIndex;
+         onlyIfFuture = bikeLightConfigurationFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
-      var10000 = result;
-      var126 = 5;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 5;
       condition$iv = Intrinsics.areEqual(config.getLightConfigurableIbd(), true) && Intrinsics.areEqual(config.getLightAttached(), true);
       if (condition$iv) {
-         byte var83 = 5;
-         CompletableFuture[] var70 = result;
-         Bus var114 = this.bus;
-         Method var136 = duDps.getBikeLightPower().getSet();
-         Double var156 = config.getLightPower();
-         Intrinsics.checkNotNull(var156);
-         CompletableFuture var96 = var114.rpcAsyncNative(var136, var156);
-         var10000 = var70;
-         var126 = var83;
-         var148 = var96;
+         byte bikeLightPowerIndex = 5;
+         CompletableFuture[] bikeLightPowerFutures = result;
+         Bus bikeLightPowerBus = this.bus;
+         Method bikeLightPowerSetMethod = duDps.getBikeLightPower().getSet();
+         Double lightPower = config.getLightPower();
+         Intrinsics.checkNotNull(lightPower);
+         CompletableFuture bikeLightPowerFuture = bikeLightPowerBus.rpcAsyncNative(bikeLightPowerSetMethod, lightPower);
+         onlyIfArray = bikeLightPowerFutures;
+         onlyIfIndex = bikeLightPowerIndex;
+         onlyIfFuture = bikeLightPowerFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
       condition$iv = true;
-      byte var84 = 6;
-      CompletableFuture[] var71 = result;
-      Bus var115 = this.bus;
-      Method var137 = brcDps.getLanguage().getSet();
-      String var158 = config.getDisplayLanguage();
-      Intrinsics.checkNotNull(var158);
-      CompletableFuture var97 = var115.rpcAsyncNative(var137, var158);
-      var71[var84] = var97;
+      byte futureIndex = 6;
+      CompletableFuture[] futuresArray = result;
+      Bus languageBus = this.bus;
+      Method languageSetMethod = brcDps.getLanguage().getSet();
+      String displayLanguage = config.getDisplayLanguage();
+      Intrinsics.checkNotNull(displayLanguage);
+      CompletableFuture currentFuture = languageBus.rpcAsyncNative(languageSetMethod, displayLanguage);
+      futuresArray[futureIndex] = currentFuture;
       condition$iv = true;
-      var84 = 7;
-      var71 = result;
-      Bus var116 = this.bus;
-      Method var138 = brcDps.getTimeFormat().getSet();
-      TimeFormatEnum var159 = config.getTimeFormat();
-      Intrinsics.checkNotNull(var159);
-      var97 = var116.rpcAsyncNative(var138, var159);
-      var71[var84] = var97;
+      futureIndex = 7;
+      futuresArray = result;
+      Bus timeFormatBus = this.bus;
+      Method timeFormatSetMethod = brcDps.getTimeFormat().getSet();
+      TimeFormatEnum timeFormat = config.getTimeFormat();
+      Intrinsics.checkNotNull(timeFormat);
+      currentFuture = timeFormatBus.rpcAsyncNative(timeFormatSetMethod, timeFormat);
+      futuresArray[futureIndex] = currentFuture;
       condition$iv = true;
-      var84 = 8;
-      var71 = result;
-      Bus var117 = this.bus;
-      Method var139 = brcDps.getUnits().getSet();
-      UnitEnum var160 = config.getLengthUnit();
-      Intrinsics.checkNotNull(var160);
-      var97 = var117.rpcAsyncNative(var139, var160);
-      var71[var84] = var97;
+      futureIndex = 8;
+      futuresArray = result;
+      Bus unitsBus = this.bus;
+      Method unitsSetMethod = brcDps.getUnits().getSet();
+      UnitEnum lengthUnit = config.getLengthUnit();
+      Intrinsics.checkNotNull(lengthUnit);
+      currentFuture = unitsBus.rpcAsyncNative(unitsSetMethod, lengthUnit);
+      futuresArray[futureIndex] = currentFuture;
       condition$iv = true;
-      var84 = 9;
-      var71 = result;
-      Bus var118 = this.bus;
-      Method var140 = duDps.getBatteryKeyLockNumber().getSet();
-      String var161 = config.getBatteryKeyLockNumber();
-      Intrinsics.checkNotNull(var161);
-      var97 = var118.rpcAsyncNative(var140, var161);
-      var71[var84] = var97;
-      var10000 = result;
-      var126 = 10;
+      futureIndex = 9;
+      futuresArray = result;
+      Bus batteryKeyLockNumberBus = this.bus;
+      Method batteryKeyLockNumberSetMethod = duDps.getBatteryKeyLockNumber().getSet();
+      String batteryKeyLockNumber = config.getBatteryKeyLockNumber();
+      Intrinsics.checkNotNull(batteryKeyLockNumber);
+      currentFuture = batteryKeyLockNumberBus.rpcAsyncNative(batteryKeyLockNumberSetMethod, batteryKeyLockNumber);
+      futuresArray[futureIndex] = currentFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 10;
       condition$iv = Intrinsics.areEqual(config.getWalkAssistanceAllowed(), true);
       if (condition$iv) {
-         var84 = 10;
-         var71 = result;
-         Bus var120 = this.bus;
-         Method var142 = duDps.getWalkAssistConfiguration().getSet();
-         WalkAssistConfiguration var162 = walkAssistConfig.build();
-         Intrinsics.checkNotNullExpressionValue(var162, "walkAssistConfig.build()");
-         var97 = var120.rpcAsyncNative(var142, var162);
-         var10000 = var71;
-         var126 = var84;
-         var148 = var97;
+         futureIndex = 10;
+         futuresArray = result;
+         Bus walkAssistConfigurationBus = this.bus;
+         Method walkAssistConfigurationSetMethod = duDps.getWalkAssistConfiguration().getSet();
+         WalkAssistConfiguration walkAssistConfiguration = walkAssistConfig.build();
+         Intrinsics.checkNotNullExpressionValue(walkAssistConfiguration, "walkAssistConfig.build()");
+         currentFuture = walkAssistConfigurationBus.rpcAsyncNative(walkAssistConfigurationSetMethod, walkAssistConfiguration);
+         onlyIfArray = futuresArray;
+         onlyIfIndex = futureIndex;
+         onlyIfFuture = currentFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
       condition$iv = true;
-      var84 = 11;
-      var71 = result;
-      Bus var121 = this.bus;
-      Method var143 = duDps.getRearWheelCircumferenceUser().getSet();
-      Double var164 = config.getCurAdjustedWheelCircumference();
-      Intrinsics.checkNotNull(var164);
-      var97 = var121.rpcAsyncNative(var143, var164);
-      var71[var84] = var97;
-      var10000 = result;
-      var126 = 12;
+      futureIndex = 11;
+      futuresArray = result;
+      Bus rearWheelCircumferenceBus = this.bus;
+      Method rearWheelCircumferenceSetMethod = duDps.getRearWheelCircumferenceUser().getSet();
+      Double adjustedWheelCircumference = config.getCurAdjustedWheelCircumference();
+      Intrinsics.checkNotNull(adjustedWheelCircumference);
+      currentFuture = rearWheelCircumferenceBus.rpcAsyncNative(rearWheelCircumferenceSetMethod, adjustedWheelCircumference);
+      futuresArray[futureIndex] = currentFuture;
+      onlyIfArray = result;
+      onlyIfIndex = 12;
       condition$iv = Intrinsics.areEqual(config.getStartupAssistModeConfigurable(), true);
       if (condition$iv) {
-         var84 = 12;
-         var71 = result;
-         Bus var123 = this.bus;
-         Method var145 = duDps.getStartAssistModeConfiguration().getSet();
-         StartAssistModePositionEnum var165 = config.getStartupAssistMode();
-         Intrinsics.checkNotNull(var165);
-         var97 = var123.rpcAsyncNative(var145, var165);
-         var10000 = var71;
-         var126 = var84;
-         var148 = var97;
+         futureIndex = 12;
+         futuresArray = result;
+         Bus startAssistModeBus = this.bus;
+         Method startAssistModeSetMethod = duDps.getStartAssistModeConfiguration().getSet();
+         StartAssistModePositionEnum startupAssistMode = config.getStartupAssistMode();
+         Intrinsics.checkNotNull(startupAssistMode);
+         currentFuture = startAssistModeBus.rpcAsyncNative(startAssistModeSetMethod, startupAssistMode);
+         onlyIfArray = futuresArray;
+         onlyIfIndex = futureIndex;
+         onlyIfFuture = currentFuture;
       } else {
-         var148 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var148, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         onlyIfFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(onlyIfFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      var10000[var126] = var148;
+      onlyIfArray[onlyIfIndex] = onlyIfFuture;
       condition$iv = true;
-      var84 = 13;
-      var71 = result;
-      Bus var124 = this.bus;
-      Method var146 = duDps.getActiveAssistModes().getSet();
+      futureIndex = 13;
+      futuresArray = result;
+      Bus assistModesBus = this.bus;
+      Method assistModesSetMethod = duDps.getActiveAssistModes().getSet();
       Stream var$stream = config.getAssistModes().stream();
       KMutableProperty1 var$tmp0 = (KMutableProperty1)IbdConfigurationApplier.configureBike$futures$14$future$1.INSTANCE;
       Stream var$filtered = var$stream.filter(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$13(var$tmp0, (IbdAssistModeMut)x$0));
       KProperty1 var$tmp1 = (KProperty1)IbdConfigurationApplier.configureBike$futures$14$future$2.INSTANCE;
-      Object var148$set = var$filtered
+      Object assistModeIds = var$filtered
          .map(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$14(var$tmp1, (IbdAssistModeMut)x$0))
          .collect(Collectors.toSet());
-      Intrinsics.checkNotNullExpressionValue(var148$set, "config.assistModes\n     \u2026llect(Collectors.toSet())");
-      CompletableFuture future = var124.rpcAsyncNative(var146, var148$set);
-      CompletableFuture var125 = future.thenCompose(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$16(this, (Either)x$0));
-      Intrinsics.checkNotNullExpressionValue(var125, "future.thenCompose {\n   \u2026se)\n          }\n        }");
-      var97 = var125;
-      var71[var84] = var97;
+      Intrinsics.checkNotNullExpressionValue(assistModeIds, "config.assistModes\n     \u2026llect(Collectors.toSet())");
+      CompletableFuture future = assistModesBus.rpcAsyncNative(assistModesSetMethod, assistModeIds);
+      CompletableFuture assistModesFuture = future.thenCompose(x$0 -> IbdConfigurationApplier.configureBike$lambda$17$lambda$16(this, (Either)x$0));
+      Intrinsics.checkNotNullExpressionValue(assistModesFuture, "future.thenCompose {\n   \u2026se)\n          }\n        }");
+      currentFuture = assistModesFuture;
+      futuresArray[futureIndex] = currentFuture;
       List futures = CollectionsKt.listOf(result);
       SubscribableProgress resultx = new SubscribableProgress();
       double progressPerFuture = 0.99 / futures.size();
@@ -365,23 +365,23 @@ public final class IbdConfigurationApplier {
 
       Collection $this$toTypedArray$iv = futures;
       Collection thisCollection$iv = $this$toTypedArray$iv;
-      CompletableFuture[] var47 = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
-      CompletableFuture.allOf(Arrays.copyOf(var47, var47.length)).whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$21(resultx, (Void)x$0, (Throwable)x$1));
+      CompletableFuture[] futureArray = (CompletableFuture[])thisCollection$iv.toArray(new CompletableFuture[0]);
+      CompletableFuture.allOf(Arrays.copyOf(futureArray, futureArray.length)).whenComplete((x$0, x$1) -> IbdConfigurationApplier.configureBike$lambda$21(resultx, (Void)x$0, (Throwable)x$1));
       return new WithTimeout(this.taskFactory, resultx, this.settings.get(Setting.TimeoutIbdConfiguration).longValue());
    }
 
    private final CompletableFuture<? extends Either<ErrorResult, ?>> onlyIf(
       boolean condition, Function0<? extends CompletableFuture<? extends Either<ErrorResult, ?>>> f
    ) {
-      CompletableFuture var10000;
+      CompletableFuture resultFuture;
       if (condition) {
-         var10000 = (CompletableFuture)f.invoke();
+         resultFuture = (CompletableFuture)f.invoke();
       } else {
-         var10000 = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
+         resultFuture = CompletableFuture.completedFuture(Either.right(Unit.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(resultFuture, "{\n      CompletableFutur\u2026Either.right(Unit))\n    }");
       }
 
-      return var10000;
+      return resultFuture;
    }
 
    private static final boolean configureBike$lambda$17$lambda$13(KMutableProperty1 $tmp0, IbdAssistModeMut p0) {
@@ -409,14 +409,14 @@ public final class IbdConfigurationApplier {
       $result.setAbortedReason(abortedReason);
    }
 
-   private static final void configureBike$lambda$20$lambda$19(SubscribableProgress $result, double $progressPerFuture, Either r, Throwable var4) {
+   private static final void configureBike$lambda$20$lambda$19(SubscribableProgress $result, double $progressPerFuture, Either r, Throwable throwable) {
       Intrinsics.checkNotNullParameter($result, "$result");
       r.handle(
          x$0 -> IbdConfigurationApplier.configureBike$lambda$20$lambda$19$lambda$18($result, (ErrorResult)x$0), new IbdConfigurationApplier.configureBike$1$1$2($result, $progressPerFuture)
       );
    }
 
-   private static final void configureBike$lambda$21(SubscribableProgress $result, Void var1, Throwable var2) {
+   private static final void configureBike$lambda$21(SubscribableProgress $result, Void value, Throwable throwable) {
       Intrinsics.checkNotNullParameter($result, "$result");
       if (!$result.isAborted()) {
          $result.setCompleted(true);

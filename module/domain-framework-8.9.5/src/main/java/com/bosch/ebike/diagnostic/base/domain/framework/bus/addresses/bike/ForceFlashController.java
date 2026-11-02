@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface ForceFlashController {
-   void setForceFlashMode(@NotNull ForceFlashController.ForceFlashMode var1);
+   void setForceFlashMode(@NotNull ForceFlashController.ForceFlashMode newValue);
 
    @Metadata(
       mv = {1, 7, 1},

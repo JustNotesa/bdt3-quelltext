@@ -30,17 +30,17 @@ public final class URIAdapter {
    @NotNull
    public final String toJson(@NotNull URI uri) {
       Intrinsics.checkNotNullParameter(uri, "uri");
-      String var10000 = uri.toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "uri.toString()");
-      return var10000;
+      String uriText = uri.toString();
+      Intrinsics.checkNotNullExpressionValue(uriText, "uri.toString()");
+      return uriText;
    }
 
    @FromJson
    @NotNull
    public final URI fromJson(@NotNull String s) {
       Intrinsics.checkNotNullParameter(s, "s");
-      URI var10000 = URI.create(s);
-      Intrinsics.checkNotNullExpressionValue(var10000, "create(s)");
-      return var10000;
+      URI uri = URI.create(s);
+      Intrinsics.checkNotNullExpressionValue(uri, "create(s)");
+      return uri;
    }
 }

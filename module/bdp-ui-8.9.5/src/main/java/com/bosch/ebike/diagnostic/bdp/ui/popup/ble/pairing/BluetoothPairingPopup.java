@@ -22,6 +22,6 @@ public class BluetoothPairingPopup extends BdViewPopup<BluetoothPairingView, Blu
    }
 
    public interface Provider {
-      BluetoothPairingPopup get(Consumer<Boolean> var1);
+      BluetoothPairingPopup get(Consumer<Boolean> consumer);
    }
 }

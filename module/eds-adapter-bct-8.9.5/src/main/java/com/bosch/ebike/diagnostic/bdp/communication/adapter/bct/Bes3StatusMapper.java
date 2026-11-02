@@ -91,34 +91,34 @@ public final class Bes3StatusMapper {
       @NotNull
       public final BctProtocolError getError(@NotNull Bes3BctError bes3BctError) {
          Intrinsics.checkNotNullParameter(bes3BctError, "bes3BctError");
-         BctProtocolError var10000 = (BctProtocolError)Bes3StatusMapper.access$getErrorMap$cp().get(bes3BctError);
-         if (var10000 == null) {
-            var10000 = BctProtocolError.UNKNOWN_HW_ERROR;
+         BctProtocolError protocolError = (BctProtocolError)Bes3StatusMapper.access$getErrorMap$cp().get(bes3BctError);
+         if (protocolError == null) {
+            protocolError = BctProtocolError.UNKNOWN_HW_ERROR;
          }
 
-         return var10000;
+         return protocolError;
       }
 
       @NotNull
       public final BctGeneralStatus getGeneralStatus(@NotNull Bes3BctGeneralStatus bes3BctGeneralStatus) {
          Intrinsics.checkNotNullParameter(bes3BctGeneralStatus, "bes3BctGeneralStatus");
-         BctGeneralStatus var10000 = (BctGeneralStatus)Bes3StatusMapper.access$getGeneralStatusMap$cp().get(bes3BctGeneralStatus);
-         if (var10000 == null) {
-            var10000 = BctGeneralStatus.UNKNOWN_HW_STATUS;
+         BctGeneralStatus generalStatus = (BctGeneralStatus)Bes3StatusMapper.access$getGeneralStatusMap$cp().get(bes3BctGeneralStatus);
+         if (generalStatus == null) {
+            generalStatus = BctGeneralStatus.UNKNOWN_HW_STATUS;
          }
 
-         return var10000;
+         return generalStatus;
       }
 
       @NotNull
       public final BctOperationStatus getOperationStatus(@NotNull Bes3BctOperationStatus bes3BctOperationStatus) {
          Intrinsics.checkNotNullParameter(bes3BctOperationStatus, "bes3BctOperationStatus");
-         BctOperationStatus var10000 = (BctOperationStatus)Bes3StatusMapper.access$getOperationStatusMap$cp().get(bes3BctOperationStatus);
-         if (var10000 == null) {
-            var10000 = BctOperationStatus.UNKNOWN_HW_STATUS;
+         BctOperationStatus operationStatus = (BctOperationStatus)Bes3StatusMapper.access$getOperationStatusMap$cp().get(bes3BctOperationStatus);
+         if (operationStatus == null) {
+            operationStatus = BctOperationStatus.UNKNOWN_HW_STATUS;
          }
 
-         return var10000;
+         return operationStatus;
       }
 
       @NotNull

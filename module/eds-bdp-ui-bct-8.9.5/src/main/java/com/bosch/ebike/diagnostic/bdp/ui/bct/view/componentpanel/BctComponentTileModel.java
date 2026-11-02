@@ -121,13 +121,13 @@ public final class BctComponentTileModel extends BdModel {
    public final void checkSavedDataAndStartBctAction(@NotNull BctAction bctAction) {
       Intrinsics.checkNotNullParameter(bctAction, "bctAction");
       if (this.bbpSpecialStateProperty.get() == BctBatterySpecialState.STORED_DATA) {
-         BctPopupProvider var10000 = this.popupProvider;
+         BctPopupProvider popupProviderValue = this.popupProvider;
          if (this.popupProvider == null) {
             Intrinsics.throwUninitializedPropertyAccessException("popupProvider");
-            var10000 = null;
+            popupProviderValue = null;
          }
 
-         var10000.getBctResetSavedDataPopup(confirmation -> BctComponentTileModel.checkSavedDataAndStartBctAction$lambda$0(this, bctAction, confirmation)).show();
+         popupProviderValue.getBctResetSavedDataPopup(confirmation -> BctComponentTileModel.checkSavedDataAndStartBctAction$lambda$0(this, bctAction, confirmation)).show();
       } else {
          this.startBctAction(bctAction);
       }
@@ -231,17 +231,17 @@ public final class BctComponentTileModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
-               CoroutineContext var10000 = BctComponentTileModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctComponentTileModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctComponentTileModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctComponentTileModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -257,9 +257,9 @@ public final class BctComponentTileModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctComponentTileModel.startSubscriptions$1 var3 = new BctComponentTileModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctComponentTileModel.startSubscriptions$1 continuation = new BctComponentTileModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -350,17 +350,17 @@ public final class BctComponentTileModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctBatterySpecialState it = (BctBatterySpecialState)this.L$0;
-               CoroutineContext var10000 = BctComponentTileModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctComponentTileModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BctComponentTileModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctComponentTileModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -376,9 +376,9 @@ public final class BctComponentTileModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctComponentTileModel.startSubscriptions$2 var3 = new BctComponentTileModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctComponentTileModel.startSubscriptions$2 continuation = new BctComponentTileModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

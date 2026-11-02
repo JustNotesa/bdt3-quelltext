@@ -58,12 +58,12 @@ public final class BdpPermissionsDto {
       return new BdpPermissionsDto(permissions);
    }
 
-   public static BdpPermissionsDto copy$default(BdpPermissionsDto var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.permissions;
+   public static BdpPermissionsDto copy$default(BdpPermissionsDto self, List permissions, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         permissions = self.permissions;
       }
 
-      return var0.copy(var1);
+      return self.copy(permissions);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class BdpPermissionsDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof BdpPermissionsDto var2) ? false : Intrinsics.areEqual(this.permissions, var2.permissions);
+         return !(other instanceof BdpPermissionsDto otherBdpPermissionsDto) ? false : Intrinsics.areEqual(this.permissions, otherBdpPermissionsDto.permissions);
       }
    }
 }

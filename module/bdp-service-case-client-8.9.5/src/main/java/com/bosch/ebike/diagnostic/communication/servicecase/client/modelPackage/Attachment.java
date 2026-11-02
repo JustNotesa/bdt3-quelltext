@@ -153,25 +153,25 @@ public final class Attachment {
    }
 
    public Attachment(
-      UUID var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      Attachment.Origin var6,
-      Attachment.Category var7,
-      String var8,
-      String var9,
-      String var10,
-      Long var11,
-      String var12,
-      Long var13,
-      String var14,
-      Long var15,
-      int var16,
-      DefaultConstructorMarker var17
+      UUID attachmentId,
+      String bucket,
+      String objectKey,
+      String transactionId,
+      String referenceId,
+      Attachment.Origin origin,
+      Attachment.Category category,
+      String fileName,
+      String fileExtension,
+      String mimeType,
+      Long createdAt,
+      String uploadUrl,
+      Long uploadUrlExpiration,
+      String downloadUrl,
+      Long downloadUrlExpiration,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var16 & 1) != 0 ? null : var1), ((var16 & 2) != 0 ? null : var2), ((var16 & 4) != 0 ? null : var3), ((var16 & 8) != 0 ? null : var4), ((var16 & 16) != 0 ? null : var5), ((var16 & 32) != 0 ? null : var6), ((var16 & 64) != 0 ? null : var7), ((var16 & 128) != 0 ? null : var8), ((var16 & 256) != 0 ? null : var9), ((var16 & 512) != 0 ? null : var10), ((var16 & 1024) != 0 ? null : var11), ((var16 & 2048) != 0 ? null : var12), ((var16 & 4096) != 0 ? null : var13), ((var16 & 8192) != 0 ? null : var14), ((var16 & 16384) != 0 ? null : var15));
+      this(((mask & 1) != 0 ? null : attachmentId), ((mask & 2) != 0 ? null : bucket), ((mask & 4) != 0 ? null : objectKey), ((mask & 8) != 0 ? null : transactionId), ((mask & 16) != 0 ? null : referenceId), ((mask & 32) != 0 ? null : origin), ((mask & 64) != 0 ? null : category), ((mask & 128) != 0 ? null : fileName), ((mask & 256) != 0 ? null : fileExtension), ((mask & 512) != 0 ? null : mimeType), ((mask & 1024) != 0 ? null : createdAt), ((mask & 2048) != 0 ? null : uploadUrl), ((mask & 4096) != 0 ? null : uploadUrlExpiration), ((mask & 8192) != 0 ? null : downloadUrl), ((mask & 16384) != 0 ? null : downloadUrlExpiration));
    }
 
    @Nullable
@@ -362,86 +362,86 @@ public final class Attachment {
    }
 
    public static Attachment copy$default(
-      Attachment var0,
-      UUID var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      Attachment.Origin var6,
-      Attachment.Category var7,
-      String var8,
-      String var9,
-      String var10,
-      Long var11,
-      String var12,
-      Long var13,
-      String var14,
-      Long var15,
-      int var16,
-      Object var17
+      Attachment attachment,
+      UUID attachmentId,
+      String bucket,
+      String objectKey,
+      String transactionId,
+      String referenceId,
+      Attachment.Origin origin,
+      Attachment.Category category,
+      String fileName,
+      String fileExtension,
+      String mimeType,
+      Long createdAt,
+      String uploadUrl,
+      Long uploadUrlExpiration,
+      String downloadUrl,
+      Long downloadUrlExpiration,
+      int mask,
+      Object marker
    ) {
-      if ((var16 & 1) != 0) {
-         var1 = var0.attachmentId;
+      if ((mask & 1) != 0) {
+         attachmentId = attachment.attachmentId;
       }
 
-      if ((var16 & 2) != 0) {
-         var2 = var0.bucket;
+      if ((mask & 2) != 0) {
+         bucket = attachment.bucket;
       }
 
-      if ((var16 & 4) != 0) {
-         var3 = var0.objectKey;
+      if ((mask & 4) != 0) {
+         objectKey = attachment.objectKey;
       }
 
-      if ((var16 & 8) != 0) {
-         var4 = var0.transactionId;
+      if ((mask & 8) != 0) {
+         transactionId = attachment.transactionId;
       }
 
-      if ((var16 & 16) != 0) {
-         var5 = var0.referenceId;
+      if ((mask & 16) != 0) {
+         referenceId = attachment.referenceId;
       }
 
-      if ((var16 & 32) != 0) {
-         var6 = var0.origin;
+      if ((mask & 32) != 0) {
+         origin = attachment.origin;
       }
 
-      if ((var16 & 64) != 0) {
-         var7 = var0.category;
+      if ((mask & 64) != 0) {
+         category = attachment.category;
       }
 
-      if ((var16 & 128) != 0) {
-         var8 = var0.fileName;
+      if ((mask & 128) != 0) {
+         fileName = attachment.fileName;
       }
 
-      if ((var16 & 256) != 0) {
-         var9 = var0.fileExtension;
+      if ((mask & 256) != 0) {
+         fileExtension = attachment.fileExtension;
       }
 
-      if ((var16 & 512) != 0) {
-         var10 = var0.mimeType;
+      if ((mask & 512) != 0) {
+         mimeType = attachment.mimeType;
       }
 
-      if ((var16 & 1024) != 0) {
-         var11 = var0.createdAt;
+      if ((mask & 1024) != 0) {
+         createdAt = attachment.createdAt;
       }
 
-      if ((var16 & 2048) != 0) {
-         var12 = var0.uploadUrl;
+      if ((mask & 2048) != 0) {
+         uploadUrl = attachment.uploadUrl;
       }
 
-      if ((var16 & 4096) != 0) {
-         var13 = var0.uploadUrlExpiration;
+      if ((mask & 4096) != 0) {
+         uploadUrlExpiration = attachment.uploadUrlExpiration;
       }
 
-      if ((var16 & 8192) != 0) {
-         var14 = var0.downloadUrl;
+      if ((mask & 8192) != 0) {
+         downloadUrl = attachment.downloadUrl;
       }
 
-      if ((var16 & 16384) != 0) {
-         var15 = var0.downloadUrlExpiration;
+      if ((mask & 16384) != 0) {
+         downloadUrlExpiration = attachment.downloadUrlExpiration;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
+      return attachment.copy(attachmentId, bucket, objectKey, transactionId, referenceId, origin, category, fileName, fileExtension, mimeType, createdAt, uploadUrl, uploadUrlExpiration, downloadUrl, downloadUrlExpiration);
    }
 
    @NotNull
@@ -503,36 +503,36 @@ public final class Attachment {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Attachment var2)) {
+      } else if (!(other instanceof Attachment attachment)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.attachmentId, var2.attachmentId)) {
+      } else if (!Intrinsics.areEqual(this.attachmentId, attachment.attachmentId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bucket, var2.bucket)) {
+      } else if (!Intrinsics.areEqual(this.bucket, attachment.bucket)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.objectKey, var2.objectKey)) {
+      } else if (!Intrinsics.areEqual(this.objectKey, attachment.objectKey)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.transactionId, var2.transactionId)) {
+      } else if (!Intrinsics.areEqual(this.transactionId, attachment.transactionId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.referenceId, var2.referenceId)) {
+      } else if (!Intrinsics.areEqual(this.referenceId, attachment.referenceId)) {
          return false;
-      } else if (this.origin != var2.origin) {
+      } else if (this.origin != attachment.origin) {
          return false;
-      } else if (this.category != var2.category) {
+      } else if (this.category != attachment.category) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileName, var2.fileName)) {
+      } else if (!Intrinsics.areEqual(this.fileName, attachment.fileName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fileExtension, var2.fileExtension)) {
+      } else if (!Intrinsics.areEqual(this.fileExtension, attachment.fileExtension)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mimeType, var2.mimeType)) {
+      } else if (!Intrinsics.areEqual(this.mimeType, attachment.mimeType)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdAt, var2.createdAt)) {
+      } else if (!Intrinsics.areEqual(this.createdAt, attachment.createdAt)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.uploadUrl, var2.uploadUrl)) {
+      } else if (!Intrinsics.areEqual(this.uploadUrl, attachment.uploadUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.uploadUrlExpiration, var2.uploadUrlExpiration)) {
+      } else if (!Intrinsics.areEqual(this.uploadUrlExpiration, attachment.uploadUrlExpiration)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl) ? false : Intrinsics.areEqual(this.downloadUrlExpiration, var2.downloadUrlExpiration);
+         return !Intrinsics.areEqual(this.downloadUrl, attachment.downloadUrl) ? false : Intrinsics.areEqual(this.downloadUrlExpiration, attachment.downloadUrlExpiration);
       }
    }
 

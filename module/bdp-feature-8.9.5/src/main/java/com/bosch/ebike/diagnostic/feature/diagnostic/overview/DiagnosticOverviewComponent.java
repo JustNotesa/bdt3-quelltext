@@ -85,7 +85,7 @@ public interface DiagnosticOverviewComponent {
 
    boolean remove();
 
-   boolean equalsIgnoringProductName(@Nullable DiagnosticOverviewComponent var1);
+   boolean equalsIgnoringProductName(@Nullable DiagnosticOverviewComponent other);
 
    @NotNull
    String getSerialNumber();

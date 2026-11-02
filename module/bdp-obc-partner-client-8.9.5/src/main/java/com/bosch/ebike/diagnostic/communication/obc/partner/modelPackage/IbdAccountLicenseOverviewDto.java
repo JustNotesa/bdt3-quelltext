@@ -94,20 +94,22 @@ public final class IbdAccountLicenseOverviewDto {
       return new IbdAccountLicenseOverviewDto(licenseBindings, maxAmountOfLicenses, contactsCertifiedForBdp);
    }
 
-   public static IbdAccountLicenseOverviewDto copy$default(IbdAccountLicenseOverviewDto var0, List var1, int var2, int var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.licenseBindings;
+   public static IbdAccountLicenseOverviewDto copy$default(
+      IbdAccountLicenseOverviewDto self, List licenseBindings, int maxAmountOfLicenses, int contactsCertifiedForBdp, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         licenseBindings = self.licenseBindings;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.maxAmountOfLicenses;
+      if ((mask & 2) != 0) {
+         maxAmountOfLicenses = self.maxAmountOfLicenses;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.contactsCertifiedForBdp;
+      if ((mask & 4) != 0) {
+         contactsCertifiedForBdp = self.contactsCertifiedForBdp;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(licenseBindings, maxAmountOfLicenses, contactsCertifiedForBdp);
    }
 
    @NotNull
@@ -133,12 +135,12 @@ public final class IbdAccountLicenseOverviewDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdAccountLicenseOverviewDto var2)) {
+      } else if (!(other instanceof IbdAccountLicenseOverviewDto otherIbdAccountLicenseOverviewDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.licenseBindings, var2.licenseBindings)) {
+      } else if (!Intrinsics.areEqual(this.licenseBindings, otherIbdAccountLicenseOverviewDto.licenseBindings)) {
          return false;
       } else {
-         return this.maxAmountOfLicenses != var2.maxAmountOfLicenses ? false : this.contactsCertifiedForBdp == var2.contactsCertifiedForBdp;
+         return this.maxAmountOfLicenses != otherIbdAccountLicenseOverviewDto.maxAmountOfLicenses ? false : this.contactsCertifiedForBdp == otherIbdAccountLicenseOverviewDto.contactsCertifiedForBdp;
       }
    }
 }

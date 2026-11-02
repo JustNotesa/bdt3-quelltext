@@ -145,29 +145,29 @@ public final class SoftwareRestModel {
    }
 
    public static SoftwareRestModel copy$default(
-      SoftwareRestModel var0, String var1, SoftwareComponentType var2, String var3, String var4, SoftwareRestModelFiles var5, int var6, Object var7
+      SoftwareRestModel self, String productCode, SoftwareComponentType type, String version, String releaseNotesI18n, SoftwareRestModelFiles files, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.productCode;
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.version;
+      if ((mask & 4) != 0) {
+         version = self.version;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.releaseNotesI18n;
+      if ((mask & 8) != 0) {
+         releaseNotesI18n = self.releaseNotesI18n;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.files;
+      if ((mask & 16) != 0) {
+         files = self.files;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(productCode, type, version, releaseNotesI18n, files);
    }
 
    @NotNull
@@ -202,15 +202,15 @@ public final class SoftwareRestModel {
       } else if (!(other instanceof SoftwareRestModel)) {
          return false;
       } else {
-         SoftwareRestModel var2 = (SoftwareRestModel)other;
-         if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+         SoftwareRestModel otherModel = (SoftwareRestModel)other;
+         if (!Intrinsics.areEqual(this.productCode, otherModel.productCode)) {
             return false;
-         } else if (this.type != var2.type) {
+         } else if (this.type != otherModel.type) {
             return false;
-         } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+         } else if (!Intrinsics.areEqual(this.version, otherModel.version)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.releaseNotesI18n, var2.releaseNotesI18n) ? false : Intrinsics.areEqual(this.files, var2.files);
+            return !Intrinsics.areEqual(this.releaseNotesI18n, otherModel.releaseNotesI18n) ? false : Intrinsics.areEqual(this.files, otherModel.files);
          }
       }
    }

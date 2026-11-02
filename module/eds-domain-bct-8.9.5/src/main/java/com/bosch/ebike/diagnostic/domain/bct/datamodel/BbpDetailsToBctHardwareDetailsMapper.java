@@ -44,28 +44,28 @@ public final class BbpDetailsToBctHardwareDetailsMapper implements Function1<Bbp
       ListMultimap hwDetailGroups = HardwareDetailsToBctHardwareDetailsMapper.INSTANCE.invoke(bbpDetails).getGroups();
       hwDetailGroups.get(DetailGroup.MANUFACTURE_INFO)
          .add(3, new BctDetail<>(new BctDetailId.WrappedHardwareDetailId<>(ManufacturingDate.INSTANCE), bbpDetails.getManufacturingDate()));
-      ListMultimap var10000 = hwDetailGroups;
-      DetailGroup var10001 = DetailGroup.MANUFACTURE_INFO;
-      BctDetailId var10002 = new BctDetailId.WrappedHardwareDetailId<>(BootloaderSoftwareVersion.INSTANCE);
-      String var10003 = bbpDetails.getBootloaderVersion();
-      Semver var11;
-      if (var10003 != null) {
-         String it = var10003;
-         BctDetailId var7 = var10002;
-         DetailGroup var6 = var10001;
-         ListMultimap var5 = hwDetailGroups;
-         Semver var8 = SemverUtils.tryParseVersionSafe$default(it, null, 2, null);
-         var10000 = var5;
-         var10001 = var6;
-         var10002 = var7;
-         var11 = var8;
+      ListMultimap groups = hwDetailGroups;
+      DetailGroup detailGroup = DetailGroup.MANUFACTURE_INFO;
+      BctDetailId detailId = new BctDetailId.WrappedHardwareDetailId<>(BootloaderSoftwareVersion.INSTANCE);
+      String bootloaderVersion = bbpDetails.getBootloaderVersion();
+      Semver semver;
+      if (bootloaderVersion != null) {
+         String it = bootloaderVersion;
+         BctDetailId detailIdValue = detailId;
+         DetailGroup detailGroupValue = detailGroup;
+         ListMultimap groupsValue = hwDetailGroups;
+         Semver parsedVersion = SemverUtils.tryParseVersionSafe$default(it, null, 2, null);
+         groups = groupsValue;
+         detailGroup = detailGroupValue;
+         detailId = detailIdValue;
+         semver = parsedVersion;
       } else {
-         var11 = null;
+         semver = null;
       }
 
-      Semver var9 = var11;
-      BctDetailId var10 = var10002;
-      var10000.put(var10001, new BctDetail<>(var10, var9));
+      Semver version = semver;
+      BctDetailId bootloaderDetailId = detailId;
+      groups.put(detailGroup, new BctDetail<>(bootloaderDetailId, version));
       hwDetailGroups.put(DetailGroup.COMPONENT_INFO, new BctDetail<>(BctDetailId.NumberOfFullChargeCycles.INSTANCE, bbpDetails.getFullChargeCycles()));
       hwDetailGroups.put(DetailGroup.COMPONENT_INFO, new BctDetail<>(BctDetailId.NominalCapacity.INSTANCE, bbpDetails.getNominalCapacity()));
       hwDetailGroups.put(DetailGroup.COMPONENT_INFO, new BctDetail<>(BctDetailId.Soc.INSTANCE, bbpDetails.getSoc()));

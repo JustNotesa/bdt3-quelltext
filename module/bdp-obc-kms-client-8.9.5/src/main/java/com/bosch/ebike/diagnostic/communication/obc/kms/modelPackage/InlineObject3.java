@@ -64,8 +64,8 @@ public final class InlineObject3 {
       this.keycount = keycount;
    }
 
-   public InlineObject3(InlineObject3.TypeOfDevice var1, String var2, Integer var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public InlineObject3(InlineObject3.TypeOfDevice typeOfDevice, String deviceIdentifier, Integer keycount, int mask, DefaultConstructorMarker marker) {
+      this(typeOfDevice, deviceIdentifier, ((mask & 4) != 0 ? null : keycount));
    }
 
    @NotNull
@@ -109,20 +109,20 @@ public final class InlineObject3 {
       return new InlineObject3(typeOfDevice, deviceIdentifier, keycount);
    }
 
-   public static InlineObject3 copy$default(InlineObject3 var0, InlineObject3.TypeOfDevice var1, String var2, Integer var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.typeOfDevice;
+   public static InlineObject3 copy$default(InlineObject3 self, InlineObject3.TypeOfDevice typeOfDevice, String deviceIdentifier, Integer keycount, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         typeOfDevice = self.typeOfDevice;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.deviceIdentifier;
+      if ((mask & 2) != 0) {
+         deviceIdentifier = self.deviceIdentifier;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.keycount;
+      if ((mask & 4) != 0) {
+         keycount = self.keycount;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(typeOfDevice, deviceIdentifier, keycount);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class InlineObject3 {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InlineObject3 var2)) {
+      } else if (!(other instanceof InlineObject3 otherInlineObject3)) {
          return false;
-      } else if (this.typeOfDevice != var2.typeOfDevice) {
+      } else if (this.typeOfDevice != otherInlineObject3.typeOfDevice) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.deviceIdentifier, var2.deviceIdentifier) ? false : Intrinsics.areEqual(this.keycount, var2.keycount);
+         return !Intrinsics.areEqual(this.deviceIdentifier, otherInlineObject3.deviceIdentifier) ? false : Intrinsics.areEqual(this.keycount, otherInlineObject3.keycount);
       }
    }
 

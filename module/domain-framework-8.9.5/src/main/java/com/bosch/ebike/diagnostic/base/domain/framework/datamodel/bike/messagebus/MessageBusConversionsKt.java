@@ -75,109 +75,109 @@ public final class MessageBusConversionsKt {
    @Nullable
    public static final UUID toUuid(@NotNull UuidNullable $this$toUuid) {
       Intrinsics.checkNotNullParameter($this$toUuid, "<this>");
-      ByteString var10000 = $this$toUuid.getValue().getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "value.value");
-      Iterable $this$map$iv = var10000;
+      ByteString valueByteString = $this$toUuid.getValue().getValue();
+      Intrinsics.checkNotNullExpressionValue(valueByteString, "value.value");
+      Iterable $this$map$iv = valueByteString;
       Iterable $i$a$$let$MessageBusConversionsKt$toUuid$2 = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $i$a$$let$MessageBusConversionsKt$toUuid$2) {
          Byte it = (Byte)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(it);
+         Collection destination = destination$iv$iv;
+         destination.add(it);
       }
 
       List it = (List)destination$iv$iv;
-      UUID var16;
+      UUID uuid;
       if (it.isEmpty()) {
-         var16 = null;
+         uuid = null;
       } else {
          ByteBuffer byteBuffer = ByteBuffer.wrap(CollectionsKt.toByteArray(it));
          long high = byteBuffer.getLong();
          long low = byteBuffer.getLong();
-         var16 = new UUID(high, low);
+         uuid = new UUID(high, low);
       }
 
-      return var16;
+      return uuid;
    }
 
    @Nullable
    public static final UUID toUuid(@NotNull Uuid $this$toUuid) {
       Intrinsics.checkNotNullParameter($this$toUuid, "<this>");
-      ByteString var10000 = $this$toUuid.getValue();
-      UUID var16;
-      if (var10000 != null) {
-         Iterable $this$map$iv = var10000;
+      ByteString valueByteString = $this$toUuid.getValue();
+      UUID uuid;
+      if (valueByteString != null) {
+         Iterable $this$map$iv = valueByteString;
          Iterable $i$a$$let$MessageBusConversionsKt$toUuid$4 = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $i$a$$let$MessageBusConversionsKt$toUuid$4) {
             Byte it = (Byte)item$iv$iv;
-            Collection var10 = destination$iv$iv;
-            var10.add(it);
+            Collection destination = destination$iv$iv;
+            destination.add(it);
          }
 
          List it = (List)destination$iv$iv;
          if (it.isEmpty()) {
-            var16 = null;
+            uuid = null;
          } else {
             ByteBuffer byteBuffer = ByteBuffer.wrap(CollectionsKt.toByteArray(it));
             long high = byteBuffer.getLong();
             long low = byteBuffer.getLong();
-            var16 = new UUID(high, low);
+            uuid = new UUID(high, low);
          }
       } else {
-         var16 = null;
+         uuid = null;
       }
 
-      return var16;
+      return uuid;
    }
 
    @NotNull
    public static final UuidNullable toUuid(@NotNull UUID $this$toUuid) {
       Intrinsics.checkNotNullParameter($this$toUuid, "<this>");
       ByteBuffer bytes = ConversionsKt.toByteBuffer($this$toUuid);
-      UuidNullable var10000 = UuidNullable.newBuilder().setValue(Uuid.newBuilder().setValue(ByteString.copyFrom(bytes)).build()).build();
-      Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(Uu\u2026(bytes)).build()).build()");
-      return var10000;
+      UuidNullable uuidNullable = UuidNullable.newBuilder().setValue(Uuid.newBuilder().setValue(ByteString.copyFrom(bytes)).build()).build();
+      Intrinsics.checkNotNullExpressionValue(uuidNullable, "newBuilder().setValue(Uu\u2026(bytes)).build()).build()");
+      return uuidNullable;
    }
 
    @NotNull
    public static final String toHexString(@NotNull CertificateNullable $this$toHexString) {
       Intrinsics.checkNotNullParameter($this$toHexString, "<this>");
-      ByteString var10000 = $this$toHexString.getValue().getValue();
-      byte[] var2 = var10000 != null ? var10000.toByteArray() : null;
-      byte[] var4;
-      if (var2 == null) {
-         String var3 = "";
-         var4 = var3.getBytes(Charsets.UTF_8);
-         Intrinsics.checkNotNullExpressionValue(var4, "this as java.lang.String).getBytes(charset)");
+      ByteString valueByteString = $this$toHexString.getValue().getValue();
+      byte[] valueBytes = valueByteString != null ? valueByteString.toByteArray() : null;
+      byte[] bytesRaw;
+      if (valueBytes == null) {
+         String emptyString = "";
+         bytesRaw = emptyString.getBytes(Charsets.UTF_8);
+         Intrinsics.checkNotNullExpressionValue(bytesRaw, "this as java.lang.String).getBytes(charset)");
       } else {
-         var4 = var2;
+         bytesRaw = valueBytes;
       }
 
-      byte[] bytes = var4;
-      String var5 = Hex.encodeHexString(bytes);
-      Intrinsics.checkNotNullExpressionValue(var5, "encodeHexString(bytes)");
-      return var5;
+      byte[] bytes = bytesRaw;
+      String hexString = Hex.encodeHexString(bytes);
+      Intrinsics.checkNotNullExpressionValue(hexString, "encodeHexString(bytes)");
+      return hexString;
    }
 
    @NotNull
    public static final CertificateNullable toCertificateFromHex(@NotNull String $this$toCertificateFromHex) {
       Intrinsics.checkNotNullParameter($this$toCertificateFromHex, "<this>");
       // Kotlin kennt keine geprüften Ausnahmen: DecoderException unverändert weiterwerfen (sneakyThrow)
-      byte[] var1;
+      byte[] decodedBytes;
       try {
-         var1 = Hex.decodeHex($this$toCertificateFromHex);
+         decodedBytes = Hex.decodeHex($this$toCertificateFromHex);
       } catch (org.apache.commons.codec.DecoderException e) {
          throw sneakyThrow(e);
       }
 
-      ByteString byteString = ByteString.copyFrom(var1);
+      ByteString byteString = ByteString.copyFrom(decodedBytes);
       Builder certificate = Certificate.newBuilder().setValue(byteString);
-      CertificateNullable var10000 = CertificateNullable.newBuilder().setValue(certificate).build();
-      Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(certificate).build()");
-      return var10000;
+      CertificateNullable certificateNullable = CertificateNullable.newBuilder().setValue(certificate).build();
+      Intrinsics.checkNotNullExpressionValue(certificateNullable, "newBuilder().setValue(certificate).build()");
+      return certificateNullable;
    }
 
    @ExperimentalUnsignedTypes
@@ -199,9 +199,9 @@ public final class MessageBusConversionsKt {
    @Nullable
    public static final Long timeStampNullableToLong(@Nullable TimestampNullable timeStampNullable) {
       if (timeStampNullable != null) {
-         Timestamp var10000 = timeStampNullable.getValue();
-         if (var10000 != null) {
-            return var10000.getValue();
+         Timestamp timestamp = timeStampNullable.getValue();
+         if (timestamp != null) {
+            return timestamp.getValue();
          }
       }
 
@@ -216,9 +216,9 @@ public final class MessageBusConversionsKt {
    @Nullable
    public static final String modemFirmwareVersionToString(@Nullable ModemFirmwareVersionNullable modemFirmwareVersion) {
       if (modemFirmwareVersion != null) {
-         ModemFirmwareVersion var10000 = modemFirmwareVersion.getValue();
-         if (var10000 != null) {
-            return var10000.getValue();
+         ModemFirmwareVersion firmwareVersion = modemFirmwareVersion.getValue();
+         if (firmwareVersion != null) {
+            return firmwareVersion.getValue();
          }
       }
 
@@ -241,9 +241,9 @@ public final class MessageBusConversionsKt {
 
       public final String invoke(@NotNull ProductionLine it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         String var10000 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.value");
-         return var10000;
+         String value = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(value, "it.value");
+         return value;
       }
    }
 
@@ -263,9 +263,9 @@ public final class MessageBusConversionsKt {
 
       public final String invoke(@NotNull ProductionPlantCode it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         String var10000 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "it.value");
-         return var10000;
+         String value = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(value, "it.value");
+         return value;
       }
    }
 

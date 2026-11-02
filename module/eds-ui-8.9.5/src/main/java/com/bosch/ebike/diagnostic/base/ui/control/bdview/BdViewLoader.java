@@ -137,6 +137,6 @@ public class BdViewLoader<T extends BdViewModel> {
 
    @FunctionalInterface
    public interface OnViewLoadedAction<T> {
-      void perform(Parent var1, T var2);
+      void perform(Parent parent, T viewModel);
    }
 }

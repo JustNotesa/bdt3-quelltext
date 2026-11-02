@@ -39,8 +39,8 @@ public final class GenericContainerResponse {
       this.configurationContainer = configurationContainer;
    }
 
-   public GenericContainerResponse(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public GenericContainerResponse(String configurationContainer, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : configurationContainer));
    }
 
    @Nullable
@@ -58,12 +58,12 @@ public final class GenericContainerResponse {
       return new GenericContainerResponse(configurationContainer);
    }
 
-   public static GenericContainerResponse copy$default(GenericContainerResponse var0, String var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.configurationContainer;
+   public static GenericContainerResponse copy$default(GenericContainerResponse response, String configurationContainer, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         configurationContainer = response.configurationContainer;
       }
 
-      return var0.copy(var1);
+      return response.copy(configurationContainer);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class GenericContainerResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof GenericContainerResponse var2) ? false : Intrinsics.areEqual(this.configurationContainer, var2.configurationContainer);
+         return !(other instanceof GenericContainerResponse otherResponse) ? false : Intrinsics.areEqual(this.configurationContainer, otherResponse.configurationContainer);
       }
    }
 

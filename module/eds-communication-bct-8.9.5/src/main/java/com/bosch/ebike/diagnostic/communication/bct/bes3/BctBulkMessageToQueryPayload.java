@@ -42,17 +42,17 @@ public final class BctBulkMessageToQueryPayload {
       Intrinsics.checkNotNullParameter(message, "message");
       BctCommand bctCommand = message.bctCommand();
       KClass clazz = bctCommand.getQueryPayloadClass();
-      QueryPayload var10000;
+      QueryPayload queryPayload;
       if (Intrinsics.areEqual(clazz, Reflection.getOrCreateKotlinClass(IntQueryPayload.class))) {
-         var10000 = IntQueryPayload.box$impl(IntQueryPayload.constructor$impl(message.payloadAsInt()));
+         queryPayload = IntQueryPayload.box$impl(IntQueryPayload.constructor$impl(message.payloadAsInt()));
       } else if (Intrinsics.areEqual(clazz, Reflection.getOrCreateKotlinClass(StringQueryPayload.class))) {
-         var10000 = StringQueryPayload.box$impl(StringQueryPayload.constructor$impl(message.payloadAsString()));
+         queryPayload = StringQueryPayload.box$impl(StringQueryPayload.constructor$impl(message.payloadAsString()));
       } else {
          Class jClass = JvmClassMappingKt.getJavaClass(clazz);
-         var10000 = jClass.isEnum() ? ((QueryPayload[])jClass.getEnumConstants())[message.payloadAsInt()] : EmptyQueryPayload.INSTANCE;
-         Intrinsics.checkNotNullExpressionValue(var10000, "clazz.java.let { jClass \u2026 else EmptyQueryPayload }");
+         queryPayload = jClass.isEnum() ? ((QueryPayload[])jClass.getEnumConstants())[message.payloadAsInt()] : EmptyQueryPayload.INSTANCE;
+         Intrinsics.checkNotNullExpressionValue(queryPayload, "clazz.java.let { jClass \u2026 else EmptyQueryPayload }");
       }
 
-      return var10000;
+      return queryPayload;
    }
 }

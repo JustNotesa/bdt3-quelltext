@@ -166,26 +166,26 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
    @Nullable
    @Override
-   public Object programComponent(@NotNull Bes2ComponentType type, @NotNull Bes2FlashData data, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3) {
+   public Object programComponent(@NotNull Bes2ComponentType type, @NotNull Bes2FlashData data, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.programComponent$1 $continuation;
       label305: {
-         if (var3 instanceof Bes2Bui330FlashAdapter.programComponent$1) {
-            $continuation = (Bes2Bui330FlashAdapter.programComponent$1)var3;
+         if ($completion instanceof Bes2Bui330FlashAdapter.programComponent$1) {
+            $continuation = (Bes2Bui330FlashAdapter.programComponent$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label305;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.programComponent$1(this, var3);
+         $continuation = new Bes2Bui330FlashAdapter.programComponent$1(this, $completion);
       }
 
       String autoplay;
-      Either var146;
+      Either eitherResult;
       label342: {
          label343: {
-            Bes2Bui330FlashAdapter var10;
-            Object var14;
+            Bes2Bui330FlashAdapter adapter;
+            Object coroutineSuspended;
             label308: {
                label344: {
                   label345: {
@@ -217,8 +217,8 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                 label318: {
                                                                                                    label248: {
                                                                                                       Object $result = $continuation.result;
-                                                                                                      var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                                                                                                      Bes2Bui330FlashAdapter var11;
+                                                                                                      coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                                                                                                      Bes2Bui330FlashAdapter self;
                                                                                                       switch ($continuation.label) {
                                                                                                          case 0:
                                                                                                             ResultKt.throwOnFailure($result);
@@ -227,79 +227,79 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                                   "BUI330 update failed: Invalid component type {}",
                                                                                                                   type
                                                                                                                );
-                                                                                                               Either var15 = Either.left(
+                                                                                                               Either leftResult = Either.left(
                                                                                                                   new ErrorMessage(
                                                                                                                      "BUI330 update: Invalid component type "
                                                                                                                         + type
                                                                                                                   )
                                                                                                                );
                                                                                                                Intrinsics.checkNotNullExpressionValue(
-                                                                                                                  var15,
+                                                                                                                  leftResult,
                                                                                                                   "left(ErrorResult.ErrorMe\u2026d component type $type\"))"
                                                                                                                );
-                                                                                                               return var15;
+                                                                                                               return leftResult;
                                                                                                             }
 
                                                                                                             if (data.getAppData().getBlocks().isEmpty()) {
                                                                                                                LOGGER.error(
                                                                                                                   "BUI330 update failed: Firmware file not found"
                                                                                                                );
-                                                                                                               var146 = Either.left(
+                                                                                                               eitherResult = Either.left(
                                                                                                                   new ErrorMessage(
                                                                                                                      "BUI330 update: Firmware file not found"
                                                                                                                   )
                                                                                                                );
                                                                                                                Intrinsics.checkNotNullExpressionValue(
-                                                                                                                  var146,
+                                                                                                                  eitherResult,
                                                                                                                   "left(ErrorResult.ErrorMe\u2026irmware file not found\"))"
                                                                                                                );
-                                                                                                               return var146;
+                                                                                                               return eitherResult;
                                                                                                             }
 
                                                                                                             autoplay = ControlProcess.disableAutoPlay();
                                                                                                             this.get_progress().setValue(Boxing.boxInt(1));
-                                                                                                            var11 = this;
+                                                                                                            self = this;
                                                                                                             $continuation.L$0 = this;
                                                                                                             $continuation.L$1 = data;
                                                                                                             $continuation.L$2 = autoplay;
-                                                                                                            $continuation.L$3 = var11;
+                                                                                                            $continuation.L$3 = self;
                                                                                                             $continuation.label = 1;
                                                                                                             // REKONSTRUIERT aus Bytecode: der checkcast auf
                                                                                                             // Either steht im Original NACH dem Vergleich mit
                                                                                                             // COROUTINE_SUSPENDED (329: invokespecial
                                                                                                             // waitForEndOfInternalRoutine; 332: dup; 333: aload 14;
                                                                                                             // 335: if_acmpne 386; ... 389: checkcast Either).
-                                                                                                            Object var10100 = this.waitForEndOfInternalRoutine(
+                                                                                                            Object waitForEndOfInternalRoutineValue = this.waitForEndOfInternalRoutine(
                                                                                                                8, $continuation
                                                                                                             );
-                                                                                                            if (var10100 == var14) {
-                                                                                                               return var14;
+                                                                                                            if (waitForEndOfInternalRoutineValue == coroutineSuspended) {
+                                                                                                               return coroutineSuspended;
                                                                                                             }
 
-                                                                                                            var146 = (Either)var10100;
+                                                                                                            eitherResult = (Either)waitForEndOfInternalRoutineValue;
                                                                                                             break;
                                                                                                          case 1:
-                                                                                                            var11 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            self = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break;
                                                                                                          case 2:
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label248;
                                                                                                          case 3: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label318;
                                                                                                          }
                                                                                                          case 4: {
@@ -307,16 +307,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label361;
                                                                                                          }
                                                                                                          case 5: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label317;
                                                                                                          }
                                                                                                          case 6: {
@@ -324,16 +324,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label359;
                                                                                                          }
                                                                                                          case 7: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label316;
                                                                                                          }
                                                                                                          case 8: {
@@ -341,16 +341,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label357;
                                                                                                          }
                                                                                                          case 9: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label315;
                                                                                                          }
                                                                                                          case 10: {
@@ -358,16 +358,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label314;
                                                                                                          }
                                                                                                          case 11: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label313;
                                                                                                          }
                                                                                                          case 12: {
@@ -375,16 +375,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label353;
                                                                                                          }
                                                                                                          case 13: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label312;
                                                                                                          }
                                                                                                          case 14: {
@@ -392,16 +392,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label351;
                                                                                                          }
                                                                                                          case 15: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label311;
                                                                                                          }
                                                                                                          case 16: {
@@ -409,16 +409,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label349;
                                                                                                          }
                                                                                                          case 17: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label310;
                                                                                                          }
                                                                                                          case 18: {
@@ -426,16 +426,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label347;
                                                                                                          }
                                                                                                          case 19: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$3;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$3;
                                                                                                             autoplay = (String)$continuation.L$2;
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label309;
                                                                                                          }
                                                                                                          case 20: {
@@ -443,20 +443,20 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             data = (Bes2FlashData)$continuation.L$1;
 
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label345;
                                                                                                          }
                                                                                                          case 21: {
-                                                                                                            var10 = (Bes2Bui330FlashAdapter)$continuation.L$1;
+                                                                                                            adapter = (Bes2Bui330FlashAdapter)$continuation.L$1;
                                                                                                             autoplay = (String)$continuation.L$0;
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label308;
                                                                                                          }
                                                                                                          case 22: {
                                                                                                             autoplay = (String)$continuation.L$0;
                                                                                                             ResultKt.throwOnFailure($result);
-                                                                                                            var146 = (Either)$result;
+                                                                                                            eitherResult = (Either)$result;
                                                                                                             break label343;
                                                                                                          }
                                                                                                          default:
@@ -465,8 +465,8 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                             );
                                                                                                       }
 
-                                                                                                      Either var10001 = var146;
-                                                                                                      Bes2Bui330FlashAdapter.Step var10002 = Bes2Bui330FlashAdapter.Step.CHECK_FOR_INTERNAL_ROUTINE;
+                                                                                                      Either checkForInternalRoutineResult = eitherResult;
+                                                                                                      Bes2Bui330FlashAdapter.Step checkForInternalRoutineStep = Bes2Bui330FlashAdapter.Step.CHECK_FOR_INTERNAL_ROUTINE;
                                                                                                       $continuation.L$0 = this;
                                                                                                       $continuation.L$1 = data;
                                                                                                       $continuation.L$2 = autoplay;
@@ -477,31 +477,31 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                       // COROUTINE_SUSPENDED (428: invokespecial
                                                                                                       // handleUnitStepResult; 431: dup; 432: aload 14;
                                                                                                       // 434: if_acmpne 475; ... 475: checkcast Either).
-                                                                                                      Object var10101 = var11.handleUnitStepResult(
-                                                                                                         var10001, var10002, $continuation
+                                                                                                      Object checkForInternalRoutineStepValue = self.handleUnitStepResult(
+                                                                                                         checkForInternalRoutineResult, checkForInternalRoutineStep, $continuation
                                                                                                       );
-                                                                                                      if (var10101 == var14) {
-                                                                                                         return var14;
+                                                                                                      if (checkForInternalRoutineStepValue == coroutineSuspended) {
+                                                                                                         return coroutineSuspended;
                                                                                                       }
 
-                                                                                                      var146 = (Either)var10101;
+                                                                                                      eitherResult = (Either)checkForInternalRoutineStepValue;
                                                                                                    }
 
-                                                                                                   Either $this$andThenKt$iv = var146;
+                                                                                                   Either $this$andThenKt$iv = eitherResult;
                                                                                                    if ($this$andThenKt$iv.isLeft()) {
-                                                                                                      var146 = $this$andThenKt$iv.coerceLeft();
+                                                                                                      eitherResult = $this$andThenKt$iv.coerceLeft();
                                                                                                       Intrinsics.checkNotNullExpressionValue(
-                                                                                                         var146, "{\n    this.coerceLeft()\n  }"
+                                                                                                         eitherResult, "{\n    this.coerceLeft()\n  }"
                                                                                                       );
                                                                                                       break label360;
                                                                                                    }
 
-                                                                                                   Unit var124 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                                   var10 = this;
+                                                                                                   Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                                                                   adapter = this;
                                                                                                    $continuation.L$0 = this;
                                                                                                    $continuation.L$1 = data;
                                                                                                    $continuation.L$2 = autoplay;
-                                                                                                   $continuation.L$3 = var10;
+                                                                                                   $continuation.L$3 = adapter;
                                                                                                    $continuation.label = 3;
                                                                                                    // REKONSTRUIERT aus Bytecode: der checkcast auf
                                                                                                    // Either steht im Original NACH dem Vergleich mit
@@ -509,18 +509,18 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                    // prepareProgrammingAndCheckPreconditions; 559: dup;
                                                                                                    // 560: aload 14; 562: if_acmpne 619;
                                                                                                    // ... 622: checkcast Either).
-                                                                                                   Object var10102 = this.prepareProgrammingAndCheckPreconditions(
+                                                                                                   Object prepareProgrammingAndCheckPreconditionsValue = this.prepareProgrammingAndCheckPreconditions(
                                                                                                       $continuation
                                                                                                    );
-                                                                                                   if (var10102 == var14) {
-                                                                                                      return var14;
+                                                                                                   if (prepareProgrammingAndCheckPreconditionsValue == coroutineSuspended) {
+                                                                                                      return coroutineSuspended;
                                                                                                    }
 
-                                                                                                   var146 = (Either)var10102;
+                                                                                                   eitherResult = (Either)prepareProgrammingAndCheckPreconditionsValue;
                                                                                                 }
 
-                                                                                                Either var148 = var146;
-                                                                                                Bes2Bui330FlashAdapter.Step var159 = Bes2Bui330FlashAdapter.Step.PREPARE_PROGRAMMING;
+                                                                                                Either prepareProgrammingResult = eitherResult;
+                                                                                                Bes2Bui330FlashAdapter.Step prepareProgrammingStep = Bes2Bui330FlashAdapter.Step.PREPARE_PROGRAMMING;
                                                                                                 $continuation.L$0 = this;
                                                                                                 $continuation.L$1 = data;
                                                                                                 $continuation.L$2 = autoplay;
@@ -531,50 +531,50 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                                 // COROUTINE_SUSPENDED (661: invokespecial
                                                                                                 // handleUnitStepResult; 664: dup; 665: aload 14;
                                                                                                 // 667: if_acmpne 714; ... 714: checkcast Either).
-                                                                                                Object var10103 = var10.handleUnitStepResult(
-                                                                                                   var148, var159, $continuation
+                                                                                                Object prepareProgrammingStepValue = adapter.handleUnitStepResult(
+                                                                                                   prepareProgrammingResult, prepareProgrammingStep, $continuation
                                                                                                 );
-                                                                                                if (var10103 == var14) {
-                                                                                                   return var14;
+                                                                                                if (prepareProgrammingStepValue == coroutineSuspended) {
+                                                                                                   return coroutineSuspended;
                                                                                                 }
 
-                                                                                                var146 = (Either)var10103;
+                                                                                                eitherResult = (Either)prepareProgrammingStepValue;
                                                                                              }
 
-                                                                                             var146 = var146;
+                                                                                             eitherResult = eitherResult;
                                                                                           }
 
-                                                                                          Either $this$andThenKt$iv = var146;
+                                                                                          Either $this$andThenKt$iv = eitherResult;
                                                                                           if ($this$andThenKt$iv.isLeft()) {
-                                                                                             var146 = $this$andThenKt$iv.coerceLeft();
+                                                                                             eitherResult = $this$andThenKt$iv.coerceLeft();
                                                                                              Intrinsics.checkNotNullExpressionValue(
-                                                                                                var146, "{\n    this.coerceLeft()\n  }"
+                                                                                                eitherResult, "{\n    this.coerceLeft()\n  }"
                                                                                              );
                                                                                              break label358;
                                                                                           }
 
-                                                                                          Unit var126 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                          var10 = this;
+                                                                                          Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                                                          adapter = this;
                                                                                           $continuation.L$0 = this;
                                                                                           $continuation.L$1 = data;
                                                                                           $continuation.L$2 = autoplay;
-                                                                                          $continuation.L$3 = var10;
+                                                                                          $continuation.L$3 = adapter;
                                                                                           $continuation.label = 5;
                                                                                           // REKONSTRUIERT aus Bytecode: der checkcast auf
                                                                                           // Either steht im Original NACH dem Vergleich mit
                                                                                           // COROUTINE_SUSPENDED (796: invokespecial
                                                                                           // startProgrammingSession; 799: dup; 800: aload 14;
                                                                                           // 802: if_acmpne 862; ... 862: checkcast Either).
-                                                                                          Object var10104 = this.startProgrammingSession($continuation);
-                                                                                          if (var10104 == var14) {
-                                                                                             return var14;
+                                                                                          Object startProgrammingSessionValue = this.startProgrammingSession($continuation);
+                                                                                          if (startProgrammingSessionValue == coroutineSuspended) {
+                                                                                             return coroutineSuspended;
                                                                                           }
 
-                                                                                          var146 = (Either)var10104;
+                                                                                          eitherResult = (Either)startProgrammingSessionValue;
                                                                                        }
 
-                                                                                       Either var149 = var146;
-                                                                                       Bes2Bui330FlashAdapter.Step var160 = Bes2Bui330FlashAdapter.Step.START_PROGRAMMING_SESSION;
+                                                                                       Either startProgrammingSessionResult = eitherResult;
+                                                                                       Bes2Bui330FlashAdapter.Step startProgrammingSessionStep = Bes2Bui330FlashAdapter.Step.START_PROGRAMMING_SESSION;
                                                                                        $continuation.L$0 = this;
                                                                                        $continuation.L$1 = data;
                                                                                        $continuation.L$2 = autoplay;
@@ -585,50 +585,50 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                                        // COROUTINE_SUSPENDED (902: invokespecial
                                                                                        // handleUnitStepResult; 905: dup; 906: aload 14;
                                                                                        // 908: if_acmpne 955; ... 955: checkcast Either).
-                                                                                       Object var10105 = var10.handleUnitStepResult(
-                                                                                          var149, var160, $continuation
+                                                                                       Object startProgrammingSessionStepValue = adapter.handleUnitStepResult(
+                                                                                          startProgrammingSessionResult, startProgrammingSessionStep, $continuation
                                                                                        );
-                                                                                       if (var10105 == var14) {
-                                                                                          return var14;
+                                                                                       if (startProgrammingSessionStepValue == coroutineSuspended) {
+                                                                                          return coroutineSuspended;
                                                                                        }
 
-                                                                                       var146 = (Either)var10105;
+                                                                                       eitherResult = (Either)startProgrammingSessionStepValue;
                                                                                     }
 
-                                                                                    var146 = var146;
+                                                                                    eitherResult = eitherResult;
                                                                                  }
 
-                                                                                 Either $this$andThenKt$iv = var146;
+                                                                                 Either $this$andThenKt$iv = eitherResult;
                                                                                  if ($this$andThenKt$iv.isLeft()) {
-                                                                                    var146 = $this$andThenKt$iv.coerceLeft();
+                                                                                    eitherResult = $this$andThenKt$iv.coerceLeft();
                                                                                     Intrinsics.checkNotNullExpressionValue(
-                                                                                       var146, "{\n    this.coerceLeft()\n  }"
+                                                                                       eitherResult, "{\n    this.coerceLeft()\n  }"
                                                                                     );
                                                                                     break label356;
                                                                                  }
 
-                                                                                 Unit var128 = (Unit)$this$andThenKt$iv.getRight();
-                                                                                 var10 = this;
+                                                                                 Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                                                 adapter = this;
                                                                                  $continuation.L$0 = this;
                                                                                  $continuation.L$1 = data;
                                                                                  $continuation.L$2 = autoplay;
-                                                                                 $continuation.L$3 = var10;
+                                                                                 $continuation.L$3 = adapter;
                                                                                  $continuation.label = 7;
                                                                                  // REKONSTRUIERT aus Bytecode: der checkcast auf
                                                                                  // Either steht im Original NACH dem Vergleich mit
                                                                                  // COROUTINE_SUSPENDED (1038: invokespecial
                                                                                  // waitForBootloaderMode; 1041: dup; 1042: aload 14;
                                                                                  // 1044: if_acmpne 1104; ... 1104: checkcast Either).
-                                                                                 Object var10106 = this.waitForBootloaderMode($continuation);
-                                                                                 if (var10106 == var14) {
-                                                                                    return var14;
+                                                                                 Object waitForBootloaderModeValue = this.waitForBootloaderMode($continuation);
+                                                                                 if (waitForBootloaderModeValue == coroutineSuspended) {
+                                                                                    return coroutineSuspended;
                                                                                  }
 
-                                                                                 var146 = (Either)var10106;
+                                                                                 eitherResult = (Either)waitForBootloaderModeValue;
                                                                               }
 
-                                                                              Either var150 = var146;
-                                                                              Bes2Bui330FlashAdapter.Step var161 = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_PROGRAMMING_SESSION;
+                                                                              Either reconnectAfterProgrammingSessionResult = eitherResult;
+                                                                              Bes2Bui330FlashAdapter.Step reconnectAfterProgrammingSessionStep = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_PROGRAMMING_SESSION;
                                                                               $continuation.L$0 = this;
                                                                               $continuation.L$1 = data;
                                                                               $continuation.L$2 = autoplay;
@@ -639,81 +639,81 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                               // COROUTINE_SUSPENDED (1144: invokespecial
                                                                               // handleUnitStepResult; 1147: dup; 1148: aload 14;
                                                                               // 1150: if_acmpne 1197; ... 1197: checkcast Either).
-                                                                              Object var10107 = var10.handleUnitStepResult(var150, var161, $continuation);
-                                                                              if (var10107 == var14) {
-                                                                                 return var14;
+                                                                              Object reconnectAfterProgrammingSessionStepValue = adapter.handleUnitStepResult(reconnectAfterProgrammingSessionResult, reconnectAfterProgrammingSessionStep, $continuation);
+                                                                              if (reconnectAfterProgrammingSessionStepValue == coroutineSuspended) {
+                                                                                 return coroutineSuspended;
                                                                               }
 
-                                                                              var146 = (Either)var10107;
+                                                                              eitherResult = (Either)reconnectAfterProgrammingSessionStepValue;
                                                                            }
 
-                                                                           var146 = var146;
+                                                                           eitherResult = eitherResult;
                                                                         }
 
-                                                                        Either $this$andThenKt$iv = var146;
+                                                                        Either $this$andThenKt$iv = eitherResult;
                                                                         if ($this$andThenKt$iv.isLeft()) {
-                                                                           var146 = $this$andThenKt$iv.coerceLeft();
-                                                                           Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                                           eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                                           Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                                            break label355;
                                                                         }
 
-                                                                        Unit var130 = (Unit)$this$andThenKt$iv.getRight();
-                                                                        var10 = this;
+                                                                        Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                                        adapter = this;
                                                                         $continuation.L$0 = this;
                                                                         $continuation.L$1 = data;
                                                                         $continuation.L$2 = autoplay;
-                                                                        $continuation.L$3 = var10;
+                                                                        $continuation.L$3 = adapter;
                                                                         $continuation.label = 9;
                                                                         // REKONSTRUIERT aus Bytecode: der checkcast auf Either
                                                                         // steht im Original NACH dem Vergleich mit
                                                                         // COROUTINE_SUSPENDED (1280: invokespecial
                                                                         // enterMassStorageMode; 1283: dup; 1284: aload 14;
                                                                         // 1286: if_acmpne 1343; ... 1346: checkcast Either).
-                                                                        Object var10108 = this.enterMassStorageMode($continuation);
-                                                                        if (var10108 == var14) {
-                                                                           return var14;
+                                                                        Object enterMassStorageModeValue = this.enterMassStorageMode($continuation);
+                                                                        if (enterMassStorageModeValue == coroutineSuspended) {
+                                                                           return coroutineSuspended;
                                                                         }
 
-                                                                        var146 = (Either)var10108;
+                                                                        eitherResult = (Either)enterMassStorageModeValue;
                                                                      }
 
-                                                                     var146 = var10.handleDriveStepResult(
-                                                                        var146, Bes2Bui330FlashAdapter.Step.ENTER_MASS_STORAGE_MODE
+                                                                     eitherResult = adapter.handleDriveStepResult(
+                                                                        eitherResult, Bes2Bui330FlashAdapter.Step.ENTER_MASS_STORAGE_MODE
                                                                      );
                                                                   }
 
-                                                                  Either $this$andThenKt$iv = var146;
+                                                                  Either $this$andThenKt$iv = eitherResult;
                                                                   if ($this$andThenKt$iv.isLeft()) {
-                                                                     var146 = $this$andThenKt$iv.coerceLeft();
-                                                                     Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                                     eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                                     Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                                   } else {
                                                                      File it = (File)$this$andThenKt$iv.getRight();
-                                                                     var146 = this.handleDriveStepResult(
+                                                                     eitherResult = this.handleDriveStepResult(
                                                                         this.formatMassStorageDrive(it), Bes2Bui330FlashAdapter.Step.FORMAT_DRIVE
                                                                      );
                                                                   }
 
-                                                                  $this$andThenKt$iv = var146;
+                                                                  $this$andThenKt$iv = eitherResult;
                                                                   if ($this$andThenKt$iv.isLeft()) {
-                                                                     var146 = $this$andThenKt$iv.coerceLeft();
-                                                                     Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                                     eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                                     Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                                   } else {
                                                                      File it = (File)$this$andThenKt$iv.getRight();
-                                                                     var146 = this.handleDriveStepResult(
+                                                                     eitherResult = this.handleDriveStepResult(
                                                                         this.copyFirmware(data, it), Bes2Bui330FlashAdapter.Step.COPY_FIRMWARE
                                                                      );
                                                                   }
 
-                                                                  $this$andThenKt$iv = var146;
+                                                                  $this$andThenKt$iv = eitherResult;
                                                                   if ($this$andThenKt$iv.isLeft()) {
-                                                                     var146 = $this$andThenKt$iv.coerceLeft();
-                                                                     Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                                     eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                                     Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                                      break label354;
                                                                   }
 
                                                                   File it = (File)$this$andThenKt$iv.getRight();
-                                                                  Either var151 = this.exitMassStorageMode(it);
-                                                                  Bes2Bui330FlashAdapter.Step var162 = Bes2Bui330FlashAdapter.Step.EXIT_MASS_STORAGE_MODE;
+                                                                  Either exitMassStorageModeResult = this.exitMassStorageMode(it);
+                                                                  Bes2Bui330FlashAdapter.Step exitMassStorageModeStep = Bes2Bui330FlashAdapter.Step.EXIT_MASS_STORAGE_MODE;
                                                                   $continuation.L$0 = this;
                                                                   $continuation.L$1 = data;
                                                                   $continuation.L$2 = autoplay;
@@ -724,46 +724,46 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                                   // COROUTINE_SUSPENDED (1552: invokespecial
                                                                   // handleUnitStepResult; 1555: dup; 1556: aload 14;
                                                                   // 1558: if_acmpne 1605; ... 1605: checkcast Either).
-                                                                  Object var10109 = this.handleUnitStepResult(var151, var162, $continuation);
-                                                                  if (var10109 == var14) {
-                                                                     return var14;
+                                                                  Object exitMassStorageModeStepValue = this.handleUnitStepResult(exitMassStorageModeResult, exitMassStorageModeStep, $continuation);
+                                                                  if (exitMassStorageModeStepValue == coroutineSuspended) {
+                                                                     return coroutineSuspended;
                                                                   }
 
-                                                                  var146 = (Either)var10109;
+                                                                  eitherResult = (Either)exitMassStorageModeStepValue;
                                                                }
 
-                                                               var146 = var146;
+                                                               eitherResult = eitherResult;
                                                             }
 
-                                                            Either $this$andThenKt$iv = var146;
+                                                            Either $this$andThenKt$iv = eitherResult;
                                                             if ($this$andThenKt$iv.isLeft()) {
-                                                               var146 = $this$andThenKt$iv.coerceLeft();
-                                                               Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                               eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                               Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                                break label352;
                                                             }
 
-                                                            Unit var135 = (Unit)$this$andThenKt$iv.getRight();
-                                                            var10 = this;
+                                                            Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                            adapter = this;
                                                             $continuation.L$0 = this;
                                                             $continuation.L$1 = data;
                                                             $continuation.L$2 = autoplay;
-                                                            $continuation.L$3 = var10;
+                                                            $continuation.L$3 = adapter;
                                                             $continuation.label = 11;
                                                             // REKONSTRUIERT aus Bytecode: der checkcast auf Either
                                                             // steht im Original NACH dem Vergleich mit
                                                             // COROUTINE_SUSPENDED (1688: invokespecial
                                                             // waitForBootloaderMode; 1691: dup; 1692: aload 14;
                                                             // 1694: if_acmpne 1754; ... 1754: checkcast Either).
-                                                            Object var10110 = this.waitForBootloaderMode($continuation);
-                                                            if (var10110 == var14) {
-                                                               return var14;
+                                                            Object waitForBootloaderModeAgainValue = this.waitForBootloaderMode($continuation);
+                                                            if (waitForBootloaderModeAgainValue == coroutineSuspended) {
+                                                               return coroutineSuspended;
                                                             }
 
-                                                            var146 = (Either)var10110;
+                                                            eitherResult = (Either)waitForBootloaderModeAgainValue;
                                                          }
 
-                                                         Either var152 = var146;
-                                                         Bes2Bui330FlashAdapter.Step var163 = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_MASS_STORAGE_MODE;
+                                                         Either reconnectAfterMassStorageModeResult = eitherResult;
+                                                         Bes2Bui330FlashAdapter.Step reconnectAfterMassStorageModeStep = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_MASS_STORAGE_MODE;
                                                          $continuation.L$0 = this;
                                                          $continuation.L$1 = data;
                                                          $continuation.L$2 = autoplay;
@@ -774,46 +774,46 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                          // COROUTINE_SUSPENDED (1794: invokespecial
                                                          // handleUnitStepResult; 1797: dup; 1798: aload 14;
                                                          // 1800: if_acmpne 1847; ... 1847: checkcast Either).
-                                                         Object var10111 = var10.handleUnitStepResult(var152, var163, $continuation);
-                                                         if (var10111 == var14) {
-                                                            return var14;
+                                                         Object reconnectAfterMassStorageModeStepValue = adapter.handleUnitStepResult(reconnectAfterMassStorageModeResult, reconnectAfterMassStorageModeStep, $continuation);
+                                                         if (reconnectAfterMassStorageModeStepValue == coroutineSuspended) {
+                                                            return coroutineSuspended;
                                                          }
 
-                                                         var146 = (Either)var10111;
+                                                         eitherResult = (Either)reconnectAfterMassStorageModeStepValue;
                                                       }
 
-                                                      var146 = var146;
+                                                      eitherResult = eitherResult;
                                                    }
 
-                                                   Either $this$andThenKt$iv = var146;
+                                                   Either $this$andThenKt$iv = eitherResult;
                                                    if ($this$andThenKt$iv.isLeft()) {
-                                                      var146 = $this$andThenKt$iv.coerceLeft();
-                                                      Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                                      eitherResult = $this$andThenKt$iv.coerceLeft();
+                                                      Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                                       break label350;
                                                    }
 
-                                                   Unit var137 = (Unit)$this$andThenKt$iv.getRight();
-                                                   var10 = this;
+                                                   Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                                   adapter = this;
                                                    $continuation.L$0 = this;
                                                    $continuation.L$1 = data;
                                                    $continuation.L$2 = autoplay;
-                                                   $continuation.L$3 = var10;
+                                                   $continuation.L$3 = adapter;
                                                    $continuation.label = 13;
                                                    // REKONSTRUIERT aus Bytecode: der checkcast auf Either
                                                    // steht im Original NACH dem Vergleich mit
                                                    // COROUTINE_SUSPENDED (1930: invokespecial
                                                    // waitForStartOfInternalRoutine; 1933: dup; 1934: aload 14;
                                                    // 1936: if_acmpne 1993; ... 1996: checkcast Either).
-                                                   Object var10112 = this.waitForStartOfInternalRoutine($continuation);
-                                                   if (var10112 == var14) {
-                                                      return var14;
+                                                   Object waitForStartOfInternalRoutineValue = this.waitForStartOfInternalRoutine($continuation);
+                                                   if (waitForStartOfInternalRoutineValue == coroutineSuspended) {
+                                                      return coroutineSuspended;
                                                    }
 
-                                                   var146 = (Either)var10112;
+                                                   eitherResult = (Either)waitForStartOfInternalRoutineValue;
                                                 }
 
-                                                Either var153 = var146;
-                                                Bes2Bui330FlashAdapter.Step var164 = Bes2Bui330FlashAdapter.Step.START_INTERNAL_ROUTINE;
+                                                Either startInternalRoutineResult = eitherResult;
+                                                Bes2Bui330FlashAdapter.Step startInternalRoutineStep = Bes2Bui330FlashAdapter.Step.START_INTERNAL_ROUTINE;
                                                 $continuation.L$0 = this;
                                                 $continuation.L$1 = data;
                                                 $continuation.L$2 = autoplay;
@@ -824,45 +824,45 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                                 // COROUTINE_SUSPENDED (2036: invokespecial
                                                 // handleUnitStepResult; 2039: dup; 2040: aload 14;
                                                 // 2042: if_acmpne 2089; ... 2089: checkcast Either).
-                                                Object var10113 = var10.handleUnitStepResult(var153, var164, $continuation);
-                                                if (var10113 == var14) {
-                                                   return var14;
+                                                Object startInternalRoutineStepValue = adapter.handleUnitStepResult(startInternalRoutineResult, startInternalRoutineStep, $continuation);
+                                                if (startInternalRoutineStepValue == coroutineSuspended) {
+                                                   return coroutineSuspended;
                                                 }
 
-                                                var146 = (Either)var10113;
+                                                eitherResult = (Either)startInternalRoutineStepValue;
                                              }
 
-                                             var146 = var146;
+                                             eitherResult = eitherResult;
                                           }
 
-                                          Either $this$andThenKt$iv = var146;
+                                          Either $this$andThenKt$iv = eitherResult;
                                           if ($this$andThenKt$iv.isLeft()) {
-                                             var146 = $this$andThenKt$iv.coerceLeft();
-                                             Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                             eitherResult = $this$andThenKt$iv.coerceLeft();
+                                             Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                              break label348;
                                           }
 
-                                          Unit var139 = (Unit)$this$andThenKt$iv.getRight();
-                                          var10 = this;
+                                          Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                          adapter = this;
                                           $continuation.L$0 = this;
                                           $continuation.L$1 = data;
                                           $continuation.L$2 = autoplay;
-                                          $continuation.L$3 = var10;
+                                          $continuation.L$3 = adapter;
                                           $continuation.label = 15;
                                           // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht
                                           // im Original NACH dem Vergleich mit COROUTINE_SUSPENDED
                                           // (2174: invokespecial waitForEndOfInternalRoutine; 2177: dup;
                                           // 2178: aload 14; 2180: if_acmpne 2237; ... 2240: checkcast Either).
-                                          Object var10114 = this.waitForEndOfInternalRoutine(40, $continuation);
-                                          if (var10114 == var14) {
-                                             return var14;
+                                          Object waitForEndOfInternalRoutineAgainValue = this.waitForEndOfInternalRoutine(40, $continuation);
+                                          if (waitForEndOfInternalRoutineAgainValue == coroutineSuspended) {
+                                             return coroutineSuspended;
                                           }
 
-                                          var146 = (Either)var10114;
+                                          eitherResult = (Either)waitForEndOfInternalRoutineAgainValue;
                                        }
 
-                                       Either var154 = var146;
-                                       Bes2Bui330FlashAdapter.Step var165 = Bes2Bui330FlashAdapter.Step.PROCESS_INTERNAL_ROUTINE;
+                                       Either processInternalRoutineResult = eitherResult;
+                                       Bes2Bui330FlashAdapter.Step processInternalRoutineStep = Bes2Bui330FlashAdapter.Step.PROCESS_INTERNAL_ROUTINE;
                                        $continuation.L$0 = this;
                                        $continuation.L$1 = data;
                                        $continuation.L$2 = autoplay;
@@ -872,45 +872,45 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                                        // im Original NACH dem Vergleich mit COROUTINE_SUSPENDED
                                        // (2280: invokespecial handleUnitStepResult; 2283: dup;
                                        // 2284: aload 14; 2286: if_acmpne 2333; ... 2333: checkcast Either).
-                                       Object var10115 = var10.handleUnitStepResult(var154, var165, $continuation);
-                                       if (var10115 == var14) {
-                                          return var14;
+                                       Object processInternalRoutineStepValue = adapter.handleUnitStepResult(processInternalRoutineResult, processInternalRoutineStep, $continuation);
+                                       if (processInternalRoutineStepValue == coroutineSuspended) {
+                                          return coroutineSuspended;
                                        }
 
-                                       var146 = (Either)var10115;
+                                       eitherResult = (Either)processInternalRoutineStepValue;
                                     }
 
-                                    var146 = var146;
+                                    eitherResult = eitherResult;
                                  }
 
-                                 Either $this$andThenKt$iv = var146;
+                                 Either $this$andThenKt$iv = eitherResult;
                                  if ($this$andThenKt$iv.isLeft()) {
-                                    var146 = $this$andThenKt$iv.coerceLeft();
-                                    Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                                    eitherResult = $this$andThenKt$iv.coerceLeft();
+                                    Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                                     break label346;
                                  }
 
-                                 Unit var141 = (Unit)$this$andThenKt$iv.getRight();
-                                 var10 = this;
+                                 Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                                 adapter = this;
                                  $continuation.L$0 = this;
                                  $continuation.L$1 = data;
                                  $continuation.L$2 = autoplay;
-                                 $continuation.L$3 = var10;
+                                 $continuation.L$3 = adapter;
                                  $continuation.label = 17;
                                  // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
                                  // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2416:
                                  // invokespecial waitForApplicationMode; 2419: dup; 2420: aload 14;
                                  // 2422: if_acmpne 2479; ... 2482: checkcast Either).
-                                 Object var10116 = this.waitForApplicationMode($continuation);
-                                 if (var10116 == var14) {
-                                    return var14;
+                                 Object waitForApplicationModeValue = this.waitForApplicationMode($continuation);
+                                 if (waitForApplicationModeValue == coroutineSuspended) {
+                                    return coroutineSuspended;
                                  }
 
-                                 var146 = (Either)var10116;
+                                 eitherResult = (Either)waitForApplicationModeValue;
                               }
 
-                              Either var155 = var146;
-                              Bes2Bui330FlashAdapter.Step var166 = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_INTERNAL_ROUTINE;
+                              Either reconnectAfterInternalRoutineResult = eitherResult;
+                              Bes2Bui330FlashAdapter.Step reconnectAfterInternalRoutineStep = Bes2Bui330FlashAdapter.Step.RECONNECT_AFTER_INTERNAL_ROUTINE;
                               $continuation.L$0 = this;
                               $continuation.L$1 = data;
                               $continuation.L$2 = autoplay;
@@ -920,45 +920,45 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                               // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2522:
                               // invokespecial handleUnitStepResult; 2525: dup; 2526: aload 14;
                               // 2528: if_acmpne 2575; ... 2575: checkcast Either).
-                              Object var10117 = var10.handleUnitStepResult(var155, var166, $continuation);
-                              if (var10117 == var14) {
-                                 return var14;
+                              Object reconnectAfterInternalRoutineStepValue = adapter.handleUnitStepResult(reconnectAfterInternalRoutineResult, reconnectAfterInternalRoutineStep, $continuation);
+                              if (reconnectAfterInternalRoutineStepValue == coroutineSuspended) {
+                                 return coroutineSuspended;
                               }
 
-                              var146 = (Either)var10117;
+                              eitherResult = (Either)reconnectAfterInternalRoutineStepValue;
                            }
 
-                           var146 = var146;
+                           eitherResult = eitherResult;
                         }
 
-                        Either $this$andThenKt$iv = var146;
+                        Either $this$andThenKt$iv = eitherResult;
                         if ($this$andThenKt$iv.isLeft()) {
-                           var146 = $this$andThenKt$iv.coerceLeft();
-                           Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                           eitherResult = $this$andThenKt$iv.coerceLeft();
+                           Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                            break label344;
                         }
 
-                        Unit var143 = (Unit)$this$andThenKt$iv.getRight();
-                        var10 = this;
+                        Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+                        adapter = this;
                         $continuation.L$0 = this;
                         $continuation.L$1 = data;
                         $continuation.L$2 = autoplay;
-                        $continuation.L$3 = var10;
+                        $continuation.L$3 = adapter;
                         $continuation.label = 19;
                         // REKONSTRUIERT aus Bytecode: der checkcast auf Either steht im
                         // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (2658:
                         // invokespecial startExtendedSession; 2661: dup; 2662: aload 14;
                         // 2664: if_acmpne 2721; ... 2724: checkcast Either).
-                        Object var10118 = this.startExtendedSession($continuation);
-                        if (var10118 == var14) {
-                           return var14;
+                        Object startExtendedSessionValue = this.startExtendedSession($continuation);
+                        if (startExtendedSessionValue == coroutineSuspended) {
+                           return coroutineSuspended;
                         }
 
-                        var146 = (Either)var10118;
+                        eitherResult = (Either)startExtendedSessionValue;
                      }
 
-                     Either var156 = var146;
-                     Bes2Bui330FlashAdapter.Step var167 = Bes2Bui330FlashAdapter.Step.START_EXTENDED_SESSION;
+                     Either startExtendedSessionResult = eitherResult;
+                     Bes2Bui330FlashAdapter.Step startExtendedSessionStep = Bes2Bui330FlashAdapter.Step.START_EXTENDED_SESSION;
                      $continuation.L$0 = this;
                      $continuation.L$1 = data;
                      $continuation.L$2 = autoplay;
@@ -968,29 +968,29 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                      // NACH dem Vergleich mit COROUTINE_SUSPENDED (2764: invokespecial
                      // handleUnitStepResult; 2767: dup; 2768: aload 14; 2770: if_acmpne 2817;
                      // ... 2817: checkcast Either).
-                     Object var10119 = var10.handleUnitStepResult(var156, var167, $continuation);
-                     if (var10119 == var14) {
-                        return var14;
+                     Object startExtendedSessionStepValue = adapter.handleUnitStepResult(startExtendedSessionResult, startExtendedSessionStep, $continuation);
+                     if (startExtendedSessionStepValue == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
-                     var146 = (Either)var10119;
+                     eitherResult = (Either)startExtendedSessionStepValue;
                   }
 
-                  var146 = var146;
+                  eitherResult = eitherResult;
                }
 
-               Either $this$andThenKt$iv = var146;
+               Either $this$andThenKt$iv = eitherResult;
                if ($this$andThenKt$iv.isLeft()) {
-                  var146 = $this$andThenKt$iv.coerceLeft();
-                  Intrinsics.checkNotNullExpressionValue(var146, "{\n    this.coerceLeft()\n  }");
+                  eitherResult = $this$andThenKt$iv.coerceLeft();
+                  Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
                   break label342;
                }
 
-               Unit var145 = (Unit)$this$andThenKt$iv.getRight();
-               var10 = this;
-               Semver var157 = data.getAppData().getVersion();
+               Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+               adapter = this;
+               Semver firmwareVersion = data.getAppData().getVersion();
                $continuation.L$0 = autoplay;
-               $continuation.L$1 = var10;
+               $continuation.L$1 = adapter;
                $continuation.L$2 = null;
                $continuation.L$3 = null;
                $continuation.label = 21;
@@ -998,16 +998,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                // dem Vergleich mit COROUTINE_SUSPENDED (2907: invokespecial
                // checkFirmwareVersion; 2910: dup; 2911: aload 14; 2913: if_acmpne 2955;
                // ... 2955: checkcast Either).
-               Object var10120 = this.checkFirmwareVersion(var157, $continuation);
-               if (var10120 == var14) {
-                  return var14;
+               Object checkFirmwareVersionValue = this.checkFirmwareVersion(firmwareVersion, $continuation);
+               if (checkFirmwareVersionValue == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var146 = (Either)var10120;
+               eitherResult = (Either)checkFirmwareVersionValue;
             }
 
-            Either var158 = var146;
-            Bes2Bui330FlashAdapter.Step var168 = Bes2Bui330FlashAdapter.Step.CHECK_FIRMWARE_VERSION;
+            Either checkFirmwareVersionResult = eitherResult;
+            Bes2Bui330FlashAdapter.Step checkFirmwareVersionStep = Bes2Bui330FlashAdapter.Step.CHECK_FIRMWARE_VERSION;
             $continuation.L$0 = autoplay;
             $continuation.L$1 = null;
             $continuation.label = 22;
@@ -1015,101 +1015,101 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             // dem Vergleich mit COROUTINE_SUSPENDED (2983: invokespecial
             // handleUnitStepResult; 2986: dup; 2987: aload 14; 2989: if_acmpne 3018;
             // ... 3018: checkcast Either).
-            Object var10121 = var10.handleUnitStepResult(var158, var168, $continuation);
-            if (var10121 == var14) {
-               return var14;
+            Object checkFirmwareVersionStepValue = adapter.handleUnitStepResult(checkFirmwareVersionResult, checkFirmwareVersionStep, $continuation);
+            if (checkFirmwareVersionStepValue == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            var146 = (Either)var10121;
+            eitherResult = (Either)checkFirmwareVersionStepValue;
          }
 
-         var146 = var146;
+         eitherResult = eitherResult;
       }
 
-      Either result = var146;
+      Either result = eitherResult;
       ControlProcess.enableAutoPlay(autoplay);
       return result;
    }
 
-   private final Object waitForEndOfInternalRoutine(int progressRange, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object waitForEndOfInternalRoutine(int progressRange, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1 $continuation;
       label24: {
-         if (var2 instanceof Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1) {
-            $continuation = (Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1)var2;
+         if ($completion instanceof Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1) {
+            $continuation = (Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label24;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1(this, var2);
+         $continuation = new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object timeoutResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            long var7 = this.getSettings().get(Setting.Bes2Bui330FlashFinishProcessTimeout).longValue();
-            Function2 var10001 = new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1(this, progressRange, null);
+            long timeoutMillis = this.getSettings().get(Setting.Bes2Bui330FlashFinishProcessTimeout).longValue();
+            Function2 routineWaitBlock = new Bes2Bui330FlashAdapter.waitForEndOfInternalRoutine$result$1(this, progressRange, null);
             $continuation.label = 1;
-            var10000 = TimeoutKt.withTimeoutOrNull(var7, var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            timeoutResult = TimeoutKt.withTimeoutOrNull(timeoutMillis, routineWaitBlock, $continuation);
+            if (timeoutResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            timeoutResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = (Either)var10000;
-      Either var8 = result;
+      Either result = (Either)timeoutResult;
+      Either eitherResult = result;
       if (result == null) {
-         var8 = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for internal routine to finish"));
-         Intrinsics.checkNotNullExpressionValue(var8, "left(\n      ErrorResult.\u2026rnal routine to finish\"))");
+         eitherResult = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for internal routine to finish"));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "left(\n      ErrorResult.\u2026rnal routine to finish\"))");
       }
 
-      return var8;
+      return eitherResult;
    }
 
-   private final Object readFlashProgressWithRestartOnFailure(Continuation<? super Either<ErrorResult, Bes2Bui330FlashState>> var1) {
+   private final Object readFlashProgressWithRestartOnFailure(Continuation<? super Either<ErrorResult, Bes2Bui330FlashState>> $completion) {
       Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1 $continuation;
       label36: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1) {
-            $continuation = (Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1) {
+            $continuation = (Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label36;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.readFlashProgressWithRestartOnFailure$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object stateReadResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewayPriorityView var6 = this.getGateway();
-            Bes2UdsDataPoint.IReadable var10001 = this.getBase().getBui330FlashState();
+            Bes2GatewayPriorityView gatewayView = this.getGateway();
+            Bes2UdsDataPoint.IReadable bui330FlashStatePoint = this.getBase().getBui330FlashState();
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10000 = var6.readPriority(var10001, $continuation);
-            if (var10000 == var5) {
-               return var5;
+            stateReadResult = gatewayView.readPriority(bui330FlashStatePoint, $continuation);
+            if (stateReadResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            stateReadResult = $result;
             break;
          case 2:
             Either stateResult = (Either)$continuation.L$0;
@@ -1119,12 +1119,12 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either stateResult = (Either)var10000;
+      Either stateResult = (Either)stateReadResult;
       if (stateResult.isLeft()) {
          $continuation.L$0 = stateResult;
          $continuation.label = 2;
-         if (this.handleReadFlashStateNegativeResponse($continuation) == var5) {
-            return var5;
+         if (this.handleReadFlashStateNegativeResponse($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -1132,44 +1132,44 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object prepareProgrammingAndCheckPreconditions(Continuation<? super Either<ErrorResult, Unit>> var1) {
+   private final Object prepareProgrammingAndCheckPreconditions(Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1 $continuation;
       label66: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1) {
-            $continuation = (Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1) {
+            $continuation = (Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label66;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.prepareProgrammingAndCheckPreconditions$1(this, $completion);
       }
 
       long timeoutMillis;
       Either result;
-      Object var10;
+      Object coroutineSuspended;
       label69: {
          Object $result = $continuation.result;
-         var10 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var16;
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object prepareProgrammingResult;
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Bes2GatewayPriorityView var17 = this.getGateway();
-               Bes2UdsDataPoint.ICallable var10001 = this.getBase().getPrepareProgramming();
-               Unit var10002 = Unit.INSTANCE;
+               Bes2GatewayPriorityView gatewayView = this.getGateway();
+               Bes2UdsDataPoint.ICallable prepareProgrammingPoint = this.getBase().getPrepareProgramming();
+               Unit unitArgument = Unit.INSTANCE;
                $continuation.L$0 = this;
                $continuation.label = 1;
-               var16 = var17.callPriority(var10001, var10002, $continuation);
-               if (var16 == var10) {
-                  return var10;
+               prepareProgrammingResult = gatewayView.callPriority(prepareProgrammingPoint, unitArgument, $continuation);
+               if (prepareProgrammingResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
 
                ResultKt.throwOnFailure($result);
-               var16 = $result;
+               prepareProgrammingResult = $result;
                break;
             case 2: {
                timeoutMillis = $continuation.J$0;
@@ -1180,13 +1180,13 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                   return result;
                }
 
-               long var10000 = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+               long repetitionDelayMillis = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
                $continuation.L$0 = this;
                $continuation.L$1 = result;
                $continuation.J$0 = timeoutMillis;
                $continuation.label = 3;
-               if (DelayKt.delay(var10000, $continuation) == var10) {
-                  return var10;
+               if (DelayKt.delay(repetitionDelayMillis, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break label69;
             }
@@ -1201,70 +1201,70 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either $this$andThenKt$iv = (Either)var16;
+         Either $this$andThenKt$iv = (Either)prepareProgrammingResult;
          if ($this$andThenKt$iv.isLeft()) {
-            Either var15 = $this$andThenKt$iv.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
-            return var15;
+            Either eitherResult = $this$andThenKt$iv.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
+            return eitherResult;
          }
 
-         Unit var18 = (Unit)$this$andThenKt$iv.getRight();
+         Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
          timeoutMillis = System.currentTimeMillis() + this.getSettings().get(Setting.Bes2Bui330FlashPreconditionCheckTimeout).longValue();
-         Either var19 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var19, "right(Unit)");
-         result = var19;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         result = rightResult;
       }
 
       while (System.currentTimeMillis() <= timeoutMillis) {
-         Bes2GatewayPriorityView var20 = this.getGateway();
-         Bes2UdsDataPoint.ICallable var23 = this.getBase().getCheckProgrammingPreconditions();
-         Unit var24 = Unit.INSTANCE;
+         Bes2GatewayPriorityView preconditionGateway = this.getGateway();
+         Bes2UdsDataPoint.ICallable checkPreconditionsPoint = this.getBase().getCheckProgrammingPreconditions();
+         Unit checkPreconditionsArgument = Unit.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = null;
          $continuation.J$0 = timeoutMillis;
          $continuation.label = 2;
-         Object var21 = var20.callPriority(var23, var24, $continuation);
-         if (var21 == var10) {
-            return var10;
+         Object checkPreconditionsCallResult = preconditionGateway.callPriority(checkPreconditionsPoint, checkPreconditionsArgument, $continuation);
+         if (checkPreconditionsCallResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         result = (Either)var21;
+         result = (Either)checkPreconditionsCallResult;
          if (result.isRight()) {
             return result;
          }
 
-         long var22 = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+         long checkRepetitionDelayMillis = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
          $continuation.L$0 = this;
          $continuation.L$1 = result;
          $continuation.J$0 = timeoutMillis;
          $continuation.label = 3;
-         if (DelayKt.delay(var22, $continuation) == var10) {
-            return var10;
+         if (DelayKt.delay(checkRepetitionDelayMillis, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
       return result;
    }
 
-   private final Object handleReadFlashStateNegativeResponse(Continuation<? super Unit> var1) {
+   private final Object handleReadFlashStateNegativeResponse(Continuation<? super Unit> $completion) {
       Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1 $continuation;
       label37: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1) {
-            $continuation = (Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1) {
+            $continuation = (Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.handleReadFlashStateNegativeResponse$1(this, $completion);
       }
 
       BuiDevice device;
-      Object var8;
+      Object sessionCallResult;
       label47: {
          Object $result = $continuation.result;
-         Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          label28:
          switch ($continuation.label) {
             case 0:
@@ -1272,25 +1272,25 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                device = this.bikeAdapter.getConnectedBui().getValue();
                switch (Bes2Bui330FlashAdapter.WhenMappings.$EnumSwitchMapping$0[device.ordinal()]) {
                   case 1:
-                     Bes2GatewayPriorityView var10 = this.getGateway();
-                     Bes2UdsDataPoint.ICallable var11 = this.getBase().getEnterSession();
-                     UdsSession var12 = UdsSession.EXTENDED_SESSION;
+                     Bes2GatewayPriorityView extendedSessionGateway = this.getGateway();
+                     Bes2UdsDataPoint.ICallable enterSessionPoint = this.getBase().getEnterSession();
+                     UdsSession extendedSession = UdsSession.EXTENDED_SESSION;
                      $continuation.L$0 = device;
                      $continuation.label = 1;
-                     var8 = var10.callPriority(var11, var12, $continuation);
-                     if (var8 == var6) {
-                        return var6;
+                     sessionCallResult = extendedSessionGateway.callPriority(enterSessionPoint, extendedSession, $continuation);
+                     if (sessionCallResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break label47;
                   case 2:
-                     Bes2GatewayPriorityView var9 = this.getGateway();
-                     Bes2UdsDataPoint.ICallable var10001 = this.getBase().getEnterSession();
-                     UdsSession var10002 = UdsSession.PROGRAMMING_SESSION;
+                     Bes2GatewayPriorityView programmingSessionGateway = this.getGateway();
+                     Bes2UdsDataPoint.ICallable programmingSessionPoint = this.getBase().getEnterSession();
+                     UdsSession programmingSession = UdsSession.PROGRAMMING_SESSION;
                      $continuation.L$0 = device;
                      $continuation.label = 2;
-                     var8 = var9.callPriority(var10001, var10002, $continuation);
-                     if (var8 == var6) {
-                        return var6;
+                     sessionCallResult = programmingSessionGateway.callPriority(programmingSessionPoint, programmingSession, $continuation);
+                     if (sessionCallResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break label28;
                   default:
@@ -1299,23 +1299,23 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             case 1:
                device = (BuiDevice)$continuation.L$0;
                ResultKt.throwOnFailure($result);
-               var8 = $result;
+               sessionCallResult = $result;
                break label47;
             case 2:
                device = (BuiDevice)$continuation.L$0;
                ResultKt.throwOnFailure($result);
-               var8 = $result;
+               sessionCallResult = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         Either result = (Either)var8;
+         Either result = (Either)sessionCallResult;
          LOGGER.debug("BUI330 update: Start programming session for {} with result {}", device, result);
          return Unit.INSTANCE;
       }
 
-      Either result = (Either)var8;
+      Either result = (Either)sessionCallResult;
       LOGGER.debug("BUI330 update: Start extended session for {} with result {}", device, result);
       return Unit.INSTANCE;
    }
@@ -1325,24 +1325,24 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       this.get_progress().setValue(progressAtRoutineStart + state.getProgress() * progressRange / 100);
    }
 
-   private final Object enterMassStorageMode(Continuation<? super Either<ErrorResult, File>> var1) {
+   private final Object enterMassStorageMode(Continuation<? super Either<ErrorResult, File>> $completion) {
       Bes2Bui330FlashAdapter.enterMassStorageMode$1 $continuation;
       label41: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.enterMassStorageMode$1) {
-            $continuation = (Bes2Bui330FlashAdapter.enterMassStorageMode$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.enterMassStorageMode$1) {
+            $continuation = (Bes2Bui330FlashAdapter.enterMassStorageMode$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label41;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.enterMassStorageMode$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.enterMassStorageMode$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       File[] connectedDrives;
-      Object var11;
+      Object startMassStorageCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -1350,24 +1350,24 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             connectedDrives = File.listRoots();
             LOGGER.info("BUI330 update: Connected drives before entering mass storage mode {}", connectedDrives);
             if (connectedDrives == null) {
-               Either var14 = Either.left(new ErrorMessage("BUI330 update: Drives could not be determined"));
-               Intrinsics.checkNotNullExpressionValue(var14, "left(ErrorResult.ErrorMe\u2026ould not be determined\"))");
-               return var14;
+               Either leftResult = Either.left(new ErrorMessage("BUI330 update: Drives could not be determined"));
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ErrorMe\u2026ould not be determined\"))");
+               return leftResult;
             }
 
             $continuation.L$0 = this;
             $continuation.L$1 = connectedDrives;
             $continuation.label = 1;
-            var11 = this.startMassStorageMode($continuation);
-            if (var11 == var8) {
-               return var8;
+            startMassStorageCallResult = this.startMassStorageMode($continuation);
+            if (startMassStorageCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             connectedDrives = (File[])$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var11 = $result;
+            startMassStorageCallResult = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -1376,65 +1376,65 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either $this$andThenKt$iv = (Either)var11;
+      Either $this$andThenKt$iv = (Either)startMassStorageCallResult;
       if ($this$andThenKt$iv.isLeft()) {
-         Either var13 = $this$andThenKt$iv.coerceLeft();
-         Intrinsics.checkNotNullExpressionValue(var13, "{\n    this.coerceLeft()\n  }");
-         return var13;
+         Either eitherResult = $this$andThenKt$iv.coerceLeft();
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
+         return eitherResult;
       } else {
-         Unit var12 = (Unit)$this$andThenKt$iv.getRight();
+         Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
          Intrinsics.checkNotNullExpressionValue(connectedDrives, "connectedDrives");
-         List var10001 = ArraysKt.toList(connectedDrives);
+         List driveList = ArraysKt.toList(connectedDrives);
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 2;
-         Object var10000 = this.findMassStorageDrive(var10001, $continuation);
-         return var10000 == var8 ? var8 : (Either)var10000;
+         Object driveSearchResult = this.findMassStorageDrive(driveList, $continuation);
+         return driveSearchResult == coroutineSuspended ? coroutineSuspended : (Either)driveSearchResult;
       }
    }
 
-   private final Object startMassStorageMode(Continuation<? super Either<ErrorResult, Unit>> var1) {
+   private final Object startMassStorageMode(Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.startMassStorageMode$1 $continuation;
       label26: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.startMassStorageMode$1) {
-            $continuation = (Bes2Bui330FlashAdapter.startMassStorageMode$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.startMassStorageMode$1) {
+            $continuation = (Bes2Bui330FlashAdapter.startMassStorageMode$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label26;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.startMassStorageMode$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.startMassStorageMode$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object massStorageCallResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2GatewayPriorityView var6 = this.getGateway();
-            Bes2UdsDataPoint.ICallable var10001 = this.getBase().getBui330StartMassStorageMode();
-            Unit var10002 = Unit.INSTANCE;
+            Bes2GatewayPriorityView gatewayView = this.getGateway();
+            Bes2UdsDataPoint.ICallable startMassStoragePoint = this.getBase().getBui330StartMassStorageMode();
+            Unit unitArgument = Unit.INSTANCE;
             $continuation.label = 1;
-            var10000 = var6.callPriority(var10001, var10002, $continuation);
-            if (var10000 == var5) {
-               return var5;
+            massStorageCallResult = gatewayView.callPriority(startMassStoragePoint, unitArgument, $continuation);
+            if (massStorageCallResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            massStorageCallResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = ((Either)var10000).observeLeft(lp$0 -> Bes2Bui330FlashAdapter.startMassStorageMode$lambda$15((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0));
+      Either result = ((Either)massStorageCallResult).observeLeft(lp$0 -> Bes2Bui330FlashAdapter.startMassStorageMode$lambda$15((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0));
       if (result.isLeft() && result.getLeft() instanceof TransmissionTimeout) {
-         Either var7 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var7, "right(Unit)");
-         return var7;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         return rightResult;
       } else {
          Intrinsics.checkNotNullExpressionValue(result, "result");
          return result;
@@ -1442,49 +1442,49 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object findMassStorageDrive(List<? extends File> previousDrives, Continuation<? super Either<ErrorResult, File>> var2) {
+   private final Object findMassStorageDrive(List<? extends File> previousDrives, Continuation<? super Either<ErrorResult, File>> $completion) {
       Bes2Bui330FlashAdapter.findMassStorageDrive$1 $continuation;
       label57: {
-         if (var2 instanceof Bes2Bui330FlashAdapter.findMassStorageDrive$1) {
-            $continuation = (Bes2Bui330FlashAdapter.findMassStorageDrive$1)var2;
+         if ($completion instanceof Bes2Bui330FlashAdapter.findMassStorageDrive$1) {
+            $continuation = (Bes2Bui330FlashAdapter.findMassStorageDrive$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label57;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.findMassStorageDrive$1(this, var2);
+         $continuation = new Bes2Bui330FlashAdapter.findMassStorageDrive$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var18 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       long delayMs;
       long n;
-      long var9;
+      long maxRetries;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             long timeoutMs = this.getSettings().get(Setting.Bes2Bui330FlashMassStorageTimeout).longValue();
             delayMs = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
             n = 0L;
-            var9 = timeoutMs / delayMs;
-            if (n >= var9) {
-               Either var20 = Either.left(new ErrorMessage("BUI330 update: Mass storage drive not found"));
-               Intrinsics.checkNotNullExpressionValue(var20, "left(ErrorResult.ErrorMe\u2026torage drive not found\"))");
-               return var20;
+            maxRetries = timeoutMs / delayMs;
+            if (n >= maxRetries) {
+               Either leftResult = Either.left(new ErrorMessage("BUI330 update: Mass storage drive not found"));
+               Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ErrorMe\u2026torage drive not found\"))");
+               return leftResult;
             }
 
             $continuation.L$0 = previousDrives;
             $continuation.J$0 = delayMs;
             $continuation.J$1 = n;
-            $continuation.J$2 = var9;
+            $continuation.J$2 = maxRetries;
             $continuation.label = 1;
-            if (DelayKt.delay(delayMs, $continuation) == var18) {
-               return var18;
+            if (DelayKt.delay(delayMs, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
-            var9 = $continuation.J$2;
+            maxRetries = $continuation.J$2;
             n = $continuation.J$1;
             delayMs = $continuation.J$0;
             previousDrives = (List)$continuation.L$0;
@@ -1499,43 +1499,43 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          if (currentDrives == null) {
             n++;
          } else {
-            File[] var12 = currentDrives;
-            int var13 = 0;
+            File[] driveArray = currentDrives;
+            int index = 0;
 
-            for (int var14 = var12.length; var13 < var14; var13++) {
-               File drive = var12[var13];
+            for (int length = driveArray.length; index < length; index++) {
+               File drive = driveArray[index];
                if (!previousDrives.contains(drive)) {
                   LOGGER.info("BUI330 update: Mass storage drive {} found", drive);
-                  Either var10000 = Either.right(drive);
-                  Intrinsics.checkNotNullExpressionValue(var10000, "right(drive)");
-                  return var10000;
+                  Either driveFoundResult = Either.right(drive);
+                  Intrinsics.checkNotNullExpressionValue(driveFoundResult, "right(drive)");
+                  return driveFoundResult;
                }
             }
 
             n++;
          }
 
-         if (n >= var9) {
-            Either var19 = Either.left(new ErrorMessage("BUI330 update: Mass storage drive not found"));
-            Intrinsics.checkNotNullExpressionValue(var19, "left(ErrorResult.ErrorMe\u2026torage drive not found\"))");
-            return var19;
+         if (n >= maxRetries) {
+            Either leftResult = Either.left(new ErrorMessage("BUI330 update: Mass storage drive not found"));
+            Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ErrorMe\u2026torage drive not found\"))");
+            return leftResult;
          }
 
          $continuation.L$0 = previousDrives;
          $continuation.J$0 = delayMs;
          $continuation.J$1 = n;
-         $continuation.J$2 = var9;
+         $continuation.J$2 = maxRetries;
          $continuation.label = 1;
-      } while (DelayKt.delay(delayMs, $continuation) != var18);
+      } while (DelayKt.delay(delayMs, $continuation) != coroutineSuspended);
 
-      return var18;
+      return coroutineSuspended;
    }
 
    private final Either<ErrorResult, File> formatMassStorageDrive(File drive) {
       LOGGER.info("BUI330 update: Format mass storage drive {}", drive);
-      Either var10000 = ControlProcess.formatDrive(drive.getAbsolutePath()).mapRight(lp$0 -> Bes2Bui330FlashAdapter.formatMassStorageDrive$lambda$16(drive, (kotlin.Unit)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "formatDrive(drive.absolutePath).mapRight { drive }");
-      return var10000;
+      Either formatResult = ControlProcess.formatDrive(drive.getAbsolutePath()).mapRight(lp$0 -> Bes2Bui330FlashAdapter.formatMassStorageDrive$lambda$16(drive, (kotlin.Unit)lp$0));
+      Intrinsics.checkNotNullExpressionValue(formatResult, "formatDrive(drive.absolutePath).mapRight { drive }");
+      return formatResult;
    }
 
    private final Either<ErrorResult, File> copyFirmware(Bes2FlashData data, File drive) {
@@ -1553,15 +1553,15 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
       try {
          var ex = new FileInputStream(source);
-         Throwable var6 = null;
+         Throwable inputStreamThrowable = null;
 
          try {
             FileInputStream fis = ex;
-            var var9 = new FileOutputStream(target);
-            Throwable var10 = null;
+            var outputStreamValue = new FileOutputStream(target);
+            Throwable outputStreamThrowable = null;
 
             try {
-               FileOutputStream fos = var9;
+               FileOutputStream fos = outputStreamValue;
                long fileSize = source.length();
                int packetSize = (int)fileSize / 40;
                long bytesCopied = 0L;
@@ -1575,7 +1575,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                   r = it;
                   if (percentageCopied == -1) {
                      fos.flush();
-                     Unit var52 = Unit.INSTANCE;
+                     Unit copyFinishedUnit = Unit.INSTANCE;
                      break;
                   }
 
@@ -1583,46 +1583,46 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                   bytesCopied += r;
                   percentageCopied = (int)(bytesCopied * 100 / fileSize);
                   LOGGER.info("BUI330 update: Copy firmware file {}%", percentageCopied);
-                  MutableStateFlow var55 = this.get_progress();
-                  $i$a$$also$Bes2Bui330FlashAdapter$copyFirmware$1$1$1 = ((Number)var55.getValue()).intValue();
-                  var55.setValue($i$a$$also$Bes2Bui330FlashAdapter$copyFirmware$1$1$1 + 1);
+                  MutableStateFlow progressFlow = this.get_progress();
+                  $i$a$$also$Bes2Bui330FlashAdapter$copyFirmware$1$1$1 = ((Number)progressFlow.getValue()).intValue();
+                  progressFlow.setValue($i$a$$also$Bes2Bui330FlashAdapter$copyFirmware$1$1$1 + 1);
                }
-            } catch (Throwable var44) {
-               var10 = var44;
-               throw var44;
+            } catch (Throwable caughtOutputStreamThrowable) {
+               outputStreamThrowable = caughtOutputStreamThrowable;
+               throw caughtOutputStreamThrowable;
             } finally {
-               CloseableKt.closeFinally(var9, var10);
+               CloseableKt.closeFinally(outputStreamValue, outputStreamThrowable);
             }
 
-            Unit var51 = Unit.INSTANCE;
-         } catch (Throwable var46) {
-            var6 = var46;
-            throw var46;
+            Unit unitResult = Unit.INSTANCE;
+         } catch (Throwable caughtInputStreamThrowable) {
+            inputStreamThrowable = caughtInputStreamThrowable;
+            throw caughtInputStreamThrowable;
          } finally {
-            CloseableKt.closeFinally(ex, var6);
+            CloseableKt.closeFinally(ex, inputStreamThrowable);
          }
       } catch (FileNotFoundException ex) {
-         Either var57 = Either.left(new ExceptionThrown(ex));
-         Intrinsics.checkNotNullExpressionValue(var57, "left(ErrorResult.ExceptionThrown(ex))");
-         return var57;
+         Either leftResult = Either.left(new ExceptionThrown(ex));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ExceptionThrown(ex))");
+         return leftResult;
       } catch (IOException ex) {
-         Either var10000 = Either.left(new ExceptionThrown(ex));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ErrorResult.ExceptionThrown(ex))");
-         return var10000;
+         Either leftResult = Either.left(new ExceptionThrown(ex));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ExceptionThrown(ex))");
+         return leftResult;
       } finally {
          source.delete();
       }
 
-      Either var58 = Either.right(drive);
-      Intrinsics.checkNotNullExpressionValue(var58, "right(drive)");
-      return var58;
+      Either copySuccessResult = Either.right(drive);
+      Intrinsics.checkNotNullExpressionValue(copySuccessResult, "right(drive)");
+      return copySuccessResult;
    }
 
    private final Either<ErrorResult, Unit> exitMassStorageMode(File drive) {
       LOGGER.info("BUI330 update: Eject mass storage drive {}", drive.getAbsolutePath());
-      Either var10000 = ControlProcess.ejectDrive(drive.getAbsolutePath());
-      Intrinsics.checkNotNullExpressionValue(var10000, "ejectDrive(drive.absolutePath)");
-      return var10000;
+      Either ejectResult = ControlProcess.ejectDrive(drive.getAbsolutePath());
+      Intrinsics.checkNotNullExpressionValue(ejectResult, "ejectDrive(drive.absolutePath)");
+      return ejectResult;
    }
 
    private final Object waitForBootloaderMode(Continuation<? super Either<ErrorResult, Unit>> $completion) {
@@ -1633,103 +1633,103 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       return this.waitForDevice(BuiDevice.BUI330_APP, this.getSettings().get(Setting.Bes2Bui330FlashMassStorageExitTimeout).longValue(), $completion);
    }
 
-   private final Object waitForDevice(BuiDevice device, long timeout, Continuation<? super Either<ErrorResult, Unit>> var4) {
+   private final Object waitForDevice(BuiDevice device, long timeout, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.waitForDevice$1 $continuation;
       label25: {
-         if (var4 instanceof Bes2Bui330FlashAdapter.waitForDevice$1) {
-            $continuation = (Bes2Bui330FlashAdapter.waitForDevice$1)var4;
+         if ($completion instanceof Bes2Bui330FlashAdapter.waitForDevice$1) {
+            $continuation = (Bes2Bui330FlashAdapter.waitForDevice$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.waitForDevice$1(this, var4);
+         $continuation = new Bes2Bui330FlashAdapter.waitForDevice$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object deviceWaitResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Function2 var10001 = new Bes2Bui330FlashAdapter.waitForDevice$result$1(this, device, null);
+            Function2 deviceWaitBlock = new Bes2Bui330FlashAdapter.waitForDevice$result$1(this, device, null);
             $continuation.label = 1;
-            var10000 = TimeoutKt.withTimeoutOrNull(timeout, var10001, $continuation);
-            if (var10000 == var9) {
-               return var9;
+            deviceWaitResult = TimeoutKt.withTimeoutOrNull(timeout, deviceWaitBlock, $continuation);
+            if (deviceWaitResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            deviceWaitResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Boolean result = (Boolean)var10000;
-      Either var10;
+      Boolean result = (Boolean)deviceWaitResult;
+      Either eitherResult;
       if (Intrinsics.areEqual(result, Boxing.boxBoolean(true))) {
-         Either var6 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var6, "right(Unit)");
-         var10 = var6;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         eitherResult = rightResult;
       } else {
-         var10 = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for device"));
-         Intrinsics.checkNotNullExpressionValue(var10, "left(\n      ErrorResult.\u2026out waiting for device\"))");
+         eitherResult = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for device"));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "left(\n      ErrorResult.\u2026out waiting for device\"))");
       }
 
-      return var10;
+      return eitherResult;
    }
 
-   private final Object waitForStartOfInternalRoutine(Continuation<? super Either<ErrorResult, Unit>> var1) {
+   private final Object waitForStartOfInternalRoutine(Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1 $continuation;
       label25: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1) {
-            $continuation = (Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1) {
+            $continuation = (Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object routineStartWaitResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            long var7 = this.getSettings().get(Setting.Bes2Bui330FlashStartProcessTimeout).longValue();
-            Function2 var10001 = new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1(this, null);
+            long timeoutMillis = this.getSettings().get(Setting.Bes2Bui330FlashStartProcessTimeout).longValue();
+            Function2 routineStartWaitBlock = new Bes2Bui330FlashAdapter.waitForStartOfInternalRoutine$result$1(this, null);
             $continuation.label = 1;
-            var10000 = TimeoutKt.withTimeoutOrNull(var7, var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            routineStartWaitResult = TimeoutKt.withTimeoutOrNull(timeoutMillis, routineStartWaitBlock, $continuation);
+            if (routineStartWaitResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            routineStartWaitResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Boolean result = (Boolean)var10000;
-      Either var8;
+      Boolean result = (Boolean)routineStartWaitResult;
+      Either eitherResult;
       if (Intrinsics.areEqual(result, Boxing.boxBoolean(true))) {
-         Either var3 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var3, "right(Unit)");
-         var8 = var3;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         eitherResult = rightResult;
       } else {
-         var8 = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for internal routine to start"));
-         Intrinsics.checkNotNullExpressionValue(var8, "left(\n      ErrorResult.\u2026ernal routine to start\"))");
+         eitherResult = Either.left(new ErrorMessage("BUI330 update: Timeout waiting for internal routine to start"));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "left(\n      ErrorResult.\u2026ernal routine to start\"))");
       }
 
-      return var8;
+      return eitherResult;
    }
 
    private final Object startProgrammingSession(Continuation<? super Either<ErrorResult, Unit>> $completion) {
@@ -1737,22 +1737,22 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object startExtendedSession(Continuation<? super Either<ErrorResult, Unit>> var1) {
+   private final Object startExtendedSession(Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.startExtendedSession$1 $continuation;
       label52: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.startExtendedSession$1) {
-            $continuation = (Bes2Bui330FlashAdapter.startExtendedSession$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.startExtendedSession$1) {
+            $continuation = (Bes2Bui330FlashAdapter.startExtendedSession$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label52;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.startExtendedSession$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.startExtendedSession$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       int n;
       switch ($continuation.label) {
          case 0:
@@ -1764,17 +1764,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
             ResultKt.throwOnFailure($result);
             if (((Either)$result).isRight()) {
-               Either var8 = Either.right(Unit.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var8, "right(Unit)");
-               return var8;
+               Either rightResult = Either.right(Unit.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+               return rightResult;
             }
 
-            long var10000 = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+            long repetitionDelayMillis = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
             $continuation.L$0 = this;
             $continuation.I$0 = n;
             $continuation.label = 2;
-            if (DelayKt.delay(var10000, $continuation) == var5) {
-               return var5;
+            if (DelayKt.delay(repetitionDelayMillis, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             n++;
@@ -1790,114 +1790,114 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       }
 
       while (n < 10) {
-         Bes2GatewayPriorityView var9 = this.getGateway();
-         Bes2UdsDataPoint.ICallable var10001 = this.getBase().getEnterSession();
-         UdsSession var10002 = UdsSession.EXTENDED_SESSION;
+         Bes2GatewayPriorityView gatewayView = this.getGateway();
+         Bes2UdsDataPoint.ICallable enterSessionPoint = this.getBase().getEnterSession();
+         UdsSession extendedSession = UdsSession.EXTENDED_SESSION;
          $continuation.L$0 = this;
          $continuation.I$0 = n;
          $continuation.label = 1;
-         Object var10 = var9.callPriority(var10001, var10002, $continuation);
-         if (var10 == var5) {
-            return var5;
+         Object sessionCallResult = gatewayView.callPriority(enterSessionPoint, extendedSession, $continuation);
+         if (sessionCallResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
-         if (((Either)var10).isRight()) {
-            Either var12 = Either.right(Unit.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var12, "right(Unit)");
-            return var12;
+         if (((Either)sessionCallResult).isRight()) {
+            Either rightResult = Either.right(Unit.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+            return rightResult;
          }
 
-         long var11 = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+         long sessionRepetitionDelayMillis = this.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
          $continuation.L$0 = this;
          $continuation.I$0 = n;
          $continuation.label = 2;
-         if (DelayKt.delay(var11, $continuation) == var5) {
-            return var5;
+         if (DelayKt.delay(sessionRepetitionDelayMillis, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
 
          n++;
       }
 
-      Either var13 = Either.left(new ErrorMessage("BUI330 update: Start of extended session failed"));
-      Intrinsics.checkNotNullExpressionValue(var13, "left(ErrorResult.ErrorMe\u2026xtended session failed\"))");
-      return var13;
+      Either leftResult = Either.left(new ErrorMessage("BUI330 update: Start of extended session failed"));
+      Intrinsics.checkNotNullExpressionValue(leftResult, "left(ErrorResult.ErrorMe\u2026xtended session failed\"))");
+      return leftResult;
    }
 
-   private final Object checkFirmwareVersion(Semver version, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object checkFirmwareVersion(Semver version, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.checkFirmwareVersion$1 $continuation;
       label29: {
-         if (var2 instanceof Bes2Bui330FlashAdapter.checkFirmwareVersion$1) {
-            $continuation = (Bes2Bui330FlashAdapter.checkFirmwareVersion$1)var2;
+         if ($completion instanceof Bes2Bui330FlashAdapter.checkFirmwareVersion$1) {
+            $continuation = (Bes2Bui330FlashAdapter.checkFirmwareVersion$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label29;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.checkFirmwareVersion$1(this, var2);
+         $continuation = new Bes2Bui330FlashAdapter.checkFirmwareVersion$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Semver expected;
-      Object var10000;
+      Object softwareVersionReadResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             String versionResult = version.toString();
             Intrinsics.checkNotNullExpressionValue(versionResult, "version.toString()");
             expected = new Semver(KotlinBruecke.StringsKt_replace$default(versionResult, "+", ".", false, 4, null));
-            Bes2GatewayPriorityView var9 = this.getGateway();
-            Bes2UdsDataPoint.IReadable var10001 = this.getBase().getSoftwareVersion();
+            Bes2GatewayPriorityView gatewayView = this.getGateway();
+            Bes2UdsDataPoint.IReadable softwareVersionPoint = this.getBase().getSoftwareVersion();
             $continuation.L$0 = expected;
             $continuation.label = 1;
-            var10000 = var9.readPriority(var10001, $continuation);
-            if (var10000 == var7) {
-               return var7;
+            softwareVersionReadResult = gatewayView.readPriority(softwareVersionPoint, $continuation);
+            if (softwareVersionReadResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             expected = (Semver)$continuation.L$0;
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            softwareVersionReadResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either versionResult = ((Either)var10000).mapRight(lp$0 -> Bes2Bui330FlashAdapter.checkFirmwareVersion$lambda$20((com.vdurmont.semver4j.Semver)lp$0));
-      Either var10;
+      Either versionResult = ((Either)softwareVersionReadResult).mapRight(lp$0 -> Bes2Bui330FlashAdapter.checkFirmwareVersion$lambda$20((com.vdurmont.semver4j.Semver)lp$0));
+      Either eitherResult;
       if (versionResult.isRight() && ((Semver)versionResult.getRight()).isEqualTo(expected)) {
-         var10 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n      Either.right(Unit)\n    }");
+         eitherResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      Either.right(Unit)\n    }");
       } else {
-         var10 = Either.left(new ErrorMessage("BUI330 update: Check of firmware version failed"));
-         Intrinsics.checkNotNullExpressionValue(var10, "{\n      Either.left(Erro\u2026e version failed\"))\n    }");
+         eitherResult = Either.left(new ErrorMessage("BUI330 update: Check of firmware version failed"));
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n      Either.left(Erro\u2026e version failed\"))\n    }");
       }
 
-      return var10;
+      return eitherResult;
    }
 
    private final Object handleUnitStepResult(
-      Either<ErrorResult, Unit> $this$handleUnitStepResult, Bes2Bui330FlashAdapter.Step step, Continuation<? super Either<ErrorResult, Unit>> var3
+      Either<ErrorResult, Unit> $this$handleUnitStepResult, Bes2Bui330FlashAdapter.Step step, Continuation<? super Either<ErrorResult, Unit>> $completion
    ) {
       Bes2Bui330FlashAdapter.handleUnitStepResult$1 $continuation;
       label34: {
-         if (var3 instanceof Bes2Bui330FlashAdapter.handleUnitStepResult$1) {
-            $continuation = (Bes2Bui330FlashAdapter.handleUnitStepResult$1)var3;
+         if ($completion instanceof Bes2Bui330FlashAdapter.handleUnitStepResult$1) {
+            $continuation = (Bes2Bui330FlashAdapter.handleUnitStepResult$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label34;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.handleUnitStepResult$1(this, var3);
+         $continuation = new Bes2Bui330FlashAdapter.handleUnitStepResult$1(this, $completion);
       }
 
-      Either var8;
+      Either eitherResult;
       label28: {
          Object $result = $continuation.result;
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -1909,31 +1909,31 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                   // Original NACH dem Vergleich mit COROUTINE_SUSPENDED (128:
                   // invokespecial handleMassStorageExitFailure; 131: dup; 132: aload 7;
                   // 134: if_acmpne 165; ... 165: checkcast Either).
-                  Object var10122 = this.handleMassStorageExitFailure($continuation);
-                  if (var10122 == var7) {
-                     return var7;
+                  Object massStorageExitFailureResult = this.handleMassStorageExitFailure($continuation);
+                  if (massStorageExitFailureResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
-                  var8 = (Either)var10122;
+                  eitherResult = (Either)massStorageExitFailureResult;
                   break;
                }
 
-               var8 = $this$handleUnitStepResult;
+               eitherResult = $this$handleUnitStepResult;
                break label28;
             case 1:
                step = (Bes2Bui330FlashAdapter.Step)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var8 = (Either)$result;
+               eitherResult = (Either)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         var8 = var8;
+         eitherResult = eitherResult;
       }
 
-      Either result = var8;
+      Either result = eitherResult;
       this.handleStepResult(step, result);
       return result;
    }
@@ -1949,9 +1949,9 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       } else {
          LOGGER.error("BUI330 update: {} succeeded", step.getDescription());
          this.get_state().setValue(Bes2ComponentUpdateState.RUNNING);
-         Integer var10000 = step.getProgressAfter();
-         if (var10000 != null) {
-            int it = var10000.intValue();
+         Integer progressAfter = step.getProgressAfter();
+         if (progressAfter != null) {
+            int it = progressAfter.intValue();
             this.get_progress().setValue(step.getProgressAfter());
          }
       }
@@ -1964,39 +1964,39 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
 
    @Nullable
    @Override
-   public Object restartComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> var1) {
+   public Object restartComponent(@NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Bui330FlashAdapter.restartComponent$1 $continuation;
       label37: {
-         if (var1 instanceof Bes2Bui330FlashAdapter.restartComponent$1) {
-            $continuation = (Bes2Bui330FlashAdapter.restartComponent$1)var1;
+         if ($completion instanceof Bes2Bui330FlashAdapter.restartComponent$1) {
+            $continuation = (Bes2Bui330FlashAdapter.restartComponent$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label37;
             }
          }
 
-         $continuation = new Bes2Bui330FlashAdapter.restartComponent$1(this, var1);
+         $continuation = new Bes2Bui330FlashAdapter.restartComponent$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object securityAccessResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            AccessLevel var10001 = AccessLevel.LEVEL1;
-            Bes2Device var10002 = Bes2Device.BUI330;
+            AccessLevel accessLevel = AccessLevel.LEVEL1;
+            Bes2Device device = Bes2Device.BUI330;
             $continuation.L$0 = this;
             $continuation.label = 1;
-            var10 = this.securityAccessWithRetry(var10001, var10002, $continuation);
-            if (var10 == var7) {
-               return var7;
+            securityAccessResult = this.securityAccessWithRetry(accessLevel, device, $continuation);
+            if (securityAccessResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
 
             ResultKt.throwOnFailure($result);
-            var10 = $result;
+            securityAccessResult = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -2005,17 +2005,17 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either $this$andThenKt$iv = (Either)var10;
+      Either $this$andThenKt$iv = (Either)securityAccessResult;
       if ($this$andThenKt$iv.isLeft()) {
-         Either var12 = $this$andThenKt$iv.coerceLeft();
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n    this.coerceLeft()\n  }");
-         return var12;
+         Either eitherResult = $this$andThenKt$iv.coerceLeft();
+         Intrinsics.checkNotNullExpressionValue(eitherResult, "{\n    this.coerceLeft()\n  }");
+         return eitherResult;
       } else {
-         Unit var11 = (Unit)$this$andThenKt$iv.getRight();
+         Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
          $continuation.L$0 = null;
          $continuation.label = 2;
-         Object var10000 = super.restartComponent($continuation);
-         return var10000 == var7 ? var7 : (Either)var10000;
+         Object restartResult = super.restartComponent($continuation);
+         return restartResult == coroutineSuspended ? coroutineSuspended : (Either)restartResult;
       }
    }
 
@@ -2029,9 +2029,9 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
    }
 
    private static final Semver checkFirmwareVersion$lambda$20(Semver it) {
-      String var10002 = it.toString();
-      Intrinsics.checkNotNullExpressionValue(var10002, "it.toString()");
-      return new Semver(KotlinBruecke.StringsKt_replace$default(var10002, "+", ".", false, 4, null));
+      String versionString = it.toString();
+      Intrinsics.checkNotNullExpressionValue(versionString, "it.toString()");
+      return new Semver(KotlinBruecke.StringsKt_replace$default(versionString, "+", ".", false, 4, null));
    }
 
    public static final Object access$waitForEndOfInternalRoutine(Bes2Bui330FlashAdapter $this, int progressRange, Continuation $completion) {
@@ -2169,7 +2169,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
    )
    public interface Provider {
       @NotNull
-      Bes2Bui330FlashAdapter get(@NotNull Bes2Uds.BUI var1);
+      Bes2Bui330FlashAdapter get(@NotNull Bes2Uds.BUI base);
    }
 
    @Metadata(
@@ -2853,7 +2853,7 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -2866,11 +2866,11 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          }
 
          while (Bes2Bui330FlashAdapter.access$getBikeAdapter$p(this.this$0).getConnectedBui().getValue() != this.$device) {
-            long var10000 = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
-            Continuation var10001 = this;
+            long repetitionDelayMillis = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+            Continuation continuation = this;
             this.label = 1;
-            if (DelayKt.delay(var10000, var10001) == var2) {
-               return var2;
+            if (DelayKt.delay(repetitionDelayMillis, continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -2962,43 +2962,43 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          int progressStart;
          int lastRoutineProgress;
-         Object var6;
+         Object stateReadResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                progressStart = ((Number)Bes2Bui330FlashAdapter.access$get_progress(this.this$0).getValue()).intValue();
                lastRoutineProgress = 0;
-               Bes2Bui330FlashAdapter var7 = this.this$0;
-               Continuation var11 = this;
+               Bes2Bui330FlashAdapter adapter = this.this$0;
+               Continuation continuation = this;
                this.I$0 = progressStart;
                this.I$1 = lastRoutineProgress;
                this.label = 1;
-               var6 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var7, var11);
-               if (var6 == var5) {
-                  return var5;
+               stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(adapter, continuation);
+               if (stateReadResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                lastRoutineProgress = this.I$1;
                progressStart = this.I$0;
                ResultKt.throwOnFailure($result);
-               var6 = $result;
+               stateReadResult = $result;
                break;
             case 2:
                lastRoutineProgress = this.I$1;
                progressStart = this.I$0;
                ResultKt.throwOnFailure($result);
-               Bes2Bui330FlashAdapter var10000 = this.this$0;
-               Continuation var10001 = this;
+               Bes2Bui330FlashAdapter adapterCopy = this.this$0;
+               Continuation continuationCopy = this;
                this.I$0 = progressStart;
                this.I$1 = lastRoutineProgress;
                this.label = 1;
-               var6 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var10000, var10001);
-               if (var6 == var5) {
-                  return var5;
+               stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(adapterCopy, continuationCopy);
+               if (stateReadResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             default:
@@ -3006,16 +3006,16 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          }
 
          do {
-            Either stateResult = (Either)var6;
+            Either stateResult = (Either)stateReadResult;
             if (stateResult.isRight()) {
                if (!((Bes2Bui330FlashState)stateResult.getRight()).getRunning()) {
                   return Either.right(Unit.INSTANCE);
                }
 
-               Bes2Bui330FlashAdapter var8 = this.this$0;
-               Object var12 = stateResult.getRight();
-               Intrinsics.checkNotNullExpressionValue(var12, "stateResult.right");
-               Bes2Bui330FlashAdapter.access$publishProgressOfInternalRoutine(var8, (Bes2Bui330FlashState)var12, progressStart, this.$progressRange);
+               Bes2Bui330FlashAdapter progressAdapter = this.this$0;
+               Object stateRight = stateResult.getRight();
+               Intrinsics.checkNotNullExpressionValue(stateRight, "stateResult.right");
+               Bes2Bui330FlashAdapter.access$publishProgressOfInternalRoutine(progressAdapter, (Bes2Bui330FlashState)stateRight, progressStart, this.$progressRange);
                if (((Bes2Bui330FlashState)stateResult.getRight()).getProgress() < lastRoutineProgress) {
                   return Either.right(Unit.INSTANCE);
                }
@@ -3023,24 +3023,24 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
                lastRoutineProgress = ((Bes2Bui330FlashState)stateResult.getRight()).getProgress();
             }
 
-            long var9 = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
-            Continuation var13 = this;
+            long repetitionDelayMillis = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+            Continuation delayContinuation = this;
             this.I$0 = progressStart;
             this.I$1 = lastRoutineProgress;
             this.label = 2;
-            if (DelayKt.delay(var9, var13) == var5) {
-               return var5;
+            if (DelayKt.delay(repetitionDelayMillis, delayContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            Bes2Bui330FlashAdapter var10 = this.this$0;
-            var13 = this;
+            Bes2Bui330FlashAdapter stateReadAdapter = this.this$0;
+            delayContinuation = this;
             this.I$0 = progressStart;
             this.I$1 = lastRoutineProgress;
             this.label = 1;
-            var6 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var10, var13);
-         } while (var6 != var5);
+            stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(stateReadAdapter, delayContinuation);
+         } while (stateReadResult != coroutineSuspended);
 
-         return var5;
+         return coroutineSuspended;
       }
 
       @NotNull
@@ -3113,31 +3113,31 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var4;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object stateReadResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               Bes2Bui330FlashAdapter var5 = this.this$0;
-               Continuation var8 = this;
+               Bes2Bui330FlashAdapter adapter = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               var4 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var5, var8);
-               if (var4 == var3) {
-                  return var3;
+               stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(adapter, continuation);
+               if (stateReadResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var4 = $result;
+               stateReadResult = $result;
                break;
             case 2:
                ResultKt.throwOnFailure($result);
-               Bes2Bui330FlashAdapter var10000 = this.this$0;
-               Continuation var10001 = this;
+               Bes2Bui330FlashAdapter adapterCopy = this.this$0;
+               Continuation continuationCopy = this;
                this.label = 1;
-               var4 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var10000, var10001);
-               if (var4 == var3) {
-                  return var3;
+               stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(adapterCopy, continuationCopy);
+               if (stateReadResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             default:
@@ -3145,25 +3145,25 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
          }
 
          do {
-            Either stateResult = (Either)var4;
+            Either stateResult = (Either)stateReadResult;
             if (stateResult.isRight() && ((Bes2Bui330FlashState)stateResult.getRight()).getRunning()) {
                return Boxing.boxBoolean(true);
             }
 
-            long var6 = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
-            Continuation var9 = this;
+            long repetitionDelayMillis = this.this$0.getSettings().get(Setting.Bes2FlashRequestRepetitionDelay).longValue();
+            Continuation delayContinuation = this;
             this.label = 2;
-            if (DelayKt.delay(var6, var9) == var3) {
-               return var3;
+            if (DelayKt.delay(repetitionDelayMillis, delayContinuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            Bes2Bui330FlashAdapter var7 = this.this$0;
-            var9 = this;
+            Bes2Bui330FlashAdapter stateReadAdapter = this.this$0;
+            delayContinuation = this;
             this.label = 1;
-            var4 = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(var7, var9);
-         } while (var4 != var3);
+            stateReadResult = Bes2Bui330FlashAdapter.access$readFlashProgressWithRestartOnFailure(stateReadAdapter, delayContinuation);
+         } while (stateReadResult != coroutineSuspended);
 
-         return var3;
+         return coroutineSuspended;
       }
 
       @NotNull
@@ -3187,10 +3187,10 @@ public final class Bes2Bui330FlashAdapter extends AbstractBes2FlashAdapter<Bes2U
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 

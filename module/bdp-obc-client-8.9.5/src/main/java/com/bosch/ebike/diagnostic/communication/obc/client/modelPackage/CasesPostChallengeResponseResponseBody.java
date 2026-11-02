@@ -40,9 +40,9 @@ public final class CasesPostChallengeResponseResponseBody {
       this.data = data;
    }
 
-   public CasesPostChallengeResponseResponseBody(CasesPostChallengeResponseResponseBodyData var1, int var2, DefaultConstructorMarker var3) {
+   public CasesPostChallengeResponseResponseBody(CasesPostChallengeResponseResponseBodyData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (CasesPostChallengeResponseResponseBodyData)((var2 & 1) != 0 ? null : var1)
+         (CasesPostChallengeResponseResponseBodyData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -62,13 +62,13 @@ public final class CasesPostChallengeResponseResponseBody {
    }
 
    public static CasesPostChallengeResponseResponseBody copy$default(
-      CasesPostChallengeResponseResponseBody var0, CasesPostChallengeResponseResponseBodyData var1, int var2, Object var3
+      CasesPostChallengeResponseResponseBody self, CasesPostChallengeResponseResponseBodyData data, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -87,7 +87,9 @@ public final class CasesPostChallengeResponseResponseBody {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CasesPostChallengeResponseResponseBody var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof CasesPostChallengeResponseResponseBody otherCasesPostChallengeResponseResponseBody)
+            ? false
+            : Intrinsics.areEqual(this.data, otherCasesPostChallengeResponseResponseBody.data);
       }
    }
 

@@ -207,16 +207,16 @@ public final class MigrationScripts {
    private final MigrationAction get1to2Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 2;
       String stringType = typeRegistry.getTypeName(-9, 255L, 0, 0);
-      Field var10003 = ConfigurationData._bdpVersion;
+      Field column = ConfigurationData._bdpVersion;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._bdpVersion, "_bdpVersion");
       Intrinsics.checkNotNullExpressionValue(stringType, "stringType");
-      String s1 = this.addColumn(dialect, "Configuration", var10003, stringType);
+      String s1 = this.addColumn(dialect, "Configuration", column, stringType);
       String s2 = this.setBdpVersionInConfiguration("<=0.28.0-pi21-03-2");
-      var10003 = ConfigurationData._dongleId;
+      column = ConfigurationData._dongleId;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._dongleId, "_dongleId");
-      String s3 = this.addColumn(dialect, "Configuration", var10003, stringType);
-      String[] var8 = new String[]{s1, s2, s3};
-      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var8), SetsKt.setOf(ConfigurationData.class));
+      String s3 = this.addColumn(dialect, "Configuration", column, stringType);
+      String[] statements = new String[]{s1, s2, s3};
+      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(statements), SetsKt.setOf(ConfigurationData.class));
    }
 
    private final MigrationAction get2to3Script() {
@@ -226,9 +226,9 @@ public final class MigrationScripts {
 
    private final MigrationAction get3to4Script() {
       int newVersion = 4;
-      Field var10002 = ConfigurationData._bikeCategory;
+      Field column = ConfigurationData._bikeCategory;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._bikeCategory, "_bikeCategory");
-      String s1 = this.decrementAllHigherThan("Configuration", var10002, 4L);
+      String s1 = this.decrementAllHigherThan("Configuration", column, 4L);
       return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(s1), SetsKt.setOf(ConfigurationData.class));
    }
 
@@ -240,29 +240,29 @@ public final class MigrationScripts {
    private final MigrationAction get5to6Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 6;
       String stringType = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Field var10003 = AssistMode._pki;
+      Field column = AssistMode._pki;
       Intrinsics.checkNotNullExpressionValue(AssistMode._pki, "_pki");
       Intrinsics.checkNotNullExpressionValue(stringType, "stringType");
-      String s1 = this.addColumnWithDefaultTextValue(dialect, "assistmode", var10003, stringType, "'UNKNOWN'");
-      var10003 = Bootloader._pki;
+      String s1 = this.addColumnWithDefaultTextValue(dialect, "assistmode", column, stringType, "'UNKNOWN'");
+      column = Bootloader._pki;
       Intrinsics.checkNotNullExpressionValue(Bootloader._pki, "_pki");
-      String s2 = this.addColumnWithDefaultTextValue(dialect, "bootloader", var10003, stringType, "'UNKNOWN'");
-      var10003 = Firmware._pki;
+      String s2 = this.addColumnWithDefaultTextValue(dialect, "bootloader", column, stringType, "'UNKNOWN'");
+      column = Firmware._pki;
       Intrinsics.checkNotNullExpressionValue(Firmware._pki, "_pki");
-      String s3 = this.addColumnWithDefaultTextValue(dialect, "firmware", var10003, stringType, "'UNKNOWN'");
-      var10003 = Gear._pki;
+      String s3 = this.addColumnWithDefaultTextValue(dialect, "firmware", column, stringType, "'UNKNOWN'");
+      column = Gear._pki;
       Intrinsics.checkNotNullExpressionValue(Gear._pki, "_pki");
-      String s4 = this.addColumnWithDefaultTextValue(dialect, "gear", var10003, stringType, "'UNKNOWN'");
-      var10003 = Product._pki;
+      String s4 = this.addColumnWithDefaultTextValue(dialect, "gear", column, stringType, "'UNKNOWN'");
+      column = Product._pki;
       Intrinsics.checkNotNullExpressionValue(Product._pki, "_pki");
-      String s5 = this.addColumnWithDefaultTextValue(dialect, "product", var10003, stringType, "'UNKNOWN'");
-      var10003 = SpeedRegion._pki;
+      String s5 = this.addColumnWithDefaultTextValue(dialect, "product", column, stringType, "'UNKNOWN'");
+      column = SpeedRegion._pki;
       Intrinsics.checkNotNullExpressionValue(SpeedRegion._pki, "_pki");
-      String s6 = this.addColumnWithDefaultTextValue(dialect, "speedregion", var10003, stringType, "'UNKNOWN'");
-      String[] var11 = new String[]{s1, s2, s3, s4, s5, s6};
-      List var18 = CollectionsKt.listOf(var11);
-      Class[] var12 = new Class[]{AssistMode.class, Bootloader.class, Firmware.class, Gear.class, Product.class, SpeedRegion.class};
-      return new MigrationAction.SimpleMigration(newVersion, var18, (Set)(SetsKt.setOf(var12)));
+      String s6 = this.addColumnWithDefaultTextValue(dialect, "speedregion", column, stringType, "'UNKNOWN'");
+      String[] statements = new String[]{s1, s2, s3, s4, s5, s6};
+      List statementList = CollectionsKt.listOf(statements);
+      Class[] classes = new Class[]{AssistMode.class, Bootloader.class, Firmware.class, Gear.class, Product.class, SpeedRegion.class};
+      return new MigrationAction.SimpleMigration(newVersion, statementList, (Set)(SetsKt.setOf(classes)));
    }
 
    private final MigrationAction get6to7Script() {
@@ -277,15 +277,15 @@ public final class MigrationScripts {
    private final MigrationAction get7to8Script(DatabaseDialect dbDialect, Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 8;
       String stringType = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Field var10002 = ConfigurationData._folder;
+      Field column = ConfigurationData._folder;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._folder, "_folder");
-      String s1 = this.replaceValues("Configuration", var10002, null, "");
+      String s1 = this.replaceValues("Configuration", column, null, "");
       if (dbDialect.getParent() != DatabaseFlavour.ORACLE_SQL) {
          String s2 = dialect.getAlterTableString(
             "Configuration " + this.getAlterColumnString(dbDialect) + " " + ConfigurationData._folder.getName() + " " + stringType + " NOT NULL"
          );
-         String[] var8 = new String[]{s1, s2};
-         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var8), SetsKt.setOf(ConfigurationData.class));
+         String[] statements = new String[]{s1, s2};
+         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(statements), SetsKt.setOf(ConfigurationData.class));
       } else {
          return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(s1), SetsKt.setOf(ConfigurationData.class));
       }
@@ -293,42 +293,42 @@ public final class MigrationScripts {
 
    private final MigrationAction get8to9Script(DatabaseDialect dbDialect) {
       int newVersion = 9;
-      List var10003 = EightToNineMigrationScripts.getEightToNineStatements(dbDialect);
-      Intrinsics.checkNotNullExpressionValue(var10003, "getEightToNineStatements(dbDialect)");
-      return new MigrationAction.SimpleMigration(newVersion, var10003, SetsKt.setOf(LogEntry.class));
+      List statements = EightToNineMigrationScripts.getEightToNineStatements(dbDialect);
+      Intrinsics.checkNotNullExpressionValue(statements, "getEightToNineStatements(dbDialect)");
+      return new MigrationAction.SimpleMigration(newVersion, statements, SetsKt.setOf(LogEntry.class));
    }
 
    private final MigrationAction get9to10Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 10;
       List stmts = new ArrayList();
-      String var10000 = typeRegistry.getTypeName(5, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.SMALLINT, dialect)");
-      String shortType = var10000;
-      var10000 = typeRegistry.getTypeName(4, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.INTEGER, dialect)");
-      String intType = var10000;
-      Field[] intFields = new Field[]{ConfigurationData._brakeHoseLengthFromCaliperChecksum, ConfigurationData._brakeHoseLengthFromMasterCylinderChecksum};
+      String typeName = typeRegistry.getTypeName(5, dialect);
+      Intrinsics.checkNotNullExpressionValue(typeName, "typeRegistry.getTypeName(Types.SMALLINT, dialect)");
+      String shortType = typeName;
+      typeName = typeRegistry.getTypeName(4, dialect);
+      Intrinsics.checkNotNullExpressionValue(typeName, "typeRegistry.getTypeName(Types.INTEGER, dialect)");
+      String intType = typeName;
+      Field[] shortFields = new Field[]{ConfigurationData._brakeHoseLengthFromCaliperChecksum, ConfigurationData._brakeHoseLengthFromMasterCylinderChecksum};
+
+      for (Field field : CollectionsKt.listOf(shortFields)) {
+         Collection shortColumnStatements = stmts;
+         Intrinsics.checkNotNullExpressionValue(field, "field");
+         shortColumnStatements.add(this.addColumn(dialect, "Configuration", field, shortType));
+      }
+
+      Field[] intFields = new Field[]{ConfigurationData._brakeHoseLengthFromCaliper, ConfigurationData._brakeHoseLengthFromMasterCylinder};
 
       for (Field field : CollectionsKt.listOf(intFields)) {
-         Collection var17 = stmts;
+         Collection intColumnStatements = stmts;
          Intrinsics.checkNotNullExpressionValue(field, "field");
-         var17.add(this.addColumn(dialect, "Configuration", field, shortType));
+         intColumnStatements.add(this.addColumn(dialect, "Configuration", field, intType));
       }
 
-      Field[] var13 = new Field[]{ConfigurationData._brakeHoseLengthFromCaliper, ConfigurationData._brakeHoseLengthFromMasterCylinder};
-
-      for (Field field : CollectionsKt.listOf(var13)) {
-         Collection var18 = stmts;
-         Intrinsics.checkNotNullExpressionValue(field, "field");
-         var18.add(this.addColumn(dialect, "Configuration", field, intType));
-      }
-
-      Collection var15 = stmts;
-      Field var10003 = ConfigurationData._connectModuleReadiness;
+      Collection statements = stmts;
+      Field column = ConfigurationData._connectModuleReadiness;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._connectModuleReadiness, "_connectModuleReadiness");
-      var15.add(
+      statements.add(
          this.addColumnWithDefaultTextValue(
-            dialect, "Configuration", var10003, intType, String.valueOf(EConnectModuleReadiness.NOT_READY_NOT_ASSEMBLED.ordinal())
+            dialect, "Configuration", column, intType, String.valueOf(EConnectModuleReadiness.NOT_READY_NOT_ASSEMBLED.ordinal())
          )
       );
       return new MigrationAction.SimpleMigration(newVersion, stmts, SetsKt.setOf(ConfigurationData.class));
@@ -336,75 +336,75 @@ public final class MigrationScripts {
 
    private final MigrationAction get10to11Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 11;
-      String var10000 = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
-      String stringType = var10000;
-      Field var10003 = LogEntry._brakeHoseLengthMaster;
+      String stringTypeRaw = typeRegistry.getTypeName(12, 255L, 0, 0);
+      Intrinsics.checkNotNullExpressionValue(stringTypeRaw, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
+      String stringType = stringTypeRaw;
+      Field column = LogEntry._brakeHoseLengthMaster;
       Intrinsics.checkNotNullExpressionValue(LogEntry._brakeHoseLengthMaster, "_brakeHoseLengthMaster");
-      String s1 = this.addColumn(dialect, "logentry", var10003, stringType);
-      var10003 = LogEntry._brakeHoseLengthCaliper;
+      String s1 = this.addColumn(dialect, "logentry", column, stringType);
+      column = LogEntry._brakeHoseLengthCaliper;
       Intrinsics.checkNotNullExpressionValue(LogEntry._brakeHoseLengthCaliper, "_brakeHoseLengthCaliper");
-      String s2 = this.addColumn(dialect, "logentry", var10003, stringType);
-      String[] var7 = new String[]{s1, s2};
-      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var7), SetsKt.setOf(LogEntry.class));
+      String s2 = this.addColumn(dialect, "logentry", column, stringType);
+      String[] statements = new String[]{s1, s2};
+      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(statements), SetsKt.setOf(LogEntry.class));
    }
 
    private final MigrationAction get11to12Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 12;
-      String var10000 = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
-      String stringType = var10000;
-      Field var10003 = LogEntry._absAssembled;
+      String stringTypeRaw = typeRegistry.getTypeName(12, 255L, 0, 0);
+      Intrinsics.checkNotNullExpressionValue(stringTypeRaw, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
+      String stringType = stringTypeRaw;
+      Field column = LogEntry._absAssembled;
       Intrinsics.checkNotNullExpressionValue(LogEntry._absAssembled, "_absAssembled");
-      String s1 = this.addColumn(dialect, "logentry", var10003, stringType);
-      var10003 = LogEntry._frontWheelSensorTest;
+      String s1 = this.addColumn(dialect, "logentry", column, stringType);
+      column = LogEntry._frontWheelSensorTest;
       Intrinsics.checkNotNullExpressionValue(LogEntry._frontWheelSensorTest, "_frontWheelSensorTest");
-      String s2 = this.addColumn(dialect, "logentry", var10003, stringType);
-      var10003 = LogEntry._rearWheelSensorTest;
+      String s2 = this.addColumn(dialect, "logentry", column, stringType);
+      column = LogEntry._rearWheelSensorTest;
       Intrinsics.checkNotNullExpressionValue(LogEntry._rearWheelSensorTest, "_rearWheelSensorTest");
-      String s3 = this.addColumn(dialect, "logentry", var10003, stringType);
-      String[] var8 = new String[]{s1, s2, s3};
-      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var8), SetsKt.setOf(LogEntry.class));
+      String s3 = this.addColumn(dialect, "logentry", column, stringType);
+      String[] statements = new String[]{s1, s2, s3};
+      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(statements), SetsKt.setOf(LogEntry.class));
    }
 
    private final MigrationAction get12to13Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 13;
-      String var10000 = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
-      String stringType = var10000;
-      Field var10003 = LogEntry._connectModuleReadiness;
+      String stringTypeRaw = typeRegistry.getTypeName(12, 255L, 0, 0);
+      Intrinsics.checkNotNullExpressionValue(stringTypeRaw, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
+      String stringType = stringTypeRaw;
+      Field column = LogEntry._connectModuleReadiness;
       Intrinsics.checkNotNullExpressionValue(LogEntry._connectModuleReadiness, "_connectModuleReadiness");
-      String s1 = this.addColumn(dialect, "logentry", var10003, stringType);
+      String s1 = this.addColumn(dialect, "logentry", column, stringType);
       return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(s1), SetsKt.setOf(LogEntry.class));
    }
 
    private final MigrationAction get13to14Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 14;
-      String var10000 = typeRegistry.getTypeName(-5, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.BIGINT, dialect)");
-      String bigIntType = var10000;
-      Field var10003 = LogEntry._connectModuleComponentData_dbId;
+      String bigIntTypeRaw = typeRegistry.getTypeName(-5, dialect);
+      Intrinsics.checkNotNullExpressionValue(bigIntTypeRaw, "typeRegistry.getTypeName(Types.BIGINT, dialect)");
+      String bigIntType = bigIntTypeRaw;
+      Field column = LogEntry._connectModuleComponentData_dbId;
       Intrinsics.checkNotNullExpressionValue(LogEntry._connectModuleComponentData_dbId, "_connectModuleComponentData_dbId");
-      String s1 = this.addColumn(dialect, "logentry", var10003, bigIntType);
+      String s1 = this.addColumn(dialect, "logentry", column, bigIntType);
       return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(s1), SetsKt.setOf(LogEntry.class));
    }
 
    private final MigrationAction get14to15Script() {
       int newVersion = 15;
-      Class[] var2 = new Class[]{LogEntry.class, ManufactureData.class, ManufactureConfiguration.class, ManufactureComponent.class};
-      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(var2)), SetsKt.setOf("logentry"));
+      Class[] classes = new Class[]{LogEntry.class, ManufactureData.class, ManufactureConfiguration.class, ManufactureComponent.class};
+      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(classes)), SetsKt.setOf("logentry"));
    }
 
    private final MigrationAction get15to16Script(DatabaseDialect dbDialect, Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 16;
-      String var10000 = typeRegistry.getTypeName(16, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.BOOLEAN, dialect)");
-      String booleanType = var10000;
-      Field var10006 = ConfigurationData._rangeExtenderReadiness;
+      String booleanTypeRaw = typeRegistry.getTypeName(16, dialect);
+      Intrinsics.checkNotNullExpressionValue(booleanTypeRaw, "typeRegistry.getTypeName(Types.BOOLEAN, dialect)");
+      String booleanType = booleanTypeRaw;
+      Field column = ConfigurationData._rangeExtenderReadiness;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._rangeExtenderReadiness, "_rangeExtenderReadiness");
       return new MigrationAction.SimpleMigration(
          newVersion,
-         CollectionsKt.listOf(this.addColumnWithDefaultTextValue(dialect, "Configuration", var10006, booleanType, this.getBooleanDefault(dbDialect, false))),
+         CollectionsKt.listOf(this.addColumnWithDefaultTextValue(dialect, "Configuration", column, booleanType, this.getBooleanDefault(dbDialect, false))),
          SetsKt.setOf(ConfigurationData.class)
       );
    }
@@ -415,15 +415,15 @@ public final class MigrationScripts {
          return new MigrationAction.None(newVersion);
       }
 
-      String var10000 = typeRegistry.getTypeName(16, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.BOOLEAN, dialect)");
-      String booleanType = var10000;
-      Field var10006 = ManufactureConfiguration._rangeExtenderReadiness;
+      String booleanTypeRaw = typeRegistry.getTypeName(16, dialect);
+      Intrinsics.checkNotNullExpressionValue(booleanTypeRaw, "typeRegistry.getTypeName(Types.BOOLEAN, dialect)");
+      String booleanType = booleanTypeRaw;
+      Field column = ManufactureConfiguration._rangeExtenderReadiness;
       Intrinsics.checkNotNullExpressionValue(ManufactureConfiguration._rangeExtenderReadiness, "_rangeExtenderReadiness");
       return new MigrationAction.SimpleMigration(
          newVersion,
          CollectionsKt.listOf(
-            this.addColumnWithDefaultTextValue(dialect, "manufactureconfiguration", var10006, booleanType, this.getBooleanDefault(dbDialect, false))
+            this.addColumnWithDefaultTextValue(dialect, "manufactureconfiguration", column, booleanType, this.getBooleanDefault(dbDialect, false))
          ),
          SetsKt.setOf(ManufactureConfiguration.class)
       );
@@ -434,45 +434,45 @@ public final class MigrationScripts {
       String booleanType = typeRegistry.getTypeName(16, dialect);
       String smallIntType = typeRegistry.getTypeName(5, dialect);
       String stringType = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Field var10003 = ConfigurationData._connectBleDevices;
+      Field column = ConfigurationData._connectBleDevices;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._connectBleDevices, "_connectBleDevices");
       Intrinsics.checkNotNullExpressionValue(booleanType, "booleanType");
-      String s1 = this.addColumnWithDefaultTextValue(dialect, "Configuration", var10003, booleanType, this.getBooleanDefault(dbDialect, false));
-      var10003 = ConfigurationData._numberOfBleDevices;
+      String s1 = this.addColumnWithDefaultTextValue(dialect, "Configuration", column, booleanType, this.getBooleanDefault(dbDialect, false));
+      column = ConfigurationData._numberOfBleDevices;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._numberOfBleDevices, "_numberOfBleDevices");
       Intrinsics.checkNotNullExpressionValue(smallIntType, "smallIntType");
-      String s2 = this.addColumn(dialect, "Configuration", var10003, smallIntType);
+      String s2 = this.addColumn(dialect, "Configuration", column, smallIntType);
       if (startingVersion < 15) {
-         String[] var14 = new String[]{s1, s2};
-         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var14), SetsKt.setOf(ConfigurationData.class));
+         String[] configStatements = new String[]{s1, s2};
+         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(configStatements), SetsKt.setOf(ConfigurationData.class));
       } else {
-         var10003 = LogEntry._flashedFromProduction;
+         column = LogEntry._flashedFromProduction;
          Intrinsics.checkNotNullExpressionValue(LogEntry._flashedFromProduction, "_flashedFromProduction");
-         String s3 = this.addColumn(dialect, "logentry", var10003, booleanType);
-         var10003 = ManufactureData._connectedBleDevices;
+         String s3 = this.addColumn(dialect, "logentry", column, booleanType);
+         column = ManufactureData._connectedBleDevices;
          Intrinsics.checkNotNullExpressionValue(ManufactureData._connectedBleDevices, "_connectedBleDevices");
          Intrinsics.checkNotNullExpressionValue(stringType, "stringType");
-         String s4 = this.addColumn(dialect, "manufacturedata", var10003, stringType);
-         String[] var13 = new String[]{s1, s2, s3, s4};
-         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var13), SetsKt.setOf(ConfigurationData.class));
+         String s4 = this.addColumn(dialect, "manufacturedata", column, stringType);
+         String[] extendedStatements = new String[]{s1, s2, s3, s4};
+         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(extendedStatements), SetsKt.setOf(ConfigurationData.class));
       }
    }
 
    private final MigrationAction get18to19Script() {
-      Class[] var1 = new Class[]{ConfigurationFolderData.class, ConfigurationFolderDeletion.class};
-      return new MigrationAction.AutoReCreateTable(19, SetsKt.setOf(var1), null, 4, null);
+      Class[] classes = new Class[]{ConfigurationFolderData.class, ConfigurationFolderDeletion.class};
+      return new MigrationAction.AutoReCreateTable(19, SetsKt.setOf(classes), null, 4, null);
    }
 
    private final MigrationAction get19to20Script(DdlTypeRegistry ddlTypeRegistry) {
-      Class[] var2 = new Class[]{ConfigurationFolderData.class, ConfigurationData.class};
-      return new MigrationAction.InteractiveMigration(20, (Set)(SetsKt.setOf(var2)), new MigrationScripts.get19to20Script$1(ddlTypeRegistry));
+      Class[] classes = new Class[]{ConfigurationFolderData.class, ConfigurationData.class};
+      return new MigrationAction.InteractiveMigration(20, (Set)(SetsKt.setOf(classes)), new MigrationScripts.get19to20Script$1(ddlTypeRegistry));
    }
 
    private final MigrationAction get20to21Script() {
-      Field var10005 = ConfigurationData._displayLanguage;
+      Field column = ConfigurationData._displayLanguage;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._displayLanguage, "_displayLanguage");
       return new MigrationAction.SimpleMigration(
-         21, CollectionsKt.listOf(this.replaceValues("Configuration", var10005, "en_GB", "en-GB")), SetsKt.setOf(ConfigurationData.class)
+         21, CollectionsKt.listOf(this.replaceValues("Configuration", column, "en_GB", "en-GB")), SetsKt.setOf(ConfigurationData.class)
       );
    }
 
@@ -482,12 +482,12 @@ public final class MigrationScripts {
          return new MigrationAction.None(newVersion);
       }
 
-      String var10000 = typeRegistry.getTypeName(12, 255L, 0, 0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
-      String stringType = var10000;
-      Field var10003 = ManufactureData._oemBikeModelId;
+      String stringTypeRaw = typeRegistry.getTypeName(12, 255L, 0, 0);
+      Intrinsics.checkNotNullExpressionValue(stringTypeRaw, "typeRegistry.getTypeName(Types.VARCHAR, 255, 0, 0)");
+      String stringType = stringTypeRaw;
+      Field column = ManufactureData._oemBikeModelId;
       Intrinsics.checkNotNullExpressionValue(ManufactureData._oemBikeModelId, "_oemBikeModelId");
-      String s1 = this.addColumn(dialect, "manufacturedata", var10003, stringType);
+      String s1 = this.addColumn(dialect, "manufacturedata", column, stringType);
       return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(s1), SetsKt.setOf(ManufactureData.class));
    }
 
@@ -495,30 +495,30 @@ public final class MigrationScripts {
       int newVersion = 23;
       String intType = typeRegistry.getTypeName(4, dialect);
       String booleanType = typeRegistry.getTypeName(16, dialect);
-      Field var10003 = ConfigurationData._multiPurposePortStatus;
+      Field column = ConfigurationData._multiPurposePortStatus;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._multiPurposePortStatus, "_multiPurposePortStatus");
       Intrinsics.checkNotNullExpressionValue(intType, "intType");
-      String addConfigStatus = this.addColumn(dialect, "Configuration", var10003, intType);
-      var10003 = ConfigurationData._multiPurposePortConfigurableIbd;
+      String addConfigStatus = this.addColumn(dialect, "Configuration", column, intType);
+      column = ConfigurationData._multiPurposePortConfigurableIbd;
       Intrinsics.checkNotNullExpressionValue(ConfigurationData._multiPurposePortConfigurableIbd, "_multiPurposePortConfigurableIbd");
       Intrinsics.checkNotNullExpressionValue(booleanType, "booleanType");
-      String addConfigIbd = this.addColumnWithDefaultTextValue(dialect, "Configuration", var10003, booleanType, this.getBooleanDefault(dbDialect, true));
+      String addConfigIbd = this.addColumnWithDefaultTextValue(dialect, "Configuration", column, booleanType, this.getBooleanDefault(dbDialect, true));
       if (startingVersion < 15) {
-         String[] var13 = new String[]{addConfigStatus, addConfigIbd};
-         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var13), SetsKt.setOf(ConfigurationData.class));
+         String[] configStatements = new String[]{addConfigStatus, addConfigIbd};
+         return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(configStatements), SetsKt.setOf(ConfigurationData.class));
       } else {
-         var10003 = ManufactureConfiguration._multiPurposePortConfiguration;
+         column = ManufactureConfiguration._multiPurposePortConfiguration;
          Intrinsics.checkNotNullExpressionValue(ManufactureConfiguration._multiPurposePortConfiguration, "_multiPurposePortConfiguration");
-         String addManlogStatus = this.addColumn(dialect, "manufactureconfiguration", var10003, intType);
-         var10003 = ManufactureConfiguration._multiPurposePortConfigurationCapability;
+         String addManlogStatus = this.addColumn(dialect, "manufactureconfiguration", column, intType);
+         column = ManufactureConfiguration._multiPurposePortConfigurationCapability;
          Intrinsics.checkNotNullExpressionValue(ManufactureConfiguration._multiPurposePortConfigurationCapability, "_multiPurposePortConfigurationCapability");
          String addManlogIbd = this.addColumnWithDefaultTextValue(
-            dialect, "manufactureconfiguration", var10003, booleanType, this.getBooleanDefault(dbDialect, true)
+            dialect, "manufactureconfiguration", column, booleanType, this.getBooleanDefault(dbDialect, true)
          );
-         String[] var12 = new String[]{addConfigStatus, addConfigIbd, addManlogStatus, addManlogIbd};
-         List var18 = CollectionsKt.listOf(var12);
-         Class[] var14 = new Class[]{ConfigurationData.class, ManufactureConfiguration.class, ManufactureData.class};
-         return new MigrationAction.SimpleMigration(newVersion, var18, (Set)(SetsKt.setOf(var14)));
+         String[] extendedStatements = new String[]{addConfigStatus, addConfigIbd, addManlogStatus, addManlogIbd};
+         List statementList = CollectionsKt.listOf(extendedStatements);
+         Class[] classes = new Class[]{ConfigurationData.class, ManufactureConfiguration.class, ManufactureData.class};
+         return new MigrationAction.SimpleMigration(newVersion, statementList, (Set)(SetsKt.setOf(classes)));
       }
    }
 
@@ -528,15 +528,15 @@ public final class MigrationScripts {
          return new MigrationAction.None(newVersion);
       }
 
-      String var10000 = this.getDdlTypeRegistry$eds_domain_persistence(dialect).getTypeName(12, 255L, 0, 0);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getDdlTypeRegistry(diale\u2026Types.VARCHAR, 255, 0, 0)");
-      String stringType = var10000;
-      Field var10006 = ManufactureData._installationMethod;
+      String stringTypeRaw = this.getDdlTypeRegistry$eds_domain_persistence(dialect).getTypeName(12, 255L, 0, 0);
+      Intrinsics.checkNotNullExpressionValue(stringTypeRaw, "getDdlTypeRegistry(diale\u2026Types.VARCHAR, 255, 0, 0)");
+      String stringType = stringTypeRaw;
+      Field column = ManufactureData._installationMethod;
       Intrinsics.checkNotNullExpressionValue(ManufactureData._installationMethod, "_installationMethod");
       return new MigrationAction.SimpleMigration(
          newVersion,
          CollectionsKt.listOf(
-            this.addColumnWithDefaultTextValue(dialect, "manufacturedata", var10006, stringType, "'" + InstallationMethod.NORMAL.name() + "'")
+            this.addColumnWithDefaultTextValue(dialect, "manufacturedata", column, stringType, "'" + InstallationMethod.NORMAL.name() + "'")
          ),
          SetsKt.setOf(ManufactureData.class)
       );
@@ -567,10 +567,10 @@ public final class MigrationScripts {
          TuplesKt.to(DatabaseObject._created, "configdel_created_idx"), TuplesKt.to(DatabaseObject._modified, "configdel_modified_idx")
       };
       scripts[5] = TuplesKt.to("ConfigurationData$ConfigurationDeletion", CollectionsKt.listOf($this$flatMap$iv));
-      Collection var10000 = CollectionsKt.listOf(scripts);
-      List var10001;
+      Collection baseTablePairs = CollectionsKt.listOf(scripts);
+      List folderTablePairs;
       if (startingVersion < 19) {
-         var10001 = CollectionsKt.emptyList();
+         folderTablePairs = CollectionsKt.emptyList();
       } else {
          scripts = new Pair[2];
          $this$flatMap$iv = new Pair[]{
@@ -581,10 +581,10 @@ public final class MigrationScripts {
             TuplesKt.to(DatabaseObject._created, "configfolderdel_created_idx"), TuplesKt.to(DatabaseObject._modified, "configfolderdel_modified_idx")
          };
          scripts[1] = TuplesKt.to("ConfigurationFolderData$ConfigurationFolderDeletion", CollectionsKt.listOf($this$flatMap$iv));
-         var10001 = CollectionsKt.listOf(scripts);
+         folderTablePairs = CollectionsKt.listOf(scripts);
       }
 
-      List tableNames = CollectionsKt.plus(var10000, var10001);
+      List tableNames = CollectionsKt.plus(baseTablePairs, folderTablePairs);
       Iterable $this$flatMap$ivx = tableNames;
       Iterable $this$flatMapTo$iv$iv = $this$flatMap$ivx;
       var destination$iv$iv = new ArrayList();
@@ -598,14 +598,14 @@ public final class MigrationScripts {
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Pair var25 = (Pair)item$iv$iv;
-            Collection var26 = destination$iv$ivx;
-            Field column = (Field)var25.component1();
-            String idxName = (String)var25.component2();
+            Pair columnPair = (Pair)item$iv$iv;
+            Collection indexStatements = destination$iv$ivx;
+            Field column = (Field)columnPair.component1();
+            String idxName = (String)columnPair.component2();
             String columnName = column.getName();
             String indexName = dialect.qualifyIndexName() && dbDialect.getParent() != DatabaseFlavour.H2 ? tableName + "." + idxName : idxName;
             String createIndex = "CREATE INDEX " + indexName + " ON " + tableName + " (" + columnName + ")";
-            var26.add(createIndex);
+            indexStatements.add(createIndex);
          }
 
          var list$iv$ivx = (Iterable & List)destination$iv$ivx;
@@ -623,7 +623,7 @@ public final class MigrationScripts {
          CollectionsKt.listOf(scripts),
          startingVersion < 19 ? CollectionsKt.emptyList() : CollectionsKt.listOf("ConfigurationFolderData$ConfigurationFolderDeletion")
       );
-      MigrationAction var28;
+      MigrationAction migration;
       if (dbDialect == DatabaseDialect.H2_DIALECT) {
          Iterable $this$map$iv = tables;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -631,34 +631,34 @@ public final class MigrationScripts {
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             String table = (String)item$iv$iv;
-            Collection var15 = destination$iv$iv;
-            String var10000 = table.toUpperCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-            var15.add("ALTER TABLE " + var10000 + " RENAME TO \"" + table + "\"");
+            Collection upperCaseRenameStatements = destination$iv$iv;
+            String upperCaseTableName = table.toUpperCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(upperCaseTableName, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+            upperCaseRenameStatements.add("ALTER TABLE " + upperCaseTableName + " RENAME TO \"" + table + "\"");
          }
 
          List scriptsx = (List)destination$iv$iv;
-         var28 = new MigrationAction.SimpleMigration(newVersion, scriptsx, SetsKt.emptySet());
+         migration = new MigrationAction.SimpleMigration(newVersion, scriptsx, SetsKt.emptySet());
       } else if (dbDialect.getParent() == DatabaseFlavour.POSTGRE_SQL) {
          Iterable $this$map$iv = tables;
-         Iterable var20 = $this$map$iv;
+         Iterable tablesIterable = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
-         for (Object item$iv$iv : var20) {
-            String var25 = (String)item$iv$iv;
-            Collection var27 = destination$iv$iv;
-            String var29 = var25.toLowerCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var29, "this as java.lang.String).toLowerCase(Locale.ROOT)");
-            var27.add("ALTER TABLE " + var29 + " RENAME TO \"" + var25 + "\"");
+         for (Object item$iv$iv : tablesIterable) {
+            String tableName = (String)item$iv$iv;
+            Collection lowerCaseRenameStatements = destination$iv$iv;
+            String lowerCaseTableName = tableName.toLowerCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(lowerCaseTableName, "this as java.lang.String).toLowerCase(Locale.ROOT)");
+            lowerCaseRenameStatements.add("ALTER TABLE " + lowerCaseTableName + " RENAME TO \"" + tableName + "\"");
          }
 
          List scriptsx = (List)destination$iv$iv;
-         var28 = new MigrationAction.SimpleMigration(newVersion, scriptsx, SetsKt.emptySet());
+         migration = new MigrationAction.SimpleMigration(newVersion, scriptsx, SetsKt.emptySet());
       } else {
-         var28 = new MigrationAction.None(newVersion);
+         migration = new MigrationAction.None(newVersion);
       }
 
-      return var28;
+      return migration;
    }
 
    private final MigrationAction get26to27Script(DatabaseDialect dbDialect, Dialect dialect) {
@@ -681,14 +681,14 @@ public final class MigrationScripts {
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Pair var24 = (Pair)item$iv$iv;
-            Collection var25 = destination$iv$ivx;
-            Field column = (Field)var24.component1();
-            String idxName = (String)var24.component2();
+            Pair columnPair = (Pair)item$iv$iv;
+            Collection indexStatements = destination$iv$ivx;
+            Field column = (Field)columnPair.component1();
+            String idxName = (String)columnPair.component2();
             String columnName = column.getName();
             String indexName = dialect.qualifyIndexName() && dbDialect.getParent() != DatabaseFlavour.H2 ? tableName + "." + idxName : idxName;
             String createIndex = "CREATE INDEX " + indexName + " ON " + tableName + " (" + columnName + ")";
-            var25.add(createIndex);
+            indexStatements.add(createIndex);
          }
 
          var list$iv$ivx = (Iterable & List)destination$iv$ivx;
@@ -701,26 +701,26 @@ public final class MigrationScripts {
 
    private final MigrationAction get27to28Script(Dialect dialect, DdlTypeRegistry typeRegistry) {
       int newVersion = 28;
-      String var10000 = typeRegistry.getTypeName(-5, dialect);
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeRegistry.getTypeName(Types.BIGINT, dialect)");
-      String bigIntType = var10000;
-      String[] var5 = new String[2];
-      Field var10008 = CalibrationType._frontBrakeHoseLengthControlUnitWheelCaliper_dbId;
+      String bigIntTypeRaw = typeRegistry.getTypeName(-5, dialect);
+      Intrinsics.checkNotNullExpressionValue(bigIntTypeRaw, "typeRegistry.getTypeName(Types.BIGINT, dialect)");
+      String bigIntType = bigIntTypeRaw;
+      String[] statements = new String[2];
+      Field column = CalibrationType._frontBrakeHoseLengthControlUnitWheelCaliper_dbId;
       Intrinsics.checkNotNullExpressionValue(
          CalibrationType._frontBrakeHoseLengthControlUnitWheelCaliper_dbId, "_frontBrakeHoseLengthControlUnitWheelCaliper_dbId"
       );
-      var5[0] = this.addColumn(dialect, "CalibrationType", var10008, bigIntType);
-      var10008 = CalibrationType._frontBrakeHoseLengthMasterCylinderControlUnit_dbId;
+      statements[0] = this.addColumn(dialect, "CalibrationType", column, bigIntType);
+      column = CalibrationType._frontBrakeHoseLengthMasterCylinderControlUnit_dbId;
       Intrinsics.checkNotNullExpressionValue(
          CalibrationType._frontBrakeHoseLengthMasterCylinderControlUnit_dbId, "_frontBrakeHoseLengthMas\u2026rCylinderControlUnit_dbId"
       );
-      var5[1] = this.addColumn(dialect, "CalibrationType", var10008, bigIntType);
-      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(var5), SetsKt.setOf(CalibrationType.class));
+      statements[1] = this.addColumn(dialect, "CalibrationType", column, bigIntType);
+      return new MigrationAction.SimpleMigration(newVersion, CollectionsKt.listOf(statements), SetsKt.setOf(CalibrationType.class));
    }
 
    private final MigrationAction get28to29Script() {
       int newVersion = 29;
-      Class[] var2 = new Class[]{
+      Class[] classes = new Class[]{
          CalibrationType.class,
          SystemType.class,
          FrontBrakeDiskCaliper.class,
@@ -728,7 +728,7 @@ public final class MigrationScripts {
          FrontBrakeHoseLengthMasterCylinderControlUnit.class,
          FrontBrakeHoseLengthControlUnitWheelCaliper.class
       };
-      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(var2)), SetsKt.emptySet());
+      return new MigrationAction.AutoReCreateTable(newVersion, (Set)(SetsKt.setOf(classes)), SetsKt.emptySet());
    }
 
    private final MigrationAction get29to30Script() {
@@ -781,9 +781,9 @@ public final class MigrationScripts {
       Intrinsics.checkNotNullParameter(dialect, "dialect");
       TypeConfiguration typeMap = new TypeConfiguration();
       dialect.contributeTypes(() -> MigrationScripts.getDdlTypeRegistry$lambda$6(typeMap), null);
-      DdlTypeRegistry var10000 = typeMap.getDdlTypeRegistry();
-      Intrinsics.checkNotNullExpressionValue(var10000, "typeMap.ddlTypeRegistry");
-      return var10000;
+      DdlTypeRegistry typeRegistry = typeMap.getDdlTypeRegistry();
+      Intrinsics.checkNotNullExpressionValue(typeRegistry, "typeMap.ddlTypeRegistry");
+      return typeRegistry;
    }
 
    private static final TypeConfiguration getDdlTypeRegistry$lambda$6(TypeConfiguration $typeMap) {
@@ -874,41 +874,41 @@ public final class MigrationScripts {
                long configurationId = resultSet.getLong(1);
                long configurationSetId = resultSet.getLong(2);
                String folderPath = ConfigurationFolderKt.normalize(resultSet.getString(3));
-               CharSequence var10000 = folderPath;
+               CharSequence pathChars = folderPath;
                String[] element$iv = new String[]{"/"};
-               List pathSegments = KotlinBruecke.StringsKt_split$default(var10000, element$iv, false, 0, 6, null);
+               List pathSegments = KotlinBruecke.StringsKt_split$default(pathChars, element$iv, false, 0, 6, null);
                String currentPrefix = "";
                Iterable $this$forEach$iv = pathSegments;
 
                for (Object element$ivx : $this$forEach$iv) {
                   String it = (String)element$ivx;
                   currentPrefix = currentPrefix + "/" + it;
-                  Long var10001 = configurationSetId;
-                  String var10002 = currentPrefix.substring(1);
-                  Intrinsics.checkNotNullExpressionValue(var10002, "this as java.lang.String).substring(startIndex)");
-                  allFolders.computeIfAbsent(TuplesKt.to(var10001, var10002), MigrationScripts.get19to20Script$1::invoke$lambda$2$lambda$1$lambda$0);
+                  Long configurationSetIdValue = configurationSetId;
+                  String currentFolderPath = currentPrefix.substring(1);
+                  Intrinsics.checkNotNullExpressionValue(currentFolderPath, "this as java.lang.String).substring(startIndex)");
+                  allFolders.computeIfAbsent(TuplesKt.to(configurationSetIdValue, currentFolderPath), MigrationScripts.get19to20Script$1::invoke$lambda$2$lambda$1$lambda$0);
                }
 
-               Long var100 = configurationId;
-               Object var109 = allFolders.get(TuplesKt.to(configurationSetId, folderPath));
-               Intrinsics.checkNotNull(var109);
-               ((Collection)var109).add(var100);
+               Long configurationIdValue = configurationId;
+               Object folderIds = allFolders.get(TuplesKt.to(configurationSetId, folderPath));
+               Intrinsics.checkNotNull(folderIds);
+               ((Collection)folderIds).add(configurationIdValue);
             }
 
-            Unit var79 = Unit.INSTANCE;
-         } catch (Throwable var74) {
-            getFolderDbId = var74;
-            throw var74;
+            Unit selectFoldersUnit = Unit.INSTANCE;
+         } catch (Throwable selectFoldersThrowable) {
+            getFolderDbId = selectFoldersThrowable;
+            throw selectFoldersThrowable;
          } finally {
             AutoCloseableKt.closeFinally(insertIntoFolder, getFolderDbId);
          }
 
-         MigrationScripts var110 = MigrationScripts.INSTANCE;
-         Field var10004 = ConfigurationData._folderId;
+         MigrationScripts migrationScripts = MigrationScripts.INSTANCE;
+         Field column = ConfigurationData._folderId;
          Intrinsics.checkNotNullExpressionValue(ConfigurationData._folderId, "_folderId");
          Intrinsics.checkNotNullExpressionValue(bigIntType, "bigIntType");
-         stmt.execute(MigrationScripts.access$addColumn(var110, dialect, "Configuration", var10004, bigIntType));
-         String var76 = StringsKt.trimIndent(
+         stmt.execute(MigrationScripts.access$addColumn(migrationScripts, dialect, "Configuration", column, bigIntType));
+         String insertStatement = StringsKt.trimIndent(
             "\n          INSERT INTO configurationFolder (\n            "
                + DatabaseObject._dbId.getName()
                + ", \n            "
@@ -919,28 +919,28 @@ public final class MigrationScripts {
                + dialect.getSequenceSupport().getSelectSequenceNextValString("hibernate_sequence")
                + ", ?, ?)\n        "
          );
-         Iterable var77 = allFolders.keySet();
-         boolean var80 = false;
+         Iterable folderKeys = allFolders.keySet();
+         boolean unusedFlag = false;
 
-         for (Object element$iv : var77) {
+         for (Object element$iv : folderKeys) {
             Pair $i$a$$use$MigrationScripts$get19to20Script$1$3 = (Pair)element$iv;
             long configurationSetId = ((Number)$i$a$$use$MigrationScripts$get19to20Script$1$3.component1()).longValue();
             String folderPath = (String)$i$a$$use$MigrationScripts$get19to20Script$1$3.component2();
-            AutoCloseable var96 = (AutoCloseable)stmtFactory.invoke(var76);
-            Throwable var98 = null;
+            AutoCloseable insertStatementHandle = (AutoCloseable)stmtFactory.invoke(insertStatement);
+            Throwable insertPendingThrowable = null;
 
             try {
-               PreparedStatement preparedStmt = (PreparedStatement)var96;
+               PreparedStatement preparedStmt = (PreparedStatement)insertStatementHandle;
                MigrationScripts.access$getLOGGER$p().info("adding folder {}", folderPath);
                preparedStmt.setLong(1, configurationSetId);
                preparedStmt.setString(2, folderPath);
                preparedStmt.execute();
-               Unit var102 = Unit.INSTANCE;
-            } catch (Throwable var68) {
-               var98 = var68;
-               throw var68;
+               Unit insertFolderUnit = Unit.INSTANCE;
+            } catch (Throwable insertCaughtThrowable) {
+               insertPendingThrowable = insertCaughtThrowable;
+               throw insertCaughtThrowable;
             } finally {
-               AutoCloseableKt.closeFinally(var96, var98);
+               AutoCloseableKt.closeFinally(insertStatementHandle, insertPendingThrowable);
             }
          }
 
@@ -953,27 +953,27 @@ public final class MigrationScripts {
                + ConfigurationFolderData._path.getName()
                + "=?\n        "
          );
-         AutoCloseable var81 = (AutoCloseable)stmtFactory.invoke(getFolderDbIdx);
-         Throwable var83 = null;
+         AutoCloseable selectStatementHandle = (AutoCloseable)stmtFactory.invoke(getFolderDbIdx);
+         Throwable selectPendingThrowable = null;
 
          try {
-            PreparedStatement preparedStmt = (PreparedStatement)var81;
+            PreparedStatement preparedStmt = (PreparedStatement)selectStatementHandle;
             int $i$a$$use$MigrationScripts$get19to20Script$1$3 = 0;
             Iterable $this$forEach$iv = allFolders.entrySet();
 
             for (Object element$iv : $this$forEach$iv) {
-               Entry var97 = (Entry)element$iv;
-               Pair it = (Pair)var97.getKey();
-               Set configurationIds = (Set)var97.getValue();
+               Entry folderEntry = (Entry)element$iv;
+               Pair it = (Pair)folderEntry.getKey();
+               Set configurationIds = (Set)folderEntry.getValue();
                long configurationSetId = ((Number)it.component1()).longValue();
                String folderName = (String)it.component2();
                preparedStmt.setLong(1, configurationSetId);
                preparedStmt.setString(2, folderName);
-               var var23 = preparedStmt.executeQuery();
-               Throwable var24 = null;
+               var queryResult = preparedStmt.executeQuery();
+               Throwable updatePendingThrowable = null;
 
                try {
-                  ResultSet folderIdResult = (ResultSet)var23;
+                  ResultSet folderIdResult = (ResultSet)queryResult;
                   folderIdResult.first();
                   long folderId = folderIdResult.getLong(1);
                   Iterable $this$forEach$ivx = configurationIds;
@@ -996,27 +996,27 @@ public final class MigrationScripts {
                   }
 
                   stmt.executeBatch();
-                  Unit var108 = Unit.INSTANCE;
-               } catch (Throwable var70) {
-                  var24 = var70;
-                  throw var70;
+                  Unit updateConfigurationUnit = Unit.INSTANCE;
+               } catch (Throwable updateCaughtThrowable) {
+                  updatePendingThrowable = updateCaughtThrowable;
+                  throw updateCaughtThrowable;
                } finally {
-                  AutoCloseableKt.closeFinally(var23, var24);
+                  AutoCloseableKt.closeFinally(queryResult, updatePendingThrowable);
                }
             }
 
-            Unit var86 = Unit.INSTANCE;
-         } catch (Throwable var72) {
-            var83 = var72;
-            throw var72;
+            Unit selectFolderDbUnit = Unit.INSTANCE;
+         } catch (Throwable selectCaughtThrowable) {
+            selectPendingThrowable = selectCaughtThrowable;
+            throw selectCaughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(var81, var83);
+            AutoCloseableKt.closeFinally(selectStatementHandle, selectPendingThrowable);
          }
 
-         var110 = MigrationScripts.INSTANCE;
-         var10004 = ConfigurationData._folder;
+         migrationScripts = MigrationScripts.INSTANCE;
+         column = ConfigurationData._folder;
          Intrinsics.checkNotNullExpressionValue(ConfigurationData._folder, "_folder");
-         stmt.execute(MigrationScripts.access$deleteColumn(var110, dialect, "Configuration", var10004));
+         stmt.execute(MigrationScripts.access$deleteColumn(migrationScripts, dialect, "Configuration", column));
       }
 
       private static final Set<Long> invoke$lambda$2$lambda$1$lambda$0(Pair<Long, String> it) {
@@ -1059,13 +1059,13 @@ public final class MigrationScripts {
          super(3);
       }
 
-      public final void invoke(@NotNull Function1<? super String, ? extends PreparedStatement> var1, @NotNull Statement stmt, @NotNull Dialect dialect) {
-         Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
+      public final void invoke(@NotNull Function1<? super String, ? extends PreparedStatement> stmtFactory, @NotNull Statement stmt, @NotNull Dialect dialect) {
+         Intrinsics.checkNotNullParameter(stmtFactory, "<anonymous parameter 0>");
          Intrinsics.checkNotNullParameter(stmt, "stmt");
          Intrinsics.checkNotNullParameter(dialect, "dialect");
 
          try {
-            this.invokeSql(var1, stmt, dialect);
+            this.invokeSql(stmtFactory, stmt, dialect);
          } catch (SQLException $e) {
             throw MigrationScripts.<RuntimeException>$sneakyThrow($e);
          }
@@ -1073,7 +1073,7 @@ public final class MigrationScripts {
 
       // Das Kotlin-Original kennt keine geprüften Ausnahmen: der Rumpf steht deshalb unverändert hier,
       // die SQLException wird im sichtbaren invoke per sneakyThrow unverändert weitergereicht.
-      private final void invokeSql(@NotNull Function1<? super String, ? extends PreparedStatement> var1, @NotNull Statement stmt, @NotNull Dialect dialect) throws SQLException {
+      private final void invokeSql(@NotNull Function1<? super String, ? extends PreparedStatement> stmtFactory, @NotNull Statement stmt, @NotNull Dialect dialect) throws SQLException {
          String[] maxId = new String[]{
             "absconfigdata",
             "assistmode",
@@ -1105,32 +1105,32 @@ public final class MigrationScripts {
          };
          Set<String> tables = SetsKt.<String>setOf(maxId);
          int maxIdx = 0;
-         int var17 = 1;
+         int maxDbId = 1;
 
          for (String table : tables) {
-            var var8 = stmt.executeQuery("SELECT max(" + DatabaseObject._dbId.getName() + ") FROM " + table);
+            var queryResult = stmt.executeQuery("SELECT max(" + DatabaseObject._dbId.getName() + ") FROM " + table);
             Throwable s = null;
 
             try {
-               ResultSet maximum = (ResultSet)var8;
+               ResultSet maximum = (ResultSet)queryResult;
                maximum.first();
-               var17 = Math.max(var17, maximum.getInt(1));
-               Unit var22 = Unit.INSTANCE;
-            } catch (Throwable var14) {
-               s = var14;
-               throw var14;
+               maxDbId = Math.max(maxDbId, maximum.getInt(1));
+               Unit unit = Unit.INSTANCE;
+            } catch (Throwable throwable) {
+               s = throwable;
+               throw throwable;
             } finally {
-               AutoCloseableKt.closeFinally(var8, s);
+               AutoCloseableKt.closeFinally(queryResult, s);
             }
          }
 
-         String[] var10000 = dialect.getSequenceSupport().getCreateSequenceStrings("hibernate_sequence", var17 + 1, 1);
-         Intrinsics.checkNotNullExpressionValue(var10000, "dialect.sequenceSupport.\u2026_sequence\", maxId + 1, 1)");
-         String[] var18 = var10000;
-         int var19 = 0;
+         String[] sequenceStatementsRaw = dialect.getSequenceSupport().getCreateSequenceStrings("hibernate_sequence", maxDbId + 1, 1);
+         Intrinsics.checkNotNullExpressionValue(sequenceStatementsRaw, "dialect.sequenceSupport.\u2026_sequence\", maxId + 1, 1)");
+         String[] sequenceStatements = sequenceStatementsRaw;
+         int index = 0;
 
-         for (int var20 = var18.length; var19 < var20; var19++) {
-            String s = var18[var19];
+         for (int length = sequenceStatements.length; index < length; index++) {
+            String s = sequenceStatements[index];
             stmt.execute(s);
          }
       }

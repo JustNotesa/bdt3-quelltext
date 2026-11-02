@@ -99,21 +99,21 @@ public final class ReleaseSetResponseJsonApiResource {
    }
 
    public static ReleaseSetResponseJsonApiResource copy$default(
-      ReleaseSetResponseJsonApiResource var0, String var1, String var2, ReleaseSetRestModel var3, int var4, Object var5
+      ReleaseSetResponseJsonApiResource self, String id, String type, ReleaseSetRestModel attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -136,11 +136,11 @@ public final class ReleaseSetResponseJsonApiResource {
       } else if (!(other instanceof ReleaseSetResponseJsonApiResource)) {
          return false;
       } else {
-         ReleaseSetResponseJsonApiResource var2 = (ReleaseSetResponseJsonApiResource)other;
-         if (!Intrinsics.areEqual(this.id, var2.id)) {
+         ReleaseSetResponseJsonApiResource otherResource = (ReleaseSetResponseJsonApiResource)other;
+         if (!Intrinsics.areEqual(this.id, otherResource.id)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.type, var2.type) ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+            return !Intrinsics.areEqual(this.type, otherResource.type) ? false : Intrinsics.areEqual(this.attributes, otherResource.attributes);
          }
       }
    }

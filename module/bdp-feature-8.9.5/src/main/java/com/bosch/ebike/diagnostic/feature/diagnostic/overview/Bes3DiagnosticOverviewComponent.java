@@ -134,20 +134,20 @@ public final class Bes3DiagnosticOverviewComponent implements DiagnosticOverview
       this.updateAvailable = updateAvailable;
       this.serialNumber = serialNumber;
       this.idObj = new DiagnosticOverviewComponentIdBes3(this.base);
-      Diagnosable var11 = this.base;
-      String var10001;
-      if (var11 instanceof BleDevice) {
-         var10001 = "BLE-" + ((BleDevice)this.base).getId();
-      } else if (var11 instanceof Battery) {
-         var10001 = "BATTERY-" + ((Battery)this.base).getId();
-      } else if (var11 instanceof Component) {
-         var10001 = ((Component)this.base).getIdentifier().toUpperCase(Locale.ROOT);
-         Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+      Diagnosable baseComponent = this.base;
+      String idStrValue;
+      if (baseComponent instanceof BleDevice) {
+         idStrValue = "BLE-" + ((BleDevice)this.base).getId();
+      } else if (baseComponent instanceof Battery) {
+         idStrValue = "BATTERY-" + ((Battery)this.base).getId();
+      } else if (baseComponent instanceof Component) {
+         idStrValue = ((Component)this.base).getIdentifier().toUpperCase(Locale.ROOT);
+         Intrinsics.checkNotNullExpressionValue(idStrValue, "this as java.lang.String).toUpperCase(Locale.ROOT)");
       } else {
-         var10001 = "UNKNOWN_COMPONENT";
+         idStrValue = "UNKNOWN_COMPONENT";
       }
 
-      this.idStr = var10001;
+      this.idStr = idStrValue;
       this.isRemovable = !this.getConnected() && this.removeAction != null;
    }
 

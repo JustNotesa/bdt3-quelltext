@@ -177,33 +177,33 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
    @NotNull
    @Override
    public Either<ErrorResult, ValidationResult> validateCertificate() {
-      SecurityModuleModule var10000 = this.currentSecurityModule.getValue();
-      if (var10000 != null) {
-         Either var1 = var10000.validateCertificate();
-         if (var1 != null) {
-            return var1;
+      SecurityModuleModule currentSecurityModuleValue = this.currentSecurityModule.getValue();
+      if (currentSecurityModuleValue != null) {
+         Either validationResult = currentSecurityModuleValue.validateCertificate();
+         if (validationResult != null) {
+            return validationResult;
          }
       }
 
-      Either var2 = Either.left(new ErrorMessage("No security module available"));
-      Intrinsics.checkNotNullExpressionValue(var2, "left(\n      ErrorResult.\u2026urity module available\"))");
-      return var2;
+      Either noSecurityModuleResult = Either.left(new ErrorMessage("No security module available"));
+      Intrinsics.checkNotNullExpressionValue(noSecurityModuleResult, "left(\n      ErrorResult.\u2026urity module available\"))");
+      return noSecurityModuleResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, Bes3Certificate> getCurrentCertificate() {
-      SecurityModuleModule var10000 = this.currentSecurityModule.getValue();
-      if (var10000 != null) {
-         Either var1 = var10000.getCurrentCertificate();
-         if (var1 != null) {
-            return var1;
+      SecurityModuleModule currentSecurityModuleValue = this.currentSecurityModule.getValue();
+      if (currentSecurityModuleValue != null) {
+         Either certificateResult = currentSecurityModuleValue.getCurrentCertificate();
+         if (certificateResult != null) {
+            return certificateResult;
          }
       }
 
-      Either var2 = Either.left(new ErrorMessage("No security module available"));
-      Intrinsics.checkNotNullExpressionValue(var2, "left(\n      ErrorResult.\u2026urity module available\"))");
-      return var2;
+      Either noSecurityModuleResult = Either.left(new ErrorMessage("No security module available"));
+      Intrinsics.checkNotNullExpressionValue(noSecurityModuleResult, "left(\n      ErrorResult.\u2026urity module available\"))");
+      return noSecurityModuleResult;
    }
 
    public static final MutableStateFlow access$getCurrentSecurityModule$p(SecurityModuleServiceImpl $this) {
@@ -232,9 +232,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(SecurityModuleServiceImpl.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(SecurityModuleServiceImpl::class.java)");
-      LOGGER = var10000;
+      Logger loggerRaw = LoggerFactory.getLogger(SecurityModuleServiceImpl.class);
+      Intrinsics.checkNotNullExpressionValue(loggerRaw, "getLogger(SecurityModuleServiceImpl::class.java)");
+      LOGGER = loggerRaw;
    }
 
    @Metadata(
@@ -304,9 +304,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleServiceImpl.doInit$10 var3 = new SecurityModuleServiceImpl.doInit$10(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleServiceImpl.doInit$10 continuation = new SecurityModuleServiceImpl.doInit$10(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -348,29 +348,29 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
          switch (this.label) {
             case 0:
                SecurityModuleModule it;
-               Object[] var3;
-               String var4;
-               Logger var10000;
+               Object[] formatArgs;
+               String serialNumber;
+               Logger logger;
                label21: {
                   ResultKt.throwOnFailure($result);
                   it = (SecurityModuleModule)this.L$0;
                   SecurityModuleServiceImpl.access$getCurrentSecurityModule$p(this.this$0).setValue(it);
-                  var10000 = SecurityModuleServiceImpl.access$getLOGGER$cp$SecurityModuleServiceImpl();
-                  var3 = new Object[]{it, null, null};
+                  logger = SecurityModuleServiceImpl.access$getLOGGER$cp$SecurityModuleServiceImpl();
+                  formatArgs = new Object[]{it, null, null};
                   if (it != null) {
-                     StateFlow var10004 = it.getSerialNumber();
-                     if (var10004 != null) {
-                        var4 = (String)var10004.getValue();
+                     StateFlow serialNumberFlow = it.getSerialNumber();
+                     if (serialNumberFlow != null) {
+                        serialNumber = (String)serialNumberFlow.getValue();
                         break label21;
                      }
                   }
 
-                  var4 = null;
+                  serialNumber = null;
                }
 
-               var3[1] = var4;
-               var3[2] = it != null ? Boxing.boxBoolean(it.isSoftwareSecurityModule()) : null;
-               var10000.info("Current security module changed {}, Serial number: {}, Is SWSM: {}", var3);
+               formatArgs[1] = serialNumber;
+               formatArgs[2] = it != null ? Boxing.boxBoolean(it.isSoftwareSecurityModule()) : null;
+               logger.info("Current security module changed {}, Serial number: {}, Is SWSM: {}", formatArgs);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -380,9 +380,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleServiceImpl.doInit$2 var3 = new SecurityModuleServiceImpl.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleServiceImpl.doInit$2 continuation = new SecurityModuleServiceImpl.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -435,9 +435,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleServiceImpl.doInit$4 var3 = new SecurityModuleServiceImpl.doInit$4(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation)var3;
+         SecurityModuleServiceImpl.doInit$4 continuation = new SecurityModuleServiceImpl.doInit$4(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -498,9 +498,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleServiceImpl.doInit$6 var3 = new SecurityModuleServiceImpl.doInit$6(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleServiceImpl.doInit$6 continuation = new SecurityModuleServiceImpl.doInit$6(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -553,9 +553,9 @@ public final class SecurityModuleServiceImpl extends AbstractService implements 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SecurityModuleServiceImpl.doInit$8 var3 = new SecurityModuleServiceImpl.doInit$8(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SecurityModuleServiceImpl.doInit$8 continuation = new SecurityModuleServiceImpl.doInit$8(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

@@ -350,56 +350,56 @@ public final class EntryDetailsInspectionResultServices {
    }
 
    public EntryDetailsInspectionResultServices(
-      InspectionResult var1,
-      InspectionResult var2,
-      InspectionResult var3,
-      InspectionResult var4,
-      InspectionResult var5,
-      InspectionResult var6,
-      InspectionResult var7,
-      InspectionResult var8,
-      InspectionResult var9,
-      InspectionResult var10,
-      InspectionResult var11,
-      InspectionResult var12,
-      InspectionResult var13,
-      InspectionResult var14,
-      InspectionResult var15,
-      InspectionResult var16,
-      InspectionResult var17,
-      InspectionResult var18,
-      InspectionResult var19,
-      InspectionResult var20,
-      InspectionResult var21,
-      InspectionResult var22,
-      InspectionResult var23,
-      InspectionResult var24,
-      InspectionResult var25,
-      InspectionResult var26,
-      InspectionResult var27,
-      InspectionResult var28,
-      InspectionResult var29,
-      InspectionResult var30,
-      InspectionResult var31,
-      InspectionResult var32,
-      InspectionResult var33,
-      InspectionResult var34,
-      InspectionResult var35,
-      InspectionResult var36,
-      InspectionResult var37,
-      InspectionResult var38,
-      InspectionResult var39,
-      InspectionResult var40,
-      InspectionResult var41,
-      InspectionResult var42,
-      InspectionResult var43,
-      InspectionResult var44,
-      InspectionResult var45,
-      int var46,
-      int var47,
-      DefaultConstructorMarker var48
+      InspectionResult HEAD_UNIT_CHECK_DESIGN_COVER,
+      InspectionResult HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE,
+      InspectionResult HEAD_UNIT_CHECK_BUTTONS,
+      InspectionResult HEAD_UNIT_CHECK_CONTACTS,
+      InspectionResult HEAD_UNIT_CHECK_MOUNTING,
+      InspectionResult HEAD_UNIT_CHECK_CABLES,
+      InspectionResult REMOTE_CONTROL_TURN_ON_OFF,
+      InspectionResult REMOTE_CONTROL_CHECK_BUTTONS,
+      InspectionResult REMOTE_CONTROL_CHECK_MOUNTING,
+      InspectionResult REMOTE_CONTROL_CHECK_CABLES,
+      InspectionResult REMOTE_CONTROL_CHECK_DESIGN_COVER,
+      InspectionResult BATTERY_CHECK_MOUNTING_AND_LOCK,
+      InspectionResult BATTERY_CHECK_TURN_ON_OFF_BIKE,
+      InspectionResult BATTERY_CHECK_COVER_CAP,
+      InspectionResult BATTERY_CHECK_HOUSING,
+      InspectionResult BATTERY_CHECK_CABLES_AND_CONTACTS,
+      InspectionResult DRIVE_UNIT_CHECK_DESIGN_COVER,
+      InspectionResult DRIVE_UNIT_CHECK_MOUNTING,
+      InspectionResult DRIVE_UNIT_CHECK_CRANK_GUIDES,
+      InspectionResult DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS,
+      InspectionResult DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING,
+      InspectionResult DRIVE_UNIT_CHECK_CHAINRING_DAMAGED,
+      InspectionResult DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE,
+      InspectionResult DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION,
+      InspectionResult ABS_CHECK_INDICATOR_LAMP_WORKING,
+      InspectionResult ABS_CHECK_CONTROL_UNIT_MOUNTING,
+      InspectionResult ABS_CHECK_CONTROL_UNIT_DAMAGED,
+      InspectionResult ABS_CHECK_SPEED_SENSORS,
+      InspectionResult ABS_CHECK_CABLES,
+      InspectionResult ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE,
+      InspectionResult BCM_CHECK_HOUSING,
+      InspectionResult BCM_CHECK_MOUNTING,
+      InspectionResult BCM_CHECK_CABLES,
+      InspectionResult BCM_CHECK_CONNECTIONS,
+      InspectionResult BRC3300_CHECK_BUTTONS,
+      InspectionResult BRC3300_CHECK_MOUNTING,
+      InspectionResult BRC3300_CHECK_CABLES,
+      InspectionResult BHU3200_CHECK_HOUSING,
+      InspectionResult BHU3200_CHECK_CONTACTS,
+      InspectionResult BHU3200_CHECK_MOUNTING,
+      InspectionResult MISC_UPDATE_SOFTWARE,
+      InspectionResult MISC_PERFORM_TEST_DRIVE,
+      InspectionResult MISC_CHECK_WALK_ASSIST_AND_LIGHT,
+      InspectionResult MISC_CHECK_LIGHT,
+      InspectionResult MISC_UPDATE_SERVICE_INTERVAL,
+      int mask,
+      int mask2,
+      DefaultConstructorMarker marker
    ) {
-      this(((var46 & 1) != 0 ? null : var1), ((var46 & 2) != 0 ? null : var2), ((var46 & 4) != 0 ? null : var3), ((var46 & 8) != 0 ? null : var4), ((var46 & 16) != 0 ? null : var5), ((var46 & 32) != 0 ? null : var6), ((var46 & 64) != 0 ? null : var7), ((var46 & 128) != 0 ? null : var8), ((var46 & 256) != 0 ? null : var9), ((var46 & 512) != 0 ? null : var10), ((var46 & 1024) != 0 ? null : var11), ((var46 & 2048) != 0 ? null : var12), ((var46 & 4096) != 0 ? null : var13), ((var46 & 8192) != 0 ? null : var14), ((var46 & 16384) != 0 ? null : var15), ((var46 & 32768) != 0 ? null : var16), ((var46 & 65536) != 0 ? null : var17), ((var46 & 131072) != 0 ? null : var18), ((var46 & 262144) != 0 ? null : var19), ((var46 & 524288) != 0 ? null : var20), ((var46 & 1048576) != 0 ? null : var21), ((var46 & 2097152) != 0 ? null : var22), ((var46 & 4194304) != 0 ? null : var23), ((var46 & 8388608) != 0 ? null : var24), ((var46 & 16777216) != 0 ? null : var25), ((var46 & 33554432) != 0 ? null : var26), ((var46 & 67108864) != 0 ? null : var27), ((var46 & 134217728) != 0 ? null : var28), ((var46 & 268435456) != 0 ? null : var29), ((var46 & 536870912) != 0 ? null : var30), ((var46 & 1073741824) != 0 ? null : var31), ((var46 & -2147483648) != 0 ? null : var32), ((var47 & 1) != 0 ? null : var33), ((var47 & 2) != 0 ? null : var34), ((var47 & 4) != 0 ? null : var35), ((var47 & 8) != 0 ? null : var36), ((var47 & 16) != 0 ? null : var37), ((var47 & 32) != 0 ? null : var38), ((var47 & 64) != 0 ? null : var39), ((var47 & 128) != 0 ? null : var40), ((var47 & 256) != 0 ? null : var41), ((var47 & 512) != 0 ? null : var42), ((var47 & 1024) != 0 ? null : var43), ((var47 & 2048) != 0 ? null : var44), ((var47 & 4096) != 0 ? null : var45));
+      this(((mask & 1) != 0 ? null : HEAD_UNIT_CHECK_DESIGN_COVER), ((mask & 2) != 0 ? null : HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE), ((mask & 4) != 0 ? null : HEAD_UNIT_CHECK_BUTTONS), ((mask & 8) != 0 ? null : HEAD_UNIT_CHECK_CONTACTS), ((mask & 16) != 0 ? null : HEAD_UNIT_CHECK_MOUNTING), ((mask & 32) != 0 ? null : HEAD_UNIT_CHECK_CABLES), ((mask & 64) != 0 ? null : REMOTE_CONTROL_TURN_ON_OFF), ((mask & 128) != 0 ? null : REMOTE_CONTROL_CHECK_BUTTONS), ((mask & 256) != 0 ? null : REMOTE_CONTROL_CHECK_MOUNTING), ((mask & 512) != 0 ? null : REMOTE_CONTROL_CHECK_CABLES), ((mask & 1024) != 0 ? null : REMOTE_CONTROL_CHECK_DESIGN_COVER), ((mask & 2048) != 0 ? null : BATTERY_CHECK_MOUNTING_AND_LOCK), ((mask & 4096) != 0 ? null : BATTERY_CHECK_TURN_ON_OFF_BIKE), ((mask & 8192) != 0 ? null : BATTERY_CHECK_COVER_CAP), ((mask & 16384) != 0 ? null : BATTERY_CHECK_HOUSING), ((mask & 32768) != 0 ? null : BATTERY_CHECK_CABLES_AND_CONTACTS), ((mask & 65536) != 0 ? null : DRIVE_UNIT_CHECK_DESIGN_COVER), ((mask & 131072) != 0 ? null : DRIVE_UNIT_CHECK_MOUNTING), ((mask & 262144) != 0 ? null : DRIVE_UNIT_CHECK_CRANK_GUIDES), ((mask & 524288) != 0 ? null : DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS), ((mask & 1048576) != 0 ? null : DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING), ((mask & 2097152) != 0 ? null : DRIVE_UNIT_CHECK_CHAINRING_DAMAGED), ((mask & 4194304) != 0 ? null : DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE), ((mask & 8388608) != 0 ? null : DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION), ((mask & 16777216) != 0 ? null : ABS_CHECK_INDICATOR_LAMP_WORKING), ((mask & 33554432) != 0 ? null : ABS_CHECK_CONTROL_UNIT_MOUNTING), ((mask & 67108864) != 0 ? null : ABS_CHECK_CONTROL_UNIT_DAMAGED), ((mask & 134217728) != 0 ? null : ABS_CHECK_SPEED_SENSORS), ((mask & 268435456) != 0 ? null : ABS_CHECK_CABLES), ((mask & 536870912) != 0 ? null : ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE), ((mask & 1073741824) != 0 ? null : BCM_CHECK_HOUSING), ((mask & -2147483648) != 0 ? null : BCM_CHECK_MOUNTING), ((mask2 & 1) != 0 ? null : BCM_CHECK_CABLES), ((mask2 & 2) != 0 ? null : BCM_CHECK_CONNECTIONS), ((mask2 & 4) != 0 ? null : BRC3300_CHECK_BUTTONS), ((mask2 & 8) != 0 ? null : BRC3300_CHECK_MOUNTING), ((mask2 & 16) != 0 ? null : BRC3300_CHECK_CABLES), ((mask2 & 32) != 0 ? null : BHU3200_CHECK_HOUSING), ((mask2 & 64) != 0 ? null : BHU3200_CHECK_CONTACTS), ((mask2 & 128) != 0 ? null : BHU3200_CHECK_MOUNTING), ((mask2 & 256) != 0 ? null : MISC_UPDATE_SOFTWARE), ((mask2 & 512) != 0 ? null : MISC_PERFORM_TEST_DRIVE), ((mask2 & 1024) != 0 ? null : MISC_CHECK_WALK_ASSIST_AND_LIGHT), ((mask2 & 2048) != 0 ? null : MISC_CHECK_LIGHT), ((mask2 & 4096) != 0 ? null : MISC_UPDATE_SERVICE_INTERVAL));
    }
 
    @Nullable
@@ -950,282 +950,282 @@ public final class EntryDetailsInspectionResultServices {
    }
 
    public static EntryDetailsInspectionResultServices copy$default(
-      EntryDetailsInspectionResultServices var0,
-      InspectionResult var1,
-      InspectionResult var2,
-      InspectionResult var3,
-      InspectionResult var4,
-      InspectionResult var5,
-      InspectionResult var6,
-      InspectionResult var7,
-      InspectionResult var8,
-      InspectionResult var9,
-      InspectionResult var10,
-      InspectionResult var11,
-      InspectionResult var12,
-      InspectionResult var13,
-      InspectionResult var14,
-      InspectionResult var15,
-      InspectionResult var16,
-      InspectionResult var17,
-      InspectionResult var18,
-      InspectionResult var19,
-      InspectionResult var20,
-      InspectionResult var21,
-      InspectionResult var22,
-      InspectionResult var23,
-      InspectionResult var24,
-      InspectionResult var25,
-      InspectionResult var26,
-      InspectionResult var27,
-      InspectionResult var28,
-      InspectionResult var29,
-      InspectionResult var30,
-      InspectionResult var31,
-      InspectionResult var32,
-      InspectionResult var33,
-      InspectionResult var34,
-      InspectionResult var35,
-      InspectionResult var36,
-      InspectionResult var37,
-      InspectionResult var38,
-      InspectionResult var39,
-      InspectionResult var40,
-      InspectionResult var41,
-      InspectionResult var42,
-      InspectionResult var43,
-      InspectionResult var44,
-      InspectionResult var45,
-      int var46,
-      int var47,
-      Object var48
+      EntryDetailsInspectionResultServices instance,
+      InspectionResult HEAD_UNIT_CHECK_DESIGN_COVER,
+      InspectionResult HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE,
+      InspectionResult HEAD_UNIT_CHECK_BUTTONS,
+      InspectionResult HEAD_UNIT_CHECK_CONTACTS,
+      InspectionResult HEAD_UNIT_CHECK_MOUNTING,
+      InspectionResult HEAD_UNIT_CHECK_CABLES,
+      InspectionResult REMOTE_CONTROL_TURN_ON_OFF,
+      InspectionResult REMOTE_CONTROL_CHECK_BUTTONS,
+      InspectionResult REMOTE_CONTROL_CHECK_MOUNTING,
+      InspectionResult REMOTE_CONTROL_CHECK_CABLES,
+      InspectionResult REMOTE_CONTROL_CHECK_DESIGN_COVER,
+      InspectionResult BATTERY_CHECK_MOUNTING_AND_LOCK,
+      InspectionResult BATTERY_CHECK_TURN_ON_OFF_BIKE,
+      InspectionResult BATTERY_CHECK_COVER_CAP,
+      InspectionResult BATTERY_CHECK_HOUSING,
+      InspectionResult BATTERY_CHECK_CABLES_AND_CONTACTS,
+      InspectionResult DRIVE_UNIT_CHECK_DESIGN_COVER,
+      InspectionResult DRIVE_UNIT_CHECK_MOUNTING,
+      InspectionResult DRIVE_UNIT_CHECK_CRANK_GUIDES,
+      InspectionResult DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS,
+      InspectionResult DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING,
+      InspectionResult DRIVE_UNIT_CHECK_CHAINRING_DAMAGED,
+      InspectionResult DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE,
+      InspectionResult DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION,
+      InspectionResult ABS_CHECK_INDICATOR_LAMP_WORKING,
+      InspectionResult ABS_CHECK_CONTROL_UNIT_MOUNTING,
+      InspectionResult ABS_CHECK_CONTROL_UNIT_DAMAGED,
+      InspectionResult ABS_CHECK_SPEED_SENSORS,
+      InspectionResult ABS_CHECK_CABLES,
+      InspectionResult ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE,
+      InspectionResult BCM_CHECK_HOUSING,
+      InspectionResult BCM_CHECK_MOUNTING,
+      InspectionResult BCM_CHECK_CABLES,
+      InspectionResult BCM_CHECK_CONNECTIONS,
+      InspectionResult BRC3300_CHECK_BUTTONS,
+      InspectionResult BRC3300_CHECK_MOUNTING,
+      InspectionResult BRC3300_CHECK_CABLES,
+      InspectionResult BHU3200_CHECK_HOUSING,
+      InspectionResult BHU3200_CHECK_CONTACTS,
+      InspectionResult BHU3200_CHECK_MOUNTING,
+      InspectionResult MISC_UPDATE_SOFTWARE,
+      InspectionResult MISC_PERFORM_TEST_DRIVE,
+      InspectionResult MISC_CHECK_WALK_ASSIST_AND_LIGHT,
+      InspectionResult MISC_CHECK_LIGHT,
+      InspectionResult MISC_UPDATE_SERVICE_INTERVAL,
+      int mask,
+      int mask2,
+      Object marker
    ) {
-      if ((var46 & 1) != 0) {
-         var1 = var0.HEAD_UNIT_CHECK_DESIGN_COVER;
+      if ((mask & 1) != 0) {
+         HEAD_UNIT_CHECK_DESIGN_COVER = instance.HEAD_UNIT_CHECK_DESIGN_COVER;
       }
 
-      if ((var46 & 2) != 0) {
-         var2 = var0.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE;
+      if ((mask & 2) != 0) {
+         HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE = instance.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE;
       }
 
-      if ((var46 & 4) != 0) {
-         var3 = var0.HEAD_UNIT_CHECK_BUTTONS;
+      if ((mask & 4) != 0) {
+         HEAD_UNIT_CHECK_BUTTONS = instance.HEAD_UNIT_CHECK_BUTTONS;
       }
 
-      if ((var46 & 8) != 0) {
-         var4 = var0.HEAD_UNIT_CHECK_CONTACTS;
+      if ((mask & 8) != 0) {
+         HEAD_UNIT_CHECK_CONTACTS = instance.HEAD_UNIT_CHECK_CONTACTS;
       }
 
-      if ((var46 & 16) != 0) {
-         var5 = var0.HEAD_UNIT_CHECK_MOUNTING;
+      if ((mask & 16) != 0) {
+         HEAD_UNIT_CHECK_MOUNTING = instance.HEAD_UNIT_CHECK_MOUNTING;
       }
 
-      if ((var46 & 32) != 0) {
-         var6 = var0.HEAD_UNIT_CHECK_CABLES;
+      if ((mask & 32) != 0) {
+         HEAD_UNIT_CHECK_CABLES = instance.HEAD_UNIT_CHECK_CABLES;
       }
 
-      if ((var46 & 64) != 0) {
-         var7 = var0.REMOTE_CONTROL_TURN_ON_OFF;
+      if ((mask & 64) != 0) {
+         REMOTE_CONTROL_TURN_ON_OFF = instance.REMOTE_CONTROL_TURN_ON_OFF;
       }
 
-      if ((var46 & 128) != 0) {
-         var8 = var0.REMOTE_CONTROL_CHECK_BUTTONS;
+      if ((mask & 128) != 0) {
+         REMOTE_CONTROL_CHECK_BUTTONS = instance.REMOTE_CONTROL_CHECK_BUTTONS;
       }
 
-      if ((var46 & 256) != 0) {
-         var9 = var0.REMOTE_CONTROL_CHECK_MOUNTING;
+      if ((mask & 256) != 0) {
+         REMOTE_CONTROL_CHECK_MOUNTING = instance.REMOTE_CONTROL_CHECK_MOUNTING;
       }
 
-      if ((var46 & 512) != 0) {
-         var10 = var0.REMOTE_CONTROL_CHECK_CABLES;
+      if ((mask & 512) != 0) {
+         REMOTE_CONTROL_CHECK_CABLES = instance.REMOTE_CONTROL_CHECK_CABLES;
       }
 
-      if ((var46 & 1024) != 0) {
-         var11 = var0.REMOTE_CONTROL_CHECK_DESIGN_COVER;
+      if ((mask & 1024) != 0) {
+         REMOTE_CONTROL_CHECK_DESIGN_COVER = instance.REMOTE_CONTROL_CHECK_DESIGN_COVER;
       }
 
-      if ((var46 & 2048) != 0) {
-         var12 = var0.BATTERY_CHECK_MOUNTING_AND_LOCK;
+      if ((mask & 2048) != 0) {
+         BATTERY_CHECK_MOUNTING_AND_LOCK = instance.BATTERY_CHECK_MOUNTING_AND_LOCK;
       }
 
-      if ((var46 & 4096) != 0) {
-         var13 = var0.BATTERY_CHECK_TURN_ON_OFF_BIKE;
+      if ((mask & 4096) != 0) {
+         BATTERY_CHECK_TURN_ON_OFF_BIKE = instance.BATTERY_CHECK_TURN_ON_OFF_BIKE;
       }
 
-      if ((var46 & 8192) != 0) {
-         var14 = var0.BATTERY_CHECK_COVER_CAP;
+      if ((mask & 8192) != 0) {
+         BATTERY_CHECK_COVER_CAP = instance.BATTERY_CHECK_COVER_CAP;
       }
 
-      if ((var46 & 16384) != 0) {
-         var15 = var0.BATTERY_CHECK_HOUSING;
+      if ((mask & 16384) != 0) {
+         BATTERY_CHECK_HOUSING = instance.BATTERY_CHECK_HOUSING;
       }
 
-      if ((var46 & 32768) != 0) {
-         var16 = var0.BATTERY_CHECK_CABLES_AND_CONTACTS;
+      if ((mask & 32768) != 0) {
+         BATTERY_CHECK_CABLES_AND_CONTACTS = instance.BATTERY_CHECK_CABLES_AND_CONTACTS;
       }
 
-      if ((var46 & 65536) != 0) {
-         var17 = var0.DRIVE_UNIT_CHECK_DESIGN_COVER;
+      if ((mask & 65536) != 0) {
+         DRIVE_UNIT_CHECK_DESIGN_COVER = instance.DRIVE_UNIT_CHECK_DESIGN_COVER;
       }
 
-      if ((var46 & 131072) != 0) {
-         var18 = var0.DRIVE_UNIT_CHECK_MOUNTING;
+      if ((mask & 131072) != 0) {
+         DRIVE_UNIT_CHECK_MOUNTING = instance.DRIVE_UNIT_CHECK_MOUNTING;
       }
 
-      if ((var46 & 262144) != 0) {
-         var19 = var0.DRIVE_UNIT_CHECK_CRANK_GUIDES;
+      if ((mask & 262144) != 0) {
+         DRIVE_UNIT_CHECK_CRANK_GUIDES = instance.DRIVE_UNIT_CHECK_CRANK_GUIDES;
       }
 
-      if ((var46 & 524288) != 0) {
-         var20 = var0.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS;
+      if ((mask & 524288) != 0) {
+         DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS = instance.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS;
       }
 
-      if ((var46 & 1048576) != 0) {
-         var21 = var0.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING;
+      if ((mask & 1048576) != 0) {
+         DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING = instance.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING;
       }
 
-      if ((var46 & 2097152) != 0) {
-         var22 = var0.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED;
+      if ((mask & 2097152) != 0) {
+         DRIVE_UNIT_CHECK_CHAINRING_DAMAGED = instance.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED;
       }
 
-      if ((var46 & 4194304) != 0) {
-         var23 = var0.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE;
+      if ((mask & 4194304) != 0) {
+         DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE = instance.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE;
       }
 
-      if ((var46 & 8388608) != 0) {
-         var24 = var0.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION;
+      if ((mask & 8388608) != 0) {
+         DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION = instance.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION;
       }
 
-      if ((var46 & 16777216) != 0) {
-         var25 = var0.ABS_CHECK_INDICATOR_LAMP_WORKING;
+      if ((mask & 16777216) != 0) {
+         ABS_CHECK_INDICATOR_LAMP_WORKING = instance.ABS_CHECK_INDICATOR_LAMP_WORKING;
       }
 
-      if ((var46 & 33554432) != 0) {
-         var26 = var0.ABS_CHECK_CONTROL_UNIT_MOUNTING;
+      if ((mask & 33554432) != 0) {
+         ABS_CHECK_CONTROL_UNIT_MOUNTING = instance.ABS_CHECK_CONTROL_UNIT_MOUNTING;
       }
 
-      if ((var46 & 67108864) != 0) {
-         var27 = var0.ABS_CHECK_CONTROL_UNIT_DAMAGED;
+      if ((mask & 67108864) != 0) {
+         ABS_CHECK_CONTROL_UNIT_DAMAGED = instance.ABS_CHECK_CONTROL_UNIT_DAMAGED;
       }
 
-      if ((var46 & 134217728) != 0) {
-         var28 = var0.ABS_CHECK_SPEED_SENSORS;
+      if ((mask & 134217728) != 0) {
+         ABS_CHECK_SPEED_SENSORS = instance.ABS_CHECK_SPEED_SENSORS;
       }
 
-      if ((var46 & 268435456) != 0) {
-         var29 = var0.ABS_CHECK_CABLES;
+      if ((mask & 268435456) != 0) {
+         ABS_CHECK_CABLES = instance.ABS_CHECK_CABLES;
       }
 
-      if ((var46 & 536870912) != 0) {
-         var30 = var0.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE;
+      if ((mask & 536870912) != 0) {
+         ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE = instance.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE;
       }
 
-      if ((var46 & 1073741824) != 0) {
-         var31 = var0.BCM_CHECK_HOUSING;
+      if ((mask & 1073741824) != 0) {
+         BCM_CHECK_HOUSING = instance.BCM_CHECK_HOUSING;
       }
 
-      if ((var46 & -2147483648) != 0) {
-         var32 = var0.BCM_CHECK_MOUNTING;
+      if ((mask & -2147483648) != 0) {
+         BCM_CHECK_MOUNTING = instance.BCM_CHECK_MOUNTING;
       }
 
-      if ((var47 & 1) != 0) {
-         var33 = var0.BCM_CHECK_CABLES;
+      if ((mask2 & 1) != 0) {
+         BCM_CHECK_CABLES = instance.BCM_CHECK_CABLES;
       }
 
-      if ((var47 & 2) != 0) {
-         var34 = var0.BCM_CHECK_CONNECTIONS;
+      if ((mask2 & 2) != 0) {
+         BCM_CHECK_CONNECTIONS = instance.BCM_CHECK_CONNECTIONS;
       }
 
-      if ((var47 & 4) != 0) {
-         var35 = var0.BRC3300_CHECK_BUTTONS;
+      if ((mask2 & 4) != 0) {
+         BRC3300_CHECK_BUTTONS = instance.BRC3300_CHECK_BUTTONS;
       }
 
-      if ((var47 & 8) != 0) {
-         var36 = var0.BRC3300_CHECK_MOUNTING;
+      if ((mask2 & 8) != 0) {
+         BRC3300_CHECK_MOUNTING = instance.BRC3300_CHECK_MOUNTING;
       }
 
-      if ((var47 & 16) != 0) {
-         var37 = var0.BRC3300_CHECK_CABLES;
+      if ((mask2 & 16) != 0) {
+         BRC3300_CHECK_CABLES = instance.BRC3300_CHECK_CABLES;
       }
 
-      if ((var47 & 32) != 0) {
-         var38 = var0.BHU3200_CHECK_HOUSING;
+      if ((mask2 & 32) != 0) {
+         BHU3200_CHECK_HOUSING = instance.BHU3200_CHECK_HOUSING;
       }
 
-      if ((var47 & 64) != 0) {
-         var39 = var0.BHU3200_CHECK_CONTACTS;
+      if ((mask2 & 64) != 0) {
+         BHU3200_CHECK_CONTACTS = instance.BHU3200_CHECK_CONTACTS;
       }
 
-      if ((var47 & 128) != 0) {
-         var40 = var0.BHU3200_CHECK_MOUNTING;
+      if ((mask2 & 128) != 0) {
+         BHU3200_CHECK_MOUNTING = instance.BHU3200_CHECK_MOUNTING;
       }
 
-      if ((var47 & 256) != 0) {
-         var41 = var0.MISC_UPDATE_SOFTWARE;
+      if ((mask2 & 256) != 0) {
+         MISC_UPDATE_SOFTWARE = instance.MISC_UPDATE_SOFTWARE;
       }
 
-      if ((var47 & 512) != 0) {
-         var42 = var0.MISC_PERFORM_TEST_DRIVE;
+      if ((mask2 & 512) != 0) {
+         MISC_PERFORM_TEST_DRIVE = instance.MISC_PERFORM_TEST_DRIVE;
       }
 
-      if ((var47 & 1024) != 0) {
-         var43 = var0.MISC_CHECK_WALK_ASSIST_AND_LIGHT;
+      if ((mask2 & 1024) != 0) {
+         MISC_CHECK_WALK_ASSIST_AND_LIGHT = instance.MISC_CHECK_WALK_ASSIST_AND_LIGHT;
       }
 
-      if ((var47 & 2048) != 0) {
-         var44 = var0.MISC_CHECK_LIGHT;
+      if ((mask2 & 2048) != 0) {
+         MISC_CHECK_LIGHT = instance.MISC_CHECK_LIGHT;
       }
 
-      if ((var47 & 4096) != 0) {
-         var45 = var0.MISC_UPDATE_SERVICE_INTERVAL;
+      if ((mask2 & 4096) != 0) {
+         MISC_UPDATE_SERVICE_INTERVAL = instance.MISC_UPDATE_SERVICE_INTERVAL;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45
+      return instance.copy(
+         HEAD_UNIT_CHECK_DESIGN_COVER,
+         HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE,
+         HEAD_UNIT_CHECK_BUTTONS,
+         HEAD_UNIT_CHECK_CONTACTS,
+         HEAD_UNIT_CHECK_MOUNTING,
+         HEAD_UNIT_CHECK_CABLES,
+         REMOTE_CONTROL_TURN_ON_OFF,
+         REMOTE_CONTROL_CHECK_BUTTONS,
+         REMOTE_CONTROL_CHECK_MOUNTING,
+         REMOTE_CONTROL_CHECK_CABLES,
+         REMOTE_CONTROL_CHECK_DESIGN_COVER,
+         BATTERY_CHECK_MOUNTING_AND_LOCK,
+         BATTERY_CHECK_TURN_ON_OFF_BIKE,
+         BATTERY_CHECK_COVER_CAP,
+         BATTERY_CHECK_HOUSING,
+         BATTERY_CHECK_CABLES_AND_CONTACTS,
+         DRIVE_UNIT_CHECK_DESIGN_COVER,
+         DRIVE_UNIT_CHECK_MOUNTING,
+         DRIVE_UNIT_CHECK_CRANK_GUIDES,
+         DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS,
+         DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING,
+         DRIVE_UNIT_CHECK_CHAINRING_DAMAGED,
+         DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE,
+         DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION,
+         ABS_CHECK_INDICATOR_LAMP_WORKING,
+         ABS_CHECK_CONTROL_UNIT_MOUNTING,
+         ABS_CHECK_CONTROL_UNIT_DAMAGED,
+         ABS_CHECK_SPEED_SENSORS,
+         ABS_CHECK_CABLES,
+         ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE,
+         BCM_CHECK_HOUSING,
+         BCM_CHECK_MOUNTING,
+         BCM_CHECK_CABLES,
+         BCM_CHECK_CONNECTIONS,
+         BRC3300_CHECK_BUTTONS,
+         BRC3300_CHECK_MOUNTING,
+         BRC3300_CHECK_CABLES,
+         BHU3200_CHECK_HOUSING,
+         BHU3200_CHECK_CONTACTS,
+         BHU3200_CHECK_MOUNTING,
+         MISC_UPDATE_SOFTWARE,
+         MISC_PERFORM_TEST_DRIVE,
+         MISC_CHECK_WALK_ASSIST_AND_LIGHT,
+         MISC_CHECK_LIGHT,
+         MISC_UPDATE_SERVICE_INTERVAL
       );
    }
 
@@ -1380,96 +1380,96 @@ public final class EntryDetailsInspectionResultServices {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsInspectionResultServices var2)) {
+      } else if (!(other instanceof EntryDetailsInspectionResultServices otherEntryDetailsInspectionResultServices)) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_DESIGN_COVER != var2.HEAD_UNIT_CHECK_DESIGN_COVER) {
+      } else if (this.HEAD_UNIT_CHECK_DESIGN_COVER != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_DESIGN_COVER) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE != var2.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE) {
+      } else if (this.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_BUTTONS != var2.HEAD_UNIT_CHECK_BUTTONS) {
+      } else if (this.HEAD_UNIT_CHECK_BUTTONS != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_BUTTONS) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_CONTACTS != var2.HEAD_UNIT_CHECK_CONTACTS) {
+      } else if (this.HEAD_UNIT_CHECK_CONTACTS != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_CONTACTS) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_MOUNTING != var2.HEAD_UNIT_CHECK_MOUNTING) {
+      } else if (this.HEAD_UNIT_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_MOUNTING) {
          return false;
-      } else if (this.HEAD_UNIT_CHECK_CABLES != var2.HEAD_UNIT_CHECK_CABLES) {
+      } else if (this.HEAD_UNIT_CHECK_CABLES != otherEntryDetailsInspectionResultServices.HEAD_UNIT_CHECK_CABLES) {
          return false;
-      } else if (this.REMOTE_CONTROL_TURN_ON_OFF != var2.REMOTE_CONTROL_TURN_ON_OFF) {
+      } else if (this.REMOTE_CONTROL_TURN_ON_OFF != otherEntryDetailsInspectionResultServices.REMOTE_CONTROL_TURN_ON_OFF) {
          return false;
-      } else if (this.REMOTE_CONTROL_CHECK_BUTTONS != var2.REMOTE_CONTROL_CHECK_BUTTONS) {
+      } else if (this.REMOTE_CONTROL_CHECK_BUTTONS != otherEntryDetailsInspectionResultServices.REMOTE_CONTROL_CHECK_BUTTONS) {
          return false;
-      } else if (this.REMOTE_CONTROL_CHECK_MOUNTING != var2.REMOTE_CONTROL_CHECK_MOUNTING) {
+      } else if (this.REMOTE_CONTROL_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.REMOTE_CONTROL_CHECK_MOUNTING) {
          return false;
-      } else if (this.REMOTE_CONTROL_CHECK_CABLES != var2.REMOTE_CONTROL_CHECK_CABLES) {
+      } else if (this.REMOTE_CONTROL_CHECK_CABLES != otherEntryDetailsInspectionResultServices.REMOTE_CONTROL_CHECK_CABLES) {
          return false;
-      } else if (this.REMOTE_CONTROL_CHECK_DESIGN_COVER != var2.REMOTE_CONTROL_CHECK_DESIGN_COVER) {
+      } else if (this.REMOTE_CONTROL_CHECK_DESIGN_COVER != otherEntryDetailsInspectionResultServices.REMOTE_CONTROL_CHECK_DESIGN_COVER) {
          return false;
-      } else if (this.BATTERY_CHECK_MOUNTING_AND_LOCK != var2.BATTERY_CHECK_MOUNTING_AND_LOCK) {
+      } else if (this.BATTERY_CHECK_MOUNTING_AND_LOCK != otherEntryDetailsInspectionResultServices.BATTERY_CHECK_MOUNTING_AND_LOCK) {
          return false;
-      } else if (this.BATTERY_CHECK_TURN_ON_OFF_BIKE != var2.BATTERY_CHECK_TURN_ON_OFF_BIKE) {
+      } else if (this.BATTERY_CHECK_TURN_ON_OFF_BIKE != otherEntryDetailsInspectionResultServices.BATTERY_CHECK_TURN_ON_OFF_BIKE) {
          return false;
-      } else if (this.BATTERY_CHECK_COVER_CAP != var2.BATTERY_CHECK_COVER_CAP) {
+      } else if (this.BATTERY_CHECK_COVER_CAP != otherEntryDetailsInspectionResultServices.BATTERY_CHECK_COVER_CAP) {
          return false;
-      } else if (this.BATTERY_CHECK_HOUSING != var2.BATTERY_CHECK_HOUSING) {
+      } else if (this.BATTERY_CHECK_HOUSING != otherEntryDetailsInspectionResultServices.BATTERY_CHECK_HOUSING) {
          return false;
-      } else if (this.BATTERY_CHECK_CABLES_AND_CONTACTS != var2.BATTERY_CHECK_CABLES_AND_CONTACTS) {
+      } else if (this.BATTERY_CHECK_CABLES_AND_CONTACTS != otherEntryDetailsInspectionResultServices.BATTERY_CHECK_CABLES_AND_CONTACTS) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_DESIGN_COVER != var2.DRIVE_UNIT_CHECK_DESIGN_COVER) {
+      } else if (this.DRIVE_UNIT_CHECK_DESIGN_COVER != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_DESIGN_COVER) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_MOUNTING != var2.DRIVE_UNIT_CHECK_MOUNTING) {
+      } else if (this.DRIVE_UNIT_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_MOUNTING) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_CRANK_GUIDES != var2.DRIVE_UNIT_CHECK_CRANK_GUIDES) {
+      } else if (this.DRIVE_UNIT_CHECK_CRANK_GUIDES != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_CRANK_GUIDES) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS != var2.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS) {
+      } else if (this.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING != var2.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING) {
+      } else if (this.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED != var2.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED) {
+      } else if (this.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE != var2.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE) {
+      } else if (this.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE) {
          return false;
-      } else if (this.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION != var2.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION) {
+      } else if (this.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION != otherEntryDetailsInspectionResultServices.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION) {
          return false;
-      } else if (this.ABS_CHECK_INDICATOR_LAMP_WORKING != var2.ABS_CHECK_INDICATOR_LAMP_WORKING) {
+      } else if (this.ABS_CHECK_INDICATOR_LAMP_WORKING != otherEntryDetailsInspectionResultServices.ABS_CHECK_INDICATOR_LAMP_WORKING) {
          return false;
-      } else if (this.ABS_CHECK_CONTROL_UNIT_MOUNTING != var2.ABS_CHECK_CONTROL_UNIT_MOUNTING) {
+      } else if (this.ABS_CHECK_CONTROL_UNIT_MOUNTING != otherEntryDetailsInspectionResultServices.ABS_CHECK_CONTROL_UNIT_MOUNTING) {
          return false;
-      } else if (this.ABS_CHECK_CONTROL_UNIT_DAMAGED != var2.ABS_CHECK_CONTROL_UNIT_DAMAGED) {
+      } else if (this.ABS_CHECK_CONTROL_UNIT_DAMAGED != otherEntryDetailsInspectionResultServices.ABS_CHECK_CONTROL_UNIT_DAMAGED) {
          return false;
-      } else if (this.ABS_CHECK_SPEED_SENSORS != var2.ABS_CHECK_SPEED_SENSORS) {
+      } else if (this.ABS_CHECK_SPEED_SENSORS != otherEntryDetailsInspectionResultServices.ABS_CHECK_SPEED_SENSORS) {
          return false;
-      } else if (this.ABS_CHECK_CABLES != var2.ABS_CHECK_CABLES) {
+      } else if (this.ABS_CHECK_CABLES != otherEntryDetailsInspectionResultServices.ABS_CHECK_CABLES) {
          return false;
-      } else if (this.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE != var2.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE) {
+      } else if (this.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE != otherEntryDetailsInspectionResultServices.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE) {
          return false;
-      } else if (this.BCM_CHECK_HOUSING != var2.BCM_CHECK_HOUSING) {
+      } else if (this.BCM_CHECK_HOUSING != otherEntryDetailsInspectionResultServices.BCM_CHECK_HOUSING) {
          return false;
-      } else if (this.BCM_CHECK_MOUNTING != var2.BCM_CHECK_MOUNTING) {
+      } else if (this.BCM_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.BCM_CHECK_MOUNTING) {
          return false;
-      } else if (this.BCM_CHECK_CABLES != var2.BCM_CHECK_CABLES) {
+      } else if (this.BCM_CHECK_CABLES != otherEntryDetailsInspectionResultServices.BCM_CHECK_CABLES) {
          return false;
-      } else if (this.BCM_CHECK_CONNECTIONS != var2.BCM_CHECK_CONNECTIONS) {
+      } else if (this.BCM_CHECK_CONNECTIONS != otherEntryDetailsInspectionResultServices.BCM_CHECK_CONNECTIONS) {
          return false;
-      } else if (this.BRC3300_CHECK_BUTTONS != var2.BRC3300_CHECK_BUTTONS) {
+      } else if (this.BRC3300_CHECK_BUTTONS != otherEntryDetailsInspectionResultServices.BRC3300_CHECK_BUTTONS) {
          return false;
-      } else if (this.BRC3300_CHECK_MOUNTING != var2.BRC3300_CHECK_MOUNTING) {
+      } else if (this.BRC3300_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.BRC3300_CHECK_MOUNTING) {
          return false;
-      } else if (this.BRC3300_CHECK_CABLES != var2.BRC3300_CHECK_CABLES) {
+      } else if (this.BRC3300_CHECK_CABLES != otherEntryDetailsInspectionResultServices.BRC3300_CHECK_CABLES) {
          return false;
-      } else if (this.BHU3200_CHECK_HOUSING != var2.BHU3200_CHECK_HOUSING) {
+      } else if (this.BHU3200_CHECK_HOUSING != otherEntryDetailsInspectionResultServices.BHU3200_CHECK_HOUSING) {
          return false;
-      } else if (this.BHU3200_CHECK_CONTACTS != var2.BHU3200_CHECK_CONTACTS) {
+      } else if (this.BHU3200_CHECK_CONTACTS != otherEntryDetailsInspectionResultServices.BHU3200_CHECK_CONTACTS) {
          return false;
-      } else if (this.BHU3200_CHECK_MOUNTING != var2.BHU3200_CHECK_MOUNTING) {
+      } else if (this.BHU3200_CHECK_MOUNTING != otherEntryDetailsInspectionResultServices.BHU3200_CHECK_MOUNTING) {
          return false;
-      } else if (this.MISC_UPDATE_SOFTWARE != var2.MISC_UPDATE_SOFTWARE) {
+      } else if (this.MISC_UPDATE_SOFTWARE != otherEntryDetailsInspectionResultServices.MISC_UPDATE_SOFTWARE) {
          return false;
-      } else if (this.MISC_PERFORM_TEST_DRIVE != var2.MISC_PERFORM_TEST_DRIVE) {
+      } else if (this.MISC_PERFORM_TEST_DRIVE != otherEntryDetailsInspectionResultServices.MISC_PERFORM_TEST_DRIVE) {
          return false;
-      } else if (this.MISC_CHECK_WALK_ASSIST_AND_LIGHT != var2.MISC_CHECK_WALK_ASSIST_AND_LIGHT) {
+      } else if (this.MISC_CHECK_WALK_ASSIST_AND_LIGHT != otherEntryDetailsInspectionResultServices.MISC_CHECK_WALK_ASSIST_AND_LIGHT) {
          return false;
       } else {
-         return this.MISC_CHECK_LIGHT != var2.MISC_CHECK_LIGHT ? false : this.MISC_UPDATE_SERVICE_INTERVAL == var2.MISC_UPDATE_SERVICE_INTERVAL;
+         return this.MISC_CHECK_LIGHT != otherEntryDetailsInspectionResultServices.MISC_CHECK_LIGHT ? false : this.MISC_UPDATE_SERVICE_INTERVAL == otherEntryDetailsInspectionResultServices.MISC_UPDATE_SERVICE_INTERVAL;
       }
    }
 

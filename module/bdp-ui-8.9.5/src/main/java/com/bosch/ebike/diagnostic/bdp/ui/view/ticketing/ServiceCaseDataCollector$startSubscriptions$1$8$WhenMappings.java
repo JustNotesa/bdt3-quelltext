@@ -9,11 +9,11 @@ public final class ServiceCaseDataCollector$startSubscriptions$1$8$WhenMappings 
    public static final int[] $EnumSwitchMapping$0;
 
    static {
-      int[] var0 = new int[BikeGeneration.values().length];
-      var0[BikeGeneration.BES2.ordinal()] = 1;
-      var0[BikeGeneration.BES3.ordinal()] = 2;
-      var0[BikeGeneration.NONE.ordinal()] = 3;
-      var0[BikeGeneration.AMBIGUOUS.ordinal()] = 4;
-      $EnumSwitchMapping$0 = var0;
+      int[] enumSwitchMapping = new int[BikeGeneration.values().length];
+      enumSwitchMapping[BikeGeneration.BES2.ordinal()] = 1;
+      enumSwitchMapping[BikeGeneration.BES3.ordinal()] = 2;
+      enumSwitchMapping[BikeGeneration.NONE.ordinal()] = 3;
+      enumSwitchMapping[BikeGeneration.AMBIGUOUS.ordinal()] = 4;
+      $EnumSwitchMapping$0 = enumSwitchMapping;
    }
 }

@@ -37,25 +37,25 @@ public final class ServiceInspectionSourceBes3$toServiceInspectionComponent$lamb
    final String $serialNumber$inlined;
 
    public ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1(
-      Flow var1, InspectionCategoryType var2, TYPE_VARIANT var3, String var4
+      Flow flow, InspectionCategoryType category, TYPE_VARIANT typeVariant, String serialNumber
    ) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$category$inlined = var2;
-      this.$typeVariant$inlined = var3;
-      this.$serialNumber$inlined = var4;
+      this.$this_unsafeTransform$inlined = flow;
+      this.$category$inlined = category;
+      this.$typeVariant$inlined = typeVariant;
+      this.$serialNumber$inlined = serialNumber;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(
             new ServiceInspectionSourceBes3$toServiceInspectionComponent$lambda$4$$inlined$map$1$$2(
                $this$unsafeTransform_u24lambda_u2d0, this.$category$inlined, this.$typeVariant$inlined, this.$serialNumber$inlined
             ),
             $completion
          );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

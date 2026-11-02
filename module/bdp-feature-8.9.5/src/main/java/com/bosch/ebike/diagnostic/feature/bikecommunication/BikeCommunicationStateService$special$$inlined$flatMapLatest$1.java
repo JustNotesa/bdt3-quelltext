@@ -40,46 +40,46 @@ public final class BikeCommunicationStateService$special$$inlined$flatMapLatest$
    Object L$1;
    final BikeCommunicationStateService this$0;
 
-   public BikeCommunicationStateService$special$$inlined$flatMapLatest$1(Continuation $completion, BikeCommunicationStateService var2) {
+   public BikeCommunicationStateService$special$$inlined$flatMapLatest$1(Continuation $completion, BikeCommunicationStateService service) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
-            FlowCollector var5;
-            Flow var10;
+            FlowCollector collector;
+            Flow flow;
             label17: {
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                Object it = this.L$1;
-               var5 = $this$transformLatest;
+               collector = $this$transformLatest;
                BikeGeneration itx = (BikeGeneration)it;
-               BikeInformationService var10000 = BikeCommunicationStateService.access$getImpl(this.this$0, itx);
-               if (var10000 != null) {
-                  BikeInformationService itxx = var10000;
-                  var10 = FlowKt.combine(
+               BikeInformationService bikeService = BikeCommunicationStateService.access$getImpl(this.this$0, itx);
+               if (bikeService != null) {
+                  BikeInformationService itxx = bikeService;
+                  flow = FlowKt.combine(
                      itxx.getBikeConnected(),
                      itxx.getOpenRequestCount(),
                      itxx.getReadingOutOther(),
                      BikeCommunicationStateService.communicationState$1$1$2.INSTANCE
                   );
-                  if (var10 != null) {
+                  if (flow != null) {
                      break label17;
                   }
                }
 
-               var10 = FlowKt.flowOf(new CommunicationState(false, 0, false));
+               flow = FlowKt.flowOf(new CommunicationState(false, 0, false));
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, flow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -94,9 +94,9 @@ public final class BikeCommunicationStateService$special$$inlined$flatMapLatest$
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super CommunicationState> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      BikeCommunicationStateService$special$$inlined$flatMapLatest$1 var4 = new BikeCommunicationStateService$special$$inlined$flatMapLatest$1(p3, this.this$0);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      BikeCommunicationStateService$special$$inlined$flatMapLatest$1 lambda = new BikeCommunicationStateService$special$$inlined$flatMapLatest$1(p3, this.this$0);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

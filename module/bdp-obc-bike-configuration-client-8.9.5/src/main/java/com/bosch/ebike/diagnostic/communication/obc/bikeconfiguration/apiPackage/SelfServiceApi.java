@@ -79,8 +79,8 @@ public final class SelfServiceApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public SelfServiceApi(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
+   public SelfServiceApi(String basePath, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath));
    }
 
    @NotNull
@@ -94,12 +94,12 @@ public final class SelfServiceApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.Success<*>"
             );
-            Object var7 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var7,
+               successData,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.modelPackage.GenericContainerResponse"
             );
-            return (GenericContainerResponse)var7;
+            return (GenericContainerResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -110,32 +110,32 @@ public final class SelfServiceApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var8 = localVarError.getStatusCode();
-            String var9 = localVarError.getMessage();
-            if (var9 == null) {
-               var9 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var6 = new ClientException("Client error : " + var8 + " " + var9, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -162,11 +162,11 @@ public final class SelfServiceApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
       localVariableHeaders.put("Content-Type", "application/json");
-      String var6 = userAgent;
-      String $this$datetimePostRequestConfig_u24lambda_u2d0 = var6;
+      String userAgentValue = userAgent;
+      String $this$datetimePostRequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$datetimePostRequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var9 = RequestMethod.POST;
-      return new RequestConfig<>(var9, "/datetime", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/datetime", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public SelfServiceApi() {
@@ -207,10 +207,10 @@ public final class SelfServiceApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = SelfServiceApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = SelfServiceApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -251,13 +251,13 @@ public final class SelfServiceApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.bikeconfiguration.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

@@ -164,25 +164,25 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       }
 
       public static ServiceCaseServiceAddress.CaseParameters copy$default(
-         ServiceCaseServiceAddress.CaseParameters var0, String var1, Map var2, Map var3, ThrowingConsumer var4, int var5, Object var6
+         ServiceCaseServiceAddress.CaseParameters original, String dealerReportJson, Map bctBbpData, Map metaData, ThrowingConsumer browseTo, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.dealerReportJson;
+         if ((mask & 1) != 0) {
+            dealerReportJson = original.dealerReportJson;
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.bctBbpData;
+         if ((mask & 2) != 0) {
+            bctBbpData = original.bctBbpData;
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.metaData;
+         if ((mask & 4) != 0) {
+            metaData = original.metaData;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.browseTo;
+         if ((mask & 8) != 0) {
+            browseTo = original.browseTo;
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return original.copy(dealerReportJson, bctBbpData, metaData, browseTo);
       }
 
       @NotNull
@@ -211,14 +211,14 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ServiceCaseServiceAddress.CaseParameters var2)) {
+         } else if (!(other instanceof ServiceCaseServiceAddress.CaseParameters caseParameters)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.dealerReportJson, var2.dealerReportJson)) {
+         } else if (!Intrinsics.areEqual(this.dealerReportJson, caseParameters.dealerReportJson)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bctBbpData, var2.bctBbpData)) {
+         } else if (!Intrinsics.areEqual(this.bctBbpData, caseParameters.bctBbpData)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.metaData, var2.metaData) ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
+            return !Intrinsics.areEqual(this.metaData, caseParameters.metaData) ? false : Intrinsics.areEqual(this.browseTo, caseParameters.browseTo);
          }
       }
    }
@@ -297,13 +297,13 @@ public final class ServiceCaseServiceAddress extends AddressBook {
          }
 
          public static ServiceCaseServiceAddress.Errors.HttpError copy$default(
-            ServiceCaseServiceAddress.Errors.HttpError var0, String var1, int var2, Object var3
+            ServiceCaseServiceAddress.Errors.HttpError original, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = original.msg;
             }
 
-            return var0.copy(var1);
+            return original.copy(msg);
          }
 
          @NotNull
@@ -322,7 +322,7 @@ public final class ServiceCaseServiceAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceCaseServiceAddress.Errors.HttpError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceCaseServiceAddress.Errors.HttpError httpError) ? false : Intrinsics.areEqual(this.msg, httpError.msg);
             }
          }
       }
@@ -379,13 +379,13 @@ public final class ServiceCaseServiceAddress extends AddressBook {
          }
 
          public static ServiceCaseServiceAddress.Errors.InvalidCaseId copy$default(
-            ServiceCaseServiceAddress.Errors.InvalidCaseId var0, String var1, int var2, Object var3
+            ServiceCaseServiceAddress.Errors.InvalidCaseId original, String msg, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.msg;
+            if ((mask & 1) != 0) {
+               msg = original.msg;
             }
 
-            return var0.copy(var1);
+            return original.copy(msg);
          }
 
          @NotNull
@@ -404,7 +404,7 @@ public final class ServiceCaseServiceAddress extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof ServiceCaseServiceAddress.Errors.InvalidCaseId var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+               return !(other instanceof ServiceCaseServiceAddress.Errors.InvalidCaseId invalidCaseId) ? false : Intrinsics.areEqual(this.msg, invalidCaseId.msg);
             }
          }
       }
@@ -629,17 +629,17 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       }
 
       public static ServiceCaseServiceAddress.SearchParameters copy$default(
-         ServiceCaseServiceAddress.SearchParameters var0, String var1, ThrowingConsumer var2, int var3, Object var4
+         ServiceCaseServiceAddress.SearchParameters original, String searchString, ThrowingConsumer browseTo, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.searchString;
+         if ((mask & 1) != 0) {
+            searchString = original.searchString;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.browseTo;
+         if ((mask & 2) != 0) {
+            browseTo = original.browseTo;
          }
 
-         return var0.copy(var1, var2);
+         return original.copy(searchString, browseTo);
       }
 
       @NotNull
@@ -658,10 +658,10 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ServiceCaseServiceAddress.SearchParameters var2)) {
+         } else if (!(other instanceof ServiceCaseServiceAddress.SearchParameters searchParameters)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.searchString, var2.searchString) ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
+            return !Intrinsics.areEqual(this.searchString, searchParameters.searchString) ? false : Intrinsics.areEqual(this.browseTo, searchParameters.browseTo);
          }
       }
    }
@@ -800,29 +800,29 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       }
 
       public static ServiceCaseServiceAddress.UpdateCaseSpParameters copy$default(
-         ServiceCaseServiceAddress.UpdateCaseSpParameters var0, String var1, String var2, Map var3, Map var4, ThrowingConsumer var5, int var6, Object var7
+         ServiceCaseServiceAddress.UpdateCaseSpParameters original, String id, String dealerReportJson, Map bctBbpData, Map metaData, ThrowingConsumer browseTo, int mask, Object marker
       ) {
-         if ((var6 & 1) != 0) {
-            var1 = var0.id;
+         if ((mask & 1) != 0) {
+            id = original.id;
          }
 
-         if ((var6 & 2) != 0) {
-            var2 = var0.dealerReportJson;
+         if ((mask & 2) != 0) {
+            dealerReportJson = original.dealerReportJson;
          }
 
-         if ((var6 & 4) != 0) {
-            var3 = var0.bctBbpData;
+         if ((mask & 4) != 0) {
+            bctBbpData = original.bctBbpData;
          }
 
-         if ((var6 & 8) != 0) {
-            var4 = var0.metaData;
+         if ((mask & 8) != 0) {
+            metaData = original.metaData;
          }
 
-         if ((var6 & 16) != 0) {
-            var5 = var0.browseTo;
+         if ((mask & 16) != 0) {
+            browseTo = original.browseTo;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5);
+         return original.copy(id, dealerReportJson, bctBbpData, metaData, browseTo);
       }
 
       @NotNull
@@ -854,16 +854,16 @@ public final class ServiceCaseServiceAddress extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ServiceCaseServiceAddress.UpdateCaseSpParameters var2)) {
+         } else if (!(other instanceof ServiceCaseServiceAddress.UpdateCaseSpParameters updateCaseSpParameters)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+         } else if (!Intrinsics.areEqual(this.id, updateCaseSpParameters.id)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.dealerReportJson, var2.dealerReportJson)) {
+         } else if (!Intrinsics.areEqual(this.dealerReportJson, updateCaseSpParameters.dealerReportJson)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bctBbpData, var2.bctBbpData)) {
+         } else if (!Intrinsics.areEqual(this.bctBbpData, updateCaseSpParameters.bctBbpData)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.metaData, var2.metaData) ? false : Intrinsics.areEqual(this.browseTo, var2.browseTo);
+            return !Intrinsics.areEqual(this.metaData, updateCaseSpParameters.metaData) ? false : Intrinsics.areEqual(this.browseTo, updateCaseSpParameters.browseTo);
          }
       }
    }

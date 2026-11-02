@@ -1,11 +1,11 @@
 package com.bosch.ebike.diagnostic.adapter.bes2.communication.uds;
 
 public interface UsbTransportLayer {
-   byte[] sendRequest(byte[] var1, long var2, long var4);
+   byte[] sendRequest(byte[] requestBuffer, long waitTimeBetweenWriteRead, long readTimeout);
 
-   byte[] readResponse(long var1);
+   byte[] readResponse(long readTimeout);
 
-   boolean writeRequest(byte[] var1, boolean var2);
+   boolean writeRequest(byte[] requestBuffer, boolean clearResponseBuffer);
 
-   void setMinimumMessageInterval(long var1);
+   void setMinimumMessageInterval(long delay);
 }

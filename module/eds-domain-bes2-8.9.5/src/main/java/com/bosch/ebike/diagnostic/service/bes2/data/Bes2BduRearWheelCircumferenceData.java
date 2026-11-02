@@ -75,16 +75,16 @@ public final class Bes2BduRearWheelCircumferenceData {
       return new Bes2BduRearWheelCircumferenceData(value, checksum, null);
    }
 
-   public static Bes2BduRearWheelCircumferenceData copy$NspxWvw$default(Bes2BduRearWheelCircumferenceData var0, short var1, UShort var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.value;
+   public static Bes2BduRearWheelCircumferenceData copy$NspxWvw$default(Bes2BduRearWheelCircumferenceData this$0, short value, UShort checksum, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         value = this$0.value;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.checksum;
+      if ((mask & 2) != 0) {
+         checksum = this$0.checksum;
       }
 
-      return var0.copy$NspxWvw(var1, var2);
+      return this$0.copy$NspxWvw(value, checksum);
    }
 
    @NotNull
@@ -103,10 +103,10 @@ public final class Bes2BduRearWheelCircumferenceData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2BduRearWheelCircumferenceData var2)) {
+      } else if (!(other instanceof Bes2BduRearWheelCircumferenceData otherBes2BduRearWheelCircumferenceData)) {
          return false;
       } else {
-         return this.value != var2.value ? false : Intrinsics.areEqual(this.checksum, var2.checksum);
+         return this.value != otherBes2BduRearWheelCircumferenceData.value ? false : Intrinsics.areEqual(this.checksum, otherBes2BduRearWheelCircumferenceData.checksum);
       }
    }
 

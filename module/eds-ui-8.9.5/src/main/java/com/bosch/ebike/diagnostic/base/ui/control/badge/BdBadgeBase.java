@@ -8,19 +8,19 @@ import javafx.beans.property.ReadOnlyBooleanProperty;
 public interface BdBadgeBase extends ControlLabelImpl, ControlInfoImpl {
    DoubleProperty indentXProperty();
 
-   void setIndentX(double var1);
+   void setIndentX(double indentX);
 
    double getIndentX();
 
    DoubleProperty indentYProperty();
 
-   void setIndentY(double var1);
+   void setIndentY(double indentY);
 
    double getIndentY();
 
    DoubleProperty radiusPaddingProperty();
 
-   void setRadiusPadding(double var1);
+   void setRadiusPadding(double radiusPadding);
 
    double getRadiusPadding();
 

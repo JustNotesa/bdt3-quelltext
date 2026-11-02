@@ -131,9 +131,9 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
    @NotNull
    @Override
    public ErrorResult getAbortedReason() {
-      ErrorResult var10000 = this.delegate.getAbortedReason();
-      Intrinsics.checkNotNullExpressionValue(var10000, "delegate.getAbortedReason()");
-      return var10000;
+      ErrorResult abortedReason = this.delegate.getAbortedReason();
+      Intrinsics.checkNotNullExpressionValue(abortedReason, "delegate.getAbortedReason()");
+      return abortedReason;
    }
 
    @Override
@@ -174,25 +174,25 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
    @NotNull
    @Override
    public List<DoubleConsumer> getProgressSubscribers() {
-      List var10000 = this.delegate.getProgressSubscribers();
-      Intrinsics.checkNotNullExpressionValue(var10000, "delegate.progressSubscribers");
-      return var10000;
+      List progressSubscribers = this.delegate.getProgressSubscribers();
+      Intrinsics.checkNotNullExpressionValue(progressSubscribers, "delegate.progressSubscribers");
+      return progressSubscribers;
    }
 
    @NotNull
    @Override
    public List<Consumer<Boolean>> getCompletedSubscribers() {
-      List var10000 = this.delegate.getCompletedSubscribers();
-      Intrinsics.checkNotNullExpressionValue(var10000, "delegate.completedSubscribers");
-      return var10000;
+      List completedSubscribers = this.delegate.getCompletedSubscribers();
+      Intrinsics.checkNotNullExpressionValue(completedSubscribers, "delegate.completedSubscribers");
+      return completedSubscribers;
    }
 
    @NotNull
    @Override
    public List<Consumer<ErrorResult>> getAbortedSubscribers() {
-      List var10000 = this.delegate.getAbortedSubscribers();
-      Intrinsics.checkNotNullExpressionValue(var10000, "delegate.abortedSubscribers");
-      return var10000;
+      List abortedSubscribers = this.delegate.getAbortedSubscribers();
+      Intrinsics.checkNotNullExpressionValue(abortedSubscribers, "delegate.abortedSubscribers");
+      return abortedSubscribers;
    }
 
    private static final void init$lambda$0(SubscribableProgressWithTimeout this$0, Boolean c) {
@@ -238,15 +238,15 @@ public final class SubscribableProgressWithTimeout extends SubscribableProgress 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               long var10000 = SubscribableProgressWithTimeout.access$getTimeoutMs$p(this.this$0);
-               Continuation var10001 = this;
+               long timeoutMs = SubscribableProgressWithTimeout.access$getTimeoutMs$p(this.this$0);
+               Continuation continuation = this;
                this.label = 1;
-               if (DelayKt.delay(var10000, var10001) == var2) {
-                  return var2;
+               if (DelayKt.delay(timeoutMs, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:

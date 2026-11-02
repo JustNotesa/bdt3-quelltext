@@ -47,6 +47,6 @@ public class DeleteBleDevice extends BdJavaViewPopup<BdSimplePopupView, BdSimple
    }
 
    public interface Provider {
-      DeleteBleDevice get(Consumer<Boolean> var1);
+      DeleteBleDevice get(Consumer<Boolean> consumer);
    }
 }

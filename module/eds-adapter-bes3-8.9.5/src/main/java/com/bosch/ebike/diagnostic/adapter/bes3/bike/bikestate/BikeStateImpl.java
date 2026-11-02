@@ -243,9 +243,9 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
    }
 
    static Object forceUpdate$suspendImpl(BikeStateImpl $this, boolean inForeground, Continuation $completion) {
-      Continuation var3 = $completion;
-      SafeContinuation var4 = new SafeContinuation(IntrinsicsKt.intercepted(var3));
-      Continuation cont = var4;
+      Continuation uninterceptedContinuation = $completion;
+      SafeContinuation safeContinuation = new SafeContinuation(IntrinsicsKt.intercepted(uninterceptedContinuation));
+      Continuation cont = safeContinuation;
       $this.messageBusScheduler
          .receiveRequest(
             new ReadRequest<>(
@@ -257,12 +257,12 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
             )
          )
          .handleLeft(new BikeStateImpl.forceUpdate$2$2<>(cont));
-      Object var10000 = var4.getOrThrow();
-      if (var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
+      Object updateResult = safeContinuation.getOrThrow();
+      if (updateResult == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
          DebugProbesKt.probeCoroutineSuspended($completion);
       }
 
-      return var10000;
+      return updateResult;
    }
 
    public final void reset() {
@@ -287,17 +287,17 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
    protected final Either<ErrorResult, T> updateCacheFromBike(@NotNull Either<ErrorResult, K> $this$updateCacheFromBike, @NotNull String actionName) {
       Intrinsics.checkNotNullParameter($this$updateCacheFromBike, "<this>");
       Intrinsics.checkNotNullParameter(actionName, "actionName");
-      Either var10001 = $this$updateCacheFromBike.guard(lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$1(this, lp$0), lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$2(lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10001, "this.guard({\n      compo\u2026vice.RetiredRequest\n    }");
-      return this.updateCacheFromBikeInternal(var10001, actionName);
+      Either guardedResult = $this$updateCacheFromBike.guard(lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$1(this, lp$0), lp$0 -> BikeStateImpl.updateCacheFromBike$lambda$2(lp$0));
+      Intrinsics.checkNotNullExpressionValue(guardedResult, "this.guard({\n      compo\u2026vice.RetiredRequest\n    }");
+      return this.updateCacheFromBikeInternal(guardedResult, actionName);
    }
 
    private final Either<ErrorResult, T> updateCacheFromBikeInternal(Either<ErrorResult, K> $this$updateCacheFromBikeInternal, String actionName) {
       Either result = $this$updateCacheFromBikeInternal.andThen(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$3(this, lp$0));
       result.observeLeft(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$4(this, actionName, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0)).observeRight(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$5(actionName, this, (kotlin.Pair)lp$0));
-      Either var10000 = result.mapRight(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$6((KProperty1)BikeStateImpl.updateCacheFromBikeInternal$3.INSTANCE, (Pair)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "result.mapRight(Pair<K, T & Any>::second)");
-      return var10000;
+      Either mappedResult = result.mapRight(lp$0 -> BikeStateImpl.updateCacheFromBikeInternal$lambda$6((KProperty1)BikeStateImpl.updateCacheFromBikeInternal$3.INSTANCE, (Pair)lp$0));
+      Intrinsics.checkNotNullExpressionValue(mappedResult, "result.mapRight(Pair<K, T & Any>::second)");
+      return mappedResult;
    }
 
    @NotNull
@@ -326,11 +326,11 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
    private static final void updateCacheFromBikeInternal$lambda$4(BikeStateImpl this$0, String $actionName, ErrorResult error) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($actionName, "$actionName");
-      ErrorResult var3 = error;
-      if (var3 instanceof MessageBusError) {
+      ErrorResult errorResult = error;
+      if (errorResult instanceof MessageBusError) {
          LOGGER.warn("Issue when reading datapoint '{}' -> '{}'", DataPointExtensionsKt.getName(this$0.dp), ((MessageBusError)error).getStatusCode());
          this$0.reset();
-      } else if (Intrinsics.areEqual(var3, RetiredRequest.INSTANCE)) {
+      } else if (Intrinsics.areEqual(errorResult, RetiredRequest.INSTANCE)) {
          LOGGER.trace(
             "{}: Component was disconnected, so our request "
                + this$0
@@ -342,11 +342,11 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       }
    }
 
-   private static final void updateCacheFromBikeInternal$lambda$5(String $actionName, BikeStateImpl this$0, Pair var2) {
+   private static final void updateCacheFromBikeInternal$lambda$5(String $actionName, BikeStateImpl this$0, Pair valuePair) {
       Intrinsics.checkNotNullParameter($actionName, "$actionName");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Object originalData = var2.component1();
-      Object convertedData = var2.component2();
+      Object originalData = valuePair.component1();
+      Object convertedData = valuePair.component2();
       LOGGER.debug($actionName + " datapoint '{}' -> '{}'", DataPointExtensionsKt.getName(this$0.dp), convertedData);
       ((MutableStateFlow)this$0.stateDelegate).setValue(convertedData);
       this$0._rawValue.setValue(originalData);
@@ -432,17 +432,17 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Either readResult = (Either)this.L$0;
-               CoroutineContext var10000 = BikeStateImpl.access$getSingleThreadedScheduler$p(this.this$0);
-               Function2 var10001 = new BikeStateImpl.forceUpdate$2$1.$1(this.this$0, readResult, this.$cont, null);
-               Continuation var10002 = this;
+               CoroutineContext singleThreadedScheduler = BikeStateImpl.access$getSingleThreadedScheduler$p(this.this$0);
+               Function2 block = new BikeStateImpl.forceUpdate$2$1.$1(this.this$0, readResult, this.$cont, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(singleThreadedScheduler, block, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -458,9 +458,9 @@ public class BikeStateImpl<K, T> implements BikeState<T>, StateFlow<T> {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeStateImpl.forceUpdate$2$1 var3 = new BikeStateImpl.forceUpdate$2$1(this.this$0, this.$cont, $completion);
-         var3.L$0 = value;
-         return var3;
+         BikeStateImpl.forceUpdate$2$1 continuation = new BikeStateImpl.forceUpdate$2$1(this.this$0, this.$cont, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

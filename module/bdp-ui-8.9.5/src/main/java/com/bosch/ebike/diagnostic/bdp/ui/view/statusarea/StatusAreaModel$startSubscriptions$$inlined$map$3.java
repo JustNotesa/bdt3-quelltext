@@ -35,17 +35,17 @@ public final class StatusAreaModel$startSubscriptions$$inlined$map$3 implements 
    final Flow $this_unsafeTransform$inlined;
    final StatusAreaModel this$0;
 
-   public StatusAreaModel$startSubscriptions$$inlined$map$3(Flow var1, StatusAreaModel var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public StatusAreaModel$startSubscriptions$$inlined$map$3(Flow source, StatusAreaModel service) {
+      this.$this_unsafeTransform$inlined = source;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object result = this.$this_unsafeTransform$inlined
          .collect(new StatusAreaModel$startSubscriptions$$inlined$map$3$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

@@ -66,8 +66,8 @@ public final class UpdateSetBikeComponent {
       this.productLine = productLine;
    }
 
-   public UpdateSetBikeComponent(String var1, String var2, String var3, String var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? null : var4));
+   public UpdateSetBikeComponent(String productCode, String softwareVersion, String hardwareVersion, String productLine, int mask, DefaultConstructorMarker marker) {
+      this(productCode, softwareVersion, hardwareVersion, ((mask & 8) != 0 ? null : productLine));
    }
 
    @NotNull
@@ -123,24 +123,24 @@ public final class UpdateSetBikeComponent {
       return new UpdateSetBikeComponent(productCode, softwareVersion, hardwareVersion, productLine);
    }
 
-   public static UpdateSetBikeComponent copy$default(UpdateSetBikeComponent var0, String var1, String var2, String var3, String var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.productCode;
+   public static UpdateSetBikeComponent copy$default(UpdateSetBikeComponent self, String productCode, String softwareVersion, String hardwareVersion, String productLine, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.softwareVersion;
+      if ((mask & 2) != 0) {
+         softwareVersion = self.softwareVersion;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.hardwareVersion;
+      if ((mask & 4) != 0) {
+         hardwareVersion = self.hardwareVersion;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.productLine;
+      if ((mask & 8) != 0) {
+         productLine = self.productLine;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(productCode, softwareVersion, hardwareVersion, productLine);
    }
 
    @NotNull
@@ -172,13 +172,13 @@ public final class UpdateSetBikeComponent {
       } else if (!(other instanceof UpdateSetBikeComponent)) {
          return false;
       } else {
-         UpdateSetBikeComponent var2 = (UpdateSetBikeComponent)other;
-         if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+         UpdateSetBikeComponent otherComponent = (UpdateSetBikeComponent)other;
+         if (!Intrinsics.areEqual(this.productCode, otherComponent.productCode)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.softwareVersion, var2.softwareVersion)) {
+         } else if (!Intrinsics.areEqual(this.softwareVersion, otherComponent.softwareVersion)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.hardwareVersion, var2.hardwareVersion) ? false : Intrinsics.areEqual(this.productLine, var2.productLine);
+            return !Intrinsics.areEqual(this.hardwareVersion, otherComponent.hardwareVersion) ? false : Intrinsics.areEqual(this.productLine, otherComponent.productLine);
          }
       }
    }

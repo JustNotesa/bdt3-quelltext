@@ -47,36 +47,36 @@ public final class FileDownloadView extends BdView<FileDownloadViewModel> {
 
    @Override
    protected void doInitialize() {
-      BdText var10000 = this.txtToolbarTitle;
+      BdText txtToolbarTitleValue = this.txtToolbarTitle;
       if (this.txtToolbarTitle == null) {
          Intrinsics.throwUninitializedPropertyAccessException("txtToolbarTitle");
-         var10000 = null;
+         txtToolbarTitleValue = null;
       }
 
-      var10000.textProperty().bind(this.viewModel.txtToolbarTitleProperty());
-      BdProgressBarProperty var1 = this.viewModel.getProgressBarProperty();
-      BdProgressBar var10001 = this.progressBar;
+      txtToolbarTitleValue.textProperty().bind(this.viewModel.txtToolbarTitleProperty());
+      BdProgressBarProperty progressBarProperty = this.viewModel.getProgressBarProperty();
+      BdProgressBar progressBarValue = this.progressBar;
       if (this.progressBar == null) {
          Intrinsics.throwUninitializedPropertyAccessException("progressBar");
-         var10001 = null;
+         progressBarValue = null;
       }
 
-      var1.assign(var10001);
-      BdCalloutProperty var2 = this.viewModel.getCoInfoTextProperty();
-      BdCallout var4 = this.coInfoText;
+      progressBarProperty.assign(progressBarValue);
+      BdCalloutProperty coInfoTextProperty = this.viewModel.getCoInfoTextProperty();
+      BdCallout coInfoTextValue = this.coInfoText;
       if (this.coInfoText == null) {
          Intrinsics.throwUninitializedPropertyAccessException("coInfoText");
-         var4 = null;
+         coInfoTextValue = null;
       }
 
-      var2.assign(var4);
-      BdButtonProperty var3 = this.viewModel.getBtnToolbarCloseProperty();
-      BdButton var5 = this.btnToolbarClose;
+      coInfoTextProperty.assign(coInfoTextValue);
+      BdButtonProperty btnToolbarCloseProperty = this.viewModel.getBtnToolbarCloseProperty();
+      BdButton btnToolbarCloseValue = this.btnToolbarClose;
       if (this.btnToolbarClose == null) {
          Intrinsics.throwUninitializedPropertyAccessException("btnToolbarClose");
-         var5 = null;
+         btnToolbarCloseValue = null;
       }
 
-      var3.assign(var5);
+      btnToolbarCloseProperty.assign(btnToolbarCloseValue);
    }
 }

@@ -44,15 +44,15 @@ public final class AssistModeDataUtil {
          ListIterator iterator$iv = $this$foldRight$iv.listIterator($this$foldRight$iv.size());
 
          while (iterator$iv.hasPrevious()) {
-            Object var10000 = iterator$iv.previous();
+            Object foldValue = iterator$iv.previous();
             Object name = accumulator$iv;
-            AssistModeData data = (AssistModeData)var10000;
-            var10000 = name;
+            AssistModeData data = (AssistModeData)foldValue;
+            foldValue = name;
             if (name == null) {
-               var10000 = data != null ? data.getName() : null;
+               foldValue = data != null ? data.getName() : null;
             }
 
-            accumulator$iv = var10000;
+            accumulator$iv = foldValue;
          }
       }
 

@@ -69,9 +69,9 @@ public abstract class AbstractDetailsSource<D extends HardwareDetails<?, ?>> ext
             (Function2<? super CoroutineScope, ? super Continuation<? super D>, ? extends Object>)(new AbstractDetailsSource.getDetailsFlow$1<D>(this, null))
          )
       );
-      Function1 var2 = this.getDetailsMapper();
+      Function1 mapper = this.getDetailsMapper();
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      return new AbstractDetailsSource$getDetailsFlow$$inlined$map$1($this$unsafeTransform$iv$iv, var2);
+      return new AbstractDetailsSource$getDetailsFlow$$inlined$map$1($this$unsafeTransform$iv$iv, mapper);
    }
 
    @NotNull

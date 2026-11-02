@@ -145,12 +145,12 @@ public final class TicketingFactory extends AbstractUiService {
       this.isLoggedIn = new SimpleBooleanProperty(false);
       this.isContextSp = new SimpleBooleanProperty(false);
       this.isContextIbd = new SimpleBooleanProperty(false);
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(TxtProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.sharedTextProperties = (TxtProperties)var10001;
-      var10001 = bdPropertiesFactory.createTextProperties(TicketingFactory.DiagnosticOverviewSharedTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026wSharedTexts::class.java)");
-      this.diagtextProperties = (TicketingFactory.DiagnosticOverviewSharedTexts)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.sharedTextProperties = (TxtProperties)textProperties;
+      textProperties = bdPropertiesFactory.createTextProperties(TicketingFactory.DiagnosticOverviewSharedTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026wSharedTexts::class.java)");
+      this.diagtextProperties = (TicketingFactory.DiagnosticOverviewSharedTexts)textProperties;
    }
 
    /**
@@ -218,31 +218,31 @@ public final class TicketingFactory extends AbstractUiService {
    private final void initCreateServiceCaseButtonProperty(
       BdButtonProperty bdButtonProperty, ObservableBooleanValue isLoggedIn, ObservableBooleanValue isContextIbd
    ) {
-      Callable var10000 = () -> TicketingFactory.initCreateServiceCaseButtonProperty$lambda$2(isContextIbd, this, isLoggedIn);
-      Observable[] var5 = new Observable[]{isLoggedIn, isContextIbd, null};
-      LanguageWrapper var10003 = this.languageWrapper;
+      Callable textSupplier = () -> TicketingFactory.initCreateServiceCaseButtonProperty$lambda$2(isContextIbd, this, isLoggedIn);
+      Observable[] observables = new Observable[]{isLoggedIn, isContextIbd, null};
+      LanguageWrapper languageWrapperValue = this.languageWrapper;
       if (this.languageWrapper == null) {
          Intrinsics.throwUninitializedPropertyAccessException("languageWrapper");
-         var10003 = null;
+         languageWrapperValue = null;
       }
 
-      var5[2] = var10003.selectedLanguageProperty();
-      StringBinding deactivationTextProperty = Bindings.createStringBinding(var10000, var5);
+      observables[2] = languageWrapperValue.selectedLanguageProperty();
+      StringBinding deactivationTextProperty = Bindings.createStringBinding(textSupplier, observables);
       Intrinsics.checkNotNullExpressionValue(deactivationTextProperty, "deactivationTextProperty");
       this.initCommonServiceCaseButtonProperty(bdButtonProperty, deactivationTextProperty);
    }
 
    private final void initEditServiceCaseButtonProperty(BdButtonProperty bdButtonProperty, ObservableBooleanValue isLoggedIn) {
-      Callable var10000 = () -> TicketingFactory.initEditServiceCaseButtonProperty$lambda$3(isLoggedIn, this);
-      Observable[] var4 = new Observable[]{isLoggedIn, null};
-      LanguageWrapper var10003 = this.languageWrapper;
+      Callable textSupplier = () -> TicketingFactory.initEditServiceCaseButtonProperty$lambda$3(isLoggedIn, this);
+      Observable[] observables = new Observable[]{isLoggedIn, null};
+      LanguageWrapper languageWrapperValue = this.languageWrapper;
       if (this.languageWrapper == null) {
          Intrinsics.throwUninitializedPropertyAccessException("languageWrapper");
-         var10003 = null;
+         languageWrapperValue = null;
       }
 
-      var4[1] = var10003.selectedLanguageProperty();
-      StringBinding deactivationTextProperty = Bindings.createStringBinding(var10000, var4);
+      observables[1] = languageWrapperValue.selectedLanguageProperty();
+      StringBinding deactivationTextProperty = Bindings.createStringBinding(textSupplier, observables);
       Intrinsics.checkNotNullExpressionValue(deactivationTextProperty, "deactivationTextProperty");
       this.initCommonServiceCaseButtonProperty(bdButtonProperty, deactivationTextProperty);
    }
@@ -254,26 +254,26 @@ public final class TicketingFactory extends AbstractUiService {
       bdButtonProperty.deactivationTextProperty().bind(deactivationTextProperty);
    }
 
-   private static final void initNewServiceCaseButtonPropertyForActionBar$lambda$0(TicketingFactory this$0, ActionEvent var1) {
+   private static final void initNewServiceCaseButtonPropertyForActionBar$lambda$0(TicketingFactory this$0, ActionEvent event) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      CreateNewServiceCaseAction var10000 = this$0.newServiceCaseAction;
+      CreateNewServiceCaseAction createServiceCaseAction = this$0.newServiceCaseAction;
       if (this$0.newServiceCaseAction == null) {
          Intrinsics.throwUninitializedPropertyAccessException("newServiceCaseAction");
-         var10000 = null;
+         createServiceCaseAction = null;
       }
 
-      var10000.action();
+      createServiceCaseAction.action();
    }
 
-   private static final void initEditServiceCaseButtonPropertyForActionBar$lambda$1(TicketingFactory this$0, ActionEvent var1) {
+   private static final void initEditServiceCaseButtonPropertyForActionBar$lambda$1(TicketingFactory this$0, ActionEvent event) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      EditServiceCaseServicePartnerAction var10000 = this$0.editServiceCaseServicePartnerAction;
+      EditServiceCaseServicePartnerAction editServiceCaseAction = this$0.editServiceCaseServicePartnerAction;
       if (this$0.editServiceCaseServicePartnerAction == null) {
          Intrinsics.throwUninitializedPropertyAccessException("editServiceCaseServicePartnerAction");
-         var10000 = null;
+         editServiceCaseAction = null;
       }
 
-      var10000.action();
+      editServiceCaseAction.action();
    }
 
    private static final String initCreateServiceCaseButtonProperty$lambda$2(
@@ -389,17 +389,17 @@ public final class TicketingFactory extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = TicketingFactory.access$getJavaFx(this.this$0);
-               Function2 var10001 = new TicketingFactory.doInit$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = TicketingFactory.access$getJavaFx(this.this$0);
+               Function2 block = new TicketingFactory.doInit$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return (Continuation<Unit>)(Object)suspendedResult;
                }
                break;
             case 1:
@@ -415,9 +415,9 @@ public final class TicketingFactory extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         TicketingFactory.doInit$1 var3 = new TicketingFactory.doInit$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         TicketingFactory.doInit$1 continuation = new TicketingFactory.doInit$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -508,17 +508,17 @@ public final class TicketingFactory extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = TicketingFactory.access$getJavaFx(this.this$0);
-               Function2 var10001 = new TicketingFactory.doInit$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = TicketingFactory.access$getJavaFx(this.this$0);
+               Function2 block = new TicketingFactory.doInit$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return (Continuation<Unit>)(Object)suspendedResult;
                }
                break;
             case 1:
@@ -534,9 +534,9 @@ public final class TicketingFactory extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         TicketingFactory.doInit$2 var3 = new TicketingFactory.doInit$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         TicketingFactory.doInit$2 continuation = new TicketingFactory.doInit$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -627,17 +627,17 @@ public final class TicketingFactory extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = TicketingFactory.access$getJavaFx(this.this$0);
-               Function2 var10001 = new TicketingFactory.doInit$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = TicketingFactory.access$getJavaFx(this.this$0);
+               Function2 block = new TicketingFactory.doInit$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return (Continuation<Unit>)(Object)suspendedResult;
                }
                break;
             case 1:
@@ -653,9 +653,9 @@ public final class TicketingFactory extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         TicketingFactory.doInit$3 var3 = new TicketingFactory.doInit$3(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         TicketingFactory.doInit$3 continuation = new TicketingFactory.doInit$3(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -746,17 +746,17 @@ public final class TicketingFactory extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Context it = (Context)this.L$0;
-               CoroutineContext var10000 = TicketingFactory.access$getJavaFx(this.this$0);
-               Function2 var10001 = new TicketingFactory.doInit$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = TicketingFactory.access$getJavaFx(this.this$0);
+               Function2 block = new TicketingFactory.doInit$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return (Continuation<Unit>)(Object)var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return (Continuation<Unit>)(Object)suspendedResult;
                }
                break;
             case 1:
@@ -772,9 +772,9 @@ public final class TicketingFactory extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         TicketingFactory.doInit$4 var3 = new TicketingFactory.doInit$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         TicketingFactory.doInit$4 continuation = new TicketingFactory.doInit$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

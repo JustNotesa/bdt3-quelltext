@@ -65,9 +65,9 @@ public class BdDetailInfoListBase {
       Intrinsics.checkNotNullParameter(formatter, "formatter");
       this.propertiesFactory = propertiesFactory;
       this.formatter = formatter;
-      TextProperties var10001 = this.propertiesFactory.createTextProperties(BdDetailsSharedComponentDetailsTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026DetailsTexts::class.java)");
-      this.bdDetailsSharedComponentDetailsTexts = (BdDetailsSharedComponentDetailsTexts)var10001;
+      TextProperties textProperties = this.propertiesFactory.createTextProperties(BdDetailsSharedComponentDetailsTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026DetailsTexts::class.java)");
+      this.bdDetailsSharedComponentDetailsTexts = (BdDetailsSharedComponentDetailsTexts)textProperties;
    }
 
    @NotNull
@@ -88,73 +88,73 @@ public class BdDetailInfoListBase {
    @NotNull
    public final BdDetailInfo<String, String> getPartNumber(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.partNumber();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.partNumber()");
-      return var10000.create(var10001, c.getDataPoints().getPartNumber()).setConverter(new BdDetailInfoListBase.getPartNumber$1(this)).build();
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.partNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.partNumber()");
+      return builderCompanion.create(textBinding, c.getDataPoints().getPartNumber()).setConverter(new BdDetailInfoListBase.getPartNumber$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfo<String, String> getProductCode(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.productCode();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.productCode()");
-      return var10000.simple(var10001, c.getDataPoints().getProductCode());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.productCode();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.productCode()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getProductCode());
    }
 
    @NotNull
    public final BdDetailInfo<String, String> getSerialNumber(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.serialNumber();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponent\u2026tailsTexts.serialNumber()");
-      return var10000.simple(var10001, c.getDataPoints().getSerialNumber());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.serialNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponent\u2026tailsTexts.serialNumber()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getSerialNumber());
    }
 
    @NotNull
    public final BdDetailInfo<String, String> getManufacturingDate(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.dateOfManufacture();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponent\u2026Texts.dateOfManufacture()");
-      return var10000.simple(var10001, c.getDataPoints().getManufacturingDate());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.dateOfManufacture();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponent\u2026Texts.dateOfManufacture()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getManufacturingDate());
    }
 
    @NotNull
    public final BdDetailInfo<Semver, Semver> getHardwareVersion(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.hwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.hwVersion()");
-      return var10000.simple(var10001, c.getDataPoints().getHardwareVersion());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.hwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.hwVersion()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getHardwareVersion());
    }
 
    @NotNull
    public final BdDetailInfo<Semver, Semver> getHardwareSoftwareVersion(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.hwSwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.hwSwVersion()");
-      return var10000.simple(var10001, c.getDataPoints().getHardwareSoftwareVersion());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.hwSwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.hwSwVersion()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getHardwareSoftwareVersion());
    }
 
    @NotNull
    public final BdDetailInfo<Semver, Semver> getBootloaderSoftwareVersion(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.blSwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.blSwVersion()");
-      return var10000.simple(var10001, c.getDataPoints().getBootloaderSoftwareVersion());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.blSwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.blSwVersion()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getBootloaderSoftwareVersion());
    }
 
    @NotNull
    public final BdDetailInfo<Semver, Semver> getSoftwareVersion(@NotNull Component c) {
       Intrinsics.checkNotNullParameter(c, "c");
-      BdDetailInfoBuilder.Companion var10000 = BdDetailInfoBuilder.Companion;
-      StringBinding var10001 = this.bdDetailsSharedComponentDetailsTexts.swVersion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdDetailsSharedComponentDetailsTexts.swVersion()");
-      return var10000.simple(var10001, c.getDataPoints().getSoftwareVersion());
+      BdDetailInfoBuilder.Companion builderCompanion = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = this.bdDetailsSharedComponentDetailsTexts.swVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "bdDetailsSharedComponentDetailsTexts.swVersion()");
+      return builderCompanion.simple(textBinding, c.getDataPoints().getSoftwareVersion());
    }
 
    @Metadata(

@@ -113,6 +113,6 @@ public final class FileDownloadPopup extends BdViewPopup<FileDownloadView, FileD
    )
    public interface Provider {
       @NotNull
-      FileDownloadPopup get(@NotNull SubscribableProgress var1);
+      FileDownloadPopup get(@NotNull SubscribableProgress progress);
    }
 }

@@ -51,10 +51,10 @@ public final class ProfileResponseDataAttributesOem {
       this.brands = brands;
    }
 
-   public ProfileResponseDataAttributesOem(String var1, List var2, int var3, DefaultConstructorMarker var4) {
+   public ProfileResponseDataAttributesOem(String companyName, List brands, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (List)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : companyName),
+         (List)((mask & 2) != 0 ? null : brands)
       );
    }
 
@@ -85,16 +85,18 @@ public final class ProfileResponseDataAttributesOem {
       return new ProfileResponseDataAttributesOem(companyName, brands);
    }
 
-   public static ProfileResponseDataAttributesOem copy$default(ProfileResponseDataAttributesOem var0, String var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.companyName;
+   public static ProfileResponseDataAttributesOem copy$default(
+      ProfileResponseDataAttributesOem self, String companyName, List brands, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         companyName = self.companyName;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.brands;
+      if ((mask & 2) != 0) {
+         brands = self.brands;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(companyName, brands);
    }
 
    @NotNull
@@ -113,10 +115,10 @@ public final class ProfileResponseDataAttributesOem {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ProfileResponseDataAttributesOem var2)) {
+      } else if (!(other instanceof ProfileResponseDataAttributesOem otherProfileResponseDataAttributesOem)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.companyName, var2.companyName) ? false : Intrinsics.areEqual(this.brands, var2.brands);
+         return !Intrinsics.areEqual(this.companyName, otherProfileResponseDataAttributesOem.companyName) ? false : Intrinsics.areEqual(this.brands, otherProfileResponseDataAttributesOem.brands);
       }
    }
 

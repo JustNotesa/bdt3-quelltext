@@ -73,8 +73,8 @@ public final class JsonApiError {
       this.source = source;
    }
 
-   public JsonApiError(String var1, String var2, String var3, String var4, Source var5, int var6, DefaultConstructorMarker var7) {
-      this(var1, ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+   public JsonApiError(String code, String id, String title, String detail, Source source, int mask, DefaultConstructorMarker marker) {
+      this(code, ((mask & 2) != 0 ? null : id), ((mask & 4) != 0 ? null : title), ((mask & 8) != 0 ? null : detail), ((mask & 16) != 0 ? null : source));
    }
 
    @NotNull
@@ -139,28 +139,28 @@ public final class JsonApiError {
       return new JsonApiError(code, id, title, detail, source);
    }
 
-   public static JsonApiError copy$default(JsonApiError var0, String var1, String var2, String var3, String var4, Source var5, int var6, Object var7) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.code;
+   public static JsonApiError copy$default(JsonApiError self, String code, String id, String title, String detail, Source source, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         code = self.code;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = self.id;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.title;
+      if ((mask & 4) != 0) {
+         title = self.title;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.detail;
+      if ((mask & 8) != 0) {
+         detail = self.detail;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.source;
+      if ((mask & 16) != 0) {
+         source = self.source;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(code, id, title, detail, source);
    }
 
    @NotNull
@@ -185,15 +185,15 @@ public final class JsonApiError {
       } else if (!(other instanceof JsonApiError)) {
          return false;
       } else {
-         JsonApiError var2 = (JsonApiError)other;
-         if (!Intrinsics.areEqual(this.code, var2.code)) {
+         JsonApiError otherError = (JsonApiError)other;
+         if (!Intrinsics.areEqual(this.code, otherError.code)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+         } else if (!Intrinsics.areEqual(this.id, otherError.id)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.title, var2.title)) {
+         } else if (!Intrinsics.areEqual(this.title, otherError.title)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.detail, var2.detail) ? false : Intrinsics.areEqual(this.source, var2.source);
+            return !Intrinsics.areEqual(this.detail, otherError.detail) ? false : Intrinsics.areEqual(this.source, otherError.source);
          }
       }
    }

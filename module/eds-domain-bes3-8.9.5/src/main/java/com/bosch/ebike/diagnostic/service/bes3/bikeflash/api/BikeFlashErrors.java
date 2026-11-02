@@ -111,12 +111,12 @@ public abstract sealed class BikeFlashErrors
          return new BikeFlashErrors.BikeFlashError(msg);
       }
 
-      public static BikeFlashErrors.BikeFlashError copy$default(BikeFlashErrors.BikeFlashError var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.msg;
+      public static BikeFlashErrors.BikeFlashError copy$default(BikeFlashErrors.BikeFlashError this$0, String msg, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            msg = this$0.msg;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(msg);
       }
 
       @NotNull
@@ -135,7 +135,7 @@ public abstract sealed class BikeFlashErrors
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BikeFlashErrors.BikeFlashError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !(other instanceof BikeFlashErrors.BikeFlashError otherBikeFlashError) ? false : Intrinsics.areEqual(this.msg, otherBikeFlashError.msg);
          }
       }
    }
@@ -193,12 +193,12 @@ public abstract sealed class BikeFlashErrors
          return new BikeFlashErrors.ComponentDisconnected(components);
       }
 
-      public static BikeFlashErrors.ComponentDisconnected copy$default(BikeFlashErrors.ComponentDisconnected var0, Set var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.components;
+      public static BikeFlashErrors.ComponentDisconnected copy$default(BikeFlashErrors.ComponentDisconnected this$0, Set components, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            components = this$0.components;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(components);
       }
 
       @NotNull
@@ -217,7 +217,7 @@ public abstract sealed class BikeFlashErrors
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BikeFlashErrors.ComponentDisconnected var2) ? false : Intrinsics.areEqual(this.components, var2.components);
+            return !(other instanceof BikeFlashErrors.ComponentDisconnected otherComponentDisconnected) ? false : Intrinsics.areEqual(this.components, otherComponentDisconnected.components);
          }
       }
    }

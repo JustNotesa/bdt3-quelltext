@@ -117,30 +117,30 @@ public final class CasesGetResponseBodyDataAttributes {
    }
 
    public CasesGetResponseBodyDataAttributes(
-      OffsetDateTime var1,
-      String var2,
-      String var3,
-      OffsetDateTime var4,
-      String var5,
-      String var6,
-      String var7,
-      RemoteConfigState var8,
-      String var9,
-      CasesGetResponseBodyDataAttributes.BikeGeneration var10,
-      int var11,
-      DefaultConstructorMarker var12
+      OffsetDateTime createdAt,
+      String description,
+      String originalConfiguration,
+      OffsetDateTime lastModified,
+      String ibdInternalReference,
+      String updatedConfiguration,
+      String oemBikeId,
+      RemoteConfigState state,
+      String denyingReason,
+      CasesGetResponseBodyDataAttributes.BikeGeneration bikeGeneration,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         (OffsetDateTime)((var11 & 8) != 0 ? null : var4),
-         (String)((var11 & 16) != 0 ? null : var5),
-         (String)((var11 & 32) != 0 ? null : var6),
-         (String)((var11 & 64) != 0 ? null : var7),
-         (RemoteConfigState)((var11 & 128) != 0 ? null : var8),
-         (String)((var11 & 256) != 0 ? null : var9),
-         (CasesGetResponseBodyDataAttributes.BikeGeneration)((var11 & 512) != 0 ? null : var10)
+         createdAt,
+         description,
+         originalConfiguration,
+         (OffsetDateTime)((mask & 8) != 0 ? null : lastModified),
+         (String)((mask & 16) != 0 ? null : ibdInternalReference),
+         (String)((mask & 32) != 0 ? null : updatedConfiguration),
+         (String)((mask & 64) != 0 ? null : oemBikeId),
+         (RemoteConfigState)((mask & 128) != 0 ? null : state),
+         (String)((mask & 256) != 0 ? null : denyingReason),
+         (CasesGetResponseBodyDataAttributes.BikeGeneration)((mask & 512) != 0 ? null : bikeGeneration)
       );
    }
 
@@ -275,61 +275,72 @@ public final class CasesGetResponseBodyDataAttributes {
    }
 
    public static CasesGetResponseBodyDataAttributes copy$default(
-      CasesGetResponseBodyDataAttributes var0,
-      OffsetDateTime var1,
-      String var2,
-      String var3,
-      OffsetDateTime var4,
-      String var5,
-      String var6,
-      String var7,
-      RemoteConfigState var8,
-      String var9,
-      CasesGetResponseBodyDataAttributes.BikeGeneration var10,
-      int var11,
-      Object var12
+      CasesGetResponseBodyDataAttributes self,
+      OffsetDateTime createdAt,
+      String description,
+      String originalConfiguration,
+      OffsetDateTime lastModified,
+      String ibdInternalReference,
+      String updatedConfiguration,
+      String oemBikeId,
+      RemoteConfigState state,
+      String denyingReason,
+      CasesGetResponseBodyDataAttributes.BikeGeneration bikeGeneration,
+      int mask,
+      Object marker
    ) {
-      if ((var11 & 1) != 0) {
-         var1 = var0.createdAt;
+      if ((mask & 1) != 0) {
+         createdAt = self.createdAt;
       }
 
-      if ((var11 & 2) != 0) {
-         var2 = var0.description;
+      if ((mask & 2) != 0) {
+         description = self.description;
       }
 
-      if ((var11 & 4) != 0) {
-         var3 = var0.originalConfiguration;
+      if ((mask & 4) != 0) {
+         originalConfiguration = self.originalConfiguration;
       }
 
-      if ((var11 & 8) != 0) {
-         var4 = var0.lastModified;
+      if ((mask & 8) != 0) {
+         lastModified = self.lastModified;
       }
 
-      if ((var11 & 16) != 0) {
-         var5 = var0.ibdInternalReference;
+      if ((mask & 16) != 0) {
+         ibdInternalReference = self.ibdInternalReference;
       }
 
-      if ((var11 & 32) != 0) {
-         var6 = var0.updatedConfiguration;
+      if ((mask & 32) != 0) {
+         updatedConfiguration = self.updatedConfiguration;
       }
 
-      if ((var11 & 64) != 0) {
-         var7 = var0.oemBikeId;
+      if ((mask & 64) != 0) {
+         oemBikeId = self.oemBikeId;
       }
 
-      if ((var11 & 128) != 0) {
-         var8 = var0.state;
+      if ((mask & 128) != 0) {
+         state = self.state;
       }
 
-      if ((var11 & 256) != 0) {
-         var9 = var0.denyingReason;
+      if ((mask & 256) != 0) {
+         denyingReason = self.denyingReason;
       }
 
-      if ((var11 & 512) != 0) {
-         var10 = var0.bikeGeneration;
+      if ((mask & 512) != 0) {
+         bikeGeneration = self.bikeGeneration;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
+      return self.copy(
+         createdAt,
+         description,
+         originalConfiguration,
+         lastModified,
+         ibdInternalReference,
+         updatedConfiguration,
+         oemBikeId,
+         state,
+         denyingReason,
+         bikeGeneration
+      );
    }
 
    @NotNull
@@ -376,26 +387,28 @@ public final class CasesGetResponseBodyDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesGetResponseBodyDataAttributes var2)) {
+      } else if (!(other instanceof CasesGetResponseBodyDataAttributes otherCasesGetResponseBodyDataAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdAt, var2.createdAt)) {
+      } else if (!Intrinsics.areEqual(this.createdAt, otherCasesGetResponseBodyDataAttributes.createdAt)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherCasesGetResponseBodyDataAttributes.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.originalConfiguration, var2.originalConfiguration)) {
+      } else if (!Intrinsics.areEqual(this.originalConfiguration, otherCasesGetResponseBodyDataAttributes.originalConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModified, var2.lastModified)) {
+      } else if (!Intrinsics.areEqual(this.lastModified, otherCasesGetResponseBodyDataAttributes.lastModified)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ibdInternalReference, var2.ibdInternalReference)) {
+      } else if (!Intrinsics.areEqual(this.ibdInternalReference, otherCasesGetResponseBodyDataAttributes.ibdInternalReference)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.updatedConfiguration, var2.updatedConfiguration)) {
+      } else if (!Intrinsics.areEqual(this.updatedConfiguration, otherCasesGetResponseBodyDataAttributes.updatedConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, otherCasesGetResponseBodyDataAttributes.oemBikeId)) {
          return false;
-      } else if (this.state != var2.state) {
+      } else if (this.state != otherCasesGetResponseBodyDataAttributes.state) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.denyingReason, var2.denyingReason) ? false : this.bikeGeneration == var2.bikeGeneration;
+         return !Intrinsics.areEqual(this.denyingReason, otherCasesGetResponseBodyDataAttributes.denyingReason)
+            ? false
+            : this.bikeGeneration == otherCasesGetResponseBodyDataAttributes.bikeGeneration;
       }
    }
 

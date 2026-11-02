@@ -25,6 +25,6 @@ public class AdditionalBatteryParticipant extends BatteryParticipant<Battery> {
    }
 
    public interface Provider {
-      AdditionalBatteryParticipant get(Battery var1, BatteryMessageBusWrapper var2, Bes3BbpAdapter var3);
+      AdditionalBatteryParticipant get(Battery base, BatteryMessageBusWrapper messageBusWrapper, Bes3BbpAdapter bbpAdapter);
    }
 }

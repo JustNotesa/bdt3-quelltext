@@ -86,16 +86,16 @@ public final class SwsmSecurityModuleModule implements SecurityModuleModule {
    @NotNull
    @Override
    public Either<ErrorResult, SecurityModuleDriver> get() {
-      Either var10000;
+      Either driverResult;
       if (this.driver.isConnected()) {
-         var10000 = Either.right(this.driver);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.right(driver)\n    }");
+         driverResult = Either.right(this.driver);
+         Intrinsics.checkNotNullExpressionValue(driverResult, "{\n      Either.right(driver)\n    }");
       } else {
-         var10000 = Either.left(new ErrorMessage("No SW security certificate available"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Erro\u2026ficate available\"))\n    }");
+         driverResult = Either.left(new ErrorMessage("No SW security certificate available"));
+         Intrinsics.checkNotNullExpressionValue(driverResult, "{\n      Either.left(Erro\u2026ficate available\"))\n    }");
       }
 
-      return var10000;
+      return driverResult;
    }
 
    @Override
@@ -164,10 +164,10 @@ public final class SwsmSecurityModuleModule implements SecurityModuleModule {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.OEM.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.SP.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.OEM.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.base.domain.swsm.SwsmRole.SP.ordinal()] = 2;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

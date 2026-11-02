@@ -80,15 +80,15 @@ public final class CustomerReportBike {
    }
 
    public CustomerReportBike(
-      CustomerReportBikeInformation var1,
-      CustomerReportAdditionalInformation var2,
-      List var3,
-      CustomerReportStatistics var4,
-      List var5,
-      int var6,
-      DefaultConstructorMarker var7
+      CustomerReportBikeInformation bikeInformation,
+      CustomerReportAdditionalInformation additionalInformation,
+      List supportModes,
+      CustomerReportStatistics statistics,
+      List components,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var6 & 1) != 0 ? null : var1), ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+      this(((mask & 1) != 0 ? null : bikeInformation), ((mask & 2) != 0 ? null : additionalInformation), ((mask & 4) != 0 ? null : supportModes), ((mask & 8) != 0 ? null : statistics), ((mask & 16) != 0 ? null : components));
    }
 
    @Nullable
@@ -153,36 +153,36 @@ public final class CustomerReportBike {
    }
 
    public static CustomerReportBike copy$default(
-      CustomerReportBike var0,
-      CustomerReportBikeInformation var1,
-      CustomerReportAdditionalInformation var2,
-      List var3,
-      CustomerReportStatistics var4,
-      List var5,
-      int var6,
-      Object var7
+      CustomerReportBike instance,
+      CustomerReportBikeInformation bikeInformation,
+      CustomerReportAdditionalInformation additionalInformation,
+      List supportModes,
+      CustomerReportStatistics statistics,
+      List components,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.bikeInformation;
+      if ((mask & 1) != 0) {
+         bikeInformation = instance.bikeInformation;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.additionalInformation;
+      if ((mask & 2) != 0) {
+         additionalInformation = instance.additionalInformation;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.supportModes;
+      if ((mask & 4) != 0) {
+         supportModes = instance.supportModes;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.statistics;
+      if ((mask & 8) != 0) {
+         statistics = instance.statistics;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.components;
+      if ((mask & 16) != 0) {
+         components = instance.components;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return instance.copy(bikeInformation, additionalInformation, supportModes, statistics, components);
    }
 
    @NotNull
@@ -214,16 +214,16 @@ public final class CustomerReportBike {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CustomerReportBike var2)) {
+      } else if (!(other instanceof CustomerReportBike otherBike)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeInformation, var2.bikeInformation)) {
+      } else if (!Intrinsics.areEqual(this.bikeInformation, otherBike.bikeInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.additionalInformation, var2.additionalInformation)) {
+      } else if (!Intrinsics.areEqual(this.additionalInformation, otherBike.additionalInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.supportModes, var2.supportModes)) {
+      } else if (!Intrinsics.areEqual(this.supportModes, otherBike.supportModes)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.statistics, var2.statistics) ? false : Intrinsics.areEqual(this.components, var2.components);
+         return !Intrinsics.areEqual(this.statistics, otherBike.statistics) ? false : Intrinsics.areEqual(this.components, otherBike.components);
       }
    }
 

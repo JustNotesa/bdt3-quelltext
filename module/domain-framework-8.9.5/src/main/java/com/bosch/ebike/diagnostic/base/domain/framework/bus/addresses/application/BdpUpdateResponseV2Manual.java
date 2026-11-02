@@ -63,8 +63,8 @@ public final class BdpUpdateResponseV2Manual {
       this.oem = oem;
    }
 
-   public BdpUpdateResponseV2Manual(String var1, String var2, Map var3, Map var4, int var5, DefaultConstructorMarker var6) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public BdpUpdateResponseV2Manual(String version, String minBdpVersion, Map ibd, Map oem, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : version), ((mask & 2) != 0 ? null : minBdpVersion), ((mask & 4) != 0 ? null : ibd), ((mask & 8) != 0 ? null : oem));
    }
 
    @Nullable
@@ -114,24 +114,24 @@ public final class BdpUpdateResponseV2Manual {
       return new BdpUpdateResponseV2Manual(version, minBdpVersion, ibd, oem);
    }
 
-   public static BdpUpdateResponseV2Manual copy$default(BdpUpdateResponseV2Manual var0, String var1, String var2, Map var3, Map var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.version;
+   public static BdpUpdateResponseV2Manual copy$default(BdpUpdateResponseV2Manual this$0, String version, String minBdpVersion, Map ibd, Map oem, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         version = this$0.version;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.minBdpVersion;
+      if ((mask & 2) != 0) {
+         minBdpVersion = this$0.minBdpVersion;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.ibd;
+      if ((mask & 4) != 0) {
+         ibd = this$0.ibd;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.oem;
+      if ((mask & 8) != 0) {
+         oem = this$0.oem;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(version, minBdpVersion, ibd, oem);
    }
 
    @NotNull
@@ -152,14 +152,14 @@ public final class BdpUpdateResponseV2Manual {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BdpUpdateResponseV2Manual var2)) {
+      } else if (!(other instanceof BdpUpdateResponseV2Manual otherResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherResponse.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minBdpVersion, var2.minBdpVersion)) {
+      } else if (!Intrinsics.areEqual(this.minBdpVersion, otherResponse.minBdpVersion)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.ibd, var2.ibd) ? false : Intrinsics.areEqual(this.oem, var2.oem);
+         return !Intrinsics.areEqual(this.ibd, otherResponse.ibd) ? false : Intrinsics.areEqual(this.oem, otherResponse.oem);
       }
    }
 

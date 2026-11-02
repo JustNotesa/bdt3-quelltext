@@ -129,38 +129,38 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
    private final Object checkServiceStateOrStartIt(
-      FlowCollector<? super BoschDevNodeCleanStatus> $this$checkServiceStateOrStartIt, Continuation<? super Unit> var2
+      FlowCollector<? super BoschDevNodeCleanStatus> $this$checkServiceStateOrStartIt, Continuation<? super Unit> $completion
    ) {
       BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1 $continuation;
       label216: {
-         if (var2 instanceof BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1) {
-            $continuation = (BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1)var2;
+         if ($completion instanceof BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1) {
+            $continuation = (BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label216;
             }
          }
 
-         $continuation = new BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1(this, var2);
+         $continuation = new BoschDevNodeCleanWatchdogService.checkServiceStateOrStartIt$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       long maxIter;
       long i;
-      Object var10000;
+      Object serviceStateRaw;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             maxIter = 2400L;
             i = 1L;
             if (i > maxIter) {
-               BoschDevNodeCleanStatus var29 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusInitial = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var29, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusInitial, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -171,9 +171,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -182,7 +182,7 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $this$checkServiceStateOrStartIt = (FlowCollector)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            serviceStateRaw = $result;
             break;
          case 2:
             ResultKt.throwOnFailure($result);
@@ -198,18 +198,18 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 4;
-            var10000 = this.startService($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.startService($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
-            if (!(Boolean)var10000) {
-               BoschDevNodeCleanStatus var22 = BoschDevNodeCleanStatus.START_ERROR;
+            if (!(Boolean)serviceStateRaw) {
+               BoschDevNodeCleanStatus startErrorStatusServiceStartFailed = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 5;
-               if ($this$checkServiceStateOrStartIt.emit(var22, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusServiceStartFailed, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -220,17 +220,17 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 6;
-            if (DelayKt.delay(250L, $continuation) == var9) {
-               return var9;
+            if (DelayKt.delay(250L, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             if (i == maxIter) {
-               BoschDevNodeCleanStatus var21 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusMaxIterationsAfterStart = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var21, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterationsAfterStart, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -242,9 +242,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 4:
@@ -254,12 +254,12 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
             ResultKt.throwOnFailure($result);
             if (!(Boolean)$result) {
-               BoschDevNodeCleanStatus var20 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusServiceStartFailedResume = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 5;
-               if ($this$checkServiceStateOrStartIt.emit(var20, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusServiceStartFailedResume, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -270,17 +270,17 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 6;
-            if (DelayKt.delay(250L, $continuation) == var9) {
-               return var9;
+            if (DelayKt.delay(250L, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             if (i == maxIter) {
-               BoschDevNodeCleanStatus var19 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusMaxIterationsAfterStartResume = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var19, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterationsAfterStartResume, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -292,9 +292,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 5:
@@ -307,12 +307,12 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
             ResultKt.throwOnFailure($result);
             if (i == maxIter) {
-               BoschDevNodeCleanStatus var18 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusMaxIterationsAfterDelay = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var18, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterationsAfterDelay, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -324,9 +324,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 7:
@@ -340,17 +340,17 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 8;
-            if (DelayKt.delay(250L, $continuation) == var9) {
-               return var9;
+            if (DelayKt.delay(250L, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             if (i == maxIter) {
-               BoschDevNodeCleanStatus var17 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusMaxIterationsBeforeDelay = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var17, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterationsBeforeDelay, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -362,9 +362,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 8:
@@ -374,12 +374,12 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
             ResultKt.throwOnFailure($result);
             if (i == maxIter) {
-               BoschDevNodeCleanStatus var10001 = BoschDevNodeCleanStatus.START_ERROR;
+               BoschDevNodeCleanStatus startErrorStatusMaxIterationsAfterDelayResume = BoschDevNodeCleanStatus.START_ERROR;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 10;
-               if ($this$checkServiceStateOrStartIt.emit(var10001, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterationsAfterDelayResume, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
@@ -391,9 +391,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
             $continuation.J$0 = maxIter;
             $continuation.J$1 = i;
             $continuation.label = 1;
-            var10000 = this.getServiceState($continuation);
-            if (var10000 == var9) {
-               return var9;
+            serviceStateRaw = this.getServiceState($continuation);
+            if (serviceStateRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 9:
@@ -407,26 +407,26 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       }
 
       do {
-         switch (BoschDevNodeCleanWatchdogService.WhenMappings.$EnumSwitchMapping$0[((BoschDevNodeCleanWatchdogService.ServiceState)var10000).ordinal()]) {
+         switch (BoschDevNodeCleanWatchdogService.WhenMappings.$EnumSwitchMapping$0[((BoschDevNodeCleanWatchdogService.ServiceState)serviceStateRaw).ordinal()]) {
             case 1:
-               BoschDevNodeCleanStatus var28 = BoschDevNodeCleanStatus.RUNNING;
+               BoschDevNodeCleanStatus runningStatus = BoschDevNodeCleanStatus.RUNNING;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 2;
-               if ($this$checkServiceStateOrStartIt.emit(var28, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(runningStatus, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
             case 2:
-               BoschDevNodeCleanStatus var25 = BoschDevNodeCleanStatus.STARTING;
+               BoschDevNodeCleanStatus startingStatus = BoschDevNodeCleanStatus.STARTING;
                $continuation.L$0 = this;
                $continuation.L$1 = $this$checkServiceStateOrStartIt;
                $continuation.J$0 = maxIter;
                $continuation.J$1 = i;
                $continuation.label = 3;
-               if ($this$checkServiceStateOrStartIt.emit(var25, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startingStatus, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                $continuation.L$0 = this;
@@ -434,18 +434,18 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
                $continuation.J$0 = maxIter;
                $continuation.J$1 = i;
                $continuation.label = 4;
-               var10000 = this.startService($continuation);
-               if (var10000 == var9) {
-                  return var9;
+               serviceStateRaw = this.startService($continuation);
+               if (serviceStateRaw == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               if (!(Boolean)var10000) {
-                  var25 = BoschDevNodeCleanStatus.START_ERROR;
+               if (!(Boolean)serviceStateRaw) {
+                  startingStatus = BoschDevNodeCleanStatus.START_ERROR;
                   $continuation.L$0 = null;
                   $continuation.L$1 = null;
                   $continuation.label = 5;
-                  if ($this$checkServiceStateOrStartIt.emit(var25, $continuation) == var9) {
-                     return var9;
+                  if ($this$checkServiceStateOrStartIt.emit(startingStatus, $continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
 
                   return Unit.INSTANCE;
@@ -456,20 +456,20 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
                $continuation.J$0 = maxIter;
                $continuation.J$1 = i;
                $continuation.label = 6;
-               if (DelayKt.delay(250L, $continuation) == var9) {
-                  return var9;
+               if (DelayKt.delay(250L, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 3:
             case 4:
-               BoschDevNodeCleanStatus var24 = BoschDevNodeCleanStatus.STARTING;
+               BoschDevNodeCleanStatus startingStatusPending = BoschDevNodeCleanStatus.STARTING;
                $continuation.L$0 = this;
                $continuation.L$1 = $this$checkServiceStateOrStartIt;
                $continuation.J$0 = maxIter;
                $continuation.J$1 = i;
                $continuation.label = 7;
-               if ($this$checkServiceStateOrStartIt.emit(var24, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(startingStatusPending, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                $continuation.L$0 = this;
@@ -477,29 +477,29 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
                $continuation.J$0 = maxIter;
                $continuation.J$1 = i;
                $continuation.label = 8;
-               if (DelayKt.delay(250L, $continuation) == var9) {
-                  return var9;
+               if (DelayKt.delay(250L, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 5:
-               BoschDevNodeCleanStatus var23 = BoschDevNodeCleanStatus.MISSING;
+               BoschDevNodeCleanStatus missingStatus = BoschDevNodeCleanStatus.MISSING;
                $continuation.L$0 = null;
                $continuation.L$1 = null;
                $continuation.label = 9;
-               if ($this$checkServiceStateOrStartIt.emit(var23, $continuation) == var9) {
-                  return var9;
+               if ($this$checkServiceStateOrStartIt.emit(missingStatus, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                return Unit.INSTANCE;
          }
 
          if (i == maxIter) {
-            BoschDevNodeCleanStatus var26 = BoschDevNodeCleanStatus.START_ERROR;
+            BoschDevNodeCleanStatus startErrorStatusMaxIterations = BoschDevNodeCleanStatus.START_ERROR;
             $continuation.L$0 = null;
             $continuation.L$1 = null;
             $continuation.label = 10;
-            if ($this$checkServiceStateOrStartIt.emit(var26, $continuation) == var9) {
-               return var9;
+            if ($this$checkServiceStateOrStartIt.emit(startErrorStatusMaxIterations, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
 
             return Unit.INSTANCE;
@@ -511,54 +511,54 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
          $continuation.J$0 = maxIter;
          $continuation.J$1 = i;
          $continuation.label = 1;
-         var10000 = this.getServiceState($continuation);
-      } while (var10000 != var9);
+         serviceStateRaw = this.getServiceState($continuation);
+      } while (serviceStateRaw != coroutineSuspended);
 
-      return var9;
+      return coroutineSuspended;
    }
 
    private final Object runScCommand(String[] args, Continuation<? super Execution> $completion) {
-      ProcessUtils var10000 = this.processUtils;
-      String[] var3 = new String[]{"sc"};
-      return var10000.runCommand(60000L, ArraysKt.plus(var3, args), $completion);
+      ProcessUtils processUtilsLocal = this.processUtils;
+      String[] scArgs = new String[]{"sc"};
+      return processUtilsLocal.runCommand(60000L, ArraysKt.plus(scArgs, args), $completion);
    }
 
-   private final Object getServiceState(Continuation<? super BoschDevNodeCleanWatchdogService.ServiceState> var1) {
+   private final Object getServiceState(Continuation<? super BoschDevNodeCleanWatchdogService.ServiceState> $completion) {
       BoschDevNodeCleanWatchdogService.getServiceState$1 $continuation;
       label56: {
-         if (var1 instanceof BoschDevNodeCleanWatchdogService.getServiceState$1) {
-            $continuation = (BoschDevNodeCleanWatchdogService.getServiceState$1)var1;
+         if ($completion instanceof BoschDevNodeCleanWatchdogService.getServiceState$1) {
+            $continuation = (BoschDevNodeCleanWatchdogService.getServiceState$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label56;
             }
          }
 
-         $continuation = new BoschDevNodeCleanWatchdogService.getServiceState$1(this, var1);
+         $continuation = new BoschDevNodeCleanWatchdogService.getServiceState$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object executionRaw;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             String[] stateStr = new String[]{"query", "BoschDevNodeService"};
             $continuation.label = 1;
-            var10000 = this.runScCommand(stateStr, $continuation);
-            if (var10000 == var7) {
-               return var7;
+            executionRaw = this.runScCommand(stateStr, $continuation);
+            if (executionRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            executionRaw = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Execution result = (Execution)var10000;
+      Execution result = (Execution)executionRaw;
       if (result.getExitCode() == 0 && result.getErr().isEmpty()) {
          String stateStr = SequencesKt.firstOrNull(
             SequencesKt.map(
@@ -569,26 +569,26 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
                BoschDevNodeCleanWatchdogService.getServiceState$stateStr$3.INSTANCE
             )
          );
-         String var4 = stateStr;
-         if (var4 != null) {
-            switch (var4.hashCode()) {
+         String stateStrValue = stateStr;
+         if (stateStrValue != null) {
+            switch (stateStrValue.hashCode()) {
                case -2026200673:
-                  if (var4.equals("RUNNING")) {
+                  if (stateStrValue.equals("RUNNING")) {
                      return BoschDevNodeCleanWatchdogService.ServiceState.RUNNING;
                   }
                   break;
                case -1604609478:
-                  if (var4.equals("STOP_PENDING")) {
+                  if (stateStrValue.equals("STOP_PENDING")) {
                      return BoschDevNodeCleanWatchdogService.ServiceState.STOPPING;
                   }
                   break;
                case -1166336595:
-                  if (var4.equals("STOPPED")) {
+                  if (stateStrValue.equals("STOPPED")) {
                      return BoschDevNodeCleanWatchdogService.ServiceState.STOPPED;
                   }
                   break;
                case 494741114:
-                  if (var4.equals("START_PENDING")) {
+                  if (stateStrValue.equals("START_PENDING")) {
                      return BoschDevNodeCleanWatchdogService.ServiceState.STARTING;
                   }
             }
@@ -601,88 +601,88 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       }
    }
 
-   private final Object startService(Continuation<? super Boolean> var1) {
+   private final Object startService(Continuation<? super Boolean> $completion) {
       BoschDevNodeCleanWatchdogService.startService$1 $continuation;
       label51: {
-         if (var1 instanceof BoschDevNodeCleanWatchdogService.startService$1) {
-            $continuation = (BoschDevNodeCleanWatchdogService.startService$1)var1;
+         if ($completion instanceof BoschDevNodeCleanWatchdogService.startService$1) {
+            $continuation = (BoschDevNodeCleanWatchdogService.startService$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label51;
             }
          }
 
-         $continuation = new BoschDevNodeCleanWatchdogService.startService$1(this, var1);
+         $continuation = new BoschDevNodeCleanWatchdogService.startService$1(this, $completion);
       }
 
-      Object var10000;
+      Object executionRaw;
       label55: {
-         Object var8;
+         Object coroutineSuspended;
          label56: {
             Object $result = $continuation.result;
-            var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch ($continuation.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   String[] scheduledTaskResult = new String[]{"start", "BoschDevNodeService"};
                   $continuation.L$0 = this;
                   $continuation.label = 1;
-                  var10000 = this.runScCommand(scheduledTaskResult, $continuation);
-                  if (var10000 == var8) {
-                     return var8;
+                  executionRaw = this.runScCommand(scheduledTaskResult, $continuation);
+                  if (executionRaw == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
 
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  executionRaw = $result;
                   break;
                case 2:
 
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  executionRaw = $result;
                   break label56;
                case 3:
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  executionRaw = $result;
                   break label55;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Execution defaultStartResult = (Execution)var10000;
+            Execution defaultStartResult = (Execution)executionRaw;
             if (defaultStartResult.getExitCode() == 0) {
                return Boxing.boxBoolean(true);
             }
 
             LOGGER.debug("Couldn't start service regularly, trying scheduled task ({})", Boxing.boxInt(defaultStartResult.getExitCode()));
-            ProcessUtils var13 = this.processUtils;
+            ProcessUtils scheduledTaskProcessUtils = this.processUtils;
             String[] adminResult = new String[]{"schtasks", "/run", "/TN", "\"Bosch - start BoschDevNodeService\""};
             $continuation.L$0 = this;
             $continuation.label = 2;
-            var10000 = var13.runCommand(60000L, adminResult, $continuation);
-            if (var10000 == var8) {
-               return var8;
+            executionRaw = scheduledTaskProcessUtils.runCommand(60000L, adminResult, $continuation);
+            if (executionRaw == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         Execution scheduledTaskResult = (Execution)var10000;
+         Execution scheduledTaskResult = (Execution)executionRaw;
          if (scheduledTaskResult.getExitCode() == 0) {
             return Boxing.boxBoolean(true);
          }
 
          LOGGER.debug("Couldn't start service with scheduled task, trying with admin rights ({})", Boxing.boxInt(scheduledTaskResult.getExitCode()));
-         ProcessUtils var14 = this.processUtils;
-         String[] var5 = new String[]{"powershell", "Start-Process", "sc", "-argumentList", "'start BoschDevNodeService'", "-Wait", "-verb", "RunAs"};
+         ProcessUtils adminRightsProcessUtils = this.processUtils;
+         String[] adminRightsArgs = new String[]{"powershell", "Start-Process", "sc", "-argumentList", "'start BoschDevNodeService'", "-Wait", "-verb", "RunAs"};
          $continuation.L$0 = null;
          $continuation.label = 3;
-         var10000 = var14.runCommand(60000L, var5, $continuation);
-         if (var10000 == var8) {
-            return var8;
+         executionRaw = adminRightsProcessUtils.runCommand(60000L, adminRightsArgs, $continuation);
+         if (executionRaw == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Execution adminResult = (Execution)var10000;
+      Execution adminResult = (Execution)executionRaw;
       if (adminResult.getExitCode() == 0) {
          return Boxing.boxBoolean(true);
       }
@@ -905,34 +905,34 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                BuiDevice it = (BuiDevice)this.L$1;
-               BuiDevice var4 = it;
-               switch (BoschDevNodeCleanWatchdogService.doInit$1.WhenMappings.$EnumSwitchMapping$0[var4.ordinal()]) {
+               BuiDevice buiDevice = it;
+               switch (BoschDevNodeCleanWatchdogService.doInit$1.WhenMappings.$EnumSwitchMapping$0[buiDevice.ordinal()]) {
                   case 1:
                   case 2:
                   case 3:
                   case 4:
-                     BoschDevNodeCleanWatchdogService var10000 = this.this$0;
-                     Continuation var6 = this;
+                     BoschDevNodeCleanWatchdogService watchdogService = this.this$0;
+                     Continuation continuation = this;
                      this.L$0 = null;
                      this.label = 1;
-                     if (BoschDevNodeCleanWatchdogService.access$checkServiceStateOrStartIt(var10000, $this$transformLatest, var6) == var5) {
-                        return var5;
+                     if (BoschDevNodeCleanWatchdogService.access$checkServiceStateOrStartIt(watchdogService, $this$transformLatest, continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
                   default:
-                     BoschDevNodeCleanStatus var10001 = BoschDevNodeCleanStatus.NO_APPLICABLE_BUI_CONNECTED;
-                     Continuation var10002 = this;
+                     BoschDevNodeCleanStatus noApplicableBuiConnectedStatus = BoschDevNodeCleanStatus.NO_APPLICABLE_BUI_CONNECTED;
+                     Continuation continuationForEmit = this;
                      this.L$0 = null;
                      this.label = 2;
-                     if ($this$transformLatest.emit(var10001, var10002) == var5) {
-                        return var5;
+                     if ($this$transformLatest.emit(noApplicableBuiConnectedStatus, continuationForEmit) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
 
                      return Unit.INSTANCE;
@@ -952,10 +952,10 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
 
       @Nullable
       public final Object invoke(@NotNull FlowCollector<? super BoschDevNodeCleanStatus> p1, @NotNull BuiDevice p2, @Nullable Continuation<? super Unit> p3) {
-         BoschDevNodeCleanWatchdogService.doInit$1 var4 = new BoschDevNodeCleanWatchdogService.doInit$1(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         BoschDevNodeCleanWatchdogService.doInit$1 lambda = new BoschDevNodeCleanWatchdogService.doInit$1(this.this$0, p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // $FF: synthetic class
@@ -964,12 +964,12 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
-            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
-            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
-            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_APP.ordinal()] = 3;
-            var0[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_FBL.ordinal()] = 4;
-            $EnumSwitchMapping$0 = var0;
+            int[] mapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+            mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+            mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+            mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_APP.ordinal()] = 3;
+            mapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI350_FBL.ordinal()] = 4;
+            $EnumSwitchMapping$0 = mapping;
          }
       }
    }
@@ -1019,9 +1019,9 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BoschDevNodeCleanWatchdogService.doInit$2 var3 = new BoschDevNodeCleanWatchdogService.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BoschDevNodeCleanWatchdogService.doInit$2 continuation = new BoschDevNodeCleanWatchdogService.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1158,13 +1158,13 @@ public final class BoschDevNodeCleanWatchdogService extends AbstractService {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.RUNNING.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPED.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STARTING.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPING.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.MISSING.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.RUNNING.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPED.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STARTING.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.STOPPING.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.BoschDevNodeCleanWatchdogService.ServiceState.MISSING.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

@@ -65,16 +65,16 @@ public final class CoroutineUtils {
       synchronized (mutex) {
          KotlinBruecke.BuildersKt_runBlocking$default(null, new CoroutineUtils.reinitializeJob$2$1(timeout, job, null), 1, null);
          thenRun.invoke();
-         Unit var9 = Unit.INSTANCE;
+         Unit unitResult = Unit.INSTANCE;
       }
    }
 
-   public static void reinitializeJob$default(CoroutineUtils var0, Object var1, long var2, KMutableProperty0 var4, Function0 var5, int var6, Object var7) {
-      if ((var6 & 8) != 0) {
-         var5 = CoroutineUtils.reinitializeJob$1.INSTANCE;
+   public static void reinitializeJob$default(CoroutineUtils this$0, Object mutex, long timeout, KMutableProperty0 job, Function0 thenRun, int mask, Object marker) {
+      if ((mask & 8) != 0) {
+         thenRun = CoroutineUtils.reinitializeJob$1.INSTANCE;
       }
 
-      var0.reinitializeJob(var1, var2, var4, var5);
+      this$0.reinitializeJob(mutex, timeout, job, thenRun);
    }
 
    public static final Logger access$getLOGGER$p() {
@@ -132,31 +132,31 @@ public final class CoroutineUtils {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
 
-               Object var7;
+               Object timeoutResult;
                try {
-                  long var10000 = this.$timeout;
-                  Function2 var10001 = new CoroutineUtils.reinitializeJob$2$1.$1(this.$job, null);
-                  Continuation var10002 = this;
+                  long timeoutValue = this.$timeout;
+                  Function2 block = new CoroutineUtils.reinitializeJob$2$1.$1(this.$job, null);
+                  Continuation continuation = this;
                   this.label = 1;
-                  var7 = TimeoutKt.withTimeout(var10000, var10001, var10002);
-               } catch (TimeoutCancellationException var5) {
+                  timeoutResult = TimeoutKt.withTimeout(timeoutValue, block, continuation);
+               } catch (TimeoutCancellationException caughtThrowable) {
                   CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
                   break;
                }
 
-               if (var7 == var3) {
-                  return var3;
+               if (timeoutResult == suspended) {
+                  return suspended;
                }
                break;
             case 1:
                try {
                   ResultKt.throwOnFailure($result);
-               } catch (TimeoutCancellationException var6) {
+               } catch (TimeoutCancellationException caughtThrowable) {
                   CoroutineUtils.access$getLOGGER$p().error("Timeout waiting for cancelling of job collection! will continue anyway...");
                }
                break;
@@ -207,15 +207,15 @@ public final class CoroutineUtils {
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  Job var10000 = this.$job.get();
-                  Continuation var10001 = this;
+                  Job jobValue = this.$job.get();
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (JobKt.cancelAndJoin(var10000, var10001) == var2) {
-                     return var2;
+                  if (JobKt.cancelAndJoin(jobValue, continuation) == suspended) {
+                     return suspended;
                   }
                   break;
                case 1:

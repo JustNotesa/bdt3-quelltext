@@ -166,20 +166,20 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
                   ),
                   $this$launch
                );
-               Bus var10000 = UnsavedServicesPopupManagerModel.access$getBus(this.this$0);
-               Intrinsics.checkNotNullExpressionValue(var10000, "bus");
+               Bus bus = UnsavedServicesPopupManagerModel.access$getBus(this.this$0);
+               Intrinsics.checkNotNullExpressionValue(bus, "bus");
                FlowKt.launchIn(
                   FlowKt.onEach(
-                     BusFlowKt.busFlow(var10000, UnsavedEntriesOfCurrentBike.INSTANCE),
+                     BusFlowKt.busFlow(bus, UnsavedEntriesOfCurrentBike.INSTANCE),
                      new UnsavedServicesPopupManagerModel.startSubscriptions$1.$3(this.this$0, null)
                   ),
                   $this$launch
                );
-               var10000 = UnsavedServicesPopupManagerModel.access$getBus(this.this$0);
-               Intrinsics.checkNotNullExpressionValue(var10000, "bus");
+               bus = UnsavedServicesPopupManagerModel.access$getBus(this.this$0);
+               Intrinsics.checkNotNullExpressionValue(bus, "bus");
                FlowKt.launchIn(
                   FlowKt.onEach(
-                     BusFlowKt.busFlow(var10000, UnsavedEntriesOfLastMissingBike.INSTANCE),
+                     BusFlowKt.busFlow(bus, UnsavedEntriesOfLastMissingBike.INSTANCE),
                      new UnsavedServicesPopupManagerModel.startSubscriptions$1.$4(this.this$0, null)
                   ),
                   $this$launch
@@ -193,9 +193,9 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UnsavedServicesPopupManagerModel.startSubscriptions$1 var3 = new UnsavedServicesPopupManagerModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         UnsavedServicesPopupManagerModel.startSubscriptions$1 continuation = new UnsavedServicesPopupManagerModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -247,10 +247,10 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
 
          @Nullable
          public final Object invoke(@Nullable Bes3BikeUpdate p1, boolean p2, @Nullable Continuation<? super Pair<? extends Bes3BikeUpdate, ? extends Boolean>> p3) {
-            UnsavedServicesPopupManagerModel.startSubscriptions$1.$1 var4 = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$1(p3);
-            var4.L$0 = p1;
-            var4.Z$0 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            UnsavedServicesPopupManagerModel.startSubscriptions$1.$1 continuation = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$1(p3);
+            continuation.L$0 = p1;
+            continuation.Z$0 = p2;
+            return continuation.invokeSuspend(Unit.INSTANCE);
          }
 
          @Override
@@ -308,11 +308,11 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            UnsavedServicesPopupManagerModel.startSubscriptions$1.$2 var3 = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$2(
+            UnsavedServicesPopupManagerModel.startSubscriptions$1.$2 continuation = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$2(
                this.this$0, $completion
             );
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -365,11 +365,11 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            UnsavedServicesPopupManagerModel.startSubscriptions$1.$3 var3 = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$3(
+            UnsavedServicesPopupManagerModel.startSubscriptions$1.$3 continuation = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$3(
                this.this$0, $completion
             );
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -422,11 +422,11 @@ public final class UnsavedServicesPopupManagerModel extends BdModuleModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            UnsavedServicesPopupManagerModel.startSubscriptions$1.$4 var3 = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$4(
+            UnsavedServicesPopupManagerModel.startSubscriptions$1.$4 continuation = new UnsavedServicesPopupManagerModel.startSubscriptions$1.$4(
                this.this$0, $completion
             );
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

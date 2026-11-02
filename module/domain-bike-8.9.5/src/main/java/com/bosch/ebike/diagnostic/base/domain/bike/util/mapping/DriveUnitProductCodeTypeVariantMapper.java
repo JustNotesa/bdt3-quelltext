@@ -30,7 +30,7 @@ public final class DriveUnitProductCodeTypeVariantMapper extends AbstractProduct
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0() {
-      Pair[] var1 = new Pair[]{
+      Pair[] productCodeTypeVariantPairs = new Pair[]{
          TuplesKt.to("BDU314x", TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SX_BDU314X),
          TuplesKt.to("BDU318x", TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SPRINT_BDU318X),
          TuplesKt.to("BDU332x", TYPE_VARIANT.DRIVE_UNIT_ACTIVE_LINE_BDU332X),
@@ -43,8 +43,8 @@ public final class DriveUnitProductCodeTypeVariantMapper extends AbstractProduct
          TuplesKt.to("BDU384x", TYPE_VARIANT.DRIVE_UNIT_BDU384X_UNKNOWN_PRODUCT_ID),
          TuplesKt.to("BDU388x", TYPE_VARIANT.DRIVE_UNIT_PERFORMANCE_LINE_SPEED_BDU388X)
       };
-      Stream var10001 = Stream.of(var1);
-      Intrinsics.checkNotNullExpressionValue(var10001, "of((\"BDU314x\" to TYPE_VA\u2026ANCE_LINE_SPEED_BDU388X))");
-      return (T)(var10001);
+      Stream productCodeTypeVariants = Stream.of(productCodeTypeVariantPairs);
+      Intrinsics.checkNotNullExpressionValue(productCodeTypeVariants, "of((\"BDU314x\" to TYPE_VA\u2026ANCE_LINE_SPEED_BDU388X))");
+      return (T)(productCodeTypeVariants);
    }
 }

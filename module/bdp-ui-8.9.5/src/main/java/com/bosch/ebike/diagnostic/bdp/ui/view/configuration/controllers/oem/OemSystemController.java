@@ -132,6 +132,6 @@ public class OemSystemController extends ConfigurationDetailsController {
    }
 
    public interface Factory {
-      OemSystemController get(SystemTileViewModel var1);
+      OemSystemController get(SystemTileViewModel model);
    }
 }

@@ -73,18 +73,18 @@ public final class SystemStatusResponseFeatureStatusConfigurationContainerGenera
    }
 
    public SystemStatusResponseFeatureStatusConfigurationContainerGeneration(
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset var1,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime var2,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId var3,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation var4,
-      int var5,
-      DefaultConstructorMarker var6
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset tuningReset,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime dateTime,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId bikeId,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation componentDeactivation,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset)((var5 & 1) != 0 ? null : var1),
-         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime)((var5 & 2) != 0 ? null : var2),
-         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId)((var5 & 4) != 0 ? null : var3),
-         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation)((var5 & 8) != 0 ? null : var4)
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset)((mask & 1) != 0 ? null : tuningReset),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime)((mask & 2) != 0 ? null : dateTime),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId)((mask & 4) != 0 ? null : bikeId),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation)((mask & 8) != 0 ? null : componentDeactivation)
       );
    }
 
@@ -139,31 +139,31 @@ public final class SystemStatusResponseFeatureStatusConfigurationContainerGenera
    }
 
    public static SystemStatusResponseFeatureStatusConfigurationContainerGeneration copy$default(
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration var0,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset var1,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime var2,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId var3,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation var4,
-      int var5,
-      Object var6
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration self,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.TuningReset tuningReset,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.DateTime dateTime,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.BikeId bikeId,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration.ComponentDeactivation componentDeactivation,
+      int mask,
+      Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.tuningReset;
+      if ((mask & 1) != 0) {
+         tuningReset = self.tuningReset;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.dateTime;
+      if ((mask & 2) != 0) {
+         dateTime = self.dateTime;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.bikeId;
+      if ((mask & 4) != 0) {
+         bikeId = self.bikeId;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.componentDeactivation;
+      if ((mask & 8) != 0) {
+         componentDeactivation = self.componentDeactivation;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(tuningReset, dateTime, bikeId, componentDeactivation);
    }
 
    @NotNull
@@ -192,14 +192,16 @@ public final class SystemStatusResponseFeatureStatusConfigurationContainerGenera
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SystemStatusResponseFeatureStatusConfigurationContainerGeneration var2)) {
+      } else if (!(other instanceof SystemStatusResponseFeatureStatusConfigurationContainerGeneration otherConfigurationContainerGeneration)) {
          return false;
-      } else if (this.tuningReset != var2.tuningReset) {
+      } else if (this.tuningReset != otherConfigurationContainerGeneration.tuningReset) {
          return false;
-      } else if (this.dateTime != var2.dateTime) {
+      } else if (this.dateTime != otherConfigurationContainerGeneration.dateTime) {
          return false;
       } else {
-         return this.bikeId != var2.bikeId ? false : this.componentDeactivation == var2.componentDeactivation;
+         return this.bikeId != otherConfigurationContainerGeneration.bikeId
+            ? false
+            : this.componentDeactivation == otherConfigurationContainerGeneration.componentDeactivation;
       }
    }
 

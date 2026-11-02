@@ -48,10 +48,12 @@ public final class JsonApiResourceConfigurationChangeCaseLinks {
       this.downloadUpdatedConfig = downloadUpdatedConfig;
    }
 
-   public JsonApiResourceConfigurationChangeCaseLinks(String var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public JsonApiResourceConfigurationChangeCaseLinks(
+      String downloadPreviousConfig, String downloadUpdatedConfig, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : downloadPreviousConfig),
+         (String)((mask & 2) != 0 ? null : downloadUpdatedConfig)
       );
    }
 
@@ -84,17 +86,17 @@ public final class JsonApiResourceConfigurationChangeCaseLinks {
    }
 
    public static JsonApiResourceConfigurationChangeCaseLinks copy$default(
-      JsonApiResourceConfigurationChangeCaseLinks var0, String var1, String var2, int var3, Object var4
+      JsonApiResourceConfigurationChangeCaseLinks self, String downloadPreviousConfig, String downloadUpdatedConfig, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.downloadPreviousConfig;
+      if ((mask & 1) != 0) {
+         downloadPreviousConfig = self.downloadPreviousConfig;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.downloadUpdatedConfig;
+      if ((mask & 2) != 0) {
+         downloadUpdatedConfig = self.downloadUpdatedConfig;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(downloadPreviousConfig, downloadUpdatedConfig);
    }
 
    @NotNull
@@ -117,12 +119,12 @@ public final class JsonApiResourceConfigurationChangeCaseLinks {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiResourceConfigurationChangeCaseLinks var2)) {
+      } else if (!(other instanceof JsonApiResourceConfigurationChangeCaseLinks otherJsonApiResourceConfigurationChangeCaseLinks)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.downloadPreviousConfig, var2.downloadPreviousConfig)
+         return !Intrinsics.areEqual(this.downloadPreviousConfig, otherJsonApiResourceConfigurationChangeCaseLinks.downloadPreviousConfig)
             ? false
-            : Intrinsics.areEqual(this.downloadUpdatedConfig, var2.downloadUpdatedConfig);
+            : Intrinsics.areEqual(this.downloadUpdatedConfig, otherJsonApiResourceConfigurationChangeCaseLinks.downloadUpdatedConfig);
       }
    }
 

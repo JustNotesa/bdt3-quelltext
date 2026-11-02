@@ -293,7 +293,7 @@ public class ConfigurationDropdownViewModel implements BdViewModel {
    }
 
    interface ItemNodeHandler {
-      void update(ObservableMap<ConfigurationItem, String> var1, String var2);
+      void update(ObservableMap<ConfigurationItem, String> configurationItems, String searchText);
    }
 
    public static class SearchMatch implements Comparable<ConfigurationDropdownViewModel.SearchMatch> {

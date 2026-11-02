@@ -113,28 +113,28 @@ public final class IbdContactDto {
    }
 
    public IbdContactDto(
-      String var1,
-      String var2,
-      String var3,
-      IbdContactDto.StateCode var4,
-      OffsetDateTime var5,
-      String var6,
-      String var7,
-      String var8,
-      UUID var9,
-      int var10,
-      DefaultConstructorMarker var11
+      String boschId,
+      String email,
+      String lastName,
+      IbdContactDto.StateCode stateCode,
+      OffsetDateTime modifiedOn,
+      String firstName,
+      String phoneNumber,
+      String countryCode,
+      UUID accountId,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         (String)((var10 & 32) != 0 ? null : var6),
-         (String)((var10 & 64) != 0 ? null : var7),
-         (String)((var10 & 128) != 0 ? null : var8),
-         (UUID)((var10 & 256) != 0 ? null : var9)
+         boschId,
+         email,
+         lastName,
+         stateCode,
+         modifiedOn,
+         (String)((mask & 32) != 0 ? null : firstName),
+         (String)((mask & 64) != 0 ? null : phoneNumber),
+         (String)((mask & 128) != 0 ? null : countryCode),
+         (UUID)((mask & 256) != 0 ? null : accountId)
       );
    }
 
@@ -249,56 +249,56 @@ public final class IbdContactDto {
    }
 
    public static IbdContactDto copy$default(
-      IbdContactDto var0,
-      String var1,
-      String var2,
-      String var3,
-      IbdContactDto.StateCode var4,
-      OffsetDateTime var5,
-      String var6,
-      String var7,
-      String var8,
-      UUID var9,
-      int var10,
-      Object var11
+      IbdContactDto instance,
+      String boschId,
+      String email,
+      String lastName,
+      IbdContactDto.StateCode stateCode,
+      OffsetDateTime modifiedOn,
+      String firstName,
+      String phoneNumber,
+      String countryCode,
+      UUID accountId,
+      int mask,
+      Object marker
    ) {
-      if ((var10 & 1) != 0) {
-         var1 = var0.boschId;
+      if ((mask & 1) != 0) {
+         boschId = instance.boschId;
       }
 
-      if ((var10 & 2) != 0) {
-         var2 = var0.email;
+      if ((mask & 2) != 0) {
+         email = instance.email;
       }
 
-      if ((var10 & 4) != 0) {
-         var3 = var0.lastName;
+      if ((mask & 4) != 0) {
+         lastName = instance.lastName;
       }
 
-      if ((var10 & 8) != 0) {
-         var4 = var0.stateCode;
+      if ((mask & 8) != 0) {
+         stateCode = instance.stateCode;
       }
 
-      if ((var10 & 16) != 0) {
-         var5 = var0.modifiedOn;
+      if ((mask & 16) != 0) {
+         modifiedOn = instance.modifiedOn;
       }
 
-      if ((var10 & 32) != 0) {
-         var6 = var0.firstName;
+      if ((mask & 32) != 0) {
+         firstName = instance.firstName;
       }
 
-      if ((var10 & 64) != 0) {
-         var7 = var0.phoneNumber;
+      if ((mask & 64) != 0) {
+         phoneNumber = instance.phoneNumber;
       }
 
-      if ((var10 & 128) != 0) {
-         var8 = var0.countryCode;
+      if ((mask & 128) != 0) {
+         countryCode = instance.countryCode;
       }
 
-      if ((var10 & 256) != 0) {
-         var9 = var0.accountId;
+      if ((mask & 256) != 0) {
+         accountId = instance.accountId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      return instance.copy(boschId, email, lastName, stateCode, modifiedOn, firstName, phoneNumber, countryCode, accountId);
    }
 
    @NotNull
@@ -342,24 +342,24 @@ public final class IbdContactDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdContactDto var2)) {
+      } else if (!(other instanceof IbdContactDto otherIbdContactDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.boschId, var2.boschId)) {
+      } else if (!Intrinsics.areEqual(this.boschId, otherIbdContactDto.boschId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+      } else if (!Intrinsics.areEqual(this.email, otherIbdContactDto.email)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastName, var2.lastName)) {
+      } else if (!Intrinsics.areEqual(this.lastName, otherIbdContactDto.lastName)) {
          return false;
-      } else if (this.stateCode != var2.stateCode) {
+      } else if (this.stateCode != otherIbdContactDto.stateCode) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modifiedOn, var2.modifiedOn)) {
+      } else if (!Intrinsics.areEqual(this.modifiedOn, otherIbdContactDto.modifiedOn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstName, var2.firstName)) {
+      } else if (!Intrinsics.areEqual(this.firstName, otherIbdContactDto.firstName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber)) {
+      } else if (!Intrinsics.areEqual(this.phoneNumber, otherIbdContactDto.phoneNumber)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.countryCode, var2.countryCode) ? false : Intrinsics.areEqual(this.accountId, var2.accountId);
+         return !Intrinsics.areEqual(this.countryCode, otherIbdContactDto.countryCode) ? false : Intrinsics.areEqual(this.accountId, otherIbdContactDto.accountId);
       }
    }
 

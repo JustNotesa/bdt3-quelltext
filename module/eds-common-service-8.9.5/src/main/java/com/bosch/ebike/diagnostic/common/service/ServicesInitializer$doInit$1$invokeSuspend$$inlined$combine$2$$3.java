@@ -44,51 +44,51 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
    final ServicesInitializer this$0;
    final List $servicesInitialized$inlined;
 
-   public ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3(Continuation $completion, ServicesInitializer var2, List var3) {
+   public ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3(Continuation $completion, ServicesInitializer initializer, List servicesInitialized) {
       super(3, $completion);
-      this.this$0 = var2;
-      this.$servicesInitialized$inlined = var3;
+      this.this$0 = initializer;
+      this.$servicesInitialized$inlined = servicesInitialized;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
-            MutableStateFlow var10000 = ServicesInitializer.access$get_allServicesInitialized$p(this.this$0);
+            FlowCollector collector = $this$combineInternal;
+            MutableStateFlow allServicesInitializedFlow = ServicesInitializer.access$get_allServicesInitialized$p(this.this$0);
             Iterable $this$fold$iv = this.$servicesInitialized$inlined;
-            MutableStateFlow var8 = var10000;
+            MutableStateFlow allServicesInitializedFlowValue = allServicesInitializedFlow;
             Iterable $i$f$fold = $this$fold$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$fold$iv, 10));
 
             for (Object item$iv$iv : $i$f$fold) {
                StateFlow a = (StateFlow)item$iv$iv;
-               Collection var16 = destination$iv$iv;
-               var16.add(Boxing.boxBoolean((Boolean)a.getValue()));
+               Collection destination = destination$iv$iv;
+               destination.add(Boxing.boxBoolean((Boolean)a.getValue()));
             }
 
             $this$fold$iv = (Iterable & List)destination$iv$iv;
-            Boolean var20 = Boxing.boxBoolean(true);
-            var8 = var8;
-            Object accumulator$iv = var20;
+            Boolean initialValue = Boxing.boxBoolean(true);
+            allServicesInitializedFlowValue = allServicesInitializedFlowValue;
+            Object accumulator$iv = initialValue;
 
             for (Object element$iv : $this$fold$iv) {
-               boolean var25 = (Boolean)element$iv;
+               boolean initializedValue = (Boolean)element$iv;
                boolean a = (Boolean)accumulator$iv;
-               accumulator$iv = Boxing.boxBoolean(a & var25);
+               accumulator$iv = Boxing.boxBoolean(a & initializedValue);
             }
 
-            var8.setValue(accumulator$iv);
-            Unit var10001 = Unit.INSTANCE;
-            Continuation var10002 = this;
+            allServicesInitializedFlowValue.setValue(accumulator$iv);
+            Unit unitResult = Unit.INSTANCE;
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(unitResult, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -103,12 +103,12 @@ public final class ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Unit> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3 var4 = new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3(
+      ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3 lambda = new ServicesInitializer$doInit$1$invokeSuspend$$inlined$combine$2$$3(
          p3, this.this$0, this.$servicesInitialized$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 
    // Brücke wie im Original-Bytecode

@@ -81,13 +81,13 @@ public final class RequestConfig<T> {
       this.body = (T)body;
    }
 
-   public RequestConfig(RequestMethod var1, String var2, Map var3, Map var4, Object var5, int var6, DefaultConstructorMarker var7) {
+   public RequestConfig(RequestMethod method, String path, Map headers, Map query, Object body, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         var2,
-         (Map)((var6 & 4) != 0 ? new LinkedHashMap() : var3),
-         (Map)((var6 & 8) != 0 ? new LinkedHashMap() : var4),
-         (T)((var6 & 16) != 0 ? null : var5)
+         method,
+         path,
+         (Map)((mask & 4) != 0 ? new LinkedHashMap() : headers),
+         (Map)((mask & 8) != 0 ? new LinkedHashMap() : query),
+         (T)((mask & 16) != 0 ? null : body)
       );
    }
 
@@ -152,28 +152,28 @@ public final class RequestConfig<T> {
       return new RequestConfig<>(method, path, headers, query, (T)body);
    }
 
-   public static RequestConfig copy$default(RequestConfig var0, RequestMethod var1, String var2, Map var3, Map var4, Object var5, int var6, Object var7) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.method;
+   public static RequestConfig copy$default(RequestConfig self, RequestMethod method, String path, Map headers, Map query, Object body, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         method = self.method;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.path;
+      if ((mask & 2) != 0) {
+         path = self.path;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.headers;
+      if ((mask & 4) != 0) {
+         headers = self.headers;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.query;
+      if ((mask & 8) != 0) {
+         query = self.query;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.body;
+      if ((mask & 16) != 0) {
+         body = self.body;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(method, path, headers, query, body);
    }
 
    @NotNull
@@ -205,16 +205,16 @@ public final class RequestConfig<T> {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof RequestConfig var2)) {
+      } else if (!(other instanceof RequestConfig otherConfig)) {
          return false;
-      } else if (this.method != var2.method) {
+      } else if (this.method != otherConfig.method) {
          return false;
-      } else if (!Intrinsics.areEqual(this.path, var2.path)) {
+      } else if (!Intrinsics.areEqual(this.path, otherConfig.path)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.headers, var2.headers)) {
+      } else if (!Intrinsics.areEqual(this.headers, otherConfig.headers)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.query, var2.query) ? false : Intrinsics.areEqual(this.body, var2.body);
+         return !Intrinsics.areEqual(this.query, otherConfig.query) ? false : Intrinsics.areEqual(this.body, otherConfig.body);
       }
    }
 }

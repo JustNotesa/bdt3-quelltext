@@ -45,21 +45,21 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
    Object L$1;
    final ReleaseSetServiceBes3 this$0;
 
-   public ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1(Continuation $completion, ReleaseSetServiceBes3 var2) {
+   public ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1(Continuation $completion, ReleaseSetServiceBes3 service) {
       super(3, $completion);
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             List componentList = (List)it;
             Iterable $this$map$iv = componentList;
             Iterable $this$unsafeTransform$iv$iv = $this$map$iv;
@@ -67,31 +67,31 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
 
             for (Object item$iv$iv : $this$unsafeTransform$iv$iv) {
                Component component = (Component)item$iv$iv;
-               Collection var16 = destination$iv$iv;
+               Collection destination = destination$iv$iv;
                Flow $this$map$ivx = ReleaseSetServiceBes3.access$getInfos(this.this$0, component);
                Flow $this$unsafeTransform$iv$ivx = $this$map$ivx;
-               var16.add(new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$lambda$6$$inlined$map$1($this$unsafeTransform$iv$ivx, component));
+               destination.add(new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$lambda$6$$inlined$map$1($this$unsafeTransform$iv$ivx, component));
             }
 
             List infos = (List)destination$iv$iv;
-            ReleaseSetServiceBes3.Companion var10000 = ReleaseSetServiceBes3.Companion;
+            ReleaseSetServiceBes3.Companion companion = ReleaseSetServiceBes3.Companion;
             Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(infos);
             destination$iv$iv = $this$toTypedArray$iv$iv;
-            Object[] var10001 = destination$iv$iv.toArray(new Flow[0]);
-            if (var10001 == null) {
+            Object[] flowArrayRaw = destination$iv$iv.toArray(new Flow[0]);
+            if (flowArrayRaw == null) {
                throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
             }
 
-            Flow[] flowArray$iv = (Flow[])var10001;
+            Flow[] flowArray$iv = (Flow[])flowArrayRaw;
             Flow $this$map$ivx = ReleaseSetServiceBes3.Companion.access$ensureAllNotNull(
-               var10000, new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1(flowArray$iv)
+               companion, new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$combine$1(flowArray$iv)
             );
             Flow $this$unsafeTransform$iv$ivx = $this$map$ivx;
-            Flow var35 = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1($this$unsafeTransform$iv$ivx);
-            Continuation var10002 = this;
+            Flow infosFlow = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1($this$unsafeTransform$iv$ivx);
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var35, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, infosFlow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -108,11 +108,11 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$fl
    public final Object invoke(
       @NotNull FlowCollector<? super Map<Component, ? extends IdentificationData>> p1, Object p2, @Nullable Continuation<? super Unit> p3
    ) {
-      ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1 var4 = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1(
+      ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1 lambda = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$$inlined$flatMapLatest$1(
          p3, this.this$0
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

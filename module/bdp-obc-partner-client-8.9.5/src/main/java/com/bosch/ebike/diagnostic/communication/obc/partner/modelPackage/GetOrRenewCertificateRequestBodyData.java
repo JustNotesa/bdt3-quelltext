@@ -58,12 +58,12 @@ public final class GetOrRenewCertificateRequestBodyData {
    }
 
    public GetOrRenewCertificateRequestBodyData(
-      String var1, String var2, GetOrRenewCertificateRequestBodyDataAttributes var3, int var4, DefaultConstructorMarker var5
+      String id, String type, GetOrRenewCertificateRequestBodyDataAttributes attributes, int mask, DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var4 & 1) != 0 ? null : var1),
-         (String)((var4 & 2) != 0 ? null : var2),
-         (GetOrRenewCertificateRequestBodyDataAttributes)((var4 & 4) != 0 ? null : var3)
+         (String)((mask & 1) != 0 ? null : id),
+         (String)((mask & 2) != 0 ? null : type),
+         (GetOrRenewCertificateRequestBodyDataAttributes)((mask & 4) != 0 ? null : attributes)
       );
    }
 
@@ -107,21 +107,21 @@ public final class GetOrRenewCertificateRequestBodyData {
    }
 
    public static GetOrRenewCertificateRequestBodyData copy$default(
-      GetOrRenewCertificateRequestBodyData var0, String var1, String var2, GetOrRenewCertificateRequestBodyDataAttributes var3, int var4, Object var5
+      GetOrRenewCertificateRequestBodyData self, String id, String type, GetOrRenewCertificateRequestBodyDataAttributes attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(id, type, attributes);
    }
 
    @NotNull
@@ -141,12 +141,12 @@ public final class GetOrRenewCertificateRequestBodyData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GetOrRenewCertificateRequestBodyData var2)) {
+      } else if (!(other instanceof GetOrRenewCertificateRequestBodyData otherGetOrRenewCertificateRequestBodyData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherGetOrRenewCertificateRequestBodyData.id)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.type, var2.type) ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return !Intrinsics.areEqual(this.type, otherGetOrRenewCertificateRequestBodyData.type) ? false : Intrinsics.areEqual(this.attributes, otherGetOrRenewCertificateRequestBodyData.attributes);
       }
    }
 

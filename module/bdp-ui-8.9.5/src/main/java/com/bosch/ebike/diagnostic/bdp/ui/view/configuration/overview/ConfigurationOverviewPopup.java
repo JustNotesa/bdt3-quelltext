@@ -113,11 +113,11 @@ public class ConfigurationOverviewPopup extends BdViewPopup<ConfigurationOvervie
 
    public interface Provider {
       ConfigurationOverviewPopup get(
-         Consumer<ConfigurationEditResult> var1,
-         ConfigurationDetails var2,
-         Optional<ProductionContainerData> var3,
-         ConfigurationEditInitialAction var4,
-         @Nullable LimitedViewInfo var5
+         Consumer<ConfigurationEditResult> listener,
+         ConfigurationDetails configToEdit,
+         Optional<ProductionContainerData> accompaningContainer,
+         ConfigurationEditInitialAction initialAction,
+         @Nullable LimitedViewInfo limitedViewInfo
       );
    }
 }

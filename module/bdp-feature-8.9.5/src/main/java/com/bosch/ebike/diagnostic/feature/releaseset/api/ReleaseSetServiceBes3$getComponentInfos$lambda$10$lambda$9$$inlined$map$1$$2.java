@@ -38,33 +38,33 @@ public final class ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$i
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1 $continuation;
       label25: {
-         if (var2 instanceof ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1) {
-            $continuation = (ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1) {
+            $continuation = (ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ReleaseSetServiceBes3$getComponentInfos$lambda$10$lambda$9$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             Sequence it = (Sequence)valuex;
-            Map var10001 = it != null ? MapsKt.toMap(it) : null;
+            Map componentInfosMap = it != null ? MapsKt.toMap(it) : null;
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (collector.emit(componentInfosMap, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

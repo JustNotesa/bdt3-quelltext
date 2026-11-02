@@ -33,7 +33,7 @@ public interface BdDropDownBase<T> extends ControlBaseImpl, ControlLabelImpl, Co
 
    ObjectProperty<Function<T, StringBinding>> hoverItemTranslatorProperty();
 
-   void setItemTranslator(Function<T, StringBinding> var1);
+   void setItemTranslator(Function<T, StringBinding> itemTranslator);
 
    Function<T, StringBinding> getItemTranslator();
 

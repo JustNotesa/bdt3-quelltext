@@ -305,12 +305,12 @@ public final class MenuModuleStarter extends AbstractUiService {
       this.generationService = generationService;
       this.permissionsService = permissionsService;
       this.systemStateService = systemStateService;
-      TextProperties var10001 = this.propertiesFactory.createTextProperties(MenuModuleStarter.MenuTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
-      this.textProperties = (MenuModuleStarter.MenuTextProperties)var10001;
-      var10001 = this.propertiesFactory.createTextProperties(TxtProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
-      this.sharedTexts = (TxtProperties)var10001;
+      TextProperties createdProperties = this.propertiesFactory.createTextProperties(MenuModuleStarter.MenuTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(createdProperties, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.textProperties = (MenuModuleStarter.MenuTextProperties)createdProperties;
+      createdProperties = this.propertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(createdProperties, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.sharedTexts = (TxtProperties)createdProperties;
       this.isIbd = new SimpleBooleanProperty();
       this.isOem = new SimpleBooleanProperty();
       this.isSp = new SimpleBooleanProperty();
@@ -414,10 +414,10 @@ public final class MenuModuleStarter extends AbstractUiService {
    }
 
    private final List<BdMenuButton> getMainNavigationPopupEntries() {
-      BdMenuButton[] var1 = new BdMenuButton[]{
+      BdMenuButton[] menuButtons = new BdMenuButton[]{
          this.createProductionMenu(), this.createConfigurationMenu(), this.createCloudServiceMenu(), this.createDiagnosticMenu(), this.createServiceMenu()
       };
-      return CollectionsKt.listOf(var1);
+      return CollectionsKt.listOf(menuButtons);
    }
 
    private final void createProductionMenuAndAddToMenu() {
@@ -425,7 +425,7 @@ public final class MenuModuleStarter extends AbstractUiService {
    }
 
    private final BdMenuButton createProductionMenu() {
-      BdMenuButton var10000 = this.factory
+      BdMenuButton menuButton = this.factory
          .createButton(
             MenuItem.PRODUCTION,
             10,
@@ -434,8 +434,8 @@ public final class MenuModuleStarter extends AbstractUiService {
             this.textProperties.production(),
             this.createTileVisibilityBinding(this.productionTileState.getStartTileProperty()).and(this.mayUseProduction).and(this.isBctNavigationDomain.not())
          );
-      Intrinsics.checkNotNullExpressionValue(var10000, "factory.createButton(Men\u2026tNavigationDomain.not()))");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(menuButton, "factory.createButton(Men\u2026tNavigationDomain.not()))");
+      return menuButton;
    }
 
    private final void createConfigurationManagementMenuAndAddToMenu() {
@@ -444,7 +444,7 @@ public final class MenuModuleStarter extends AbstractUiService {
    }
 
    private final BdMenuButton createConfigurationMenu() {
-      BdMenuButton var10000 = this.factory
+      BdMenuButton menuButton = this.factory
          .createButton(
             MenuItem.OEM_CONFIGURATION,
             20,
@@ -456,15 +456,15 @@ public final class MenuModuleStarter extends AbstractUiService {
                .and(this.isBctNavigationDomain.not())
                .and(this.isInWorkerMode.not())
          );
-      Intrinsics.checkNotNullExpressionValue(var10000, "factory.createButton(Men\u2026nd(isInWorkerMode.not()))");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(menuButton, "factory.createButton(Men\u2026nd(isInWorkerMode.not()))");
+      return menuButton;
    }
 
    private final BooleanBinding createTileVisibilityBinding(StartTileProperty tileStateProperty) {
-      Observable[] var2 = new Observable[]{tileStateProperty.tileStateProperty()};
-      BooleanBinding var10000 = Bindings.createBooleanBinding(() -> MenuModuleStarter.createTileVisibilityBinding$lambda$1(tileStateProperty), var2);
-      Intrinsics.checkNotNullExpressionValue(var10000, "createBooleanBinding({ t\u2026erty.tileStateProperty())");
-      return var10000;
+      Observable[] observables = new Observable[]{tileStateProperty.tileStateProperty()};
+      BooleanBinding visibilityBinding = Bindings.createBooleanBinding(() -> MenuModuleStarter.createTileVisibilityBinding$lambda$1(tileStateProperty), observables);
+      Intrinsics.checkNotNullExpressionValue(visibilityBinding, "createBooleanBinding({ t\u2026erty.tileStateProperty())");
+      return visibilityBinding;
    }
 
    private final void createCloudServiceMenuAndAddToMenu() {
@@ -472,7 +472,7 @@ public final class MenuModuleStarter extends AbstractUiService {
    }
 
    private final BdMenuButton createCloudServiceMenu() {
-      BdMenuButton var10000 = this.factory
+      BdMenuButton menuButton = this.factory
          .createButton(
             MenuItem.CLOUD_SERVICES,
             50,
@@ -481,8 +481,8 @@ public final class MenuModuleStarter extends AbstractUiService {
             this.textProperties.cloud(),
             this.cloudServicesTileState.getStartTileProperty().tileStateProperty().isEqualTo(TileState.VISIBLE).and(this.isBctNavigationDomain.not())
          );
-      Intrinsics.checkNotNullExpressionValue(var10000, "factory.createButton(Men\u2026tNavigationDomain.not()))");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(menuButton, "factory.createButton(Men\u2026tNavigationDomain.not()))");
+      return menuButton;
    }
 
    private final void createDiagnosticMenuAndAddToMenu() {
@@ -630,8 +630,8 @@ public final class MenuModuleStarter extends AbstractUiService {
 
    private static final Boolean createTileVisibilityBinding$lambda$1(StartTileProperty $tileStateProperty) {
       Intrinsics.checkNotNullParameter($tileStateProperty, "$tileStateProperty");
-      TileState[] var1 = new TileState[]{TileState.VISIBLE, TileState.LOGIN};
-      return CollectionsKt.listOf(var1).contains($tileStateProperty.getTileState());
+      TileState[] visibleStates = new TileState[]{TileState.VISIBLE, TileState.LOGIN};
+      return CollectionsKt.listOf(visibleStates).contains($tileStateProperty.getTileState());
    }
 
    private static final void createServiceMenu$lambda$2(BdMenuButton $digitalServiceBookButton, MenuModuleStarter this$0, Boolean idIdConflict) {
@@ -923,17 +923,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$10.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$10.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -949,9 +949,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$10 var3 = new MenuModuleStarter.doInit$10(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$10 continuation = new MenuModuleStarter.doInit$10(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1042,17 +1042,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$11.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$11.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1068,9 +1068,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$11 var3 = new MenuModuleStarter.doInit$11(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$11 continuation = new MenuModuleStarter.doInit$11(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1161,17 +1161,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$12.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$12.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1187,9 +1187,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$12 var3 = new MenuModuleStarter.doInit$12(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$12 continuation = new MenuModuleStarter.doInit$12(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1295,9 +1295,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$13 var3 = new MenuModuleStarter.doInit$13(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$13 continuation = new MenuModuleStarter.doInit$13(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1335,17 +1335,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$14.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$14.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1361,9 +1361,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$14 var3 = new MenuModuleStarter.doInit$14(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$14 continuation = new MenuModuleStarter.doInit$14(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1454,17 +1454,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$15.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$15.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1480,9 +1480,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$15 var3 = new MenuModuleStarter.doInit$15(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$15 continuation = new MenuModuleStarter.doInit$15(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1573,17 +1573,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$16.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$16.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1599,9 +1599,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$16 var3 = new MenuModuleStarter.doInit$16(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$16 continuation = new MenuModuleStarter.doInit$16(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1692,17 +1692,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$17.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$17.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1718,9 +1718,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$17 var3 = new MenuModuleStarter.doInit$17(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$17 continuation = new MenuModuleStarter.doInit$17(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1811,17 +1811,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Context context = (Context)this.L$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$18.$1(this.this$0, context, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$18.$1(this.this$0, context, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -1837,9 +1837,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$18 var3 = new MenuModuleStarter.doInit$18(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$18 continuation = new MenuModuleStarter.doInit$18(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1995,17 +1995,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeGeneration it = (BikeGeneration)this.L$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2021,9 +2021,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$2 var3 = new MenuModuleStarter.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$2 continuation = new MenuModuleStarter.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2116,17 +2116,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Boolean it = (Boolean)this.L$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2142,9 +2142,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$3 var3 = new MenuModuleStarter.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$3 continuation = new MenuModuleStarter.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2236,17 +2236,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2262,9 +2262,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$4 var3 = new MenuModuleStarter.doInit$4(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$4 continuation = new MenuModuleStarter.doInit$4(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2355,17 +2355,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2381,9 +2381,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$5 var3 = new MenuModuleStarter.doInit$5(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$5 continuation = new MenuModuleStarter.doInit$5(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2474,17 +2474,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$6.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$6.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2500,9 +2500,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$6 var3 = new MenuModuleStarter.doInit$6(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$6 continuation = new MenuModuleStarter.doInit$6(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2593,17 +2593,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$7.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$7.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2619,9 +2619,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$7 var3 = new MenuModuleStarter.doInit$7(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$7 continuation = new MenuModuleStarter.doInit$7(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2712,17 +2712,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$8.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$8.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2738,9 +2738,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$8 var3 = new MenuModuleStarter.doInit$8(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$8 continuation = new MenuModuleStarter.doInit$8(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -2831,17 +2831,17 @@ public final class MenuModuleStarter extends AbstractUiService {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = MenuModuleStarter.access$getJavaFx(this.this$0);
-               Function2 var10001 = new MenuModuleStarter.doInit$9.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = MenuModuleStarter.access$getJavaFx(this.this$0);
+               Function2 block = new MenuModuleStarter.doInit$9.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -2857,9 +2857,9 @@ public final class MenuModuleStarter extends AbstractUiService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         MenuModuleStarter.doInit$9 var3 = new MenuModuleStarter.doInit$9(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         MenuModuleStarter.doInit$9 continuation = new MenuModuleStarter.doInit$9(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

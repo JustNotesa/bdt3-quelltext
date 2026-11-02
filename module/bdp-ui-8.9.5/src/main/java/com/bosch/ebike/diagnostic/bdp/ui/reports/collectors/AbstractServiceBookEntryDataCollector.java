@@ -61,9 +61,9 @@ public abstract class AbstractServiceBookEntryDataCollector<T> {
    }
 
    @Nullable
-   public abstract String generateJson(T var1);
+   public abstract String generateJson(T reportData);
 
-   public abstract T getReportData(@NotNull ServiceBookEntry var1);
+   public abstract T getReportData(@NotNull ServiceBookEntry serviceBookEntry);
 
    @Nullable
    public final String generateJson(@NotNull ServiceBookEntry serviceBookEntry) {
@@ -75,25 +75,25 @@ public abstract class AbstractServiceBookEntryDataCollector<T> {
    @NotNull
    public final PostalInformationReportData getPostalInformation(@NotNull ServiceBookEntry serviceBookEntry) {
       Intrinsics.checkNotNullParameter(serviceBookEntry, "serviceBookEntry");
-      DealerInformation var2 = serviceBookEntry.getDealerInformation();
-      String name = var2.component1();
-      String street = var2.component2();
-      String city = var2.component3();
+      DealerInformation dealerInformation = serviceBookEntry.getDealerInformation();
+      String name = dealerInformation.component1();
+      String street = dealerInformation.component2();
+      String city = dealerInformation.component3();
       IbdUserProfileShopDto ibdUserProfile = new IbdUserProfileShopDto("", name, "", street, "", city, "", "");
-      PostalInformationReportData var10000 = this.postalInformationReportCollector.getPostalInformation(ibdUserProfile);
-      Intrinsics.checkNotNullExpressionValue(var10000, "postalInformationReportC\u2026formation(ibdUserProfile)");
-      return var10000;
+      PostalInformationReportData postalInformationReportData = this.postalInformationReportCollector.getPostalInformation(ibdUserProfile);
+      Intrinsics.checkNotNullExpressionValue(postalInformationReportData, "postalInformationReportC\u2026formation(ibdUserProfile)");
+      return postalInformationReportData;
    }
 
    @NotNull
    public final EBikeInformationReportData getEBikeInformation(@NotNull ServiceBookEntry serviceBookEntry) {
       Intrinsics.checkNotNullParameter(serviceBookEntry, "serviceBookEntry");
-      EBikeInformation var2 = serviceBookEntry.getEbikeInformation();
-      String oemBikeId = var2.component1();
-      String brandName = var2.component2();
-      String systemId = var2.component3();
-      EBikeInformationReportData var10000 = this.eBikeInformationReportCollector.getEBikeInformation(oemBikeId, brandName, systemId);
-      Intrinsics.checkNotNullExpressionValue(var10000, "eBikeInformationReportCo\u2026eId, brandName, systemId)");
-      return var10000;
+      EBikeInformation ebikeInformation = serviceBookEntry.getEbikeInformation();
+      String oemBikeId = ebikeInformation.component1();
+      String brandName = ebikeInformation.component2();
+      String systemId = ebikeInformation.component3();
+      EBikeInformationReportData eBikeInformationReportData = this.eBikeInformationReportCollector.getEBikeInformation(oemBikeId, brandName, systemId);
+      Intrinsics.checkNotNullExpressionValue(eBikeInformationReportData, "eBikeInformationReportCo\u2026eId, brandName, systemId)");
+      return eBikeInformationReportData;
    }
 }

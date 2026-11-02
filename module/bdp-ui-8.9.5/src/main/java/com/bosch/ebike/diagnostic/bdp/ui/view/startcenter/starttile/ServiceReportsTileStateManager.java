@@ -70,9 +70,9 @@ public final class ServiceReportsTileStateManager extends AbstractBikeGeneration
       Intrinsics.checkNotNullParameter(generationService, "generationService");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
       Intrinsics.checkNotNullParameter(settings, "settings");
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(ServiceReportsTileStateManager.ServiceReportsTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.serviceReportsTileTextProperties = (ServiceReportsTileStateManager.ServiceReportsTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(ServiceReportsTileStateManager.ServiceReportsTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.serviceReportsTileTextProperties = (ServiceReportsTileStateManager.ServiceReportsTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.serviceReportsTileTextProperties.serviceReports());
       this.getStartTileProperty().iconProperty().set(BdIcon.WRENCH);
       this.getStartTileProperty().iconFillProperty().set(BdColor.LIGHT_BLUE_TO_TURQUOISE.get());
@@ -146,15 +146,15 @@ public final class ServiceReportsTileStateManager extends AbstractBikeGeneration
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               ServiceReportsTileStateManager var10000 = this.this$0;
-               Continuation var10001 = this;
+               ServiceReportsTileStateManager service = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.doUpdateTileState(var10001) == var2) {
-                  return var2;
+               if (service.doUpdateTileState(continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:

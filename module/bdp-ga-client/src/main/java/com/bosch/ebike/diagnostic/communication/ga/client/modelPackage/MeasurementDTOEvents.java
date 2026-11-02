@@ -47,8 +47,8 @@ public final class MeasurementDTOEvents {
       this.params = params;
    }
 
-   public MeasurementDTOEvents(String var1, MeasurementDTOParams var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public MeasurementDTOEvents(String name, MeasurementDTOParams params, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : name), ((mask & 2) != 0 ? null : params));
    }
 
    @Nullable
@@ -76,16 +76,16 @@ public final class MeasurementDTOEvents {
       return new MeasurementDTOEvents(name, params);
    }
 
-   public static MeasurementDTOEvents copy$default(MeasurementDTOEvents var0, String var1, MeasurementDTOParams var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.name;
+   public static MeasurementDTOEvents copy$default(MeasurementDTOEvents this$0, String name, MeasurementDTOParams params, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = this$0.name;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.params;
+      if ((mask & 2) != 0) {
+         params = this$0.params;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(name, params);
    }
 
    @NotNull
@@ -110,8 +110,8 @@ public final class MeasurementDTOEvents {
          return false;
       }
 
-      MeasurementDTOEvents var2 = (MeasurementDTOEvents)other;
-      return !Intrinsics.areEqual(this.name, var2.name) ? false : Intrinsics.areEqual(this.params, var2.params);
+      MeasurementDTOEvents otherEvent = (MeasurementDTOEvents)other;
+      return !Intrinsics.areEqual(this.name, otherEvent.name) ? false : Intrinsics.areEqual(this.params, otherEvent.params);
    }
 
    public MeasurementDTOEvents() {

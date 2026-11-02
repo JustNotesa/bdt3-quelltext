@@ -53,8 +53,8 @@ public final class ButtonConverter {
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          com.bosch.ebike.bes3.messagebus.Button it = (com.bosch.ebike.bes3.messagebus.Button)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(this.fromMessageBus(it));
+         Collection destination = destination$iv$iv;
+         destination.add(this.fromMessageBus(it));
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
@@ -62,13 +62,13 @@ public final class ButtonConverter {
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         Button var19 = (Button)item$iv$iv;
-         Collection var21 = destination$iv$iv;
-         if (var19 == null) {
+         Button button = (Button)item$iv$iv;
+         Collection filteredDestination = destination$iv$iv;
+         if (button == null) {
             return null;
          }
 
-         var21.add(var19);
+         filteredDestination.add(button);
       }
 
       return (List<Button>)destination$iv$iv;
@@ -77,23 +77,23 @@ public final class ButtonConverter {
    @Nullable
    public final Button fromMessageBus(@NotNull com.bosch.ebike.bes3.messagebus.Button value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      Button var10000;
-      ButtonDeviceEnum var10003 = value.getDevice();
-      Intrinsics.checkNotNullExpressionValue(var10003, "value.device");
-      ButtonDevice var10002 = this.fromMessageBus(var10003);
-      if (var10002 == null) {
+      Button button;
+      ButtonDeviceEnum deviceEnum = value.getDevice();
+      Intrinsics.checkNotNullExpressionValue(deviceEnum, "value.device");
+      ButtonDevice device = this.fromMessageBus(deviceEnum);
+      if (device == null) {
          return null;
       }
 
-      ButtonKeyCodeEnum var10004 = value.getKeyCode();
-      Intrinsics.checkNotNullExpressionValue(var10004, "value.keyCode");
-      ButtonKeyCode var2 = this.fromMessageBus(var10004);
-      if (var2 == null) {
+      ButtonKeyCodeEnum keyCodeEnum = value.getKeyCode();
+      Intrinsics.checkNotNullExpressionValue(keyCodeEnum, "value.keyCode");
+      ButtonKeyCode keyCode = this.fromMessageBus(keyCodeEnum);
+      if (keyCode == null) {
          return null;
       }
 
-      var10000 = new Button(var10002, var2);
-      return var10000;
+      button = new Button(device, keyCode);
+      return button;
    }
 
    @Nullable
@@ -156,37 +156,37 @@ public final class ButtonConverter {
       public static final int[] $EnumSwitchMapping$2;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.REMOTE_CONTROL.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH1.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH2.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH3.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH4.ordinal()] = 5;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH5.ordinal()] = 6;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH6.ordinal()] = 7;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH7.ordinal()] = 8;
-         var0[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.UNRECOGNIZED.ordinal()] = 9;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.values().length];
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.LEFT.ordinal()] = 1;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.RIGHT.ordinal()] = 2;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.PLUS.ordinal()] = 3;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.MINUS.ordinal()] = 4;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.ENTER.ordinal()] = 5;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.POWER.ordinal()] = 6;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.MODE.ordinal()] = 7;
-         var1[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.UNRECOGNIZED.ordinal()] = 8;
-         $EnumSwitchMapping$1 = var1;
-         int[] var2 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.values().length];
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.REMOTE_CONTROL.ordinal()] = 1;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH1.ordinal()] = 2;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH2.ordinal()] = 3;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH3.ordinal()] = 4;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH4.ordinal()] = 5;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH5.ordinal()] = 6;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH6.ordinal()] = 7;
-         var2[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH7.ordinal()] = 8;
-         $EnumSwitchMapping$2 = var2;
+         int[] deviceMapping = new int[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.values().length];
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.REMOTE_CONTROL.ordinal()] = 1;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH1.ordinal()] = 2;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH2.ordinal()] = 3;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH3.ordinal()] = 4;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH4.ordinal()] = 5;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH5.ordinal()] = 6;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH6.ordinal()] = 7;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.BLUETOOTH7.ordinal()] = 8;
+         deviceMapping[com.bosch.ebike.bes3.messagebus.ButtonDeviceEnumType.ButtonDeviceEnum.UNRECOGNIZED.ordinal()] = 9;
+         $EnumSwitchMapping$0 = deviceMapping;
+         int[] keyCodeMapping = new int[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.values().length];
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.LEFT.ordinal()] = 1;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.RIGHT.ordinal()] = 2;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.PLUS.ordinal()] = 3;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.MINUS.ordinal()] = 4;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.ENTER.ordinal()] = 5;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.POWER.ordinal()] = 6;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.MODE.ordinal()] = 7;
+         keyCodeMapping[com.bosch.ebike.bes3.messagebus.ButtonKeyCodeEnumType.ButtonKeyCodeEnum.UNRECOGNIZED.ordinal()] = 8;
+         $EnumSwitchMapping$1 = keyCodeMapping;
+         int[] buttonDeviceMapping = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.values().length];
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.REMOTE_CONTROL.ordinal()] = 1;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH1.ordinal()] = 2;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH2.ordinal()] = 3;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH3.ordinal()] = 4;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH4.ordinal()] = 5;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH5.ordinal()] = 6;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH6.ordinal()] = 7;
+         buttonDeviceMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.ButtonDevice.BLUETOOTH7.ordinal()] = 8;
+         $EnumSwitchMapping$2 = buttonDeviceMapping;
       }
    }
 }

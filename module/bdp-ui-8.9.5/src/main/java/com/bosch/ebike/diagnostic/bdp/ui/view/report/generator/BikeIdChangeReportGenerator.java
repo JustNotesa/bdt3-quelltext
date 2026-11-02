@@ -94,32 +94,32 @@ public final class BikeIdChangeReportGenerator extends ReportGeneratorBase {
    @Nullable
    public final String mapReportDataToJson(@NotNull BikeIdChangeReportData reportData) {
       Intrinsics.checkNotNullParameter(reportData, "reportData");
-      JsonReportGenerator var10000 = this.jsonGenerator;
+      JsonReportGenerator jsonGeneratorValue = this.jsonGenerator;
       if (this.jsonGenerator == null) {
          Intrinsics.throwUninitializedPropertyAccessException("jsonGenerator");
-         var10000 = null;
+         jsonGeneratorValue = null;
       }
 
-      String report = var10000.generateBikeIdChangeReport(reportData);
+      String report = jsonGeneratorValue.generateBikeIdChangeReport(reportData);
       Intrinsics.checkNotNullExpressionValue(report, "report");
       this.writeJsonToTempFile(report);
       return report;
    }
 
    private final void writeJsonToTempFile(String jsonReport) {
-      Settings var10000 = this.settings;
+      Settings settingsValue = this.settings;
       if (this.settings == null) {
          Intrinsics.throwUninitializedPropertyAccessException("settings");
-         var10000 = null;
+         settingsValue = null;
       }
 
-      if (var10000.get(Setting.DebugSaveJsonToDisk)) {
+      if (settingsValue.get(Setting.DebugSaveJsonToDisk)) {
          try {
             Path file = Files.createTempFile("report", ".json");
-            String var3 = jsonReport;
-            byte[] var10001 = var3.getBytes(Charsets.UTF_8);
-            Intrinsics.checkNotNullExpressionValue(var10001, "this as java.lang.String).getBytes(charset)");
-            Files.write(file, var10001);
+            String reportText = jsonReport;
+            byte[] jsonBytes = reportText.getBytes(Charsets.UTF_8);
+            Intrinsics.checkNotNullExpressionValue(jsonBytes, "this as java.lang.String).getBytes(charset)");
+            Files.write(file, jsonBytes);
             LOGGER.info("Wrote report json file: {}", file);
          } catch (Exception e) {
             LOGGER.warn("Error saving report json file", e);
@@ -130,46 +130,46 @@ public final class BikeIdChangeReportGenerator extends ReportGeneratorBase {
    @NotNull
    public final BikeIdChangeReportData createPdfReportData(@NotNull BikeIdChangeReportData reportData) {
       Intrinsics.checkNotNullParameter(reportData, "reportData");
-      CommonPdfReportUtils var10001 = this.commonPdfReportUtils;
+      CommonPdfReportUtils commonPdfReportUtilsValue = this.commonPdfReportUtils;
       if (this.commonPdfReportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("commonPdfReportUtils");
-         var10001 = null;
+         commonPdfReportUtilsValue = null;
       }
 
-      reportData.setFontFamily(var10001.getReportFontFamily());
-      PdfReportUtils var2 = this.pdfReportUtils;
+      reportData.setFontFamily(commonPdfReportUtilsValue.getReportFontFamily());
+      PdfReportUtils pdfReportUtilsValue = this.pdfReportUtils;
       if (this.pdfReportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("pdfReportUtils");
-         var2 = null;
+         pdfReportUtilsValue = null;
       }
 
-      reportData.setReportHeaderTexts(var2.getReportHeaderTexts());
-      var10001 = this.commonPdfReportUtils;
+      reportData.setReportHeaderTexts(pdfReportUtilsValue.getReportHeaderTexts());
+      commonPdfReportUtilsValue = this.commonPdfReportUtils;
       if (this.commonPdfReportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("commonPdfReportUtils");
-         var10001 = null;
+         commonPdfReportUtilsValue = null;
       }
 
-      reportData.setTitle(var10001.getReportsViewTexts().bikeIdChangeTitle().get());
+      reportData.setTitle(commonPdfReportUtilsValue.getReportsViewTexts().bikeIdChangeTitle().get());
       return reportData;
    }
 
    public final void addHeaderData(@NotNull BikeIdChangeReportData data, @Nullable ZonedDateTime createDate, @Nullable String toolVersion) {
       Intrinsics.checkNotNullParameter(data, "data");
-      CommonPdfReportUtils var10001 = this.commonPdfReportUtils;
+      CommonPdfReportUtils commonPdfReportUtilsValue = this.commonPdfReportUtils;
       if (this.commonPdfReportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("commonPdfReportUtils");
-         var10001 = null;
+         commonPdfReportUtilsValue = null;
       }
 
-      data.setTitle(var10001.getReportsViewTexts().bikeIdChangeTitle().get());
-      var10001 = this.commonPdfReportUtils;
+      data.setTitle(commonPdfReportUtilsValue.getReportsViewTexts().bikeIdChangeTitle().get());
+      commonPdfReportUtilsValue = this.commonPdfReportUtils;
       if (this.commonPdfReportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("commonPdfReportUtils");
-         var10001 = null;
+         commonPdfReportUtilsValue = null;
       }
 
-      data.setReportHeaderTexts(var10001.getServiceBookReportHeaderTexts(createDate, toolVersion));
+      data.setReportHeaderTexts(commonPdfReportUtilsValue.getServiceBookReportHeaderTexts(createDate, toolVersion));
    }
 
    @Metadata(

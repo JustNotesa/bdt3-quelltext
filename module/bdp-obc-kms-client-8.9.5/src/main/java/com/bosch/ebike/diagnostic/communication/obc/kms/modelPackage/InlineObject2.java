@@ -69,8 +69,8 @@ public final class InlineObject2 {
       this.forceRenew = forceRenew;
    }
 
-   public InlineObject2(String var1, String var2, String var3, Boolean var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? null : var4));
+   public InlineObject2(String signingRequest, String proofSignature, String existingCertificate, Boolean forceRenew, int mask, DefaultConstructorMarker marker) {
+      this(signingRequest, proofSignature, existingCertificate, ((mask & 8) != 0 ? null : forceRenew));
    }
 
    @NotNull
@@ -126,24 +126,24 @@ public final class InlineObject2 {
       return new InlineObject2(signingRequest, proofSignature, existingCertificate, forceRenew);
    }
 
-   public static InlineObject2 copy$default(InlineObject2 var0, String var1, String var2, String var3, Boolean var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.signingRequest;
+   public static InlineObject2 copy$default(InlineObject2 self, String signingRequest, String proofSignature, String existingCertificate, Boolean forceRenew, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         signingRequest = self.signingRequest;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.proofSignature;
+      if ((mask & 2) != 0) {
+         proofSignature = self.proofSignature;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.existingCertificate;
+      if ((mask & 4) != 0) {
+         existingCertificate = self.existingCertificate;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.forceRenew;
+      if ((mask & 8) != 0) {
+         forceRenew = self.forceRenew;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(signingRequest, proofSignature, existingCertificate, forceRenew);
    }
 
    @NotNull
@@ -172,14 +172,14 @@ public final class InlineObject2 {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InlineObject2 var2)) {
+      } else if (!(other instanceof InlineObject2 otherInlineObject2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.signingRequest, var2.signingRequest)) {
+      } else if (!Intrinsics.areEqual(this.signingRequest, otherInlineObject2.signingRequest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.proofSignature, var2.proofSignature)) {
+      } else if (!Intrinsics.areEqual(this.proofSignature, otherInlineObject2.proofSignature)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.existingCertificate, var2.existingCertificate) ? false : Intrinsics.areEqual(this.forceRenew, var2.forceRenew);
+         return !Intrinsics.areEqual(this.existingCertificate, otherInlineObject2.existingCertificate) ? false : Intrinsics.areEqual(this.forceRenew, otherInlineObject2.forceRenew);
       }
    }
 }

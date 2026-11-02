@@ -40,9 +40,9 @@ public final class GetOrRenewCertificateResponse {
       this.data = data;
    }
 
-   public GetOrRenewCertificateResponse(GetOrRenewCertificateResponseData var1, int var2, DefaultConstructorMarker var3) {
+   public GetOrRenewCertificateResponse(GetOrRenewCertificateResponseData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (GetOrRenewCertificateResponseData)((var2 & 1) != 0 ? null : var1)
+         (GetOrRenewCertificateResponseData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -61,12 +61,12 @@ public final class GetOrRenewCertificateResponse {
       return new GetOrRenewCertificateResponse(data);
    }
 
-   public static GetOrRenewCertificateResponse copy$default(GetOrRenewCertificateResponse var0, GetOrRenewCertificateResponseData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static GetOrRenewCertificateResponse copy$default(GetOrRenewCertificateResponse self, GetOrRenewCertificateResponseData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class GetOrRenewCertificateResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof GetOrRenewCertificateResponse var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof GetOrRenewCertificateResponse otherGetOrRenewCertificateResponse) ? false : Intrinsics.areEqual(this.data, otherGetOrRenewCertificateResponse.data);
       }
    }
 

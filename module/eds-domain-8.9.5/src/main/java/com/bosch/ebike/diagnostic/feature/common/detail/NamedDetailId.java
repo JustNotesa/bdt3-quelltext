@@ -19,9 +19,9 @@ public interface NamedDetailId {
    final class DefaultImpls {
       @NotNull
       public static String getName(@NotNull NamedDetailId $this) {
-         String var10000 = $this.getClass().getSimpleName();
-         Intrinsics.checkNotNullExpressionValue(var10000, "javaClass.simpleName");
-         return var10000;
+         String simpleName = $this.getClass().getSimpleName();
+         Intrinsics.checkNotNullExpressionValue(simpleName, "javaClass.simpleName");
+         return simpleName;
       }
    }
 }

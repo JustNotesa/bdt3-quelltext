@@ -217,32 +217,32 @@ public final class Bes2BasAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
 
    @Nullable
    @Override
-   protected Object doFblIdentificationReading(@NotNull Continuation<? super Unit> var1) {
+   protected Object doFblIdentificationReading(@NotNull Continuation<? super Unit> $completion) {
       Bes2BasAdapterImpl.doFblIdentificationReading$1 $continuation;
       label39: {
-         if (var1 instanceof Bes2BasAdapterImpl.doFblIdentificationReading$1) {
-            $continuation = (Bes2BasAdapterImpl.doFblIdentificationReading$1)var1;
+         if ($completion instanceof Bes2BasAdapterImpl.doFblIdentificationReading$1) {
+            $continuation = (Bes2BasAdapterImpl.doFblIdentificationReading$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label39;
             }
          }
 
-         $continuation = new Bes2BasAdapterImpl.doFblIdentificationReading$1(this, var1);
+         $continuation = new Bes2BasAdapterImpl.doFblIdentificationReading$1(this, $completion);
       }
 
-      Object var4;
+      Object coroutineSuspended;
       label31: {
          Object $result = $continuation.result;
-         var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               UdsDataPointMapping var10001 = this.getComponentTypeMapping();
+               UdsDataPointMapping componentTypeMapping = this.getComponentTypeMapping();
                $continuation.L$0 = this;
                $continuation.label = 1;
-               if (this.readUdsDataPoint(var10001, $continuation) == var4) {
-                  return var4;
+               if (this.readUdsDataPoint(componentTypeMapping, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -260,18 +260,18 @@ public final class Bes2BasAdapterImpl extends AbstractBes2UdsComponentAdapter<Be
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         UdsDataPointMapping var5 = this.getHardwareVersionMapping();
+         UdsDataPointMapping hardwareVersionMapping = this.getHardwareVersionMapping();
          $continuation.L$0 = this;
          $continuation.label = 2;
-         if (this.readUdsDataPoint(var5, $continuation) == var4) {
-            return var4;
+         if (this.readUdsDataPoint(hardwareVersionMapping, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      UdsDataPointMapping var6 = this.getSoftwareVersionMapping();
+      UdsDataPointMapping softwareVersionMapping = this.getSoftwareVersionMapping();
       $continuation.L$0 = null;
       $continuation.label = 3;
-      return this.readUdsDataPoint(var6, $continuation) == var4 ? var4 : Unit.INSTANCE;
+      return this.readUdsDataPoint(softwareVersionMapping, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    @Metadata(

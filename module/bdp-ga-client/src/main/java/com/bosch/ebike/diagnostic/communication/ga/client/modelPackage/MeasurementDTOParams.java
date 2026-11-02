@@ -39,8 +39,8 @@ public final class MeasurementDTOParams {
       this.path = path;
    }
 
-   public MeasurementDTOParams(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public MeasurementDTOParams(String path, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : path));
    }
 
    @Nullable
@@ -58,12 +58,12 @@ public final class MeasurementDTOParams {
       return new MeasurementDTOParams(path);
    }
 
-   public static MeasurementDTOParams copy$default(MeasurementDTOParams var0, String var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.path;
+   public static MeasurementDTOParams copy$default(MeasurementDTOParams this$0, String path, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         path = this$0.path;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(path);
    }
 
    @NotNull
@@ -87,8 +87,8 @@ public final class MeasurementDTOParams {
          return false;
       }
 
-      MeasurementDTOParams var2 = (MeasurementDTOParams)other;
-      return Intrinsics.areEqual(this.path, var2.path);
+      MeasurementDTOParams otherParams = (MeasurementDTOParams)other;
+      return Intrinsics.areEqual(this.path, otherParams.path);
    }
 
    public MeasurementDTOParams() {

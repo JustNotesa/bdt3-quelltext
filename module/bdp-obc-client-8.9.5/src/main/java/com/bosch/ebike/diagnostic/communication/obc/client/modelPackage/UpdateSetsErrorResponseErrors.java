@@ -51,10 +51,12 @@ public final class UpdateSetsErrorResponseErrors {
       this.meta = meta;
    }
 
-   public UpdateSetsErrorResponseErrors(UpdateSetsErrorResponseErrors.Code var1, UpdateSetsErrorResponseMeta var2, int var3, DefaultConstructorMarker var4) {
+   public UpdateSetsErrorResponseErrors(
+      UpdateSetsErrorResponseErrors.Code code, UpdateSetsErrorResponseMeta meta, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (UpdateSetsErrorResponseErrors.Code)((var3 & 1) != 0 ? null : var1),
-         (UpdateSetsErrorResponseMeta)((var3 & 2) != 0 ? null : var2)
+         (UpdateSetsErrorResponseErrors.Code)((mask & 1) != 0 ? null : code),
+         (UpdateSetsErrorResponseMeta)((mask & 2) != 0 ? null : meta)
       );
    }
 
@@ -86,17 +88,21 @@ public final class UpdateSetsErrorResponseErrors {
    }
 
    public static UpdateSetsErrorResponseErrors copy$default(
-      UpdateSetsErrorResponseErrors var0, UpdateSetsErrorResponseErrors.Code var1, UpdateSetsErrorResponseMeta var2, int var3, Object var4
+      UpdateSetsErrorResponseErrors self,
+      UpdateSetsErrorResponseErrors.Code code,
+      UpdateSetsErrorResponseMeta meta,
+      int mask,
+      Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.code;
+      if ((mask & 1) != 0) {
+         code = self.code;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.meta;
+      if ((mask & 2) != 0) {
+         meta = self.meta;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(code, meta);
    }
 
    @NotNull
@@ -115,10 +121,12 @@ public final class UpdateSetsErrorResponseErrors {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsErrorResponseErrors var2)) {
+      } else if (!(other instanceof UpdateSetsErrorResponseErrors otherUpdateSetsErrorResponseErrors)) {
          return false;
       } else {
-         return this.code != var2.code ? false : Intrinsics.areEqual(this.meta, var2.meta);
+         return this.code != otherUpdateSetsErrorResponseErrors.code
+            ? false
+            : Intrinsics.areEqual(this.meta, otherUpdateSetsErrorResponseErrors.meta);
       }
    }
 

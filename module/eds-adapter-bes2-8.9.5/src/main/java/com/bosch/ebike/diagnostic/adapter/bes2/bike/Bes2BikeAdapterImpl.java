@@ -189,8 +189,8 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       this.bes2BikeConnectionStateService = bes2BikeConnectionStateService;
       this.systemStateService = systemStateService;
       this.settings = settings;
-      byte[] var12 = new byte[]{62, -128};
-      this.functionalTpRequest = new UdsRequest((short)93, (short)0, var12);
+      byte[] dataBytes = new byte[]{62, -128};
+      this.functionalTpRequest = new UdsRequest((short)93, (short)0, dataBytes);
       this._connectedBui = AbstractService.Companion.state(BuiDevice.NONE);
       this._connectedCanComponents = AbstractService.Companion.state(SetsKt.emptySet());
       this.bes2FeatureEnabled = AbstractService.Companion.state(false);
@@ -221,24 +221,24 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object tryConnect(short pid, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object tryConnect(short pid, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeAdapterImpl.tryConnect$1 $continuation;
       label39: {
-         if (var2 instanceof Bes2BikeAdapterImpl.tryConnect$1) {
-            $continuation = (Bes2BikeAdapterImpl.tryConnect$1)var2;
+         if ($completion instanceof Bes2BikeAdapterImpl.tryConnect$1) {
+            $continuation = (Bes2BikeAdapterImpl.tryConnect$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label39;
             }
          }
 
-         $continuation = new Bes2BikeAdapterImpl.tryConnect$1(this, var2);
+         $continuation = new Bes2BikeAdapterImpl.tryConnect$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var16 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Object accumulator$iv;
-      Iterator var7;
+      Iterator iterator;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
@@ -248,12 +248,12 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             );
             Object initial$iv = Either.left(new ErrorResult());
             accumulator$iv = initial$iv;
-            var7 = $this$fold$iv.iterator();
+            iterator = $this$fold$iv.iterator();
             break;
          }
          case 1: {
             Either it = (Either)$continuation.L$2;
-            var7 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             accumulator$iv = it;
@@ -263,19 +263,19 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var7.hasNext()) {
-         Object element$iv = var7.next();
+      while (iterator.hasNext()) {
+         Object element$iv = iterator.next();
          Supplier connectAction = (Supplier)element$iv;
          Either r1 = (Either)accumulator$iv;
          Either it = r1.orElseTry(connectAction);
          if (it.isLeft()) {
-            long var10000 = this.settings.get(Setting.Bes2ConnectRetryDelayMs).longValue();
+            long retryDelayMs = this.settings.get(Setting.Bes2ConnectRetryDelayMs).longValue();
             $continuation.L$0 = this;
-            $continuation.L$1 = var7;
+            $continuation.L$1 = iterator;
             $continuation.L$2 = it;
             $continuation.label = 1;
-            if (DelayKt.delay(var10000, $continuation) == var16) {
-               return var16;
+            if (DelayKt.delay(retryDelayMs, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -506,9 +506,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeAdapterImpl.doInit$2 var3 = new Bes2BikeAdapterImpl.doInit$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         Bes2BikeAdapterImpl.doInit$2 continuation = new Bes2BikeAdapterImpl.doInit$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -560,9 +560,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Bes2BikeAdapterImpl.doInit$2.$1 var3 = new Bes2BikeAdapterImpl.doInit$2.$1(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation)var3;
+            Bes2BikeAdapterImpl.doInit$2.$1 continuation = new Bes2BikeAdapterImpl.doInit$2.$1(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation)continuation;
          }
 
          @Nullable
@@ -600,9 +600,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             Short pid;
-            Object var10000;
+            Object connectResult;
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
@@ -612,26 +612,26 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                      return Unit.INSTANCE;
                   }
 
-                  Bes2BikeAdapterImpl var4 = this.this$0;
-                  short var10001 = pid;
-                  Continuation var10002 = this;
+                  Bes2BikeAdapterImpl adapter = this.this$0;
+                  short pidValue = pid;
+                  Continuation continuation = this;
                   this.L$0 = pid;
                   this.label = 1;
-                  var10000 = Bes2BikeAdapterImpl.access$tryConnect(var4, var10001, var10002);
-                  if (var10000 == var3) {
-                     return var3;
+                  connectResult = Bes2BikeAdapterImpl.access$tryConnect(adapter, pidValue, continuation);
+                  if (connectResult == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
                   pid = (Short)this.L$0;
                   ResultKt.throwOnFailure($result);
-                  var10000 = $result;
+                  connectResult = $result;
                   break;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            ((Either)var10000)
+            ((Either)connectResult)
                .handle(EitherUtils.log(Bes2BikeAdapterImpl.LOGGER, "Error connecting"), lp$0 -> Bes2BikeAdapterImpl.doInit$2.$2.invokeSuspend$lambda$0(this.this$0, pid, (kotlin.Unit)lp$0));
             return Unit.INSTANCE;
          }
@@ -639,9 +639,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            Bes2BikeAdapterImpl.doInit$2.$2 var3 = new Bes2BikeAdapterImpl.doInit$2.$2(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation)var3;
+            Bes2BikeAdapterImpl.doInit$2.$2 continuation = new Bes2BikeAdapterImpl.doInit$2.$2(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation)continuation;
          }
 
          @Nullable
@@ -650,9 +650,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          }
 
          private static final void invokeSuspend$lambda$0(Bes2BikeAdapterImpl this$0, Short $pid, Unit it) {
-            BuiDevice var10001 = BuiDevice.fromPid($pid);
-            Intrinsics.checkNotNullExpressionValue(var10001, "fromPid(pid)");
-            Bes2BikeAdapterImpl.access$onBikeConnected(this$0, var10001);
+            BuiDevice buiDevice = BuiDevice.fromPid($pid);
+            Intrinsics.checkNotNullExpressionValue(buiDevice, "fromPid(pid)");
+            Bes2BikeAdapterImpl.access$onBikeConnected(this$0, buiDevice);
          }
       }
 
@@ -698,10 +698,10 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
          @Nullable
          public final Object invoke(@Nullable Short p1, boolean p2, @Nullable Continuation<? super Short> p3) {
-            Bes2BikeAdapterImpl.doInit$2.pidFlow$1 var4 = new Bes2BikeAdapterImpl.doInit$2.pidFlow$1(p3);
-            var4.L$0 = p1;
-            var4.Z$0 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            Bes2BikeAdapterImpl.doInit$2.pidFlow$1 pidFlow = new Bes2BikeAdapterImpl.doInit$2.pidFlow$1(p3);
+            pidFlow.L$0 = p1;
+            pidFlow.Z$0 = p2;
+            return pidFlow.invokeSuspend(Unit.INSTANCE);
          }
 
          // Brücke wie im Bytecode (invoke(Object,Object,Object) -> invoke(Short, boolean, Continuation))
@@ -753,10 +753,10 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
 
          @Nullable
          public final Object invoke(@Nullable Short p1, boolean p2, @Nullable Continuation<? super Short> p3) {
-            Bes2BikeAdapterImpl.doInit$2.pidFlow$2 var4 = new Bes2BikeAdapterImpl.doInit$2.pidFlow$2(p3);
-            var4.L$0 = p1;
-            var4.Z$0 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            Bes2BikeAdapterImpl.doInit$2.pidFlow$2 pidFlow = new Bes2BikeAdapterImpl.doInit$2.pidFlow$2(p3);
+            pidFlow.L$0 = p1;
+            pidFlow.Z$0 = p2;
+            return pidFlow.invokeSuspend(Unit.INSTANCE);
          }
 
          // Brücke wie im Bytecode (invoke(Object,Object,Object) -> invoke(Short, boolean, Continuation))
@@ -802,7 +802,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var4 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             FlowCollector $this$combineTransform;
             Short pid;
             switch (this.label) {
@@ -810,12 +810,12 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                   ResultKt.throwOnFailure($result);
                   $this$combineTransform = (FlowCollector)this.L$0;
                   pid = (Short)this.L$1;
-                  Continuation var10002 = this;
+                  Continuation continuation = this;
                   this.L$0 = $this$combineTransform;
                   this.L$1 = pid;
                   this.label = 1;
-                  if ($this$combineTransform.emit(null, var10002) == var4) {
-                     return var4;
+                  if ($this$combineTransform.emit(null, continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                   break;
                case 1:
@@ -830,19 +830,19 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
 
-            Continuation var5 = this;
+            Continuation emitContinuation = this;
             this.L$0 = null;
             this.L$1 = null;
             this.label = 2;
-            return $this$combineTransform.emit(pid, var5) == var4 ? var4 : Unit.INSTANCE;
+            return $this$combineTransform.emit(pid, emitContinuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
          }
 
          @Nullable
          public final Object invoke(@NotNull FlowCollector<? super Short> p1, @Nullable Short p2, @NotNull Context p3, @Nullable Continuation<? super Unit> p4) {
-            Bes2BikeAdapterImpl.doInit$2.pidFlow$3 var5 = new Bes2BikeAdapterImpl.doInit$2.pidFlow$3(p4);
-            var5.L$0 = p1;
-            var5.L$1 = p2;
-            return var5.invokeSuspend(Unit.INSTANCE);
+            Bes2BikeAdapterImpl.doInit$2.pidFlow$3 pidFlow = new Bes2BikeAdapterImpl.doInit$2.pidFlow$3(p4);
+            pidFlow.L$0 = p1;
+            pidFlow.L$1 = p2;
+            return pidFlow.invokeSuspend(Unit.INSTANCE);
          }
       }
    }
@@ -877,7 +877,7 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          CoroutineScope $this$launch;
          switch (this.label) {
             case 0:
@@ -896,12 +896,12 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
             Bes2BikeAdapterImpl.access$getUds$p(this.this$0)
                .sendRequestNoResponse(Bes2BikeAdapterImpl.access$getFunctionalTpRequest$p(this.this$0))
                .handleLeft(EitherUtils.log(Bes2BikeAdapterImpl.LOGGER, "Error sending functional tester present"));
-            long var10000 = Bes2BikeAdapterImpl.access$getSettings$p(this.this$0).get(Setting.Bes2FunctionalTesterPresentIntervalMs).longValue();
-            Continuation var10001 = this;
+            long functionalTpIntervalMs = Bes2BikeAdapterImpl.access$getSettings$p(this.this$0).get(Setting.Bes2FunctionalTesterPresentIntervalMs).longValue();
+            Continuation continuation = this;
             this.L$0 = $this$launch;
             this.label = 1;
-            if (DelayKt.delay(var10000, var10001) == var3) {
-               return var3;
+            if (DelayKt.delay(functionalTpIntervalMs, continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
@@ -911,9 +911,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeAdapterImpl.startFunctionalTpJob$1 var3 = new Bes2BikeAdapterImpl.startFunctionalTpJob$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         Bes2BikeAdapterImpl.startFunctionalTpJob$1 continuation = new Bes2BikeAdapterImpl.startFunctionalTpJob$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -960,26 +960,26 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
                EConnectedState it = (EConnectedState)this.L$0;
                if (it.getConnected()) {
                   MutableStateFlow $this$update$iv = Bes2BikeAdapterImpl.access$get_connectedCanComponents$p(this.this$0);
-                  Bes2UdsComponent var4 = this.$udsComponent;
+                  Bes2UdsComponent connectedComponent = this.$udsComponent;
 
                   Object prevValue$iv;
                   Object nextValue$iv;
                   do {
                      prevValue$iv = $this$update$iv.getValue();
                      nextValue$iv = (Set)prevValue$iv;
-                     nextValue$iv = SetsKt.plus((Set<? extends Bes2UdsComponent>)nextValue$iv, var4);
+                     nextValue$iv = SetsKt.plus((Set<? extends Bes2UdsComponent>)nextValue$iv, connectedComponent);
                   } while (!$this$update$iv.compareAndSet(prevValue$iv, nextValue$iv));
                } else {
-                  MutableStateFlow var9 = Bes2BikeAdapterImpl.access$get_connectedCanComponents$p(this.this$0);
-                  Bes2UdsComponent var10 = this.$udsComponent;
+                  MutableStateFlow connectedCanComponentsFlow = Bes2BikeAdapterImpl.access$get_connectedCanComponents$p(this.this$0);
+                  Bes2UdsComponent disconnectedComponent = this.$udsComponent;
 
                   Object prevValue$iv;
                   Object nextValue$iv;
                   do {
-                     prevValue$iv = var9.getValue();
+                     prevValue$iv = connectedCanComponentsFlow.getValue();
                      nextValue$iv = (Set)prevValue$iv;
-                     nextValue$iv = SetsKt.minus((Set<? extends Bes2UdsComponent>)nextValue$iv, var10);
-                  } while (!var9.compareAndSet(prevValue$iv, nextValue$iv));
+                     nextValue$iv = SetsKt.minus((Set<? extends Bes2UdsComponent>)nextValue$iv, disconnectedComponent);
+                  } while (!connectedCanComponentsFlow.compareAndSet(prevValue$iv, nextValue$iv));
                }
 
                return Unit.INSTANCE;
@@ -991,9 +991,9 @@ public final class Bes2BikeAdapterImpl extends AbstractService implements Bes2Bi
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeAdapterImpl.subscribeConnected$1 var3 = new Bes2BikeAdapterImpl.subscribeConnected$1(this.this$0, this.$udsComponent, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         Bes2BikeAdapterImpl.subscribeConnected$1 continuation = new Bes2BikeAdapterImpl.subscribeConnected$1(this.this$0, this.$udsComponent, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

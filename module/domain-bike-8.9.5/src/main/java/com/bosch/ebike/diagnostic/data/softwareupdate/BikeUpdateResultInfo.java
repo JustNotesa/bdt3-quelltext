@@ -88,20 +88,22 @@ public final class BikeUpdateResultInfo {
       return new BikeUpdateResultInfo(status, odometer, forcedUpdate);
    }
 
-   public static BikeUpdateResultInfo copy$default(BikeUpdateResultInfo var0, Status var1, Long var2, boolean var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.status;
+   public static BikeUpdateResultInfo copy$default(
+      BikeUpdateResultInfo self, Status status, Long odometer, boolean forcedUpdate, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         status = self.status;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.odometer;
+      if ((mask & 2) != 0) {
+         odometer = self.odometer;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.forcedUpdate;
+      if ((mask & 4) != 0) {
+         forcedUpdate = self.forcedUpdate;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(status, odometer, forcedUpdate);
    }
 
    @NotNull
@@ -114,25 +116,25 @@ public final class BikeUpdateResultInfo {
    public int hashCode() {
       int result = this.status == null ? 0 : this.status.hashCode();
       result = result * 31 + (this.odometer == null ? 0 : this.odometer.hashCode());
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.forcedUpdate ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte forcedUpdateFlag = (byte)(this.forcedUpdate ? 1 : 0);
       if (this.forcedUpdate) {
-         var10001 = 1;
+         forcedUpdateFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + forcedUpdateFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeUpdateResultInfo var2)) {
+      } else if (!(other instanceof BikeUpdateResultInfo otherResultInfo)) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != otherResultInfo.status) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.odometer, var2.odometer) ? false : this.forcedUpdate == var2.forcedUpdate;
+         return !Intrinsics.areEqual(this.odometer, otherResultInfo.odometer) ? false : this.forcedUpdate == otherResultInfo.forcedUpdate;
       }
    }
 }

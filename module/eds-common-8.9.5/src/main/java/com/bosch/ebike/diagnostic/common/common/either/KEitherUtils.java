@@ -34,16 +34,16 @@ public final class KEitherUtils {
    @NotNull
    public static final <LEFT, RIGHT> CompletableFuture<Either<LEFT, RIGHT>> flatten(@NotNull Either<LEFT, CompletableFuture<Either<LEFT, RIGHT>>> $this$flatten) {
       Intrinsics.checkNotNullParameter($this$flatten, "<this>");
-      CompletableFuture var10000;
+      CompletableFuture future;
       if ($this$flatten.isLeft()) {
-         var10000 = CompletableFuture.completedFuture($this$flatten.coerceLeft());
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      CompletableFutur\u2026uture(coerceLeft())\n    }");
+         future = CompletableFuture.completedFuture($this$flatten.coerceLeft());
+         Intrinsics.checkNotNullExpressionValue(future, "{\n      CompletableFutur\u2026uture(coerceLeft())\n    }");
       } else {
-         var10000 = (CompletableFuture)$this$flatten.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "right");
-         var10000 = var10000;
+         future = (CompletableFuture)$this$flatten.getRight();
+         Intrinsics.checkNotNullExpressionValue(future, "right");
+         future = future;
       }
 
-      return var10000;
+      return future;
    }
 }

@@ -77,12 +77,12 @@ public final class ApiAbstractionsKt {
       return toMultiValue(ArraysKt.asIterable(items), collectionFormat, map);
    }
 
-   public static List toMultiValue$default(Object[] var0, String var1, Function1 var2, int var3, Object var4) {
-      if ((var3 & 4) != 0) {
-         var2 = defaultMultiValueConverter;
+   public static List toMultiValue$default(Object[] items, String collectionFormat, Function1 map, int mask, Object marker) {
+      if ((mask & 4) != 0) {
+         map = defaultMultiValueConverter;
       }
 
-      return toMultiValue(var0, var1, var2);
+      return toMultiValue(items, collectionFormat, map);
    }
 
    @NotNull
@@ -92,7 +92,7 @@ public final class ApiAbstractionsKt {
       Intrinsics.checkNotNullParameter(items, "items");
       Intrinsics.checkNotNullParameter(collectionFormat, "collectionFormat");
       Intrinsics.checkNotNullParameter(map, "map");
-      List var10000;
+      List result;
       if (Intrinsics.areEqual(collectionFormat, "multi")) {
          Iterable $this$map$iv = items;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -102,22 +102,22 @@ public final class ApiAbstractionsKt {
             destination$iv$iv.add(((Function1)map).invoke(item$iv$iv));
          }
 
-         var10000 = (List)destination$iv$iv;
+         result = (List)destination$iv$iv;
       } else {
-         var10000 = CollectionsKt.listOf(
+         result = CollectionsKt.listOf(
             KotlinBruecke.CollectionsKt_joinToString$default(items, collectionDelimiter(collectionFormat), null, null, 0, null, map, 30, null)
          );
       }
 
-      return var10000;
+      return result;
    }
 
-   public static List toMultiValue$default(Iterable var0, String var1, Function1 var2, int var3, Object var4) {
-      if ((var3 & 4) != 0) {
-         var2 = defaultMultiValueConverter;
+   public static List toMultiValue$default(Iterable items, String collectionFormat, Function1 map, int mask, Object marker) {
+      if ((mask & 4) != 0) {
+         map = defaultMultiValueConverter;
       }
 
-      return toMultiValue(var0, var1, var2);
+      return toMultiValue(items, collectionFormat, map);
    }
 
    @Metadata(

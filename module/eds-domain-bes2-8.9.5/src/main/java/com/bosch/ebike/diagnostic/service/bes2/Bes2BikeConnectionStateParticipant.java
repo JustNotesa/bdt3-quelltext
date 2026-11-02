@@ -119,9 +119,9 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeConnectionStateParticipant.doInit$1$1 var3 = new Bes2BikeConnectionStateParticipant.doInit$1$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2BikeConnectionStateParticipant.doInit$1$1 continuation = new Bes2BikeConnectionStateParticipant.doInit$1$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -180,9 +180,9 @@ public final class Bes2BikeConnectionStateParticipant extends LegacyParticipant 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BikeConnectionStateParticipant.doInit$1$2 var3 = new Bes2BikeConnectionStateParticipant.doInit$1$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2BikeConnectionStateParticipant.doInit$1$2 continuation = new Bes2BikeConnectionStateParticipant.doInit$1$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

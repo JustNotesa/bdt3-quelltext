@@ -55,6 +55,6 @@ public class BdpUpgradeNeededPopup extends BdJavaViewPopup<BdSimplePopupView, Bd
    }
 
    public interface Provider {
-      BdpUpgradeNeededPopup get(ErrorResult var1);
+      BdpUpgradeNeededPopup get(ErrorResult error);
    }
 }

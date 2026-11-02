@@ -170,9 +170,9 @@ public final class SavedServicesModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SavedServicesModel.startSubscriptions$1 var3 = new SavedServicesModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         SavedServicesModel.startSubscriptions$1 continuation = new SavedServicesModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -229,9 +229,9 @@ public final class SavedServicesModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SavedServicesModel.startSubscriptions$2 var3 = new SavedServicesModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SavedServicesModel.startSubscriptions$2 continuation = new SavedServicesModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -272,32 +272,32 @@ public final class SavedServicesModel extends BdModel {
          IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
-               ObjectProperty var10000;
-               StringBinding var10001;
+               ObjectProperty nextDeletionDateProperty;
+               StringBinding nextDeletionDateBinding;
                label21: {
                   ResultKt.throwOnFailure($result);
                   DeactivatedServiceBookEntries it = (DeactivatedServiceBookEntries)this.L$0;
-                  var10000 = this.this$0.getDeactivatedServiceBookEntriesNextDeletionDate();
+                  nextDeletionDateProperty = this.this$0.getDeactivatedServiceBookEntriesNextDeletionDate();
                   if (it != null && it.getNumber() != null) {
-                     Integer var10002 = it.getNumber();
-                     Intrinsics.checkNotNull(var10002);
-                     if (0 < var10002) {
+                     Integer number = it.getNumber();
+                     Intrinsics.checkNotNull(number);
+                     if (0 < number) {
                         if (it.getNextDeletionTime() != null) {
-                           BdFormatter var3 = SavedServicesModel.access$getFormatter$p(this.this$0);
-                           OffsetDateTime var4 = it.getNextDeletionTime();
-                           Intrinsics.checkNotNull(var4);
-                           var10001 = var3.localizeDate(var4.toZonedDateTime(), FormatStyle.MEDIUM);
+                           BdFormatter formatter = SavedServicesModel.access$getFormatter$p(this.this$0);
+                           OffsetDateTime nextDeletionTime = it.getNextDeletionTime();
+                           Intrinsics.checkNotNull(nextDeletionTime);
+                           nextDeletionDateBinding = formatter.localizeDate(nextDeletionTime.toZonedDateTime(), FormatStyle.MEDIUM);
                         } else {
-                           var10001 = Bindings.createStringBinding(SavedServicesModel.startSubscriptions$3::invokeSuspend$lambda$0);
+                           nextDeletionDateBinding = Bindings.createStringBinding(SavedServicesModel.startSubscriptions$3::invokeSuspend$lambda$0);
                         }
                         break label21;
                      }
                   }
 
-                  var10001 = (StringBinding)null;
+                  nextDeletionDateBinding = (StringBinding)null;
                }
 
-               var10000.set(var10001);
+               nextDeletionDateProperty.set(nextDeletionDateBinding);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -307,9 +307,9 @@ public final class SavedServicesModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SavedServicesModel.startSubscriptions$3 var3 = new SavedServicesModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         SavedServicesModel.startSubscriptions$3 continuation = new SavedServicesModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

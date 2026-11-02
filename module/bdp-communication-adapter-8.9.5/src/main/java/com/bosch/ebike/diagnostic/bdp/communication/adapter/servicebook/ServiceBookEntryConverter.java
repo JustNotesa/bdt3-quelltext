@@ -76,20 +76,20 @@ public final class ServiceBookEntryConverter {
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.values().length];
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SERVICE_INSPECTION.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.COMPONENT_TEST.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SOFTWARE_UPDATE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.CUSTOMER_REPORT.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.BIKE_ID_CHANGE.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.values().length];
-         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.inspection.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.actuatorMinusTest.ordinal()] = 2;
-         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.softwareMinusUpdate.ordinal()] = 3;
-         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.customerMinusReport.ordinal()] = 4;
-         var1[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.bikeMinusIdMinusChange.ordinal()] = 5;
-         $EnumSwitchMapping$1 = var1;
+         int[] entryTypeMapping = new int[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.values().length];
+         entryTypeMapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SERVICE_INSPECTION.ordinal()] = 1;
+         entryTypeMapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.COMPONENT_TEST.ordinal()] = 2;
+         entryTypeMapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.SOFTWARE_UPDATE.ordinal()] = 3;
+         entryTypeMapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.CUSTOMER_REPORT.ordinal()] = 4;
+         entryTypeMapping[com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryType.BIKE_ID_CHANGE.ordinal()] = 5;
+         $EnumSwitchMapping$0 = entryTypeMapping;
+         int[] serviceRecordTypeMapping = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.values().length];
+         serviceRecordTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.inspection.ordinal()] = 1;
+         serviceRecordTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.actuatorMinusTest.ordinal()] = 2;
+         serviceRecordTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.softwareMinusUpdate.ordinal()] = 3;
+         serviceRecordTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.customerMinusReport.ordinal()] = 4;
+         serviceRecordTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ServiceRecordType.bikeMinusIdMinusChange.ordinal()] = 5;
+         $EnumSwitchMapping$1 = serviceRecordTypeMapping;
       }
    }
 
@@ -135,12 +135,12 @@ public final class ServiceBookEntryConverter {
       EntryType type = this.toEntryType(item.getType());
       ZonedDateTime createdAt = item.getAttributes().getCreatedAt().toZonedDateTime();
       Long odometer = item.getAttributes().getOdometerValue();
-      ServiceRecordIbd var10002 = item.getAttributes().getIbd();
-      String var10 = var10002 != null ? var10002.getName() : null;
-      ServiceRecordIbd var10003 = item.getAttributes().getIbd();
-      String var11 = var10003 != null ? var10003.getStreet() : null;
-      ServiceRecordIbd var10004 = item.getAttributes().getIbd();
-      DealerInformation dealerInformation = new DealerInformation(var10, var11, var10004 != null ? var10004.getCity() : null);
+      ServiceRecordIbd ibd = item.getAttributes().getIbd();
+      String dealerName = ibd != null ? ibd.getName() : null;
+      ServiceRecordIbd streetIbd = item.getAttributes().getIbd();
+      String dealerStreet = streetIbd != null ? streetIbd.getStreet() : null;
+      ServiceRecordIbd cityIbd = item.getAttributes().getIbd();
+      DealerInformation dealerInformation = new DealerInformation(dealerName, dealerStreet, cityIbd != null ? cityIbd.getCity() : null);
       EntryDetails details = this.toBdpDetails(type, item);
       EBikeInformation eBikeInformation = this.extractEBikeInformation(item);
       String toolVersion = item.getAttributes().getDetails().getToolVersion();
@@ -153,12 +153,12 @@ public final class ServiceBookEntryConverter {
       Intrinsics.checkNotNullParameter(entry, "entry");
       ServiceRecordType type = this.toServiceRecordType(entry.getEntryType());
       com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.EntryDetails details = this.toObcDetails(entry);
-      String var10000 = entry.getDealerInformation().getName();
-      if (var10000 == null) {
-         var10000 = "";
+      String dealerName = entry.getDealerInformation().getName();
+      if (dealerName == null) {
+         dealerName = "";
       }
 
-      String odometerValue = var10000;
+      String odometerValue = dealerName;
       String attributes = entry.getDealerInformation().getCity();
       String data = entry.getDealerInformation().getStreet();
       ServiceRecordIbd ibdData = new ServiceRecordIbd(odometerValue, data, attributes);
@@ -169,13 +169,13 @@ public final class ServiceBookEntryConverter {
    }
 
    private final EBikeInformation extractEBikeInformation(ServiceRecordResponseItem item) {
-      BikeInformation var10000 = item.getAttributes().getDetails().getBike();
-      String oemBikeId = var10000 != null ? var10000.getOemBikeId() : null;
-      var10000 = item.getAttributes().getDetails().getBike();
-      String brandName = var10000 != null ? var10000.getBrandId() : null;
-      String var6 = item.getAttributes().getBikeId().toString();
-      Intrinsics.checkNotNullExpressionValue(var6, "item.attributes.bikeId.toString()");
-      String systemId = var6;
+      BikeInformation bike = item.getAttributes().getDetails().getBike();
+      String oemBikeId = bike != null ? bike.getOemBikeId() : null;
+      bike = item.getAttributes().getDetails().getBike();
+      String brandName = bike != null ? bike.getBrandId() : null;
+      String bikeIdString = item.getAttributes().getBikeId().toString();
+      Intrinsics.checkNotNullExpressionValue(bikeIdString, "item.attributes.bikeId.toString()");
+      String systemId = bikeIdString;
       return new EBikeInformation(oemBikeId, brandName, systemId);
    }
 
@@ -184,24 +184,24 @@ public final class ServiceBookEntryConverter {
       String brandName = entry.getEbikeInformation().getBrandName();
       String bdpVersion = entry.getToolVersion();
       EntryDetails details = entry.getEntryDetails();
-      com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.EntryDetails var10000;
+      com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.EntryDetails obcDetails;
       if (details instanceof ActuatorTestDetails) {
-         var10000 = this.componentTestDetailsConverter.toObcDetails((ActuatorTestDetails)details, bdpVersion, brandName, oemBikeId);
+         obcDetails = this.componentTestDetailsConverter.toObcDetails((ActuatorTestDetails)details, bdpVersion, brandName, oemBikeId);
       } else if (details instanceof ServiceInspectionDetails) {
-         var10000 = this.inspectionDetailsConverter.toObcDetails((ServiceInspectionDetails)details, bdpVersion, brandName, oemBikeId);
+         obcDetails = this.inspectionDetailsConverter.toObcDetails((ServiceInspectionDetails)details, bdpVersion, brandName, oemBikeId);
       } else if (details instanceof SoftwareUpdateDetails) {
-         var10000 = this.softwareUpdateDetailsConverter.toObcDetails((SoftwareUpdateDetails)details, bdpVersion, brandName, oemBikeId);
+         obcDetails = this.softwareUpdateDetailsConverter.toObcDetails((SoftwareUpdateDetails)details, bdpVersion, brandName, oemBikeId);
       } else if (details instanceof CustomerReportDetails) {
-         var10000 = this.customerReportDetailsConverter.toObcDetails((CustomerReportDetails)details, bdpVersion, brandName, oemBikeId);
+         obcDetails = this.customerReportDetailsConverter.toObcDetails((CustomerReportDetails)details, bdpVersion, brandName, oemBikeId);
       } else {
          if (!(details instanceof BikeIdChangeDetails)) {
             throw new IllegalArgumentException("Given class is unknown: " + entry.getClass());
          }
 
-         var10000 = this.bikeIdChangeDetailsConverter.toObcDetails((BikeIdChangeDetails)details, bdpVersion, brandName, oemBikeId);
+         obcDetails = this.bikeIdChangeDetailsConverter.toObcDetails((BikeIdChangeDetails)details, bdpVersion, brandName, oemBikeId);
       }
 
-      return var10000;
+      return obcDetails;
    }
 
    private final ServiceRecordType toServiceRecordType(EntryType type) {
@@ -212,8 +212,8 @@ public final class ServiceBookEntryConverter {
          case 4 -> ServiceRecordType.customerMinusReport;
          case 5 -> ServiceRecordType.bikeMinusIdMinusChange;
          default -> {
-            String var2 = "type " + type + " not yet implemented";
-            throw new NotImplementedError("An operation is not implemented: " + var2);
+            String message = "type " + type + " not yet implemented";
+            throw new NotImplementedError("An operation is not implemented: " + message);
          }
       };
    }
@@ -226,8 +226,8 @@ public final class ServiceBookEntryConverter {
          case 4 -> EntryType.CUSTOMER_REPORT;
          case 5 -> EntryType.BIKE_ID_CHANGE;
          default -> {
-            String var2 = "type " + type + " not yet implemented";
-            throw new NotImplementedError("An operation is not implemented: " + var2);
+            String message = "type " + type + " not yet implemented";
+            throw new NotImplementedError("An operation is not implemented: " + message);
          }
       };
    }
@@ -240,8 +240,8 @@ public final class ServiceBookEntryConverter {
          case 4 -> (EntryDetails)this.customerReportDetailsConverter.toBdpDetails(item);
          case 5 -> (EntryDetails)this.bikeIdChangeDetailsConverter.toBdpDetails(item);
          default -> {
-            String var3 = "type " + type + " not yet implemented";
-            throw new NotImplementedError("An operation is not implemented: " + var3);
+            String message = "type " + type + " not yet implemented";
+            throw new NotImplementedError("An operation is not implemented: " + message);
          }
       };
    }

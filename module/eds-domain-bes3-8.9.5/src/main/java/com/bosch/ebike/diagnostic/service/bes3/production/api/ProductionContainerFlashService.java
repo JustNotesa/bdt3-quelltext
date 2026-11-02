@@ -46,11 +46,11 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface ProductionContainerFlashService extends IService {
    @NotNull
-   Either<ErrorResult, List<ErrorResult>> checkCompatibility(@NotNull Pair<Long, ? extends IdentificationData> var1);
+   Either<ErrorResult, List<ErrorResult>> checkCompatibility(@NotNull Pair<Long, ? extends IdentificationData> pair);
 
    @NotNull
-   Either<ErrorResult, SubscribableProgress> startTransfer(@NotNull BikeProductionData var1);
+   Either<ErrorResult, SubscribableProgress> startTransfer(@NotNull BikeProductionData productionData);
 
    @NotNull
-   Either<ErrorResult, Set<WithResource<? extends HasPath>>> collectFilesForTransfer(@NotNull CollectFilesForTransferArgs var1);
+   Either<ErrorResult, Set<WithResource<? extends HasPath>>> collectFilesForTransfer(@NotNull CollectFilesForTransferArgs args);
 }

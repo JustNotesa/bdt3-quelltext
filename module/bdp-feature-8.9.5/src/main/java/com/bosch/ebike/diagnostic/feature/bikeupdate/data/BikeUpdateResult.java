@@ -55,8 +55,8 @@ public final class BikeUpdateResult {
       this.disconnectedComponents = (Set)disconnectedComponents;
    }
 
-   public BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason var1, Set var2, int var3, DefaultConstructorMarker var4) {
-      this(var1, ((var3 & 2) != 0 ? SetsKt.emptySet() : var2));
+   public BikeUpdateResult(BikeUpdateResult.BikeUpdateFinishedReason reason, Set disconnectedComponents, int mask, DefaultConstructorMarker marker) {
+      this(reason, ((mask & 2) != 0 ? SetsKt.emptySet() : disconnectedComponents));
    }
 
    @NotNull
@@ -88,16 +88,16 @@ public final class BikeUpdateResult {
       return new BikeUpdateResult(reason, disconnectedComponents);
    }
 
-   public static BikeUpdateResult copy$default(BikeUpdateResult var0, BikeUpdateResult.BikeUpdateFinishedReason var1, Set var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.reason;
+   public static BikeUpdateResult copy$default(BikeUpdateResult instance, BikeUpdateResult.BikeUpdateFinishedReason reason, Set disconnectedComponents, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         reason = instance.reason;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.disconnectedComponents;
+      if ((mask & 2) != 0) {
+         disconnectedComponents = instance.disconnectedComponents;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(reason, disconnectedComponents);
    }
 
    @NotNull
@@ -116,10 +116,10 @@ public final class BikeUpdateResult {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeUpdateResult var2)) {
+      } else if (!(other instanceof BikeUpdateResult otherResult)) {
          return false;
       } else {
-         return this.reason != var2.reason ? false : Intrinsics.areEqual(this.disconnectedComponents, var2.disconnectedComponents);
+         return this.reason != otherResult.reason ? false : Intrinsics.areEqual(this.disconnectedComponents, otherResult.disconnectedComponents);
       }
    }
 

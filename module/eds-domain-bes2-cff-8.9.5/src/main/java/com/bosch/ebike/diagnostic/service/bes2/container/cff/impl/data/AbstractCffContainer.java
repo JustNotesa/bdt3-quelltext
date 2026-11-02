@@ -83,19 +83,19 @@ public abstract class AbstractCffContainer implements CffContainer {
    public <T> Either<ErrorResult, T> openContainer(@NotNull Function1<? super FileSystem, ? extends T> actions) {
       Intrinsics.checkNotNullParameter(actions, "actions");
 
-      Either var2;
+      Either result;
       try {
-         Object var5 = this.zipFileHelper.withZipFileSystem(this.filePath, lp$0 -> AbstractCffContainer.openContainer$lambda$0(actions, (java.nio.file.FileSystem)lp$0));
-         Intrinsics.checkNotNullExpressionValue(var5, "{\n      zipFileHelper.wi\u2026ctions(it))\n      }\n    }");
-         var2 = (Either)var5;
+         Object resultRaw = this.zipFileHelper.withZipFileSystem(this.filePath, lp$0 -> AbstractCffContainer.openContainer$lambda$0(actions, (java.nio.file.FileSystem)lp$0));
+         Intrinsics.checkNotNullExpressionValue(resultRaw, "{\n      zipFileHelper.wi\u2026ctions(it))\n      }\n    }");
+         result = (Either)resultRaw;
       } catch (Exception e) {
          LOGGER.error("Unzipping container failed.", e);
-         Either var10000 = Either.left(new ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Un\u2026ExceptionThrown(e))\n    }");
-         var2 = var10000;
+         Either errorResult = Either.left(new ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "{\n      LOGGER.error(\"Un\u2026ExceptionThrown(e))\n    }");
+         result = errorResult;
       }
 
-      return var2;
+      return result;
    }
 
    @NotNull
@@ -112,9 +112,9 @@ public abstract class AbstractCffContainer implements CffContainer {
          throw AbstractCffContainer.<RuntimeException>sneakyThrow($e);
       }
       if (Intrinsics.areEqual(info.getCryptoInfo().getKeyId(), UNIFORM)) {
-         CffCrypto var10000 = CffCrypto.INSTANCE;
+         CffCrypto crypto = CffCrypto.INSTANCE;
          Intrinsics.checkNotNullExpressionValue(bytesRaw, "bytesRaw");
-         byte[] decryptedBytes = var10000.decryptBinaryData(bytesRaw, info.getCryptoInfo().getKeyIv());
+         byte[] decryptedBytes = crypto.decryptBinaryData(bytesRaw, info.getCryptoInfo().getKeyIv());
          CRC32 crc32 = new CRC32();
          crc32.update(decryptedBytes);
          int crc32Checksum = KotlinBruecke.UInt_constructor$impl((int)crc32.getValue());
@@ -130,15 +130,15 @@ public abstract class AbstractCffContainer implements CffContainer {
    protected final Bes2ComponentType toComponentType(@NotNull String $this$toComponentType) {
       Intrinsics.checkNotNullParameter($this$toComponentType, "<this>");
 
-      Bes2ComponentType var2;
+      Bes2ComponentType componentType;
       try {
-         var2 = Bes2ComponentType.valueOf($this$toComponentType);
+         componentType = Bes2ComponentType.valueOf($this$toComponentType);
       } catch (IllegalArgumentException e) {
          LOGGER.error("Unexpected component type {}, mapping to COMP_UNSPECIFIED.", $this$toComponentType);
-         var2 = Bes2ComponentType.COMP_UNSPECIFIED;
+         componentType = Bes2ComponentType.COMP_UNSPECIFIED;
       }
 
-      return var2;
+      return componentType;
    }
 
    private static final Either openContainer$lambda$0(Function1 $actions, FileSystem it) {

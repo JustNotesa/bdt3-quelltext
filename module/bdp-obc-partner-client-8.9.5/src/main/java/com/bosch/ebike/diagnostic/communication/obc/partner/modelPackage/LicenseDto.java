@@ -88,14 +88,14 @@ public final class LicenseDto {
       this.deviceName = deviceName;
    }
 
-   public LicenseDto(UUID var1, String var2, String var3, OffsetDateTime var4, OffsetDateTime var5, String var6, int var7, DefaultConstructorMarker var8) {
+   public LicenseDto(UUID licenseIdentifier, String deviceFingerprint, String contactEmail, OffsetDateTime firstAssigned, OffsetDateTime lastUsed, String deviceName, int mask, DefaultConstructorMarker marker) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         (String)((var7 & 32) != 0 ? null : var6)
+         licenseIdentifier,
+         deviceFingerprint,
+         contactEmail,
+         firstAssigned,
+         lastUsed,
+         (String)((mask & 32) != 0 ? null : deviceName)
       );
    }
 
@@ -177,33 +177,33 @@ public final class LicenseDto {
    }
 
    public static LicenseDto copy$default(
-      LicenseDto var0, UUID var1, String var2, String var3, OffsetDateTime var4, OffsetDateTime var5, String var6, int var7, Object var8
+      LicenseDto self, UUID licenseIdentifier, String deviceFingerprint, String contactEmail, OffsetDateTime firstAssigned, OffsetDateTime lastUsed, String deviceName, int mask, Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.licenseIdentifier;
+      if ((mask & 1) != 0) {
+         licenseIdentifier = self.licenseIdentifier;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.deviceFingerprint;
+      if ((mask & 2) != 0) {
+         deviceFingerprint = self.deviceFingerprint;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.contactEmail;
+      if ((mask & 4) != 0) {
+         contactEmail = self.contactEmail;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.firstAssigned;
+      if ((mask & 8) != 0) {
+         firstAssigned = self.firstAssigned;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.lastUsed;
+      if ((mask & 16) != 0) {
+         lastUsed = self.lastUsed;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.deviceName;
+      if ((mask & 32) != 0) {
+         deviceName = self.deviceName;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return self.copy(licenseIdentifier, deviceFingerprint, contactEmail, firstAssigned, lastUsed, deviceName);
    }
 
    @NotNull
@@ -238,18 +238,18 @@ public final class LicenseDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof LicenseDto var2)) {
+      } else if (!(other instanceof LicenseDto otherLicenseDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.licenseIdentifier, var2.licenseIdentifier)) {
+      } else if (!Intrinsics.areEqual(this.licenseIdentifier, otherLicenseDto.licenseIdentifier)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.deviceFingerprint, var2.deviceFingerprint)) {
+      } else if (!Intrinsics.areEqual(this.deviceFingerprint, otherLicenseDto.deviceFingerprint)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.contactEmail, var2.contactEmail)) {
+      } else if (!Intrinsics.areEqual(this.contactEmail, otherLicenseDto.contactEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstAssigned, var2.firstAssigned)) {
+      } else if (!Intrinsics.areEqual(this.firstAssigned, otherLicenseDto.firstAssigned)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lastUsed, var2.lastUsed) ? false : Intrinsics.areEqual(this.deviceName, var2.deviceName);
+         return !Intrinsics.areEqual(this.lastUsed, otherLicenseDto.lastUsed) ? false : Intrinsics.areEqual(this.deviceName, otherLicenseDto.deviceName);
       }
    }
 }

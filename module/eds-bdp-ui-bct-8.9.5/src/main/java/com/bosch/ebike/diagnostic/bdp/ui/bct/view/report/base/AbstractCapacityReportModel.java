@@ -246,28 +246,28 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
             this.getBbpDetailsFlow(), this.getBctStatusFlow(), measCapacityFlow, measuredRatioFlow, new AbstractCapacityReportModel.startSubscriptions$1(null)
          )
       );
-      Object var12 = this.settings.get(Setting.UnitSystem);
-      Intrinsics.checkNotNullExpressionValue(var12, "settings[Setting.UnitSystem]");
-      this.unitFlow = (MutableStateFlow)StateFlowKt.MutableStateFlow(var12);
+      Object unitSystem = this.settings.get(Setting.UnitSystem);
+      Intrinsics.checkNotNullExpressionValue(unitSystem, "settings[Setting.UnitSystem]");
+      this.unitFlow = (MutableStateFlow)StateFlowKt.MutableStateFlow(unitSystem);
       this.settings.subscribe(Setting.UnitSystem, this.unitSystemListener);
-      UiFlowUtils var10000 = UiFlowUtils.INSTANCE;
-      ObservableValue var10001 = this.languageWrapper.selectedLanguageProperty();
-      Intrinsics.checkNotNullExpressionValue(var10001, "languageWrapper.selectedLanguageProperty()");
-      Flow languageFlow = var10000.asFlow(var10001);
-      MutableStateFlow var5 = this.unitFlow;
+      UiFlowUtils uiFlowUtils = UiFlowUtils.INSTANCE;
+      ObservableValue selectedLanguageProperty = this.languageWrapper.selectedLanguageProperty();
+      Intrinsics.checkNotNullExpressionValue(selectedLanguageProperty, "languageWrapper.selectedLanguageProperty()");
+      Flow languageFlow = uiFlowUtils.asFlow(selectedLanguageProperty);
+      MutableStateFlow unitFlowValue = this.unitFlow;
       if (this.unitFlow == null) {
          Intrinsics.throwUninitializedPropertyAccessException("unitFlow");
-         var5 = null;
+         unitFlowValue = null;
       }
 
-      this.setLanguageOrUnitChanged(FlowKt.combine(var5, languageFlow, new AbstractCapacityReportModel.startSubscriptions$2(null)));
+      this.setLanguageOrUnitChanged(FlowKt.combine(unitFlowValue, languageFlow, new AbstractCapacityReportModel.startSubscriptions$2(null)));
       FlowKt.launchIn(FlowKt.onEach(this.getBctStatusFlow(), new AbstractCapacityReportModel.startSubscriptions$3(this, null)), this.getScope());
    }
 
    @Nullable
    public final String getBatterySerialNumber() {
-      BbpDetails var10000 = this.bus.read(com.bosch.ebike.diagnostic.domain.bct.api.client.BctAddress.DataPoints.BbpDetails.INSTANCE);
-      return var10000 != null ? var10000.getSerialNumber() : null;
+      BbpDetails bbpDetails = this.bus.read(com.bosch.ebike.diagnostic.domain.bct.api.client.BctAddress.DataPoints.BbpDetails.INSTANCE);
+      return bbpDetails != null ? bbpDetails.getSerialNumber() : null;
    }
 
    @Override
@@ -278,14 +278,14 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
 
    private static final void unitSystemListener$lambda$0(AbstractCapacityReportModel this$0, UnitSystem it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      MutableStateFlow var10000 = this$0.unitFlow;
+      MutableStateFlow unitFlowValue = this$0.unitFlow;
       if (this$0.unitFlow == null) {
          Intrinsics.throwUninitializedPropertyAccessException("unitFlow");
-         var10000 = null;
+         unitFlowValue = null;
       }
 
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var10000.setValue(it);
+      unitFlowValue.setValue(it);
    }
 
    public static final CoroutineDispatcher access$getJavaFx(AbstractCapacityReportModel $this) {
@@ -359,9 +359,9 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
                BctStatusInfo statusFlow;
                int measCap;
                double measRatio;
-               Integer var7;
-               CapacityTestResultReportCumulatedData var10000;
-               Integer var10002;
+               Integer fullChargeCycles;
+               CapacityTestResultReportCumulatedData cumulatedData;
+               Integer nominalCapacity;
                label28: {
                   ResultKt.throwOnFailure($result);
                   BbpDetails bbpDetails = (BbpDetails)this.L$0;
@@ -369,26 +369,26 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
                   measCap = this.I$0;
                   measRatio = this.D$0;
 
-                  var10002 = bbpDetails != null ? bbpDetails.getNominalCapacity() : null;
+                  nominalCapacity = bbpDetails != null ? bbpDetails.getNominalCapacity() : null;
                   if (bbpDetails != null) {
-                     Double var10003 = bbpDetails.getFullChargeCycles();
-                     if (var10003 != null) {
-                        var7 = Boxing.boxInt((int)var10003.doubleValue());
+                     Double fullChargeCyclesValue = bbpDetails.getFullChargeCycles();
+                     if (fullChargeCyclesValue != null) {
+                        fullChargeCycles = Boxing.boxInt((int)fullChargeCyclesValue.doubleValue());
                         break label28;
                      }
                   }
 
-                  var7 = null;
+                  fullChargeCycles = null;
                }
 
-               var10000 = new CapacityTestResultReportCumulatedData(
-                  var10002,
-                  var7,
+               cumulatedData = new CapacityTestResultReportCumulatedData(
+                  nominalCapacity,
+                  fullChargeCycles,
                   Boxing.boxInt(measCap),
                   Boxing.boxInt((int)(measRatio * 100)),
                   (statusFlow != null ? statusFlow.getOperationStatus() : null) != BctOperationStatus.MEASUREMENT_FINISHED
                );
-               return var10000;
+               return cumulatedData;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
@@ -398,12 +398,12 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       public final Object invoke(
          @Nullable BbpDetails p1, @Nullable BctStatusInfo p2, int p3, double p4, @Nullable Continuation<? super CapacityTestResultReportCumulatedData> p5
       ) {
-         AbstractCapacityReportModel.startSubscriptions$1 var7 = new AbstractCapacityReportModel.startSubscriptions$1(p5);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.I$0 = p3;
-         var7.D$0 = p4;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         AbstractCapacityReportModel.startSubscriptions$1 continuation = new AbstractCapacityReportModel.startSubscriptions$1(p5);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.I$0 = p3;
+         continuation.D$0 = p4;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       // Bruecke wie im Bytecode (invoke(Object…) entpackt primitive Argumente)
@@ -503,17 +503,17 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
-               CoroutineContext var10000 = AbstractCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractCapacityReportModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = AbstractCapacityReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new AbstractCapacityReportModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -529,9 +529,9 @@ public abstract class AbstractCapacityReportModel<DATA extends AbstractCapacityR
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractCapacityReportModel.startSubscriptions$3 var3 = new AbstractCapacityReportModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         AbstractCapacityReportModel.startSubscriptions$3 continuation = new AbstractCapacityReportModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

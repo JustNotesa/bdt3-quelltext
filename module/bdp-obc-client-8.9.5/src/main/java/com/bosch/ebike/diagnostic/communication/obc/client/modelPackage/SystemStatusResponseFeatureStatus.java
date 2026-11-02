@@ -113,26 +113,26 @@ public final class SystemStatusResponseFeatureStatus {
    }
 
    public SystemStatusResponseFeatureStatus(
-      SystemStatusResponseFeatureStatus.DownloadProductionContainer var1,
-      SystemStatusResponseFeatureStatus.RemoteConfiguration var2,
-      SystemStatusResponseFeatureStatus.IndividualBikeUpdate var3,
-      SystemStatusResponseFeatureStatus.BdpUpdate var4,
-      SystemStatusResponseFeatureStatus.UserProfile var5,
-      SystemStatusResponseFeatureStatus.IbdLicenseManagement var6,
-      SystemStatusResponseFeatureStatus.Login var7,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration var8,
-      int var9,
-      DefaultConstructorMarker var10
+      SystemStatusResponseFeatureStatus.DownloadProductionContainer downloadProductionContainer,
+      SystemStatusResponseFeatureStatus.RemoteConfiguration remoteConfiguration,
+      SystemStatusResponseFeatureStatus.IndividualBikeUpdate individualBikeUpdate,
+      SystemStatusResponseFeatureStatus.BdpUpdate bdpUpdate,
+      SystemStatusResponseFeatureStatus.UserProfile userProfile,
+      SystemStatusResponseFeatureStatus.IbdLicenseManagement ibdLicenseManagement,
+      SystemStatusResponseFeatureStatus.Login login,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration configurationContainerGeneration,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (SystemStatusResponseFeatureStatus.DownloadProductionContainer)((var9 & 1) != 0 ? null : var1),
-         (SystemStatusResponseFeatureStatus.RemoteConfiguration)((var9 & 2) != 0 ? null : var2),
-         (SystemStatusResponseFeatureStatus.IndividualBikeUpdate)((var9 & 4) != 0 ? null : var3),
-         (SystemStatusResponseFeatureStatus.BdpUpdate)((var9 & 8) != 0 ? null : var4),
-         (SystemStatusResponseFeatureStatus.UserProfile)((var9 & 16) != 0 ? null : var5),
-         (SystemStatusResponseFeatureStatus.IbdLicenseManagement)((var9 & 32) != 0 ? null : var6),
-         (SystemStatusResponseFeatureStatus.Login)((var9 & 64) != 0 ? null : var7),
-         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration)((var9 & 128) != 0 ? null : var8)
+         (SystemStatusResponseFeatureStatus.DownloadProductionContainer)((mask & 1) != 0 ? null : downloadProductionContainer),
+         (SystemStatusResponseFeatureStatus.RemoteConfiguration)((mask & 2) != 0 ? null : remoteConfiguration),
+         (SystemStatusResponseFeatureStatus.IndividualBikeUpdate)((mask & 4) != 0 ? null : individualBikeUpdate),
+         (SystemStatusResponseFeatureStatus.BdpUpdate)((mask & 8) != 0 ? null : bdpUpdate),
+         (SystemStatusResponseFeatureStatus.UserProfile)((mask & 16) != 0 ? null : userProfile),
+         (SystemStatusResponseFeatureStatus.IbdLicenseManagement)((mask & 32) != 0 ? null : ibdLicenseManagement),
+         (SystemStatusResponseFeatureStatus.Login)((mask & 64) != 0 ? null : login),
+         (SystemStatusResponseFeatureStatusConfigurationContainerGeneration)((mask & 128) != 0 ? null : configurationContainerGeneration)
       );
    }
 
@@ -240,51 +240,60 @@ public final class SystemStatusResponseFeatureStatus {
    }
 
    public static SystemStatusResponseFeatureStatus copy$default(
-      SystemStatusResponseFeatureStatus var0,
-      SystemStatusResponseFeatureStatus.DownloadProductionContainer var1,
-      SystemStatusResponseFeatureStatus.RemoteConfiguration var2,
-      SystemStatusResponseFeatureStatus.IndividualBikeUpdate var3,
-      SystemStatusResponseFeatureStatus.BdpUpdate var4,
-      SystemStatusResponseFeatureStatus.UserProfile var5,
-      SystemStatusResponseFeatureStatus.IbdLicenseManagement var6,
-      SystemStatusResponseFeatureStatus.Login var7,
-      SystemStatusResponseFeatureStatusConfigurationContainerGeneration var8,
-      int var9,
-      Object var10
+      SystemStatusResponseFeatureStatus self,
+      SystemStatusResponseFeatureStatus.DownloadProductionContainer downloadProductionContainer,
+      SystemStatusResponseFeatureStatus.RemoteConfiguration remoteConfiguration,
+      SystemStatusResponseFeatureStatus.IndividualBikeUpdate individualBikeUpdate,
+      SystemStatusResponseFeatureStatus.BdpUpdate bdpUpdate,
+      SystemStatusResponseFeatureStatus.UserProfile userProfile,
+      SystemStatusResponseFeatureStatus.IbdLicenseManagement ibdLicenseManagement,
+      SystemStatusResponseFeatureStatus.Login login,
+      SystemStatusResponseFeatureStatusConfigurationContainerGeneration configurationContainerGeneration,
+      int mask,
+      Object marker
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = var0.downloadProductionContainer;
+      if ((mask & 1) != 0) {
+         downloadProductionContainer = self.downloadProductionContainer;
       }
 
-      if ((var9 & 2) != 0) {
-         var2 = var0.remoteConfiguration;
+      if ((mask & 2) != 0) {
+         remoteConfiguration = self.remoteConfiguration;
       }
 
-      if ((var9 & 4) != 0) {
-         var3 = var0.individualBikeUpdate;
+      if ((mask & 4) != 0) {
+         individualBikeUpdate = self.individualBikeUpdate;
       }
 
-      if ((var9 & 8) != 0) {
-         var4 = var0.bdpUpdate;
+      if ((mask & 8) != 0) {
+         bdpUpdate = self.bdpUpdate;
       }
 
-      if ((var9 & 16) != 0) {
-         var5 = var0.userProfile;
+      if ((mask & 16) != 0) {
+         userProfile = self.userProfile;
       }
 
-      if ((var9 & 32) != 0) {
-         var6 = var0.ibdLicenseManagement;
+      if ((mask & 32) != 0) {
+         ibdLicenseManagement = self.ibdLicenseManagement;
       }
 
-      if ((var9 & 64) != 0) {
-         var7 = var0.login;
+      if ((mask & 64) != 0) {
+         login = self.login;
       }
 
-      if ((var9 & 128) != 0) {
-         var8 = var0.configurationContainerGeneration;
+      if ((mask & 128) != 0) {
+         configurationContainerGeneration = self.configurationContainerGeneration;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+      return self.copy(
+         downloadProductionContainer,
+         remoteConfiguration,
+         individualBikeUpdate,
+         bdpUpdate,
+         userProfile,
+         ibdLicenseManagement,
+         login,
+         configurationContainerGeneration
+      );
    }
 
    @NotNull
@@ -325,22 +334,24 @@ public final class SystemStatusResponseFeatureStatus {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SystemStatusResponseFeatureStatus var2)) {
+      } else if (!(other instanceof SystemStatusResponseFeatureStatus otherSystemStatusResponseFeatureStatus)) {
          return false;
-      } else if (this.downloadProductionContainer != var2.downloadProductionContainer) {
+      } else if (this.downloadProductionContainer != otherSystemStatusResponseFeatureStatus.downloadProductionContainer) {
          return false;
-      } else if (this.remoteConfiguration != var2.remoteConfiguration) {
+      } else if (this.remoteConfiguration != otherSystemStatusResponseFeatureStatus.remoteConfiguration) {
          return false;
-      } else if (this.individualBikeUpdate != var2.individualBikeUpdate) {
+      } else if (this.individualBikeUpdate != otherSystemStatusResponseFeatureStatus.individualBikeUpdate) {
          return false;
-      } else if (this.bdpUpdate != var2.bdpUpdate) {
+      } else if (this.bdpUpdate != otherSystemStatusResponseFeatureStatus.bdpUpdate) {
          return false;
-      } else if (this.userProfile != var2.userProfile) {
+      } else if (this.userProfile != otherSystemStatusResponseFeatureStatus.userProfile) {
          return false;
-      } else if (this.ibdLicenseManagement != var2.ibdLicenseManagement) {
+      } else if (this.ibdLicenseManagement != otherSystemStatusResponseFeatureStatus.ibdLicenseManagement) {
          return false;
       } else {
-         return this.login != var2.login ? false : Intrinsics.areEqual(this.configurationContainerGeneration, var2.configurationContainerGeneration);
+         return this.login != otherSystemStatusResponseFeatureStatus.login
+            ? false
+            : Intrinsics.areEqual(this.configurationContainerGeneration, otherSystemStatusResponseFeatureStatus.configurationContainerGeneration);
       }
    }
 

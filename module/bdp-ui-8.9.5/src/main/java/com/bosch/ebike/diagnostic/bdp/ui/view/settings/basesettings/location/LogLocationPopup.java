@@ -16,6 +16,6 @@ public class LogLocationPopup extends BdJavaViewPopup<LogLocationView, LogLocati
    }
 
    public interface Provider {
-      LogLocationPopup get(Runnable var1, boolean var2);
+      LogLocationPopup get(Runnable onSaveCallback, boolean isToolShutdown);
    }
 }

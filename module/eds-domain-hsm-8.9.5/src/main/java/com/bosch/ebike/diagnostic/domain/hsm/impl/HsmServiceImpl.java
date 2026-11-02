@@ -281,57 +281,57 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, Dongle> getDongleType() {
-      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$0(this, (String)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026ng -> getDongleType(sn) }");
-      return var10000;
+      Either dongleTypeResult = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$0(this, (String)x$0));
+      Intrinsics.checkNotNullExpressionValue(dongleTypeResult, "getSingularDongle().andT\u2026ng -> getDongleType(sn) }");
+      return dongleTypeResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, KnownRoot> getDongleRoot() {
-      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$1(this, (String)x$0)).andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$2(this, (List)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026certificateChain)\n      }");
-      return var10000;
+      Either dongleRootResult = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$1(this, (String)x$0)).andThen(x$0 -> HsmServiceImpl.getDongleRoot$lambda$2(this, (List)x$0));
+      Intrinsics.checkNotNullExpressionValue(dongleRootResult, "getSingularDongle()\n    \u2026certificateChain)\n      }");
+      return dongleRootResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, ZonedDateTime> getDongleExpirationDate() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleExpirationDate$lambda$3(this, (Bes3Certificate)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
-      return var10000;
+      Either expirationDateResult = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleExpirationDate$lambda$3(this, (Bes3Certificate)x$0));
+      Intrinsics.checkNotNullExpressionValue(expirationDateResult, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
+      return expirationDateResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getCertificateSerialNumber() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getCertificateSerialNumber$lambda$4(this, (Bes3Certificate)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026Number(certificate)\n    }");
-      return var10000;
+      Either certificateSerialNumberResult = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getCertificateSerialNumber$lambda$4(this, (Bes3Certificate)x$0));
+      Intrinsics.checkNotNullExpressionValue(certificateSerialNumberResult, "getCurrentDongleCertific\u2026Number(certificate)\n    }");
+      return certificateSerialNumberResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, ZonedDateTime> getDongleCreationDate() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleCreationDate$lambda$5(this, (Bes3Certificate)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
-      return var10000;
+      Either creationDateResult = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleCreationDate$lambda$5(this, (Bes3Certificate)x$0));
+      Intrinsics.checkNotNullExpressionValue(creationDateResult, "getCurrentDongleCertific\u2026onDate(certificate)\n    }");
+      return creationDateResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getDonglePermissionList() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDonglePermissionList$lambda$6(this, (Bes3Certificate)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026e) ?: byteArrayOf()\n    }");
-      return var10000;
+      Either permissionListResult = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDonglePermissionList$lambda$6(this, (Bes3Certificate)x$0));
+      Intrinsics.checkNotNullExpressionValue(permissionListResult, "getCurrentDongleCertific\u2026e) ?: byteArrayOf()\n    }");
+      return permissionListResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, String> getDongleOwnerId() {
-      Either var10000 = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleOwnerId$lambda$7(this, (Bes3Certificate)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCurrentDongleCertific\u2026wnerId(certificate)\n    }");
-      return var10000;
+      Either ownerIdResult = this.getCurrentDongleCertificate().mapRight(x$0 -> HsmServiceImpl.getDongleOwnerId$lambda$7(this, (Bes3Certificate)x$0));
+      Intrinsics.checkNotNullExpressionValue(ownerIdResult, "getCurrentDongleCertific\u2026wnerId(certificate)\n    }");
+      return ownerIdResult;
    }
 
    private final String getOwnerId(Bes3Certificate certificate) {
@@ -344,43 +344,43 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    public Either<ErrorResult, ValidationResult> validateCertificate() {
       AbstractService this_$iv = this;
 
-      Either var7;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         Either var12 = Either.right(this.validateCurrentCertificateChain());
-         Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
-         var7 = var12;
+         Either actualResult = Either.right(this.validateCurrentCertificateChain());
+         Intrinsics.checkNotNullExpressionValue(actualResult, "right(actual())");
+         result = actualResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var7 = var11;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var7 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var7;
+      return result;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, List<Dongle>> getDongles() {
-      Either var10000 = this.usb.getUsbSerialNumbers((short)4176, (short)48).andThen(x$0 -> HsmServiceImpl.getDongles$lambda$10(this, (Stream)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "usb.getUsbSerialNumbers(\u2026istCollectDirect())\n    }");
-      return var10000;
+      Either donglesResult = this.usb.getUsbSerialNumbers((short)4176, (short)48).andThen(x$0 -> HsmServiceImpl.getDongles$lambda$10(this, (Stream)x$0));
+      Intrinsics.checkNotNullExpressionValue(donglesResult, "usb.getUsbSerialNumbers(\u2026istCollectDirect())\n    }");
+      return donglesResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, UpdateableSecurityModule> getUpdateableSm() {
-      Either var10000 = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getUpdateableSm$lambda$12(this, (String)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle().andT\u2026teSession))\n      }\n    }");
-      return var10000;
+      Either updateableSmResult = this.getSingularDongle().andThen(x$0 -> HsmServiceImpl.getUpdateableSm$lambda$12(this, (String)x$0));
+      Intrinsics.checkNotNullExpressionValue(updateableSmResult, "getSingularDongle().andT\u2026teSession))\n      }\n    }");
+      return updateableSmResult;
    }
 
    @NotNull
@@ -389,37 +389,37 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       Intrinsics.checkNotNullParameter(certificateChain, "certificateChain");
       AbstractService this_$iv = this;
 
-      Either var9;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.serialToDongleCache.replace(sn, certificateChain);
          this.updateDataPoints();
-         Either var14 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var14, "right(actual())");
-         var9 = var14;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var13 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var13, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var9 = var13;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var9 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var9;
+      return result;
    }
 
    @NotNull
    @Override
    public synchronized Either<ErrorResult, String> getSerialNumber1() {
-      Either var10000 = this.driverProvider.get(null).andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getSerialNumber1$1.INSTANCE));
-      Intrinsics.checkNotNullExpressionValue(var10000, "driverProvider.get(null)\u2026en d.deviceInfoSerial } }");
-      return var10000;
+      Either serialNumberResult = this.driverProvider.get(null).andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getSerialNumber1$1.INSTANCE));
+      Intrinsics.checkNotNullExpressionValue(serialNumberResult, "driverProvider.get(null)\u2026en d.deviceInfoSerial } }");
+      return serialNumberResult;
    }
 
    private final synchronized ValidationResult validateCurrentCertificateChain() {
@@ -430,20 +430,20 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
             deviceCert.and(this.driverProvider.get(null).andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.validateCurrentCertificateChain$validationResult$2.INSTANCE)))
                .andThen(x$0 -> HsmServiceImpl.validateCurrentCertificateChain$lambda$20(this, (Pair)x$0))
          );
-      ValidationResult var10000;
+      ValidationResult result;
       if (validationResult.isRight()) {
-         var10000 = ValidationResult.VALID;
+         result = ValidationResult.VALID;
       } else {
          ErrorResult cause = (ErrorResult)validationResult.getLeft();
          if (cause instanceof InvalidationIssue) {
-            var10000 = ((InvalidationIssue)cause).getCause();
+            result = ((InvalidationIssue)cause).getCause();
          } else {
             EitherUtils.log(LOGGER, cause);
-            var10000 = ValidationResult.INVALID;
+            result = ValidationResult.INVALID;
          }
       }
 
-      return var10000;
+      return result;
    }
 
    @Nullable
@@ -455,9 +455,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
    private final ZonedDateTime getCreationDate(Bes3Certificate certificate) {
       LocalDate localDate = certificate.getBody().getCreationDay();
-      ZonedDateTime var10000 = localDate.atStartOfDay(ZoneOffset.UTC);
-      Intrinsics.checkNotNullExpressionValue(var10000, "localDate.atStartOfDay(ZoneOffset.UTC)");
-      return var10000;
+      ZonedDateTime creationDate = localDate.atStartOfDay(ZoneOffset.UTC);
+      Intrinsics.checkNotNullExpressionValue(creationDate, "localDate.atStartOfDay(ZoneOffset.UTC)");
+      return creationDate;
    }
 
    private final List<Bes3Certificate> decodeChain(byte[] certificateChain) {
@@ -473,18 +473,18 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          LOGGER.info("HSM connection state change: '{}'", e);
          Dongle dongleType = null;
          if (e.getEventType().getValue()) {
-            String var10001 = e.getUsbDevice().getSerialNumber();
-            Intrinsics.checkNotNullExpressionValue(var10001, "e.usbDevice.serialNumber");
-            dongleType = this.getDongleType(var10001).orElse(null);
+            String addedSerialNumber = e.getUsbDevice().getSerialNumber();
+            Intrinsics.checkNotNullExpressionValue(addedSerialNumber, "e.usbDevice.serialNumber");
+            dongleType = this.getDongleType(addedSerialNumber).orElse(null);
          } else {
             if (e.getUsbDevice().getSerialNumber() == null) {
                KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$2(this, null), 1, null);
                return;
             }
 
-            String var4 = e.getUsbDevice().getSerialNumber();
-            Intrinsics.checkNotNullExpressionValue(var4, "e.usbDevice.serialNumber");
-            dongleType = this.getDongleType(var4).orElse(null);
+            String removedSerialNumber = e.getUsbDevice().getSerialNumber();
+            Intrinsics.checkNotNullExpressionValue(removedSerialNumber, "e.usbDevice.serialNumber");
+            dongleType = this.getDongleType(removedSerialNumber).orElse(null);
             if (dongleType == null) {
                KotlinBruecke.BuildersKt_runBlocking$default(null, new HsmServiceImpl.handleUsbEvent$1(this, null), 1, null);
                return;
@@ -511,20 +511,20 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
          .observeLeft(EitherUtils.log(LOGGER, "Error getting serial numbers from USB"))
          .orElse(Stream.of())
          .toList();
-      Either var10000;
+      Either result;
       if (dongles.size() < 1) {
-         var10000 = Either.left(Hsm.Errors.NoDongle.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Hsm.Errors.NoDongle)\n    }");
+         result = Either.left(Hsm.Errors.NoDongle.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Hsm.Errors.NoDongle)\n    }");
       } else if (dongles.size() > 1) {
-         var10000 = Either.left(Hsm.Errors.MultipleDongles.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(Hsm.\u2026rs.MultipleDongles)\n    }");
+         result = Either.left(Hsm.Errors.MultipleDongles.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(Hsm.\u2026rs.MultipleDongles)\n    }");
       } else {
-         Either var2 = Either.right(dongles.get(0));
-         Intrinsics.checkNotNullExpressionValue(var2, "{\n      Either.right(dongles[0])\n    }");
-         var10000 = var2;
+         Either rightResult = Either.right(dongles.get(0));
+         Intrinsics.checkNotNullExpressionValue(rightResult, "{\n      Either.right(dongles[0])\n    }");
+         result = rightResult;
       }
 
-      return var10000;
+      return result;
    }
 
    private final void updateDataPoints() {
@@ -541,11 +541,11 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    @NotNull
    @Override
    public Either<ErrorResult, Bes3Certificate> getCurrentDongleCertificate() {
-      Either var10000 = this.getSingularDongle()
+      Either certificateResult = this.getSingularDongle()
          .andThen(x$0 -> HsmServiceImpl.getCurrentDongleCertificate$lambda$23(this, (String)x$0))
          .mapRight(x$0 -> HsmServiceImpl.getCurrentDongleCertificate$lambda$24((List)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getSingularDongle()\n    \u2026e> -> cvc[cvc.size - 1] }");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(certificateResult, "getSingularDongle()\n    \u2026e> -> cvc[cvc.size - 1] }");
+      return certificateResult;
    }
 
    private final void initDongles() {
@@ -553,17 +553,17 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    }
 
    private final Either<ErrorResult, Dongle> getDongleType(String sn) {
-      Either var10000 = this.getCertificateChain(sn).andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$25(this, (List)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "getCertificateChain(sn).\u2026n(certificateChain)\n    }");
-      return var10000;
+      Either dongleTypeResult = this.getCertificateChain(sn).andThen(x$0 -> HsmServiceImpl.getDongleType$lambda$25(this, (List)x$0));
+      Intrinsics.checkNotNullExpressionValue(dongleTypeResult, "getCertificateChain(sn).\u2026n(certificateChain)\n    }");
+      return dongleTypeResult;
    }
 
    private final synchronized Either<ErrorResult, List<Bes3Certificate>> getCertificateChain(String sn) {
       List cachedResult = this.serialToDongleCache.get(sn);
       if (cachedResult != null) {
-         Either var10000 = Either.right(cachedResult);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(cachedResult)");
-         return var10000;
+         Either rightResult = Either.right(cachedResult);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(cachedResult)");
+         return rightResult;
       } else {
          Either liveResult = this.driverProvider
             .get(sn)
@@ -579,32 +579,32 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       Bes3Certificate oemCertificate = (Bes3Certificate)certificateChain.get(certificateChain.size() - 1);
       byte[] ownerId = oemCertificate.getBody().getOwnerId();
       if (ownerId.length == 0) {
-         Either var6 = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var6, "left(Hsm.Errors.InvalidCertificate)");
-         return var6;
+         Either noOwnerIdResult = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(noOwnerIdResult, "left(Hsm.Errors.InvalidCertificate)");
+         return noOwnerIdResult;
       } else {
          LOGGER.info("Certificate expires at: {}", ByteUtils.lazyString(() -> HsmServiceImpl.dongleFromCertificateChain$lambda$29(this, oemCertificate)));
          if (ownerId[0] == (byte)79) {
-            Either var5 = Either.right(Dongle.OEM);
-            Intrinsics.checkNotNullExpressionValue(var5, "right(Dongle.OEM)");
-            return var5;
+            Either oemResult = Either.right(Dongle.OEM);
+            Intrinsics.checkNotNullExpressionValue(oemResult, "right(Dongle.OEM)");
+            return oemResult;
          } else if (ownerId[0] == (byte)83) {
-            Either var4 = Either.right(Dongle.SP);
-            Intrinsics.checkNotNullExpressionValue(var4, "right(Dongle.SP)");
-            return var4;
+            Either spResult = Either.right(Dongle.SP);
+            Intrinsics.checkNotNullExpressionValue(spResult, "right(Dongle.SP)");
+            return spResult;
          } else {
-            Either var10000 = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var10000, "left(Hsm.Errors.InvalidCertificate)");
-            return var10000;
+            Either unknownRoleResult = Either.left(Hsm.Errors.InvalidCertificate.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(unknownRoleResult, "left(Hsm.Errors.InvalidCertificate)");
+            return unknownRoleResult;
          }
       }
    }
 
    private final ZonedDateTime getExpirationDate(Bes3Certificate certificate) {
       LocalDate localDate = certificate.getBody().getExpirationDay();
-      ZonedDateTime var10000 = localDate.atStartOfDay(ZoneOffset.UTC);
-      Intrinsics.checkNotNullExpressionValue(var10000, "localDate.atStartOfDay(ZoneOffset.UTC)");
-      return var10000;
+      ZonedDateTime expirationDate = localDate.atStartOfDay(ZoneOffset.UTC);
+      Intrinsics.checkNotNullExpressionValue(expirationDate, "localDate.atStartOfDay(ZoneOffset.UTC)");
+      return expirationDate;
    }
 
    private static final Either getDongleType$lambda$0(HsmServiceImpl this$0, String sn) {
@@ -646,12 +646,12 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    private static final byte[] getDonglePermissionList$lambda$6(HsmServiceImpl this$0, Bes3Certificate certificate) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(certificate, "certificate");
-      byte[] var10000 = this$0.getPermissionList(certificate);
-      if (var10000 == null) {
-         var10000 = new byte[0];
+      byte[] permissionList = this$0.getPermissionList(certificate);
+      if (permissionList == null) {
+         permissionList = new byte[0];
       }
 
-      return var10000;
+      return permissionList;
    }
 
    private static final String getDongleOwnerId$lambda$7(HsmServiceImpl this$0, Bes3Certificate certificate) {
@@ -679,9 +679,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
 
    private static final Either getUpdateableSm$lambda$12(HsmServiceImpl this$0, String sn) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Either var10000 = this$0.driverProvider.get(sn);
-      Function1 var2 = HsmServiceImpl.getUpdateableSm$1$1.INSTANCE;
-      return var10000.<Object>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(var2)).mapRight(new HsmServiceImpl.sam$java_util_function_Function$0(new HsmServiceImpl.getUpdateableSm$1$2(this$0, sn)));
+      Either driverResult = this$0.driverProvider.get(sn);
+      Function1 withUpdateSession = HsmServiceImpl.getUpdateableSm$1$1.INSTANCE;
+      return driverResult.<Object>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(withUpdateSession)).mapRight(new HsmServiceImpl.sam$java_util_function_Function$0(new HsmServiceImpl.getUpdateableSm$1$2(this$0, sn)));
    }
 
    private static final Either getSerialNumber1$lambda$14(Function1 $tmp0, Object p0) {
@@ -710,21 +710,21 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       return (Either)$tmp0.invoke(p0);
    }
 
-   private static final Either validateCurrentCertificateChain$lambda$20(HsmServiceImpl this$0, Pair var1) {
+   private static final Either validateCurrentCertificateChain$lambda$20(HsmServiceImpl this$0, Pair certificateAndSession) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Bes3Certificate certificate = (Bes3Certificate)var1.component1();
-      HsmDriver.WithSession session = (HsmDriver.WithSession)var1.component2();
-      var var4 = session;
-      Throwable var5 = null;
+      Bes3Certificate certificate = (Bes3Certificate)certificateAndSession.component1();
+      HsmDriver.WithSession session = (HsmDriver.WithSession)certificateAndSession.component2();
+      var resource = session;
+      Throwable resourceThrowable = null;
 
       try {
-         HsmDriver.WithSession it = var4;
+         HsmDriver.WithSession it = resource;
          return this$0.certificateVerifier.validateCertificateAgainstDevice(certificate, session);
-      } catch (Throwable var11) {
-         var5 = var11;
-         throw var11;
+      } catch (Throwable caughtThrowable) {
+         resourceThrowable = caughtThrowable;
+         throw caughtThrowable;
       } finally {
-         AutoCloseableKt.closeFinally(var4, var5);
+         AutoCloseableKt.closeFinally(resource, resourceThrowable);
       }
    }
 
@@ -771,9 +771,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
    private static final void getCertificateChain$lambda$28(HsmServiceImpl this$0, String $sn, List it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($sn, "$sn");
-      Map var10000 = this$0.serialToDongleCache;
+      Map cache = this$0.serialToDongleCache;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var10000.put($sn, it);
+      cache.put($sn, it);
    }
 
    private static final String dongleFromCertificateChain$lambda$29(HsmServiceImpl this$0, Bes3Certificate $oemCertificate) {
@@ -870,9 +870,9 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         HsmServiceImpl.doInit$1 var3 = new HsmServiceImpl.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         HsmServiceImpl.doInit$1 continuation = new HsmServiceImpl.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -907,17 +907,17 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
 
       public final Either<ErrorResult, byte[]> invoke(HsmDriver<?> driver) {
-         var var2 = driver;
-         Throwable var3 = null;
+         var resource = driver;
+         Throwable resourceThrowable = null;
 
          try {
-            HsmDriver it = var2;
+            HsmDriver it = resource;
             return driver.withBaseSession().<byte[]>andThen(new HsmServiceImpl.sam$java_util_function_Function$0(HsmServiceImpl.getCertificateChain$liveResult$1.$1$1.INSTANCE));
-         } catch (Throwable var8) {
-            var3 = var8;
-            throw var8;
+         } catch (Throwable caughtThrowable) {
+            resourceThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(var2, var3);
+            AutoCloseableKt.closeFinally(resource, resourceThrowable);
          }
       }
 
@@ -983,17 +983,17 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
 
       public final Either<ErrorResult, String> invoke(HsmDriver<?> d) {
-         var var2 = d;
-         Throwable var3 = null;
+         var resource = d;
+         Throwable resourceThrowable = null;
 
          try {
-            HsmDriver it = var2;
+            HsmDriver it = resource;
             return d.getDeviceInfoSerial();
-         } catch (Throwable var9) {
-            var3 = var9;
-            throw var9;
+         } catch (Throwable caughtThrowable) {
+            resourceThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(var2, var3);
+            AutoCloseableKt.closeFinally(resource, resourceThrowable);
          }
       }
    }
@@ -1058,12 +1058,12 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       }
 
       public final UpdateableSecurityModule invoke(HsmDriver<? extends Session>.WithSession updateSession) {
-         HsmServiceImpl var10002 = this.this$0;
-         CvcDecoder var10003 = HsmServiceImpl.access$getDecoder$p(this.this$0);
-         String var10004 = this.$sn;
+         HsmServiceImpl creator = this.this$0;
+         CvcDecoder decoder = HsmServiceImpl.access$getDecoder$p(this.this$0);
+         String serialNumber = this.$sn;
          Intrinsics.checkNotNullExpressionValue(this.$sn, "sn");
          Intrinsics.checkNotNullExpressionValue(updateSession, "updateSession");
-         return new HsmUpdateableSecurityModule(var10002, var10003, var10004, updateSession);
+         return new HsmUpdateableSecurityModule(creator, decoder, serialNumber, updateSession);
       }
    }
 
@@ -1095,16 +1095,16 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
-               Unit var10001 = Unit.INSTANCE;
-               Continuation var10002 = this;
+               MutableSharedFlow clearDongles = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit event = Unit.INSTANCE;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (clearDongles.emit(event, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1157,16 +1157,16 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
-               Unit var10001 = Unit.INSTANCE;
-               Continuation var10002 = this;
+               MutableSharedFlow clearDongles = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit event = Unit.INSTANCE;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (clearDongles.emit(event, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1221,16 +1221,16 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = HsmServiceImpl.access$get_dongleAdded$p(this.this$0);
-               Dongle var10001 = this.$dongleType;
-               Continuation var10002 = this;
+               MutableSharedFlow dongleAdded = HsmServiceImpl.access$get_dongleAdded$p(this.this$0);
+               Dongle dongle = this.$dongleType;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (dongleAdded.emit(dongle, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1285,16 +1285,16 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = HsmServiceImpl.access$get_dongleRemoved$p(this.this$0);
-               Dongle var10001 = this.$dongleType;
-               Continuation var10002 = this;
+               MutableSharedFlow dongleRemoved = HsmServiceImpl.access$get_dongleRemoved$p(this.this$0);
+               Dongle dongle = this.$dongleType;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (dongleRemoved.emit(dongle, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1347,16 +1347,16 @@ public final class HsmServiceImpl extends AbstractService implements HsmService 
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               MutableSharedFlow var10000 = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
-               Unit var10001 = Unit.INSTANCE;
-               Continuation var10002 = this;
+               MutableSharedFlow clearDongles = HsmServiceImpl.access$get_clearDongles$p(this.this$0);
+               Unit event = Unit.INSTANCE;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.emit(var10001, var10002) == var2) {
-                  return var2;
+               if (clearDongles.emit(event, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:

@@ -90,16 +90,16 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
    }
 
    public Bes3SubAdapterImpl(
-      ComponentMessageBusWrapper var1,
-      MessageBusSchedulerService var2,
-      CoroutineDispatcher var3,
-      DataPointCacheManager.Factory var4,
-      Bes3BrcAdapterImpl var5,
-      List var6,
-      int var7,
-      DefaultConstructorMarker var8
+      ComponentMessageBusWrapper messageBusWrapper,
+      MessageBusSchedulerService messageBusScheduler,
+      CoroutineDispatcher singleThreadedDispatcher,
+      DataPointCacheManager.Factory dataPointCacheManagerFactory,
+      Bes3BrcAdapterImpl brcAdapter,
+      List additionalDependencies,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, var5, (var7 & 32) != 0 ? CollectionsKt.emptyList() : var6);
+      this(messageBusWrapper, messageBusScheduler, singleThreadedDispatcher, dataPointCacheManagerFactory, brcAdapter, (mask & 32) != 0 ? CollectionsKt.emptyList() : additionalDependencies);
    }
 
    @Override
@@ -115,37 +115,37 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
       return readBootloaderState$suspendImpl(this, $completion);
    }
 
-   static Object readBootloaderState$suspendImpl(Bes3SubAdapterImpl $this, Continuation var1) {
+   static Object readBootloaderState$suspendImpl(Bes3SubAdapterImpl $this, Continuation $completion) {
       Bes3SubAdapterImpl.readBootloaderState$1 $continuation;
       label75: {
-         if (var1 instanceof Bes3SubAdapterImpl.readBootloaderState$1) {
-            $continuation = (Bes3SubAdapterImpl.readBootloaderState$1)var1;
+         if ($completion instanceof Bes3SubAdapterImpl.readBootloaderState$1) {
+            $continuation = (Bes3SubAdapterImpl.readBootloaderState$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label75;
             }
          }
 
-         $continuation = new Bes3SubAdapterImpl.readBootloaderState$1($this, var1);
+         $continuation = new Bes3SubAdapterImpl.readBootloaderState$1($this, $completion);
       }
 
       Either udsData;
-      Object var6;
+      Object coroutineSuspended;
       label86: {
          label87: {
             label88: {
                label60: {
-                  Object var10000;
+                  Object udsDataResultRaw;
                   label59: {
                      Object $result = $continuation.result;
-                     var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+                     coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                      switch ($continuation.label) {
                         case 0:
                            ResultKt.throwOnFailure($result);
                            $continuation.L$0 = $this;
                            $continuation.label = 1;
-                           if (DelayKt.delay(100L, $continuation) == var6) {
-                              return var6;
+                           if (DelayKt.delay(100L, $continuation) == coroutineSuspended) {
+                              return coroutineSuspended;
                            }
                            break;
                         case 1:
@@ -155,7 +155,7 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
                         case 2:
                            $this = (Bes3SubAdapterImpl)$continuation.L$0;
                            ResultKt.throwOnFailure($result);
-                           var10000 = $result;
+                           udsDataResultRaw = $result;
                            break label59;
                         case 3:
                            udsData = (Either)$continuation.L$1;
@@ -184,67 +184,67 @@ public abstract class Bes3SubAdapterImpl extends Bes3ComponentAdapterImpl {
                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                      }
 
-                     BikeState var7 = $this.getUdsIdentificationData();
+                     BikeState udsIdentificationData = $this.getUdsIdentificationData();
                      $continuation.L$0 = $this;
                      $continuation.label = 2;
-                     var10000 = DefaultImpls.forceUpdate$default(var7, false, $continuation, 1, null);
-                     if (var10000 == var6) {
-                        return var6;
+                     udsDataResultRaw = DefaultImpls.forceUpdate$default(udsIdentificationData, false, $continuation, 1, null);
+                     if (udsDataResultRaw == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                   }
 
-                  udsData = (Either)var10000;
-                  BikeStateImpl var8 = $this.getProductCode();
-                  Either var10001 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$0((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
-                  Intrinsics.checkNotNullExpressionValue(var10001, "udsData.mapRight { it.productCode }");
+                  udsData = (Either)udsDataResultRaw;
+                  BikeStateImpl productCodeState = $this.getProductCode();
+                  Either productCodeValue = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$0((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
+                  Intrinsics.checkNotNullExpressionValue(productCodeValue, "udsData.mapRight { it.productCode }");
                   $continuation.L$0 = $this;
                   $continuation.L$1 = udsData;
                   $continuation.label = 3;
-                  if (var8.updateCacheExternal$eds_adapter_bes3(var10001, $continuation) == var6) {
-                     return var6;
+                  if (productCodeState.updateCacheExternal$eds_adapter_bes3(productCodeValue, $continuation) == coroutineSuspended) {
+                     return coroutineSuspended;
                   }
                }
 
-               BikeStateImpl var9 = $this.getSerialNumber();
-               Either var13 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$1((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
-               Intrinsics.checkNotNullExpressionValue(var13, "udsData.mapRight { it.serialNumber }");
+               BikeStateImpl serialNumberState = $this.getSerialNumber();
+               Either serialNumberValue = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$1((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
+               Intrinsics.checkNotNullExpressionValue(serialNumberValue, "udsData.mapRight { it.serialNumber }");
                $continuation.L$0 = $this;
                $continuation.L$1 = udsData;
                $continuation.label = 4;
-               if (var9.updateCacheExternal$eds_adapter_bes3(var13, $continuation) == var6) {
-                  return var6;
+               if (serialNumberState.updateCacheExternal$eds_adapter_bes3(serialNumberValue, $continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            BikeStateImpl var10 = $this.getSoftwareVersion();
-            Either var14 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$2((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
-            Intrinsics.checkNotNullExpressionValue(var14, "udsData.mapRight { it.softwareVersion }");
+            BikeStateImpl softwareVersionState = $this.getSoftwareVersion();
+            Either softwareVersionValue = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$2((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
+            Intrinsics.checkNotNullExpressionValue(softwareVersionValue, "udsData.mapRight { it.softwareVersion }");
             $continuation.L$0 = $this;
             $continuation.L$1 = udsData;
             $continuation.label = 5;
-            if (var10.updateCacheExternal$eds_adapter_bes3(var14, $continuation) == var6) {
-               return var6;
+            if (softwareVersionState.updateCacheExternal$eds_adapter_bes3(softwareVersionValue, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         BikeStateImpl var11 = $this.getBootloaderVersion();
-         Either var15 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$3((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
-         Intrinsics.checkNotNullExpressionValue(var15, "udsData.mapRight { it.bootloaderSoftwareVersion }");
+         BikeStateImpl bootloaderVersionState = $this.getBootloaderVersion();
+         Either bootloaderVersionValue = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$3((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
+         Intrinsics.checkNotNullExpressionValue(bootloaderVersionValue, "udsData.mapRight { it.bootloaderSoftwareVersion }");
          $continuation.L$0 = $this;
          $continuation.L$1 = udsData;
          $continuation.label = 6;
-         if (var11.updateCacheExternal$eds_adapter_bes3(var15, $continuation) == var6) {
-            return var6;
+         if (bootloaderVersionState.updateCacheExternal$eds_adapter_bes3(bootloaderVersionValue, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      BikeStateImpl var12 = $this.getHardwareSoftwareVersion();
-      Either var3 = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$4((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var3, "udsData.mapRight { it.hardwareSoftwareVersion }");
+      BikeStateImpl hardwareSoftwareVersionState = $this.getHardwareSoftwareVersion();
+      Either hardwareSoftwareVersionValue = udsData.mapRight(lp$0 -> Bes3SubAdapterImpl.readBootloaderState$lambda$4((com.bosch.ebike.bes3.messagebus.UdsIdentificationData)lp$0));
+      Intrinsics.checkNotNullExpressionValue(hardwareSoftwareVersionValue, "udsData.mapRight { it.hardwareSoftwareVersion }");
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 7;
-      return var12.updateCacheExternal$eds_adapter_bes3(var3, $continuation) == var6 ? var6 : Unit.INSTANCE;
+      return hardwareSoftwareVersionState.updateCacheExternal$eds_adapter_bes3(hardwareSoftwareVersionValue, $continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    private static final ProductCode readBootloaderState$lambda$0(UdsIdentificationData it) {

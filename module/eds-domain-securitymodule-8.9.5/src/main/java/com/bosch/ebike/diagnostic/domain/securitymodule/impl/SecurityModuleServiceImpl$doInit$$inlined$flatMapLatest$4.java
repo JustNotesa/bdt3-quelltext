@@ -47,31 +47,31 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
-            FlowCollector var5;
-            Flow var10000;
+            FlowCollector collector;
+            Flow roleFlow;
             label17: {
                ResultKt.throwOnFailure($result);
                FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
                Object it = this.L$1;
-               var5 = $this$transformLatest;
+               collector = $this$transformLatest;
                SecurityModuleModule itx = (SecurityModuleModule)it;
                if (itx != null) {
-                  var10000 = itx.getRole();
-                  if (var10000 != null) {
+                  roleFlow = itx.getRole();
+                  if (roleFlow != null) {
                      break label17;
                   }
                }
 
-               var10000 = StateFlowKt.MutableStateFlow(null);
+               roleFlow = StateFlowKt.MutableStateFlow(null);
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10000, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, roleFlow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -86,9 +86,9 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super SecurityModuleRole> p1, SecurityModuleModule p2, @Nullable Continuation<? super Unit> p3) {
-      SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4 var4 = new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4(p3);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4 continuation = new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$4(p3);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

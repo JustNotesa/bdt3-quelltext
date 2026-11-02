@@ -87,20 +87,22 @@ public final class SoftwareUpdateVersions {
       return new SoftwareUpdateVersions(before, after, localizedReleaseNotes);
    }
 
-   public static SoftwareUpdateVersions copy$default(SoftwareUpdateVersions var0, Semver var1, Semver var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.before;
+   public static SoftwareUpdateVersions copy$default(
+      SoftwareUpdateVersions self, Semver before, Semver after, String localizedReleaseNotes, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         before = self.before;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.after;
+      if ((mask & 2) != 0) {
+         after = self.after;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.localizedReleaseNotes;
+      if ((mask & 4) != 0) {
+         localizedReleaseNotes = self.localizedReleaseNotes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(before, after, localizedReleaseNotes);
    }
 
    @NotNull
@@ -120,12 +122,12 @@ public final class SoftwareUpdateVersions {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SoftwareUpdateVersions var2)) {
+      } else if (!(other instanceof SoftwareUpdateVersions otherVersions)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.before, var2.before)) {
+      } else if (!Intrinsics.areEqual(this.before, otherVersions.before)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.after, var2.after) ? false : Intrinsics.areEqual(this.localizedReleaseNotes, var2.localizedReleaseNotes);
+         return !Intrinsics.areEqual(this.after, otherVersions.after) ? false : Intrinsics.areEqual(this.localizedReleaseNotes, otherVersions.localizedReleaseNotes);
       }
    }
 }

@@ -60,11 +60,11 @@ public final class ExternalFileJunctionResponse {
       this.response = response;
    }
 
-   public ExternalFileJunctionResponse(Boolean var1, Object var2, ExternalFileJunction var3, int var4, DefaultConstructorMarker var5) {
+   public ExternalFileJunctionResponse(Boolean success, Object input, ExternalFileJunction response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (ExternalFileJunction)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (ExternalFileJunction)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -108,21 +108,21 @@ public final class ExternalFileJunctionResponse {
    }
 
    public static ExternalFileJunctionResponse copy$default(
-      ExternalFileJunctionResponse var0, Boolean var1, Object var2, ExternalFileJunction var3, int var4, Object var5
+      ExternalFileJunctionResponse self, Boolean success, Object input, ExternalFileJunction response, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -142,12 +142,12 @@ public final class ExternalFileJunctionResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExternalFileJunctionResponse var2)) {
+      } else if (!(other instanceof ExternalFileJunctionResponse otherExternalFileJunctionResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherExternalFileJunctionResponse.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherExternalFileJunctionResponse.input) ? false : Intrinsics.areEqual(this.response, otherExternalFileJunctionResponse.response);
       }
    }
 

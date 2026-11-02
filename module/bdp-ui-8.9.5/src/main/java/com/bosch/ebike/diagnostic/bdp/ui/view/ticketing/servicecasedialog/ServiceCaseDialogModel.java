@@ -143,17 +143,17 @@ public final class ServiceCaseDialogModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Integer it = (Integer)this.L$0;
-               CoroutineContext var10000 = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ServiceCaseDialogModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
+               Function2 block = new ServiceCaseDialogModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -169,9 +169,9 @@ public final class ServiceCaseDialogModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceCaseDialogModel.startSubscriptions$1 var3 = new ServiceCaseDialogModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ServiceCaseDialogModel.startSubscriptions$1 continuation = new ServiceCaseDialogModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable
@@ -213,9 +213,9 @@ public final class ServiceCaseDialogModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  BooleanProperty var10000 = this.this$0.isBctConnected();
-                  byte var2 = 1;
-                  var10000.set(this.$it != null && this.$it == var2);
+                  BooleanProperty isBctConnectedProperty = this.this$0.isBctConnected();
+                  byte oneBctCount = 1;
+                  isBctConnectedProperty.set(this.$it != null && this.$it == oneBctCount);
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -266,17 +266,17 @@ public final class ServiceCaseDialogModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails it = (com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails)this.L$0;
-               CoroutineContext var10000 = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ServiceCaseDialogModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
+               Function2 block = new ServiceCaseDialogModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -292,9 +292,9 @@ public final class ServiceCaseDialogModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceCaseDialogModel.startSubscriptions$2 var3 = new ServiceCaseDialogModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ServiceCaseDialogModel.startSubscriptions$2 continuation = new ServiceCaseDialogModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable
@@ -385,17 +385,17 @@ public final class ServiceCaseDialogModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                EConnectedState it = (EConnectedState)this.L$0;
-               CoroutineContext var10000 = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ServiceCaseDialogModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ServiceCaseDialogModel.access$getJavaFx(this.this$0);
+               Function2 block = new ServiceCaseDialogModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -411,9 +411,9 @@ public final class ServiceCaseDialogModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceCaseDialogModel.startSubscriptions$3 var3 = new ServiceCaseDialogModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ServiceCaseDialogModel.startSubscriptions$3 continuation = new ServiceCaseDialogModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable

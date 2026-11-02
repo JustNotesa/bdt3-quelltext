@@ -200,30 +200,30 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    }
 
    static Object write$WPwdCS8$suspendImpl(
-      LocallyProvidedReadableWritableSubscribableDataPointMock $this, Object value, long var2, int var4, boolean var5, Continuation var6
+      LocallyProvidedReadableWritableSubscribableDataPointMock $this, Object value, long timeout, int maxAttempts, boolean retryOnTimeout, Continuation $completion
    ) {
       LocallyProvidedReadableWritableSubscribableDataPointMock.write$1 $continuation;
       label20: {
-         if (var6 instanceof LocallyProvidedReadableWritableSubscribableDataPointMock.write$1) {
-            $continuation = (LocallyProvidedReadableWritableSubscribableDataPointMock.write$1)var6;
+         if ($completion instanceof LocallyProvidedReadableWritableSubscribableDataPointMock.write$1) {
+            $continuation = (LocallyProvidedReadableWritableSubscribableDataPointMock.write$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.write$1($this, var6);
+         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.write$1($this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = value;
             $continuation.label = 1;
-            if ($this.setValue(value, $continuation) == var9) {
-               return var9;
+            if ($this.setValue(value, $continuation) == suspendedResult) {
+               return suspendedResult;
             }
             break;
          case 1:
@@ -253,8 +253,8 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       if (t != null) {
          LOGGER.trace("sending: {}", t);
          this.lastValue = (T)t;
-         Object var10000 = this.notify((T)t, $completion);
-         return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+         Object notifyResult = this.notify((T)t, $completion);
+         return notifyResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? notifyResult : Unit.INSTANCE;
       } else {
          this.lastValue = null;
          return Unit.INSTANCE;
@@ -264,9 +264,9 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    public final void setValueSync(@Nullable T t) {
       // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
       try {
-         Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
-         Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-         CoroutineScope scope = (CoroutineScope)var10000;
+         Object scopeRaw = FieldUtils.readField(this.getAppGateway(), "scope", true);
+         Intrinsics.checkNotNull(scopeRaw, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+         CoroutineScope scope = (CoroutineScope)scopeRaw;
          BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.setValueSync$1(this, t, null));
       } catch (IllegalAccessException | InterruptedException e) {
          throw sneakyThrow(e);
@@ -282,34 +282,34 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    // $VF: Extended synchronized range to monitorexit
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
-   public final Object notify(T t, @NotNull Continuation<? super Unit> var2) {
+   public final Object notify(T t, @NotNull Continuation<? super Unit> $completion) {
       LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1 $continuation;
       label43: {
-         if (var2 instanceof LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1) {
-            $continuation = (LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1)var2;
+         if ($completion instanceof LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1) {
+            $continuation = (LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label43;
             }
          }
 
-         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1(this, var2);
+         $continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.notify$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Iterator $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             LOGGER.trace("notifying: {}", t);
-            HashSet var10000;
+            HashSet subscriptionsCopy;
             synchronized (this.subscriptions) {
-               HashSet var16 = new HashSet<>(this.subscriptions);
-               var10000 = var16;
+               HashSet subscriptionsCopyRaw = new HashSet<>(this.subscriptions);
+               subscriptionsCopy = subscriptionsCopyRaw;
             }
 
-            Iterable $this$forEach$iv = var10000;
+            Iterable $this$forEach$iv = subscriptionsCopy;
             $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2 = $this$forEach$iv.iterator();
             break;
          case 1:
@@ -327,8 +327,8 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          $continuation.L$0 = t;
          $continuation.L$1 = $i$a$$synchronized$LocallyProvidedReadableWritableSubscribableDataPointMock$notify$2;
          $continuation.label = 1;
-         if (it.invoke(t, $continuation) == var11) {
-            return var11;
+         if (it.invoke(t, $continuation) == suspendedResult) {
+            return suspendedResult;
          }
       }
 
@@ -338,9 +338,9 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    public final void notifySync(T t) {
       // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
       try {
-         Object var10000 = FieldUtils.readField(this.getAppGateway(), "scope", true);
-         Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-         CoroutineScope scope = (CoroutineScope)var10000;
+         Object scopeRaw = FieldUtils.readField(this.getAppGateway(), "scope", true);
+         Intrinsics.checkNotNull(scopeRaw, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+         CoroutineScope scope = (CoroutineScope)scopeRaw;
          BuildersKt.runBlocking(scope.getCoroutineContext(), new LocallyProvidedReadableWritableSubscribableDataPointMock.notifySync$1(this, t, null));
       } catch (IllegalAccessException | InterruptedException e) {
          throw sneakyThrow(e);
@@ -356,36 +356,36 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    static Object read$KLykuaI$suspendImpl(
       LocallyProvidedReadableWritableSubscribableDataPointMock $this, long timeout, int maxAttempts, Continuation $completion
    ) {
-      Result var10000;
+      Result result;
       if ($this.lastValue != null) {
          Object it = $this.lastValue;
-         var10000 = new Success<>(it);
+         result = new Success<>(it);
       } else {
-         var10000 = new Failure(ResponseMessageStatusCode.NOT_READY);
+         result = new Failure(ResponseMessageStatusCode.NOT_READY);
       }
 
-      return var10000;
+      return result;
    }
 
    @NotNull
    @Override
    public CompletableFuture<T> readFuture() {
       if (this.lastValue != null) {
-         Object var3 = this.lastValue;
+         Object lastValueRaw = this.lastValue;
          Intrinsics.checkNotNull(this.lastValue);
-         CompletableFuture var4 = CompletableFuture.completedFuture(var3);
-         Intrinsics.checkNotNullExpressionValue(var4, "completedFuture(lastValue!!)");
-         return var4;
+         CompletableFuture completedFuture = CompletableFuture.completedFuture(lastValueRaw);
+         Intrinsics.checkNotNullExpressionValue(completedFuture, "completedFuture(lastValue!!)");
+         return completedFuture;
       } else {
          CompletableFuture result = new CompletableFuture();
          LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1 callback = new LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1(
             result
          );
          this.subscribeWithCallback(callback);
-         CompletableFuture var10000 = result.orTimeout(this.settings.get(Setting.TimeoutReadMockMs).longValue(), TimeUnit.MILLISECONDS)
+         CompletableFuture timeoutResult = result.orTimeout(this.settings.get(Setting.TimeoutReadMockMs).longValue(), TimeUnit.MILLISECONDS)
             .whenComplete((x$0, x$1) -> LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$lambda$3(callback, x$0, (Throwable)x$1));
-         Intrinsics.checkNotNullExpressionValue(var10000, "result.orTimeout(setting\u2026ancelSubscription()\n    }");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(timeoutResult, "result.orTimeout(setting\u2026ancelSubscription()\n    }");
+         return timeoutResult;
       }
    }
 
@@ -407,7 +407,7 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
    }
 
    private static final void readFuture$lambda$3(
-      LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1 $callback, Object var1, Throwable var2
+      LocallyProvidedReadableWritableSubscribableDataPointMock.readFuture$callback$1 $callback, Object value, Throwable throwable
    ) {
       Intrinsics.checkNotNullParameter($callback, "$callback");
       $callback.cancelSubscription();
@@ -512,16 +512,16 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               LocallyProvidedReadableWritableSubscribableDataPointMock var10000 = this.this$0;
-               Object var10001 = this.$t;
-               Continuation var10002 = this;
+               LocallyProvidedReadableWritableSubscribableDataPointMock mock = this.this$0;
+               Object value = this.$t;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.notify(var10001, var10002) == var2) {
-                  return var2;
+               if (mock.notify(value, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -605,16 +605,16 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               LocallyProvidedReadableWritableSubscribableDataPointMock var10000 = this.this$0;
-               Object var10001 = this.$t;
-               Continuation var10002 = this;
+               LocallyProvidedReadableWritableSubscribableDataPointMock mock = this.this$0;
+               Object value = this.$t;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.setValue(var10001, var10002) == var2) {
-                  return var2;
+               if (mock.setValue(value, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -669,16 +669,16 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               LocallyProvidedReadableWritableSubscribableDataPointMock var10000 = this.this$0;
-               Object var10001 = this.$t;
-               Continuation var10002 = this;
+               LocallyProvidedReadableWritableSubscribableDataPointMock mock = this.this$0;
+               Object value = this.$t;
+               Continuation continuation = this;
                this.label = 1;
-               if (var10000.setValue(var10001, var10002) == var2) {
-                  return var2;
+               if (mock.setValue(value, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -733,24 +733,24 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                ProducerScope $this$callbackFlow = (ProducerScope)this.L$0;
                Function2 callback = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1($this$callbackFlow, null);
-               Set var4 = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
-               LocallyProvidedReadableWritableSubscribableDataPointMock var5 = this.this$0;
-               synchronized (var4) {
-                  LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(var5).add(callback);
-                  Unit var10 = Unit.INSTANCE;
+               Set subscriptions = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
+               LocallyProvidedReadableWritableSubscribableDataPointMock mock = this.this$0;
+               synchronized (subscriptions) {
+                  LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(mock).add(callback);
+                  Unit unit = Unit.INSTANCE;
                }
 
-               Function0 var10001 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.$2(this.this$0, callback);
-               Continuation var10002 = this;
+               Function0 onClose = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.$2(this.this$0, callback);
+               Continuation continuation = this;
                this.label = 1;
-               if (ProduceKt.awaitClose($this$callbackFlow, var10001, var10002) == var8) {
-                  return var8;
+               if (ProduceKt.awaitClose($this$callbackFlow, onClose, continuation) == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -766,11 +766,11 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1(
+         LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1 continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return var3;
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -799,12 +799,12 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          // Kotlin: 'void invoke()' + Brücke 'Object invoke()' -> in Java nur eine Methode möglich (gleiche Parameter),
          // daher hier die Brücke mit dem Rumpf von invoke()V (wird nur über Function0 aufgerufen)
          public final Object invoke() {
-            Set var1 = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
-            LocallyProvidedReadableWritableSubscribableDataPointMock var2 = this.this$0;
-            Function2 var3 = this.$callback;
-            synchronized (var1) {
-               LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(var2).remove(var3);
-               Unit var7 = Unit.INSTANCE;
+            Set subscriptions = LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(this.this$0);
+            LocallyProvidedReadableWritableSubscribableDataPointMock mock = this.this$0;
+            Function2 callback = this.$callback;
+            synchronized (subscriptions) {
+               LocallyProvidedReadableWritableSubscribableDataPointMock.access$getSubscriptions$p(mock).remove(callback);
+               Unit unit = Unit.INSTANCE;
             }
 
             return Unit.INSTANCE;
@@ -840,16 +840,16 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          @Nullable
          @Override
          public final Object invokeSuspend(@NotNull Object $result) {
-            Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+            Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
                   Object it = this.L$0;
-                  ProducerScope var10000 = this.$$this$callbackFlow;
-                  Continuation var10002 = this;
+                  ProducerScope producerScope = this.$$this$callbackFlow;
+                  Continuation continuation = this;
                   this.label = 1;
-                  if (var10000.send(it, var10002) == var3) {
-                     return var3;
+                  if (producerScope.send(it, continuation) == suspendedResult) {
+                     return suspendedResult;
                   }
                   break;
                case 1:
@@ -865,11 +865,11 @@ public class LocallyProvidedReadableWritableSubscribableDataPointMock<T>
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1 var3 = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1(
+            LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1 continuation = new LocallyProvidedReadableWritableSubscribableDataPointMock.subscribe$1.callback$1(
                this.$$this$callbackFlow, $completion
             );
-            var3.L$0 = value;
-            return var3;
+            continuation.L$0 = value;
+            return continuation;
          }
 
          @Nullable

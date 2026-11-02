@@ -45,10 +45,10 @@ public final class Source {
       this.parameter = parameter;
    }
 
-   public Source(String var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public Source(String pointer, String parameter, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : pointer),
+         (String)((mask & 2) != 0 ? null : parameter)
       );
    }
 
@@ -77,16 +77,16 @@ public final class Source {
       return new Source(pointer, parameter);
    }
 
-   public static Source copy$default(Source var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.pointer;
+   public static Source copy$default(Source self, String pointer, String parameter, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         pointer = self.pointer;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.parameter;
+      if ((mask & 2) != 0) {
+         parameter = self.parameter;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(pointer, parameter);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class Source {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Source var2)) {
+      } else if (!(other instanceof Source otherSource)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.pointer, var2.pointer) ? false : Intrinsics.areEqual(this.parameter, var2.parameter);
+         return !Intrinsics.areEqual(this.pointer, otherSource.pointer) ? false : Intrinsics.areEqual(this.parameter, otherSource.parameter);
       }
    }
 

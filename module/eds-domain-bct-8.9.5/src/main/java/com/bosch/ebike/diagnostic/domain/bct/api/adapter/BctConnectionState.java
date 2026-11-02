@@ -71,16 +71,16 @@ public final class BctConnectionState {
       return new BctConnectionState(connected, bct);
    }
 
-   public static BctConnectionState copy$default(BctConnectionState var0, boolean var1, BctInterface var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.connected;
+   public static BctConnectionState copy$default(BctConnectionState this$0, boolean connected, BctInterface bct, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         connected = this$0.connected;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.bct;
+      if ((mask & 2) != 0) {
+         bct = this$0.bct;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(connected, bct);
    }
 
    @NotNull
@@ -91,9 +91,9 @@ public final class BctConnectionState {
 
    @Override
    public int hashCode() {
-      byte var10000 = (byte)(this.connected ? 1 : 0);
+      byte connectedFlag = (byte)(this.connected ? 1 : 0);
 
-      int result = var10000;
+      int result = connectedFlag;
       return result * 31 + this.bct.hashCode();
    }
 
@@ -101,10 +101,10 @@ public final class BctConnectionState {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BctConnectionState var2)) {
+      } else if (!(other instanceof BctConnectionState otherBctConnectionState)) {
          return false;
       } else {
-         return this.connected != var2.connected ? false : Intrinsics.areEqual(this.bct, var2.bct);
+         return this.connected != otherBctConnectionState.connected ? false : Intrinsics.areEqual(this.bct, otherBctConnectionState.bct);
       }
    }
 }

@@ -32,21 +32,21 @@ import org.jetbrains.annotations.Nullable;
 public final class ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1 implements Flow<List<? extends Bes2BikeComponent>> {
    final Flow[] $flowArray$inlined;
 
-   public ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1(Flow[] var1) {
-      this.$flowArray$inlined = var1;
+   public ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1(Flow[] flowArray) {
+      this.$flowArray$inlined = flowArray;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object combineResult = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1$$2(this.$flowArray$inlined),
          new ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1$$3(null),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return combineResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? combineResult : Unit.INSTANCE;
    }
 }

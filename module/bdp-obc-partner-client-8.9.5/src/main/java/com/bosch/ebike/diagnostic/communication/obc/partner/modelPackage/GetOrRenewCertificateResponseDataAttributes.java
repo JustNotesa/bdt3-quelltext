@@ -66,12 +66,19 @@ public final class GetOrRenewCertificateResponseDataAttributes {
       this.certificateAuthorityChain = certificateAuthorityChain;
    }
 
-   public GetOrRenewCertificateResponseDataAttributes(String var1, String var2, String var3, List var4, int var5, DefaultConstructorMarker var6) {
+   public GetOrRenewCertificateResponseDataAttributes(
+      String deviceName,
+      String ownerId,
+      String certificate,
+      List certificateAuthorityChain,
+      int mask,
+      DefaultConstructorMarker marker
+   ) {
       this(
-         (String)((var5 & 1) != 0 ? null : var1),
-         (String)((var5 & 2) != 0 ? null : var2),
-         (String)((var5 & 4) != 0 ? null : var3),
-         (List)((var5 & 8) != 0 ? null : var4)
+         (String)((mask & 1) != 0 ? null : deviceName),
+         (String)((mask & 2) != 0 ? null : ownerId),
+         (String)((mask & 4) != 0 ? null : certificate),
+         (List)((mask & 8) != 0 ? null : certificateAuthorityChain)
       );
    }
 
@@ -126,25 +133,31 @@ public final class GetOrRenewCertificateResponseDataAttributes {
    }
 
    public static GetOrRenewCertificateResponseDataAttributes copy$default(
-      GetOrRenewCertificateResponseDataAttributes var0, String var1, String var2, String var3, List var4, int var5, Object var6
+      GetOrRenewCertificateResponseDataAttributes self,
+      String deviceName,
+      String ownerId,
+      String certificate,
+      List certificateAuthorityChain,
+      int mask,
+      Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.deviceName;
+      if ((mask & 1) != 0) {
+         deviceName = self.deviceName;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.ownerId;
+      if ((mask & 2) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.certificate;
+      if ((mask & 4) != 0) {
+         certificate = self.certificate;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.certificateAuthorityChain;
+      if ((mask & 8) != 0) {
+         certificateAuthorityChain = self.certificateAuthorityChain;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(deviceName, ownerId, certificate, certificateAuthorityChain);
    }
 
    @NotNull
@@ -173,16 +186,16 @@ public final class GetOrRenewCertificateResponseDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GetOrRenewCertificateResponseDataAttributes var2)) {
+      } else if (!(other instanceof GetOrRenewCertificateResponseDataAttributes otherGetOrRenewCertificateResponseDataAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.deviceName, var2.deviceName)) {
+      } else if (!Intrinsics.areEqual(this.deviceName, otherGetOrRenewCertificateResponseDataAttributes.deviceName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherGetOrRenewCertificateResponseDataAttributes.ownerId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.certificate, var2.certificate)
+         return !Intrinsics.areEqual(this.certificate, otherGetOrRenewCertificateResponseDataAttributes.certificate)
             ? false
-            : Intrinsics.areEqual(this.certificateAuthorityChain, var2.certificateAuthorityChain);
+            : Intrinsics.areEqual(this.certificateAuthorityChain, otherGetOrRenewCertificateResponseDataAttributes.certificateAuthorityChain);
       }
    }
 

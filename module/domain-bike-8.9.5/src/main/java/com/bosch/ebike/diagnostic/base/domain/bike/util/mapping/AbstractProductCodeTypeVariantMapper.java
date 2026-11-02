@@ -55,18 +55,18 @@ public abstract class AbstractProductCodeTypeVariantMapper {
       Intrinsics.checkNotNullParameter(productCodeTypeVariants, "productCodeTypeVariants");
       Intrinsics.checkNotNullParameter(defaultTypeVariant, "defaultTypeVariant");
       this.defaultTypeVariant = defaultTypeVariant;
-      KProperty1 var$tmp0 = (KProperty1)AbstractProductCodeTypeVariantMapper.map$1.INSTANCE;
-      KProperty1 var$tmp1 = (KProperty1)AbstractProductCodeTypeVariantMapper.map$2.INSTANCE;
-      Object var10001 = productCodeTypeVariants.collect(
+      KProperty1 firstProperty = (KProperty1)AbstractProductCodeTypeVariantMapper.map$1.INSTANCE;
+      KProperty1 secondProperty = (KProperty1)AbstractProductCodeTypeVariantMapper.map$2.INSTANCE;
+      Object collectedMap = productCodeTypeVariants.collect(
          Collectors.toMap(
-            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$0(var$tmp0, (Pair)x$0),
-            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$1(var$tmp1, (Pair)x$0),
+            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$0(firstProperty, (Pair)x$0),
+            x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$1(secondProperty, (Pair)x$0),
             AbstractProductCodeTypeVariantMapper::map$lambda$2,
             AbstractProductCodeTypeVariantMapper::map$lambda$3
          )
       );
-      Intrinsics.checkNotNullExpressionValue(var10001, "productCodeTypeVariants.\u2026 }, { LinkedHashMap() }))");
-      this.map = (Map<String, TYPE_VARIANT>)var10001;
+      Intrinsics.checkNotNullExpressionValue(collectedMap, "productCodeTypeVariants.\u2026 }, { LinkedHashMap() }))");
+      this.map = (Map<String, TYPE_VARIANT>)collectedMap;
    }
 
    @NotNull
@@ -84,15 +84,15 @@ public abstract class AbstractProductCodeTypeVariantMapper {
    @NotNull
    public final TYPE_VARIANT map(@Nullable String productCode) {
       String productCodeSafe = StringUtils.defaultString(productCode);
-      Object var10000 = this.map
+      Object typeVariant = this.map
          .entrySet()
          .stream()
          .filter(x$0 -> AbstractProductCodeTypeVariantMapper.map$lambda$4(productCodeSafe, (Entry)x$0))
          .map(AbstractProductCodeTypeVariantMapper::map$lambda$5)
          .findFirst()
          .orElse(this.defaultTypeVariant);
-      Intrinsics.checkNotNullExpressionValue(var10000, "map.entries.stream().fil\u2026rElse(defaultTypeVariant)");
-      return (TYPE_VARIANT)var10000;
+      Intrinsics.checkNotNullExpressionValue(typeVariant, "map.entries.stream().fil\u2026rElse(defaultTypeVariant)");
+      return (TYPE_VARIANT)typeVariant;
    }
 
    private static final String map$lambda$0(KProperty1 $tmp0, Pair p0) {
@@ -105,9 +105,9 @@ public abstract class AbstractProductCodeTypeVariantMapper {
       return (TYPE_VARIANT)$tmp0.invoke(p0);
    }
 
-   private static final TYPE_VARIANT map$lambda$2(TYPE_VARIANT val1, TYPE_VARIANT var1) {
+   private static final TYPE_VARIANT map$lambda$2(TYPE_VARIANT val1, TYPE_VARIANT newValue) {
       Intrinsics.checkNotNullParameter(val1, "val1");
-      Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 1>");
+      Intrinsics.checkNotNullParameter(newValue, "<anonymous parameter 1>");
       return val1;
    }
 

@@ -76,17 +76,17 @@ public final class Bes3BikeLightConfiguration {
    }
 
    public static Bes3BikeLightConfiguration copy$default(
-      Bes3BikeLightConfiguration var0, Boolean var1, Bes3BikeLightConfigurationEnum var2, int var3, Object var4
+      Bes3BikeLightConfiguration this$0, Boolean lightAvailable, Bes3BikeLightConfigurationEnum value, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.lightAvailable;
+      if ((mask & 1) != 0) {
+         lightAvailable = this$0.lightAvailable;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.value;
+      if ((mask & 2) != 0) {
+         value = this$0.value;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(lightAvailable, value);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class Bes3BikeLightConfiguration {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BikeLightConfiguration var2)) {
+      } else if (!(other instanceof Bes3BikeLightConfiguration otherBes3BikeLightConfiguration)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.lightAvailable, var2.lightAvailable) ? false : this.value == var2.value;
+         return !Intrinsics.areEqual(this.lightAvailable, otherBes3BikeLightConfiguration.lightAvailable) ? false : this.value == otherBes3BikeLightConfiguration.value;
       }
    }
 }

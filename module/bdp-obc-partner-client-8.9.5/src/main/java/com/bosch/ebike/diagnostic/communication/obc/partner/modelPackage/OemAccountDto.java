@@ -59,12 +59,12 @@ public final class OemAccountDto {
       return new OemAccountDto(affiliateGroups);
    }
 
-   public static OemAccountDto copy$default(OemAccountDto var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.affiliateGroups;
+   public static OemAccountDto copy$default(OemAccountDto self, List affiliateGroups, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         affiliateGroups = self.affiliateGroups;
       }
 
-      return var0.copy(var1);
+      return self.copy(affiliateGroups);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class OemAccountDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof OemAccountDto var2) ? false : Intrinsics.areEqual(this.affiliateGroups, var2.affiliateGroups);
+         return !(other instanceof OemAccountDto otherOemAccountDto) ? false : Intrinsics.areEqual(this.affiliateGroups, otherOemAccountDto.affiliateGroups);
       }
    }
 }

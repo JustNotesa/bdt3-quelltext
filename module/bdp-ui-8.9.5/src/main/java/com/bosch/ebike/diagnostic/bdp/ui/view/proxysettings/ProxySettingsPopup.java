@@ -33,6 +33,6 @@ public class ProxySettingsPopup extends BdViewPopup<ProxySettingsView, ProxySett
    }
 
    public interface Provider {
-      ProxySettingsPopup get(Consumer<Boolean> var1);
+      ProxySettingsPopup get(Consumer<Boolean> listener);
    }
 }

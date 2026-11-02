@@ -84,20 +84,20 @@ public final class DealerInformation {
       return new DealerInformation(name, street, city);
    }
 
-   public static DealerInformation copy$default(DealerInformation var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.name;
+   public static DealerInformation copy$default(DealerInformation this$0, String name, String street, String city, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = this$0.name;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.street;
+      if ((mask & 2) != 0) {
+         street = this$0.street;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.city;
+      if ((mask & 4) != 0) {
+         city = this$0.city;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(name, street, city);
    }
 
    @NotNull
@@ -117,12 +117,12 @@ public final class DealerInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DealerInformation var2)) {
+      } else if (!(other instanceof DealerInformation otherDealerInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherDealerInformation.name)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.street, var2.street) ? false : Intrinsics.areEqual(this.city, var2.city);
+         return !Intrinsics.areEqual(this.street, otherDealerInformation.street) ? false : Intrinsics.areEqual(this.city, otherDealerInformation.city);
       }
    }
 }

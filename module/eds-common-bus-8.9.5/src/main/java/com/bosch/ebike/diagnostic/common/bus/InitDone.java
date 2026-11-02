@@ -71,12 +71,12 @@ public final class InitDone extends DataPoint<Boolean> {
       return new InitDone(addressBook);
    }
 
-   public static InitDone copy$default(InitDone var0, AddressBook var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.addressBook;
+   public static InitDone copy$default(InitDone this$0, AddressBook addressBook, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         addressBook = this$0.addressBook;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(addressBook);
    }
 
    @NotNull
@@ -95,7 +95,7 @@ public final class InitDone extends DataPoint<Boolean> {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InitDone var2) ? false : Intrinsics.areEqual(this.addressBook, var2.addressBook);
+         return !(other instanceof InitDone otherInitDone) ? false : Intrinsics.areEqual(this.addressBook, otherInitDone.addressBook);
       }
    }
 }

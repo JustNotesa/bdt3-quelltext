@@ -45,21 +45,21 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface Bes2UdsAdapter extends Initializable {
    @NotNull
-   Either<ErrorResult, BuiDevice> connectDevice(short var1);
+   Either<ErrorResult, BuiDevice> connectDevice(short pid);
 
    @NotNull
    Either<ErrorResult, Unit> disconnectDevice();
 
    @Nullable
-   Object sendRequest(@NotNull UdsRequest var1, @NotNull Continuation<? super Either<ErrorResult, byte[]>> var2);
+   Object sendRequest(@NotNull UdsRequest udsRequest, @NotNull Continuation<? super Either<ErrorResult, byte[]>> $completion);
 
    @NotNull
-   Either<ErrorResult, Unit> sendRequestNoResponse(@NotNull UdsRequest var1);
+   Either<ErrorResult, Unit> sendRequestNoResponse(@NotNull UdsRequest udsRequest);
 
    @NotNull
-   Either<ErrorResult, Unit> selectProtocol(int var1);
+   Either<ErrorResult, Unit> selectProtocol(int protocolId);
 
-   void setHidMessageInterval(long var1);
+   void setHidMessageInterval(long interval);
 
    void setHidMessageIntervalDefault();
 }

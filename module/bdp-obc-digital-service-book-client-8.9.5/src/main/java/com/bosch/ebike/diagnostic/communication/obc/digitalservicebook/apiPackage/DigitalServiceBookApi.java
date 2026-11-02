@@ -111,8 +111,8 @@ public final class DigitalServiceBookApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public DigitalServiceBookApi(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
+   public DigitalServiceBookApi(String basePath, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath));
    }
 
    public final void serviceBooksBikeIdDelete(@NotNull UUID bikeId, @NotNull String userAgent, @Nullable Object body) throws UnsupportedOperationException, ClientException, ServerException {
@@ -132,32 +132,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var8 = localVarError.getStatusCode();
-            String var9 = localVarError.getMessage();
-            if (var9 == null) {
-               var9 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var8 + " " + var9, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -179,14 +179,14 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
-      String var7 = userAgent;
-      String $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0 = var7;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var10 = RequestMethod.DELETE;
+      RequestMethod requestMethod = RequestMethod.DELETE;
       $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
          "/service-books/{bikeId}", "{bikeId}", String.valueOf(bikeId), false, 4, null
       );
-      return new RequestConfig<>(var10, $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, $this$serviceBooksBikeIdDeleteRequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @NotNull
@@ -200,12 +200,12 @@ public final class DigitalServiceBookApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8,
+               successData,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.ExtendedServiceRecordResponse"
             );
-            return (ExtendedServiceRecordResponse)var8;
+            return (ExtendedServiceRecordResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -216,32 +216,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -266,20 +266,20 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api.v2+json");
       if (accept != null) {
-         String var7 = accept;
-         String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d1 = var7;
+         String acceptValue = accept;
+         String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d1 = acceptValue;
          localVariableHeaders.put("Accept", $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d1.toString());
       }
 
-      String var10 = userAgent;
-      String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2 = var10;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2.toString());
-      RequestMethod var11 = RequestMethod.GET;
+      RequestMethod requestMethod = RequestMethod.GET;
       $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2 = KotlinBruecke.StringsKt_replace$default(
          "/service-books/{bikeId}/service-records", "{bikeId}", String.valueOf(bikeId), false, 4, null
       );
       return new RequestConfig<>(
-         var11, $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2, localVariableHeaders, localVariableQuery, localVariableBody
+         requestMethod, $this$serviceBooksBikeIdServiceRecordsGetRequestConfig_u24lambda_u2d2, localVariableHeaders, localVariableQuery, localVariableBody
       );
    }
 
@@ -296,12 +296,12 @@ public final class DigitalServiceBookApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8,
+               successData,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.SingleServiceRecordResponse"
             );
-            return (SingleServiceRecordResponse)var8;
+            return (SingleServiceRecordResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -312,32 +312,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -364,15 +364,15 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api+json");
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
-      String var7 = userAgent;
-      String $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3 = var7;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3.toString());
-      RequestMethod var10 = RequestMethod.POST;
+      RequestMethod requestMethod = RequestMethod.POST;
       $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3 = KotlinBruecke.StringsKt_replace$default(
          "/service-books/{bikeId}/service-records", "{bikeId}", String.valueOf(bikeId), false, 4, null
       );
       return new RequestConfig<>(
-         var10, $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3, localVariableHeaders, localVariableQuery, localVariableBody
+         requestMethod, $this$serviceBooksBikeIdServiceRecordsPostRequestConfig_u24lambda_u2d3, localVariableHeaders, localVariableQuery, localVariableBody
       );
    }
 
@@ -398,32 +398,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var8;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var8 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var8;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -451,10 +451,10 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
-      String var8 = userAgent;
-      String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4 = var8;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4.toString());
-      RequestMethod var11 = RequestMethod.DELETE;
+      RequestMethod requestMethod = RequestMethod.DELETE;
       $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4 = KotlinBruecke.StringsKt_replace$default(
          KotlinBruecke.StringsKt_replace$default(
             "/service-books/{bikeId}/service-records/{serviceRecordId}", "{bikeId}", String.valueOf(bikeId), false, 4, null
@@ -466,7 +466,7 @@ public final class DigitalServiceBookApi extends ApiClient {
          null
       );
       return new RequestConfig<>(
-         var11,
+         requestMethod,
          $this$serviceBooksBikeIdServiceRecordsServiceRecordIdDeleteRequestConfig_u24lambda_u2d4,
          localVariableHeaders,
          localVariableQuery,
@@ -490,9 +490,9 @@ public final class DigitalServiceBookApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.Success<*>"
             );
-            Object var9 = ((Success)localVarResponse).getData();
-            Intrinsics.checkNotNull(var9, "null cannot be cast to non-null type java.io.File");
-            return (File)var9;
+            Object successData = ((Success)localVarResponse).getData();
+            Intrinsics.checkNotNull(successData, "null cannot be cast to non-null type java.io.File");
+            return (File)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -503,32 +503,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var8;
-            int var10 = localVarError.getStatusCode();
-            String var11 = localVarError.getMessage();
-            if (var11 == null) {
-               var11 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var8 = new ClientException("Client error : " + var10 + " " + var11, localVarError.getStatusCode(), localVarResponse);
-            throw var8;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -559,15 +559,15 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/pdf");
       if (acceptLanguage != null) {
-         String var8 = acceptLanguage;
-         String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d5 = var8;
+         String acceptLanguageValue = acceptLanguage;
+         String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d5 = acceptLanguageValue;
          localVariableHeaders.put("Accept-Language", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d5.toString());
       }
 
-      String var11 = userAgent;
-      String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6 = var11;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6.toString());
-      RequestMethod var12 = RequestMethod.GET;
+      RequestMethod requestMethod = RequestMethod.GET;
       $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6 = KotlinBruecke.StringsKt_replace$default(
          KotlinBruecke.StringsKt_replace$default(
             "/service-books/{bikeId}/service-records/{serviceRecordId}", "{bikeId}", String.valueOf(bikeId), false, 4, null
@@ -579,7 +579,7 @@ public final class DigitalServiceBookApi extends ApiClient {
          null
       );
       return new RequestConfig<>(
-         var12,
+         requestMethod,
          $this$serviceBooksBikeIdServiceRecordsServiceRecordIdGetRequestConfig_u24lambda_u2d6,
          localVariableHeaders,
          localVariableQuery,
@@ -603,32 +603,32 @@ public final class DigitalServiceBookApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var7 = localVarError.getStatusCode();
-            String var8 = localVarError.getMessage();
-            if (var8 == null) {
-               var8 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var6 = new ClientException("Client error : " + var7 + " " + var8, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -652,11 +652,11 @@ public final class DigitalServiceBookApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/vnd.api+json");
-      String var6 = userAgent;
-      String $this$serviceBooksUpdateBikeIdPostRequestConfig_u24lambda_u2d7 = var6;
+      String userAgentValue = userAgent;
+      String $this$serviceBooksUpdateBikeIdPostRequestConfig_u24lambda_u2d7 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$serviceBooksUpdateBikeIdPostRequestConfig_u24lambda_u2d7.toString());
-      RequestMethod var9 = RequestMethod.POST;
-      return new RequestConfig<>(var9, "/service-books/update-bike-id", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/service-books/update-bike-id", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public DigitalServiceBookApi() {
@@ -697,10 +697,10 @@ public final class DigitalServiceBookApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = DigitalServiceBookApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = DigitalServiceBookApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -741,13 +741,13 @@ public final class DigitalServiceBookApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

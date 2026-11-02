@@ -10,9 +10,9 @@ public interface ConfigurationTreeCellActions {
 
    ReadOnlyBooleanProperty renameModeProperty();
 
-   boolean setRenameMode(boolean var1);
+   boolean setRenameMode(boolean renameMode);
 
    ReadOnlyBooleanProperty contextMenuShowingProperty();
 
-   boolean showContextMenu(boolean var1);
+   boolean showContextMenu(boolean visible);
 }

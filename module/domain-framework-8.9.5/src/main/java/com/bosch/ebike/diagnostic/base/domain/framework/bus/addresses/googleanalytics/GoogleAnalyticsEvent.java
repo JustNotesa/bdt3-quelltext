@@ -73,16 +73,16 @@ public final class GoogleAnalyticsEvent {
       return new GoogleAnalyticsEvent(nodeId, path);
    }
 
-   public static GoogleAnalyticsEvent copy$default(GoogleAnalyticsEvent var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.nodeId;
+   public static GoogleAnalyticsEvent copy$default(GoogleAnalyticsEvent original, String nodeId, String path, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         nodeId = original.nodeId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.path;
+      if ((mask & 2) != 0) {
+         path = original.path;
       }
 
-      return var0.copy(var1, var2);
+      return original.copy(nodeId, path);
    }
 
    @NotNull
@@ -101,10 +101,10 @@ public final class GoogleAnalyticsEvent {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof GoogleAnalyticsEvent var2)) {
+      } else if (!(other instanceof GoogleAnalyticsEvent googleAnalyticsEvent)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.nodeId, var2.nodeId) ? false : Intrinsics.areEqual(this.path, var2.path);
+         return !Intrinsics.areEqual(this.nodeId, googleAnalyticsEvent.nodeId) ? false : Intrinsics.areEqual(this.path, googleAnalyticsEvent.path);
       }
    }
 }

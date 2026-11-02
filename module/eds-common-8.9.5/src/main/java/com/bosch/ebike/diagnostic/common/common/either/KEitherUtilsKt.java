@@ -51,15 +51,15 @@ public final class KEitherUtilsKt {
    ) {
       Intrinsics.checkNotNullParameter($this$andThenKt, "<this>");
       Intrinsics.checkNotNullParameter(f, "f");
-      Either var10000;
+      Either result;
       if ($this$andThenKt.isLeft()) {
-         var10000 = $this$andThenKt.coerceLeft();
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    this.coerceLeft()\n  }");
+         result = $this$andThenKt.coerceLeft();
+         Intrinsics.checkNotNullExpressionValue(result, "{\n    this.coerceLeft()\n  }");
       } else {
-         var10000 = (Either)f.invoke($this$andThenKt.getRight());
+         result = (Either)f.invoke($this$andThenKt.getRight());
       }
 
-      return var10000;
+      return result;
    }
 
    public static final <T> T fromEither(@NotNull Either<T, T> $this$fromEither) {
@@ -97,18 +97,18 @@ public final class KEitherUtilsKt {
          Either $this$handleKt$iv = entry;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            Either var10000 = entry.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
-            return var10000;
+            Either leftValue = entry.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftValue, "entry.coerceLeft()");
+            return leftValue;
          }
 
          Object it = $this$handleKt$iv.getRight();
          results.add(it);
       }
 
-      Either var14 = Either.right(results);
-      Intrinsics.checkNotNullExpressionValue(var14, "right(results)");
-      return var14;
+      Either rightValue = Either.right(results);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(results)");
+      return rightValue;
    }
 
    @NotNull
@@ -123,18 +123,18 @@ public final class KEitherUtilsKt {
          Either $this$handleKt$iv = entry;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            Either var10000 = entry.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
-            return var10000;
+            Either leftValue = entry.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftValue, "entry.coerceLeft()");
+            return leftValue;
          }
 
          Object it = $this$handleKt$iv.getRight();
          results.add(it);
       }
 
-      Either var14 = Either.right(results);
-      Intrinsics.checkNotNullExpressionValue(var14, "right(results)");
-      return var14;
+      Either rightValue = Either.right(results);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(results)");
+      return rightValue;
    }
 
    @NotNull
@@ -148,18 +148,18 @@ public final class KEitherUtilsKt {
          Either $this$handleKt$iv = entry;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            Either var10000 = entry.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
-            return var10000;
+            Either leftValue = entry.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftValue, "entry.coerceLeft()");
+            return leftValue;
          }
 
          Object it = $this$handleKt$iv.getRight();
          results.add(it);
       }
 
-      Either var14 = Either.right(results);
-      Intrinsics.checkNotNullExpressionValue(var14, "right(results)");
-      return var14;
+      Either rightValue = Either.right(results);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(results)");
+      return rightValue;
    }
 
    @NotNull
@@ -174,18 +174,18 @@ public final class KEitherUtilsKt {
          Either $this$handleKt$iv = entry;
          if ($this$handleKt$iv.isLeft()) {
             Object it = $this$handleKt$iv.getLeft();
-            Either var10000 = entry.coerceLeft();
-            Intrinsics.checkNotNullExpressionValue(var10000, "entry.coerceLeft()");
-            return var10000;
+            Either leftValue = entry.coerceLeft();
+            Intrinsics.checkNotNullExpressionValue(leftValue, "entry.coerceLeft()");
+            return leftValue;
          }
 
          Object it = $this$handleKt$iv.getRight();
          results.add(it);
       }
 
-      Either var14 = Either.right(results);
-      Intrinsics.checkNotNullExpressionValue(var14, "right(results)");
-      return var14;
+      Either rightValue = Either.right(results);
+      Intrinsics.checkNotNullExpressionValue(rightValue, "right(results)");
+      return rightValue;
    }
 
    private static final boolean nonNegativeOrNull$lambda$0(Number it) {

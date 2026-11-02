@@ -79,16 +79,16 @@ public final class DiagnosticDetails {
       return new DiagnosticDetails(base, groups);
    }
 
-   public static DiagnosticDetails copy$default(DiagnosticDetails var0, DiagnosticOverviewComponent var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.base;
+   public static DiagnosticDetails copy$default(DiagnosticDetails this$0, DiagnosticOverviewComponent base, List groups, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         base = this$0.base;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.groups;
+      if ((mask & 2) != 0) {
+         groups = this$0.groups;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(base, groups);
    }
 
    @NotNull
@@ -107,10 +107,10 @@ public final class DiagnosticDetails {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof DiagnosticDetails var2)) {
+      } else if (!(other instanceof DiagnosticDetails otherDetails)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.base, var2.base) ? false : Intrinsics.areEqual(this.groups, var2.groups);
+         return !Intrinsics.areEqual(this.base, otherDetails.base) ? false : Intrinsics.areEqual(this.groups, otherDetails.groups);
       }
    }
 }

@@ -124,9 +124,9 @@ public final class SecurityModule extends AddressBook {
          }
 
          static {
-            URI var10000 = SecurityModule.INSTANCE.getAddress().resolve("ExpirationDate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ExpirationDate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = SecurityModule.INSTANCE.getAddress().resolve("ExpirationDate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"ExpirationDate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -164,9 +164,9 @@ public final class SecurityModule extends AddressBook {
          }
 
          static {
-            URI var10000 = SecurityModule.INSTANCE.getAddress().resolve("IsSoftwareSecurityModule/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"IsSoftwareSecurityModule/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = SecurityModule.INSTANCE.getAddress().resolve("IsSoftwareSecurityModule/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"IsSoftwareSecurityModule/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -204,9 +204,9 @@ public final class SecurityModule extends AddressBook {
          }
 
          static {
-            URI var10000 = SecurityModule.INSTANCE.getAddress().resolve("SerialNumber/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"SerialNumber/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = SecurityModule.INSTANCE.getAddress().resolve("SerialNumber/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"SerialNumber/\")");
+            baseAddress = baseAddressRaw;
          }
       }
    }
@@ -288,9 +288,9 @@ public final class SecurityModule extends AddressBook {
          }
 
          static {
-            URI var10000 = SecurityModule.INSTANCE.getAddress().resolve("GetCurrentCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"GetCurrentCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = SecurityModule.INSTANCE.getAddress().resolve("GetCurrentCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"GetCurrentCertificate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
 
@@ -329,9 +329,9 @@ public final class SecurityModule extends AddressBook {
          }
 
          static {
-            URI var10000 = SecurityModule.INSTANCE.getAddress().resolve("ValidateCertificate/");
-            Intrinsics.checkNotNullExpressionValue(var10000, "address.resolve(\"ValidateCertificate/\")");
-            baseAddress = var10000;
+            URI baseAddressRaw = SecurityModule.INSTANCE.getAddress().resolve("ValidateCertificate/");
+            Intrinsics.checkNotNullExpressionValue(baseAddressRaw, "address.resolve(\"ValidateCertificate/\")");
+            baseAddress = baseAddressRaw;
          }
       }
    }

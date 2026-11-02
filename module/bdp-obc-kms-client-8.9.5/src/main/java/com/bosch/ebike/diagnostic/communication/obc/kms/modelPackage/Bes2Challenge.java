@@ -73,9 +73,9 @@ public final class Bes2Challenge {
    }
 
    public Bes2Challenge(
-      String var1, Bes2DeviceType var2, Bes2Challenge.DiagnosisAccessLevel var3, Bes2ChallengeOemHsmProof var4, int var5, DefaultConstructorMarker var6
+      String challenge, Bes2DeviceType deviceType, Bes2Challenge.DiagnosisAccessLevel diagnosisAccessLevel, Bes2ChallengeOemHsmProof oemHsmProof, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+      this(challenge, deviceType, ((mask & 4) != 0 ? null : diagnosisAccessLevel), ((mask & 8) != 0 ? null : oemHsmProof));
    }
 
    @NotNull
@@ -131,25 +131,25 @@ public final class Bes2Challenge {
    }
 
    public static Bes2Challenge copy$default(
-      Bes2Challenge var0, String var1, Bes2DeviceType var2, Bes2Challenge.DiagnosisAccessLevel var3, Bes2ChallengeOemHsmProof var4, int var5, Object var6
+      Bes2Challenge self, String challenge, Bes2DeviceType deviceType, Bes2Challenge.DiagnosisAccessLevel diagnosisAccessLevel, Bes2ChallengeOemHsmProof oemHsmProof, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.challenge;
+      if ((mask & 1) != 0) {
+         challenge = self.challenge;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.deviceType;
+      if ((mask & 2) != 0) {
+         deviceType = self.deviceType;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.diagnosisAccessLevel;
+      if ((mask & 4) != 0) {
+         diagnosisAccessLevel = self.diagnosisAccessLevel;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.oemHsmProof;
+      if ((mask & 8) != 0) {
+         oemHsmProof = self.oemHsmProof;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(challenge, deviceType, diagnosisAccessLevel, oemHsmProof);
    }
 
    @NotNull
@@ -178,14 +178,14 @@ public final class Bes2Challenge {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2Challenge var2)) {
+      } else if (!(other instanceof Bes2Challenge otherBes2Challenge)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.challenge, var2.challenge)) {
+      } else if (!Intrinsics.areEqual(this.challenge, otherBes2Challenge.challenge)) {
          return false;
-      } else if (this.deviceType != var2.deviceType) {
+      } else if (this.deviceType != otherBes2Challenge.deviceType) {
          return false;
       } else {
-         return this.diagnosisAccessLevel != var2.diagnosisAccessLevel ? false : Intrinsics.areEqual(this.oemHsmProof, var2.oemHsmProof);
+         return this.diagnosisAccessLevel != otherBes2Challenge.diagnosisAccessLevel ? false : Intrinsics.areEqual(this.oemHsmProof, otherBes2Challenge.oemHsmProof);
       }
    }
 

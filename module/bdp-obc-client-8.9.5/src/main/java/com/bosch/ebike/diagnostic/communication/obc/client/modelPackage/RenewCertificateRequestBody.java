@@ -100,20 +100,27 @@ public final class RenewCertificateRequestBody {
       return new RenewCertificateRequestBody(signingRequest, proofSignature, existingCertificate);
    }
 
-   public static RenewCertificateRequestBody copy$default(RenewCertificateRequestBody var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.signingRequest;
+   public static RenewCertificateRequestBody copy$default(
+      RenewCertificateRequestBody self,
+      String signingRequest,
+      String proofSignature,
+      String existingCertificate,
+      int mask,
+      Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         signingRequest = self.signingRequest;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.proofSignature;
+      if ((mask & 2) != 0) {
+         proofSignature = self.proofSignature;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.existingCertificate;
+      if ((mask & 4) != 0) {
+         existingCertificate = self.existingCertificate;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(signingRequest, proofSignature, existingCertificate);
    }
 
    @NotNull
@@ -139,14 +146,14 @@ public final class RenewCertificateRequestBody {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof RenewCertificateRequestBody var2)) {
+      } else if (!(other instanceof RenewCertificateRequestBody otherRenewCertificateRequestBody)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.signingRequest, var2.signingRequest)) {
+      } else if (!Intrinsics.areEqual(this.signingRequest, otherRenewCertificateRequestBody.signingRequest)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.proofSignature, var2.proofSignature)
+         return !Intrinsics.areEqual(this.proofSignature, otherRenewCertificateRequestBody.proofSignature)
             ? false
-            : Intrinsics.areEqual(this.existingCertificate, var2.existingCertificate);
+            : Intrinsics.areEqual(this.existingCertificate, otherRenewCertificateRequestBody.existingCertificate);
       }
    }
 }

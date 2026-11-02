@@ -9,10 +9,10 @@ public final class BdDetailInfoListNew$getBes2BikeLightConfiguration$1$1$WhenMap
    public static final int[] $EnumSwitchMapping$0;
 
    static {
-      int[] var0 = new int[Bes2BikeLightConfiguration.values().length];
-      var0[Bes2BikeLightConfiguration.ALWAYS_OFF.ordinal()] = 1;
-      var0[Bes2BikeLightConfiguration.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 2;
-      var0[Bes2BikeLightConfiguration.ALWAYS_ON.ordinal()] = 3;
-      $EnumSwitchMapping$0 = var0;
+      int[] bikeLightConfigurationMapping = new int[Bes2BikeLightConfiguration.values().length];
+      bikeLightConfigurationMapping[Bes2BikeLightConfiguration.ALWAYS_OFF.ordinal()] = 1;
+      bikeLightConfigurationMapping[Bes2BikeLightConfiguration.USE_LIGHT_STATUS_AT_SHUTDOWN.ordinal()] = 2;
+      bikeLightConfigurationMapping[Bes2BikeLightConfiguration.ALWAYS_ON.ordinal()] = 3;
+      $EnumSwitchMapping$0 = bikeLightConfigurationMapping;
    }
 }

@@ -160,10 +160,10 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       this._bikeConnected = AbstractService.Companion.state(false);
       this._connectedMessageBusComponents = AbstractService.Companion.state(CollectionsKt.emptyList());
       this.currentUseCase = MainUseCase.START_CENTER;
-      Bes3ComponentAdapterImpl[] var11 = new Bes3ComponentAdapterImpl[]{
+      Bes3ComponentAdapterImpl[] componentAdapters = new Bes3ComponentAdapterImpl[]{
          this.brcAdapter, this.bduAdapter, this.bbp1Adapter, this.bbp2Adapter, this.bhuAdapter, this.basAdapter, this.bcmAdapter
       };
-      this.adapters = CollectionsKt.listOf(var11);
+      this.adapters = CollectionsKt.listOf(componentAdapters);
    }
 
    // Kotlin prüft die Parameter vor dem super-Aufruf; Java erlaubt davor keine Anweisungen -> Hilfsmethode (gleiche Reihenfolge)
@@ -282,33 +282,33 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
    // $VF: Irreducible bytecode was duplicated to produce valid code
    @Nullable
    @Override
-   public Object setMainUseCase(@NotNull MainUseCase useCase, @NotNull Continuation<? super Unit> var2) {
+   public Object setMainUseCase(@NotNull MainUseCase useCase, @NotNull Continuation<? super Unit> completion) {
       Bes3BikeAdapterImpl.setMainUseCase$1 $continuation;
       label33: {
-         if (var2 instanceof Bes3BikeAdapterImpl.setMainUseCase$1) {
-            $continuation = (Bes3BikeAdapterImpl.setMainUseCase$1)var2;
+         if (completion instanceof Bes3BikeAdapterImpl.setMainUseCase$1) {
+            $continuation = (Bes3BikeAdapterImpl.setMainUseCase$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new Bes3BikeAdapterImpl.setMainUseCase$1(this, var2);
+         $continuation = new Bes3BikeAdapterImpl.setMainUseCase$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Iterator var5;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Iterator iterator;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             this.currentUseCase = useCase;
             Iterable $this$forEach$iv = this.adapters;
-            var5 = $this$forEach$iv.iterator();
+            iterator = $this$forEach$iv.iterator();
             break;
          }
          case 1: {
-            var5 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
             useCase = (MainUseCase)$continuation.L$0;
             ResultKt.throwOnFailure($result);
             break;
@@ -317,14 +317,14 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var5.hasNext()) {
-         Object element$iv = var5.next();
+      while (iterator.hasNext()) {
+         Object element$iv = iterator.next();
          Bes3ComponentAdapterImpl it = (Bes3ComponentAdapterImpl)element$iv;
          $continuation.L$0 = useCase;
-         $continuation.L$1 = var5;
+         $continuation.L$1 = iterator;
          $continuation.label = 1;
-         if (it.useCaseChanged$eds_adapter_bes3(useCase, $continuation) == var11) {
-            return var11;
+         if (it.useCaseChanged$eds_adapter_bes3(useCase, $continuation) == suspended) {
+            return suspended;
          }
       }
 
@@ -392,10 +392,10 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @Nullable
       public final Object invoke(int p1, int p2, @Nullable Continuation<? super EConnectedState> p3) {
-         Bes3BikeAdapterImpl.doInit$1 var4 = new Bes3BikeAdapterImpl.doInit$1(this.this$0, p3);
-         var4.I$0 = p1;
-         var4.I$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes3BikeAdapterImpl.doInit$1 lambda = new Bes3BikeAdapterImpl.doInit$1(this.this$0, p3);
+         lambda.I$0 = p1;
+         lambda.I$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
@@ -446,10 +446,10 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
 
       @Nullable
       public final Object invoke(boolean p1, boolean p2, @Nullable Continuation<? super EConnectedState> p3) {
-         Bes3BikeAdapterImpl.manageAdapterConnected$1 var4 = new Bes3BikeAdapterImpl.manageAdapterConnected$1(p3);
-         var4.Z$0 = p1;
-         var4.Z$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes3BikeAdapterImpl.manageAdapterConnected$1 lambda = new Bes3BikeAdapterImpl.manageAdapterConnected$1(p3);
+         lambda.Z$0 = p1;
+         lambda.Z$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
@@ -505,9 +505,9 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1 var3 = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1(this.this$0, this.$adapter, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1 continuation = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$1(this.this$0, this.$adapter, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -547,18 +547,18 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          EConnectedState connectedState;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                connectedState = (EConnectedState)this.L$0;
-               Bes3ComponentAdapterImpl var10000 = this.$adapter;
-               Continuation var10002 = this;
+               Bes3ComponentAdapterImpl adapter = this.$adapter;
+               Continuation continuation = this;
                this.L$0 = connectedState;
                this.label = 1;
-               if (var10000.setConnected$eds_adapter_bes3(connectedState, var10002) == var3) {
-                  return var3;
+               if (adapter.setConnected$eds_adapter_bes3(connectedState, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -576,9 +576,9 @@ public final class Bes3BikeAdapterImpl extends AbstractService implements Bes3Bi
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2 var3 = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2(this.$adapter, this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2 continuation = new Bes3BikeAdapterImpl.manageAdapterConnectedFlow$2(this.$adapter, this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

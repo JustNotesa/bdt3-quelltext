@@ -124,24 +124,24 @@ public final class Bes2FlashDataSet {
       return new Bes2FlashDataSet(version, blocks, checksum, isEncrypted);
    }
 
-   public static Bes2FlashDataSet copy$default(Bes2FlashDataSet var0, Semver var1, List var2, byte[] var3, boolean var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.version;
+   public static Bes2FlashDataSet copy$default(Bes2FlashDataSet this$0, Semver version, List blocks, byte[] checksum, boolean isEncrypted, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         version = this$0.version;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.blocks;
+      if ((mask & 2) != 0) {
+         blocks = this$0.blocks;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.checksum;
+      if ((mask & 4) != 0) {
+         checksum = this$0.checksum;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.isEncrypted;
+      if ((mask & 8) != 0) {
+         isEncrypted = this$0.isEncrypted;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(version, blocks, checksum, isEncrypted);
    }
 
    @NotNull
@@ -163,27 +163,27 @@ public final class Bes2FlashDataSet {
       int result = this.version.hashCode();
       result = result * 31 + this.blocks.hashCode();
       result = result * 31 + (this.checksum == null ? 0 : Arrays.hashCode(this.checksum));
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.isEncrypted ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.isEncrypted ? 1 : 0);
       if (this.isEncrypted) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2FlashDataSet var2)) {
+      } else if (!(other instanceof Bes2FlashDataSet otherBes2FlashDataSet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherBes2FlashDataSet.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.blocks, var2.blocks)) {
+      } else if (!Intrinsics.areEqual(this.blocks, otherBes2FlashDataSet.blocks)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.checksum, var2.checksum) ? false : this.isEncrypted == var2.isEncrypted;
+         return !Intrinsics.areEqual(this.checksum, otherBes2FlashDataSet.checksum) ? false : this.isEncrypted == otherBes2FlashDataSet.isEncrypted;
       }
    }
 }

@@ -20,6 +20,6 @@ public class ConfigurationDeletePopup extends BdJavaViewPopup<ConfigurationDelet
    }
 
    public interface Provider {
-      ConfigurationDeletePopup get(List<ProductionConfiguration> var1, Consumer<List<ProductionConfiguration>> var2);
+      ConfigurationDeletePopup get(List<ProductionConfiguration> configs, Consumer<List<ProductionConfiguration>> consumer);
    }
 }

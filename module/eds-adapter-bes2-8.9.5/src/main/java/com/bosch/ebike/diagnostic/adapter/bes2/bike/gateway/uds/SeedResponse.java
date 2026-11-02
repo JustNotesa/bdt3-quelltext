@@ -95,16 +95,16 @@ public final class SeedResponse {
       return new SeedResponse(level, seed);
    }
 
-   public static SeedResponse copy$default(SeedResponse var0, AccessLevel var1, byte[] var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.level;
+   public static SeedResponse copy$default(SeedResponse this$0, AccessLevel level, byte[] seed, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         level = this$0.level;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.seed;
+      if ((mask & 2) != 0) {
+         seed = this$0.seed;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(level, seed);
    }
 
    @NotNull

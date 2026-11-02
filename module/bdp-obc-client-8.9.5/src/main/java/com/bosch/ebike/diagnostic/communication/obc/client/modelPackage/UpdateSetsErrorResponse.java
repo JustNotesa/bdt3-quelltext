@@ -42,9 +42,9 @@ public final class UpdateSetsErrorResponse {
       this.errors = errors;
    }
 
-   public UpdateSetsErrorResponse(List var1, int var2, DefaultConstructorMarker var3) {
+   public UpdateSetsErrorResponse(List errors, int mask, DefaultConstructorMarker marker) {
       this(
-         (List)((var2 & 1) != 0 ? null : var1)
+         (List)((mask & 1) != 0 ? null : errors)
       );
    }
 
@@ -63,12 +63,12 @@ public final class UpdateSetsErrorResponse {
       return new UpdateSetsErrorResponse(errors);
    }
 
-   public static UpdateSetsErrorResponse copy$default(UpdateSetsErrorResponse var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.errors;
+   public static UpdateSetsErrorResponse copy$default(UpdateSetsErrorResponse self, List errors, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         errors = self.errors;
       }
 
-      return var0.copy(var1);
+      return self.copy(errors);
    }
 
    @NotNull
@@ -87,7 +87,9 @@ public final class UpdateSetsErrorResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof UpdateSetsErrorResponse var2) ? false : Intrinsics.areEqual(this.errors, var2.errors);
+         return !(other instanceof UpdateSetsErrorResponse otherUpdateSetsErrorResponse)
+            ? false
+            : Intrinsics.areEqual(this.errors, otherUpdateSetsErrorResponse.errors);
       }
    }
 

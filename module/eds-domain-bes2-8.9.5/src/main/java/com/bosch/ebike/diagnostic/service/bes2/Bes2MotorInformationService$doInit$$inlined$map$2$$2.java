@@ -35,41 +35,41 @@ public final class Bes2MotorInformationService$doInit$$inlined$map$2$$2<T> imple
    final FlowCollector $this_unsafeFlow;
    final Bes2MotorInformationService this$0;
 
-   public Bes2MotorInformationService$doInit$$inlined$map$2$$2(FlowCollector $receiver, Bes2MotorInformationService var2) {
+   public Bes2MotorInformationService$doInit$$inlined$map$2$$2(FlowCollector $receiver, Bes2MotorInformationService service) {
       this.$this_unsafeFlow = $receiver;
-      this.this$0 = var2;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation continuation) {
       Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1 $continuation;
       label25: {
-         if (var2 instanceof Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1) {
-            $continuation = (Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1)var2;
+         if (continuation instanceof Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1) {
+            $continuation = (Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1)continuation;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1(this, var2);
+         $continuation = new Bes2MotorInformationService$doInit$$inlined$map$2$$2$$1(this, continuation);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
-            UInt var10000 = this.this$0.getAdapter().getTotalPowerOnTime().getValue();
-            Duration var12 = var10000 != null
-               ? KotlinBruecke.Duration_box$impl(DurationKt.toDuration(KotlinBruecke.UInt_unbox$impl(var10000), DurationUnit.SECONDS))
+            FlowCollector collector = $this$map_u24lambda_u2d4;
+            UInt totalPowerOnTime = this.this$0.getAdapter().getTotalPowerOnTime().getValue();
+            Duration duration = totalPowerOnTime != null
+               ? KotlinBruecke.Duration_box$impl(DurationKt.toDuration(KotlinBruecke.UInt_unbox$impl(totalPowerOnTime), DurationUnit.SECONDS))
                : null;
             $continuation.label = 1;
-            if (var9.emit(var12, $continuation) == var5) {
-               return var5;
+            if (collector.emit(duration, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          }

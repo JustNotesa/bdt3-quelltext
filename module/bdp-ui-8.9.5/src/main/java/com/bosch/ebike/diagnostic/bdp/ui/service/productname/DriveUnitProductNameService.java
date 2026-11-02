@@ -38,6 +38,6 @@ class DriveUnitProductNameService extends BaseProductNameService {
    }
 
    interface Provider {
-      DriveUnitProductNameService get(DriveUnit var1);
+      DriveUnitProductNameService get(DriveUnit device);
    }
 }

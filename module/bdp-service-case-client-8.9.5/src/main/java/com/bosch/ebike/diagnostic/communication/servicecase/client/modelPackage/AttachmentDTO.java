@@ -75,8 +75,8 @@ public final class AttachmentDTO {
       this.fileName = fileName;
    }
 
-   public AttachmentDTO(String var1, String var2, AttachmentDTO.Origin var3, AttachmentDTO.Category var4, String var5, int var6, DefaultConstructorMarker var7) {
-      this(((var6 & 1) != 0 ? null : var1), ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+   public AttachmentDTO(String transactionId, String referenceId, AttachmentDTO.Origin origin, AttachmentDTO.Category category, String fileName, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : transactionId), ((mask & 2) != 0 ? null : referenceId), ((mask & 4) != 0 ? null : origin), ((mask & 8) != 0 ? null : category), ((mask & 16) != 0 ? null : fileName));
    }
 
    @Nullable
@@ -141,29 +141,29 @@ public final class AttachmentDTO {
    }
 
    public static AttachmentDTO copy$default(
-      AttachmentDTO var0, String var1, String var2, AttachmentDTO.Origin var3, AttachmentDTO.Category var4, String var5, int var6, Object var7
+      AttachmentDTO attachmentDTO, String transactionId, String referenceId, AttachmentDTO.Origin origin, AttachmentDTO.Category category, String fileName, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.transactionId;
+      if ((mask & 1) != 0) {
+         transactionId = attachmentDTO.transactionId;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.referenceId;
+      if ((mask & 2) != 0) {
+         referenceId = attachmentDTO.referenceId;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.origin;
+      if ((mask & 4) != 0) {
+         origin = attachmentDTO.origin;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.category;
+      if ((mask & 8) != 0) {
+         category = attachmentDTO.category;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.fileName;
+      if ((mask & 16) != 0) {
+         fileName = attachmentDTO.fileName;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return attachmentDTO.copy(transactionId, referenceId, origin, category, fileName);
    }
 
    @NotNull
@@ -195,16 +195,16 @@ public final class AttachmentDTO {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AttachmentDTO var2)) {
+      } else if (!(other instanceof AttachmentDTO attachmentDTO)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.transactionId, var2.transactionId)) {
+      } else if (!Intrinsics.areEqual(this.transactionId, attachmentDTO.transactionId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.referenceId, var2.referenceId)) {
+      } else if (!Intrinsics.areEqual(this.referenceId, attachmentDTO.referenceId)) {
          return false;
-      } else if (this.origin != var2.origin) {
+      } else if (this.origin != attachmentDTO.origin) {
          return false;
       } else {
-         return this.category != var2.category ? false : Intrinsics.areEqual(this.fileName, var2.fileName);
+         return this.category != attachmentDTO.category ? false : Intrinsics.areEqual(this.fileName, attachmentDTO.fileName);
       }
    }
 

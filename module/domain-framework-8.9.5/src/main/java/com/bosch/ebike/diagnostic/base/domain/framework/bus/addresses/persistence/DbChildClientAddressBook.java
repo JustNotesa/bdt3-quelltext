@@ -43,8 +43,8 @@ public abstract class DbChildClientAddressBook<BeanType extends ChildObject> ext
 
    @NotNull
    public DbChildClientAddressBook.DbChildClientDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (DbChildClientAddressBook.DbChildClientDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (DbChildClientAddressBook.DbChildClientDataPoints)dataPointsDelegate.getValue();
    }
 
    @Metadata(

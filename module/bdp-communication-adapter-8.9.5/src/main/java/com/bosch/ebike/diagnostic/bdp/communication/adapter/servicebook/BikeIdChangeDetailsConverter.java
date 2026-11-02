@@ -72,13 +72,13 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
    private final Map<TYPE_VARIANT, ServiceBookTypeVariantBrc> bdpTypeVariantToObcTypeVariantBrc;
 
    public BikeIdChangeDetailsConverter() {
-      Pair[] var1 = new Pair[]{
+      Pair[] typeVariantPairs = new Pair[]{
          TuplesKt.to(TYPE_VARIANT.REMOTE_CONTROL_BRC3600, ServiceBookTypeVariantBrc.bRC3600),
          TuplesKt.to(TYPE_VARIANT.REMOTE_CONTROL_BRC3100, ServiceBookTypeVariantBrc.bRC3100),
          TuplesKt.to(TYPE_VARIANT.REMOTE_CONTROL_BRC3800, ServiceBookTypeVariantBrc.bRC3800),
          TuplesKt.to(TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN, ServiceBookTypeVariantBrc.uNKNOWN)
       };
-      this.bdpTypeVariantToObcTypeVariantBrc = MapsKt.mapOf(var1);
+      this.bdpTypeVariantToObcTypeVariantBrc = MapsKt.mapOf(typeVariantPairs);
    }
 
    @NotNull
@@ -94,15 +94,15 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
    @NotNull
    protected BikeIdChangeDetails toBdpDetailsFromVersionOne(@NotNull ServiceRecordResponseItem item) {
       Intrinsics.checkNotNullParameter(item, "item");
-      EntryDetailsBikeIdChange var10000 = item.getAttributes().getDetails().getBikeIdChange();
-      Intrinsics.checkNotNull(var10000);
-      EntryDetailsBikeIdChange bikeIdChange = var10000;
-      TYPE_VARIANT var5 = this.fromObcTypeVariantBrc(bikeIdChange.getTypeVariantBrc());
-      if (var5 == null) {
-         var5 = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
+      EntryDetailsBikeIdChange bikeIdChangeRaw = item.getAttributes().getDetails().getBikeIdChange();
+      Intrinsics.checkNotNull(bikeIdChangeRaw);
+      EntryDetailsBikeIdChange bikeIdChange = bikeIdChangeRaw;
+      TYPE_VARIANT typeVariantValue = this.fromObcTypeVariantBrc(bikeIdChange.getTypeVariantBrc());
+      if (typeVariantValue == null) {
+         typeVariantValue = TYPE_VARIANT.REMOTE_CONTROL_UNKNOWN;
       }
 
-      TYPE_VARIANT typeVariant = var5;
+      TYPE_VARIANT typeVariant = typeVariantValue;
       BikeIdChangeResult bikeIdChangeResult = new BikeIdChangeResult(bikeIdChange.getBrcBikeId(), bikeIdChange.getNewBikeId(), typeVariant);
       return new BikeIdChangeDetails(bikeIdChangeResult);
    }
@@ -112,14 +112,14 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
       Intrinsics.checkNotNullParameter(bikeIdChangeInformation, "bikeIdChangeInformation");
       EntryDetailsBikeIdChange bikeIdChange = this.toObcBikeIdChange(bikeIdChangeInformation.getBikeIdChangeResult());
       DealerInformation dealerInfo = bikeIdChangeInformation.getDealerInformation();
-      ServiceRecordIbd var10000;
-      String var10002 = dealerInfo.getName();
-      if (var10002 == null) {
-         var10002 = "";
+      ServiceRecordIbd dealerInfoObcRaw;
+      String dealerNameValue = dealerInfo.getName();
+      if (dealerNameValue == null) {
+         dealerNameValue = "";
       }
 
-      var10000 = new ServiceRecordIbd(var10002, dealerInfo.getStreet(), dealerInfo.getCity());
-      ServiceRecordIbd dealerInfoObc = var10000;
+      dealerInfoObcRaw = new ServiceRecordIbd(dealerNameValue, dealerInfo.getStreet(), dealerInfo.getCity());
+      ServiceRecordIbd dealerInfoObc = dealerInfoObcRaw;
       BikeInformation bikeInfo = new BikeInformation(bikeIdChangeInformation.getOemBikeId(), bikeIdChangeInformation.getBrandId());
       UpdateBikeIdRequestBodyData bodyData = new UpdateBikeIdRequestBodyData(
          bikeIdChange, bikeIdChangeInformation.getOdometerValue(), dealerInfoObc, bikeInfo, bikeIdChangeInformation.getToolVersion()
@@ -139,32 +139,32 @@ public final class BikeIdChangeDetailsConverter extends DetailsConverter<BikeIdC
 
    private final TYPE_VARIANT fromObcTypeVariantBrc(ServiceBookTypeVariantBrc typeVariant) {
       Iterable $this$firstOrNull$iv = this.bdpTypeVariantToObcTypeVariantBrc.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != typeVariant) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (TYPE_VARIANT)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (TYPE_VARIANT)((Entry)matchingEntry).getKey() : null;
    }
 
    private final EntryDetailsBikeIdChange toObcBikeIdChange(BikeIdChangeResult bikeIdChangeResult) {
-      UUID var2 = bikeIdChangeResult.getOldBrcBikeId();
-      UUID var3 = bikeIdChangeResult.getNewBrcBikeId();
-      ServiceBookTypeVariantBrc var4 = this.toObcTypeVariantBrc(bikeIdChangeResult.getTypeVariantBrc());
-      return new EntryDetailsBikeIdChange(var3, var2, var4);
+      UUID oldBrcBikeId = bikeIdChangeResult.getOldBrcBikeId();
+      UUID newBrcBikeId = bikeIdChangeResult.getNewBrcBikeId();
+      ServiceBookTypeVariantBrc typeVariantBrc = this.toObcTypeVariantBrc(bikeIdChangeResult.getTypeVariantBrc());
+      return new EntryDetailsBikeIdChange(newBrcBikeId, oldBrcBikeId, typeVariantBrc);
    }
 }

@@ -65,6 +65,6 @@ public class BatteryLockStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      BatteryLockStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      BatteryLockStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

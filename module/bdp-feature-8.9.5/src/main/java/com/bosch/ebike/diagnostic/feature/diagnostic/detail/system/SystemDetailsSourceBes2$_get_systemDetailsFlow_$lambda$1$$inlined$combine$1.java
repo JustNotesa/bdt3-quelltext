@@ -33,22 +33,22 @@ public final class SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inl
    final Flow[] $flows$inlined;
    final SystemDetailsSourceBes2 this$0;
 
-   public SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1(Flow[] var1, SystemDetailsSourceBes2 var2) {
-      this.$flows$inlined = var1;
-      this.this$0 = var2;
+   public SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1(Flow[] flows, SystemDetailsSourceBes2 source) {
+      this.$flows$inlined = flows;
+      this.this$0 = source;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d9 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object combineResult = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d9,
          this.$flows$inlined,
          new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$2(this.$flows$inlined),
          new SystemDetailsSourceBes2$_get_systemDetailsFlow_$lambda$1$$inlined$combine$1$$3(null, this.this$0),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return combineResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? combineResult : Unit.INSTANCE;
    }
 }

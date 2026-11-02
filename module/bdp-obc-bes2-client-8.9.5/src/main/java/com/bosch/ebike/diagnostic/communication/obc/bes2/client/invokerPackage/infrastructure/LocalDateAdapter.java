@@ -30,17 +30,17 @@ public final class LocalDateAdapter {
    @NotNull
    public final String toJson(@NotNull LocalDate value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      String var10000 = DateTimeFormatter.ISO_LOCAL_DATE.format(value);
-      Intrinsics.checkNotNullExpressionValue(var10000, "ISO_LOCAL_DATE.format(value)");
-      return var10000;
+      String formattedDate = DateTimeFormatter.ISO_LOCAL_DATE.format(value);
+      Intrinsics.checkNotNullExpressionValue(formattedDate, "ISO_LOCAL_DATE.format(value)");
+      return formattedDate;
    }
 
    @FromJson
    @NotNull
    public final LocalDate fromJson(@NotNull String value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      LocalDate var10000 = LocalDate.parse(value, DateTimeFormatter.ISO_LOCAL_DATE);
-      Intrinsics.checkNotNullExpressionValue(var10000, "parse(value, DateTimeFormatter.ISO_LOCAL_DATE)");
-      return var10000;
+      LocalDate parsedDate = LocalDate.parse(value, DateTimeFormatter.ISO_LOCAL_DATE);
+      Intrinsics.checkNotNullExpressionValue(parsedDate, "parse(value, DateTimeFormatter.ISO_LOCAL_DATE)");
+      return parsedDate;
    }
 }

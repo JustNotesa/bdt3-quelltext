@@ -103,16 +103,16 @@ public final class Bes3BctIssue {
       return new Bes3BctIssue(issueId, numberOfOccurrences, null);
    }
 
-   public static Bes3BctIssue copy$s_vtm1Y$default(Bes3BctIssue var0, int var1, short var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.issueId;
+   public static Bes3BctIssue copy$s_vtm1Y$default(Bes3BctIssue this$0, int issueId, short numberOfOccurrences, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         issueId = this$0.issueId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.numberOfOccurrences;
+      if ((mask & 2) != 0) {
+         numberOfOccurrences = this$0.numberOfOccurrences;
       }
 
-      return var0.copy$s_vtm1Y(var1, var2);
+      return this$0.copy$s_vtm1Y(issueId, numberOfOccurrences);
    }
 
    @NotNull
@@ -135,10 +135,10 @@ public final class Bes3BctIssue {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BctIssue var2)) {
+      } else if (!(other instanceof Bes3BctIssue otherBes3BctIssue)) {
          return false;
       } else {
-         return this.issueId != var2.issueId ? false : this.numberOfOccurrences == var2.numberOfOccurrences;
+         return this.issueId != otherBes3BctIssue.issueId ? false : this.numberOfOccurrences == otherBes3BctIssue.numberOfOccurrences;
       }
    }
 

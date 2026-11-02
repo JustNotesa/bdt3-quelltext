@@ -121,8 +121,8 @@ public final class ComponentTestHelper {
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTest it = (ComponentTest)item$iv$iv;
-            Collection var19 = destination$iv$iv;
-            var19.add(it.getComponent());
+            Collection destination = destination$iv$iv;
+            destination.add(it.getComponent());
          }
 
          List componentsOfNewTests = (List)destination$iv$iv;
@@ -139,25 +139,25 @@ public final class ComponentTestHelper {
 
          for (Object element$iv : $this$map$iv) {
             ComponentTest it = (ComponentTest)element$iv;
-            Iterable var32 = oldTestList;
-            Iterator var33 = var32.iterator();
+            Iterable oldTestListIterable = oldTestList;
+            Iterator oldComponentTestIterator = oldTestListIterable.iterator();
 
-            Object var10000;
+            Object foundOldComponentTest;
             while (true) {
-               if (!var33.hasNext()) {
-                  var10000 = null;
+               if (!oldComponentTestIterator.hasNext()) {
+                  foundOldComponentTest = null;
                   break;
                }
 
-               Object var34 = var33.next();
-               ComponentTest oldComponentTest = (ComponentTest)var34;
+               Object nextOldComponentTest = oldComponentTestIterator.next();
+               ComponentTest oldComponentTest = (ComponentTest)nextOldComponentTest;
                if (Intrinsics.areEqual(oldComponentTest.getComponent(), it.getComponent())) {
-                  var10000 = var34;
+                  foundOldComponentTest = nextOldComponentTest;
                   break;
                }
             }
 
-            ComponentTest matchingOldComponentTest = (ComponentTest)var10000;
+            ComponentTest matchingOldComponentTest = (ComponentTest)foundOldComponentTest;
             if (matchingOldComponentTest != null) {
                resultTestList.add(
                   new ComponentTest(
@@ -183,28 +183,28 @@ public final class ComponentTestHelper {
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             ActuatorTest newActuatorTest = (ActuatorTest)element$iv$iv;
             var $this$none$iv = oldActuatorTests;
-            boolean var10000;
+            boolean noMatchingOldActuatorTest;
             if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
-               var10000 = true;
+               noMatchingOldActuatorTest = true;
             } else {
-               Iterator var18 = $this$none$iv.iterator();
+               Iterator oldActuatorTestIterator = $this$none$iv.iterator();
 
                while (true) {
-                  if (!var18.hasNext()) {
-                     var10000 = true;
+                  if (!oldActuatorTestIterator.hasNext()) {
+                     noMatchingOldActuatorTest = true;
                      break;
                   }
 
-                  Object element$iv = var18.next();
+                  Object element$iv = oldActuatorTestIterator.next();
                   ActuatorTest oldActuatorTest = (ActuatorTest)element$iv;
                   if (newActuatorTest.getId() == oldActuatorTest.getId() && Intrinsics.areEqual(newActuatorTest.getDeviceId(), oldActuatorTest.getDeviceId())) {
-                     var10000 = false;
+                     noMatchingOldActuatorTest = false;
                      break;
                   }
                }
             }
 
-            if (var10000) {
+            if (noMatchingOldActuatorTest) {
                destination$iv$iv.add(element$iv$iv);
             }
          }

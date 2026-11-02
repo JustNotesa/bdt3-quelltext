@@ -62,6 +62,6 @@ public class BikeIdStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      BikeIdStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      BikeIdStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

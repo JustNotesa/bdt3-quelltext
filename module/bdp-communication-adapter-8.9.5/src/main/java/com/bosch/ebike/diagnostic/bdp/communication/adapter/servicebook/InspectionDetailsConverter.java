@@ -95,7 +95,7 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
    private final Map<ServiceActionResult, InspectionResult> serviceActionResultToInspectionResult;
 
    public InspectionDetailsConverter() {
-      Pair[] var1 = new Pair[]{
+      Pair[] pairs = new Pair[]{
          TuplesKt.to(InspectionCategoryType.REMOTE, ServiceBookCategoryType.rEMOTE),
          TuplesKt.to(InspectionCategoryType.DRIVE_UNIT, ServiceBookCategoryType.dRIVEUNIT),
          TuplesKt.to(InspectionCategoryType.BATTERY, ServiceBookCategoryType.bATTERY),
@@ -106,14 +106,14 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
          TuplesKt.to(InspectionCategoryType.HEAD_UNIT_BLE, ServiceBookCategoryType.hEADUNITBLE),
          TuplesKt.to(InspectionCategoryType.MISC, ServiceBookCategoryType.mISC)
       };
-      this.bdpCategoryToObcCategory = MapsKt.mapOf(var1);
-      var1 = new Pair[]{
+      this.bdpCategoryToObcCategory = MapsKt.mapOf(pairs);
+      pairs = new Pair[]{
          TuplesKt.to(ServiceActionResult.NOT_CHECKED, InspectionResult.nOTCHECKED),
          TuplesKt.to(ServiceActionResult.CHECKED_AND_OK, InspectionResult.cHECKEDANDOK),
          TuplesKt.to(ServiceActionResult.CHECKED_AND_NOT_OK, InspectionResult.cHECKEDANDNOTOK),
          TuplesKt.to(ServiceActionResult.CHECKED_AND_REPAIRED, InspectionResult.cHECKEDANDREPAIRED)
       };
-      this.serviceActionResultToInspectionResult = MapsKt.mapOf(var1);
+      this.serviceActionResultToInspectionResult = MapsKt.mapOf(pairs);
    }
 
    @NotNull
@@ -128,44 +128,44 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
       for (Object item$iv$iv0 : $this$mapTo$iv$iv.entrySet()) {
          Entry item$iv$iv = (Entry)item$iv$iv0;
          Entry entry = item$iv$iv;
-         Collection var19 = destination$iv$iv;
+         Collection destination = destination$iv$iv;
          ServiceBookCategoryType categoryType = this.toObcCategory(((InspectionCategory)entry.getKey()).getType());
          ServiceBookTypeVariant typeVariant = this.toObcTypeVariant(((InspectionCategory)entry.getKey()).getTypeVariant());
-         EntryDetailsInspectionResult var10000;
+         EntryDetailsInspectionResult inspectionResult;
          if (categoryType == null) {
-            var10000 = null;
+            inspectionResult = null;
          } else {
             EntryDetailsInspectionResultServices services = this.toObcServices((Map<ServiceAction, ? extends ServiceActionResult>)entry.getValue());
-            String var18 = InspectionDetailsConverterKt.access$asString(((InspectionCategory)entry.getKey()).getCategoryName());
-            var10000 = new EntryDetailsInspectionResult(categoryType, services, typeVariant, var18);
+            String categoryName = InspectionDetailsConverterKt.access$asString(((InspectionCategory)entry.getKey()).getCategoryName());
+            inspectionResult = new EntryDetailsInspectionResult(categoryType, services, typeVariant, categoryName);
          }
 
-         var19.add(var10000);
+         destination.add(inspectionResult);
       }
 
       List inspections = CollectionsKt.filterNotNull((Iterable & List)destination$iv$iv);
       EntryDetailsInspection details = new EntryDetailsInspection(entryDetails.getInspectionResults().getNote(), inspections);
-      BikeInformation var21 = this.getBikeDetails(brandName, oemBikeId);
-      return new EntryDetails(2, bdpVersion, var21, null, details, null, null, null, null, 488, null);
+      BikeInformation bikeInformation = this.getBikeDetails(brandName, oemBikeId);
+      return new EntryDetails(2, bdpVersion, bikeInformation, null, details, null, null, null, null, 488, null);
    }
 
    @NotNull
    protected ServiceInspectionDetails toBdpDetailsFromVersionOne(@NotNull ServiceRecordResponseItem item) {
-      String var5;
+      String noteValue;
       label11: {
          Intrinsics.checkNotNullParameter(item, "item");
-         EntryDetailsInspection var10000 = item.getAttributes().getDetails().getInspection();
-         if (var10000 != null) {
-            var5 = var10000.getNote();
-            if (var5 != null) {
+         EntryDetailsInspection inspection = item.getAttributes().getDetails().getInspection();
+         if (inspection != null) {
+            noteValue = inspection.getNote();
+            if (noteValue != null) {
                break label11;
             }
          }
 
-         var5 = "";
+         noteValue = "";
       }
 
-      String note = var5;
+      String note = noteValue;
       Map inspections = this.createInspections(item);
       ServiceInspectionResult inspectionResults = new ServiceInspectionResult(note, inspections);
       return new ServiceInspectionDetails(inspectionResults);
@@ -183,120 +183,126 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
 
    private final ServiceActionResult inspectionResultToServiceActionResult(InspectionResult actionResult) {
       Iterable $this$firstOrNull$iv = this.serviceActionResultToInspectionResult.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != actionResult) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (ServiceActionResult)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (ServiceActionResult)((Entry)matchingEntry).getKey() : null;
    }
 
    private final EntryDetailsInspectionResultServices toObcServices(Map<ServiceAction, ? extends ServiceActionResult> serviceActionToResult) {
-      InspectionResult var2 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_DESIGN_COVER);
-      InspectionResult var3 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE);
-      InspectionResult var4 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_BUTTONS);
-      InspectionResult var5 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_CONTACTS);
-      InspectionResult var6 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_MOUNTING);
-      InspectionResult var7 = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_CABLES);
-      InspectionResult var8 = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_TURN_ON_OFF);
-      InspectionResult var9 = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_BUTTONS);
-      InspectionResult var10 = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_MOUNTING);
-      InspectionResult var11 = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_CABLES);
-      InspectionResult var12 = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_DESIGN_COVER);
-      InspectionResult var13 = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_MOUNTING_AND_LOCK);
-      InspectionResult var14 = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_TURN_ON_OFF_BIKE);
-      InspectionResult var15 = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_COVER_CAP);
-      InspectionResult var16 = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_HOUSING);
-      InspectionResult var17 = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_CABLES_AND_CONTACTS);
-      InspectionResult var18 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_DESIGN_COVER);
-      InspectionResult var19 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_MOUNTING);
-      InspectionResult var20 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CRANK_GUIDES);
-      InspectionResult var21 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS);
-      InspectionResult var22 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING);
-      InspectionResult var23 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED);
-      InspectionResult var24 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE);
-      InspectionResult var25 = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION);
-      InspectionResult var26 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_INDICATOR_LAMP_WORKING);
-      InspectionResult var27 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CONTROL_UNIT_MOUNTING);
-      InspectionResult var28 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CONTROL_UNIT_DAMAGED);
-      InspectionResult var29 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_SPEED_SENSORS);
-      InspectionResult var30 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CABLES);
-      InspectionResult var31 = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE);
-      InspectionResult var32 = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_HOUSING);
-      InspectionResult var33 = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_MOUNTING);
-      InspectionResult var34 = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_CABLES);
-      InspectionResult var35 = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_CONNECTIONS);
-      InspectionResult var36 = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_HOUSING);
-      InspectionResult var37 = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_CONTACTS);
-      InspectionResult var38 = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_MOUNTING);
-      InspectionResult var39 = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_BUTTONS);
-      InspectionResult var40 = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_MOUNTING);
-      InspectionResult var41 = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_CABLES);
-      InspectionResult var42 = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_UPDATE_SOFTWARE);
-      InspectionResult var43 = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_PERFORM_TEST_DRIVE);
-      InspectionResult var44 = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_CHECK_WALK_ASSIST_AND_LIGHT);
-      InspectionResult var45 = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_CHECK_LIGHT);
-      InspectionResult var46 = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_UPDATE_SERVICE_INTERVAL);
+      InspectionResult headUnitCheckDesignCover = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_DESIGN_COVER);
+      InspectionResult headUnitCheckTurnOnOffBike = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_TURN_ON_OFF_BIKE);
+      InspectionResult headUnitCheckButtons = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_BUTTONS);
+      InspectionResult headUnitCheckContacts = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_CONTACTS);
+      InspectionResult headUnitCheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_MOUNTING);
+      InspectionResult headUnitCheckCables = this.toInspectionResult(serviceActionToResult, ServiceAction.HEAD_UNIT_CHECK_CABLES);
+      InspectionResult remoteControlTurnOnOff = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_TURN_ON_OFF);
+      InspectionResult remoteControlCheckButtons = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_BUTTONS);
+      InspectionResult remoteControlCheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_MOUNTING);
+      InspectionResult remoteControlCheckCables = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_CABLES);
+      InspectionResult remoteControlCheckDesignCover = this.toInspectionResult(serviceActionToResult, ServiceAction.REMOTE_CONTROL_CHECK_DESIGN_COVER);
+      InspectionResult batteryCheckMountingAndLock = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_MOUNTING_AND_LOCK);
+      InspectionResult batteryCheckTurnOnOffBike = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_TURN_ON_OFF_BIKE);
+      InspectionResult batteryCheckCoverCap = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_COVER_CAP);
+      InspectionResult batteryCheckHousing = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_HOUSING);
+      InspectionResult batteryCheckCablesAndContacts = this.toInspectionResult(serviceActionToResult, ServiceAction.BATTERY_CHECK_CABLES_AND_CONTACTS);
+      InspectionResult driveUnitCheckDesignCover = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_DESIGN_COVER);
+      InspectionResult driveUnitCheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_MOUNTING);
+      InspectionResult driveUnitCheckCrankGuides = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CRANK_GUIDES);
+      InspectionResult driveUnitCheckCablesAndContacts = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CABLES_AND_CONTACTS);
+      InspectionResult driveUnitCheckChainringIntakeAndLockring = this.toInspectionResult(
+         serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CHAINRING_INTAKE_AND_LOCKRING
+      );
+      InspectionResult driveUnitCheckChainringDamaged = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_CHAINRING_DAMAGED);
+      InspectionResult driveUnitCheckBearingAndUpgrade = this.toInspectionResult(serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_BEARING_AND_UPGRADE);
+      InspectionResult driveUnitCheckSpeedSensorAndMagnetPosition = this.toInspectionResult(
+         serviceActionToResult, ServiceAction.DRIVE_UNIT_CHECK_SPEED_SENSOR_AND_MAGNET_POSITION
+      );
+      InspectionResult absCheckIndicatorLampWorking = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_INDICATOR_LAMP_WORKING);
+      InspectionResult absCheckControlUnitMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CONTROL_UNIT_MOUNTING);
+      InspectionResult absCheckControlUnitDamaged = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CONTROL_UNIT_DAMAGED);
+      InspectionResult absCheckSpeedSensors = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_SPEED_SENSORS);
+      InspectionResult absCheckCables = this.toInspectionResult(serviceActionToResult, ServiceAction.ABS_CHECK_CABLES);
+      InspectionResult absCheckBrakeSystemWaterproofErosionNoise = this.toInspectionResult(
+         serviceActionToResult, ServiceAction.ABS_CHECK_BRAKE_SYSTEM_WATERPROOF_EROSION_NOISE
+      );
+      InspectionResult bcmCheckHousing = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_HOUSING);
+      InspectionResult bcmCheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_MOUNTING);
+      InspectionResult bcmCheckCables = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_CABLES);
+      InspectionResult bcmCheckConnections = this.toInspectionResult(serviceActionToResult, ServiceAction.BCM_CHECK_CONNECTIONS);
+      InspectionResult bhu3200CheckHousing = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_HOUSING);
+      InspectionResult bhu3200CheckContacts = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_CONTACTS);
+      InspectionResult bhu3200CheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.BHU3200_CHECK_MOUNTING);
+      InspectionResult brc3300CheckButtons = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_BUTTONS);
+      InspectionResult brc3300CheckMounting = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_MOUNTING);
+      InspectionResult brc3300CheckCables = this.toInspectionResult(serviceActionToResult, ServiceAction.BRC3300_CHECK_CABLES);
+      InspectionResult miscUpdateSoftware = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_UPDATE_SOFTWARE);
+      InspectionResult miscPerformTestDrive = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_PERFORM_TEST_DRIVE);
+      InspectionResult miscCheckWalkAssistAndLight = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_CHECK_WALK_ASSIST_AND_LIGHT);
+      InspectionResult miscCheckLight = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_CHECK_LIGHT);
+      InspectionResult miscUpdateServiceInterval = this.toInspectionResult(serviceActionToResult, ServiceAction.MISC_UPDATE_SERVICE_INTERVAL);
       return new EntryDetailsInspectionResultServices(
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var39,
-         var40,
-         var41,
-         var36,
-         var37,
-         var38,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46
+         headUnitCheckDesignCover,
+         headUnitCheckTurnOnOffBike,
+         headUnitCheckButtons,
+         headUnitCheckContacts,
+         headUnitCheckMounting,
+         headUnitCheckCables,
+         remoteControlTurnOnOff,
+         remoteControlCheckButtons,
+         remoteControlCheckMounting,
+         remoteControlCheckCables,
+         remoteControlCheckDesignCover,
+         batteryCheckMountingAndLock,
+         batteryCheckTurnOnOffBike,
+         batteryCheckCoverCap,
+         batteryCheckHousing,
+         batteryCheckCablesAndContacts,
+         driveUnitCheckDesignCover,
+         driveUnitCheckMounting,
+         driveUnitCheckCrankGuides,
+         driveUnitCheckCablesAndContacts,
+         driveUnitCheckChainringIntakeAndLockring,
+         driveUnitCheckChainringDamaged,
+         driveUnitCheckBearingAndUpgrade,
+         driveUnitCheckSpeedSensorAndMagnetPosition,
+         absCheckIndicatorLampWorking,
+         absCheckControlUnitMounting,
+         absCheckControlUnitDamaged,
+         absCheckSpeedSensors,
+         absCheckCables,
+         absCheckBrakeSystemWaterproofErosionNoise,
+         bcmCheckHousing,
+         bcmCheckMounting,
+         bcmCheckCables,
+         bcmCheckConnections,
+         brc3300CheckButtons,
+         brc3300CheckMounting,
+         brc3300CheckCables,
+         bhu3200CheckHousing,
+         bhu3200CheckContacts,
+         bhu3200CheckMounting,
+         miscUpdateSoftware,
+         miscPerformTestDrive,
+         miscCheckWalkAssistAndLight,
+         miscCheckLight,
+         miscUpdateServiceInterval
       );
    }
 
@@ -306,43 +312,43 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
 
    private final InspectionCategoryType fromObcCategory(ServiceBookCategoryType type) {
       Iterable $this$firstOrNull$iv = this.bdpCategoryToObcCategory.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != type) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (InspectionCategoryType)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (InspectionCategoryType)((Entry)matchingEntry).getKey() : null;
    }
 
    private final Map<InspectionCategory, Map<ServiceAction, ServiceActionResult>> createInspections(ServiceRecordResponseItem item) {
-      EntryDetailsInspection var10000 = item.getAttributes().getDetails().getInspection();
-      if (var10000 != null) {
-         List var14 = var10000.getInspections();
-         if (var14 != null) {
-            Iterable $this$associate$iv = var14;
+      EntryDetailsInspection inspection = item.getAttributes().getDetails().getInspection();
+      if (inspection != null) {
+         List inspectionResults = inspection.getInspections();
+         if (inspectionResults != null) {
+            Iterable $this$associate$iv = inspectionResults;
             int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associate$iv, 10)), 16);
             Iterable $this$associateTo$iv$iv = $this$associate$iv;
             Map destination$iv$iv = new LinkedHashMap(capacity$iv);
 
             for (Object element$iv$iv : $this$associateTo$iv$iv) {
-               Map var10 = destination$iv$iv;
+               Map destination = destination$iv$iv;
                EntryDetailsInspectionResult it = (EntryDetailsInspectionResult)element$iv$iv;
-               Pair var13 = this.toCategoryServiceActionsPair(it);
-               var10.put(var13.getFirst(), var13.getSecond());
+               Pair categoryServiceActions = this.toCategoryServiceActionsPair(it);
+               destination.put(categoryServiceActions.getFirst(), categoryServiceActions.getSecond());
             }
 
             return destination$iv$iv;
@@ -355,16 +361,16 @@ public final class InspectionDetailsConverter extends DetailsConverter<ServiceIn
    private final Pair<InspectionCategory, Map<ServiceAction, ServiceActionResult>> toCategoryServiceActionsPair(EntryDetailsInspectionResult inspectionResult) {
       InspectionCategoryType type = this.fromObcCategory(inspectionResult.getCategoryType());
       TYPE_VARIANT typeVariant = this.fromObcTypeVariant(inspectionResult.getTypeVariant());
-      InspectionCategory var10000;
-      InspectionCategoryType var10002 = type;
+      InspectionCategory categoryValue;
+      InspectionCategoryType categoryType = type;
       if (type == null) {
-         var10002 = InspectionCategoryType.MISC;
+         categoryType = InspectionCategoryType.MISC;
       }
 
-      var10000 = new InspectionCategory(
-         var10002, typeVariant, null, InspectionDetailsConverterKt.access$toCategoryName(inspectionResult.getProductName())
+      categoryValue = new InspectionCategory(
+         categoryType, typeVariant, null, InspectionDetailsConverterKt.access$toCategoryName(inspectionResult.getProductName())
       );
-      InspectionCategory category = var10000;
+      InspectionCategory category = categoryValue;
       Map serviceActionToResults = this.createServiceActionToResultsMap(inspectionResult.getServices());
       return new Pair<>(category, serviceActionToResults);
    }

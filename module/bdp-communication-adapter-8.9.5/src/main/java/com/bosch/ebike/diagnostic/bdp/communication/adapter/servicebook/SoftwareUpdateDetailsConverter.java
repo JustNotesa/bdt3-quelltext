@@ -128,11 +128,11 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.bdp.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusAndroid.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusIos.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] clientTypeMapping = new int[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.values().length];
+         clientTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.bdp.ordinal()] = 1;
+         clientTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusAndroid.ordinal()] = 2;
+         clientTypeMapping[com.bosch.ebike.diagnostic.communication.obc.digitalservicebook.modelPackage.Client.Type.flowMinusIos.ordinal()] = 3;
+         $EnumSwitchMapping$0 = clientTypeMapping;
       }
    }
 
@@ -163,130 +163,130 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
    ) {
       Intrinsics.checkNotNullParameter(info, "info");
       Intrinsics.checkNotNullParameter(entryDetails, "entryDetails");
-      Client var10000;
-      String var10003 = bdpVersion;
+      Client client;
+      String clientVersion = bdpVersion;
       if (bdpVersion == null) {
-         var10003 = "";
+         clientVersion = "";
       }
 
-      var10000 = new Client(Type.bdp, var10003);
-      UUID var7 = info.getBikeInfo().getSystemId();
-      ServiceBookSwUpdateBikeUpdatedApplications var8 = this.buildObcApplications(entryDetails.getSoftwareUpdateResult());
+      client = new Client(Type.bdp, clientVersion);
+      UUID uuidValue = info.getBikeInfo().getSystemId();
+      ServiceBookSwUpdateBikeUpdatedApplications updatedApplications = this.buildObcApplications(entryDetails.getSoftwareUpdateResult());
       Iterable $this$map$iv = entryDetails.getSoftwareUpdateResult().getComponentUpdateDetails();
-      Client var19 = var10000;
+      Client clientCopy = client;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          ComponentSoftwareUpdateDetails c = (ComponentSoftwareUpdateDetails)item$iv$iv;
-         Collection var20 = destination$iv$iv;
-         var20.add(this.toObcComponent(c));
+         Collection destination = destination$iv$iv;
+         destination.add(this.toObcComponent(c));
       }
 
-      List var9 = (List)destination$iv$iv;
-      ServiceBookSwUpdateBike var10001 = new ServiceBookSwUpdateBike(brandName, oemBikeId, var7, bikeCategorySB, var8, var9);
-      var7 = info.getReleaseSetId();
-      String var26 = info.getReleaseSetName();
-      ServiceBookSwUpdateReleaseSet var10002 = new ServiceBookSwUpdateReleaseSet(var26, var7, null);
-      Boolean var21 = info.getForcedUpdate();
-      ServiceBookSwUpdateReleaseSet var22 = var10002;
-      ServiceBookSwUpdateBike var23 = var10001;
-      Client var24 = var19;
-      return new EntryDetailsSoftwareUpdate(var24, var23, var22, var21);
+      List componentUpdates = (List)destination$iv$iv;
+      ServiceBookSwUpdateBike swUpdateBike = new ServiceBookSwUpdateBike(brandName, oemBikeId, uuidValue, bikeCategorySB, updatedApplications, componentUpdates);
+      uuidValue = info.getReleaseSetId();
+      String releaseSetName = info.getReleaseSetName();
+      ServiceBookSwUpdateReleaseSet releaseSet = new ServiceBookSwUpdateReleaseSet(releaseSetName, uuidValue, null);
+      Boolean forcedUpdate = info.getForcedUpdate();
+      ServiceBookSwUpdateReleaseSet releaseSetArg = releaseSet;
+      ServiceBookSwUpdateBike bikeArg = swUpdateBike;
+      Client clientArg = clientCopy;
+      return new EntryDetailsSoftwareUpdate(clientArg, bikeArg, releaseSetArg, forcedUpdate);
    }
 
    @NotNull
    public final ServiceBookSwUpdateBikeUpdatedApplications buildObcApplications(@NotNull SoftwareUpdateResult updateResult) {
       Intrinsics.checkNotNullParameter(updateResult, "updateResult");
-      ServiceBookApplicationUpdateDetails var2 = this.toObcApplication(updateResult.getProduct());
-      ServiceBookApplicationUpdateDetails var3 = this.toObcApplication(updateResult.getGearShift());
-      ServiceBookApplicationUpdateDetails var4 = this.toObcApplication(updateResult.getSpeedRegion());
+      ServiceBookApplicationUpdateDetails productApplication = this.toObcApplication(updateResult.getProduct());
+      ServiceBookApplicationUpdateDetails gearShiftApplication = this.toObcApplication(updateResult.getGearShift());
+      ServiceBookApplicationUpdateDetails speedRegionApplication = this.toObcApplication(updateResult.getSpeedRegion());
       Iterable $this$map$iv = updateResult.getAssistModeUpdateDetails();
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          AssistModeUpdateDetails it = (AssistModeUpdateDetails)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         var15.add(this.toObcAppAssistMode(it));
+         Collection destination = destination$iv$iv;
+         destination.add(this.toObcAppAssistMode(it));
       }
 
-      List var5 = (List)destination$iv$iv;
-      return new ServiceBookSwUpdateBikeUpdatedApplications(var5, var2, var3, var4);
+      List assistModeApplications = (List)destination$iv$iv;
+      return new ServiceBookSwUpdateBikeUpdatedApplications(assistModeApplications, productApplication, gearShiftApplication, speedRegionApplication);
    }
 
    @Nullable
    public final ServiceBookApplicationUpdateDetails toObcApplication(@Nullable ApplicationUpdateDetails appDetails) {
-      ServiceBookApplicationUpdateDetails var10000;
+      ServiceBookApplicationUpdateDetails applicationDetails;
       if (appDetails == null) {
-         var10000 = null;
+         applicationDetails = null;
       } else {
-         String var2 = appDetails.getAppId();
-         String var3 = appDetails.getLongName();
-         ServiceBookApplicationUpdateDetailsVersion var4 = new ServiceBookApplicationUpdateDetailsVersion(
+         String appId = appDetails.getAppId();
+         String longName = appDetails.getLongName();
+         ServiceBookApplicationUpdateDetailsVersion version = new ServiceBookApplicationUpdateDetailsVersion(
             this.semverToApplicationVersion(appDetails.getVersions().getBefore()),
             this.semverToApplicationVersion(appDetails.getVersions().getAfter()),
             appDetails.getVersions().getLocalizedReleaseNotes()
          );
-         var10000 = new ServiceBookApplicationUpdateDetails(var4, var2, var3);
+         applicationDetails = new ServiceBookApplicationUpdateDetails(version, appId, longName);
       }
 
-      return var10000;
+      return applicationDetails;
    }
 
    private final ServiceBookAssistModeUpdateDetails toObcAppAssistMode(AssistModeUpdateDetails assistModeUpdateDetails) {
-      String var2 = assistModeUpdateDetails.getAppId();
-      String var3 = assistModeUpdateDetails.getLongName();
-      Boolean var4 = assistModeUpdateDetails.isActive();
-      ServiceBookApplicationUpdateDetailsVersion var5 = new ServiceBookApplicationUpdateDetailsVersion(
+      String appId = assistModeUpdateDetails.getAppId();
+      String longName = assistModeUpdateDetails.getLongName();
+      Boolean active = assistModeUpdateDetails.isActive();
+      ServiceBookApplicationUpdateDetailsVersion version = new ServiceBookApplicationUpdateDetailsVersion(
          this.semverToApplicationVersion(assistModeUpdateDetails.getVersions().getBefore()),
          this.semverToApplicationVersion(assistModeUpdateDetails.getVersions().getAfter()),
          assistModeUpdateDetails.getVersions().getLocalizedReleaseNotes()
       );
-      return new ServiceBookAssistModeUpdateDetails(var5, var2, var3, var4);
+      return new ServiceBookAssistModeUpdateDetails(version, appId, longName, active);
    }
 
    @Nullable
    public final BikeCategory toObcBikeCategory(@Nullable String bikeCategoryStr) {
       Object[] $this$firstOrNull$iv = BikeCategory.values();
-      int var4 = 0;
-      int var5 = $this$firstOrNull$iv.length;
+      int index = 0;
+      int size = $this$firstOrNull$iv.length;
 
-      Object var10000;
+      Object matchingCategory;
       while (true) {
-         if (var4 >= var5) {
-            var10000 = null;
+         if (index >= size) {
+            matchingCategory = null;
             break;
          }
 
-         Object element$iv = $this$firstOrNull$iv[var4];
+         Object element$iv = $this$firstOrNull$iv[index];
          BikeCategory it = (BikeCategory)element$iv;
          if (Intrinsics.areEqual(it.getValue(), bikeCategoryStr)) {
-            var10000 = element$iv;
+            matchingCategory = element$iv;
             break;
          }
 
-         var4++;
+         index++;
       }
 
-      return (BikeCategory)var10000;
+      return (BikeCategory)matchingCategory;
    }
 
    @NotNull
    public final ServiceBookSwUpdateBikeUpdatedComponents toObcComponent(@NotNull ComponentSoftwareUpdateDetails details) {
       Intrinsics.checkNotNullParameter(details, "details");
-      String var2 = details.getProductCode();
-      String var3 = details.getSerialNumber();
-      ServiceBookSoftwareUpdateDetails var4 = this.toObcVersion(details.getFirmwareVersions());
-      Semver var10000 = details.getHardwareVersion();
-      String var5 = var10000 != null ? var10000.toString() : null;
-      var10000 = details.getHardwareSoftwareVersion();
-      String var6 = var10000 != null ? var10000.toString() : null;
-      ServiceBookSoftwareUpdateDetails var7 = this.toObcVersion(details.getBootloaderVersions());
-      String var8 = details.getPartNumber();
-      String var9 = details.getFirmwareVersions().getLocalizedReleaseNotes();
-      String var10 = this.toObcProductName(details.getProductName());
-      return new ServiceBookSwUpdateBikeUpdatedComponents(var2, var3, var7, var4, var10, var8, var5, var6, var9);
+      String productCode = details.getProductCode();
+      String serialNumber = details.getSerialNumber();
+      ServiceBookSoftwareUpdateDetails firmwareVersions = this.toObcVersion(details.getFirmwareVersions());
+      Semver semverValue = details.getHardwareVersion();
+      String hardwareVersion = semverValue != null ? semverValue.toString() : null;
+      semverValue = details.getHardwareSoftwareVersion();
+      String hardwareSoftwareVersion = semverValue != null ? semverValue.toString() : null;
+      ServiceBookSoftwareUpdateDetails bootloaderVersions = this.toObcVersion(details.getBootloaderVersions());
+      String partNumber = details.getPartNumber();
+      String localizedReleaseNotes = details.getFirmwareVersions().getLocalizedReleaseNotes();
+      String productName = this.toObcProductName(details.getProductName());
+      return new ServiceBookSwUpdateBikeUpdatedComponents(productCode, serialNumber, bootloaderVersions, firmwareVersions, productName, partNumber, hardwareVersion, hardwareSoftwareVersion, localizedReleaseNotes);
    }
 
    private final String toObcProductName(ProductName productName) {
@@ -296,10 +296,10 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
    @NotNull
    public final ServiceBookSoftwareUpdateDetails toObcVersion(@NotNull SoftwareUpdateVersions bdpVersions) {
       Intrinsics.checkNotNullParameter(bdpVersions, "bdpVersions");
-      Semver var10002 = bdpVersions.getBefore();
-      String var2 = var10002 != null ? var10002.getValue() : null;
-      Semver var10003 = bdpVersions.getAfter();
-      return new ServiceBookSoftwareUpdateDetails(var2, var10003 != null ? var10003.getValue() : null, bdpVersions.getLocalizedReleaseNotes());
+      Semver beforeVersion = bdpVersions.getBefore();
+      String oldVersion = beforeVersion != null ? beforeVersion.getValue() : null;
+      Semver afterVersion = bdpVersions.getAfter();
+      return new ServiceBookSoftwareUpdateDetails(oldVersion, afterVersion != null ? afterVersion.getValue() : null, bdpVersions.getLocalizedReleaseNotes());
    }
 
    @NotNull
@@ -319,119 +319,119 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
       Long odometer;
       String brandName;
       String oemBikeId;
-      String var20;
+      String bikeCategoryValue;
       label83: {
          Intrinsics.checkNotNullParameter(item, "item");
          softwareUpdate = item.getAttributes().getDetails().getSoftwareUpdate();
          systemId = item.getAttributes().getBikeId();
          odometer = item.getAttributes().getOdometerValue();
-         BikeInformation var10000 = item.getAttributes().getDetails().getBike();
-         brandName = var10000 != null ? var10000.getBrandId() : null;
-         BikeInformation var17 = item.getAttributes().getDetails().getBike();
-         oemBikeId = var17 != null ? var17.getOemBikeId() : null;
+         BikeInformation bikeInfo = item.getAttributes().getDetails().getBike();
+         brandName = bikeInfo != null ? bikeInfo.getBrandId() : null;
+         BikeInformation oemBikeInfo = item.getAttributes().getDetails().getBike();
+         oemBikeId = oemBikeInfo != null ? oemBikeInfo.getOemBikeId() : null;
          if (softwareUpdate != null) {
-            ServiceBookSwUpdateBike var18 = softwareUpdate.getBike();
-            if (var18 != null) {
-               BikeCategory var19 = var18.getBikeCategory();
-               if (var19 != null) {
-                  var20 = var19.getValue();
+            ServiceBookSwUpdateBike swUpdateBike = softwareUpdate.getBike();
+            if (swUpdateBike != null) {
+               BikeCategory bikeCategory = swUpdateBike.getBikeCategory();
+               if (bikeCategory != null) {
+                  bikeCategoryValue = bikeCategory.getValue();
                   break label83;
                }
             }
          }
 
-         var20 = null;
+         bikeCategoryValue = null;
       }
 
       String bikeCategorySB;
-      boolean var22;
+      boolean forcedUpdateValue;
       label77: {
-         bikeCategorySB = var20;
+         bikeCategorySB = bikeCategoryValue;
          if (softwareUpdate != null) {
-            Boolean var21 = softwareUpdate.isForcedUpdate();
-            if (var21 != null) {
-               var22 = var21;
+            Boolean forcedUpdateFlag = softwareUpdate.isForcedUpdate();
+            if (forcedUpdateFlag != null) {
+               forcedUpdateValue = forcedUpdateFlag;
                break label77;
             }
          }
 
-         var22 = false;
+         forcedUpdateValue = false;
       }
 
       boolean forcedUpdate;
       List componentUpdates;
       List assistModeUpdates;
-      Type var26;
+      Type clientType;
       label72: {
-         forcedUpdate = var22;
+         forcedUpdate = forcedUpdateValue;
          componentUpdates = this.toBdpComponentUpdate(softwareUpdate);
          assistModeUpdates = this.toBdpAssistModes(softwareUpdate);
          if (softwareUpdate != null) {
-            Client var10001 = softwareUpdate.getClient();
-            if (var10001 != null) {
-               var26 = var10001.getType();
+            Client client = softwareUpdate.getClient();
+            if (client != null) {
+               clientType = client.getType();
                break label72;
             }
          }
 
-         var26 = null;
+         clientType = null;
       }
 
       SoftwareUpdateSource updateSource;
-      ServiceBookSwUpdateBikeUpdatedApplications var24;
+      ServiceBookSwUpdateBikeUpdatedApplications updatedApplicationsValue;
       label67: {
-         updateSource = this.toBdpSource(var26);
+         updateSource = this.toBdpSource(clientType);
          if (softwareUpdate != null) {
-            ServiceBookSwUpdateBike var23 = softwareUpdate.getBike();
-            if (var23 != null) {
-               var24 = var23.getUpdatedApplications();
+            ServiceBookSwUpdateBike swUpdateBike = softwareUpdate.getBike();
+            if (swUpdateBike != null) {
+               updatedApplicationsValue = swUpdateBike.getUpdatedApplications();
                break label67;
             }
          }
 
-         var24 = null;
+         updatedApplicationsValue = null;
       }
 
       ServiceBookSwUpdateBikeUpdatedApplications updatedApplications;
-      UUID var27;
-      SoftwareUpdateGeneralInfo var10002;
+      UUID releaseSetId;
+      SoftwareUpdateGeneralInfo generalInfoRaw;
       label62: {
-         updatedApplications = var24;
+         updatedApplications = updatedApplicationsValue;
 
 
          if (softwareUpdate != null) {
-            ServiceBookSwUpdateReleaseSet var10004 = softwareUpdate.getReleaseSet();
-            if (var10004 != null) {
-               var27 = var10004.getId();
+            ServiceBookSwUpdateReleaseSet releaseSet = softwareUpdate.getReleaseSet();
+            if (releaseSet != null) {
+               releaseSetId = releaseSet.getId();
                break label62;
             }
          }
 
-         var27 = null;
+         releaseSetId = null;
       }
 
-      String var28;
+      String releaseSetName;
       label57: {
          if (softwareUpdate != null) {
-            ServiceBookSwUpdateReleaseSet var10005 = softwareUpdate.getReleaseSet();
-            if (var10005 != null) {
-               var28 = var10005.getName();
+            ServiceBookSwUpdateReleaseSet releaseSetForName = softwareUpdate.getReleaseSet();
+            if (releaseSetForName != null) {
+               releaseSetName = releaseSetForName.getName();
                break label57;
             }
          }
 
-         var28 = null;
+         releaseSetName = null;
       }
 
-      var10002 = new SoftwareUpdateGeneralInfo(
-         var27, var28, updateSource, new SoftwareUpdateBikeInfo(systemId, oemBikeId, brandName, bikeCategorySB, odometer), forcedUpdate
+      generalInfoRaw = new SoftwareUpdateGeneralInfo(
+         releaseSetId, releaseSetName, updateSource, new SoftwareUpdateBikeInfo(systemId, oemBikeId, brandName, bikeCategorySB, odometer), forcedUpdate
       );
-      SoftwareUpdateGeneralInfo var13 = var10002;
-      ApplicationUpdateDetails var14 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getGear() : null);
-      ApplicationUpdateDetails var15 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getSpeed() : null);
-      ApplicationUpdateDetails var16 = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getProduct() : null);
-      SoftwareUpdateDetails var25 = new SoftwareUpdateDetails(new SoftwareUpdateResult(var13, assistModeUpdates, componentUpdates, var14, var16, var15));
-      return var25;
+      SoftwareUpdateGeneralInfo generalInfo = generalInfoRaw;
+      ApplicationUpdateDetails gearApplication = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getGear() : null);
+      ApplicationUpdateDetails speedApplication = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getSpeed() : null);
+      ApplicationUpdateDetails productApplication = this.toBdpDuApplication(updatedApplications != null ? updatedApplications.getProduct() : null);
+      SoftwareUpdateDetails softwareUpdateDetails = new SoftwareUpdateDetails(new SoftwareUpdateResult(generalInfo, assistModeUpdates, componentUpdates, gearApplication, productApplication, speedApplication));
+      return softwareUpdateDetails;
    }
 
    private final SoftwareUpdateVersions toBdpVersion(ServiceBookSoftwareUpdateDetails version) {
@@ -461,26 +461,26 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
 
    private final List<ComponentSoftwareUpdateDetails> toBdpComponentUpdate(EntryDetailsSoftwareUpdate softwareUpdate) {
       if (softwareUpdate != null) {
-         ServiceBookSwUpdateBike var10000 = softwareUpdate.getBike();
-         if (var10000 != null) {
-            List var20 = var10000.getUpdatedComponents();
-            if (var20 != null) {
-               Iterable $this$map$iv = var20;
+         ServiceBookSwUpdateBike swUpdateBike = softwareUpdate.getBike();
+         if (swUpdateBike != null) {
+            List updatedComponents = swUpdateBike.getUpdatedComponents();
+            if (updatedComponents != null) {
+               Iterable $this$map$iv = updatedComponents;
                Iterable $this$mapTo$iv$iv = $this$map$iv;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
                for (Object item$iv$iv : $this$mapTo$iv$iv) {
                   ServiceBookSwUpdateBikeUpdatedComponents it = (ServiceBookSwUpdateBikeUpdatedComponents)item$iv$iv;
-                  Collection var19 = destination$iv$iv;
-                  String var11 = it.getSerialNumber();
-                  String var12 = it.getPartNumber();
-                  ProductName var13 = this.toBdpProductName(it.getProductName());
-                  String var14 = it.getProductCode();
-                  SoftwareUpdateVersions var15 = this.toBdpVersion(it.getSoftwareVersion());
-                  Semver var16 = SemverUtils.tryParseVersion(it.getHardwareVersion());
-                  Semver var17 = SemverUtils.tryParseVersion(it.getHardwareSoftwareVersion());
-                  SoftwareUpdateVersions var18 = this.toBdpVersion(it.getBootloaderVersion());
-                  var19.add(new ComponentSoftwareUpdateDetails(var11, var12, var13, var14, var15, var18, var16, var17));
+                  Collection destination = destination$iv$iv;
+                  String serialNumber = it.getSerialNumber();
+                  String partNumber = it.getPartNumber();
+                  ProductName productName = this.toBdpProductName(it.getProductName());
+                  String productCode = it.getProductCode();
+                  SoftwareUpdateVersions softwareVersions = this.toBdpVersion(it.getSoftwareVersion());
+                  Semver hardwareVersion = SemverUtils.tryParseVersion(it.getHardwareVersion());
+                  Semver hardwareSoftwareVersion = SemverUtils.tryParseVersion(it.getHardwareSoftwareVersion());
+                  SoftwareUpdateVersions bootloaderVersions = this.toBdpVersion(it.getBootloaderVersion());
+                  destination.add(new ComponentSoftwareUpdateDetails(serialNumber, partNumber, productName, productCode, softwareVersions, bootloaderVersions, hardwareVersion, hardwareSoftwareVersion));
                }
 
                return (List<ComponentSoftwareUpdateDetails>)destination$iv$iv;
@@ -497,20 +497,20 @@ public final class SoftwareUpdateDetailsConverter extends DetailsConverter<Softw
 
    private final List<AssistModeUpdateDetails> toBdpAssistModes(EntryDetailsSoftwareUpdate softwareUpdate) {
       if (softwareUpdate != null) {
-         ServiceBookSwUpdateBike var10000 = softwareUpdate.getBike();
-         if (var10000 != null) {
-            ServiceBookSwUpdateBikeUpdatedApplications var12 = var10000.getUpdatedApplications();
-            if (var12 != null) {
-               List var13 = var12.getAssistModes();
-               if (var13 != null) {
-                  Iterable $this$map$iv = var13;
+         ServiceBookSwUpdateBike swUpdateBike = softwareUpdate.getBike();
+         if (swUpdateBike != null) {
+            ServiceBookSwUpdateBikeUpdatedApplications updatedApplications = swUpdateBike.getUpdatedApplications();
+            if (updatedApplications != null) {
+               List assistModes = updatedApplications.getAssistModes();
+               if (assistModes != null) {
+                  Iterable $this$map$iv = assistModes;
                   Iterable $this$mapTo$iv$iv = $this$map$iv;
                   var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
                   for (Object item$iv$iv : $this$mapTo$iv$iv) {
                      ServiceBookAssistModeUpdateDetails it = (ServiceBookAssistModeUpdateDetails)item$iv$iv;
-                     Collection var11 = destination$iv$iv;
-                     var11.add(new AssistModeUpdateDetails(it.getLongName(), it.getId(), this.toBdpVersion(it.getVersion()), it.isActive()));
+                     Collection destination = destination$iv$iv;
+                     destination.add(new AssistModeUpdateDetails(it.getLongName(), it.getId(), this.toBdpVersion(it.getVersion()), it.isActive()));
                   }
 
                   return (List<AssistModeUpdateDetails>)destination$iv$iv;

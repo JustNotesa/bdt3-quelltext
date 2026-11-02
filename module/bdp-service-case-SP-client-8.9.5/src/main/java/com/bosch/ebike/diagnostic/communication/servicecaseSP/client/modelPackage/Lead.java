@@ -673,178 +673,178 @@ public final class Lead {
    }
 
    public Lead(
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      Lead.Salutation var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Lead.StateCode var17,
-      Lead.CountryCode var18,
-      Double var19,
-      Double var20,
-      Lead.GeocodeAccuracy var21,
-      String var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      String var29,
-      Lead.LeadSource var30,
-      Lead.Status var31,
-      Lead.Industry var32,
-      Lead.Rating var33,
-      String var34,
-      String var35,
-      String var36,
-      Boolean var37,
-      Boolean var38,
-      LocalDate var39,
-      String var40,
-      String var41,
-      String var42,
-      Boolean var43,
-      String var44,
-      String var45,
-      String var46,
-      String var47,
-      String var48,
-      LocalDate var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      LocalDate var54,
-      String var55,
-      String var56,
-      String var57,
-      String var58,
-      String var59,
-      Boolean var60,
-      String var61,
-      Lead.ContactType var62,
-      Lead.CustomCountry var63,
-      Boolean var64,
-      String var65,
-      Boolean var66,
-      Lead.PreferredLanguage var67,
-      Lead.Region var68,
-      Double var69,
-      String var70,
-      String var71,
-      String var72,
-      String var73,
-      Lead.StatusReason var74,
-      String var75,
-      String var76,
-      String var77,
-      Lead.AccountType var78,
-      String var79,
-      Lead.JobTitle var80,
-      List var81,
-      List var82,
-      List var83,
-      int var84,
-      int var85,
-      int var86,
-      DefaultConstructorMarker var87
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String lastName,
+      String firstName,
+      Lead.Salutation salutation,
+      String middleName,
+      String suffix,
+      String name,
+      String title,
+      String company,
+      String street,
+      String city,
+      String state,
+      String postalCode,
+      String country,
+      Lead.StateCode stateCode,
+      Lead.CountryCode countryCode,
+      Double latitude,
+      Double longitude,
+      Lead.GeocodeAccuracy geocodeAccuracy,
+      String address,
+      String phone,
+      String mobilePhone,
+      String fax,
+      String email,
+      String website,
+      String photoUrl,
+      String description,
+      Lead.LeadSource leadSource,
+      Lead.Status status,
+      Lead.Industry industry,
+      Lead.Rating rating,
+      String annualRevenue,
+      String numberOfEmployees,
+      String ownerId,
+      Boolean hasOptedOutOfEmail,
+      Boolean isConverted,
+      LocalDate convertedDate,
+      String convertedAccountId,
+      String convertedContactId,
+      String convertedOpportunityId,
+      Boolean isUnreadByOwner,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      Boolean doNotCall,
+      Boolean hasOptedOutOfFax,
+      String lastViewedDate,
+      String lastReferencedDate,
+      LocalDate lastTransferDate,
+      String partnerAccountId,
+      String jigsaw,
+      String jigsawContactId,
+      String emailBouncedReason,
+      String emailBouncedDate,
+      Boolean admin,
+      String businessPhone,
+      Lead.ContactType contactType,
+      Lead.CustomCountry customCountry,
+      Boolean createdFromLead,
+      String globalBoschId,
+      Boolean newsletter,
+      Lead.PreferredLanguage preferredLanguage,
+      Lead.Region region,
+      Double reopenedCounter,
+      String reopenedDateTime,
+      String servicePartnerAccountNumber,
+      String shopEmail,
+      String shopName,
+      Lead.StatusReason statusReason,
+      String termsConditionsAcceptedOn,
+      String vatIdentificationNumber,
+      String accountTypeDescription,
+      Lead.AccountType accountType,
+      String brands,
+      Lead.JobTitle jobTitle,
+      List transactionId,
+      List attachments,
+      List externalFileJunctions,
+      int mask,
+      int mask2,
+      int mask3,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var84 & 1) != 0 ? null : var1),
-         (Boolean)((var84 & 2) != 0 ? null : var2),
-         (String)((var84 & 4) != 0 ? null : var3),
-         (String)((var84 & 8) != 0 ? null : var4),
-         (String)((var84 & 16) != 0 ? null : var5),
-         (Lead.Salutation)((var84 & 32) != 0 ? null : var6),
-         (String)((var84 & 64) != 0 ? null : var7),
-         (String)((var84 & 128) != 0 ? null : var8),
-         (String)((var84 & 256) != 0 ? null : var9),
-         (String)((var84 & 512) != 0 ? null : var10),
-         (String)((var84 & 1024) != 0 ? null : var11),
-         (String)((var84 & 2048) != 0 ? null : var12),
-         (String)((var84 & 4096) != 0 ? null : var13),
-         (String)((var84 & 8192) != 0 ? null : var14),
-         (String)((var84 & 16384) != 0 ? null : var15),
-         (String)((var84 & 32768) != 0 ? null : var16),
-         (Lead.StateCode)((var84 & 65536) != 0 ? null : var17),
-         (Lead.CountryCode)((var84 & 131072) != 0 ? null : var18),
-         (Double)((var84 & 262144) != 0 ? null : var19),
-         (Double)((var84 & 524288) != 0 ? null : var20),
-         (Lead.GeocodeAccuracy)((var84 & 1048576) != 0 ? null : var21),
-         (String)((var84 & 2097152) != 0 ? null : var22),
-         (String)((var84 & 4194304) != 0 ? null : var23),
-         (String)((var84 & 8388608) != 0 ? null : var24),
-         (String)((var84 & 16777216) != 0 ? null : var25),
-         (String)((var84 & 33554432) != 0 ? null : var26),
-         (String)((var84 & 67108864) != 0 ? null : var27),
-         (String)((var84 & 134217728) != 0 ? null : var28),
-         (String)((var84 & 268435456) != 0 ? null : var29),
-         (Lead.LeadSource)((var84 & 536870912) != 0 ? null : var30),
-         (Lead.Status)((var84 & 1073741824) != 0 ? null : var31),
-         (Lead.Industry)((var84 & -2147483648) != 0 ? null : var32),
-         (Lead.Rating)((var85 & 1) != 0 ? null : var33),
-         (String)((var85 & 2) != 0 ? null : var34),
-         (String)((var85 & 4) != 0 ? null : var35),
-         (String)((var85 & 8) != 0 ? null : var36),
-         (Boolean)((var85 & 16) != 0 ? null : var37),
-         (Boolean)((var85 & 32) != 0 ? null : var38),
-         (LocalDate)((var85 & 64) != 0 ? null : var39),
-         (String)((var85 & 128) != 0 ? null : var40),
-         (String)((var85 & 256) != 0 ? null : var41),
-         (String)((var85 & 512) != 0 ? null : var42),
-         (Boolean)((var85 & 1024) != 0 ? null : var43),
-         (String)((var85 & 2048) != 0 ? null : var44),
-         (String)((var85 & 4096) != 0 ? null : var45),
-         (String)((var85 & 8192) != 0 ? null : var46),
-         (String)((var85 & 16384) != 0 ? null : var47),
-         (String)((var85 & 32768) != 0 ? null : var48),
-         (LocalDate)((var85 & 65536) != 0 ? null : var49),
-         (Boolean)((var85 & 131072) != 0 ? null : var50),
-         (Boolean)((var85 & 262144) != 0 ? null : var51),
-         (String)((var85 & 524288) != 0 ? null : var52),
-         (String)((var85 & 1048576) != 0 ? null : var53),
-         (LocalDate)((var85 & 2097152) != 0 ? null : var54),
-         (String)((var85 & 4194304) != 0 ? null : var55),
-         (String)((var85 & 8388608) != 0 ? null : var56),
-         (String)((var85 & 16777216) != 0 ? null : var57),
-         (String)((var85 & 33554432) != 0 ? null : var58),
-         (String)((var85 & 67108864) != 0 ? null : var59),
-         (Boolean)((var85 & 134217728) != 0 ? null : var60),
-         (String)((var85 & 268435456) != 0 ? null : var61),
-         (Lead.ContactType)((var85 & 536870912) != 0 ? null : var62),
-         (Lead.CustomCountry)((var85 & 1073741824) != 0 ? null : var63),
-         (Boolean)((var85 & -2147483648) != 0 ? null : var64),
-         (String)((var86 & 1) != 0 ? null : var65),
-         (Boolean)((var86 & 2) != 0 ? null : var66),
-         (Lead.PreferredLanguage)((var86 & 4) != 0 ? null : var67),
-         (Lead.Region)((var86 & 8) != 0 ? null : var68),
-         (Double)((var86 & 16) != 0 ? null : var69),
-         (String)((var86 & 32) != 0 ? null : var70),
-         (String)((var86 & 64) != 0 ? null : var71),
-         (String)((var86 & 128) != 0 ? null : var72),
-         (String)((var86 & 256) != 0 ? null : var73),
-         (Lead.StatusReason)((var86 & 512) != 0 ? null : var74),
-         (String)((var86 & 1024) != 0 ? null : var75),
-         (String)((var86 & 2048) != 0 ? null : var76),
-         (String)((var86 & 4096) != 0 ? null : var77),
-         (Lead.AccountType)((var86 & 8192) != 0 ? null : var78),
-         (String)((var86 & 16384) != 0 ? null : var79),
-         (Lead.JobTitle)((var86 & 32768) != 0 ? null : var80),
-         (List)((var86 & 65536) != 0 ? null : var81),
-         (List)((var86 & 131072) != 0 ? null : var82),
-         (List)((var86 & 262144) != 0 ? null : var83)
+         (String)((mask & 1) != 0 ? null : id),
+         (Boolean)((mask & 2) != 0 ? null : isDeleted),
+         (String)((mask & 4) != 0 ? null : masterRecordId),
+         (String)((mask & 8) != 0 ? null : lastName),
+         (String)((mask & 16) != 0 ? null : firstName),
+         (Lead.Salutation)((mask & 32) != 0 ? null : salutation),
+         (String)((mask & 64) != 0 ? null : middleName),
+         (String)((mask & 128) != 0 ? null : suffix),
+         (String)((mask & 256) != 0 ? null : name),
+         (String)((mask & 512) != 0 ? null : title),
+         (String)((mask & 1024) != 0 ? null : company),
+         (String)((mask & 2048) != 0 ? null : street),
+         (String)((mask & 4096) != 0 ? null : city),
+         (String)((mask & 8192) != 0 ? null : state),
+         (String)((mask & 16384) != 0 ? null : postalCode),
+         (String)((mask & 32768) != 0 ? null : country),
+         (Lead.StateCode)((mask & 65536) != 0 ? null : stateCode),
+         (Lead.CountryCode)((mask & 131072) != 0 ? null : countryCode),
+         (Double)((mask & 262144) != 0 ? null : latitude),
+         (Double)((mask & 524288) != 0 ? null : longitude),
+         (Lead.GeocodeAccuracy)((mask & 1048576) != 0 ? null : geocodeAccuracy),
+         (String)((mask & 2097152) != 0 ? null : address),
+         (String)((mask & 4194304) != 0 ? null : phone),
+         (String)((mask & 8388608) != 0 ? null : mobilePhone),
+         (String)((mask & 16777216) != 0 ? null : fax),
+         (String)((mask & 33554432) != 0 ? null : email),
+         (String)((mask & 67108864) != 0 ? null : website),
+         (String)((mask & 134217728) != 0 ? null : photoUrl),
+         (String)((mask & 268435456) != 0 ? null : description),
+         (Lead.LeadSource)((mask & 536870912) != 0 ? null : leadSource),
+         (Lead.Status)((mask & 1073741824) != 0 ? null : status),
+         (Lead.Industry)((mask & -2147483648) != 0 ? null : industry),
+         (Lead.Rating)((mask2 & 1) != 0 ? null : rating),
+         (String)((mask2 & 2) != 0 ? null : annualRevenue),
+         (String)((mask2 & 4) != 0 ? null : numberOfEmployees),
+         (String)((mask2 & 8) != 0 ? null : ownerId),
+         (Boolean)((mask2 & 16) != 0 ? null : hasOptedOutOfEmail),
+         (Boolean)((mask2 & 32) != 0 ? null : isConverted),
+         (LocalDate)((mask2 & 64) != 0 ? null : convertedDate),
+         (String)((mask2 & 128) != 0 ? null : convertedAccountId),
+         (String)((mask2 & 256) != 0 ? null : convertedContactId),
+         (String)((mask2 & 512) != 0 ? null : convertedOpportunityId),
+         (Boolean)((mask2 & 1024) != 0 ? null : isUnreadByOwner),
+         (String)((mask2 & 2048) != 0 ? null : createdDate),
+         (String)((mask2 & 4096) != 0 ? null : createdById),
+         (String)((mask2 & 8192) != 0 ? null : lastModifiedDate),
+         (String)((mask2 & 16384) != 0 ? null : lastModifiedById),
+         (String)((mask2 & 32768) != 0 ? null : systemModstamp),
+         (LocalDate)((mask2 & 65536) != 0 ? null : lastActivityDate),
+         (Boolean)((mask2 & 131072) != 0 ? null : doNotCall),
+         (Boolean)((mask2 & 262144) != 0 ? null : hasOptedOutOfFax),
+         (String)((mask2 & 524288) != 0 ? null : lastViewedDate),
+         (String)((mask2 & 1048576) != 0 ? null : lastReferencedDate),
+         (LocalDate)((mask2 & 2097152) != 0 ? null : lastTransferDate),
+         (String)((mask2 & 4194304) != 0 ? null : partnerAccountId),
+         (String)((mask2 & 8388608) != 0 ? null : jigsaw),
+         (String)((mask2 & 16777216) != 0 ? null : jigsawContactId),
+         (String)((mask2 & 33554432) != 0 ? null : emailBouncedReason),
+         (String)((mask2 & 67108864) != 0 ? null : emailBouncedDate),
+         (Boolean)((mask2 & 134217728) != 0 ? null : admin),
+         (String)((mask2 & 268435456) != 0 ? null : businessPhone),
+         (Lead.ContactType)((mask2 & 536870912) != 0 ? null : contactType),
+         (Lead.CustomCountry)((mask2 & 1073741824) != 0 ? null : customCountry),
+         (Boolean)((mask2 & -2147483648) != 0 ? null : createdFromLead),
+         (String)((mask3 & 1) != 0 ? null : globalBoschId),
+         (Boolean)((mask3 & 2) != 0 ? null : newsletter),
+         (Lead.PreferredLanguage)((mask3 & 4) != 0 ? null : preferredLanguage),
+         (Lead.Region)((mask3 & 8) != 0 ? null : region),
+         (Double)((mask3 & 16) != 0 ? null : reopenedCounter),
+         (String)((mask3 & 32) != 0 ? null : reopenedDateTime),
+         (String)((mask3 & 64) != 0 ? null : servicePartnerAccountNumber),
+         (String)((mask3 & 128) != 0 ? null : shopEmail),
+         (String)((mask3 & 256) != 0 ? null : shopName),
+         (Lead.StatusReason)((mask3 & 512) != 0 ? null : statusReason),
+         (String)((mask3 & 1024) != 0 ? null : termsConditionsAcceptedOn),
+         (String)((mask3 & 2048) != 0 ? null : vatIdentificationNumber),
+         (String)((mask3 & 4096) != 0 ? null : accountTypeDescription),
+         (Lead.AccountType)((mask3 & 8192) != 0 ? null : accountType),
+         (String)((mask3 & 16384) != 0 ? null : brands),
+         (Lead.JobTitle)((mask3 & 32768) != 0 ? null : jobTitle),
+         (List)((mask3 & 65536) != 0 ? null : transactionId),
+         (List)((mask3 & 131072) != 0 ? null : attachments),
+         (List)((mask3 & 262144) != 0 ? null : externalFileJunctions)
       );
    }
 
@@ -1852,511 +1852,511 @@ public final class Lead {
    }
 
    public static Lead copy$default(
-      Lead var0,
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      Lead.Salutation var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      Lead.StateCode var17,
-      Lead.CountryCode var18,
-      Double var19,
-      Double var20,
-      Lead.GeocodeAccuracy var21,
-      String var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      String var29,
-      Lead.LeadSource var30,
-      Lead.Status var31,
-      Lead.Industry var32,
-      Lead.Rating var33,
-      String var34,
-      String var35,
-      String var36,
-      Boolean var37,
-      Boolean var38,
-      LocalDate var39,
-      String var40,
-      String var41,
-      String var42,
-      Boolean var43,
-      String var44,
-      String var45,
-      String var46,
-      String var47,
-      String var48,
-      LocalDate var49,
-      Boolean var50,
-      Boolean var51,
-      String var52,
-      String var53,
-      LocalDate var54,
-      String var55,
-      String var56,
-      String var57,
-      String var58,
-      String var59,
-      Boolean var60,
-      String var61,
-      Lead.ContactType var62,
-      Lead.CustomCountry var63,
-      Boolean var64,
-      String var65,
-      Boolean var66,
-      Lead.PreferredLanguage var67,
-      Lead.Region var68,
-      Double var69,
-      String var70,
-      String var71,
-      String var72,
-      String var73,
-      Lead.StatusReason var74,
-      String var75,
-      String var76,
-      String var77,
-      Lead.AccountType var78,
-      String var79,
-      Lead.JobTitle var80,
-      List var81,
-      List var82,
-      List var83,
-      int var84,
-      int var85,
-      int var86,
-      Object var87
+      Lead this$0,
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String lastName,
+      String firstName,
+      Lead.Salutation salutation,
+      String middleName,
+      String suffix,
+      String name,
+      String title,
+      String company,
+      String street,
+      String city,
+      String state,
+      String postalCode,
+      String country,
+      Lead.StateCode stateCode,
+      Lead.CountryCode countryCode,
+      Double latitude,
+      Double longitude,
+      Lead.GeocodeAccuracy geocodeAccuracy,
+      String address,
+      String phone,
+      String mobilePhone,
+      String fax,
+      String email,
+      String website,
+      String photoUrl,
+      String description,
+      Lead.LeadSource leadSource,
+      Lead.Status status,
+      Lead.Industry industry,
+      Lead.Rating rating,
+      String annualRevenue,
+      String numberOfEmployees,
+      String ownerId,
+      Boolean hasOptedOutOfEmail,
+      Boolean isConverted,
+      LocalDate convertedDate,
+      String convertedAccountId,
+      String convertedContactId,
+      String convertedOpportunityId,
+      Boolean isUnreadByOwner,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      Boolean doNotCall,
+      Boolean hasOptedOutOfFax,
+      String lastViewedDate,
+      String lastReferencedDate,
+      LocalDate lastTransferDate,
+      String partnerAccountId,
+      String jigsaw,
+      String jigsawContactId,
+      String emailBouncedReason,
+      String emailBouncedDate,
+      Boolean admin,
+      String businessPhone,
+      Lead.ContactType contactType,
+      Lead.CustomCountry customCountry,
+      Boolean createdFromLead,
+      String globalBoschId,
+      Boolean newsletter,
+      Lead.PreferredLanguage preferredLanguage,
+      Lead.Region region,
+      Double reopenedCounter,
+      String reopenedDateTime,
+      String servicePartnerAccountNumber,
+      String shopEmail,
+      String shopName,
+      Lead.StatusReason statusReason,
+      String termsConditionsAcceptedOn,
+      String vatIdentificationNumber,
+      String accountTypeDescription,
+      Lead.AccountType accountType,
+      String brands,
+      Lead.JobTitle jobTitle,
+      List transactionId,
+      List attachments,
+      List externalFileJunctions,
+      int mask,
+      int mask2,
+      int mask3,
+      Object marker
    ) {
-      if ((var84 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = this$0.id;
       }
 
-      if ((var84 & 2) != 0) {
-         var2 = var0.isDeleted;
+      if ((mask & 2) != 0) {
+         isDeleted = this$0.isDeleted;
       }
 
-      if ((var84 & 4) != 0) {
-         var3 = var0.masterRecordId;
+      if ((mask & 4) != 0) {
+         masterRecordId = this$0.masterRecordId;
       }
 
-      if ((var84 & 8) != 0) {
-         var4 = var0.lastName;
+      if ((mask & 8) != 0) {
+         lastName = this$0.lastName;
       }
 
-      if ((var84 & 16) != 0) {
-         var5 = var0.firstName;
+      if ((mask & 16) != 0) {
+         firstName = this$0.firstName;
       }
 
-      if ((var84 & 32) != 0) {
-         var6 = var0.salutation;
+      if ((mask & 32) != 0) {
+         salutation = this$0.salutation;
       }
 
-      if ((var84 & 64) != 0) {
-         var7 = var0.middleName;
+      if ((mask & 64) != 0) {
+         middleName = this$0.middleName;
       }
 
-      if ((var84 & 128) != 0) {
-         var8 = var0.suffix;
+      if ((mask & 128) != 0) {
+         suffix = this$0.suffix;
       }
 
-      if ((var84 & 256) != 0) {
-         var9 = var0.name;
+      if ((mask & 256) != 0) {
+         name = this$0.name;
       }
 
-      if ((var84 & 512) != 0) {
-         var10 = var0.title;
+      if ((mask & 512) != 0) {
+         title = this$0.title;
       }
 
-      if ((var84 & 1024) != 0) {
-         var11 = var0.company;
+      if ((mask & 1024) != 0) {
+         company = this$0.company;
       }
 
-      if ((var84 & 2048) != 0) {
-         var12 = var0.street;
+      if ((mask & 2048) != 0) {
+         street = this$0.street;
       }
 
-      if ((var84 & 4096) != 0) {
-         var13 = var0.city;
+      if ((mask & 4096) != 0) {
+         city = this$0.city;
       }
 
-      if ((var84 & 8192) != 0) {
-         var14 = var0.state;
+      if ((mask & 8192) != 0) {
+         state = this$0.state;
       }
 
-      if ((var84 & 16384) != 0) {
-         var15 = var0.postalCode;
+      if ((mask & 16384) != 0) {
+         postalCode = this$0.postalCode;
       }
 
-      if ((var84 & 32768) != 0) {
-         var16 = var0.country;
+      if ((mask & 32768) != 0) {
+         country = this$0.country;
       }
 
-      if ((var84 & 65536) != 0) {
-         var17 = var0.stateCode;
+      if ((mask & 65536) != 0) {
+         stateCode = this$0.stateCode;
       }
 
-      if ((var84 & 131072) != 0) {
-         var18 = var0.countryCode;
+      if ((mask & 131072) != 0) {
+         countryCode = this$0.countryCode;
       }
 
-      if ((var84 & 262144) != 0) {
-         var19 = var0.latitude;
+      if ((mask & 262144) != 0) {
+         latitude = this$0.latitude;
       }
 
-      if ((var84 & 524288) != 0) {
-         var20 = var0.longitude;
+      if ((mask & 524288) != 0) {
+         longitude = this$0.longitude;
       }
 
-      if ((var84 & 1048576) != 0) {
-         var21 = var0.geocodeAccuracy;
+      if ((mask & 1048576) != 0) {
+         geocodeAccuracy = this$0.geocodeAccuracy;
       }
 
-      if ((var84 & 2097152) != 0) {
-         var22 = var0.address;
+      if ((mask & 2097152) != 0) {
+         address = this$0.address;
       }
 
-      if ((var84 & 4194304) != 0) {
-         var23 = var0.phone;
+      if ((mask & 4194304) != 0) {
+         phone = this$0.phone;
       }
 
-      if ((var84 & 8388608) != 0) {
-         var24 = var0.mobilePhone;
+      if ((mask & 8388608) != 0) {
+         mobilePhone = this$0.mobilePhone;
       }
 
-      if ((var84 & 16777216) != 0) {
-         var25 = var0.fax;
+      if ((mask & 16777216) != 0) {
+         fax = this$0.fax;
       }
 
-      if ((var84 & 33554432) != 0) {
-         var26 = var0.email;
+      if ((mask & 33554432) != 0) {
+         email = this$0.email;
       }
 
-      if ((var84 & 67108864) != 0) {
-         var27 = var0.website;
+      if ((mask & 67108864) != 0) {
+         website = this$0.website;
       }
 
-      if ((var84 & 134217728) != 0) {
-         var28 = var0.photoUrl;
+      if ((mask & 134217728) != 0) {
+         photoUrl = this$0.photoUrl;
       }
 
-      if ((var84 & 268435456) != 0) {
-         var29 = var0.description;
+      if ((mask & 268435456) != 0) {
+         description = this$0.description;
       }
 
-      if ((var84 & 536870912) != 0) {
-         var30 = var0.leadSource;
+      if ((mask & 536870912) != 0) {
+         leadSource = this$0.leadSource;
       }
 
-      if ((var84 & 1073741824) != 0) {
-         var31 = var0.status;
+      if ((mask & 1073741824) != 0) {
+         status = this$0.status;
       }
 
-      if ((var84 & -2147483648) != 0) {
-         var32 = var0.industry;
+      if ((mask & -2147483648) != 0) {
+         industry = this$0.industry;
       }
 
-      if ((var85 & 1) != 0) {
-         var33 = var0.rating;
+      if ((mask2 & 1) != 0) {
+         rating = this$0.rating;
       }
 
-      if ((var85 & 2) != 0) {
-         var34 = var0.annualRevenue;
+      if ((mask2 & 2) != 0) {
+         annualRevenue = this$0.annualRevenue;
       }
 
-      if ((var85 & 4) != 0) {
-         var35 = var0.numberOfEmployees;
+      if ((mask2 & 4) != 0) {
+         numberOfEmployees = this$0.numberOfEmployees;
       }
 
-      if ((var85 & 8) != 0) {
-         var36 = var0.ownerId;
+      if ((mask2 & 8) != 0) {
+         ownerId = this$0.ownerId;
       }
 
-      if ((var85 & 16) != 0) {
-         var37 = var0.hasOptedOutOfEmail;
+      if ((mask2 & 16) != 0) {
+         hasOptedOutOfEmail = this$0.hasOptedOutOfEmail;
       }
 
-      if ((var85 & 32) != 0) {
-         var38 = var0.isConverted;
+      if ((mask2 & 32) != 0) {
+         isConverted = this$0.isConverted;
       }
 
-      if ((var85 & 64) != 0) {
-         var39 = var0.convertedDate;
+      if ((mask2 & 64) != 0) {
+         convertedDate = this$0.convertedDate;
       }
 
-      if ((var85 & 128) != 0) {
-         var40 = var0.convertedAccountId;
+      if ((mask2 & 128) != 0) {
+         convertedAccountId = this$0.convertedAccountId;
       }
 
-      if ((var85 & 256) != 0) {
-         var41 = var0.convertedContactId;
+      if ((mask2 & 256) != 0) {
+         convertedContactId = this$0.convertedContactId;
       }
 
-      if ((var85 & 512) != 0) {
-         var42 = var0.convertedOpportunityId;
+      if ((mask2 & 512) != 0) {
+         convertedOpportunityId = this$0.convertedOpportunityId;
       }
 
-      if ((var85 & 1024) != 0) {
-         var43 = var0.isUnreadByOwner;
+      if ((mask2 & 1024) != 0) {
+         isUnreadByOwner = this$0.isUnreadByOwner;
       }
 
-      if ((var85 & 2048) != 0) {
-         var44 = var0.createdDate;
+      if ((mask2 & 2048) != 0) {
+         createdDate = this$0.createdDate;
       }
 
-      if ((var85 & 4096) != 0) {
-         var45 = var0.createdById;
+      if ((mask2 & 4096) != 0) {
+         createdById = this$0.createdById;
       }
 
-      if ((var85 & 8192) != 0) {
-         var46 = var0.lastModifiedDate;
+      if ((mask2 & 8192) != 0) {
+         lastModifiedDate = this$0.lastModifiedDate;
       }
 
-      if ((var85 & 16384) != 0) {
-         var47 = var0.lastModifiedById;
+      if ((mask2 & 16384) != 0) {
+         lastModifiedById = this$0.lastModifiedById;
       }
 
-      if ((var85 & 32768) != 0) {
-         var48 = var0.systemModstamp;
+      if ((mask2 & 32768) != 0) {
+         systemModstamp = this$0.systemModstamp;
       }
 
-      if ((var85 & 65536) != 0) {
-         var49 = var0.lastActivityDate;
+      if ((mask2 & 65536) != 0) {
+         lastActivityDate = this$0.lastActivityDate;
       }
 
-      if ((var85 & 131072) != 0) {
-         var50 = var0.doNotCall;
+      if ((mask2 & 131072) != 0) {
+         doNotCall = this$0.doNotCall;
       }
 
-      if ((var85 & 262144) != 0) {
-         var51 = var0.hasOptedOutOfFax;
+      if ((mask2 & 262144) != 0) {
+         hasOptedOutOfFax = this$0.hasOptedOutOfFax;
       }
 
-      if ((var85 & 524288) != 0) {
-         var52 = var0.lastViewedDate;
+      if ((mask2 & 524288) != 0) {
+         lastViewedDate = this$0.lastViewedDate;
       }
 
-      if ((var85 & 1048576) != 0) {
-         var53 = var0.lastReferencedDate;
+      if ((mask2 & 1048576) != 0) {
+         lastReferencedDate = this$0.lastReferencedDate;
       }
 
-      if ((var85 & 2097152) != 0) {
-         var54 = var0.lastTransferDate;
+      if ((mask2 & 2097152) != 0) {
+         lastTransferDate = this$0.lastTransferDate;
       }
 
-      if ((var85 & 4194304) != 0) {
-         var55 = var0.partnerAccountId;
+      if ((mask2 & 4194304) != 0) {
+         partnerAccountId = this$0.partnerAccountId;
       }
 
-      if ((var85 & 8388608) != 0) {
-         var56 = var0.jigsaw;
+      if ((mask2 & 8388608) != 0) {
+         jigsaw = this$0.jigsaw;
       }
 
-      if ((var85 & 16777216) != 0) {
-         var57 = var0.jigsawContactId;
+      if ((mask2 & 16777216) != 0) {
+         jigsawContactId = this$0.jigsawContactId;
       }
 
-      if ((var85 & 33554432) != 0) {
-         var58 = var0.emailBouncedReason;
+      if ((mask2 & 33554432) != 0) {
+         emailBouncedReason = this$0.emailBouncedReason;
       }
 
-      if ((var85 & 67108864) != 0) {
-         var59 = var0.emailBouncedDate;
+      if ((mask2 & 67108864) != 0) {
+         emailBouncedDate = this$0.emailBouncedDate;
       }
 
-      if ((var85 & 134217728) != 0) {
-         var60 = var0.admin;
+      if ((mask2 & 134217728) != 0) {
+         admin = this$0.admin;
       }
 
-      if ((var85 & 268435456) != 0) {
-         var61 = var0.businessPhone;
+      if ((mask2 & 268435456) != 0) {
+         businessPhone = this$0.businessPhone;
       }
 
-      if ((var85 & 536870912) != 0) {
-         var62 = var0.contactType;
+      if ((mask2 & 536870912) != 0) {
+         contactType = this$0.contactType;
       }
 
-      if ((var85 & 1073741824) != 0) {
-         var63 = var0.customCountry;
+      if ((mask2 & 1073741824) != 0) {
+         customCountry = this$0.customCountry;
       }
 
-      if ((var85 & -2147483648) != 0) {
-         var64 = var0.createdFromLead;
+      if ((mask2 & -2147483648) != 0) {
+         createdFromLead = this$0.createdFromLead;
       }
 
-      if ((var86 & 1) != 0) {
-         var65 = var0.globalBoschId;
+      if ((mask3 & 1) != 0) {
+         globalBoschId = this$0.globalBoschId;
       }
 
-      if ((var86 & 2) != 0) {
-         var66 = var0.newsletter;
+      if ((mask3 & 2) != 0) {
+         newsletter = this$0.newsletter;
       }
 
-      if ((var86 & 4) != 0) {
-         var67 = var0.preferredLanguage;
+      if ((mask3 & 4) != 0) {
+         preferredLanguage = this$0.preferredLanguage;
       }
 
-      if ((var86 & 8) != 0) {
-         var68 = var0.region;
+      if ((mask3 & 8) != 0) {
+         region = this$0.region;
       }
 
-      if ((var86 & 16) != 0) {
-         var69 = var0.reopenedCounter;
+      if ((mask3 & 16) != 0) {
+         reopenedCounter = this$0.reopenedCounter;
       }
 
-      if ((var86 & 32) != 0) {
-         var70 = var0.reopenedDateTime;
+      if ((mask3 & 32) != 0) {
+         reopenedDateTime = this$0.reopenedDateTime;
       }
 
-      if ((var86 & 64) != 0) {
-         var71 = var0.servicePartnerAccountNumber;
+      if ((mask3 & 64) != 0) {
+         servicePartnerAccountNumber = this$0.servicePartnerAccountNumber;
       }
 
-      if ((var86 & 128) != 0) {
-         var72 = var0.shopEmail;
+      if ((mask3 & 128) != 0) {
+         shopEmail = this$0.shopEmail;
       }
 
-      if ((var86 & 256) != 0) {
-         var73 = var0.shopName;
+      if ((mask3 & 256) != 0) {
+         shopName = this$0.shopName;
       }
 
-      if ((var86 & 512) != 0) {
-         var74 = var0.statusReason;
+      if ((mask3 & 512) != 0) {
+         statusReason = this$0.statusReason;
       }
 
-      if ((var86 & 1024) != 0) {
-         var75 = var0.termsConditionsAcceptedOn;
+      if ((mask3 & 1024) != 0) {
+         termsConditionsAcceptedOn = this$0.termsConditionsAcceptedOn;
       }
 
-      if ((var86 & 2048) != 0) {
-         var76 = var0.vatIdentificationNumber;
+      if ((mask3 & 2048) != 0) {
+         vatIdentificationNumber = this$0.vatIdentificationNumber;
       }
 
-      if ((var86 & 4096) != 0) {
-         var77 = var0.accountTypeDescription;
+      if ((mask3 & 4096) != 0) {
+         accountTypeDescription = this$0.accountTypeDescription;
       }
 
-      if ((var86 & 8192) != 0) {
-         var78 = var0.accountType;
+      if ((mask3 & 8192) != 0) {
+         accountType = this$0.accountType;
       }
 
-      if ((var86 & 16384) != 0) {
-         var79 = var0.brands;
+      if ((mask3 & 16384) != 0) {
+         brands = this$0.brands;
       }
 
-      if ((var86 & 32768) != 0) {
-         var80 = var0.jobTitle;
+      if ((mask3 & 32768) != 0) {
+         jobTitle = this$0.jobTitle;
       }
 
-      if ((var86 & 65536) != 0) {
-         var81 = var0.transactionId;
+      if ((mask3 & 65536) != 0) {
+         transactionId = this$0.transactionId;
       }
 
-      if ((var86 & 131072) != 0) {
-         var82 = var0.attachments;
+      if ((mask3 & 131072) != 0) {
+         attachments = this$0.attachments;
       }
 
-      if ((var86 & 262144) != 0) {
-         var83 = var0.externalFileJunctions;
+      if ((mask3 & 262144) != 0) {
+         externalFileJunctions = this$0.externalFileJunctions;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75,
-         var76,
-         var77,
-         var78,
-         var79,
-         var80,
-         var81,
-         var82,
-         var83
+      return this$0.copy(
+         id,
+         isDeleted,
+         masterRecordId,
+         lastName,
+         firstName,
+         salutation,
+         middleName,
+         suffix,
+         name,
+         title,
+         company,
+         street,
+         city,
+         state,
+         postalCode,
+         country,
+         stateCode,
+         countryCode,
+         latitude,
+         longitude,
+         geocodeAccuracy,
+         address,
+         phone,
+         mobilePhone,
+         fax,
+         email,
+         website,
+         photoUrl,
+         description,
+         leadSource,
+         status,
+         industry,
+         rating,
+         annualRevenue,
+         numberOfEmployees,
+         ownerId,
+         hasOptedOutOfEmail,
+         isConverted,
+         convertedDate,
+         convertedAccountId,
+         convertedContactId,
+         convertedOpportunityId,
+         isUnreadByOwner,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         lastActivityDate,
+         doNotCall,
+         hasOptedOutOfFax,
+         lastViewedDate,
+         lastReferencedDate,
+         lastTransferDate,
+         partnerAccountId,
+         jigsaw,
+         jigsawContactId,
+         emailBouncedReason,
+         emailBouncedDate,
+         admin,
+         businessPhone,
+         contactType,
+         customCountry,
+         createdFromLead,
+         globalBoschId,
+         newsletter,
+         preferredLanguage,
+         region,
+         reopenedCounter,
+         reopenedDateTime,
+         servicePartnerAccountNumber,
+         shopEmail,
+         shopName,
+         statusReason,
+         termsConditionsAcceptedOn,
+         vatIdentificationNumber,
+         accountTypeDescription,
+         accountType,
+         brands,
+         jobTitle,
+         transactionId,
+         attachments,
+         externalFileJunctions
       );
    }
 
@@ -2623,172 +2623,172 @@ public final class Lead {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Lead var2)) {
+      } else if (!(other instanceof Lead lead)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, lead.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, lead.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.masterRecordId, var2.masterRecordId)) {
+      } else if (!Intrinsics.areEqual(this.masterRecordId, lead.masterRecordId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastName, var2.lastName)) {
+      } else if (!Intrinsics.areEqual(this.lastName, lead.lastName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstName, var2.firstName)) {
+      } else if (!Intrinsics.areEqual(this.firstName, lead.firstName)) {
          return false;
-      } else if (this.salutation != var2.salutation) {
+      } else if (this.salutation != lead.salutation) {
          return false;
-      } else if (!Intrinsics.areEqual(this.middleName, var2.middleName)) {
+      } else if (!Intrinsics.areEqual(this.middleName, lead.middleName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suffix, var2.suffix)) {
+      } else if (!Intrinsics.areEqual(this.suffix, lead.suffix)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, lead.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.title, var2.title)) {
+      } else if (!Intrinsics.areEqual(this.title, lead.title)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.company, var2.company)) {
+      } else if (!Intrinsics.areEqual(this.company, lead.company)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, lead.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, lead.city)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.state, var2.state)) {
+      } else if (!Intrinsics.areEqual(this.state, lead.state)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.postalCode, var2.postalCode)) {
+      } else if (!Intrinsics.areEqual(this.postalCode, lead.postalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.country, var2.country)) {
+      } else if (!Intrinsics.areEqual(this.country, lead.country)) {
          return false;
-      } else if (this.stateCode != var2.stateCode) {
+      } else if (this.stateCode != lead.stateCode) {
          return false;
-      } else if (this.countryCode != var2.countryCode) {
+      } else if (this.countryCode != lead.countryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.latitude, (Object)var2.latitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.latitude, (Object)lead.latitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.longitude, (Object)var2.longitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.longitude, (Object)lead.longitude)) {
          return false;
-      } else if (this.geocodeAccuracy != var2.geocodeAccuracy) {
+      } else if (this.geocodeAccuracy != lead.geocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.address, var2.address)) {
+      } else if (!Intrinsics.areEqual(this.address, lead.address)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phone, var2.phone)) {
+      } else if (!Intrinsics.areEqual(this.phone, lead.phone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mobilePhone, var2.mobilePhone)) {
+      } else if (!Intrinsics.areEqual(this.mobilePhone, lead.mobilePhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fax, var2.fax)) {
+      } else if (!Intrinsics.areEqual(this.fax, lead.fax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+      } else if (!Intrinsics.areEqual(this.email, lead.email)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.website, var2.website)) {
+      } else if (!Intrinsics.areEqual(this.website, lead.website)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.photoUrl, var2.photoUrl)) {
+      } else if (!Intrinsics.areEqual(this.photoUrl, lead.photoUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, lead.description)) {
          return false;
-      } else if (this.leadSource != var2.leadSource) {
+      } else if (this.leadSource != lead.leadSource) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != lead.status) {
          return false;
-      } else if (this.industry != var2.industry) {
+      } else if (this.industry != lead.industry) {
          return false;
-      } else if (this.rating != var2.rating) {
+      } else if (this.rating != lead.rating) {
          return false;
-      } else if (!Intrinsics.areEqual(this.annualRevenue, var2.annualRevenue)) {
+      } else if (!Intrinsics.areEqual(this.annualRevenue, lead.annualRevenue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.numberOfEmployees, var2.numberOfEmployees)) {
+      } else if (!Intrinsics.areEqual(this.numberOfEmployees, lead.numberOfEmployees)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, lead.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasOptedOutOfEmail, var2.hasOptedOutOfEmail)) {
+      } else if (!Intrinsics.areEqual(this.hasOptedOutOfEmail, lead.hasOptedOutOfEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isConverted, var2.isConverted)) {
+      } else if (!Intrinsics.areEqual(this.isConverted, lead.isConverted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.convertedDate, var2.convertedDate)) {
+      } else if (!Intrinsics.areEqual(this.convertedDate, lead.convertedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.convertedAccountId, var2.convertedAccountId)) {
+      } else if (!Intrinsics.areEqual(this.convertedAccountId, lead.convertedAccountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.convertedContactId, var2.convertedContactId)) {
+      } else if (!Intrinsics.areEqual(this.convertedContactId, lead.convertedContactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.convertedOpportunityId, var2.convertedOpportunityId)) {
+      } else if (!Intrinsics.areEqual(this.convertedOpportunityId, lead.convertedOpportunityId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isUnreadByOwner, var2.isUnreadByOwner)) {
+      } else if (!Intrinsics.areEqual(this.isUnreadByOwner, lead.isUnreadByOwner)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, lead.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, lead.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, lead.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, lead.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, lead.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastActivityDate, var2.lastActivityDate)) {
+      } else if (!Intrinsics.areEqual(this.lastActivityDate, lead.lastActivityDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.doNotCall, var2.doNotCall)) {
+      } else if (!Intrinsics.areEqual(this.doNotCall, lead.doNotCall)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasOptedOutOfFax, var2.hasOptedOutOfFax)) {
+      } else if (!Intrinsics.areEqual(this.hasOptedOutOfFax, lead.hasOptedOutOfFax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, lead.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, lead.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastTransferDate, var2.lastTransferDate)) {
+      } else if (!Intrinsics.areEqual(this.lastTransferDate, lead.lastTransferDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partnerAccountId, var2.partnerAccountId)) {
+      } else if (!Intrinsics.areEqual(this.partnerAccountId, lead.partnerAccountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsaw, var2.jigsaw)) {
+      } else if (!Intrinsics.areEqual(this.jigsaw, lead.jigsaw)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsawContactId, var2.jigsawContactId)) {
+      } else if (!Intrinsics.areEqual(this.jigsawContactId, lead.jigsawContactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailBouncedReason, var2.emailBouncedReason)) {
+      } else if (!Intrinsics.areEqual(this.emailBouncedReason, lead.emailBouncedReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailBouncedDate, var2.emailBouncedDate)) {
+      } else if (!Intrinsics.areEqual(this.emailBouncedDate, lead.emailBouncedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.admin, var2.admin)) {
+      } else if (!Intrinsics.areEqual(this.admin, lead.admin)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.businessPhone, var2.businessPhone)) {
+      } else if (!Intrinsics.areEqual(this.businessPhone, lead.businessPhone)) {
          return false;
-      } else if (this.contactType != var2.contactType) {
+      } else if (this.contactType != lead.contactType) {
          return false;
-      } else if (this.customCountry != var2.customCountry) {
+      } else if (this.customCountry != lead.customCountry) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdFromLead, var2.createdFromLead)) {
+      } else if (!Intrinsics.areEqual(this.createdFromLead, lead.createdFromLead)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.globalBoschId, var2.globalBoschId)) {
+      } else if (!Intrinsics.areEqual(this.globalBoschId, lead.globalBoschId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.newsletter, var2.newsletter)) {
+      } else if (!Intrinsics.areEqual(this.newsletter, lead.newsletter)) {
          return false;
-      } else if (this.preferredLanguage != var2.preferredLanguage) {
+      } else if (this.preferredLanguage != lead.preferredLanguage) {
          return false;
-      } else if (this.region != var2.region) {
+      } else if (this.region != lead.region) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.reopenedCounter, (Object)var2.reopenedCounter)) {
+      } else if (!Intrinsics.areEqual((Object)this.reopenedCounter, (Object)lead.reopenedCounter)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.reopenedDateTime, var2.reopenedDateTime)) {
+      } else if (!Intrinsics.areEqual(this.reopenedDateTime, lead.reopenedDateTime)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumber, var2.servicePartnerAccountNumber)) {
+      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumber, lead.servicePartnerAccountNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shopEmail, var2.shopEmail)) {
+      } else if (!Intrinsics.areEqual(this.shopEmail, lead.shopEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shopName, var2.shopName)) {
+      } else if (!Intrinsics.areEqual(this.shopName, lead.shopName)) {
          return false;
-      } else if (this.statusReason != var2.statusReason) {
+      } else if (this.statusReason != lead.statusReason) {
          return false;
-      } else if (!Intrinsics.areEqual(this.termsConditionsAcceptedOn, var2.termsConditionsAcceptedOn)) {
+      } else if (!Intrinsics.areEqual(this.termsConditionsAcceptedOn, lead.termsConditionsAcceptedOn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.vatIdentificationNumber, var2.vatIdentificationNumber)) {
+      } else if (!Intrinsics.areEqual(this.vatIdentificationNumber, lead.vatIdentificationNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountTypeDescription, var2.accountTypeDescription)) {
+      } else if (!Intrinsics.areEqual(this.accountTypeDescription, lead.accountTypeDescription)) {
          return false;
-      } else if (this.accountType != var2.accountType) {
+      } else if (this.accountType != lead.accountType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brands, var2.brands)) {
+      } else if (!Intrinsics.areEqual(this.brands, lead.brands)) {
          return false;
-      } else if (this.jobTitle != var2.jobTitle) {
+      } else if (this.jobTitle != lead.jobTitle) {
          return false;
-      } else if (!Intrinsics.areEqual(this.transactionId, var2.transactionId)) {
+      } else if (!Intrinsics.areEqual(this.transactionId, lead.transactionId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.attachments, var2.attachments) ? false : Intrinsics.areEqual(this.externalFileJunctions, var2.externalFileJunctions);
+         return !Intrinsics.areEqual(this.attachments, lead.attachments) ? false : Intrinsics.areEqual(this.externalFileJunctions, lead.externalFileJunctions);
       }
    }
 

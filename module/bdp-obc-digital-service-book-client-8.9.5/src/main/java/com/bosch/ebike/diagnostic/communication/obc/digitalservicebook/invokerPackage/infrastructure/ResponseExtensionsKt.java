@@ -25,14 +25,14 @@ import org.jetbrains.annotations.NotNull;
 public final class ResponseExtensionsKt {
    public static final boolean isInformational(@NotNull okhttp3.Response $this$isInformational) {
       Intrinsics.checkNotNullParameter($this$isInformational, "<this>");
-      int var1 = $this$isInformational.code();
-      return 100 <= var1 ? var1 < 200 : false;
+      int code = $this$isInformational.code();
+      return 100 <= code ? code < 200 : false;
    }
 
    public static final boolean isRedirect(@NotNull okhttp3.Response $this$isRedirect) {
       Intrinsics.checkNotNullParameter($this$isRedirect, "<this>");
-      int var1 = $this$isRedirect.code();
-      return 300 <= var1 ? var1 < 400 : false;
+      int code = $this$isRedirect.code();
+      return 300 <= code ? code < 400 : false;
    }
 
    /** @deprecated */
@@ -41,13 +41,13 @@ public final class ResponseExtensionsKt {
 
    public static final boolean isClientError(@NotNull okhttp3.Response $this$isClientError) {
       Intrinsics.checkNotNullParameter($this$isClientError, "<this>");
-      int var1 = $this$isClientError.code();
-      return 400 <= var1 ? var1 < 500 : false;
+      int code = $this$isClientError.code();
+      return 400 <= code ? code < 500 : false;
    }
 
    public static final boolean isServerError(@NotNull okhttp3.Response $this$isServerError) {
       Intrinsics.checkNotNullParameter($this$isServerError, "<this>");
-      int var1 = $this$isServerError.code();
-      return 500 <= var1 ? var1 < 1000 : false;
+      int code = $this$isServerError.code();
+      return 500 <= code ? code < 1000 : false;
    }
 }

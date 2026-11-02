@@ -144,9 +144,9 @@ public final class BdSystemModel extends BdModel {
       this.bikeGenerationService = bikeGenerationService;
       this.systemGenerationBrandingService = systemGenerationBrandingService;
       this._bikeGeneration = new SimpleObjectProperty<>();
-      ObservableList var10001 = FXCollections.observableArrayList();
-      Intrinsics.checkNotNullExpressionValue(var10001, "observableArrayList()");
-      this.assistModes = var10001;
+      ObservableList assistModesRaw = FXCollections.observableArrayList();
+      Intrinsics.checkNotNullExpressionValue(assistModesRaw, "observableArrayList()");
+      this.assistModes = assistModesRaw;
       this.generalStatistics = new SimpleObjectProperty<>();
       this.rideStatistics = new SimpleObjectProperty<>();
       this.rideStatisticsChart = new SimpleObjectProperty<>(CollectionsKt.emptyList());
@@ -192,12 +192,12 @@ public final class BdSystemModel extends BdModel {
 
    @NotNull
    public final ReadOnlyObjectProperty<BikeGeneration> getBikeGeneration() {
-      SimpleObjectProperty var10000 = this._bikeGeneration;
+      SimpleObjectProperty _bikeGenerationValue = this._bikeGeneration;
       Intrinsics.checkNotNull(
          this._bikeGeneration,
          "null cannot be cast to non-null type javafx.beans.property.ReadOnlyObjectProperty<com.bosch.ebike.diagnostic.common.common.data.BikeGeneration?>"
       );
-      return var10000;
+      return _bikeGenerationValue;
    }
 
    @NotNull
@@ -279,17 +279,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Set newAssistModes = (Set)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$1.$1(this.this$0, newAssistModes, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$1.$1(this.this$0, newAssistModes, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -305,9 +305,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$1 var3 = new BdSystemModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$1 continuation = new BdSystemModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -399,17 +399,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                GeneralStatisticsData it = (GeneralStatisticsData)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -425,9 +425,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$2 var3 = new BdSystemModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$2 continuation = new BdSystemModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -518,17 +518,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                RideStatisticsData it = (RideStatisticsData)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -544,9 +544,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$3 var3 = new BdSystemModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$3 continuation = new BdSystemModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -637,17 +637,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                List it = (List)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -663,9 +663,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$4 var3 = new BdSystemModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$4 continuation = new BdSystemModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -756,17 +756,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                AssistModeConfiguration it = (AssistModeConfiguration)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$5.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$5.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -782,9 +782,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$5 var3 = new BdSystemModel.startSubscriptions$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$5 continuation = new BdSystemModel.startSubscriptions$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -875,17 +875,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeGeneration it = (BikeGeneration)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$6.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$6.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -901,9 +901,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$6 var3 = new BdSystemModel.startSubscriptions$6(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$6 continuation = new BdSystemModel.startSubscriptions$6(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -994,17 +994,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                List diagnosticDetail = (List)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$7.$1(this.this$0, diagnosticDetail, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$7.$1(this.this$0, diagnosticDetail, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1020,9 +1020,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$7 var3 = new BdSystemModel.startSubscriptions$7(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$7 continuation = new BdSystemModel.startSubscriptions$7(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1064,30 +1064,30 @@ public final class BdSystemModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  ObjectProperty var10000 = this.this$0.getBrcFeaturePropertiesRelease2();
-                  Iterable var2 = this.$diagnosticDetail;
-                  ObjectProperty var8 = var10000;
-                  Iterable var3 = var2;
-                  Iterator var4 = var3.iterator();
-                  DiagnosticDetail var9 = null;
+                  ObjectProperty brcFeaturePropertiesRelease2Property = this.this$0.getBrcFeaturePropertiesRelease2();
+                  Iterable diagnosticDetails = this.$diagnosticDetail;
+                  ObjectProperty targetProperty = brcFeaturePropertiesRelease2Property;
+                  Iterable searchableDetails = diagnosticDetails;
+                  Iterator iterator = searchableDetails.iterator();
+                  DiagnosticDetail matchingDetail = null;
 
                   while (true) {
-                     if (var4.hasNext()) {
-                        Object var5 = var4.next();
-                        DiagnosticDetail it = (DiagnosticDetail)var5;
+                     if (iterator.hasNext()) {
+                        Object element = iterator.next();
+                        DiagnosticDetail it = (DiagnosticDetail)element;
                         if (!Intrinsics.areEqual(it.getDetail(), BrcFeaturePropertiesRelease2.INSTANCE)) {
                            continue;
                         }
 
-                        var9 = (DiagnosticDetail)var5;
+                        matchingDetail = (DiagnosticDetail)element;
                         break;
                      }
 
-                     var9 = null;
+                     matchingDetail = null;
                      break;
                   }
 
-                  var8.set((RemoteControlFeaturePropertiesRelease2)(var9 != null ? var9.getValue() : null));
+                  targetProperty.set((RemoteControlFeaturePropertiesRelease2)(matchingDetail != null ? matchingDetail.getValue() : null));
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1136,17 +1136,17 @@ public final class BdSystemModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                List diagnosticDetail = (List)this.L$0;
-               CoroutineContext var10000 = BdSystemModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BdSystemModel.startSubscriptions$8.$1(this.this$0, diagnosticDetail, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BdSystemModel.access$getJavaFx(this.this$0);
+               Function2 block = new BdSystemModel.startSubscriptions$8.$1(this.this$0, diagnosticDetail, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1162,9 +1162,9 @@ public final class BdSystemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BdSystemModel.startSubscriptions$8 var3 = new BdSystemModel.startSubscriptions$8(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BdSystemModel.startSubscriptions$8 continuation = new BdSystemModel.startSubscriptions$8(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -1206,31 +1206,31 @@ public final class BdSystemModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  BooleanProperty var10000 = this.this$0.getBrcSystemLocked();
-                  Iterable var2 = this.$diagnosticDetail;
-                  BooleanProperty var8 = var10000;
-                  Iterable var3 = var2;
-                  Iterator var4 = var3.iterator();
-                  DiagnosticDetail var9 = null;
+                  BooleanProperty brcSystemLockedProperty = this.this$0.getBrcSystemLocked();
+                  Iterable diagnosticDetails = this.$diagnosticDetail;
+                  BooleanProperty targetProperty = brcSystemLockedProperty;
+                  Iterable searchableDetails = diagnosticDetails;
+                  Iterator iterator = searchableDetails.iterator();
+                  DiagnosticDetail matchingDetail = null;
 
                   while (true) {
-                     if (var4.hasNext()) {
-                        Object var5 = var4.next();
-                        DiagnosticDetail it = (DiagnosticDetail)var5;
+                     if (iterator.hasNext()) {
+                        Object element = iterator.next();
+                        DiagnosticDetail it = (DiagnosticDetail)element;
                         if (!Intrinsics.areEqual(it.getDetail(), SystemLocked.INSTANCE)) {
                            continue;
                         }
 
-                        var9 = (DiagnosticDetail)var5;
+                        matchingDetail = (DiagnosticDetail)element;
                         break;
                      }
 
-                     var9 = null;
+                     matchingDetail = null;
                      break;
                   }
 
-                  Boolean var10001 = (Boolean)(var9 != null ? var9.getValue() : null);
-                  var8.set(var10001 != null ? var10001 : false);
+                  Boolean lockedValue = (Boolean)(matchingDetail != null ? matchingDetail.getValue() : null);
+                  targetProperty.set(lockedValue != null ? lockedValue : false);
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");

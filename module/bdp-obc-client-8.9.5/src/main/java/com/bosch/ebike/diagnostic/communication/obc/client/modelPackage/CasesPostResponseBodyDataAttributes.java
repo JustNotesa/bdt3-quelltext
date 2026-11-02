@@ -41,9 +41,9 @@ public final class CasesPostResponseBodyDataAttributes {
       this.createdAt = createdAt;
    }
 
-   public CasesPostResponseBodyDataAttributes(OffsetDateTime var1, int var2, DefaultConstructorMarker var3) {
+   public CasesPostResponseBodyDataAttributes(OffsetDateTime createdAt, int mask, DefaultConstructorMarker marker) {
       this(
-         (OffsetDateTime)((var2 & 1) != 0 ? null : var1)
+         (OffsetDateTime)((mask & 1) != 0 ? null : createdAt)
       );
    }
 
@@ -62,12 +62,12 @@ public final class CasesPostResponseBodyDataAttributes {
       return new CasesPostResponseBodyDataAttributes(createdAt);
    }
 
-   public static CasesPostResponseBodyDataAttributes copy$default(CasesPostResponseBodyDataAttributes var0, OffsetDateTime var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.createdAt;
+   public static CasesPostResponseBodyDataAttributes copy$default(CasesPostResponseBodyDataAttributes self, OffsetDateTime createdAt, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         createdAt = self.createdAt;
       }
 
-      return var0.copy(var1);
+      return self.copy(createdAt);
    }
 
    @NotNull
@@ -86,7 +86,7 @@ public final class CasesPostResponseBodyDataAttributes {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CasesPostResponseBodyDataAttributes var2) ? false : Intrinsics.areEqual(this.createdAt, var2.createdAt);
+         return !(other instanceof CasesPostResponseBodyDataAttributes otherCasesPostResponseBodyDataAttributes) ? false : Intrinsics.areEqual(this.createdAt, otherCasesPostResponseBodyDataAttributes.createdAt);
       }
    }
 

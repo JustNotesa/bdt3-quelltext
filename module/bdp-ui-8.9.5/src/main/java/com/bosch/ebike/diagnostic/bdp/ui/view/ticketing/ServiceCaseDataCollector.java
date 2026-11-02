@@ -242,33 +242,33 @@ public final class ServiceCaseDataCollector extends BdModel {
       String userMail = this.bus.read(UserName.INSTANCE);
       String userLanguage = this.settings.get(Setting.Language).getLanguageTag();
       String userName = this.determineUserName();
-      Pair[] var6 = new Pair[4];
-      Pair var10002;
-      String var10005 = userMail;
+      Pair[] metaDataPairs = new Pair[4];
+      Pair metaDataPair;
+      String metaDataValue = userMail;
       if (userMail == null) {
-         var10005 = "";
+         metaDataValue = "";
       }
 
-      var10002 = new Pair("userMail", var10005);
-      var6[0] = var10002;
+      metaDataPair = new Pair("userMail", metaDataValue);
+      metaDataPairs[0] = metaDataPair;
 
-      var10005 = userName;
+      metaDataValue = userName;
       if (userName == null) {
-         var10005 = "";
+         metaDataValue = "";
       }
 
-      var10002 = new Pair("userName", var10005);
-      var6[1] = var10002;
+      metaDataPair = new Pair("userName", metaDataValue);
+      metaDataPairs[1] = metaDataPair;
 
-      var10005 = userLanguage;
+      metaDataValue = userLanguage;
       if (userLanguage == null) {
-         var10005 = "";
+         metaDataValue = "";
       }
 
-      var10002 = new Pair("userLanguage", var10005);
-      var6[2] = var10002;
-      var6[3] = new Pair<>("creationDate", creationDate);
-      return MapsKt.mapOf(var6);
+      metaDataPair = new Pair("userLanguage", metaDataValue);
+      metaDataPairs[2] = metaDataPair;
+      metaDataPairs[3] = new Pair<>("creationDate", creationDate);
+      return MapsKt.mapOf(metaDataPairs);
    }
 
    private final Map<String, Object> mapBctDetails(
@@ -281,9 +281,9 @@ public final class ServiceCaseDataCollector extends BdModel {
       long creationDate
    ) {
       Map capacityTesterData = new LinkedHashMap();
-      Boolean var10000 = this.isBctConnected.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "isBctConnected.value");
-      if (var10000) {
+      Boolean isBctConnectedValue = this.isBctConnected.getValue();
+      Intrinsics.checkNotNullExpressionValue(isBctConnectedValue, "isBctConnected.value");
+      if (isBctConnectedValue) {
          capacityTesterData.put("generation", BikeGeneration.BES3.name());
          capacityTesterData.put("bct", this.getBctJsonDetails(bctDetails, bctIssues));
          capacityTesterData.put("battery1", this.getBbpJsonDetails(bbpDetails));
@@ -308,11 +308,11 @@ public final class ServiceCaseDataCollector extends BdModel {
    }
 
    private final Map<String, Object> getBctJsonDetails(com.bosch.ebike.diagnostic.domain.bct.api.data.BctDetails bctDetails, List<BctIssue> bctIssues) {
-      Map var10000;
+      Map bctJsonDetails;
       if (bctDetails == null) {
-         var10000 = MapsKt.emptyMap();
+         bctJsonDetails = MapsKt.emptyMap();
       } else {
-         Pair[] var3 = new Pair[]{
+         Pair[] bctDetailPairs = new Pair[]{
             Companion.newValueField("partNumber", bctDetails.getPartNumber()),
             Companion.newValueField("productCode", bctDetails.getProductCode()),
             Companion.newValueField("productName", bctDetails.getProductName()),
@@ -321,18 +321,18 @@ public final class ServiceCaseDataCollector extends BdModel {
             Companion.newValueField("softwareVersion", bctDetails.getSwVersion()),
             this.getBctIssues(bctIssues)
          };
-         var10000 = MapsKt.mapOf(var3);
+         bctJsonDetails = MapsKt.mapOf(bctDetailPairs);
       }
 
-      return var10000;
+      return bctJsonDetails;
    }
 
    private final Map<String, Object> getBbpJsonDetails(com.bosch.ebike.diagnostic.domain.bct.api.data.BbpDetails bbpDetails) {
-      Map var10000;
+      Map bbpJsonDetails;
       if (bbpDetails == null) {
-         var10000 = MapsKt.emptyMap();
+         bbpJsonDetails = MapsKt.emptyMap();
       } else {
-         Pair[] var2 = new Pair[]{
+         Pair[] bbpDetailPairs = new Pair[]{
             Companion.newValueField("partNumber", bbpDetails.getPartNumber()),
             Companion.newValueField("productCode", bbpDetails.getProductCode()),
             Companion.newValueField("productName", bbpDetails.getProductName()),
@@ -344,71 +344,71 @@ public final class ServiceCaseDataCollector extends BdModel {
             new Pair<>("nominalCapacity", this.getBbpNominalCapacity(bbpDetails.getNominalCapacity())),
             Companion.newValueField("numberOfCumulatedChargeCycles", bbpDetails.getFullChargeCycles())
          };
-         var10000 = MapsKt.mapOf(var2);
+         bbpJsonDetails = MapsKt.mapOf(bbpDetailPairs);
       }
 
-      return var10000;
+      return bbpJsonDetails;
    }
 
    private final Map<String, Object> getBbpNominalCapacity(Integer capacity) {
-      Pair[] var2 = new Pair[]{new Pair<>("value", capacity), new Pair<>("unitHint", UnitHint.WATT_HOURS.getUnitString())};
-      return MapsKt.mapOf(var2);
+      Pair[] nominalCapacityPairs = new Pair[]{new Pair<>("value", capacity), new Pair<>("unitHint", UnitHint.WATT_HOURS.getUnitString())};
+      return MapsKt.mapOf(nominalCapacityPairs);
    }
 
    private final Pair<String, Map<String, Object>> getBbpMeasurementData(BctStatusInfo bctStatusInfo, int capacity) {
       BctOperationStatus operationStatus = bctStatusInfo != null ? bctStatusInfo.getOperationStatus() : null;
-      Pair var10000;
+      Pair measurementData;
       if (BctOperationStatus.Companion.getMEASUREMENT_STATES().contains(operationStatus) && operationStatus != BctOperationStatus.DISCHARGE_RUNNING) {
-         Pair[] var4 = new Pair[2];
-         Pair[] var5 = new Pair[]{new Pair<>("value", capacity), new Pair<>("unitHint", UnitHint.WATT_HOURS.getUnitString())};
-         var4[0] = new Pair<>("measuredCapacity", MapsKt.mapOf(var5));
-         var4[1] = new Pair<>("result", this.generateDischargeOrMeasurementResultMap(bctStatusInfo));
-         var10000 = new Pair<>("measurementData", MapsKt.mapOf(var4));
+         Pair[] measurementDataPairs = new Pair[2];
+         Pair[] measuredCapacityPairs = new Pair[]{new Pair<>("value", capacity), new Pair<>("unitHint", UnitHint.WATT_HOURS.getUnitString())};
+         measurementDataPairs[0] = new Pair<>("measuredCapacity", MapsKt.mapOf(measuredCapacityPairs));
+         measurementDataPairs[1] = new Pair<>("result", this.generateDischargeOrMeasurementResultMap(bctStatusInfo));
+         measurementData = new Pair<>("measurementData", MapsKt.mapOf(measurementDataPairs));
       } else {
-         var10000 = new Pair<>("measurementData", MapsKt.emptyMap());
+         measurementData = new Pair<>("measurementData", MapsKt.emptyMap());
       }
 
-      return var10000;
+      return measurementData;
    }
 
    private final Pair<String, Map<String, Object>> getBbpDischargeData(BctStatusInfo bctStatusInfo, Integer stateOfCharge) {
       BctOperationStatus operationStatus = bctStatusInfo != null ? bctStatusInfo.getOperationStatus() : null;
-      Pair var10000;
+      Pair dischargeData;
       if (BctOperationStatus.Companion.getDISCHARGE_STATES().contains(operationStatus) && operationStatus != BctOperationStatus.DISCHARGE_RUNNING) {
-         Pair[] var4 = new Pair[2];
-         Pair[] var5 = new Pair[]{new Pair<>("value", stateOfCharge), new Pair<>("unitHint", UnitHint.PERCENT.getUnitString())};
-         var4[0] = new Pair<>("stateOfChargeAfterDischarge", MapsKt.mapOf(var5));
-         var4[1] = new Pair<>("result", this.generateDischargeOrMeasurementResultMap(bctStatusInfo));
-         var10000 = new Pair<>("dischargeData", MapsKt.mapOf(var4));
+         Pair[] dischargeDataPairs = new Pair[2];
+         Pair[] stateOfChargePairs = new Pair[]{new Pair<>("value", stateOfCharge), new Pair<>("unitHint", UnitHint.PERCENT.getUnitString())};
+         dischargeDataPairs[0] = new Pair<>("stateOfChargeAfterDischarge", MapsKt.mapOf(stateOfChargePairs));
+         dischargeDataPairs[1] = new Pair<>("result", this.generateDischargeOrMeasurementResultMap(bctStatusInfo));
+         dischargeData = new Pair<>("dischargeData", MapsKt.mapOf(dischargeDataPairs));
       } else {
-         var10000 = new Pair<>("dischargeData", MapsKt.emptyMap());
+         dischargeData = new Pair<>("dischargeData", MapsKt.emptyMap());
       }
 
-      return var10000;
+      return dischargeData;
    }
 
    private final Map<String, String> generateDischargeOrMeasurementResultMap(BctStatusInfo bctStatusInfo) {
       List issues;
       Pair[] $this$forEach$iv;
-      String var11;
-      Pair var10002;
+      String operationStatusName;
+      Pair operationStatusPair;
       label21: {
          issues = this.loadBctTestIssues(bctStatusInfo);
          $this$forEach$iv = new Pair[1];
 
          if (bctStatusInfo != null) {
-            BctOperationStatus var10005 = bctStatusInfo.getOperationStatus();
-            if (var10005 != null) {
-               var11 = var10005.name();
+            BctOperationStatus operationStatus = bctStatusInfo.getOperationStatus();
+            if (operationStatus != null) {
+               operationStatusName = operationStatus.name();
                break label21;
             }
          }
 
-         var11 = null;
+         operationStatusName = null;
       }
 
-      var10002 = new Pair("operationStatus", var11);
-      $this$forEach$iv[0] = var10002;
+      operationStatusPair = new Pair("operationStatus", operationStatusName);
+      $this$forEach$iv[0] = operationStatusPair;
       Map resultMap = MapsKt.mutableMapOf($this$forEach$iv);
       Iterable $this$forEach$ivx = issues;
 
@@ -421,7 +421,7 @@ public final class ServiceCaseDataCollector extends BdModel {
    }
 
    private final Pair<String, Map<String, Object>[]> getBctIssues(List<BctIssue> issues) {
-      List var10000;
+      List mappedIssuesRaw;
       if (issues != null) {
          Iterable $this$map$iv = issues;
          Iterable thisCollection$iv = $this$map$iv;
@@ -429,75 +429,75 @@ public final class ServiceCaseDataCollector extends BdModel {
 
          for (Object item$iv$iv : thisCollection$iv) {
             BctIssue issue = (BctIssue)item$iv$iv;
-            Collection var13 = destination$iv$iv;
-            Pair[] var12 = new Pair[]{
+            Collection destination = destination$iv$iv;
+            Pair[] issuePairs = new Pair[]{
                Companion.newValueField("issueId", issue.getIssueId()),
                Companion.newValueField("numberOfOccurrences", issue.getNoOccurrences()),
                Companion.newValueField("lastOccurrence", issue.getLastOccurrence())
             };
-            var13.add(MapsKt.mapOf(var12));
+            destination.add(MapsKt.mapOf(issuePairs));
          }
 
-         var10000 = (List)destination$iv$iv;
+         mappedIssuesRaw = (List)destination$iv$iv;
       } else {
-         var10000 = null;
+         mappedIssuesRaw = null;
       }
 
-      List mappedIssues = var10000;
-      Pair var17;
+      List mappedIssues = mappedIssuesRaw;
+      Pair issuesPair;
       if (mappedIssues == null) {
-         var17 = new Pair<>("issues", new Map[0]);
+         issuesPair = new Pair<>("issues", new Map[0]);
       } else {
          Collection $this$toTypedArray$iv = mappedIssues;
          Collection thisCollection$iv = $this$toTypedArray$iv;
-         var17 = new Pair<>("issues", thisCollection$iv.toArray(new Map[0]));
+         issuesPair = new Pair<>("issues", thisCollection$iv.toArray(new Map[0]));
       }
 
-      return var17;
+      return issuesPair;
    }
 
    private final List<BctIssue> loadBctTestIssues(BctStatusInfo status) {
-      List var10000;
+      List issues;
       if (status == null) {
-         var10000 = CollectionsKt.emptyList();
+         issues = CollectionsKt.emptyList();
       } else {
-         var10000 = this.bus
+         issues = this.bus
             .rpcSync(MapStatusToBctActionIssues.INSTANCE, status)
             .observeLeft(EitherUtils.log(LOGGER, "Could not fetch discharge/measurement issues for BCT service case attachment"))
             .orElse(CollectionsKt.emptyList());
-         Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
-         var10000 = var10000;
+         Intrinsics.checkNotNullExpressionValue(issues, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
+         issues = issues;
       }
 
-      return var10000;
+      return issues;
    }
 
    @Nullable
    public final String getDealerReportJsonString() {
       ReportData dealerReport = this.dealerReportDataProperty.getValue();
-      String var10000;
+      String dealerReportJson;
       if (dealerReport != null) {
          DealerReportData formattedDealerReport = this.reportsFormatter.formatDealerReport(dealerReport, Context.IBD);
-         var10000 = this.jsonGenerator.generateDealerReport(formattedDealerReport);
+         dealerReportJson = this.jsonGenerator.generateDealerReport(formattedDealerReport);
       } else {
-         var10000 = null;
+         dealerReportJson = null;
       }
 
-      return var10000;
+      return dealerReportJson;
    }
 
    private final String determineUserName() {
       UserProfileData userProfileData = this.bus.read(Profile.INSTANCE);
       if (userProfileData != null && userProfileData.getIbd() != null) {
-         IbdUserProfileLoggedInUserDto var2 = userProfileData.getIbd().getLoggedInUser();
-         String firstName = var2.component1();
-         String lastName = var2.component2();
-         String var5 = "%s %s";
-         Object[] var6 = new Object[]{firstName, lastName};
-         var6 = var6;
-         String var10000 = String.format(var5, Arrays.copyOf(var6, var6.length));
-         Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-         return var10000;
+         IbdUserProfileLoggedInUserDto loggedInUser = userProfileData.getIbd().getLoggedInUser();
+         String firstName = loggedInUser.component1();
+         String lastName = loggedInUser.component2();
+         String formatString = "%s %s";
+         Object[] formatArgs = new Object[]{firstName, lastName};
+         formatArgs = formatArgs;
+         String fullName = String.format(formatString, Arrays.copyOf(formatArgs, formatArgs.length));
+         Intrinsics.checkNotNullExpressionValue(fullName, "format(format, *args)");
+         return fullName;
       } else {
          return null;
       }
@@ -668,7 +668,7 @@ public final class ServiceCaseDataCollector extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceCaseDataCollector.startSubscriptions$1 var3 = new ServiceCaseDataCollector.startSubscriptions$1(
+         ServiceCaseDataCollector.startSubscriptions$1 continuation = new ServiceCaseDataCollector.startSubscriptions$1(
             this.$bctDetailsFlow,
             this.$bctStatusFlow,
             this.$bctIssuesFlow,
@@ -679,8 +679,8 @@ public final class ServiceCaseDataCollector extends BdModel {
             this.this$0,
             $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -877,10 +877,10 @@ public final class ServiceCaseDataCollector extends BdModel {
                ? extends com.bosch.ebike.diagnostic.base.domain.framework.datamodel.obc.AccessToken> p2,
             @Nullable Continuation<? super Pair<? extends Map<String, ? extends Object>, ? extends Map<String, ? extends Object>>> p3
          ) {
-            ServiceCaseDataCollector.startSubscriptions$1.$5 var4 = new ServiceCaseDataCollector.startSubscriptions$1.$5(this.this$0, p3);
-            var4.L$0 = p1;
-            var4.L$1 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            ServiceCaseDataCollector.startSubscriptions$1.$5 continuation = new ServiceCaseDataCollector.startSubscriptions$1.$5(this.this$0, p3);
+            continuation.L$0 = p1;
+            continuation.L$1 = p2;
+            return continuation.invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -931,9 +931,9 @@ public final class ServiceCaseDataCollector extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceCaseDataCollector.startSubscriptions$1.$6 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$6(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            ServiceCaseDataCollector.startSubscriptions$1.$6 continuation = new ServiceCaseDataCollector.startSubscriptions$1.$6(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -978,9 +978,9 @@ public final class ServiceCaseDataCollector extends BdModel {
                case 0:
                   ResultKt.throwOnFailure($result);
                   Integer it = (Integer)this.L$0;
-                  BooleanProperty var10000 = ServiceCaseDataCollector.access$isBctConnected$p(this.this$0);
-                  byte var3 = 1;
-                  var10000.set(it != null && it == var3);
+                  BooleanProperty isBctConnectedProperty = ServiceCaseDataCollector.access$isBctConnected$p(this.this$0);
+                  byte oneBctCount = 1;
+                  isBctConnectedProperty.set(it != null && it == oneBctCount);
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -990,9 +990,9 @@ public final class ServiceCaseDataCollector extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceCaseDataCollector.startSubscriptions$1.$7 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$7(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            ServiceCaseDataCollector.startSubscriptions$1.$7 continuation = new ServiceCaseDataCollector.startSubscriptions$1.$7(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable
@@ -1041,9 +1041,9 @@ public final class ServiceCaseDataCollector extends BdModel {
                   ResultKt.throwOnFailure($result);
                   ReportData reportData = (ReportData)this.L$0;
                   BikeGeneration bikeGeneration = (BikeGeneration)this.L$1;
-                  BikeGeneration var4 = bikeGeneration;
+                  BikeGeneration generation = bikeGeneration;
 
-                  return switch (ServiceCaseDataCollector$startSubscriptions$1$8$WhenMappings.$EnumSwitchMapping$0[var4.ordinal()]) {
+                  return switch (ServiceCaseDataCollector$startSubscriptions$1$8$WhenMappings.$EnumSwitchMapping$0[generation.ordinal()]) {
                      case 1, 2 -> reportData;
                      case 3, 4 -> null;
                      default -> throw new NoWhenBranchMatchedException();
@@ -1055,10 +1055,10 @@ public final class ServiceCaseDataCollector extends BdModel {
 
          @Nullable
          public final Object invoke(@NotNull ReportData p1, @NotNull BikeGeneration p2, @Nullable Continuation<? super ReportData> p3) {
-            ServiceCaseDataCollector.startSubscriptions$1.$8 var4 = new ServiceCaseDataCollector.startSubscriptions$1.$8(p3);
-            var4.L$0 = p1;
-            var4.L$1 = p2;
-            return var4.invokeSuspend(Unit.INSTANCE);
+            ServiceCaseDataCollector.startSubscriptions$1.$8 continuation = new ServiceCaseDataCollector.startSubscriptions$1.$8(p3);
+            continuation.L$0 = p1;
+            continuation.L$1 = p2;
+            return continuation.invokeSuspend(Unit.INSTANCE);
          }
       }
 
@@ -1106,9 +1106,9 @@ public final class ServiceCaseDataCollector extends BdModel {
          @NotNull
          @Override
          public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-            ServiceCaseDataCollector.startSubscriptions$1.$9 var3 = new ServiceCaseDataCollector.startSubscriptions$1.$9(this.this$0, $completion);
-            var3.L$0 = value;
-            return (Continuation<Unit>)(Object)var3;
+            ServiceCaseDataCollector.startSubscriptions$1.$9 continuation = new ServiceCaseDataCollector.startSubscriptions$1.$9(this.this$0, $completion);
+            continuation.L$0 = value;
+            return (Continuation<Unit>)(Object)continuation;
          }
 
          @Nullable

@@ -189,9 +189,9 @@ public final class ActuatorTestModel {
       this.testStatusText = new SimpleStringProperty();
       this.isComponentConnectedProperty = new SimpleBooleanProperty();
       this.productNameObservable = new SimpleStringProperty("");
-      TextProperties var10001 = propertiesFactory.createTextProperties(TxtProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
-      this.sharedPropertiesTexts = (TxtProperties)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.sharedPropertiesTexts = (TxtProperties)textProperties;
       this.productNameService = diagnosableProductNameProvider.get(this.getDiagnosableDevice());
       this.startSubscriptions();
    }
@@ -245,8 +245,8 @@ public final class ActuatorTestModel {
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{this.testTypeVariant, this.testStatusProperty.get()};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{this.testTypeVariant, this.testStatusProperty.get()};
+      return Objects.hash(hashValues);
    }
 
    public final boolean isTestFailed() {
@@ -282,9 +282,9 @@ public final class ActuatorTestModel {
    @Nullable
    public final Diagnosable getDiagnosableDevice() {
       DeviceIdentifier deviceId = this.getDeviceId();
-      DeviceIdentifier var2 = deviceId;
-      Diagnosable var23;
-      if (var2 instanceof CanDeviceIdentifier) {
+      DeviceIdentifier deviceIdentifier = deviceId;
+      Diagnosable diagnosableDevice;
+      if (deviceIdentifier instanceof CanDeviceIdentifier) {
          Diagnosable diagnosable = ((CanDeviceIdentifier)deviceId).getDiagnosable();
          if (diagnosable instanceof Battery) {
             Battery[] $i$f$filter = new Battery[]{
@@ -300,10 +300,10 @@ public final class ActuatorTestModel {
                   break;
                }
 
-               Object var10 = $i$f$filterTo.next();
-               Battery it = (Battery)var10;
+               Object nextBattery = $i$f$filterTo.next();
+               Battery it = (Battery)nextBattery;
                if (Intrinsics.areEqual(this.deviceIdentifierFactory.createDeviceIdentifier(it), deviceId)) {
-                  result = (Battery)var10;
+                  result = (Battery)nextBattery;
                   break;
                }
             }
@@ -312,18 +312,18 @@ public final class ActuatorTestModel {
                LOGGER.error("No battery matches device {}", deviceId);
             }
 
-            var23 = result;
+            diagnosableDevice = result;
          } else {
-            var23 = diagnosable;
+            diagnosableDevice = diagnosable;
          }
       } else {
-         if (var2 instanceof BleDeviceIdentifier) {
-            List var24 = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
-            if (var24 == null) {
-               var24 = CollectionsKt.emptyList();
+         if (deviceIdentifier instanceof BleDeviceIdentifier) {
+            List readBleDevices = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
+            if (readBleDevices == null) {
+               readBleDevices = CollectionsKt.emptyList();
             }
 
-            List bleDevices = var24;
+            List bleDevices = readBleDevices;
             Iterable $this$filter$iv = bleDevices;
             int $i$f$filter = 0;
             Iterable $this$filterTo$iv$iv = $this$filter$iv;
@@ -351,10 +351,10 @@ public final class ActuatorTestModel {
             return null;
          }
 
-         var23 = (Diagnosable)null;
+         diagnosableDevice = (Diagnosable)null;
       }
 
-      return var23;
+      return diagnosableDevice;
    }
 
    public final boolean isComponentConnected() {
@@ -424,7 +424,7 @@ public final class ActuatorTestModel {
       }
    }
 
-   private static final void startSubscriptions$lambda$2(ActuatorTestModel this$0, ObservableValue var1, String var2, String nv) {
+   private static final void startSubscriptions$lambda$2(ActuatorTestModel this$0, ObservableValue observable, String oldValue, String nv) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       this$0.propagateProductNameToDomain(nv);
    }
@@ -505,7 +505,7 @@ public final class ActuatorTestModel {
    )
    public interface Provider {
       @NotNull
-      ActuatorTestModel get(@Nullable TestTileProperty.TestTypeVariant var1, @NotNull ActuatorTest var2);
+      ActuatorTestModel get(@Nullable TestTileProperty.TestTypeVariant testTypeVariant, @NotNull ActuatorTest actuatorTest);
    }
 
    @Metadata(

@@ -58,11 +58,11 @@ public final class ContactResponse {
       this.response = response;
    }
 
-   public ContactResponse(Boolean var1, Object var2, Contact var3, int var4, DefaultConstructorMarker var5) {
+   public ContactResponse(Boolean success, Object input, Contact response, int mask, DefaultConstructorMarker marker) {
       this(
-         (Boolean)((var4 & 1) != 0 ? null : var1),
-         (Object)((var4 & 2) != 0 ? null : var2),
-         (Contact)((var4 & 4) != 0 ? null : var3)
+         (Boolean)((mask & 1) != 0 ? null : success),
+         (Object)((mask & 2) != 0 ? null : input),
+         (Contact)((mask & 4) != 0 ? null : response)
       );
    }
 
@@ -103,20 +103,20 @@ public final class ContactResponse {
       return new ContactResponse(success, input, response);
    }
 
-   public static ContactResponse copy$default(ContactResponse var0, Boolean var1, Object var2, Contact var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.success;
+   public static ContactResponse copy$default(ContactResponse self, Boolean success, Object input, Contact response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = self.success;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.input;
+      if ((mask & 2) != 0) {
+         input = self.input;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.response;
+      if ((mask & 4) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(success, input, response);
    }
 
    @NotNull
@@ -136,12 +136,12 @@ public final class ContactResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ContactResponse var2)) {
+      } else if (!(other instanceof ContactResponse otherContactResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, otherContactResponse.success)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.input, var2.input) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.input, otherContactResponse.input) ? false : Intrinsics.areEqual(this.response, otherContactResponse.response);
       }
    }
 

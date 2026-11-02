@@ -45,12 +45,12 @@ public final class TestAvailability {
 
    public final boolean isSpeedSensorAvailable$bdp_domain(@NotNull SpeedSourceConfigurationEnum speedSourceConfiguration) {
       Intrinsics.checkNotNullParameter(speedSourceConfiguration, "speedSourceConfiguration");
-      OemSpeedSourceConfiguration var10000 = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getOemSpeedSourceConfiguration());
-      if (var10000 == null) {
+      OemSpeedSourceConfiguration oemSpeedSourceConfigurationValue = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getOemSpeedSourceConfiguration());
+      if (oemSpeedSourceConfigurationValue == null) {
          return false;
       }
 
-      OemSpeedSourceConfiguration oemSpeedSourceConfiguration = var10000;
+      OemSpeedSourceConfiguration oemSpeedSourceConfiguration = oemSpeedSourceConfigurationValue;
       SpeedSourceConfigurationEnum oemSpeedSource = oemSpeedSourceConfiguration.getOemSpeedSource();
       SpeedSourceConfigurationEnum oemSecondSpeedSource = oemSpeedSourceConfiguration.getOemSecondSpeedSource();
       return speedSourceConfiguration == oemSpeedSource || speedSourceConfiguration == oemSecondSpeedSource;

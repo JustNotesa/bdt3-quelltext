@@ -55,8 +55,8 @@ public final class BdpUpdateResponseV2Urls {
       this.downloadUrl = downloadUrl;
    }
 
-   public BdpUpdateResponseV2Urls(String var1, String var2, URI var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public BdpUpdateResponseV2Urls(String version, String minBdpVersion, URI downloadUrl, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : version), ((mask & 2) != 0 ? null : minBdpVersion), ((mask & 4) != 0 ? null : downloadUrl));
    }
 
    @Nullable
@@ -94,20 +94,20 @@ public final class BdpUpdateResponseV2Urls {
       return new BdpUpdateResponseV2Urls(version, minBdpVersion, downloadUrl);
    }
 
-   public static BdpUpdateResponseV2Urls copy$default(BdpUpdateResponseV2Urls var0, String var1, String var2, URI var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.version;
+   public static BdpUpdateResponseV2Urls copy$default(BdpUpdateResponseV2Urls this$0, String version, String minBdpVersion, URI downloadUrl, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         version = this$0.version;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.minBdpVersion;
+      if ((mask & 2) != 0) {
+         minBdpVersion = this$0.minBdpVersion;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.downloadUrl;
+      if ((mask & 4) != 0) {
+         downloadUrl = this$0.downloadUrl;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(version, minBdpVersion, downloadUrl);
    }
 
    @NotNull
@@ -127,12 +127,12 @@ public final class BdpUpdateResponseV2Urls {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BdpUpdateResponseV2Urls var2)) {
+      } else if (!(other instanceof BdpUpdateResponseV2Urls otherResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherResponse.version)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.minBdpVersion, var2.minBdpVersion) ? false : Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl);
+         return !Intrinsics.areEqual(this.minBdpVersion, otherResponse.minBdpVersion) ? false : Intrinsics.areEqual(this.downloadUrl, otherResponse.downloadUrl);
       }
    }
 

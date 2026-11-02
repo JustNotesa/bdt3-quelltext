@@ -120,8 +120,8 @@ public final class BctIssuesModel extends BdModel {
    }
 
    private final Flow<List<BctIssue>> getIssuesFlow() {
-      Flow var1 = UiFlowUtils.INSTANCE.getNotNullConflatedFlow(this.uiParticipantMixin, Issues.INSTANCE);
-      return var1;
+      Flow issuesFlow = UiFlowUtils.INSTANCE.getNotNullConflatedFlow(this.uiParticipantMixin, Issues.INSTANCE);
+      return issuesFlow;
    }
 
    private final Flow<BctStatusInfo> getStatusInfo() {
@@ -259,17 +259,17 @@ public final class BctIssuesModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                List it = (List)this.L$0;
-               CoroutineContext var10000 = BctIssuesModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctIssuesModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctIssuesModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctIssuesModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -285,9 +285,9 @@ public final class BctIssuesModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctIssuesModel.startSubscriptions$1 var3 = new BctIssuesModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctIssuesModel.startSubscriptions$1 continuation = new BctIssuesModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -393,9 +393,9 @@ public final class BctIssuesModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctIssuesModel.startSubscriptions$2 var3 = new BctIssuesModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctIssuesModel.startSubscriptions$2 continuation = new BctIssuesModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

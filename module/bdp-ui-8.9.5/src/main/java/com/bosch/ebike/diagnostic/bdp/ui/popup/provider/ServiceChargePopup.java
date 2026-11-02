@@ -34,6 +34,6 @@ public class ServiceChargePopup extends BdJavaViewPopup<BdSimplePopupView, BdSim
    }
 
    public interface Provider {
-      ServiceChargePopup get(String var1);
+      ServiceChargePopup get(String viewId);
    }
 }

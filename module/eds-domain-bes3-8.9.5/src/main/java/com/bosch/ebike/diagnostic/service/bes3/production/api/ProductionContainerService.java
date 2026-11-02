@@ -90,42 +90,42 @@ public interface ProductionContainerService extends IService {
    ProductionContainerService.Companion Companion = ProductionContainerService.Companion.$$INSTANCE;
 
    @NotNull
-   Either<ErrorResult, Long> importParsedProductionContainer(@NotNull Path var1, @NotNull ProductionContainerRepr var2);
+   Either<ErrorResult, Long> importParsedProductionContainer(@NotNull Path containerPath, @NotNull ProductionContainerRepr data);
 
    @NotNull
-   Either<ErrorResult, Long> importProductionContainerDirect(@NotNull ProductionContainerFile var1, @NotNull ProductionContainerRepr var2);
+   Either<ErrorResult, Long> importProductionContainerDirect(@NotNull ProductionContainerFile fileHolder, @NotNull ProductionContainerRepr repr);
 
    @NotNull
-   Either<ErrorResult, ProductionContainerData> getProductionContainerData(long var1);
+   Either<ErrorResult, ProductionContainerData> getProductionContainerData(long id);
 
    @NotNull
-   Either<ErrorResult, ProductionContainerData> getProductionContainerData(@NotNull ConfigurationData var1);
+   Either<ErrorResult, ProductionContainerData> getProductionContainerData(@NotNull ConfigurationData forConfig);
 
    @NotNull
-   Either<ErrorResult, Long> findProductionContainer(@NotNull String var1, @NotNull String var2);
+   Either<ErrorResult, Long> findProductionContainer(@NotNull String brandId, @NotNull String releaseSetId);
 
    @NotNull
-   Either<ErrorResult, AbsConfigData> getAbsConfigData(long var1);
+   Either<ErrorResult, AbsConfigData> getAbsConfigData(long id);
 
    @NotNull
-   Either<ErrorResult, Stream<Resource>> getResourcesInContainer(long var1);
+   Either<ErrorResult, Stream<Resource>> getResourcesInContainer(long id);
 
    @NotNull
-   Either<ErrorResult, Stream<Firmware>> getFirmwareData(long var1, @NotNull String var3);
+   Either<ErrorResult, Stream<Firmware>> getFirmwareData(long id, @NotNull String productCode);
 
    @NotNull
-   Either<ErrorResult, Stream<Bootloader>> getBootloaderData(long var1, @NotNull String var3);
+   Either<ErrorResult, Stream<Bootloader>> getBootloaderData(long id, @NotNull String productCode);
 
    @NotNull
-   Either<ErrorResult, ComponentResources> getResourcesForComponent(long var1, @NotNull IdentificationData var3);
+   Either<ErrorResult, ComponentResources> getResourcesForComponent(long id, @NotNull IdentificationData bikeVersion);
 
    @NotNull
-   Either<ErrorResult, Unit> exportConfigurations(@NotNull Path var1, long var2, @NotNull List<? extends ConfigurationData> var4);
+   Either<ErrorResult, Unit> exportConfigurations(@NotNull Path path, long productionContainerId, @NotNull List<? extends ConfigurationData> configurationData);
 
    @NotNull
-   Either<ErrorResult, Unit> deleteProductionContainer(long var1);
+   Either<ErrorResult, Unit> deleteProductionContainer(long id);
 
-   void loadProductionContainer(@NotNull ProductionContainerData var1);
+   void loadProductionContainer(@NotNull ProductionContainerData data);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -165,13 +165,13 @@ public interface ProductionContainerService extends IService {
          Intrinsics.checkNotNullParameter(firmware, "firmware");
          if (!ProductionContainerServiceImpl.Companion
             .hardwareSoftwareVersionCheck(bikeVersion.getHardwareSoftwareVersion(), firmware.getHardwareSoftwareVersion())) {
-            Either var3 = Either.left(new IncompatibleHwSwVersion(firmware.getHardwareSoftwareVersion()));
-            Intrinsics.checkNotNullExpressionValue(var3, "left(ProductionContainer\u2026hardwareSoftwareVersion))");
-            return var3;
+            Either incompatibleHwSwVersionResult = Either.left(new IncompatibleHwSwVersion(firmware.getHardwareSoftwareVersion()));
+            Intrinsics.checkNotNullExpressionValue(incompatibleHwSwVersionResult, "left(ProductionContainer\u2026hardwareSoftwareVersion))");
+            return incompatibleHwSwVersionResult;
          } else {
-            Either var10000 = Either.right(firmware);
-            Intrinsics.checkNotNullExpressionValue(var10000, "right(firmware)");
-            return var10000;
+            Either compatibleVersionResult = Either.right(firmware);
+            Intrinsics.checkNotNullExpressionValue(compatibleVersionResult, "right(firmware)");
+            return compatibleVersionResult;
          }
       }
 
@@ -181,35 +181,35 @@ public interface ProductionContainerService extends IService {
          Intrinsics.checkNotNullParameter(firmwaresStream, "firmwaresStream");
          List<Firmware> firmwares = firmwaresStream.collect(Collectors.toList());
          if (firmwares.isEmpty()) {
-            Either var11 = Either.left(NoFirmwareEntryFoundForProductCode.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var11, "left(ProductionContainer\u2026EntryFoundForProductCode)");
-            return var11;
+            Either noFirmwareForProductCodeResult = Either.left(NoFirmwareEntryFoundForProductCode.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(noFirmwareForProductCodeResult, "left(ProductionContainer\u2026EntryFoundForProductCode)");
+            return noFirmwareForProductCodeResult;
          }
 
          Stream<Either<ErrorResult, Firmware>> eithers = firmwares.stream().map(lp$0 -> ProductionContainerService.Companion.getFirmwareForComponent$lambda$0(bikeVersion, lp$0));
          List<Either<ErrorResult, Firmware>> rights = eithers.filter(Either::isRight).collect(Collectors.toList());
          if (rights.size() == 1) {
-            Object var10 = rights.get(0);
-            Intrinsics.checkNotNullExpressionValue(var10, "rights[0]");
-            return (Either<ErrorResult, Firmware>)var10;
+            Object firmwareResult = rights.get(0);
+            Intrinsics.checkNotNullExpressionValue(firmwareResult, "rights[0]");
+            return (Either<ErrorResult, Firmware>)firmwareResult;
          }
 
-         Either var10000;
+         Either result;
          if (rights.size() > 1) {
             List<String> availableHwSwVersions = rights.stream().map(Either::getRight).map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
             Intrinsics.checkNotNullExpressionValue(availableHwSwVersions, "availableHwSwVersions");
-            Either var6 = Either.left(new MoreThanOneFileFound(availableHwSwVersions));
-            Intrinsics.checkNotNullExpressionValue(var6, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
-            var10000 = var6;
+            Either moreThanOneFileFoundResult = Either.left(new MoreThanOneFileFound(availableHwSwVersions));
+            Intrinsics.checkNotNullExpressionValue(moreThanOneFileFoundResult, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
+            result = moreThanOneFileFoundResult;
          } else {
             List<String> availableHwSwVersions = firmwares.stream().map(Firmware::getHardwareSoftwareVersion).collect(Collectors.toList());
             Intrinsics.checkNotNullExpressionValue(availableHwSwVersions, "availableHwSwVersions");
-            Either var8 = Either.left(new NoFirmwareEntryFoundForHwSwVersion(availableHwSwVersions));
-            Intrinsics.checkNotNullExpressionValue(var8, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
-            var10000 = var8;
+            Either noFirmwareForHwSwVersionResult = Either.left(new NoFirmwareEntryFoundForHwSwVersion(availableHwSwVersions));
+            Intrinsics.checkNotNullExpressionValue(noFirmwareForHwSwVersionResult, "{\n        val availableH\u2026bleHwSwVersions))\n      }");
+            result = noFirmwareForHwSwVersionResult;
          }
 
-         return var10000;
+         return result;
       }
 
       private static final Either<ErrorResult, Firmware> getFirmwareForComponent$lambda$0(IdentificationData $bikeVersion, Firmware it) {

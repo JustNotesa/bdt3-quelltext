@@ -67,8 +67,8 @@ public final class Bes2ChallengeArgs {
       this.certificateChain = certificateChain;
    }
 
-   public Bes2ChallengeArgs(Bes2Device var1, byte[] var2, String var3, List var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public Bes2ChallengeArgs(Bes2Device device, byte[] seed, String signature, List certificateChain, int mask, DefaultConstructorMarker constructorMarker) {
+      this(device, seed, ((mask & 4) != 0 ? null : signature), ((mask & 8) != 0 ? null : certificateChain));
    }
 
    @NotNull
@@ -118,24 +118,24 @@ public final class Bes2ChallengeArgs {
       return new Bes2ChallengeArgs(device, seed, signature, certificateChain);
    }
 
-   public static Bes2ChallengeArgs copy$default(Bes2ChallengeArgs var0, Bes2Device var1, byte[] var2, String var3, List var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.device;
+   public static Bes2ChallengeArgs copy$default(Bes2ChallengeArgs original, Bes2Device device, byte[] seed, String signature, List certificateChain, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         device = original.device;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.seed;
+      if ((mask & 2) != 0) {
+         seed = original.seed;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.signature;
+      if ((mask & 4) != 0) {
+         signature = original.signature;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.certificateChain;
+      if ((mask & 8) != 0) {
+         certificateChain = original.certificateChain;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return original.copy(device, seed, signature, certificateChain);
    }
 
    @NotNull
@@ -164,14 +164,14 @@ public final class Bes2ChallengeArgs {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2ChallengeArgs var2)) {
+      } else if (!(other instanceof Bes2ChallengeArgs bes2ChallengeArgs)) {
          return false;
-      } else if (this.device != var2.device) {
+      } else if (this.device != bes2ChallengeArgs.device) {
          return false;
-      } else if (!Intrinsics.areEqual(this.seed, var2.seed)) {
+      } else if (!Intrinsics.areEqual(this.seed, bes2ChallengeArgs.seed)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.signature, var2.signature) ? false : Intrinsics.areEqual(this.certificateChain, var2.certificateChain);
+         return !Intrinsics.areEqual(this.signature, bes2ChallengeArgs.signature) ? false : Intrinsics.areEqual(this.certificateChain, bes2ChallengeArgs.certificateChain);
       }
    }
 }

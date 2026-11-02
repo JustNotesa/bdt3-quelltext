@@ -4,7 +4,7 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.containerimport.model.ImportContai
 import java.util.List;
 
 public interface ContainerImportViewModelFacade {
-   void switchToImportActiveMode(List<ImportContainer> var1);
+   void switchToImportActiveMode(List<ImportContainer> containers);
 
    void switchToSourceChooseMode();
 

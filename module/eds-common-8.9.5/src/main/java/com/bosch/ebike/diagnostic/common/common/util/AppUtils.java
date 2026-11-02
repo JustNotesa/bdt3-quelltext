@@ -3,11 +3,11 @@ package com.bosch.ebike.diagnostic.common.common.util;
 import java.io.IOException;
 
 public interface AppUtils {
-   void shutdown(int var1);
+   void shutdown(int returnCode);
 
-   Process exec(String var1) throws IOException;
+   Process exec(String command) throws IOException;
 
-   Process exec(String[] var1) throws IOException;
+   Process exec(String[] command) throws IOException;
 
-   Process executeAsWindowsProcess(String var1) throws IOException;
+   Process executeAsWindowsProcess(String path) throws IOException;
 }

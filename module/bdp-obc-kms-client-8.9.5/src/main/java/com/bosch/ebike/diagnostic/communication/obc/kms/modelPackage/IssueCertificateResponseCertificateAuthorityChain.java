@@ -47,8 +47,8 @@ public final class IssueCertificateResponseCertificateAuthorityChain {
       this.certificate = certificate;
    }
 
-   public IssueCertificateResponseCertificateAuthorityChain(String var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public IssueCertificateResponseCertificateAuthorityChain(String ownerId, String certificate, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : ownerId), ((mask & 2) != 0 ? null : certificate));
    }
 
    @Nullable
@@ -79,17 +79,17 @@ public final class IssueCertificateResponseCertificateAuthorityChain {
    }
 
    public static IssueCertificateResponseCertificateAuthorityChain copy$default(
-      IssueCertificateResponseCertificateAuthorityChain var0, String var1, String var2, int var3, Object var4
+      IssueCertificateResponseCertificateAuthorityChain self, String ownerId, String certificate, int mask, Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.ownerId;
+      if ((mask & 1) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificate;
+      if ((mask & 2) != 0) {
+         certificate = self.certificate;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(ownerId, certificate);
    }
 
    @NotNull
@@ -108,10 +108,10 @@ public final class IssueCertificateResponseCertificateAuthorityChain {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IssueCertificateResponseCertificateAuthorityChain var2)) {
+      } else if (!(other instanceof IssueCertificateResponseCertificateAuthorityChain otherIssueCertificateResponseCertificateAuthorityChain)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.ownerId, var2.ownerId) ? false : Intrinsics.areEqual(this.certificate, var2.certificate);
+         return !Intrinsics.areEqual(this.ownerId, otherIssueCertificateResponseCertificateAuthorityChain.ownerId) ? false : Intrinsics.areEqual(this.certificate, otherIssueCertificateResponseCertificateAuthorityChain.certificate);
       }
    }
 

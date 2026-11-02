@@ -85,9 +85,9 @@ public final class InstallationCertificateControllerApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public InstallationCertificateControllerApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public InstallationCertificateControllerApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -112,32 +112,32 @@ public final class InstallationCertificateControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var5;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var5 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var5;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -160,8 +160,8 @@ public final class InstallationCertificateControllerApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
       localVariableHeaders.put("Content-Type", "application/json");
-      RequestMethod var5 = RequestMethod.POST;
-      return new RequestConfig<>(var5, "/bdp/installation/certificate", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/bdp/installation/certificate", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @Nullable
@@ -188,32 +188,32 @@ public final class InstallationCertificateControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var7 = localVarError.getStatusCode();
-            String var8 = localVarError.getMessage();
-            if (var8 == null) {
-               var8 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var6 = new ClientException("Client error : " + var7 + " " + var8, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -242,11 +242,11 @@ public final class InstallationCertificateControllerApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
       localVariableHeaders.put("Content-Type", "application/json");
-      String var6 = userAgent;
-      String $this$getOrRenewCertificate1RequestConfig_u24lambda_u2d0 = var6;
+      String userAgentValue = userAgent;
+      String $this$getOrRenewCertificate1RequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$getOrRenewCertificate1RequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var9 = RequestMethod.POST;
-      return new RequestConfig<>(var9, "/v1/bdp/installation/certificate", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/v1/bdp/installation/certificate", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public InstallationCertificateControllerApi() {
@@ -287,10 +287,10 @@ public final class InstallationCertificateControllerApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = InstallationCertificateControllerApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = InstallationCertificateControllerApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -328,13 +328,13 @@ public final class InstallationCertificateControllerApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[ResponseType.values().length];
+         enumSwitchMapping[ResponseType.Success.ordinal()] = 1;
+         enumSwitchMapping[ResponseType.Informational.ordinal()] = 2;
+         enumSwitchMapping[ResponseType.Redirection.ordinal()] = 3;
+         enumSwitchMapping[ResponseType.ClientError.ordinal()] = 4;
+         enumSwitchMapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
 
       private WhenMappings() {

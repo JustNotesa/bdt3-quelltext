@@ -12,5 +12,5 @@ import kotlin.Metadata;
 public interface HasDirty {
    boolean isDirty();
 
-   void setDirty(boolean var1);
+   void setDirty(boolean isDirty);
 }

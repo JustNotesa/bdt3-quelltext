@@ -1586,428 +1586,428 @@ public final class Account {
    }
 
    public Account(
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      Account.Salutation var7,
-      String var8,
-      String var9,
-      Account.Type var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      String var17,
-      Account.BillingStateCode var18,
-      Account.BillingCountryCode var19,
-      Double var20,
-      Double var21,
-      Account.BillingGeocodeAccuracy var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      Account.ShippingStateCode var29,
-      Account.ShippingCountryCode var30,
-      Double var31,
-      Double var32,
-      Account.ShippingGeocodeAccuracy var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      Account.Industry var41,
-      String var42,
-      String var43,
-      Account.Ownership var44,
-      String var45,
-      String var46,
-      Account.Rating var47,
-      String var48,
-      String var49,
-      String var50,
-      String var51,
-      String var52,
-      String var53,
-      String var54,
-      LocalDate var55,
-      String var56,
-      String var57,
-      Boolean var58,
-      Boolean var59,
-      String var60,
-      Boolean var61,
-      String var62,
-      String var63,
-      String var64,
-      String var65,
-      String var66,
-      String var67,
-      String var68,
-      Account.PersonMailingStateCode var69,
-      Account.PersonMailingCountryCode var70,
-      Double var71,
-      Double var72,
-      Account.PersonMailingGeocodeAccuracy var73,
-      String var74,
-      String var75,
-      String var76,
-      String var77,
-      String var78,
-      String var79,
-      Account.PersonOtherStateCode var80,
-      Account.PersonOtherCountryCode var81,
-      Double var82,
-      Double var83,
-      Account.PersonOtherGeocodeAccuracy var84,
-      String var85,
-      String var86,
-      String var87,
-      String var88,
-      String var89,
-      String var90,
-      String var91,
-      String var92,
-      String var93,
-      Account.PersonLeadSource var94,
-      LocalDate var95,
-      Boolean var96,
-      Boolean var97,
-      Boolean var98,
-      String var99,
-      String var100,
-      String var101,
-      String var102,
-      String var103,
-      String var104,
-      Account.AccountSource var105,
-      String var106,
-      Account.AccountStatus var107,
-      String var108,
-      String var109,
-      String var110,
-      Account.CategoryBikeDealer var111,
-      String var112,
-      Boolean var113,
-      Boolean var114,
-      Account.ExpertStatus var115,
-      String var116,
-      String var117,
-      String var118,
-      String var119,
-      String var120,
-      String var121,
-      String var122,
-      Boolean var123,
-      Account.PreferredDefectComponentHandling var124,
-      Account.ReasonForInactivity var125,
-      Account.Region var126,
-      String var127,
-      String var128,
-      String var129,
-      String var130,
-      String var131,
-      Double var132,
-      Double var133,
-      String var134,
-      Boolean var135,
-      String var136,
-      Boolean var137,
-      Boolean var138,
-      Boolean var139,
-      Boolean var140,
-      Double var141,
-      Double var142,
-      String var143,
-      Boolean var144,
-      Boolean var145,
-      Boolean var146,
-      Boolean var147,
-      Boolean var148,
-      Double var149,
-      Boolean var150,
-      String var151,
-      Boolean var152,
-      Boolean var153,
-      String var154,
-      String var155,
-      String var156,
-      Account.Territory var157,
-      Boolean var158,
-      String var159,
-      String var160,
-      Double var161,
-      String var162,
-      Account.AccountType var163,
-      Boolean var164,
-      String var165,
-      Boolean var166,
-      LocalDate var167,
-      Boolean var168,
-      Double var169,
-      Boolean var170,
-      String var171,
-      Boolean var172,
-      Double var173,
-      String var174,
-      String var175,
-      Boolean var176,
-      LocalDate var177,
-      String var178,
-      Account.GenderPc var179,
-      String var180,
-      Account.LanguagePc var181,
-      String var182,
-      String var183,
-      Account.PortalRolesPc var184,
-      String var185,
-      String var186,
-      String var187,
-      Account.ContactConsumerSourcePc var188,
-      Account.ContactTypePc var189,
-      Boolean var190,
-      Boolean var191,
-      Boolean var192,
-      Account.JobTitlePc var193,
-      String var194,
-      String var195,
-      String var196,
-      LocalDate var197,
-      Boolean var198,
-      Account.ContactStatusPc var199,
-      String var200,
-      Boolean var201,
-      String var202,
-      String var203,
-      String var204,
-      String var205,
-      Account.ReasonForInactivityPc var206,
-      int var207,
-      int var208,
-      int var209,
-      int var210,
-      int var211,
-      int var212,
-      int var213,
-      DefaultConstructorMarker var214
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String name,
+      String lastName,
+      String firstName,
+      Account.Salutation salutation,
+      String middleName,
+      String suffix,
+      Account.Type type,
+      String recordTypeId,
+      String parentId,
+      String billingStreet,
+      String billingCity,
+      String billingState,
+      String billingPostalCode,
+      String billingCountry,
+      Account.BillingStateCode billingStateCode,
+      Account.BillingCountryCode billingCountryCode,
+      Double billingLatitude,
+      Double billingLongitude,
+      Account.BillingGeocodeAccuracy billingGeocodeAccuracy,
+      String billingAddress,
+      String shippingStreet,
+      String shippingCity,
+      String shippingState,
+      String shippingPostalCode,
+      String shippingCountry,
+      Account.ShippingStateCode shippingStateCode,
+      Account.ShippingCountryCode shippingCountryCode,
+      Double shippingLatitude,
+      Double shippingLongitude,
+      Account.ShippingGeocodeAccuracy shippingGeocodeAccuracy,
+      String shippingAddress,
+      String phone,
+      String fax,
+      String accountNumber,
+      String website,
+      String photoUrl,
+      String sic,
+      Account.Industry industry,
+      String annualRevenue,
+      String numberOfEmployees,
+      Account.Ownership ownership,
+      String tickerSymbol,
+      String description,
+      Account.Rating rating,
+      String site,
+      String ownerId,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      String lastViewedDate,
+      String lastReferencedDate,
+      Boolean isPartner,
+      Boolean isCustomerPortal,
+      String personContactId,
+      Boolean isPersonAccount,
+      String channelProgramName,
+      String channelProgramLevelName,
+      String personMailingStreet,
+      String personMailingCity,
+      String personMailingState,
+      String personMailingPostalCode,
+      String personMailingCountry,
+      Account.PersonMailingStateCode personMailingStateCode,
+      Account.PersonMailingCountryCode personMailingCountryCode,
+      Double personMailingLatitude,
+      Double personMailingLongitude,
+      Account.PersonMailingGeocodeAccuracy personMailingGeocodeAccuracy,
+      String personMailingAddress,
+      String personOtherStreet,
+      String personOtherCity,
+      String personOtherState,
+      String personOtherPostalCode,
+      String personOtherCountry,
+      Account.PersonOtherStateCode personOtherStateCode,
+      Account.PersonOtherCountryCode personOtherCountryCode,
+      Double personOtherLatitude,
+      Double personOtherLongitude,
+      Account.PersonOtherGeocodeAccuracy personOtherGeocodeAccuracy,
+      String personOtherAddress,
+      String personMobilePhone,
+      String personHomePhone,
+      String personOtherPhone,
+      String personAssistantPhone,
+      String personEmail,
+      String personTitle,
+      String personDepartment,
+      String personAssistantName,
+      Account.PersonLeadSource personLeadSource,
+      LocalDate personBirthdate,
+      Boolean personHasOptedOutOfEmail,
+      Boolean personHasOptedOutOfFax,
+      Boolean personDoNotCall,
+      String personLastCURequestDate,
+      String personLastCUUpdateDate,
+      String personEmailBouncedReason,
+      String personEmailBouncedDate,
+      String jigsaw,
+      String jigsawCompanyId,
+      Account.AccountSource accountSource,
+      String sicDesc,
+      Account.AccountStatus accountStatus,
+      String boschShipToNo,
+      String boschSoldToNo,
+      String boschTechRep,
+      Account.CategoryBikeDealer categoryBikeDealer,
+      String dangerousGoodsContact,
+      Boolean deliveryStop,
+      Boolean differenceToSpAddress,
+      Account.ExpertStatus expertStatus,
+      String extId,
+      String facebook,
+      String instagram,
+      String mainServiceContact,
+      String nameDuplicateSelection,
+      String openingHours,
+      String origin,
+      Boolean preExchangePossible,
+      Account.PreferredDefectComponentHandling preferredDefectComponentHandling,
+      Account.ReasonForInactivity reasonForInactivity,
+      Account.Region region,
+      String servicePartner,
+      String shopName,
+      String spShipToNo,
+      String spSoldToNo,
+      String twitter,
+      Double visitSoldToLocationLatitudeS,
+      Double visitSoldToLocationLongitudeS,
+      String visitSoldToLocation,
+      Boolean abs,
+      String accountVatZipCode,
+      Boolean batteryRental,
+      Boolean bikeRental,
+      Boolean brandIndependentService,
+      Boolean cobi,
+      Double dealerLocationLatitudeS,
+      Double dealerLocationLongitudeS,
+      String dealerLocation,
+      Boolean guidedTours,
+      Boolean hasWebBasedTraining,
+      Boolean homeDelivery,
+      Boolean kiox,
+      Boolean mobileWorkshop,
+      Double customNumberOfEmployees,
+      Boolean nyon,
+      String obcTransmissionDate,
+      Boolean pickup,
+      Boolean rental,
+      String responsiblePerson,
+      String shopLogo,
+      String shopPicture,
+      Account.Territory territory,
+      Boolean twentyFourHoursService,
+      String vatIdentificationNumber,
+      String visitToShopAddress,
+      Double workingHour,
+      String accountTypeDescription,
+      Account.AccountType accountType,
+      Boolean blockParticipationInDealerSearch,
+      String brands,
+      Boolean certifiedDealer,
+      LocalDate certifiedUntil,
+      Boolean connectApp,
+      Double contactsCertifiedFor,
+      Boolean createdFromLead,
+      String dynamicsAccountId,
+      Boolean flowApp,
+      Double maxAmountOfLicenses,
+      String participantInDealerSearch,
+      String participationDateInDealerSearch,
+      Boolean participationInDealerSearch,
+      LocalDate verifiedBySsb,
+      String extIdPc,
+      Account.GenderPc genderPc,
+      String globalBoschIdEmailPc,
+      Account.LanguagePc languagePc,
+      String mainBikeDealerPc,
+      String nameDuplicateSelectionPc,
+      Account.PortalRolesPc portalRolesPc,
+      String termsAndConditionsAcceptedOnPc,
+      String accountShippingAddressPc,
+      String ciamFederationIdPc,
+      Account.ContactConsumerSourcePc contactConsumerSourcePc,
+      Account.ContactTypePc contactTypePc,
+      Boolean dealerPortalAdminPc,
+      Boolean emailNewsletterPc,
+      Boolean hasWebBasedTrainingPc,
+      Account.JobTitlePc jobTitlePc,
+      String newsletterChangedOnPc,
+      String obcTransmissionDatePc,
+      String servicePartnerAccountNumberPc,
+      LocalDate anonymizeDatePc,
+      Boolean checkPortalUserPc,
+      Account.ContactStatusPc contactStatusPc,
+      String dynamicsContactIdPc,
+      Boolean isAnonymizedPc,
+      String lastLoginPc,
+      String portalIdmRolePc,
+      String portalUserErrorPc,
+      String portalUserPc,
+      Account.ReasonForInactivityPc reasonForInactivityPc,
+      int mask1,
+      int mask2,
+      int mask3,
+      int mask4,
+      int mask5,
+      int mask6,
+      int mask7,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var207 & 1) != 0 ? null : var1),
-         (Boolean)((var207 & 2) != 0 ? null : var2),
-         (String)((var207 & 4) != 0 ? null : var3),
-         (String)((var207 & 8) != 0 ? null : var4),
-         (String)((var207 & 16) != 0 ? null : var5),
-         (String)((var207 & 32) != 0 ? null : var6),
-         (Account.Salutation)((var207 & 64) != 0 ? null : var7),
-         (String)((var207 & 128) != 0 ? null : var8),
-         (String)((var207 & 256) != 0 ? null : var9),
-         (Account.Type)((var207 & 512) != 0 ? null : var10),
-         (String)((var207 & 1024) != 0 ? null : var11),
-         (String)((var207 & 2048) != 0 ? null : var12),
-         (String)((var207 & 4096) != 0 ? null : var13),
-         (String)((var207 & 8192) != 0 ? null : var14),
-         (String)((var207 & 16384) != 0 ? null : var15),
-         (String)((var207 & 32768) != 0 ? null : var16),
-         (String)((var207 & 65536) != 0 ? null : var17),
-         (Account.BillingStateCode)((var207 & 131072) != 0 ? null : var18),
-         (Account.BillingCountryCode)((var207 & 262144) != 0 ? null : var19),
-         (Double)((var207 & 524288) != 0 ? null : var20),
-         (Double)((var207 & 1048576) != 0 ? null : var21),
-         (Account.BillingGeocodeAccuracy)((var207 & 2097152) != 0 ? null : var22),
-         (String)((var207 & 4194304) != 0 ? null : var23),
-         (String)((var207 & 8388608) != 0 ? null : var24),
-         (String)((var207 & 16777216) != 0 ? null : var25),
-         (String)((var207 & 33554432) != 0 ? null : var26),
-         (String)((var207 & 67108864) != 0 ? null : var27),
-         (String)((var207 & 134217728) != 0 ? null : var28),
-         (Account.ShippingStateCode)((var207 & 268435456) != 0 ? null : var29),
-         (Account.ShippingCountryCode)((var207 & 536870912) != 0 ? null : var30),
-         (Double)((var207 & 1073741824) != 0 ? null : var31),
-         (Double)((var207 & -2147483648) != 0 ? null : var32),
-         (Account.ShippingGeocodeAccuracy)((var208 & 1) != 0 ? null : var33),
-         (String)((var208 & 2) != 0 ? null : var34),
-         (String)((var208 & 4) != 0 ? null : var35),
-         (String)((var208 & 8) != 0 ? null : var36),
-         (String)((var208 & 16) != 0 ? null : var37),
-         (String)((var208 & 32) != 0 ? null : var38),
-         (String)((var208 & 64) != 0 ? null : var39),
-         (String)((var208 & 128) != 0 ? null : var40),
-         (Account.Industry)((var208 & 256) != 0 ? null : var41),
-         (String)((var208 & 512) != 0 ? null : var42),
-         (String)((var208 & 1024) != 0 ? null : var43),
-         (Account.Ownership)((var208 & 2048) != 0 ? null : var44),
-         (String)((var208 & 4096) != 0 ? null : var45),
-         (String)((var208 & 8192) != 0 ? null : var46),
-         (Account.Rating)((var208 & 16384) != 0 ? null : var47),
-         (String)((var208 & 32768) != 0 ? null : var48),
-         (String)((var208 & 65536) != 0 ? null : var49),
-         (String)((var208 & 131072) != 0 ? null : var50),
-         (String)((var208 & 262144) != 0 ? null : var51),
-         (String)((var208 & 524288) != 0 ? null : var52),
-         (String)((var208 & 1048576) != 0 ? null : var53),
-         (String)((var208 & 2097152) != 0 ? null : var54),
-         (LocalDate)((var208 & 4194304) != 0 ? null : var55),
-         (String)((var208 & 8388608) != 0 ? null : var56),
-         (String)((var208 & 16777216) != 0 ? null : var57),
-         (Boolean)((var208 & 33554432) != 0 ? null : var58),
-         (Boolean)((var208 & 67108864) != 0 ? null : var59),
-         (String)((var208 & 134217728) != 0 ? null : var60),
-         (Boolean)((var208 & 268435456) != 0 ? null : var61),
-         (String)((var208 & 536870912) != 0 ? null : var62),
-         (String)((var208 & 1073741824) != 0 ? null : var63),
-         (String)((var208 & -2147483648) != 0 ? null : var64),
-         (String)((var209 & 1) != 0 ? null : var65),
-         (String)((var209 & 2) != 0 ? null : var66),
-         (String)((var209 & 4) != 0 ? null : var67),
-         (String)((var209 & 8) != 0 ? null : var68),
-         (Account.PersonMailingStateCode)((var209 & 16) != 0 ? null : var69),
-         (Account.PersonMailingCountryCode)((var209 & 32) != 0 ? null : var70),
-         (Double)((var209 & 64) != 0 ? null : var71),
-         (Double)((var209 & 128) != 0 ? null : var72),
-         (Account.PersonMailingGeocodeAccuracy)((var209 & 256) != 0 ? null : var73),
-         (String)((var209 & 512) != 0 ? null : var74),
-         (String)((var209 & 1024) != 0 ? null : var75),
-         (String)((var209 & 2048) != 0 ? null : var76),
-         (String)((var209 & 4096) != 0 ? null : var77),
-         (String)((var209 & 8192) != 0 ? null : var78),
-         (String)((var209 & 16384) != 0 ? null : var79),
-         (Account.PersonOtherStateCode)((var209 & 32768) != 0 ? null : var80),
-         (Account.PersonOtherCountryCode)((var209 & 65536) != 0 ? null : var81),
-         (Double)((var209 & 131072) != 0 ? null : var82),
-         (Double)((var209 & 262144) != 0 ? null : var83),
-         (Account.PersonOtherGeocodeAccuracy)((var209 & 524288) != 0 ? null : var84),
-         (String)((var209 & 1048576) != 0 ? null : var85),
-         (String)((var209 & 2097152) != 0 ? null : var86),
-         (String)((var209 & 4194304) != 0 ? null : var87),
-         (String)((var209 & 8388608) != 0 ? null : var88),
-         (String)((var209 & 16777216) != 0 ? null : var89),
-         (String)((var209 & 33554432) != 0 ? null : var90),
-         (String)((var209 & 67108864) != 0 ? null : var91),
-         (String)((var209 & 134217728) != 0 ? null : var92),
-         (String)((var209 & 268435456) != 0 ? null : var93),
-         (Account.PersonLeadSource)((var209 & 536870912) != 0 ? null : var94),
-         (LocalDate)((var209 & 1073741824) != 0 ? null : var95),
-         (Boolean)((var209 & -2147483648) != 0 ? null : var96),
-         (Boolean)((var210 & 1) != 0 ? null : var97),
-         (Boolean)((var210 & 2) != 0 ? null : var98),
-         (String)((var210 & 4) != 0 ? null : var99),
-         (String)((var210 & 8) != 0 ? null : var100),
-         (String)((var210 & 16) != 0 ? null : var101),
-         (String)((var210 & 32) != 0 ? null : var102),
-         (String)((var210 & 64) != 0 ? null : var103),
-         (String)((var210 & 128) != 0 ? null : var104),
-         (Account.AccountSource)((var210 & 256) != 0 ? null : var105),
-         (String)((var210 & 512) != 0 ? null : var106),
-         (Account.AccountStatus)((var210 & 1024) != 0 ? null : var107),
-         (String)((var210 & 2048) != 0 ? null : var108),
-         (String)((var210 & 4096) != 0 ? null : var109),
-         (String)((var210 & 8192) != 0 ? null : var110),
-         (Account.CategoryBikeDealer)((var210 & 16384) != 0 ? null : var111),
-         (String)((var210 & 32768) != 0 ? null : var112),
-         (Boolean)((var210 & 65536) != 0 ? null : var113),
-         (Boolean)((var210 & 131072) != 0 ? null : var114),
-         (Account.ExpertStatus)((var210 & 262144) != 0 ? null : var115),
-         (String)((var210 & 524288) != 0 ? null : var116),
-         (String)((var210 & 1048576) != 0 ? null : var117),
-         (String)((var210 & 2097152) != 0 ? null : var118),
-         (String)((var210 & 4194304) != 0 ? null : var119),
-         (String)((var210 & 8388608) != 0 ? null : var120),
-         (String)((var210 & 16777216) != 0 ? null : var121),
-         (String)((var210 & 33554432) != 0 ? null : var122),
-         (Boolean)((var210 & 67108864) != 0 ? null : var123),
-         (Account.PreferredDefectComponentHandling)((var210 & 134217728) != 0 ? null : var124),
-         (Account.ReasonForInactivity)((var210 & 268435456) != 0 ? null : var125),
-         (Account.Region)((var210 & 536870912) != 0 ? null : var126),
-         (String)((var210 & 1073741824) != 0 ? null : var127),
-         (String)((var210 & -2147483648) != 0 ? null : var128),
-         (String)((var211 & 1) != 0 ? null : var129),
-         (String)((var211 & 2) != 0 ? null : var130),
-         (String)((var211 & 4) != 0 ? null : var131),
-         (Double)((var211 & 8) != 0 ? null : var132),
-         (Double)((var211 & 16) != 0 ? null : var133),
-         (String)((var211 & 32) != 0 ? null : var134),
-         (Boolean)((var211 & 64) != 0 ? null : var135),
-         (String)((var211 & 128) != 0 ? null : var136),
-         (Boolean)((var211 & 256) != 0 ? null : var137),
-         (Boolean)((var211 & 512) != 0 ? null : var138),
-         (Boolean)((var211 & 1024) != 0 ? null : var139),
-         (Boolean)((var211 & 2048) != 0 ? null : var140),
-         (Double)((var211 & 4096) != 0 ? null : var141),
-         (Double)((var211 & 8192) != 0 ? null : var142),
-         (String)((var211 & 16384) != 0 ? null : var143),
-         (Boolean)((var211 & 32768) != 0 ? null : var144),
-         (Boolean)((var211 & 65536) != 0 ? null : var145),
-         (Boolean)((var211 & 131072) != 0 ? null : var146),
-         (Boolean)((var211 & 262144) != 0 ? null : var147),
-         (Boolean)((var211 & 524288) != 0 ? null : var148),
-         (Double)((var211 & 1048576) != 0 ? null : var149),
-         (Boolean)((var211 & 2097152) != 0 ? null : var150),
-         (String)((var211 & 4194304) != 0 ? null : var151),
-         (Boolean)((var211 & 8388608) != 0 ? null : var152),
-         (Boolean)((var211 & 16777216) != 0 ? null : var153),
-         (String)((var211 & 33554432) != 0 ? null : var154),
-         (String)((var211 & 67108864) != 0 ? null : var155),
-         (String)((var211 & 134217728) != 0 ? null : var156),
-         (Account.Territory)((var211 & 268435456) != 0 ? null : var157),
-         (Boolean)((var211 & 536870912) != 0 ? null : var158),
-         (String)((var211 & 1073741824) != 0 ? null : var159),
-         (String)((var211 & -2147483648) != 0 ? null : var160),
-         (Double)((var212 & 1) != 0 ? null : var161),
-         (String)((var212 & 2) != 0 ? null : var162),
-         (Account.AccountType)((var212 & 4) != 0 ? null : var163),
-         (Boolean)((var212 & 8) != 0 ? null : var164),
-         (String)((var212 & 16) != 0 ? null : var165),
-         (Boolean)((var212 & 32) != 0 ? null : var166),
-         (LocalDate)((var212 & 64) != 0 ? null : var167),
-         (Boolean)((var212 & 128) != 0 ? null : var168),
-         (Double)((var212 & 256) != 0 ? null : var169),
-         (Boolean)((var212 & 512) != 0 ? null : var170),
-         (String)((var212 & 1024) != 0 ? null : var171),
-         (Boolean)((var212 & 2048) != 0 ? null : var172),
-         (Double)((var212 & 4096) != 0 ? null : var173),
-         (String)((var212 & 8192) != 0 ? null : var174),
-         (String)((var212 & 16384) != 0 ? null : var175),
-         (Boolean)((var212 & 32768) != 0 ? null : var176),
-         (LocalDate)((var212 & 65536) != 0 ? null : var177),
-         (String)((var212 & 131072) != 0 ? null : var178),
-         (Account.GenderPc)((var212 & 262144) != 0 ? null : var179),
-         (String)((var212 & 524288) != 0 ? null : var180),
-         (Account.LanguagePc)((var212 & 1048576) != 0 ? null : var181),
-         (String)((var212 & 2097152) != 0 ? null : var182),
-         (String)((var212 & 4194304) != 0 ? null : var183),
-         (Account.PortalRolesPc)((var212 & 8388608) != 0 ? null : var184),
-         (String)((var212 & 16777216) != 0 ? null : var185),
-         (String)((var212 & 33554432) != 0 ? null : var186),
-         (String)((var212 & 67108864) != 0 ? null : var187),
-         (Account.ContactConsumerSourcePc)((var212 & 134217728) != 0 ? null : var188),
-         (Account.ContactTypePc)((var212 & 268435456) != 0 ? null : var189),
-         (Boolean)((var212 & 536870912) != 0 ? null : var190),
-         (Boolean)((var212 & 1073741824) != 0 ? null : var191),
-         (Boolean)((var212 & -2147483648) != 0 ? null : var192),
-         (Account.JobTitlePc)((var213 & 1) != 0 ? null : var193),
-         (String)((var213 & 2) != 0 ? null : var194),
-         (String)((var213 & 4) != 0 ? null : var195),
-         (String)((var213 & 8) != 0 ? null : var196),
-         (LocalDate)((var213 & 16) != 0 ? null : var197),
-         (Boolean)((var213 & 32) != 0 ? null : var198),
-         (Account.ContactStatusPc)((var213 & 64) != 0 ? null : var199),
-         (String)((var213 & 128) != 0 ? null : var200),
-         (Boolean)((var213 & 256) != 0 ? null : var201),
-         (String)((var213 & 512) != 0 ? null : var202),
-         (String)((var213 & 1024) != 0 ? null : var203),
-         (String)((var213 & 2048) != 0 ? null : var204),
-         (String)((var213 & 4096) != 0 ? null : var205),
-         (Account.ReasonForInactivityPc)((var213 & 8192) != 0 ? null : var206)
+         (String)((mask1 & 1) != 0 ? null : id),
+         (Boolean)((mask1 & 2) != 0 ? null : isDeleted),
+         (String)((mask1 & 4) != 0 ? null : masterRecordId),
+         (String)((mask1 & 8) != 0 ? null : name),
+         (String)((mask1 & 16) != 0 ? null : lastName),
+         (String)((mask1 & 32) != 0 ? null : firstName),
+         (Account.Salutation)((mask1 & 64) != 0 ? null : salutation),
+         (String)((mask1 & 128) != 0 ? null : middleName),
+         (String)((mask1 & 256) != 0 ? null : suffix),
+         (Account.Type)((mask1 & 512) != 0 ? null : type),
+         (String)((mask1 & 1024) != 0 ? null : recordTypeId),
+         (String)((mask1 & 2048) != 0 ? null : parentId),
+         (String)((mask1 & 4096) != 0 ? null : billingStreet),
+         (String)((mask1 & 8192) != 0 ? null : billingCity),
+         (String)((mask1 & 16384) != 0 ? null : billingState),
+         (String)((mask1 & 32768) != 0 ? null : billingPostalCode),
+         (String)((mask1 & 65536) != 0 ? null : billingCountry),
+         (Account.BillingStateCode)((mask1 & 131072) != 0 ? null : billingStateCode),
+         (Account.BillingCountryCode)((mask1 & 262144) != 0 ? null : billingCountryCode),
+         (Double)((mask1 & 524288) != 0 ? null : billingLatitude),
+         (Double)((mask1 & 1048576) != 0 ? null : billingLongitude),
+         (Account.BillingGeocodeAccuracy)((mask1 & 2097152) != 0 ? null : billingGeocodeAccuracy),
+         (String)((mask1 & 4194304) != 0 ? null : billingAddress),
+         (String)((mask1 & 8388608) != 0 ? null : shippingStreet),
+         (String)((mask1 & 16777216) != 0 ? null : shippingCity),
+         (String)((mask1 & 33554432) != 0 ? null : shippingState),
+         (String)((mask1 & 67108864) != 0 ? null : shippingPostalCode),
+         (String)((mask1 & 134217728) != 0 ? null : shippingCountry),
+         (Account.ShippingStateCode)((mask1 & 268435456) != 0 ? null : shippingStateCode),
+         (Account.ShippingCountryCode)((mask1 & 536870912) != 0 ? null : shippingCountryCode),
+         (Double)((mask1 & 1073741824) != 0 ? null : shippingLatitude),
+         (Double)((mask1 & -2147483648) != 0 ? null : shippingLongitude),
+         (Account.ShippingGeocodeAccuracy)((mask2 & 1) != 0 ? null : shippingGeocodeAccuracy),
+         (String)((mask2 & 2) != 0 ? null : shippingAddress),
+         (String)((mask2 & 4) != 0 ? null : phone),
+         (String)((mask2 & 8) != 0 ? null : fax),
+         (String)((mask2 & 16) != 0 ? null : accountNumber),
+         (String)((mask2 & 32) != 0 ? null : website),
+         (String)((mask2 & 64) != 0 ? null : photoUrl),
+         (String)((mask2 & 128) != 0 ? null : sic),
+         (Account.Industry)((mask2 & 256) != 0 ? null : industry),
+         (String)((mask2 & 512) != 0 ? null : annualRevenue),
+         (String)((mask2 & 1024) != 0 ? null : numberOfEmployees),
+         (Account.Ownership)((mask2 & 2048) != 0 ? null : ownership),
+         (String)((mask2 & 4096) != 0 ? null : tickerSymbol),
+         (String)((mask2 & 8192) != 0 ? null : description),
+         (Account.Rating)((mask2 & 16384) != 0 ? null : rating),
+         (String)((mask2 & 32768) != 0 ? null : site),
+         (String)((mask2 & 65536) != 0 ? null : ownerId),
+         (String)((mask2 & 131072) != 0 ? null : createdDate),
+         (String)((mask2 & 262144) != 0 ? null : createdById),
+         (String)((mask2 & 524288) != 0 ? null : lastModifiedDate),
+         (String)((mask2 & 1048576) != 0 ? null : lastModifiedById),
+         (String)((mask2 & 2097152) != 0 ? null : systemModstamp),
+         (LocalDate)((mask2 & 4194304) != 0 ? null : lastActivityDate),
+         (String)((mask2 & 8388608) != 0 ? null : lastViewedDate),
+         (String)((mask2 & 16777216) != 0 ? null : lastReferencedDate),
+         (Boolean)((mask2 & 33554432) != 0 ? null : isPartner),
+         (Boolean)((mask2 & 67108864) != 0 ? null : isCustomerPortal),
+         (String)((mask2 & 134217728) != 0 ? null : personContactId),
+         (Boolean)((mask2 & 268435456) != 0 ? null : isPersonAccount),
+         (String)((mask2 & 536870912) != 0 ? null : channelProgramName),
+         (String)((mask2 & 1073741824) != 0 ? null : channelProgramLevelName),
+         (String)((mask2 & -2147483648) != 0 ? null : personMailingStreet),
+         (String)((mask3 & 1) != 0 ? null : personMailingCity),
+         (String)((mask3 & 2) != 0 ? null : personMailingState),
+         (String)((mask3 & 4) != 0 ? null : personMailingPostalCode),
+         (String)((mask3 & 8) != 0 ? null : personMailingCountry),
+         (Account.PersonMailingStateCode)((mask3 & 16) != 0 ? null : personMailingStateCode),
+         (Account.PersonMailingCountryCode)((mask3 & 32) != 0 ? null : personMailingCountryCode),
+         (Double)((mask3 & 64) != 0 ? null : personMailingLatitude),
+         (Double)((mask3 & 128) != 0 ? null : personMailingLongitude),
+         (Account.PersonMailingGeocodeAccuracy)((mask3 & 256) != 0 ? null : personMailingGeocodeAccuracy),
+         (String)((mask3 & 512) != 0 ? null : personMailingAddress),
+         (String)((mask3 & 1024) != 0 ? null : personOtherStreet),
+         (String)((mask3 & 2048) != 0 ? null : personOtherCity),
+         (String)((mask3 & 4096) != 0 ? null : personOtherState),
+         (String)((mask3 & 8192) != 0 ? null : personOtherPostalCode),
+         (String)((mask3 & 16384) != 0 ? null : personOtherCountry),
+         (Account.PersonOtherStateCode)((mask3 & 32768) != 0 ? null : personOtherStateCode),
+         (Account.PersonOtherCountryCode)((mask3 & 65536) != 0 ? null : personOtherCountryCode),
+         (Double)((mask3 & 131072) != 0 ? null : personOtherLatitude),
+         (Double)((mask3 & 262144) != 0 ? null : personOtherLongitude),
+         (Account.PersonOtherGeocodeAccuracy)((mask3 & 524288) != 0 ? null : personOtherGeocodeAccuracy),
+         (String)((mask3 & 1048576) != 0 ? null : personOtherAddress),
+         (String)((mask3 & 2097152) != 0 ? null : personMobilePhone),
+         (String)((mask3 & 4194304) != 0 ? null : personHomePhone),
+         (String)((mask3 & 8388608) != 0 ? null : personOtherPhone),
+         (String)((mask3 & 16777216) != 0 ? null : personAssistantPhone),
+         (String)((mask3 & 33554432) != 0 ? null : personEmail),
+         (String)((mask3 & 67108864) != 0 ? null : personTitle),
+         (String)((mask3 & 134217728) != 0 ? null : personDepartment),
+         (String)((mask3 & 268435456) != 0 ? null : personAssistantName),
+         (Account.PersonLeadSource)((mask3 & 536870912) != 0 ? null : personLeadSource),
+         (LocalDate)((mask3 & 1073741824) != 0 ? null : personBirthdate),
+         (Boolean)((mask3 & -2147483648) != 0 ? null : personHasOptedOutOfEmail),
+         (Boolean)((mask4 & 1) != 0 ? null : personHasOptedOutOfFax),
+         (Boolean)((mask4 & 2) != 0 ? null : personDoNotCall),
+         (String)((mask4 & 4) != 0 ? null : personLastCURequestDate),
+         (String)((mask4 & 8) != 0 ? null : personLastCUUpdateDate),
+         (String)((mask4 & 16) != 0 ? null : personEmailBouncedReason),
+         (String)((mask4 & 32) != 0 ? null : personEmailBouncedDate),
+         (String)((mask4 & 64) != 0 ? null : jigsaw),
+         (String)((mask4 & 128) != 0 ? null : jigsawCompanyId),
+         (Account.AccountSource)((mask4 & 256) != 0 ? null : accountSource),
+         (String)((mask4 & 512) != 0 ? null : sicDesc),
+         (Account.AccountStatus)((mask4 & 1024) != 0 ? null : accountStatus),
+         (String)((mask4 & 2048) != 0 ? null : boschShipToNo),
+         (String)((mask4 & 4096) != 0 ? null : boschSoldToNo),
+         (String)((mask4 & 8192) != 0 ? null : boschTechRep),
+         (Account.CategoryBikeDealer)((mask4 & 16384) != 0 ? null : categoryBikeDealer),
+         (String)((mask4 & 32768) != 0 ? null : dangerousGoodsContact),
+         (Boolean)((mask4 & 65536) != 0 ? null : deliveryStop),
+         (Boolean)((mask4 & 131072) != 0 ? null : differenceToSpAddress),
+         (Account.ExpertStatus)((mask4 & 262144) != 0 ? null : expertStatus),
+         (String)((mask4 & 524288) != 0 ? null : extId),
+         (String)((mask4 & 1048576) != 0 ? null : facebook),
+         (String)((mask4 & 2097152) != 0 ? null : instagram),
+         (String)((mask4 & 4194304) != 0 ? null : mainServiceContact),
+         (String)((mask4 & 8388608) != 0 ? null : nameDuplicateSelection),
+         (String)((mask4 & 16777216) != 0 ? null : openingHours),
+         (String)((mask4 & 33554432) != 0 ? null : origin),
+         (Boolean)((mask4 & 67108864) != 0 ? null : preExchangePossible),
+         (Account.PreferredDefectComponentHandling)((mask4 & 134217728) != 0 ? null : preferredDefectComponentHandling),
+         (Account.ReasonForInactivity)((mask4 & 268435456) != 0 ? null : reasonForInactivity),
+         (Account.Region)((mask4 & 536870912) != 0 ? null : region),
+         (String)((mask4 & 1073741824) != 0 ? null : servicePartner),
+         (String)((mask4 & -2147483648) != 0 ? null : shopName),
+         (String)((mask5 & 1) != 0 ? null : spShipToNo),
+         (String)((mask5 & 2) != 0 ? null : spSoldToNo),
+         (String)((mask5 & 4) != 0 ? null : twitter),
+         (Double)((mask5 & 8) != 0 ? null : visitSoldToLocationLatitudeS),
+         (Double)((mask5 & 16) != 0 ? null : visitSoldToLocationLongitudeS),
+         (String)((mask5 & 32) != 0 ? null : visitSoldToLocation),
+         (Boolean)((mask5 & 64) != 0 ? null : abs),
+         (String)((mask5 & 128) != 0 ? null : accountVatZipCode),
+         (Boolean)((mask5 & 256) != 0 ? null : batteryRental),
+         (Boolean)((mask5 & 512) != 0 ? null : bikeRental),
+         (Boolean)((mask5 & 1024) != 0 ? null : brandIndependentService),
+         (Boolean)((mask5 & 2048) != 0 ? null : cobi),
+         (Double)((mask5 & 4096) != 0 ? null : dealerLocationLatitudeS),
+         (Double)((mask5 & 8192) != 0 ? null : dealerLocationLongitudeS),
+         (String)((mask5 & 16384) != 0 ? null : dealerLocation),
+         (Boolean)((mask5 & 32768) != 0 ? null : guidedTours),
+         (Boolean)((mask5 & 65536) != 0 ? null : hasWebBasedTraining),
+         (Boolean)((mask5 & 131072) != 0 ? null : homeDelivery),
+         (Boolean)((mask5 & 262144) != 0 ? null : kiox),
+         (Boolean)((mask5 & 524288) != 0 ? null : mobileWorkshop),
+         (Double)((mask5 & 1048576) != 0 ? null : customNumberOfEmployees),
+         (Boolean)((mask5 & 2097152) != 0 ? null : nyon),
+         (String)((mask5 & 4194304) != 0 ? null : obcTransmissionDate),
+         (Boolean)((mask5 & 8388608) != 0 ? null : pickup),
+         (Boolean)((mask5 & 16777216) != 0 ? null : rental),
+         (String)((mask5 & 33554432) != 0 ? null : responsiblePerson),
+         (String)((mask5 & 67108864) != 0 ? null : shopLogo),
+         (String)((mask5 & 134217728) != 0 ? null : shopPicture),
+         (Account.Territory)((mask5 & 268435456) != 0 ? null : territory),
+         (Boolean)((mask5 & 536870912) != 0 ? null : twentyFourHoursService),
+         (String)((mask5 & 1073741824) != 0 ? null : vatIdentificationNumber),
+         (String)((mask5 & -2147483648) != 0 ? null : visitToShopAddress),
+         (Double)((mask6 & 1) != 0 ? null : workingHour),
+         (String)((mask6 & 2) != 0 ? null : accountTypeDescription),
+         (Account.AccountType)((mask6 & 4) != 0 ? null : accountType),
+         (Boolean)((mask6 & 8) != 0 ? null : blockParticipationInDealerSearch),
+         (String)((mask6 & 16) != 0 ? null : brands),
+         (Boolean)((mask6 & 32) != 0 ? null : certifiedDealer),
+         (LocalDate)((mask6 & 64) != 0 ? null : certifiedUntil),
+         (Boolean)((mask6 & 128) != 0 ? null : connectApp),
+         (Double)((mask6 & 256) != 0 ? null : contactsCertifiedFor),
+         (Boolean)((mask6 & 512) != 0 ? null : createdFromLead),
+         (String)((mask6 & 1024) != 0 ? null : dynamicsAccountId),
+         (Boolean)((mask6 & 2048) != 0 ? null : flowApp),
+         (Double)((mask6 & 4096) != 0 ? null : maxAmountOfLicenses),
+         (String)((mask6 & 8192) != 0 ? null : participantInDealerSearch),
+         (String)((mask6 & 16384) != 0 ? null : participationDateInDealerSearch),
+         (Boolean)((mask6 & 32768) != 0 ? null : participationInDealerSearch),
+         (LocalDate)((mask6 & 65536) != 0 ? null : verifiedBySsb),
+         (String)((mask6 & 131072) != 0 ? null : extIdPc),
+         (Account.GenderPc)((mask6 & 262144) != 0 ? null : genderPc),
+         (String)((mask6 & 524288) != 0 ? null : globalBoschIdEmailPc),
+         (Account.LanguagePc)((mask6 & 1048576) != 0 ? null : languagePc),
+         (String)((mask6 & 2097152) != 0 ? null : mainBikeDealerPc),
+         (String)((mask6 & 4194304) != 0 ? null : nameDuplicateSelectionPc),
+         (Account.PortalRolesPc)((mask6 & 8388608) != 0 ? null : portalRolesPc),
+         (String)((mask6 & 16777216) != 0 ? null : termsAndConditionsAcceptedOnPc),
+         (String)((mask6 & 33554432) != 0 ? null : accountShippingAddressPc),
+         (String)((mask6 & 67108864) != 0 ? null : ciamFederationIdPc),
+         (Account.ContactConsumerSourcePc)((mask6 & 134217728) != 0 ? null : contactConsumerSourcePc),
+         (Account.ContactTypePc)((mask6 & 268435456) != 0 ? null : contactTypePc),
+         (Boolean)((mask6 & 536870912) != 0 ? null : dealerPortalAdminPc),
+         (Boolean)((mask6 & 1073741824) != 0 ? null : emailNewsletterPc),
+         (Boolean)((mask6 & -2147483648) != 0 ? null : hasWebBasedTrainingPc),
+         (Account.JobTitlePc)((mask7 & 1) != 0 ? null : jobTitlePc),
+         (String)((mask7 & 2) != 0 ? null : newsletterChangedOnPc),
+         (String)((mask7 & 4) != 0 ? null : obcTransmissionDatePc),
+         (String)((mask7 & 8) != 0 ? null : servicePartnerAccountNumberPc),
+         (LocalDate)((mask7 & 16) != 0 ? null : anonymizeDatePc),
+         (Boolean)((mask7 & 32) != 0 ? null : checkPortalUserPc),
+         (Account.ContactStatusPc)((mask7 & 64) != 0 ? null : contactStatusPc),
+         (String)((mask7 & 128) != 0 ? null : dynamicsContactIdPc),
+         (Boolean)((mask7 & 256) != 0 ? null : isAnonymizedPc),
+         (String)((mask7 & 512) != 0 ? null : lastLoginPc),
+         (String)((mask7 & 1024) != 0 ? null : portalIdmRolePc),
+         (String)((mask7 & 2048) != 0 ? null : portalUserErrorPc),
+         (String)((mask7 & 4096) != 0 ? null : portalUserPc),
+         (Account.ReasonForInactivityPc)((mask7 & 8192) != 0 ? null : reasonForInactivityPc)
       );
    }
 
@@ -4491,1253 +4491,1253 @@ public final class Account {
    }
 
    public static Account copy$default(
-      Account var0,
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      Account.Salutation var7,
-      String var8,
-      String var9,
-      Account.Type var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      String var16,
-      String var17,
-      Account.BillingStateCode var18,
-      Account.BillingCountryCode var19,
-      Double var20,
-      Double var21,
-      Account.BillingGeocodeAccuracy var22,
-      String var23,
-      String var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      Account.ShippingStateCode var29,
-      Account.ShippingCountryCode var30,
-      Double var31,
-      Double var32,
-      Account.ShippingGeocodeAccuracy var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      String var38,
-      String var39,
-      String var40,
-      Account.Industry var41,
-      String var42,
-      String var43,
-      Account.Ownership var44,
-      String var45,
-      String var46,
-      Account.Rating var47,
-      String var48,
-      String var49,
-      String var50,
-      String var51,
-      String var52,
-      String var53,
-      String var54,
-      LocalDate var55,
-      String var56,
-      String var57,
-      Boolean var58,
-      Boolean var59,
-      String var60,
-      Boolean var61,
-      String var62,
-      String var63,
-      String var64,
-      String var65,
-      String var66,
-      String var67,
-      String var68,
-      Account.PersonMailingStateCode var69,
-      Account.PersonMailingCountryCode var70,
-      Double var71,
-      Double var72,
-      Account.PersonMailingGeocodeAccuracy var73,
-      String var74,
-      String var75,
-      String var76,
-      String var77,
-      String var78,
-      String var79,
-      Account.PersonOtherStateCode var80,
-      Account.PersonOtherCountryCode var81,
-      Double var82,
-      Double var83,
-      Account.PersonOtherGeocodeAccuracy var84,
-      String var85,
-      String var86,
-      String var87,
-      String var88,
-      String var89,
-      String var90,
-      String var91,
-      String var92,
-      String var93,
-      Account.PersonLeadSource var94,
-      LocalDate var95,
-      Boolean var96,
-      Boolean var97,
-      Boolean var98,
-      String var99,
-      String var100,
-      String var101,
-      String var102,
-      String var103,
-      String var104,
-      Account.AccountSource var105,
-      String var106,
-      Account.AccountStatus var107,
-      String var108,
-      String var109,
-      String var110,
-      Account.CategoryBikeDealer var111,
-      String var112,
-      Boolean var113,
-      Boolean var114,
-      Account.ExpertStatus var115,
-      String var116,
-      String var117,
-      String var118,
-      String var119,
-      String var120,
-      String var121,
-      String var122,
-      Boolean var123,
-      Account.PreferredDefectComponentHandling var124,
-      Account.ReasonForInactivity var125,
-      Account.Region var126,
-      String var127,
-      String var128,
-      String var129,
-      String var130,
-      String var131,
-      Double var132,
-      Double var133,
-      String var134,
-      Boolean var135,
-      String var136,
-      Boolean var137,
-      Boolean var138,
-      Boolean var139,
-      Boolean var140,
-      Double var141,
-      Double var142,
-      String var143,
-      Boolean var144,
-      Boolean var145,
-      Boolean var146,
-      Boolean var147,
-      Boolean var148,
-      Double var149,
-      Boolean var150,
-      String var151,
-      Boolean var152,
-      Boolean var153,
-      String var154,
-      String var155,
-      String var156,
-      Account.Territory var157,
-      Boolean var158,
-      String var159,
-      String var160,
-      Double var161,
-      String var162,
-      Account.AccountType var163,
-      Boolean var164,
-      String var165,
-      Boolean var166,
-      LocalDate var167,
-      Boolean var168,
-      Double var169,
-      Boolean var170,
-      String var171,
-      Boolean var172,
-      Double var173,
-      String var174,
-      String var175,
-      Boolean var176,
-      LocalDate var177,
-      String var178,
-      Account.GenderPc var179,
-      String var180,
-      Account.LanguagePc var181,
-      String var182,
-      String var183,
-      Account.PortalRolesPc var184,
-      String var185,
-      String var186,
-      String var187,
-      Account.ContactConsumerSourcePc var188,
-      Account.ContactTypePc var189,
-      Boolean var190,
-      Boolean var191,
-      Boolean var192,
-      Account.JobTitlePc var193,
-      String var194,
-      String var195,
-      String var196,
-      LocalDate var197,
-      Boolean var198,
-      Account.ContactStatusPc var199,
-      String var200,
-      Boolean var201,
-      String var202,
-      String var203,
-      String var204,
-      String var205,
-      Account.ReasonForInactivityPc var206,
-      int var207,
-      int var208,
-      int var209,
-      int var210,
-      int var211,
-      int var212,
-      int var213,
-      Object var214
+      Account source,
+      String id,
+      Boolean isDeleted,
+      String masterRecordId,
+      String name,
+      String lastName,
+      String firstName,
+      Account.Salutation salutation,
+      String middleName,
+      String suffix,
+      Account.Type type,
+      String recordTypeId,
+      String parentId,
+      String billingStreet,
+      String billingCity,
+      String billingState,
+      String billingPostalCode,
+      String billingCountry,
+      Account.BillingStateCode billingStateCode,
+      Account.BillingCountryCode billingCountryCode,
+      Double billingLatitude,
+      Double billingLongitude,
+      Account.BillingGeocodeAccuracy billingGeocodeAccuracy,
+      String billingAddress,
+      String shippingStreet,
+      String shippingCity,
+      String shippingState,
+      String shippingPostalCode,
+      String shippingCountry,
+      Account.ShippingStateCode shippingStateCode,
+      Account.ShippingCountryCode shippingCountryCode,
+      Double shippingLatitude,
+      Double shippingLongitude,
+      Account.ShippingGeocodeAccuracy shippingGeocodeAccuracy,
+      String shippingAddress,
+      String phone,
+      String fax,
+      String accountNumber,
+      String website,
+      String photoUrl,
+      String sic,
+      Account.Industry industry,
+      String annualRevenue,
+      String numberOfEmployees,
+      Account.Ownership ownership,
+      String tickerSymbol,
+      String description,
+      Account.Rating rating,
+      String site,
+      String ownerId,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      LocalDate lastActivityDate,
+      String lastViewedDate,
+      String lastReferencedDate,
+      Boolean isPartner,
+      Boolean isCustomerPortal,
+      String personContactId,
+      Boolean isPersonAccount,
+      String channelProgramName,
+      String channelProgramLevelName,
+      String personMailingStreet,
+      String personMailingCity,
+      String personMailingState,
+      String personMailingPostalCode,
+      String personMailingCountry,
+      Account.PersonMailingStateCode personMailingStateCode,
+      Account.PersonMailingCountryCode personMailingCountryCode,
+      Double personMailingLatitude,
+      Double personMailingLongitude,
+      Account.PersonMailingGeocodeAccuracy personMailingGeocodeAccuracy,
+      String personMailingAddress,
+      String personOtherStreet,
+      String personOtherCity,
+      String personOtherState,
+      String personOtherPostalCode,
+      String personOtherCountry,
+      Account.PersonOtherStateCode personOtherStateCode,
+      Account.PersonOtherCountryCode personOtherCountryCode,
+      Double personOtherLatitude,
+      Double personOtherLongitude,
+      Account.PersonOtherGeocodeAccuracy personOtherGeocodeAccuracy,
+      String personOtherAddress,
+      String personMobilePhone,
+      String personHomePhone,
+      String personOtherPhone,
+      String personAssistantPhone,
+      String personEmail,
+      String personTitle,
+      String personDepartment,
+      String personAssistantName,
+      Account.PersonLeadSource personLeadSource,
+      LocalDate personBirthdate,
+      Boolean personHasOptedOutOfEmail,
+      Boolean personHasOptedOutOfFax,
+      Boolean personDoNotCall,
+      String personLastCURequestDate,
+      String personLastCUUpdateDate,
+      String personEmailBouncedReason,
+      String personEmailBouncedDate,
+      String jigsaw,
+      String jigsawCompanyId,
+      Account.AccountSource accountSource,
+      String sicDesc,
+      Account.AccountStatus accountStatus,
+      String boschShipToNo,
+      String boschSoldToNo,
+      String boschTechRep,
+      Account.CategoryBikeDealer categoryBikeDealer,
+      String dangerousGoodsContact,
+      Boolean deliveryStop,
+      Boolean differenceToSpAddress,
+      Account.ExpertStatus expertStatus,
+      String extId,
+      String facebook,
+      String instagram,
+      String mainServiceContact,
+      String nameDuplicateSelection,
+      String openingHours,
+      String origin,
+      Boolean preExchangePossible,
+      Account.PreferredDefectComponentHandling preferredDefectComponentHandling,
+      Account.ReasonForInactivity reasonForInactivity,
+      Account.Region region,
+      String servicePartner,
+      String shopName,
+      String spShipToNo,
+      String spSoldToNo,
+      String twitter,
+      Double visitSoldToLocationLatitudeS,
+      Double visitSoldToLocationLongitudeS,
+      String visitSoldToLocation,
+      Boolean abs,
+      String accountVatZipCode,
+      Boolean batteryRental,
+      Boolean bikeRental,
+      Boolean brandIndependentService,
+      Boolean cobi,
+      Double dealerLocationLatitudeS,
+      Double dealerLocationLongitudeS,
+      String dealerLocation,
+      Boolean guidedTours,
+      Boolean hasWebBasedTraining,
+      Boolean homeDelivery,
+      Boolean kiox,
+      Boolean mobileWorkshop,
+      Double customNumberOfEmployees,
+      Boolean nyon,
+      String obcTransmissionDate,
+      Boolean pickup,
+      Boolean rental,
+      String responsiblePerson,
+      String shopLogo,
+      String shopPicture,
+      Account.Territory territory,
+      Boolean twentyFourHoursService,
+      String vatIdentificationNumber,
+      String visitToShopAddress,
+      Double workingHour,
+      String accountTypeDescription,
+      Account.AccountType accountType,
+      Boolean blockParticipationInDealerSearch,
+      String brands,
+      Boolean certifiedDealer,
+      LocalDate certifiedUntil,
+      Boolean connectApp,
+      Double contactsCertifiedFor,
+      Boolean createdFromLead,
+      String dynamicsAccountId,
+      Boolean flowApp,
+      Double maxAmountOfLicenses,
+      String participantInDealerSearch,
+      String participationDateInDealerSearch,
+      Boolean participationInDealerSearch,
+      LocalDate verifiedBySsb,
+      String extIdPc,
+      Account.GenderPc genderPc,
+      String globalBoschIdEmailPc,
+      Account.LanguagePc languagePc,
+      String mainBikeDealerPc,
+      String nameDuplicateSelectionPc,
+      Account.PortalRolesPc portalRolesPc,
+      String termsAndConditionsAcceptedOnPc,
+      String accountShippingAddressPc,
+      String ciamFederationIdPc,
+      Account.ContactConsumerSourcePc contactConsumerSourcePc,
+      Account.ContactTypePc contactTypePc,
+      Boolean dealerPortalAdminPc,
+      Boolean emailNewsletterPc,
+      Boolean hasWebBasedTrainingPc,
+      Account.JobTitlePc jobTitlePc,
+      String newsletterChangedOnPc,
+      String obcTransmissionDatePc,
+      String servicePartnerAccountNumberPc,
+      LocalDate anonymizeDatePc,
+      Boolean checkPortalUserPc,
+      Account.ContactStatusPc contactStatusPc,
+      String dynamicsContactIdPc,
+      Boolean isAnonymizedPc,
+      String lastLoginPc,
+      String portalIdmRolePc,
+      String portalUserErrorPc,
+      String portalUserPc,
+      Account.ReasonForInactivityPc reasonForInactivityPc,
+      int mask1,
+      int mask2,
+      int mask3,
+      int mask4,
+      int mask5,
+      int mask6,
+      int mask7,
+      Object marker
    ) {
-      if ((var207 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask1 & 1) != 0) {
+         id = source.id;
       }
 
-      if ((var207 & 2) != 0) {
-         var2 = var0.isDeleted;
+      if ((mask1 & 2) != 0) {
+         isDeleted = source.isDeleted;
       }
 
-      if ((var207 & 4) != 0) {
-         var3 = var0.masterRecordId;
+      if ((mask1 & 4) != 0) {
+         masterRecordId = source.masterRecordId;
       }
 
-      if ((var207 & 8) != 0) {
-         var4 = var0.name;
+      if ((mask1 & 8) != 0) {
+         name = source.name;
       }
 
-      if ((var207 & 16) != 0) {
-         var5 = var0.lastName;
+      if ((mask1 & 16) != 0) {
+         lastName = source.lastName;
       }
 
-      if ((var207 & 32) != 0) {
-         var6 = var0.firstName;
+      if ((mask1 & 32) != 0) {
+         firstName = source.firstName;
       }
 
-      if ((var207 & 64) != 0) {
-         var7 = var0.salutation;
+      if ((mask1 & 64) != 0) {
+         salutation = source.salutation;
       }
 
-      if ((var207 & 128) != 0) {
-         var8 = var0.middleName;
+      if ((mask1 & 128) != 0) {
+         middleName = source.middleName;
       }
 
-      if ((var207 & 256) != 0) {
-         var9 = var0.suffix;
+      if ((mask1 & 256) != 0) {
+         suffix = source.suffix;
       }
 
-      if ((var207 & 512) != 0) {
-         var10 = var0.type;
+      if ((mask1 & 512) != 0) {
+         type = source.type;
       }
 
-      if ((var207 & 1024) != 0) {
-         var11 = var0.recordTypeId;
+      if ((mask1 & 1024) != 0) {
+         recordTypeId = source.recordTypeId;
       }
 
-      if ((var207 & 2048) != 0) {
-         var12 = var0.parentId;
+      if ((mask1 & 2048) != 0) {
+         parentId = source.parentId;
       }
 
-      if ((var207 & 4096) != 0) {
-         var13 = var0.billingStreet;
+      if ((mask1 & 4096) != 0) {
+         billingStreet = source.billingStreet;
       }
 
-      if ((var207 & 8192) != 0) {
-         var14 = var0.billingCity;
+      if ((mask1 & 8192) != 0) {
+         billingCity = source.billingCity;
       }
 
-      if ((var207 & 16384) != 0) {
-         var15 = var0.billingState;
+      if ((mask1 & 16384) != 0) {
+         billingState = source.billingState;
       }
 
-      if ((var207 & 32768) != 0) {
-         var16 = var0.billingPostalCode;
+      if ((mask1 & 32768) != 0) {
+         billingPostalCode = source.billingPostalCode;
       }
 
-      if ((var207 & 65536) != 0) {
-         var17 = var0.billingCountry;
+      if ((mask1 & 65536) != 0) {
+         billingCountry = source.billingCountry;
       }
 
-      if ((var207 & 131072) != 0) {
-         var18 = var0.billingStateCode;
+      if ((mask1 & 131072) != 0) {
+         billingStateCode = source.billingStateCode;
       }
 
-      if ((var207 & 262144) != 0) {
-         var19 = var0.billingCountryCode;
+      if ((mask1 & 262144) != 0) {
+         billingCountryCode = source.billingCountryCode;
       }
 
-      if ((var207 & 524288) != 0) {
-         var20 = var0.billingLatitude;
+      if ((mask1 & 524288) != 0) {
+         billingLatitude = source.billingLatitude;
       }
 
-      if ((var207 & 1048576) != 0) {
-         var21 = var0.billingLongitude;
+      if ((mask1 & 1048576) != 0) {
+         billingLongitude = source.billingLongitude;
       }
 
-      if ((var207 & 2097152) != 0) {
-         var22 = var0.billingGeocodeAccuracy;
+      if ((mask1 & 2097152) != 0) {
+         billingGeocodeAccuracy = source.billingGeocodeAccuracy;
       }
 
-      if ((var207 & 4194304) != 0) {
-         var23 = var0.billingAddress;
+      if ((mask1 & 4194304) != 0) {
+         billingAddress = source.billingAddress;
       }
 
-      if ((var207 & 8388608) != 0) {
-         var24 = var0.shippingStreet;
+      if ((mask1 & 8388608) != 0) {
+         shippingStreet = source.shippingStreet;
       }
 
-      if ((var207 & 16777216) != 0) {
-         var25 = var0.shippingCity;
+      if ((mask1 & 16777216) != 0) {
+         shippingCity = source.shippingCity;
       }
 
-      if ((var207 & 33554432) != 0) {
-         var26 = var0.shippingState;
+      if ((mask1 & 33554432) != 0) {
+         shippingState = source.shippingState;
       }
 
-      if ((var207 & 67108864) != 0) {
-         var27 = var0.shippingPostalCode;
+      if ((mask1 & 67108864) != 0) {
+         shippingPostalCode = source.shippingPostalCode;
       }
 
-      if ((var207 & 134217728) != 0) {
-         var28 = var0.shippingCountry;
+      if ((mask1 & 134217728) != 0) {
+         shippingCountry = source.shippingCountry;
       }
 
-      if ((var207 & 268435456) != 0) {
-         var29 = var0.shippingStateCode;
+      if ((mask1 & 268435456) != 0) {
+         shippingStateCode = source.shippingStateCode;
       }
 
-      if ((var207 & 536870912) != 0) {
-         var30 = var0.shippingCountryCode;
+      if ((mask1 & 536870912) != 0) {
+         shippingCountryCode = source.shippingCountryCode;
       }
 
-      if ((var207 & 1073741824) != 0) {
-         var31 = var0.shippingLatitude;
+      if ((mask1 & 1073741824) != 0) {
+         shippingLatitude = source.shippingLatitude;
       }
 
-      if ((var207 & -2147483648) != 0) {
-         var32 = var0.shippingLongitude;
+      if ((mask1 & -2147483648) != 0) {
+         shippingLongitude = source.shippingLongitude;
       }
 
-      if ((var208 & 1) != 0) {
-         var33 = var0.shippingGeocodeAccuracy;
+      if ((mask2 & 1) != 0) {
+         shippingGeocodeAccuracy = source.shippingGeocodeAccuracy;
       }
 
-      if ((var208 & 2) != 0) {
-         var34 = var0.shippingAddress;
+      if ((mask2 & 2) != 0) {
+         shippingAddress = source.shippingAddress;
       }
 
-      if ((var208 & 4) != 0) {
-         var35 = var0.phone;
+      if ((mask2 & 4) != 0) {
+         phone = source.phone;
       }
 
-      if ((var208 & 8) != 0) {
-         var36 = var0.fax;
+      if ((mask2 & 8) != 0) {
+         fax = source.fax;
       }
 
-      if ((var208 & 16) != 0) {
-         var37 = var0.accountNumber;
+      if ((mask2 & 16) != 0) {
+         accountNumber = source.accountNumber;
       }
 
-      if ((var208 & 32) != 0) {
-         var38 = var0.website;
+      if ((mask2 & 32) != 0) {
+         website = source.website;
       }
 
-      if ((var208 & 64) != 0) {
-         var39 = var0.photoUrl;
+      if ((mask2 & 64) != 0) {
+         photoUrl = source.photoUrl;
       }
 
-      if ((var208 & 128) != 0) {
-         var40 = var0.sic;
+      if ((mask2 & 128) != 0) {
+         sic = source.sic;
       }
 
-      if ((var208 & 256) != 0) {
-         var41 = var0.industry;
+      if ((mask2 & 256) != 0) {
+         industry = source.industry;
       }
 
-      if ((var208 & 512) != 0) {
-         var42 = var0.annualRevenue;
+      if ((mask2 & 512) != 0) {
+         annualRevenue = source.annualRevenue;
       }
 
-      if ((var208 & 1024) != 0) {
-         var43 = var0.numberOfEmployees;
+      if ((mask2 & 1024) != 0) {
+         numberOfEmployees = source.numberOfEmployees;
       }
 
-      if ((var208 & 2048) != 0) {
-         var44 = var0.ownership;
+      if ((mask2 & 2048) != 0) {
+         ownership = source.ownership;
       }
 
-      if ((var208 & 4096) != 0) {
-         var45 = var0.tickerSymbol;
+      if ((mask2 & 4096) != 0) {
+         tickerSymbol = source.tickerSymbol;
       }
 
-      if ((var208 & 8192) != 0) {
-         var46 = var0.description;
+      if ((mask2 & 8192) != 0) {
+         description = source.description;
       }
 
-      if ((var208 & 16384) != 0) {
-         var47 = var0.rating;
+      if ((mask2 & 16384) != 0) {
+         rating = source.rating;
       }
 
-      if ((var208 & 32768) != 0) {
-         var48 = var0.site;
+      if ((mask2 & 32768) != 0) {
+         site = source.site;
       }
 
-      if ((var208 & 65536) != 0) {
-         var49 = var0.ownerId;
+      if ((mask2 & 65536) != 0) {
+         ownerId = source.ownerId;
       }
 
-      if ((var208 & 131072) != 0) {
-         var50 = var0.createdDate;
+      if ((mask2 & 131072) != 0) {
+         createdDate = source.createdDate;
       }
 
-      if ((var208 & 262144) != 0) {
-         var51 = var0.createdById;
+      if ((mask2 & 262144) != 0) {
+         createdById = source.createdById;
       }
 
-      if ((var208 & 524288) != 0) {
-         var52 = var0.lastModifiedDate;
+      if ((mask2 & 524288) != 0) {
+         lastModifiedDate = source.lastModifiedDate;
       }
 
-      if ((var208 & 1048576) != 0) {
-         var53 = var0.lastModifiedById;
+      if ((mask2 & 1048576) != 0) {
+         lastModifiedById = source.lastModifiedById;
       }
 
-      if ((var208 & 2097152) != 0) {
-         var54 = var0.systemModstamp;
+      if ((mask2 & 2097152) != 0) {
+         systemModstamp = source.systemModstamp;
       }
 
-      if ((var208 & 4194304) != 0) {
-         var55 = var0.lastActivityDate;
+      if ((mask2 & 4194304) != 0) {
+         lastActivityDate = source.lastActivityDate;
       }
 
-      if ((var208 & 8388608) != 0) {
-         var56 = var0.lastViewedDate;
+      if ((mask2 & 8388608) != 0) {
+         lastViewedDate = source.lastViewedDate;
       }
 
-      if ((var208 & 16777216) != 0) {
-         var57 = var0.lastReferencedDate;
+      if ((mask2 & 16777216) != 0) {
+         lastReferencedDate = source.lastReferencedDate;
       }
 
-      if ((var208 & 33554432) != 0) {
-         var58 = var0.isPartner;
+      if ((mask2 & 33554432) != 0) {
+         isPartner = source.isPartner;
       }
 
-      if ((var208 & 67108864) != 0) {
-         var59 = var0.isCustomerPortal;
+      if ((mask2 & 67108864) != 0) {
+         isCustomerPortal = source.isCustomerPortal;
       }
 
-      if ((var208 & 134217728) != 0) {
-         var60 = var0.personContactId;
+      if ((mask2 & 134217728) != 0) {
+         personContactId = source.personContactId;
       }
 
-      if ((var208 & 268435456) != 0) {
-         var61 = var0.isPersonAccount;
+      if ((mask2 & 268435456) != 0) {
+         isPersonAccount = source.isPersonAccount;
       }
 
-      if ((var208 & 536870912) != 0) {
-         var62 = var0.channelProgramName;
+      if ((mask2 & 536870912) != 0) {
+         channelProgramName = source.channelProgramName;
       }
 
-      if ((var208 & 1073741824) != 0) {
-         var63 = var0.channelProgramLevelName;
+      if ((mask2 & 1073741824) != 0) {
+         channelProgramLevelName = source.channelProgramLevelName;
       }
 
-      if ((var208 & -2147483648) != 0) {
-         var64 = var0.personMailingStreet;
+      if ((mask2 & -2147483648) != 0) {
+         personMailingStreet = source.personMailingStreet;
       }
 
-      if ((var209 & 1) != 0) {
-         var65 = var0.personMailingCity;
+      if ((mask3 & 1) != 0) {
+         personMailingCity = source.personMailingCity;
       }
 
-      if ((var209 & 2) != 0) {
-         var66 = var0.personMailingState;
+      if ((mask3 & 2) != 0) {
+         personMailingState = source.personMailingState;
       }
 
-      if ((var209 & 4) != 0) {
-         var67 = var0.personMailingPostalCode;
+      if ((mask3 & 4) != 0) {
+         personMailingPostalCode = source.personMailingPostalCode;
       }
 
-      if ((var209 & 8) != 0) {
-         var68 = var0.personMailingCountry;
+      if ((mask3 & 8) != 0) {
+         personMailingCountry = source.personMailingCountry;
       }
 
-      if ((var209 & 16) != 0) {
-         var69 = var0.personMailingStateCode;
+      if ((mask3 & 16) != 0) {
+         personMailingStateCode = source.personMailingStateCode;
       }
 
-      if ((var209 & 32) != 0) {
-         var70 = var0.personMailingCountryCode;
+      if ((mask3 & 32) != 0) {
+         personMailingCountryCode = source.personMailingCountryCode;
       }
 
-      if ((var209 & 64) != 0) {
-         var71 = var0.personMailingLatitude;
+      if ((mask3 & 64) != 0) {
+         personMailingLatitude = source.personMailingLatitude;
       }
 
-      if ((var209 & 128) != 0) {
-         var72 = var0.personMailingLongitude;
+      if ((mask3 & 128) != 0) {
+         personMailingLongitude = source.personMailingLongitude;
       }
 
-      if ((var209 & 256) != 0) {
-         var73 = var0.personMailingGeocodeAccuracy;
+      if ((mask3 & 256) != 0) {
+         personMailingGeocodeAccuracy = source.personMailingGeocodeAccuracy;
       }
 
-      if ((var209 & 512) != 0) {
-         var74 = var0.personMailingAddress;
+      if ((mask3 & 512) != 0) {
+         personMailingAddress = source.personMailingAddress;
       }
 
-      if ((var209 & 1024) != 0) {
-         var75 = var0.personOtherStreet;
+      if ((mask3 & 1024) != 0) {
+         personOtherStreet = source.personOtherStreet;
       }
 
-      if ((var209 & 2048) != 0) {
-         var76 = var0.personOtherCity;
+      if ((mask3 & 2048) != 0) {
+         personOtherCity = source.personOtherCity;
       }
 
-      if ((var209 & 4096) != 0) {
-         var77 = var0.personOtherState;
+      if ((mask3 & 4096) != 0) {
+         personOtherState = source.personOtherState;
       }
 
-      if ((var209 & 8192) != 0) {
-         var78 = var0.personOtherPostalCode;
+      if ((mask3 & 8192) != 0) {
+         personOtherPostalCode = source.personOtherPostalCode;
       }
 
-      if ((var209 & 16384) != 0) {
-         var79 = var0.personOtherCountry;
+      if ((mask3 & 16384) != 0) {
+         personOtherCountry = source.personOtherCountry;
       }
 
-      if ((var209 & 32768) != 0) {
-         var80 = var0.personOtherStateCode;
+      if ((mask3 & 32768) != 0) {
+         personOtherStateCode = source.personOtherStateCode;
       }
 
-      if ((var209 & 65536) != 0) {
-         var81 = var0.personOtherCountryCode;
+      if ((mask3 & 65536) != 0) {
+         personOtherCountryCode = source.personOtherCountryCode;
       }
 
-      if ((var209 & 131072) != 0) {
-         var82 = var0.personOtherLatitude;
+      if ((mask3 & 131072) != 0) {
+         personOtherLatitude = source.personOtherLatitude;
       }
 
-      if ((var209 & 262144) != 0) {
-         var83 = var0.personOtherLongitude;
+      if ((mask3 & 262144) != 0) {
+         personOtherLongitude = source.personOtherLongitude;
       }
 
-      if ((var209 & 524288) != 0) {
-         var84 = var0.personOtherGeocodeAccuracy;
+      if ((mask3 & 524288) != 0) {
+         personOtherGeocodeAccuracy = source.personOtherGeocodeAccuracy;
       }
 
-      if ((var209 & 1048576) != 0) {
-         var85 = var0.personOtherAddress;
+      if ((mask3 & 1048576) != 0) {
+         personOtherAddress = source.personOtherAddress;
       }
 
-      if ((var209 & 2097152) != 0) {
-         var86 = var0.personMobilePhone;
+      if ((mask3 & 2097152) != 0) {
+         personMobilePhone = source.personMobilePhone;
       }
 
-      if ((var209 & 4194304) != 0) {
-         var87 = var0.personHomePhone;
+      if ((mask3 & 4194304) != 0) {
+         personHomePhone = source.personHomePhone;
       }
 
-      if ((var209 & 8388608) != 0) {
-         var88 = var0.personOtherPhone;
+      if ((mask3 & 8388608) != 0) {
+         personOtherPhone = source.personOtherPhone;
       }
 
-      if ((var209 & 16777216) != 0) {
-         var89 = var0.personAssistantPhone;
+      if ((mask3 & 16777216) != 0) {
+         personAssistantPhone = source.personAssistantPhone;
       }
 
-      if ((var209 & 33554432) != 0) {
-         var90 = var0.personEmail;
+      if ((mask3 & 33554432) != 0) {
+         personEmail = source.personEmail;
       }
 
-      if ((var209 & 67108864) != 0) {
-         var91 = var0.personTitle;
+      if ((mask3 & 67108864) != 0) {
+         personTitle = source.personTitle;
       }
 
-      if ((var209 & 134217728) != 0) {
-         var92 = var0.personDepartment;
+      if ((mask3 & 134217728) != 0) {
+         personDepartment = source.personDepartment;
       }
 
-      if ((var209 & 268435456) != 0) {
-         var93 = var0.personAssistantName;
+      if ((mask3 & 268435456) != 0) {
+         personAssistantName = source.personAssistantName;
       }
 
-      if ((var209 & 536870912) != 0) {
-         var94 = var0.personLeadSource;
+      if ((mask3 & 536870912) != 0) {
+         personLeadSource = source.personLeadSource;
       }
 
-      if ((var209 & 1073741824) != 0) {
-         var95 = var0.personBirthdate;
+      if ((mask3 & 1073741824) != 0) {
+         personBirthdate = source.personBirthdate;
       }
 
-      if ((var209 & -2147483648) != 0) {
-         var96 = var0.personHasOptedOutOfEmail;
+      if ((mask3 & -2147483648) != 0) {
+         personHasOptedOutOfEmail = source.personHasOptedOutOfEmail;
       }
 
-      if ((var210 & 1) != 0) {
-         var97 = var0.personHasOptedOutOfFax;
+      if ((mask4 & 1) != 0) {
+         personHasOptedOutOfFax = source.personHasOptedOutOfFax;
       }
 
-      if ((var210 & 2) != 0) {
-         var98 = var0.personDoNotCall;
+      if ((mask4 & 2) != 0) {
+         personDoNotCall = source.personDoNotCall;
       }
 
-      if ((var210 & 4) != 0) {
-         var99 = var0.personLastCURequestDate;
+      if ((mask4 & 4) != 0) {
+         personLastCURequestDate = source.personLastCURequestDate;
       }
 
-      if ((var210 & 8) != 0) {
-         var100 = var0.personLastCUUpdateDate;
+      if ((mask4 & 8) != 0) {
+         personLastCUUpdateDate = source.personLastCUUpdateDate;
       }
 
-      if ((var210 & 16) != 0) {
-         var101 = var0.personEmailBouncedReason;
+      if ((mask4 & 16) != 0) {
+         personEmailBouncedReason = source.personEmailBouncedReason;
       }
 
-      if ((var210 & 32) != 0) {
-         var102 = var0.personEmailBouncedDate;
+      if ((mask4 & 32) != 0) {
+         personEmailBouncedDate = source.personEmailBouncedDate;
       }
 
-      if ((var210 & 64) != 0) {
-         var103 = var0.jigsaw;
+      if ((mask4 & 64) != 0) {
+         jigsaw = source.jigsaw;
       }
 
-      if ((var210 & 128) != 0) {
-         var104 = var0.jigsawCompanyId;
+      if ((mask4 & 128) != 0) {
+         jigsawCompanyId = source.jigsawCompanyId;
       }
 
-      if ((var210 & 256) != 0) {
-         var105 = var0.accountSource;
+      if ((mask4 & 256) != 0) {
+         accountSource = source.accountSource;
       }
 
-      if ((var210 & 512) != 0) {
-         var106 = var0.sicDesc;
+      if ((mask4 & 512) != 0) {
+         sicDesc = source.sicDesc;
       }
 
-      if ((var210 & 1024) != 0) {
-         var107 = var0.accountStatus;
+      if ((mask4 & 1024) != 0) {
+         accountStatus = source.accountStatus;
       }
 
-      if ((var210 & 2048) != 0) {
-         var108 = var0.boschShipToNo;
+      if ((mask4 & 2048) != 0) {
+         boschShipToNo = source.boschShipToNo;
       }
 
-      if ((var210 & 4096) != 0) {
-         var109 = var0.boschSoldToNo;
+      if ((mask4 & 4096) != 0) {
+         boschSoldToNo = source.boschSoldToNo;
       }
 
-      if ((var210 & 8192) != 0) {
-         var110 = var0.boschTechRep;
+      if ((mask4 & 8192) != 0) {
+         boschTechRep = source.boschTechRep;
       }
 
-      if ((var210 & 16384) != 0) {
-         var111 = var0.categoryBikeDealer;
+      if ((mask4 & 16384) != 0) {
+         categoryBikeDealer = source.categoryBikeDealer;
       }
 
-      if ((var210 & 32768) != 0) {
-         var112 = var0.dangerousGoodsContact;
+      if ((mask4 & 32768) != 0) {
+         dangerousGoodsContact = source.dangerousGoodsContact;
       }
 
-      if ((var210 & 65536) != 0) {
-         var113 = var0.deliveryStop;
+      if ((mask4 & 65536) != 0) {
+         deliveryStop = source.deliveryStop;
       }
 
-      if ((var210 & 131072) != 0) {
-         var114 = var0.differenceToSpAddress;
+      if ((mask4 & 131072) != 0) {
+         differenceToSpAddress = source.differenceToSpAddress;
       }
 
-      if ((var210 & 262144) != 0) {
-         var115 = var0.expertStatus;
+      if ((mask4 & 262144) != 0) {
+         expertStatus = source.expertStatus;
       }
 
-      if ((var210 & 524288) != 0) {
-         var116 = var0.extId;
+      if ((mask4 & 524288) != 0) {
+         extId = source.extId;
       }
 
-      if ((var210 & 1048576) != 0) {
-         var117 = var0.facebook;
+      if ((mask4 & 1048576) != 0) {
+         facebook = source.facebook;
       }
 
-      if ((var210 & 2097152) != 0) {
-         var118 = var0.instagram;
+      if ((mask4 & 2097152) != 0) {
+         instagram = source.instagram;
       }
 
-      if ((var210 & 4194304) != 0) {
-         var119 = var0.mainServiceContact;
+      if ((mask4 & 4194304) != 0) {
+         mainServiceContact = source.mainServiceContact;
       }
 
-      if ((var210 & 8388608) != 0) {
-         var120 = var0.nameDuplicateSelection;
+      if ((mask4 & 8388608) != 0) {
+         nameDuplicateSelection = source.nameDuplicateSelection;
       }
 
-      if ((var210 & 16777216) != 0) {
-         var121 = var0.openingHours;
+      if ((mask4 & 16777216) != 0) {
+         openingHours = source.openingHours;
       }
 
-      if ((var210 & 33554432) != 0) {
-         var122 = var0.origin;
+      if ((mask4 & 33554432) != 0) {
+         origin = source.origin;
       }
 
-      if ((var210 & 67108864) != 0) {
-         var123 = var0.preExchangePossible;
+      if ((mask4 & 67108864) != 0) {
+         preExchangePossible = source.preExchangePossible;
       }
 
-      if ((var210 & 134217728) != 0) {
-         var124 = var0.preferredDefectComponentHandling;
+      if ((mask4 & 134217728) != 0) {
+         preferredDefectComponentHandling = source.preferredDefectComponentHandling;
       }
 
-      if ((var210 & 268435456) != 0) {
-         var125 = var0.reasonForInactivity;
+      if ((mask4 & 268435456) != 0) {
+         reasonForInactivity = source.reasonForInactivity;
       }
 
-      if ((var210 & 536870912) != 0) {
-         var126 = var0.region;
+      if ((mask4 & 536870912) != 0) {
+         region = source.region;
       }
 
-      if ((var210 & 1073741824) != 0) {
-         var127 = var0.servicePartner;
+      if ((mask4 & 1073741824) != 0) {
+         servicePartner = source.servicePartner;
       }
 
-      if ((var210 & -2147483648) != 0) {
-         var128 = var0.shopName;
+      if ((mask4 & -2147483648) != 0) {
+         shopName = source.shopName;
       }
 
-      if ((var211 & 1) != 0) {
-         var129 = var0.spShipToNo;
+      if ((mask5 & 1) != 0) {
+         spShipToNo = source.spShipToNo;
       }
 
-      if ((var211 & 2) != 0) {
-         var130 = var0.spSoldToNo;
+      if ((mask5 & 2) != 0) {
+         spSoldToNo = source.spSoldToNo;
       }
 
-      if ((var211 & 4) != 0) {
-         var131 = var0.twitter;
+      if ((mask5 & 4) != 0) {
+         twitter = source.twitter;
       }
 
-      if ((var211 & 8) != 0) {
-         var132 = var0.visitSoldToLocationLatitudeS;
+      if ((mask5 & 8) != 0) {
+         visitSoldToLocationLatitudeS = source.visitSoldToLocationLatitudeS;
       }
 
-      if ((var211 & 16) != 0) {
-         var133 = var0.visitSoldToLocationLongitudeS;
+      if ((mask5 & 16) != 0) {
+         visitSoldToLocationLongitudeS = source.visitSoldToLocationLongitudeS;
       }
 
-      if ((var211 & 32) != 0) {
-         var134 = var0.visitSoldToLocation;
+      if ((mask5 & 32) != 0) {
+         visitSoldToLocation = source.visitSoldToLocation;
       }
 
-      if ((var211 & 64) != 0) {
-         var135 = var0.abs;
+      if ((mask5 & 64) != 0) {
+         abs = source.abs;
       }
 
-      if ((var211 & 128) != 0) {
-         var136 = var0.accountVatZipCode;
+      if ((mask5 & 128) != 0) {
+         accountVatZipCode = source.accountVatZipCode;
       }
 
-      if ((var211 & 256) != 0) {
-         var137 = var0.batteryRental;
+      if ((mask5 & 256) != 0) {
+         batteryRental = source.batteryRental;
       }
 
-      if ((var211 & 512) != 0) {
-         var138 = var0.bikeRental;
+      if ((mask5 & 512) != 0) {
+         bikeRental = source.bikeRental;
       }
 
-      if ((var211 & 1024) != 0) {
-         var139 = var0.brandIndependentService;
+      if ((mask5 & 1024) != 0) {
+         brandIndependentService = source.brandIndependentService;
       }
 
-      if ((var211 & 2048) != 0) {
-         var140 = var0.cobi;
+      if ((mask5 & 2048) != 0) {
+         cobi = source.cobi;
       }
 
-      if ((var211 & 4096) != 0) {
-         var141 = var0.dealerLocationLatitudeS;
+      if ((mask5 & 4096) != 0) {
+         dealerLocationLatitudeS = source.dealerLocationLatitudeS;
       }
 
-      if ((var211 & 8192) != 0) {
-         var142 = var0.dealerLocationLongitudeS;
+      if ((mask5 & 8192) != 0) {
+         dealerLocationLongitudeS = source.dealerLocationLongitudeS;
       }
 
-      if ((var211 & 16384) != 0) {
-         var143 = var0.dealerLocation;
+      if ((mask5 & 16384) != 0) {
+         dealerLocation = source.dealerLocation;
       }
 
-      if ((var211 & 32768) != 0) {
-         var144 = var0.guidedTours;
+      if ((mask5 & 32768) != 0) {
+         guidedTours = source.guidedTours;
       }
 
-      if ((var211 & 65536) != 0) {
-         var145 = var0.hasWebBasedTraining;
+      if ((mask5 & 65536) != 0) {
+         hasWebBasedTraining = source.hasWebBasedTraining;
       }
 
-      if ((var211 & 131072) != 0) {
-         var146 = var0.homeDelivery;
+      if ((mask5 & 131072) != 0) {
+         homeDelivery = source.homeDelivery;
       }
 
-      if ((var211 & 262144) != 0) {
-         var147 = var0.kiox;
+      if ((mask5 & 262144) != 0) {
+         kiox = source.kiox;
       }
 
-      if ((var211 & 524288) != 0) {
-         var148 = var0.mobileWorkshop;
+      if ((mask5 & 524288) != 0) {
+         mobileWorkshop = source.mobileWorkshop;
       }
 
-      if ((var211 & 1048576) != 0) {
-         var149 = var0.customNumberOfEmployees;
+      if ((mask5 & 1048576) != 0) {
+         customNumberOfEmployees = source.customNumberOfEmployees;
       }
 
-      if ((var211 & 2097152) != 0) {
-         var150 = var0.nyon;
+      if ((mask5 & 2097152) != 0) {
+         nyon = source.nyon;
       }
 
-      if ((var211 & 4194304) != 0) {
-         var151 = var0.obcTransmissionDate;
+      if ((mask5 & 4194304) != 0) {
+         obcTransmissionDate = source.obcTransmissionDate;
       }
 
-      if ((var211 & 8388608) != 0) {
-         var152 = var0.pickup;
+      if ((mask5 & 8388608) != 0) {
+         pickup = source.pickup;
       }
 
-      if ((var211 & 16777216) != 0) {
-         var153 = var0.rental;
+      if ((mask5 & 16777216) != 0) {
+         rental = source.rental;
       }
 
-      if ((var211 & 33554432) != 0) {
-         var154 = var0.responsiblePerson;
+      if ((mask5 & 33554432) != 0) {
+         responsiblePerson = source.responsiblePerson;
       }
 
-      if ((var211 & 67108864) != 0) {
-         var155 = var0.shopLogo;
+      if ((mask5 & 67108864) != 0) {
+         shopLogo = source.shopLogo;
       }
 
-      if ((var211 & 134217728) != 0) {
-         var156 = var0.shopPicture;
+      if ((mask5 & 134217728) != 0) {
+         shopPicture = source.shopPicture;
       }
 
-      if ((var211 & 268435456) != 0) {
-         var157 = var0.territory;
+      if ((mask5 & 268435456) != 0) {
+         territory = source.territory;
       }
 
-      if ((var211 & 536870912) != 0) {
-         var158 = var0.twentyFourHoursService;
+      if ((mask5 & 536870912) != 0) {
+         twentyFourHoursService = source.twentyFourHoursService;
       }
 
-      if ((var211 & 1073741824) != 0) {
-         var159 = var0.vatIdentificationNumber;
+      if ((mask5 & 1073741824) != 0) {
+         vatIdentificationNumber = source.vatIdentificationNumber;
       }
 
-      if ((var211 & -2147483648) != 0) {
-         var160 = var0.visitToShopAddress;
+      if ((mask5 & -2147483648) != 0) {
+         visitToShopAddress = source.visitToShopAddress;
       }
 
-      if ((var212 & 1) != 0) {
-         var161 = var0.workingHour;
+      if ((mask6 & 1) != 0) {
+         workingHour = source.workingHour;
       }
 
-      if ((var212 & 2) != 0) {
-         var162 = var0.accountTypeDescription;
+      if ((mask6 & 2) != 0) {
+         accountTypeDescription = source.accountTypeDescription;
       }
 
-      if ((var212 & 4) != 0) {
-         var163 = var0.accountType;
+      if ((mask6 & 4) != 0) {
+         accountType = source.accountType;
       }
 
-      if ((var212 & 8) != 0) {
-         var164 = var0.blockParticipationInDealerSearch;
+      if ((mask6 & 8) != 0) {
+         blockParticipationInDealerSearch = source.blockParticipationInDealerSearch;
       }
 
-      if ((var212 & 16) != 0) {
-         var165 = var0.brands;
+      if ((mask6 & 16) != 0) {
+         brands = source.brands;
       }
 
-      if ((var212 & 32) != 0) {
-         var166 = var0.certifiedDealer;
+      if ((mask6 & 32) != 0) {
+         certifiedDealer = source.certifiedDealer;
       }
 
-      if ((var212 & 64) != 0) {
-         var167 = var0.certifiedUntil;
+      if ((mask6 & 64) != 0) {
+         certifiedUntil = source.certifiedUntil;
       }
 
-      if ((var212 & 128) != 0) {
-         var168 = var0.connectApp;
+      if ((mask6 & 128) != 0) {
+         connectApp = source.connectApp;
       }
 
-      if ((var212 & 256) != 0) {
-         var169 = var0.contactsCertifiedFor;
+      if ((mask6 & 256) != 0) {
+         contactsCertifiedFor = source.contactsCertifiedFor;
       }
 
-      if ((var212 & 512) != 0) {
-         var170 = var0.createdFromLead;
+      if ((mask6 & 512) != 0) {
+         createdFromLead = source.createdFromLead;
       }
 
-      if ((var212 & 1024) != 0) {
-         var171 = var0.dynamicsAccountId;
+      if ((mask6 & 1024) != 0) {
+         dynamicsAccountId = source.dynamicsAccountId;
       }
 
-      if ((var212 & 2048) != 0) {
-         var172 = var0.flowApp;
+      if ((mask6 & 2048) != 0) {
+         flowApp = source.flowApp;
       }
 
-      if ((var212 & 4096) != 0) {
-         var173 = var0.maxAmountOfLicenses;
+      if ((mask6 & 4096) != 0) {
+         maxAmountOfLicenses = source.maxAmountOfLicenses;
       }
 
-      if ((var212 & 8192) != 0) {
-         var174 = var0.participantInDealerSearch;
+      if ((mask6 & 8192) != 0) {
+         participantInDealerSearch = source.participantInDealerSearch;
       }
 
-      if ((var212 & 16384) != 0) {
-         var175 = var0.participationDateInDealerSearch;
+      if ((mask6 & 16384) != 0) {
+         participationDateInDealerSearch = source.participationDateInDealerSearch;
       }
 
-      if ((var212 & 32768) != 0) {
-         var176 = var0.participationInDealerSearch;
+      if ((mask6 & 32768) != 0) {
+         participationInDealerSearch = source.participationInDealerSearch;
       }
 
-      if ((var212 & 65536) != 0) {
-         var177 = var0.verifiedBySsb;
+      if ((mask6 & 65536) != 0) {
+         verifiedBySsb = source.verifiedBySsb;
       }
 
-      if ((var212 & 131072) != 0) {
-         var178 = var0.extIdPc;
+      if ((mask6 & 131072) != 0) {
+         extIdPc = source.extIdPc;
       }
 
-      if ((var212 & 262144) != 0) {
-         var179 = var0.genderPc;
+      if ((mask6 & 262144) != 0) {
+         genderPc = source.genderPc;
       }
 
-      if ((var212 & 524288) != 0) {
-         var180 = var0.globalBoschIdEmailPc;
+      if ((mask6 & 524288) != 0) {
+         globalBoschIdEmailPc = source.globalBoschIdEmailPc;
       }
 
-      if ((var212 & 1048576) != 0) {
-         var181 = var0.languagePc;
+      if ((mask6 & 1048576) != 0) {
+         languagePc = source.languagePc;
       }
 
-      if ((var212 & 2097152) != 0) {
-         var182 = var0.mainBikeDealerPc;
+      if ((mask6 & 2097152) != 0) {
+         mainBikeDealerPc = source.mainBikeDealerPc;
       }
 
-      if ((var212 & 4194304) != 0) {
-         var183 = var0.nameDuplicateSelectionPc;
+      if ((mask6 & 4194304) != 0) {
+         nameDuplicateSelectionPc = source.nameDuplicateSelectionPc;
       }
 
-      if ((var212 & 8388608) != 0) {
-         var184 = var0.portalRolesPc;
+      if ((mask6 & 8388608) != 0) {
+         portalRolesPc = source.portalRolesPc;
       }
 
-      if ((var212 & 16777216) != 0) {
-         var185 = var0.termsAndConditionsAcceptedOnPc;
+      if ((mask6 & 16777216) != 0) {
+         termsAndConditionsAcceptedOnPc = source.termsAndConditionsAcceptedOnPc;
       }
 
-      if ((var212 & 33554432) != 0) {
-         var186 = var0.accountShippingAddressPc;
+      if ((mask6 & 33554432) != 0) {
+         accountShippingAddressPc = source.accountShippingAddressPc;
       }
 
-      if ((var212 & 67108864) != 0) {
-         var187 = var0.ciamFederationIdPc;
+      if ((mask6 & 67108864) != 0) {
+         ciamFederationIdPc = source.ciamFederationIdPc;
       }
 
-      if ((var212 & 134217728) != 0) {
-         var188 = var0.contactConsumerSourcePc;
+      if ((mask6 & 134217728) != 0) {
+         contactConsumerSourcePc = source.contactConsumerSourcePc;
       }
 
-      if ((var212 & 268435456) != 0) {
-         var189 = var0.contactTypePc;
+      if ((mask6 & 268435456) != 0) {
+         contactTypePc = source.contactTypePc;
       }
 
-      if ((var212 & 536870912) != 0) {
-         var190 = var0.dealerPortalAdminPc;
+      if ((mask6 & 536870912) != 0) {
+         dealerPortalAdminPc = source.dealerPortalAdminPc;
       }
 
-      if ((var212 & 1073741824) != 0) {
-         var191 = var0.emailNewsletterPc;
+      if ((mask6 & 1073741824) != 0) {
+         emailNewsletterPc = source.emailNewsletterPc;
       }
 
-      if ((var212 & -2147483648) != 0) {
-         var192 = var0.hasWebBasedTrainingPc;
+      if ((mask6 & -2147483648) != 0) {
+         hasWebBasedTrainingPc = source.hasWebBasedTrainingPc;
       }
 
-      if ((var213 & 1) != 0) {
-         var193 = var0.jobTitlePc;
+      if ((mask7 & 1) != 0) {
+         jobTitlePc = source.jobTitlePc;
       }
 
-      if ((var213 & 2) != 0) {
-         var194 = var0.newsletterChangedOnPc;
+      if ((mask7 & 2) != 0) {
+         newsletterChangedOnPc = source.newsletterChangedOnPc;
       }
 
-      if ((var213 & 4) != 0) {
-         var195 = var0.obcTransmissionDatePc;
+      if ((mask7 & 4) != 0) {
+         obcTransmissionDatePc = source.obcTransmissionDatePc;
       }
 
-      if ((var213 & 8) != 0) {
-         var196 = var0.servicePartnerAccountNumberPc;
+      if ((mask7 & 8) != 0) {
+         servicePartnerAccountNumberPc = source.servicePartnerAccountNumberPc;
       }
 
-      if ((var213 & 16) != 0) {
-         var197 = var0.anonymizeDatePc;
+      if ((mask7 & 16) != 0) {
+         anonymizeDatePc = source.anonymizeDatePc;
       }
 
-      if ((var213 & 32) != 0) {
-         var198 = var0.checkPortalUserPc;
+      if ((mask7 & 32) != 0) {
+         checkPortalUserPc = source.checkPortalUserPc;
       }
 
-      if ((var213 & 64) != 0) {
-         var199 = var0.contactStatusPc;
+      if ((mask7 & 64) != 0) {
+         contactStatusPc = source.contactStatusPc;
       }
 
-      if ((var213 & 128) != 0) {
-         var200 = var0.dynamicsContactIdPc;
+      if ((mask7 & 128) != 0) {
+         dynamicsContactIdPc = source.dynamicsContactIdPc;
       }
 
-      if ((var213 & 256) != 0) {
-         var201 = var0.isAnonymizedPc;
+      if ((mask7 & 256) != 0) {
+         isAnonymizedPc = source.isAnonymizedPc;
       }
 
-      if ((var213 & 512) != 0) {
-         var202 = var0.lastLoginPc;
+      if ((mask7 & 512) != 0) {
+         lastLoginPc = source.lastLoginPc;
       }
 
-      if ((var213 & 1024) != 0) {
-         var203 = var0.portalIdmRolePc;
+      if ((mask7 & 1024) != 0) {
+         portalIdmRolePc = source.portalIdmRolePc;
       }
 
-      if ((var213 & 2048) != 0) {
-         var204 = var0.portalUserErrorPc;
+      if ((mask7 & 2048) != 0) {
+         portalUserErrorPc = source.portalUserErrorPc;
       }
 
-      if ((var213 & 4096) != 0) {
-         var205 = var0.portalUserPc;
+      if ((mask7 & 4096) != 0) {
+         portalUserPc = source.portalUserPc;
       }
 
-      if ((var213 & 8192) != 0) {
-         var206 = var0.reasonForInactivityPc;
+      if ((mask7 & 8192) != 0) {
+         reasonForInactivityPc = source.reasonForInactivityPc;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49,
-         var50,
-         var51,
-         var52,
-         var53,
-         var54,
-         var55,
-         var56,
-         var57,
-         var58,
-         var59,
-         var60,
-         var61,
-         var62,
-         var63,
-         var64,
-         var65,
-         var66,
-         var67,
-         var68,
-         var69,
-         var70,
-         var71,
-         var72,
-         var73,
-         var74,
-         var75,
-         var76,
-         var77,
-         var78,
-         var79,
-         var80,
-         var81,
-         var82,
-         var83,
-         var84,
-         var85,
-         var86,
-         var87,
-         var88,
-         var89,
-         var90,
-         var91,
-         var92,
-         var93,
-         var94,
-         var95,
-         var96,
-         var97,
-         var98,
-         var99,
-         var100,
-         var101,
-         var102,
-         var103,
-         var104,
-         var105,
-         var106,
-         var107,
-         var108,
-         var109,
-         var110,
-         var111,
-         var112,
-         var113,
-         var114,
-         var115,
-         var116,
-         var117,
-         var118,
-         var119,
-         var120,
-         var121,
-         var122,
-         var123,
-         var124,
-         var125,
-         var126,
-         var127,
-         var128,
-         var129,
-         var130,
-         var131,
-         var132,
-         var133,
-         var134,
-         var135,
-         var136,
-         var137,
-         var138,
-         var139,
-         var140,
-         var141,
-         var142,
-         var143,
-         var144,
-         var145,
-         var146,
-         var147,
-         var148,
-         var149,
-         var150,
-         var151,
-         var152,
-         var153,
-         var154,
-         var155,
-         var156,
-         var157,
-         var158,
-         var159,
-         var160,
-         var161,
-         var162,
-         var163,
-         var164,
-         var165,
-         var166,
-         var167,
-         var168,
-         var169,
-         var170,
-         var171,
-         var172,
-         var173,
-         var174,
-         var175,
-         var176,
-         var177,
-         var178,
-         var179,
-         var180,
-         var181,
-         var182,
-         var183,
-         var184,
-         var185,
-         var186,
-         var187,
-         var188,
-         var189,
-         var190,
-         var191,
-         var192,
-         var193,
-         var194,
-         var195,
-         var196,
-         var197,
-         var198,
-         var199,
-         var200,
-         var201,
-         var202,
-         var203,
-         var204,
-         var205,
-         var206
+      return source.copy(
+         id,
+         isDeleted,
+         masterRecordId,
+         name,
+         lastName,
+         firstName,
+         salutation,
+         middleName,
+         suffix,
+         type,
+         recordTypeId,
+         parentId,
+         billingStreet,
+         billingCity,
+         billingState,
+         billingPostalCode,
+         billingCountry,
+         billingStateCode,
+         billingCountryCode,
+         billingLatitude,
+         billingLongitude,
+         billingGeocodeAccuracy,
+         billingAddress,
+         shippingStreet,
+         shippingCity,
+         shippingState,
+         shippingPostalCode,
+         shippingCountry,
+         shippingStateCode,
+         shippingCountryCode,
+         shippingLatitude,
+         shippingLongitude,
+         shippingGeocodeAccuracy,
+         shippingAddress,
+         phone,
+         fax,
+         accountNumber,
+         website,
+         photoUrl,
+         sic,
+         industry,
+         annualRevenue,
+         numberOfEmployees,
+         ownership,
+         tickerSymbol,
+         description,
+         rating,
+         site,
+         ownerId,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         lastActivityDate,
+         lastViewedDate,
+         lastReferencedDate,
+         isPartner,
+         isCustomerPortal,
+         personContactId,
+         isPersonAccount,
+         channelProgramName,
+         channelProgramLevelName,
+         personMailingStreet,
+         personMailingCity,
+         personMailingState,
+         personMailingPostalCode,
+         personMailingCountry,
+         personMailingStateCode,
+         personMailingCountryCode,
+         personMailingLatitude,
+         personMailingLongitude,
+         personMailingGeocodeAccuracy,
+         personMailingAddress,
+         personOtherStreet,
+         personOtherCity,
+         personOtherState,
+         personOtherPostalCode,
+         personOtherCountry,
+         personOtherStateCode,
+         personOtherCountryCode,
+         personOtherLatitude,
+         personOtherLongitude,
+         personOtherGeocodeAccuracy,
+         personOtherAddress,
+         personMobilePhone,
+         personHomePhone,
+         personOtherPhone,
+         personAssistantPhone,
+         personEmail,
+         personTitle,
+         personDepartment,
+         personAssistantName,
+         personLeadSource,
+         personBirthdate,
+         personHasOptedOutOfEmail,
+         personHasOptedOutOfFax,
+         personDoNotCall,
+         personLastCURequestDate,
+         personLastCUUpdateDate,
+         personEmailBouncedReason,
+         personEmailBouncedDate,
+         jigsaw,
+         jigsawCompanyId,
+         accountSource,
+         sicDesc,
+         accountStatus,
+         boschShipToNo,
+         boschSoldToNo,
+         boschTechRep,
+         categoryBikeDealer,
+         dangerousGoodsContact,
+         deliveryStop,
+         differenceToSpAddress,
+         expertStatus,
+         extId,
+         facebook,
+         instagram,
+         mainServiceContact,
+         nameDuplicateSelection,
+         openingHours,
+         origin,
+         preExchangePossible,
+         preferredDefectComponentHandling,
+         reasonForInactivity,
+         region,
+         servicePartner,
+         shopName,
+         spShipToNo,
+         spSoldToNo,
+         twitter,
+         visitSoldToLocationLatitudeS,
+         visitSoldToLocationLongitudeS,
+         visitSoldToLocation,
+         abs,
+         accountVatZipCode,
+         batteryRental,
+         bikeRental,
+         brandIndependentService,
+         cobi,
+         dealerLocationLatitudeS,
+         dealerLocationLongitudeS,
+         dealerLocation,
+         guidedTours,
+         hasWebBasedTraining,
+         homeDelivery,
+         kiox,
+         mobileWorkshop,
+         customNumberOfEmployees,
+         nyon,
+         obcTransmissionDate,
+         pickup,
+         rental,
+         responsiblePerson,
+         shopLogo,
+         shopPicture,
+         territory,
+         twentyFourHoursService,
+         vatIdentificationNumber,
+         visitToShopAddress,
+         workingHour,
+         accountTypeDescription,
+         accountType,
+         blockParticipationInDealerSearch,
+         brands,
+         certifiedDealer,
+         certifiedUntil,
+         connectApp,
+         contactsCertifiedFor,
+         createdFromLead,
+         dynamicsAccountId,
+         flowApp,
+         maxAmountOfLicenses,
+         participantInDealerSearch,
+         participationDateInDealerSearch,
+         participationInDealerSearch,
+         verifiedBySsb,
+         extIdPc,
+         genderPc,
+         globalBoschIdEmailPc,
+         languagePc,
+         mainBikeDealerPc,
+         nameDuplicateSelectionPc,
+         portalRolesPc,
+         termsAndConditionsAcceptedOnPc,
+         accountShippingAddressPc,
+         ciamFederationIdPc,
+         contactConsumerSourcePc,
+         contactTypePc,
+         dealerPortalAdminPc,
+         emailNewsletterPc,
+         hasWebBasedTrainingPc,
+         jobTitlePc,
+         newsletterChangedOnPc,
+         obcTransmissionDatePc,
+         servicePartnerAccountNumberPc,
+         anonymizeDatePc,
+         checkPortalUserPc,
+         contactStatusPc,
+         dynamicsContactIdPc,
+         isAnonymizedPc,
+         lastLoginPc,
+         portalIdmRolePc,
+         portalUserErrorPc,
+         portalUserPc,
+         reasonForInactivityPc
       );
    }
 
@@ -6373,418 +6373,418 @@ public final class Account {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Account var2)) {
+      } else if (!(other instanceof Account otherAccount)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherAccount.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherAccount.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.masterRecordId, var2.masterRecordId)) {
+      } else if (!Intrinsics.areEqual(this.masterRecordId, otherAccount.masterRecordId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherAccount.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastName, var2.lastName)) {
+      } else if (!Intrinsics.areEqual(this.lastName, otherAccount.lastName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.firstName, var2.firstName)) {
+      } else if (!Intrinsics.areEqual(this.firstName, otherAccount.firstName)) {
          return false;
-      } else if (this.salutation != var2.salutation) {
+      } else if (this.salutation != otherAccount.salutation) {
          return false;
-      } else if (!Intrinsics.areEqual(this.middleName, var2.middleName)) {
+      } else if (!Intrinsics.areEqual(this.middleName, otherAccount.middleName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.suffix, var2.suffix)) {
+      } else if (!Intrinsics.areEqual(this.suffix, otherAccount.suffix)) {
          return false;
-      } else if (this.type != var2.type) {
+      } else if (this.type != otherAccount.type) {
          return false;
-      } else if (!Intrinsics.areEqual(this.recordTypeId, var2.recordTypeId)) {
+      } else if (!Intrinsics.areEqual(this.recordTypeId, otherAccount.recordTypeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentId, var2.parentId)) {
+      } else if (!Intrinsics.areEqual(this.parentId, otherAccount.parentId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingStreet, var2.billingStreet)) {
+      } else if (!Intrinsics.areEqual(this.billingStreet, otherAccount.billingStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingCity, var2.billingCity)) {
+      } else if (!Intrinsics.areEqual(this.billingCity, otherAccount.billingCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingState, var2.billingState)) {
+      } else if (!Intrinsics.areEqual(this.billingState, otherAccount.billingState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingPostalCode, var2.billingPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.billingPostalCode, otherAccount.billingPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingCountry, var2.billingCountry)) {
+      } else if (!Intrinsics.areEqual(this.billingCountry, otherAccount.billingCountry)) {
          return false;
-      } else if (this.billingStateCode != var2.billingStateCode) {
+      } else if (this.billingStateCode != otherAccount.billingStateCode) {
          return false;
-      } else if (this.billingCountryCode != var2.billingCountryCode) {
+      } else if (this.billingCountryCode != otherAccount.billingCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.billingLatitude, (Object)var2.billingLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.billingLatitude, (Object)otherAccount.billingLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.billingLongitude, (Object)var2.billingLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.billingLongitude, (Object)otherAccount.billingLongitude)) {
          return false;
-      } else if (this.billingGeocodeAccuracy != var2.billingGeocodeAccuracy) {
+      } else if (this.billingGeocodeAccuracy != otherAccount.billingGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.billingAddress, var2.billingAddress)) {
+      } else if (!Intrinsics.areEqual(this.billingAddress, otherAccount.billingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingStreet, var2.shippingStreet)) {
+      } else if (!Intrinsics.areEqual(this.shippingStreet, otherAccount.shippingStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingCity, var2.shippingCity)) {
+      } else if (!Intrinsics.areEqual(this.shippingCity, otherAccount.shippingCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingState, var2.shippingState)) {
+      } else if (!Intrinsics.areEqual(this.shippingState, otherAccount.shippingState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingPostalCode, var2.shippingPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.shippingPostalCode, otherAccount.shippingPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingCountry, var2.shippingCountry)) {
+      } else if (!Intrinsics.areEqual(this.shippingCountry, otherAccount.shippingCountry)) {
          return false;
-      } else if (this.shippingStateCode != var2.shippingStateCode) {
+      } else if (this.shippingStateCode != otherAccount.shippingStateCode) {
          return false;
-      } else if (this.shippingCountryCode != var2.shippingCountryCode) {
+      } else if (this.shippingCountryCode != otherAccount.shippingCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.shippingLatitude, (Object)var2.shippingLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.shippingLatitude, (Object)otherAccount.shippingLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.shippingLongitude, (Object)var2.shippingLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.shippingLongitude, (Object)otherAccount.shippingLongitude)) {
          return false;
-      } else if (this.shippingGeocodeAccuracy != var2.shippingGeocodeAccuracy) {
+      } else if (this.shippingGeocodeAccuracy != otherAccount.shippingGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shippingAddress, var2.shippingAddress)) {
+      } else if (!Intrinsics.areEqual(this.shippingAddress, otherAccount.shippingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phone, var2.phone)) {
+      } else if (!Intrinsics.areEqual(this.phone, otherAccount.phone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fax, var2.fax)) {
+      } else if (!Intrinsics.areEqual(this.fax, otherAccount.fax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountNumber, var2.accountNumber)) {
+      } else if (!Intrinsics.areEqual(this.accountNumber, otherAccount.accountNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.website, var2.website)) {
+      } else if (!Intrinsics.areEqual(this.website, otherAccount.website)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.photoUrl, var2.photoUrl)) {
+      } else if (!Intrinsics.areEqual(this.photoUrl, otherAccount.photoUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.sic, var2.sic)) {
+      } else if (!Intrinsics.areEqual(this.sic, otherAccount.sic)) {
          return false;
-      } else if (this.industry != var2.industry) {
+      } else if (this.industry != otherAccount.industry) {
          return false;
-      } else if (!Intrinsics.areEqual(this.annualRevenue, var2.annualRevenue)) {
+      } else if (!Intrinsics.areEqual(this.annualRevenue, otherAccount.annualRevenue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.numberOfEmployees, var2.numberOfEmployees)) {
+      } else if (!Intrinsics.areEqual(this.numberOfEmployees, otherAccount.numberOfEmployees)) {
          return false;
-      } else if (this.ownership != var2.ownership) {
+      } else if (this.ownership != otherAccount.ownership) {
          return false;
-      } else if (!Intrinsics.areEqual(this.tickerSymbol, var2.tickerSymbol)) {
+      } else if (!Intrinsics.areEqual(this.tickerSymbol, otherAccount.tickerSymbol)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherAccount.description)) {
          return false;
-      } else if (this.rating != var2.rating) {
+      } else if (this.rating != otherAccount.rating) {
          return false;
-      } else if (!Intrinsics.areEqual(this.site, var2.site)) {
+      } else if (!Intrinsics.areEqual(this.site, otherAccount.site)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherAccount.ownerId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherAccount.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherAccount.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherAccount.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherAccount.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherAccount.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastActivityDate, var2.lastActivityDate)) {
+      } else if (!Intrinsics.areEqual(this.lastActivityDate, otherAccount.lastActivityDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherAccount.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherAccount.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isPartner, var2.isPartner)) {
+      } else if (!Intrinsics.areEqual(this.isPartner, otherAccount.isPartner)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isCustomerPortal, var2.isCustomerPortal)) {
+      } else if (!Intrinsics.areEqual(this.isCustomerPortal, otherAccount.isCustomerPortal)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personContactId, var2.personContactId)) {
+      } else if (!Intrinsics.areEqual(this.personContactId, otherAccount.personContactId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isPersonAccount, var2.isPersonAccount)) {
+      } else if (!Intrinsics.areEqual(this.isPersonAccount, otherAccount.isPersonAccount)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.channelProgramName, var2.channelProgramName)) {
+      } else if (!Intrinsics.areEqual(this.channelProgramName, otherAccount.channelProgramName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.channelProgramLevelName, var2.channelProgramLevelName)) {
+      } else if (!Intrinsics.areEqual(this.channelProgramLevelName, otherAccount.channelProgramLevelName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingStreet, var2.personMailingStreet)) {
+      } else if (!Intrinsics.areEqual(this.personMailingStreet, otherAccount.personMailingStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingCity, var2.personMailingCity)) {
+      } else if (!Intrinsics.areEqual(this.personMailingCity, otherAccount.personMailingCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingState, var2.personMailingState)) {
+      } else if (!Intrinsics.areEqual(this.personMailingState, otherAccount.personMailingState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingPostalCode, var2.personMailingPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.personMailingPostalCode, otherAccount.personMailingPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingCountry, var2.personMailingCountry)) {
+      } else if (!Intrinsics.areEqual(this.personMailingCountry, otherAccount.personMailingCountry)) {
          return false;
-      } else if (this.personMailingStateCode != var2.personMailingStateCode) {
+      } else if (this.personMailingStateCode != otherAccount.personMailingStateCode) {
          return false;
-      } else if (this.personMailingCountryCode != var2.personMailingCountryCode) {
+      } else if (this.personMailingCountryCode != otherAccount.personMailingCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.personMailingLatitude, (Object)var2.personMailingLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.personMailingLatitude, (Object)otherAccount.personMailingLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.personMailingLongitude, (Object)var2.personMailingLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.personMailingLongitude, (Object)otherAccount.personMailingLongitude)) {
          return false;
-      } else if (this.personMailingGeocodeAccuracy != var2.personMailingGeocodeAccuracy) {
+      } else if (this.personMailingGeocodeAccuracy != otherAccount.personMailingGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMailingAddress, var2.personMailingAddress)) {
+      } else if (!Intrinsics.areEqual(this.personMailingAddress, otherAccount.personMailingAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherStreet, var2.personOtherStreet)) {
+      } else if (!Intrinsics.areEqual(this.personOtherStreet, otherAccount.personOtherStreet)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherCity, var2.personOtherCity)) {
+      } else if (!Intrinsics.areEqual(this.personOtherCity, otherAccount.personOtherCity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherState, var2.personOtherState)) {
+      } else if (!Intrinsics.areEqual(this.personOtherState, otherAccount.personOtherState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherPostalCode, var2.personOtherPostalCode)) {
+      } else if (!Intrinsics.areEqual(this.personOtherPostalCode, otherAccount.personOtherPostalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherCountry, var2.personOtherCountry)) {
+      } else if (!Intrinsics.areEqual(this.personOtherCountry, otherAccount.personOtherCountry)) {
          return false;
-      } else if (this.personOtherStateCode != var2.personOtherStateCode) {
+      } else if (this.personOtherStateCode != otherAccount.personOtherStateCode) {
          return false;
-      } else if (this.personOtherCountryCode != var2.personOtherCountryCode) {
+      } else if (this.personOtherCountryCode != otherAccount.personOtherCountryCode) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.personOtherLatitude, (Object)var2.personOtherLatitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.personOtherLatitude, (Object)otherAccount.personOtherLatitude)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.personOtherLongitude, (Object)var2.personOtherLongitude)) {
+      } else if (!Intrinsics.areEqual((Object)this.personOtherLongitude, (Object)otherAccount.personOtherLongitude)) {
          return false;
-      } else if (this.personOtherGeocodeAccuracy != var2.personOtherGeocodeAccuracy) {
+      } else if (this.personOtherGeocodeAccuracy != otherAccount.personOtherGeocodeAccuracy) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherAddress, var2.personOtherAddress)) {
+      } else if (!Intrinsics.areEqual(this.personOtherAddress, otherAccount.personOtherAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personMobilePhone, var2.personMobilePhone)) {
+      } else if (!Intrinsics.areEqual(this.personMobilePhone, otherAccount.personMobilePhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personHomePhone, var2.personHomePhone)) {
+      } else if (!Intrinsics.areEqual(this.personHomePhone, otherAccount.personHomePhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personOtherPhone, var2.personOtherPhone)) {
+      } else if (!Intrinsics.areEqual(this.personOtherPhone, otherAccount.personOtherPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personAssistantPhone, var2.personAssistantPhone)) {
+      } else if (!Intrinsics.areEqual(this.personAssistantPhone, otherAccount.personAssistantPhone)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personEmail, var2.personEmail)) {
+      } else if (!Intrinsics.areEqual(this.personEmail, otherAccount.personEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personTitle, var2.personTitle)) {
+      } else if (!Intrinsics.areEqual(this.personTitle, otherAccount.personTitle)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personDepartment, var2.personDepartment)) {
+      } else if (!Intrinsics.areEqual(this.personDepartment, otherAccount.personDepartment)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personAssistantName, var2.personAssistantName)) {
+      } else if (!Intrinsics.areEqual(this.personAssistantName, otherAccount.personAssistantName)) {
          return false;
-      } else if (this.personLeadSource != var2.personLeadSource) {
+      } else if (this.personLeadSource != otherAccount.personLeadSource) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personBirthdate, var2.personBirthdate)) {
+      } else if (!Intrinsics.areEqual(this.personBirthdate, otherAccount.personBirthdate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personHasOptedOutOfEmail, var2.personHasOptedOutOfEmail)) {
+      } else if (!Intrinsics.areEqual(this.personHasOptedOutOfEmail, otherAccount.personHasOptedOutOfEmail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personHasOptedOutOfFax, var2.personHasOptedOutOfFax)) {
+      } else if (!Intrinsics.areEqual(this.personHasOptedOutOfFax, otherAccount.personHasOptedOutOfFax)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personDoNotCall, var2.personDoNotCall)) {
+      } else if (!Intrinsics.areEqual(this.personDoNotCall, otherAccount.personDoNotCall)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personLastCURequestDate, var2.personLastCURequestDate)) {
+      } else if (!Intrinsics.areEqual(this.personLastCURequestDate, otherAccount.personLastCURequestDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personLastCUUpdateDate, var2.personLastCUUpdateDate)) {
+      } else if (!Intrinsics.areEqual(this.personLastCUUpdateDate, otherAccount.personLastCUUpdateDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personEmailBouncedReason, var2.personEmailBouncedReason)) {
+      } else if (!Intrinsics.areEqual(this.personEmailBouncedReason, otherAccount.personEmailBouncedReason)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.personEmailBouncedDate, var2.personEmailBouncedDate)) {
+      } else if (!Intrinsics.areEqual(this.personEmailBouncedDate, otherAccount.personEmailBouncedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsaw, var2.jigsaw)) {
+      } else if (!Intrinsics.areEqual(this.jigsaw, otherAccount.jigsaw)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.jigsawCompanyId, var2.jigsawCompanyId)) {
+      } else if (!Intrinsics.areEqual(this.jigsawCompanyId, otherAccount.jigsawCompanyId)) {
          return false;
-      } else if (this.accountSource != var2.accountSource) {
+      } else if (this.accountSource != otherAccount.accountSource) {
          return false;
-      } else if (!Intrinsics.areEqual(this.sicDesc, var2.sicDesc)) {
+      } else if (!Intrinsics.areEqual(this.sicDesc, otherAccount.sicDesc)) {
          return false;
-      } else if (this.accountStatus != var2.accountStatus) {
+      } else if (this.accountStatus != otherAccount.accountStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.boschShipToNo, var2.boschShipToNo)) {
+      } else if (!Intrinsics.areEqual(this.boschShipToNo, otherAccount.boschShipToNo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.boschSoldToNo, var2.boschSoldToNo)) {
+      } else if (!Intrinsics.areEqual(this.boschSoldToNo, otherAccount.boschSoldToNo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.boschTechRep, var2.boschTechRep)) {
+      } else if (!Intrinsics.areEqual(this.boschTechRep, otherAccount.boschTechRep)) {
          return false;
-      } else if (this.categoryBikeDealer != var2.categoryBikeDealer) {
+      } else if (this.categoryBikeDealer != otherAccount.categoryBikeDealer) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dangerousGoodsContact, var2.dangerousGoodsContact)) {
+      } else if (!Intrinsics.areEqual(this.dangerousGoodsContact, otherAccount.dangerousGoodsContact)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.deliveryStop, var2.deliveryStop)) {
+      } else if (!Intrinsics.areEqual(this.deliveryStop, otherAccount.deliveryStop)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.differenceToSpAddress, var2.differenceToSpAddress)) {
+      } else if (!Intrinsics.areEqual(this.differenceToSpAddress, otherAccount.differenceToSpAddress)) {
          return false;
-      } else if (this.expertStatus != var2.expertStatus) {
+      } else if (this.expertStatus != otherAccount.expertStatus) {
          return false;
-      } else if (!Intrinsics.areEqual(this.extId, var2.extId)) {
+      } else if (!Intrinsics.areEqual(this.extId, otherAccount.extId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.facebook, var2.facebook)) {
+      } else if (!Intrinsics.areEqual(this.facebook, otherAccount.facebook)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.instagram, var2.instagram)) {
+      } else if (!Intrinsics.areEqual(this.instagram, otherAccount.instagram)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mainServiceContact, var2.mainServiceContact)) {
+      } else if (!Intrinsics.areEqual(this.mainServiceContact, otherAccount.mainServiceContact)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nameDuplicateSelection, var2.nameDuplicateSelection)) {
+      } else if (!Intrinsics.areEqual(this.nameDuplicateSelection, otherAccount.nameDuplicateSelection)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.openingHours, var2.openingHours)) {
+      } else if (!Intrinsics.areEqual(this.openingHours, otherAccount.openingHours)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.origin, var2.origin)) {
+      } else if (!Intrinsics.areEqual(this.origin, otherAccount.origin)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.preExchangePossible, var2.preExchangePossible)) {
+      } else if (!Intrinsics.areEqual(this.preExchangePossible, otherAccount.preExchangePossible)) {
          return false;
-      } else if (this.preferredDefectComponentHandling != var2.preferredDefectComponentHandling) {
+      } else if (this.preferredDefectComponentHandling != otherAccount.preferredDefectComponentHandling) {
          return false;
-      } else if (this.reasonForInactivity != var2.reasonForInactivity) {
+      } else if (this.reasonForInactivity != otherAccount.reasonForInactivity) {
          return false;
-      } else if (this.region != var2.region) {
+      } else if (this.region != otherAccount.region) {
          return false;
-      } else if (!Intrinsics.areEqual(this.servicePartner, var2.servicePartner)) {
+      } else if (!Intrinsics.areEqual(this.servicePartner, otherAccount.servicePartner)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shopName, var2.shopName)) {
+      } else if (!Intrinsics.areEqual(this.shopName, otherAccount.shopName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.spShipToNo, var2.spShipToNo)) {
+      } else if (!Intrinsics.areEqual(this.spShipToNo, otherAccount.spShipToNo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.spSoldToNo, var2.spSoldToNo)) {
+      } else if (!Intrinsics.areEqual(this.spSoldToNo, otherAccount.spSoldToNo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.twitter, var2.twitter)) {
+      } else if (!Intrinsics.areEqual(this.twitter, otherAccount.twitter)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.visitSoldToLocationLatitudeS, (Object)var2.visitSoldToLocationLatitudeS)) {
+      } else if (!Intrinsics.areEqual((Object)this.visitSoldToLocationLatitudeS, (Object)otherAccount.visitSoldToLocationLatitudeS)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.visitSoldToLocationLongitudeS, (Object)var2.visitSoldToLocationLongitudeS)) {
+      } else if (!Intrinsics.areEqual((Object)this.visitSoldToLocationLongitudeS, (Object)otherAccount.visitSoldToLocationLongitudeS)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.visitSoldToLocation, var2.visitSoldToLocation)) {
+      } else if (!Intrinsics.areEqual(this.visitSoldToLocation, otherAccount.visitSoldToLocation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.abs, var2.abs)) {
+      } else if (!Intrinsics.areEqual(this.abs, otherAccount.abs)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountVatZipCode, var2.accountVatZipCode)) {
+      } else if (!Intrinsics.areEqual(this.accountVatZipCode, otherAccount.accountVatZipCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.batteryRental, var2.batteryRental)) {
+      } else if (!Intrinsics.areEqual(this.batteryRental, otherAccount.batteryRental)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeRental, var2.bikeRental)) {
+      } else if (!Intrinsics.areEqual(this.bikeRental, otherAccount.bikeRental)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brandIndependentService, var2.brandIndependentService)) {
+      } else if (!Intrinsics.areEqual(this.brandIndependentService, otherAccount.brandIndependentService)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.cobi, var2.cobi)) {
+      } else if (!Intrinsics.areEqual(this.cobi, otherAccount.cobi)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.dealerLocationLatitudeS, (Object)var2.dealerLocationLatitudeS)) {
+      } else if (!Intrinsics.areEqual((Object)this.dealerLocationLatitudeS, (Object)otherAccount.dealerLocationLatitudeS)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.dealerLocationLongitudeS, (Object)var2.dealerLocationLongitudeS)) {
+      } else if (!Intrinsics.areEqual((Object)this.dealerLocationLongitudeS, (Object)otherAccount.dealerLocationLongitudeS)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dealerLocation, var2.dealerLocation)) {
+      } else if (!Intrinsics.areEqual(this.dealerLocation, otherAccount.dealerLocation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.guidedTours, var2.guidedTours)) {
+      } else if (!Intrinsics.areEqual(this.guidedTours, otherAccount.guidedTours)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasWebBasedTraining, var2.hasWebBasedTraining)) {
+      } else if (!Intrinsics.areEqual(this.hasWebBasedTraining, otherAccount.hasWebBasedTraining)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.homeDelivery, var2.homeDelivery)) {
+      } else if (!Intrinsics.areEqual(this.homeDelivery, otherAccount.homeDelivery)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.kiox, var2.kiox)) {
+      } else if (!Intrinsics.areEqual(this.kiox, otherAccount.kiox)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mobileWorkshop, var2.mobileWorkshop)) {
+      } else if (!Intrinsics.areEqual(this.mobileWorkshop, otherAccount.mobileWorkshop)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.customNumberOfEmployees, (Object)var2.customNumberOfEmployees)) {
+      } else if (!Intrinsics.areEqual((Object)this.customNumberOfEmployees, (Object)otherAccount.customNumberOfEmployees)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nyon, var2.nyon)) {
+      } else if (!Intrinsics.areEqual(this.nyon, otherAccount.nyon)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.obcTransmissionDate, var2.obcTransmissionDate)) {
+      } else if (!Intrinsics.areEqual(this.obcTransmissionDate, otherAccount.obcTransmissionDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.pickup, var2.pickup)) {
+      } else if (!Intrinsics.areEqual(this.pickup, otherAccount.pickup)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.rental, var2.rental)) {
+      } else if (!Intrinsics.areEqual(this.rental, otherAccount.rental)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.responsiblePerson, var2.responsiblePerson)) {
+      } else if (!Intrinsics.areEqual(this.responsiblePerson, otherAccount.responsiblePerson)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shopLogo, var2.shopLogo)) {
+      } else if (!Intrinsics.areEqual(this.shopLogo, otherAccount.shopLogo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shopPicture, var2.shopPicture)) {
+      } else if (!Intrinsics.areEqual(this.shopPicture, otherAccount.shopPicture)) {
          return false;
-      } else if (this.territory != var2.territory) {
+      } else if (this.territory != otherAccount.territory) {
          return false;
-      } else if (!Intrinsics.areEqual(this.twentyFourHoursService, var2.twentyFourHoursService)) {
+      } else if (!Intrinsics.areEqual(this.twentyFourHoursService, otherAccount.twentyFourHoursService)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.vatIdentificationNumber, var2.vatIdentificationNumber)) {
+      } else if (!Intrinsics.areEqual(this.vatIdentificationNumber, otherAccount.vatIdentificationNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.visitToShopAddress, var2.visitToShopAddress)) {
+      } else if (!Intrinsics.areEqual(this.visitToShopAddress, otherAccount.visitToShopAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.workingHour, (Object)var2.workingHour)) {
+      } else if (!Intrinsics.areEqual((Object)this.workingHour, (Object)otherAccount.workingHour)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountTypeDescription, var2.accountTypeDescription)) {
+      } else if (!Intrinsics.areEqual(this.accountTypeDescription, otherAccount.accountTypeDescription)) {
          return false;
-      } else if (this.accountType != var2.accountType) {
+      } else if (this.accountType != otherAccount.accountType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.blockParticipationInDealerSearch, var2.blockParticipationInDealerSearch)) {
+      } else if (!Intrinsics.areEqual(this.blockParticipationInDealerSearch, otherAccount.blockParticipationInDealerSearch)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brands, var2.brands)) {
+      } else if (!Intrinsics.areEqual(this.brands, otherAccount.brands)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.certifiedDealer, var2.certifiedDealer)) {
+      } else if (!Intrinsics.areEqual(this.certifiedDealer, otherAccount.certifiedDealer)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.certifiedUntil, var2.certifiedUntil)) {
+      } else if (!Intrinsics.areEqual(this.certifiedUntil, otherAccount.certifiedUntil)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.connectApp, var2.connectApp)) {
+      } else if (!Intrinsics.areEqual(this.connectApp, otherAccount.connectApp)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.contactsCertifiedFor, (Object)var2.contactsCertifiedFor)) {
+      } else if (!Intrinsics.areEqual((Object)this.contactsCertifiedFor, (Object)otherAccount.contactsCertifiedFor)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdFromLead, var2.createdFromLead)) {
+      } else if (!Intrinsics.areEqual(this.createdFromLead, otherAccount.createdFromLead)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dynamicsAccountId, var2.dynamicsAccountId)) {
+      } else if (!Intrinsics.areEqual(this.dynamicsAccountId, otherAccount.dynamicsAccountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.flowApp, var2.flowApp)) {
+      } else if (!Intrinsics.areEqual(this.flowApp, otherAccount.flowApp)) {
          return false;
-      } else if (!Intrinsics.areEqual((Object)this.maxAmountOfLicenses, (Object)var2.maxAmountOfLicenses)) {
+      } else if (!Intrinsics.areEqual((Object)this.maxAmountOfLicenses, (Object)otherAccount.maxAmountOfLicenses)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.participantInDealerSearch, var2.participantInDealerSearch)) {
+      } else if (!Intrinsics.areEqual(this.participantInDealerSearch, otherAccount.participantInDealerSearch)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.participationDateInDealerSearch, var2.participationDateInDealerSearch)) {
+      } else if (!Intrinsics.areEqual(this.participationDateInDealerSearch, otherAccount.participationDateInDealerSearch)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.participationInDealerSearch, var2.participationInDealerSearch)) {
+      } else if (!Intrinsics.areEqual(this.participationInDealerSearch, otherAccount.participationInDealerSearch)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.verifiedBySsb, var2.verifiedBySsb)) {
+      } else if (!Intrinsics.areEqual(this.verifiedBySsb, otherAccount.verifiedBySsb)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.extIdPc, var2.extIdPc)) {
+      } else if (!Intrinsics.areEqual(this.extIdPc, otherAccount.extIdPc)) {
          return false;
-      } else if (this.genderPc != var2.genderPc) {
+      } else if (this.genderPc != otherAccount.genderPc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.globalBoschIdEmailPc, var2.globalBoschIdEmailPc)) {
+      } else if (!Intrinsics.areEqual(this.globalBoschIdEmailPc, otherAccount.globalBoschIdEmailPc)) {
          return false;
-      } else if (this.languagePc != var2.languagePc) {
+      } else if (this.languagePc != otherAccount.languagePc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.mainBikeDealerPc, var2.mainBikeDealerPc)) {
+      } else if (!Intrinsics.areEqual(this.mainBikeDealerPc, otherAccount.mainBikeDealerPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nameDuplicateSelectionPc, var2.nameDuplicateSelectionPc)) {
+      } else if (!Intrinsics.areEqual(this.nameDuplicateSelectionPc, otherAccount.nameDuplicateSelectionPc)) {
          return false;
-      } else if (this.portalRolesPc != var2.portalRolesPc) {
+      } else if (this.portalRolesPc != otherAccount.portalRolesPc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.termsAndConditionsAcceptedOnPc, var2.termsAndConditionsAcceptedOnPc)) {
+      } else if (!Intrinsics.areEqual(this.termsAndConditionsAcceptedOnPc, otherAccount.termsAndConditionsAcceptedOnPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountShippingAddressPc, var2.accountShippingAddressPc)) {
+      } else if (!Intrinsics.areEqual(this.accountShippingAddressPc, otherAccount.accountShippingAddressPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ciamFederationIdPc, var2.ciamFederationIdPc)) {
+      } else if (!Intrinsics.areEqual(this.ciamFederationIdPc, otherAccount.ciamFederationIdPc)) {
          return false;
-      } else if (this.contactConsumerSourcePc != var2.contactConsumerSourcePc) {
+      } else if (this.contactConsumerSourcePc != otherAccount.contactConsumerSourcePc) {
          return false;
-      } else if (this.contactTypePc != var2.contactTypePc) {
+      } else if (this.contactTypePc != otherAccount.contactTypePc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dealerPortalAdminPc, var2.dealerPortalAdminPc)) {
+      } else if (!Intrinsics.areEqual(this.dealerPortalAdminPc, otherAccount.dealerPortalAdminPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailNewsletterPc, var2.emailNewsletterPc)) {
+      } else if (!Intrinsics.areEqual(this.emailNewsletterPc, otherAccount.emailNewsletterPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.hasWebBasedTrainingPc, var2.hasWebBasedTrainingPc)) {
+      } else if (!Intrinsics.areEqual(this.hasWebBasedTrainingPc, otherAccount.hasWebBasedTrainingPc)) {
          return false;
-      } else if (this.jobTitlePc != var2.jobTitlePc) {
+      } else if (this.jobTitlePc != otherAccount.jobTitlePc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.newsletterChangedOnPc, var2.newsletterChangedOnPc)) {
+      } else if (!Intrinsics.areEqual(this.newsletterChangedOnPc, otherAccount.newsletterChangedOnPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.obcTransmissionDatePc, var2.obcTransmissionDatePc)) {
+      } else if (!Intrinsics.areEqual(this.obcTransmissionDatePc, otherAccount.obcTransmissionDatePc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumberPc, var2.servicePartnerAccountNumberPc)) {
+      } else if (!Intrinsics.areEqual(this.servicePartnerAccountNumberPc, otherAccount.servicePartnerAccountNumberPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.anonymizeDatePc, var2.anonymizeDatePc)) {
+      } else if (!Intrinsics.areEqual(this.anonymizeDatePc, otherAccount.anonymizeDatePc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.checkPortalUserPc, var2.checkPortalUserPc)) {
+      } else if (!Intrinsics.areEqual(this.checkPortalUserPc, otherAccount.checkPortalUserPc)) {
          return false;
-      } else if (this.contactStatusPc != var2.contactStatusPc) {
+      } else if (this.contactStatusPc != otherAccount.contactStatusPc) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dynamicsContactIdPc, var2.dynamicsContactIdPc)) {
+      } else if (!Intrinsics.areEqual(this.dynamicsContactIdPc, otherAccount.dynamicsContactIdPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isAnonymizedPc, var2.isAnonymizedPc)) {
+      } else if (!Intrinsics.areEqual(this.isAnonymizedPc, otherAccount.isAnonymizedPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastLoginPc, var2.lastLoginPc)) {
+      } else if (!Intrinsics.areEqual(this.lastLoginPc, otherAccount.lastLoginPc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.portalIdmRolePc, var2.portalIdmRolePc)) {
+      } else if (!Intrinsics.areEqual(this.portalIdmRolePc, otherAccount.portalIdmRolePc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.portalUserErrorPc, var2.portalUserErrorPc)) {
+      } else if (!Intrinsics.areEqual(this.portalUserErrorPc, otherAccount.portalUserErrorPc)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.portalUserPc, var2.portalUserPc) ? false : this.reasonForInactivityPc == var2.reasonForInactivityPc;
+         return !Intrinsics.areEqual(this.portalUserPc, otherAccount.portalUserPc) ? false : this.reasonForInactivityPc == otherAccount.reasonForInactivityPc;
       }
    }
 

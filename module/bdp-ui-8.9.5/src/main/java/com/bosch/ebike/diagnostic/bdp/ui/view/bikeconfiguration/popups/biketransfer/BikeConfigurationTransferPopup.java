@@ -34,6 +34,6 @@ public class BikeConfigurationTransferPopup extends BdViewPopup<BikeConfiguratio
    }
 
    public interface Provider {
-      BikeConfigurationTransferPopup get(Consumer<Boolean> var1, BikeConfigurationData var2, List<DataComparer.BdDetailChanged<?>> var3);
+      BikeConfigurationTransferPopup get(Consumer<Boolean> consumer, BikeConfigurationData bikeConfigurationData, List<DataComparer.BdDetailChanged<?>> configurationChanges);
    }
 }

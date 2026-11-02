@@ -55,8 +55,8 @@ public final class FieldDataState {
       this.extendedDataHash = extendedDataHash;
    }
 
-   public FieldDataState(String var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public FieldDataState(String aui, String mainDataHash, String extendedDataHash, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : aui), ((mask & 2) != 0 ? null : mainDataHash), ((mask & 4) != 0 ? null : extendedDataHash));
    }
 
    @Nullable
@@ -98,20 +98,20 @@ public final class FieldDataState {
       return new FieldDataState(aui, mainDataHash, extendedDataHash);
    }
 
-   public static FieldDataState copy$default(FieldDataState var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.aui;
+   public static FieldDataState copy$default(FieldDataState this$0, String aui, String mainDataHash, String extendedDataHash, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         aui = this$0.aui;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.mainDataHash;
+      if ((mask & 2) != 0) {
+         mainDataHash = this$0.mainDataHash;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.extendedDataHash;
+      if ((mask & 4) != 0) {
+         extendedDataHash = this$0.extendedDataHash;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(aui, mainDataHash, extendedDataHash);
    }
 
    @NotNull
@@ -131,12 +131,12 @@ public final class FieldDataState {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof FieldDataState var2)) {
+      } else if (!(other instanceof FieldDataState otherFieldDataState)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.aui, var2.aui)) {
+      } else if (!Intrinsics.areEqual(this.aui, otherFieldDataState.aui)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.mainDataHash, var2.mainDataHash) ? false : Intrinsics.areEqual(this.extendedDataHash, var2.extendedDataHash);
+         return !Intrinsics.areEqual(this.mainDataHash, otherFieldDataState.mainDataHash) ? false : Intrinsics.areEqual(this.extendedDataHash, otherFieldDataState.extendedDataHash);
       }
    }
 

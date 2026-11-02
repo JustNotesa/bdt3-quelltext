@@ -84,16 +84,24 @@ public final class InstallationReportRequestBootloaderErrorStatesFromBrc {
    }
 
    public InstallationReportRequestBootloaderErrorStatesFromBrc(
-      String var1, String var2, String var3, String var4, String var5, String var6, String var7, int var8, DefaultConstructorMarker var9
+      String antiLockBrakeSystem,
+      String batteryPack1,
+      String batteryPack2,
+      String connectModule,
+      String driveUnit,
+      String headUnit,
+      String remoteControl,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var8 & 1) != 0 ? null : var1),
-         (String)((var8 & 2) != 0 ? null : var2),
-         (String)((var8 & 4) != 0 ? null : var3),
-         (String)((var8 & 8) != 0 ? null : var4),
-         (String)((var8 & 16) != 0 ? null : var5),
-         (String)((var8 & 32) != 0 ? null : var6),
-         (String)((var8 & 64) != 0 ? null : var7)
+         (String)((mask & 1) != 0 ? null : antiLockBrakeSystem),
+         (String)((mask & 2) != 0 ? null : batteryPack1),
+         (String)((mask & 4) != 0 ? null : batteryPack2),
+         (String)((mask & 8) != 0 ? null : connectModule),
+         (String)((mask & 16) != 0 ? null : driveUnit),
+         (String)((mask & 32) != 0 ? null : headUnit),
+         (String)((mask & 64) != 0 ? null : remoteControl)
       );
    }
 
@@ -183,46 +191,46 @@ public final class InstallationReportRequestBootloaderErrorStatesFromBrc {
    }
 
    public static InstallationReportRequestBootloaderErrorStatesFromBrc copy$default(
-      InstallationReportRequestBootloaderErrorStatesFromBrc var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      int var8,
-      Object var9
+      InstallationReportRequestBootloaderErrorStatesFromBrc self,
+      String antiLockBrakeSystem,
+      String batteryPack1,
+      String batteryPack2,
+      String connectModule,
+      String driveUnit,
+      String headUnit,
+      String remoteControl,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.antiLockBrakeSystem;
+      if ((mask & 1) != 0) {
+         antiLockBrakeSystem = self.antiLockBrakeSystem;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.batteryPack1;
+      if ((mask & 2) != 0) {
+         batteryPack1 = self.batteryPack1;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.batteryPack2;
+      if ((mask & 4) != 0) {
+         batteryPack2 = self.batteryPack2;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.connectModule;
+      if ((mask & 8) != 0) {
+         connectModule = self.connectModule;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.driveUnit;
+      if ((mask & 16) != 0) {
+         driveUnit = self.driveUnit;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.headUnit;
+      if ((mask & 32) != 0) {
+         headUnit = self.headUnit;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.remoteControl;
+      if ((mask & 64) != 0) {
+         remoteControl = self.remoteControl;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(antiLockBrakeSystem, batteryPack1, batteryPack2, connectModule, driveUnit, headUnit, remoteControl);
    }
 
    @NotNull
@@ -260,20 +268,22 @@ public final class InstallationReportRequestBootloaderErrorStatesFromBrc {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof InstallationReportRequestBootloaderErrorStatesFromBrc var2)) {
+      } else if (!(other instanceof InstallationReportRequestBootloaderErrorStatesFromBrc otherInstallationReportRequestBootloaderErrorStatesFromBrc)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.antiLockBrakeSystem, var2.antiLockBrakeSystem)) {
+      } else if (!Intrinsics.areEqual(this.antiLockBrakeSystem, otherInstallationReportRequestBootloaderErrorStatesFromBrc.antiLockBrakeSystem)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.batteryPack1, var2.batteryPack1)) {
+      } else if (!Intrinsics.areEqual(this.batteryPack1, otherInstallationReportRequestBootloaderErrorStatesFromBrc.batteryPack1)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.batteryPack2, var2.batteryPack2)) {
+      } else if (!Intrinsics.areEqual(this.batteryPack2, otherInstallationReportRequestBootloaderErrorStatesFromBrc.batteryPack2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.connectModule, var2.connectModule)) {
+      } else if (!Intrinsics.areEqual(this.connectModule, otherInstallationReportRequestBootloaderErrorStatesFromBrc.connectModule)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.driveUnit, var2.driveUnit)) {
+      } else if (!Intrinsics.areEqual(this.driveUnit, otherInstallationReportRequestBootloaderErrorStatesFromBrc.driveUnit)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.headUnit, var2.headUnit) ? false : Intrinsics.areEqual(this.remoteControl, var2.remoteControl);
+         return !Intrinsics.areEqual(this.headUnit, otherInstallationReportRequestBootloaderErrorStatesFromBrc.headUnit)
+            ? false
+            : Intrinsics.areEqual(this.remoteControl, otherInstallationReportRequestBootloaderErrorStatesFromBrc.remoteControl);
       }
    }
 

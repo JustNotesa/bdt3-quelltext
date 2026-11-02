@@ -69,8 +69,8 @@ public final class AttachmentResponse {
       this.response = response;
    }
 
-   public AttachmentResponse(Boolean var1, UUID var2, UUID var3, Attachment var4, int var5, DefaultConstructorMarker var6) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public AttachmentResponse(Boolean success, UUID attachmentId, UUID referenceId, Attachment response, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : success), ((mask & 2) != 0 ? null : attachmentId), ((mask & 4) != 0 ? null : referenceId), ((mask & 8) != 0 ? null : response));
    }
 
    @Nullable
@@ -123,24 +123,24 @@ public final class AttachmentResponse {
       return new AttachmentResponse(success, attachmentId, referenceId, response);
    }
 
-   public static AttachmentResponse copy$default(AttachmentResponse var0, Boolean var1, UUID var2, UUID var3, Attachment var4, int var5, Object var6) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.success;
+   public static AttachmentResponse copy$default(AttachmentResponse attachmentResponse, Boolean success, UUID attachmentId, UUID referenceId, Attachment response, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = attachmentResponse.success;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.attachmentId;
+      if ((mask & 2) != 0) {
+         attachmentId = attachmentResponse.attachmentId;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.referenceId;
+      if ((mask & 4) != 0) {
+         referenceId = attachmentResponse.referenceId;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.response;
+      if ((mask & 8) != 0) {
+         response = attachmentResponse.response;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return attachmentResponse.copy(success, attachmentId, referenceId, response);
    }
 
    @NotNull
@@ -169,14 +169,14 @@ public final class AttachmentResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AttachmentResponse var2)) {
+      } else if (!(other instanceof AttachmentResponse attachmentResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.success, var2.success)) {
+      } else if (!Intrinsics.areEqual(this.success, attachmentResponse.success)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.attachmentId, var2.attachmentId)) {
+      } else if (!Intrinsics.areEqual(this.attachmentId, attachmentResponse.attachmentId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.referenceId, var2.referenceId) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !Intrinsics.areEqual(this.referenceId, attachmentResponse.referenceId) ? false : Intrinsics.areEqual(this.response, attachmentResponse.response);
       }
    }
 

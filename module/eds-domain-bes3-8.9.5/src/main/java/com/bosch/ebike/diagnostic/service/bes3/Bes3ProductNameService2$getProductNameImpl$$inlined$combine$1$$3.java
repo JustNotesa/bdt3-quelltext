@@ -39,27 +39,27 @@ public final class Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1
    final Bes3ProductNameService2 this$0;
    final Bes3ComponentAdapter $adapter$inlined;
 
-   public Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3(Continuation $completion, Bes3ProductNameService2 var2, Bes3ComponentAdapter var3) {
+   public Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3(Continuation $completion, Bes3ProductNameService2 service, Bes3ComponentAdapter adapter) {
       super(3, $completion);
-      this.this$0 = var2;
-      this.$adapter$inlined = var3;
+      this.this$0 = service;
+      this.$adapter$inlined = adapter;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
-            ProductName var10001 = Bes3ProductNameService2.access$getProductNameValue(this.this$0, this.$adapter$inlined);
-            Continuation var10002 = this;
+            FlowCollector collector = $this$combineInternal;
+            ProductName productName = Bes3ProductNameService2.access$getProductNameValue(this.this$0, this.$adapter$inlined);
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(productName, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -74,11 +74,11 @@ public final class Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super ProductName> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3 var4 = new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3(
+      Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3 continuation = new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3(
          p3, this.this$0, this.$adapter$inlined
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

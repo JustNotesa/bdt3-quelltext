@@ -53,8 +53,8 @@ public final class NextServiceData {
       this.meterCurrent = meterCurrent;
    }
 
-   public NextServiceData(Long var1, Long var2, Long var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public NextServiceData(Long daysNextService, Long metersNextService, Long meterCurrent, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : daysNextService), ((mask & 2) != 0 ? null : metersNextService), ((mask & 4) != 0 ? null : meterCurrent));
    }
 
    @Nullable
@@ -92,20 +92,22 @@ public final class NextServiceData {
       return new NextServiceData(daysNextService, metersNextService, meterCurrent);
    }
 
-   public static NextServiceData copy$default(NextServiceData var0, Long var1, Long var2, Long var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.daysNextService;
+   public static NextServiceData copy$default(
+      NextServiceData this$0, Long daysNextService, Long metersNextService, Long meterCurrent, int mask, Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         daysNextService = this$0.daysNextService;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.metersNextService;
+      if ((mask & 2) != 0) {
+         metersNextService = this$0.metersNextService;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.meterCurrent;
+      if ((mask & 4) != 0) {
+         meterCurrent = this$0.meterCurrent;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(daysNextService, metersNextService, meterCurrent);
    }
 
    @NotNull
@@ -131,12 +133,12 @@ public final class NextServiceData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof NextServiceData var2)) {
+      } else if (!(other instanceof NextServiceData otherNextServiceData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.daysNextService, var2.daysNextService)) {
+      } else if (!Intrinsics.areEqual(this.daysNextService, otherNextServiceData.daysNextService)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.metersNextService, var2.metersNextService) ? false : Intrinsics.areEqual(this.meterCurrent, var2.meterCurrent);
+         return !Intrinsics.areEqual(this.metersNextService, otherNextServiceData.metersNextService) ? false : Intrinsics.areEqual(this.meterCurrent, otherNextServiceData.meterCurrent);
       }
    }
 

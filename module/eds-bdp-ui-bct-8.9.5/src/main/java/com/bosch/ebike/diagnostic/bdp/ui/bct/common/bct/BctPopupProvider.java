@@ -8,11 +8,11 @@ import java.util.function.Consumer;
 public interface BctPopupProvider {
    BdPopupControl<Void> getBctActionPopup();
 
-   BdPopupControl<Void> getBctBatteryIssuePopup(BctProtocolError var1);
+   BdPopupControl<Void> getBctBatteryIssuePopup(BctProtocolError error);
 
-   BdPopupControl<Boolean> getBctResetSavedDataPopup(Consumer<Boolean> var1);
+   BdPopupControl<Boolean> getBctResetSavedDataPopup(Consumer<Boolean> consumer);
 
-   BdPopupControl<Boolean> getBctStopActionPopup(Consumer<Boolean> var1, BctAction var2);
+   BdPopupControl<Boolean> getBctStopActionPopup(Consumer<Boolean> consumer, BctAction bctAction);
 
    BdPopupControl<Void> getBctActionTimeoutPopup();
 

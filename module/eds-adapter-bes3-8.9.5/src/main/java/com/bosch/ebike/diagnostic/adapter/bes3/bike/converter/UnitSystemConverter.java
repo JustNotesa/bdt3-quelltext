@@ -49,11 +49,11 @@ public final class UnitSystemConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.METRIC.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.IMPERIAL.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.UNRECOGNIZED.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] unitSystemMapping = new int[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.values().length];
+         unitSystemMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.METRIC.ordinal()] = 1;
+         unitSystemMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.IMPERIAL.ordinal()] = 2;
+         unitSystemMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = unitSystemMapping;
       }
    }
 }

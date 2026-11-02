@@ -113,9 +113,9 @@ public final class TimeSynchronizationModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         TimeSynchronizationModel.startSubscriptions$1 var3 = new TimeSynchronizationModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         TimeSynchronizationModel.startSubscriptions$1 continuation = new TimeSynchronizationModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

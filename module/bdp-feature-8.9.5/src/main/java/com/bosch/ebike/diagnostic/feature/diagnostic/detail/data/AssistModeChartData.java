@@ -146,25 +146,25 @@ public abstract sealed class AssistModeChartData
       }
 
       public static AssistModeChartData.ActualAssistModeChartData copy$default(
-         AssistModeChartData.ActualAssistModeChartData var0, int var1, int var2, String var3, String var4, int var5, Object var6
+         AssistModeChartData.ActualAssistModeChartData this$0, int distanceValue, int energyValue, String displayName, String tooltipName, int mask, Object marker
       ) {
-         if ((var5 & 1) != 0) {
-            var1 = var0.getDistanceValue();
+         if ((mask & 1) != 0) {
+            distanceValue = this$0.getDistanceValue();
          }
 
-         if ((var5 & 2) != 0) {
-            var2 = var0.getEnergyValue();
+         if ((mask & 2) != 0) {
+            energyValue = this$0.getEnergyValue();
          }
 
-         if ((var5 & 4) != 0) {
-            var3 = var0.displayName;
+         if ((mask & 4) != 0) {
+            displayName = this$0.displayName;
          }
 
-         if ((var5 & 8) != 0) {
-            var4 = var0.tooltipName;
+         if ((mask & 8) != 0) {
+            tooltipName = this$0.tooltipName;
          }
 
-         return var0.copy(var1, var2, var3, var4);
+         return this$0.copy(distanceValue, energyValue, displayName, tooltipName);
       }
 
       @NotNull
@@ -193,14 +193,14 @@ public abstract sealed class AssistModeChartData
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof AssistModeChartData.ActualAssistModeChartData var2)) {
+         } else if (!(other instanceof AssistModeChartData.ActualAssistModeChartData otherActualAssistModeChartData)) {
             return false;
-         } else if (this.getDistanceValue() != var2.getDistanceValue()) {
+         } else if (this.getDistanceValue() != otherActualAssistModeChartData.getDistanceValue()) {
             return false;
-         } else if (this.getEnergyValue() != var2.getEnergyValue()) {
+         } else if (this.getEnergyValue() != otherActualAssistModeChartData.getEnergyValue()) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.displayName, var2.displayName) ? false : Intrinsics.areEqual(this.tooltipName, var2.tooltipName);
+            return !Intrinsics.areEqual(this.displayName, otherActualAssistModeChartData.displayName) ? false : Intrinsics.areEqual(this.tooltipName, otherActualAssistModeChartData.tooltipName);
          }
       }
    }
@@ -264,12 +264,12 @@ public abstract sealed class AssistModeChartData
          return new AssistModeChartData.OffAssistModeChartData(distanceValue);
       }
 
-      public static AssistModeChartData.OffAssistModeChartData copy$default(AssistModeChartData.OffAssistModeChartData var0, int var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.getDistanceValue();
+      public static AssistModeChartData.OffAssistModeChartData copy$default(AssistModeChartData.OffAssistModeChartData this$0, int distanceValue, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            distanceValue = this$0.getDistanceValue();
          }
 
-         return var0.copy(var1);
+         return this$0.copy(distanceValue);
       }
 
       @NotNull
@@ -288,7 +288,7 @@ public abstract sealed class AssistModeChartData
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof AssistModeChartData.OffAssistModeChartData var2) ? false : this.getDistanceValue() == var2.getDistanceValue();
+            return !(other instanceof AssistModeChartData.OffAssistModeChartData otherOffAssistModeChartData) ? false : this.getDistanceValue() == otherOffAssistModeChartData.getDistanceValue();
          }
       }
    }
@@ -355,17 +355,17 @@ public abstract sealed class AssistModeChartData
       }
 
       public static AssistModeChartData.OtherAssistModeChartData copy$default(
-         AssistModeChartData.OtherAssistModeChartData var0, int var1, int var2, int var3, Object var4
+         AssistModeChartData.OtherAssistModeChartData this$0, int distanceValue, int energyValue, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.getDistanceValue();
+         if ((mask & 1) != 0) {
+            distanceValue = this$0.getDistanceValue();
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.getEnergyValue();
+         if ((mask & 2) != 0) {
+            energyValue = this$0.getEnergyValue();
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(distanceValue, energyValue);
       }
 
       @NotNull
@@ -384,10 +384,10 @@ public abstract sealed class AssistModeChartData
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof AssistModeChartData.OtherAssistModeChartData var2)) {
+         } else if (!(other instanceof AssistModeChartData.OtherAssistModeChartData otherOtherAssistModeChartData)) {
             return false;
          } else {
-            return this.getDistanceValue() != var2.getDistanceValue() ? false : this.getEnergyValue() == var2.getEnergyValue();
+            return this.getDistanceValue() != otherOtherAssistModeChartData.getDistanceValue() ? false : this.getEnergyValue() == otherOtherAssistModeChartData.getEnergyValue();
          }
       }
    }

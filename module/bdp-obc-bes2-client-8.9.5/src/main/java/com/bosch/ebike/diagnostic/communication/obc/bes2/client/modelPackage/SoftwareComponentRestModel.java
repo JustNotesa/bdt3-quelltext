@@ -85,9 +85,9 @@ public final class SoftwareComponentRestModel {
    }
 
    public SoftwareComponentRestModel(
-      String var1, SoftwareComponentRestModelFiles var2, List var3, Map var4, String var5, int var6, DefaultConstructorMarker var7
+      String version, SoftwareComponentRestModelFiles files, List compatibility, Map releaseNotesI18n, String internalDescription, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, ((var6 & 16) != 0 ? null : var5));
+      this(version, files, compatibility, releaseNotesI18n, ((mask & 16) != 0 ? null : internalDescription));
    }
 
    @NotNull
@@ -156,29 +156,29 @@ public final class SoftwareComponentRestModel {
    }
 
    public static SoftwareComponentRestModel copy$default(
-      SoftwareComponentRestModel var0, String var1, SoftwareComponentRestModelFiles var2, List var3, Map var4, String var5, int var6, Object var7
+      SoftwareComponentRestModel self, String version, SoftwareComponentRestModelFiles files, List compatibility, Map releaseNotesI18n, String internalDescription, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.version;
+      if ((mask & 1) != 0) {
+         version = self.version;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.files;
+      if ((mask & 2) != 0) {
+         files = self.files;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.compatibility;
+      if ((mask & 4) != 0) {
+         compatibility = self.compatibility;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.releaseNotesI18n;
+      if ((mask & 8) != 0) {
+         releaseNotesI18n = self.releaseNotesI18n;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.internalDescription;
+      if ((mask & 16) != 0) {
+         internalDescription = self.internalDescription;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(version, files, compatibility, releaseNotesI18n, internalDescription);
    }
 
    @NotNull
@@ -213,17 +213,17 @@ public final class SoftwareComponentRestModel {
       } else if (!(other instanceof SoftwareComponentRestModel)) {
          return false;
       } else {
-         SoftwareComponentRestModel var2 = (SoftwareComponentRestModel)other;
-         if (!Intrinsics.areEqual(this.version, var2.version)) {
+         SoftwareComponentRestModel otherModel = (SoftwareComponentRestModel)other;
+         if (!Intrinsics.areEqual(this.version, otherModel.version)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.files, var2.files)) {
+         } else if (!Intrinsics.areEqual(this.files, otherModel.files)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.compatibility, var2.compatibility)) {
+         } else if (!Intrinsics.areEqual(this.compatibility, otherModel.compatibility)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.releaseNotesI18n, var2.releaseNotesI18n)
+            return !Intrinsics.areEqual(this.releaseNotesI18n, otherModel.releaseNotesI18n)
                ? false
-               : Intrinsics.areEqual(this.internalDescription, var2.internalDescription);
+               : Intrinsics.areEqual(this.internalDescription, otherModel.internalDescription);
          }
       }
    }

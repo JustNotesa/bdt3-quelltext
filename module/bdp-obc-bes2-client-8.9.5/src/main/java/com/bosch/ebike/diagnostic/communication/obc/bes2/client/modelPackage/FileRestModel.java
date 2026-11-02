@@ -70,16 +70,16 @@ public final class FileRestModel {
       return new FileRestModel(url, propertySize);
    }
 
-   public static FileRestModel copy$default(FileRestModel var0, String var1, int var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.url;
+   public static FileRestModel copy$default(FileRestModel self, String url, int propertySize, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         url = self.url;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.propertySize;
+      if ((mask & 2) != 0) {
+         propertySize = self.propertySize;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(url, propertySize);
    }
 
    @NotNull
@@ -104,7 +104,7 @@ public final class FileRestModel {
          return false;
       }
 
-      FileRestModel var2 = (FileRestModel)other;
-      return !Intrinsics.areEqual(this.url, var2.url) ? false : this.propertySize == var2.propertySize;
+      FileRestModel otherModel = (FileRestModel)other;
+      return !Intrinsics.areEqual(this.url, otherModel.url) ? false : this.propertySize == otherModel.propertySize;
    }
 }

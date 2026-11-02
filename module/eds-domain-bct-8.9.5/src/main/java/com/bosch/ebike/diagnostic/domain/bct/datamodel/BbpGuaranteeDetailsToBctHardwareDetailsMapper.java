@@ -48,9 +48,9 @@ public final class BbpGuaranteeDetailsToBctHardwareDetailsMapper implements Func
       Intrinsics.checkNotNullParameter(bbpDetails, "bbpDetails");
       BctHardwareDetails bctHardwareDetails = BbpDetailsToBctHardwareDetailsMapper.INSTANCE.invoke(bbpDetails);
       List guaranteeDetails = bctHardwareDetails.getGroups().values().stream().filter(BbpGuaranteeDetailsToBctHardwareDetailsMapper::invoke$lambda$0).toList();
-      LinkedListMultimap var10000 = LinkedListMultimap.create();
-      Intrinsics.checkNotNullExpressionValue(var10000, "create()");
-      ListMultimap groups = var10000;
+      LinkedListMultimap groupsValue = LinkedListMultimap.create();
+      Intrinsics.checkNotNullExpressionValue(groupsValue, "create()");
+      ListMultimap groups = groupsValue;
       groups.putAll(DetailGroup.GUARANTEE_INFO, guaranteeDetails);
       return new BctHardwareDetails(groups);
    }
@@ -65,8 +65,8 @@ public final class BbpGuaranteeDetailsToBctHardwareDetailsMapper implements Func
    }
 
    private static final boolean invoke$lambda$0(BctDetail it) {
-      BbpGuaranteeDetailsToBctHardwareDetailsMapper var10000 = INSTANCE;
+      BbpGuaranteeDetailsToBctHardwareDetailsMapper mapper = INSTANCE;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return var10000.isGuaranteeDetail(it);
+      return mapper.isGuaranteeDetail(it);
    }
 }

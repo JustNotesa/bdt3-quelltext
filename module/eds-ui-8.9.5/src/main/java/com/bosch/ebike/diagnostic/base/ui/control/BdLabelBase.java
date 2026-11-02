@@ -13,31 +13,31 @@ import javafx.scene.text.TextAlignment;
 public interface BdLabelBase {
    ObjectProperty<Pos> alignmentProperty();
 
-   void setAlignment(Pos var1);
+   void setAlignment(Pos alignment);
 
    Pos getAlignment();
 
    ObjectProperty<TextAlignment> textAlignmentProperty();
 
-   void setTextAlignment(TextAlignment var1);
+   void setTextAlignment(TextAlignment textAlignment);
 
    TextAlignment getTextAlignment();
 
    BooleanProperty preferNoWordSplitProperty();
 
-   void setPreferNoWordSplit(boolean var1);
+   void setPreferNoWordSplit(boolean preferNoWordSplit);
 
    boolean getPreferNoWordSplit();
 
    BooleanProperty preferNoEllipsisProperty();
 
-   void setPreferNoEllipsis(boolean var1);
+   void setPreferNoEllipsis(boolean preferNoEllipsis);
 
    boolean getPreferNoEllipsis();
 
    IntegerProperty maxLinesProperty();
 
-   void setMaxLines(int var1);
+   void setMaxLines(int maxLines);
 
    int getMaxLines();
 
@@ -47,7 +47,7 @@ public interface BdLabelBase {
 
    StringProperty textProperty();
 
-   void setText(String var1);
+   void setText(String text);
 
    String getText();
 

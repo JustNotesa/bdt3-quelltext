@@ -59,8 +59,8 @@ public final class IssueCertificateResponse {
       this.certificateAuthorityChain = certificateAuthorityChain;
    }
 
-   public IssueCertificateResponse(String var1, String var2, List var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public IssueCertificateResponse(String ownerId, String certificate, List certificateAuthorityChain, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : ownerId), ((mask & 2) != 0 ? null : certificate), ((mask & 4) != 0 ? null : certificateAuthorityChain));
    }
 
    @Nullable
@@ -102,20 +102,20 @@ public final class IssueCertificateResponse {
       return new IssueCertificateResponse(ownerId, certificate, certificateAuthorityChain);
    }
 
-   public static IssueCertificateResponse copy$default(IssueCertificateResponse var0, String var1, String var2, List var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.ownerId;
+   public static IssueCertificateResponse copy$default(IssueCertificateResponse self, String ownerId, String certificate, List certificateAuthorityChain, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.certificate;
+      if ((mask & 2) != 0) {
+         certificate = self.certificate;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.certificateAuthorityChain;
+      if ((mask & 4) != 0) {
+         certificateAuthorityChain = self.certificateAuthorityChain;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(ownerId, certificate, certificateAuthorityChain);
    }
 
    @NotNull
@@ -141,14 +141,14 @@ public final class IssueCertificateResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IssueCertificateResponse var2)) {
+      } else if (!(other instanceof IssueCertificateResponse otherIssueCertificateResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ownerId, var2.ownerId)) {
+      } else if (!Intrinsics.areEqual(this.ownerId, otherIssueCertificateResponse.ownerId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.certificate, var2.certificate)
+         return !Intrinsics.areEqual(this.certificate, otherIssueCertificateResponse.certificate)
             ? false
-            : Intrinsics.areEqual(this.certificateAuthorityChain, var2.certificateAuthorityChain);
+            : Intrinsics.areEqual(this.certificateAuthorityChain, otherIssueCertificateResponse.certificateAuthorityChain);
       }
    }
 

@@ -30,9 +30,9 @@ public abstract class BaseUnitConversionWrapper<T extends Enum<T>> extends Simpl
       settings.readAndSubscribe(setting, this::set);
    }
 
-   protected abstract double getFactorForSetting(T var1);
+   protected abstract double getFactorForSetting(T value);
 
-   protected abstract double getOffsetForSetting(T var1);
+   protected abstract double getOffsetForSetting(T value);
 
    private double getFactor() {
       return this.getFactorForSetting(this.get());

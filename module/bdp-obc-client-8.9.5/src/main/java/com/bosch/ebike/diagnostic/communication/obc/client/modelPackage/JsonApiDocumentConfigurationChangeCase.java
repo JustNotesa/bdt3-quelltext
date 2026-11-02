@@ -58,13 +58,13 @@ public final class JsonApiDocumentConfigurationChangeCase {
    }
 
    public static JsonApiDocumentConfigurationChangeCase copy$default(
-      JsonApiDocumentConfigurationChangeCase var0, JsonApiResourceConfigurationChangeCase var1, int var2, Object var3
+      JsonApiDocumentConfigurationChangeCase self, JsonApiResourceConfigurationChangeCase data, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class JsonApiDocumentConfigurationChangeCase {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof JsonApiDocumentConfigurationChangeCase var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof JsonApiDocumentConfigurationChangeCase otherJsonApiDocumentConfigurationChangeCase) ? false : Intrinsics.areEqual(this.data, otherJsonApiDocumentConfigurationChangeCase.data);
       }
    }
 }

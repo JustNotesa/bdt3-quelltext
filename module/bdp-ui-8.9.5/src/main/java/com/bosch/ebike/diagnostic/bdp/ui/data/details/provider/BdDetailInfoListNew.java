@@ -484,12 +484,12 @@ public final class BdDetailInfoListNew {
       this.configurationDetailsI18n = configurationDetailsI18n;
       this.typeTranslator = typeTranslator;
       this.languageWrapper = languageWrapper;
-      TextProperties var10001 = propertiesFactory.createTextProperties(BdDetailsSharedComponentDetailsTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026DetailsTexts::class.java)");
-      this.componentTexts = (BdDetailsSharedComponentDetailsTexts)var10001;
-      var10001 = propertiesFactory.createTextProperties(BdDetailsSharedSystemDetailsTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026DetailsTexts::class.java)");
-      this.systemTexts = (BdDetailsSharedSystemDetailsTexts)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(BdDetailsSharedComponentDetailsTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026DetailsTexts::class.java)");
+      this.componentTexts = (BdDetailsSharedComponentDetailsTexts)textProperties;
+      textProperties = propertiesFactory.createTextProperties(BdDetailsSharedSystemDetailsTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026DetailsTexts::class.java)");
+      this.systemTexts = (BdDetailsSharedSystemDetailsTexts)textProperties;
    }
 
    private final <T> WrappedHardwareDetailId<T> wrap(HardwareDetailId<T> hardwareId) {
@@ -498,103 +498,103 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<String, String> getPartNumber(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(PartNumber.INSTANCE);
-      StringBinding var10002 = this.componentTexts.partNumber();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.partNumber()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(new BdDetailInfoListNew.getPartNumber$1(this.formatter)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(PartNumber.INSTANCE);
+      StringBinding textBinding = this.componentTexts.partNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.partNumber()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(new BdDetailInfoListNew.getPartNumber$1(this.formatter)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getProductCode(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(ProductCode.INSTANCE);
-      StringBinding var10002 = this.componentTexts.productCode();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.productCode()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(ProductCode.INSTANCE);
+      StringBinding textBinding = this.componentTexts.productCode();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.productCode()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getSerialNumber(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(SerialNumber.INSTANCE);
-      StringBinding var10002 = this.componentTexts.serialNumber();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.serialNumber()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(SerialNumber.INSTANCE);
+      StringBinding textBinding = this.componentTexts.serialNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.serialNumber()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getManufacturingDate(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(ManufacturingDate.INSTANCE);
-      StringBinding var10002 = this.componentTexts.dateOfManufacture();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.dateOfManufacture()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(ManufacturingDate.INSTANCE);
+      StringBinding textBinding = this.componentTexts.dateOfManufacture();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.dateOfManufacture()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getHardwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(HardwareVersion.INSTANCE);
-      StringBinding var10002 = this.componentTexts.hwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.hwVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(HardwareVersion.INSTANCE);
+      StringBinding textBinding = this.componentTexts.hwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.hwVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getHardwareSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(HardwareSoftwareVersion.INSTANCE);
-      StringBinding var10002 = this.componentTexts.hwSwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.hwSwVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(HardwareSoftwareVersion.INSTANCE);
+      StringBinding textBinding = this.componentTexts.hwSwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.hwSwVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getBootloaderSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(BootloaderSoftwareVersion.INSTANCE);
-      StringBinding var10002 = this.componentTexts.blSwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.blSwVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(BootloaderSoftwareVersion.INSTANCE);
+      StringBinding textBinding = this.componentTexts.blSwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.blSwVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = this.wrap(SoftwareVersion.INSTANCE);
-      StringBinding var10002 = this.componentTexts.swVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.swVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = this.wrap(SoftwareVersion.INSTANCE);
+      StringBinding textBinding = this.componentTexts.swVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.swVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getFrontBrakeDiscSize(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsBrakeDiskSizeFront.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absBrakeDiscSizeFront();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absBrakeDiscSizeFront()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsBrakeDiskSizeFront.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absBrakeDiscSizeFront();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absBrakeDiscSizeFront()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getAbsCalibrationType(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsCalibrationType.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absCalibrationType();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absCalibrationType()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsCalibrationType.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absCalibrationType();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absCalibrationType()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getAbsCalibrationType$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<TestResultEnum, String> getFrontWheelSpeedSensorAssemblyTest(@Nullable TestResultEnum detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = FrontWheelSpeedSensorAssemblyTest.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absFrontWheelSpeedSensorTest();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absFrontWheelSpeedSensorTest()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = FrontWheelSpeedSensorAssemblyTest.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absFrontWheelSpeedSensorTest();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absFrontWheelSpeedSensorTest()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(new BdDetailInfoListNew.getFrontWheelSpeedSensorAssemblyTest$1(AbsWssTestStatus.Companion))
          .chainConverterBinding(new BdDetailInfoListNew.getFrontWheelSpeedSensorAssemblyTest$2(this.configurationDetailsI18n))
          .build();
@@ -602,11 +602,11 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<TestResultEnum, String> getRearWheelSpeedSensorAssemblyTest(@Nullable TestResultEnum detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = RearWheelSpeedSensorAssemblyTest.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absRearWheelSpeedSensorTest();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absRearWheelSpeedSensorTest()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = RearWheelSpeedSensorAssemblyTest.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absRearWheelSpeedSensorTest();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absRearWheelSpeedSensorTest()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(new BdDetailInfoListNew.getRearWheelSpeedSensorAssemblyTest$1(AbsWssTestStatus.Companion))
          .chainConverterBinding(new BdDetailInfoListNew.getRearWheelSpeedSensorAssemblyTest$2(this.configurationDetailsI18n))
          .build();
@@ -614,106 +614,106 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<String, String> getFrontBrakeFoundation(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsBrakeFoundationFront.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absBrakeFoundationFront();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absBrakeFoundationFront()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsBrakeFoundationFront.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absBrakeFoundationFront();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absBrakeFoundationFront()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getFrontBrakeFoundation$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getBrakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsBrakeHoseLengthFromCaliper.INSTANCE;
-      StringBinding var10002 = this.componentTexts.brakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.brakeHose\u2026akeSystemToWheelCaliper()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsBrakeHoseLengthFromCaliper.INSTANCE;
+      StringBinding textBinding = this.componentTexts.brakeHoseLengthFromFrontAntiLockBrakeSystemToWheelCaliper();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.brakeHose\u2026akeSystemToWheelCaliper()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getBrakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsBrakeHoseLengthFromMasterCylinder.INSTANCE;
-      StringBinding var10002 = this.componentTexts.brakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.brakeHose\u2026rontAntiLockBrakeSystem()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsBrakeHoseLengthFromMasterCylinder.INSTANCE;
+      StringBinding textBinding = this.componentTexts.brakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.brakeHose\u2026rontAntiLockBrakeSystem()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getAbsMode(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsMode.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absMode();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absMode()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsMode.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absMode();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absMode()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getAbsReleasedAfterAssembly(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsReleasedAfterAssembly.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absStatusSynchronization();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absStatusSynchronization()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsReleasedAfterAssembly.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absStatusSynchronization();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absStatusSynchronization()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getFrontWheelCircumference(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = FrontWheelCircumference.INSTANCE;
-      StringBinding var10002 = this.systemTexts.frontWheelCircumference();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.frontWheelCircumference()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = FrontWheelCircumference.INSTANCE;
+      StringBinding textBinding = this.systemTexts.frontWheelCircumference();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.frontWheelCircumference()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Short, Short> getStateOfChargeBbp(@Nullable Short detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = StateOfChargeBbp.INSTANCE;
-      StringBinding var10002 = this.componentTexts.stateOfCharge();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.stateOfCharge()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.PERCENT).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = StateOfChargeBbp.INSTANCE;
+      StringBinding textBinding = this.componentTexts.stateOfCharge();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.stateOfCharge()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.PERCENT).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getPresentCellVoltage(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = PresentCellVoltage.INSTANCE;
-      StringBinding var10002 = this.componentTexts.presentCellVoltage();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.presentCellVoltage()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.VOLT).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = PresentCellVoltage.INSTANCE;
+      StringBinding textBinding = this.componentTexts.presentCellVoltage();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.presentCellVoltage()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.VOLT).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMaximumPackTemperature(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MaximumPackTemperature.INSTANCE;
-      StringBinding var10002 = this.componentTexts.maximumPackTemperature();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.maximumPackTemperature()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MaximumPackTemperature.INSTANCE;
+      StringBinding textBinding = this.componentTexts.maximumPackTemperature();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.maximumPackTemperature()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMinimumPackTemperature(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MinimumPackTemperature.INSTANCE;
-      StringBinding var10002 = this.componentTexts.minimumPackTemperature();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.minimumPackTemperature()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MinimumPackTemperature.INSTANCE;
+      StringBinding textBinding = this.componentTexts.minimumPackTemperature();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.minimumPackTemperature()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Long, Long> getDurationInThermalProtection(@Nullable Long detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = DurationInThermalProtection.INSTANCE;
-      StringBinding var10002 = this.componentTexts.durationInThermalProtection();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.durationInThermalProtection()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = DurationInThermalProtection.INSTANCE;
+      StringBinding textBinding = this.componentTexts.durationInThermalProtection();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.durationInThermalProtection()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getDurationInThermalProtection$1.INSTANCE)
          .setUnitHint(UnitHint.MINUTES)
          .build();
@@ -721,11 +721,11 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Long, Double> getDeliveredWhOverLifetime(@Nullable Long detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = DeliveredWhOverLifetime.INSTANCE;
-      StringBinding var10002 = this.componentTexts.deliveredKWhOverLifetime();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.deliveredKWhOverLifetime()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = DeliveredWhOverLifetime.INSTANCE;
+      StringBinding textBinding = this.componentTexts.deliveredKWhOverLifetime();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.deliveredKWhOverLifetime()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getDeliveredWhOverLifetime$1.INSTANCE)
          .setUnitHint(UnitHint.KILO_WATT_HOURS)
          .setNumberFormat("#0.0")
@@ -734,58 +734,58 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getPresentCellTemperature(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = PresentCellTemperature.INSTANCE;
-      StringBinding var10002 = this.componentTexts.currentPackTemperature();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.currentPackTemperature()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = PresentCellTemperature.INSTANCE;
+      StringBinding textBinding = this.componentTexts.currentPackTemperature();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.currentPackTemperature()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.TEMPERATURE).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Integer> getNumberOfChargeCycles(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = NumberOfChargeCycles.INSTANCE;
-      StringBinding var10002 = this.componentTexts.numberOfChargeCycles();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.numberOfChargeCycles()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(BdDetailInfoListNew.getNumberOfChargeCycles$1.INSTANCE).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = NumberOfChargeCycles.INSTANCE;
+      StringBinding textBinding = this.componentTexts.numberOfChargeCycles();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.numberOfChargeCycles()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(BdDetailInfoListNew.getNumberOfChargeCycles$1.INSTANCE).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMaximumChargingCurrent(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MaximumChargingCurrent.INSTANCE;
-      StringBinding var10002 = this.componentTexts.maximumChargingCurrent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.maximumChargingCurrent()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.AMPERE).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MaximumChargingCurrent.INSTANCE;
+      StringBinding textBinding = this.componentTexts.maximumChargingCurrent();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.maximumChargingCurrent()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.AMPERE).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getBatteryKeyLockNumber(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BatteryKeyLockNumber.INSTANCE;
-      StringBinding var10002 = this.systemTexts.batteryLockKeyNumber();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.batteryLockKeyNumber()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BatteryKeyLockNumber.INSTANCE;
+      StringBinding textBinding = this.systemTexts.batteryLockKeyNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.batteryLockKeyNumber()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<InternalBatteryStatus, String> getBatteryStatusBcm(@Nullable InternalBatteryStatus detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmBatteryStatus.INSTANCE;
-      StringBinding var10002 = this.componentTexts.stateOfCharge();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.stateOfCharge()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmBatteryStatus.INSTANCE;
+      StringBinding textBinding = this.componentTexts.stateOfCharge();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.stateOfCharge()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getBatteryStatusBcm$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Double> getBatteryVoltageBcm(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmBatteryVoltage.INSTANCE;
-      StringBinding var10002 = this.componentTexts.internalBatterySOC();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.internalBatterySOC()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmBatteryVoltage.INSTANCE;
+      StringBinding textBinding = this.componentTexts.internalBatterySOC();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.internalBatterySOC()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getBatteryVoltageBcm$1.INSTANCE)
          .setUnitHint(UnitHint.VOLT)
          .setNumberFormat("#0.0")
@@ -796,105 +796,105 @@ public final class BdDetailInfoListNew {
    public final BdDetailInfoNew<TransportationModeConfiguration, BooleanText> getTransportationModeConfiguration(
       @Nullable TransportationModeConfiguration detailValue
    ) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmTransportationModeConfiguration.INSTANCE;
-      StringBinding var10002 = this.componentTexts.transportModeActivated();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.transportModeActivated()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.toYesNo(BdDetailInfoListNew.getTransportationModeConfiguration$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var3, "toYesNo { it.transportationMode }");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmTransportationModeConfiguration.INSTANCE;
+      StringBinding textBinding = this.componentTexts.transportModeActivated();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.transportModeActivated()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toYesNo(BdDetailInfoListNew.getTransportationModeConfiguration$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toYesNo { it.transportationMode }");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getShippingMode(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmShippingMode.INSTANCE;
-      StringBinding var10002 = this.componentTexts.shippingModeActivated();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.shippingModeActivated()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.not(BooleanTranslator.booleanToYesNo());
-      Intrinsics.checkNotNullExpressionValue(var3, "not(BooleanTranslator.booleanToYesNo())");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmShippingMode.INSTANCE;
+      StringBinding textBinding = this.componentTexts.shippingModeActivated();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.shippingModeActivated()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.not(BooleanTranslator.booleanToYesNo());
+      Intrinsics.checkNotNullExpressionValue(converter, "not(BooleanTranslator.booleanToYesNo())");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getAlarmFeatureEnabledConfiguration(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmAlarmFeatureEnabledConfiguration.INSTANCE;
-      StringBinding var10002 = this.componentTexts.alarmActivated();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.alarmActivated()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmAlarmFeatureEnabledConfiguration.INSTANCE;
+      StringBinding textBinding = this.componentTexts.alarmActivated();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.alarmActivated()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Long, String> getLatestGnssTimestamp(@Nullable Long detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmLatestGnssTimestamp.INSTANCE;
-      StringBinding var10002 = this.componentTexts.lastGPSTimestamp();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.lastGPSTimestamp()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = this.typeTranslator.getLatestGnssTimestampTranslator();
-      Intrinsics.checkNotNullExpressionValue(var3, "typeTranslator.latestGnssTimestampTranslator");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmLatestGnssTimestamp.INSTANCE;
+      StringBinding textBinding = this.componentTexts.lastGPSTimestamp();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.lastGPSTimestamp()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = this.typeTranslator.getLatestGnssTimestampTranslator();
+      Intrinsics.checkNotNullExpressionValue(converter, "typeTranslator.latestGnssTimestampTranslator");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<AlarmFeatureSetting, String> getAlarmFeatureSettingsMotionAlarm(@Nullable AlarmFeatureSetting detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmAlarmFeatureSettingsMotionAlarm.INSTANCE;
-      StringBinding var10002 = this.componentTexts.motionAlarm();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.motionAlarm()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmAlarmFeatureSettingsMotionAlarm.INSTANCE;
+      StringBinding textBinding = this.componentTexts.motionAlarm();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.motionAlarm()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getAlarmFeatureSettingsMotionAlarm$1(this.configurationDetailsI18n));
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.MOTION_ALARM;
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.MOTION_ALARM;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.MOTION_ALARM, "MOTION_ALARM");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<AlarmFeatureSetting, String> getAlarmFeatureSettingsSignificantMotionAlarm(@Nullable AlarmFeatureSetting detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE;
-      StringBinding var10002 = this.componentTexts.significantMotionAlarm();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.significantMotionAlarm()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE;
+      StringBinding textBinding = this.componentTexts.significantMotionAlarm();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.significantMotionAlarm()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getAlarmFeatureSettingsSignificantMotionAlarm$1(this.configurationDetailsI18n));
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.SIGNIFICANT_MOTION_ALARM;
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.SIGNIFICANT_MOTION_ALARM;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.SIGNIFICANT_MOTION_ALARM, "SIGNIFICANT_MOTION_ALARM");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getModemFirmwareVersion(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ModemFirmwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.modemFirmwareVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.modemFirmwareVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ModemFirmwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.modemFirmwareVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.modemFirmwareVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<SpeedSourceConfigurationEnum, String> getPrimarySpeedSource(@Nullable SpeedSourceConfigurationEnum detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = PrimarySpeedSource.INSTANCE;
-      StringBinding var10002 = this.componentTexts.primarySpeedSensorIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.primarySpeedSensorIBD()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = PrimarySpeedSource.INSTANCE;
+      StringBinding textBinding = this.componentTexts.primarySpeedSensorIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.primarySpeedSensorIBD()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getPrimarySpeedSource$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<OemSpeedSourceConfiguration, String> getSecondarySpeedSource(@Nullable OemSpeedSourceConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = SecondarySpeedSource.INSTANCE;
-      StringBinding var10002 = this.configurationDetailsI18n.getTranslation().secondSpeedSource();
-      Intrinsics.checkNotNullExpressionValue(var10002, "configurationDetailsI18n\u2026ation.secondSpeedSource()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = SecondarySpeedSource.INSTANCE;
+      StringBinding textBinding = this.configurationDetailsI18n.getTranslation().secondSpeedSource();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "configurationDetailsI18n\u2026ation.secondSpeedSource()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getSecondarySpeedSource$1.INSTANCE)
          .chainConverterBinding(new BdDetailInfoListNew.getSecondarySpeedSource$2(this.configurationDetailsI18n))
          .build();
@@ -902,41 +902,41 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getHighPowerPortActive(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = HighPowerPortActive.INSTANCE;
-      StringBinding var10002 = this.componentTexts.highPowerPortConfigurationIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.highPowerPortConfigurationIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var4, "booleanToYesNo()");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.HIGH_POWER_PORT_ACTIVE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = HighPowerPortActive.INSTANCE;
+      StringBinding textBinding = this.componentTexts.highPowerPortConfigurationIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.highPowerPortConfigurationIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.HIGH_POWER_PORT_ACTIVE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.HIGH_POWER_PORT_ACTIVE, "HIGH_POWER_PORT_ACTIVE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getLowPowerPortActive(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = LowPowerPortActive.INSTANCE;
-      StringBinding var10002 = this.componentTexts.lowPowerPortConfigurationIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.lowPowerPortConfigurationIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var4, "booleanToYesNo()");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.LOW_POWER_PORT_ACTIVE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = LowPowerPortActive.INSTANCE;
+      StringBinding textBinding = this.componentTexts.lowPowerPortConfigurationIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.lowPowerPortConfigurationIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.LOW_POWER_PORT_ACTIVE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.LOW_POWER_PORT_ACTIVE, "LOW_POWER_PORT_ACTIVE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<MultiPurposePortConfigurationEnum, String> getMultiPurposePowerPort(@Nullable MultiPurposePortConfigurationEnum detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MultiPurposePowerPort.INSTANCE;
-      StringBinding var10002 = this.componentTexts.multiPurposePort();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.multiPurposePort()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MultiPurposePowerPort.INSTANCE;
+      StringBinding textBinding = this.componentTexts.multiPurposePort();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.multiPurposePort()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(new BdDetailInfoListNew.getMultiPurposePowerPort$1(MultiPurposePortStatus.Companion))
          .chainConverterBinding(new BdDetailInfoListNew.getMultiPurposePowerPort$2(this.configurationDetailsI18n))
          .build();
@@ -944,119 +944,119 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<UUID, UUID> getSystemIdBdu(@Nullable UUID detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BduSystemId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.boschSystemId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.boschSystemId()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BduSystemId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.boschSystemId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.boschSystemId()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getBduLockFeatureEnabled(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BduLockFeatureEnabled.INSTANCE;
-      StringBinding var10002 = this.componentTexts.componentLockFeatureEnabled();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.componentLockFeatureEnabled()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BduLockFeatureEnabled.INSTANCE;
+      StringBinding textBinding = this.componentTexts.componentLockFeatureEnabled();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.componentLockFeatureEnabled()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getComponentLockedBdu(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BduLocked.INSTANCE;
-      StringBinding var10002 = this.componentTexts.componentLocked();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.componentLocked()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BduLocked.INSTANCE;
+      StringBinding textBinding = this.componentTexts.componentLocked();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.componentLocked()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<ComponentLockConfiguration, String> getComponentLockNonceBdu(@Nullable ComponentLockConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BduComponentLockNonce.INSTANCE;
-      StringBinding var10002 = this.componentTexts.componentNonceValue();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.componentNonceValue()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = this.typeTranslator.getComponentLockConfigurationTranslator();
-      Intrinsics.checkNotNullExpressionValue(var4, "typeTranslator.component\u2026ckConfigurationTranslator");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.LOCK_NONCE_VALUE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BduComponentLockNonce.INSTANCE;
+      StringBinding textBinding = this.componentTexts.componentNonceValue();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.componentNonceValue()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = this.typeTranslator.getComponentLockConfigurationTranslator();
+      Intrinsics.checkNotNullExpressionValue(converter, "typeTranslator.component\u2026ckConfigurationTranslator");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.LOCK_NONCE_VALUE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.LOCK_NONCE_VALUE, "LOCK_NONCE_VALUE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemBikeId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemBikeId.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemBikeID();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemBikeID()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemBikeId.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemBikeID();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemBikeID()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemBikeModelId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemBikeModelId.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeModelId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeModelId()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemBikeModelId.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeModelId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeModelId()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemBrandName(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemBrandName.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemBrandIdentifier();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemBrandIdentifier()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemBrandName.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemBrandIdentifier();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemBrandIdentifier()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<LocalDate, String> getOemManufacturingDate(@Nullable LocalDate detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemManufacturingDate.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemManufacturingDate();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemManufacturingDate()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = this.typeTranslator.getBikeDateTranslatorDate();
-      Intrinsics.checkNotNullExpressionValue(var3, "typeTranslator.bikeDateTranslatorDate");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemManufacturingDate.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemManufacturingDate();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemManufacturingDate()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = this.typeTranslator.getBikeDateTranslatorDate();
+      Intrinsics.checkNotNullExpressionValue(converter, "typeTranslator.bikeDateTranslatorDate");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemManufacturingLocation(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemManufacturingLocation.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemManufacturingLocation();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemManufacturingLocation()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemManufacturingLocation.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemManufacturingLocation();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemManufacturingLocation()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemManufacturingLine(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemManufacturingLine.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemManufacturingLine();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemManufacturingLine()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemManufacturingLine.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemManufacturingLine();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemManufacturingLine()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getSpeedManipulation(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = TuningFlag.INSTANCE;
-      StringBinding var10002 = this.systemTexts.tuningFlag();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.tuningFlag()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = TuningFlag.INSTANCE;
+      StringBinding textBinding = this.systemTexts.tuningFlag();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.tuningFlag()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
@@ -1064,49 +1064,49 @@ public final class BdDetailInfoListNew {
       @NotNull DiagnosticDetailId<?> detailId, @Nullable TuningDetectionInformation detailValue
    ) {
       Intrinsics.checkNotNullParameter(detailId, "detailId");
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      StringBinding var10002 = this.systemTexts.tuningFlag();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.tuningFlag()");
-      BdDetailInfoBuilderNew var3 = var10000.create(detailId, var10002, detailValue);
-      Function1 var10001 = BooleanTranslator.toYesNo(BdDetailInfoListNew.getTuningDetection$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10001, "toYesNo { it.tuningDetectionFlag }");
-      return var3.setConverter(var10001).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      StringBinding textBinding = this.systemTexts.tuningFlag();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.tuningFlag()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toYesNo(BdDetailInfoListNew.getTuningDetection$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toYesNo { it.tuningDetectionFlag }");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getRearWheelCircumferenceOem(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = RearWheelCircumferenceOem.INSTANCE;
-      StringBinding var10002 = this.systemTexts.rearWheelCircumference();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.rearWheelCircumference()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = RearWheelCircumferenceOem.INSTANCE;
+      StringBinding textBinding = this.systemTexts.rearWheelCircumference();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.rearWheelCircumference()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getRearWheelCircumferenceUser(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = RearWheelCircumferenceUser.INSTANCE;
-      StringBinding var10002 = this.systemTexts.rearWheelCircumfereenceUser();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.rearWheelCircumfereenceUser()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.MM).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = RearWheelCircumferenceUser.INSTANCE;
+      StringBinding textBinding = this.systemTexts.rearWheelCircumfereenceUser();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.rearWheelCircumfereenceUser()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.MM).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMaximumGearRatio(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MaximumGearRatio.INSTANCE;
-      StringBinding var10002 = this.systemTexts.maxGearRatio();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.maxGearRatio()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MaximumGearRatio.INSTANCE;
+      StringBinding textBinding = this.systemTexts.maxGearRatio();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.maxGearRatio()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<MaximumMotorTorque, Long> getMaximumAvailableMotorTorque(@Nullable MaximumMotorTorque detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BduMaximumMotorTorque.INSTANCE;
-      StringBinding var10002 = this.componentTexts.maximumAvailableMotorTorque();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.maximumAvailableMotorTorque()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BduMaximumMotorTorque.INSTANCE;
+      StringBinding textBinding = this.componentTexts.maximumAvailableMotorTorque();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.maximumAvailableMotorTorque()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getMaximumAvailableMotorTorque$1.INSTANCE)
          .chainConverter(BdDetailInfoListNew.getMaximumAvailableMotorTorque$2.INSTANCE)
          .setUnitHint(UnitHint.NEWTON_METRE)
@@ -1115,74 +1115,74 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationGearshiftCurrentName(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationGearshiftName.INSTANCE;
-      StringBinding var10002 = this.systemTexts.applicationGearshiftCurrent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.applicationGearshiftCurrent()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_NAME;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationGearshiftName.INSTANCE;
+      StringBinding textBinding = this.systemTexts.applicationGearshiftCurrent();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.applicationGearshiftCurrent()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_NAME;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_NAME, "CONFIG_NAME");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationGearshiftCurrentId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationGearshiftId.INSTANCE;
-      StringBinding var10002 = this.systemTexts.applicationGearshiftCurrentID();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.applicationGearshiftCurrentID()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_ID;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationGearshiftId.INSTANCE;
+      StringBinding textBinding = this.systemTexts.applicationGearshiftCurrentID();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.applicationGearshiftCurrentID()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_ID;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_ID, "CONFIG_ID");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getWalkAssistConfigurableIbd(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = WalkAssistConfigurableIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.walkAssistConfigurableByIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.walkAssistConfigurableByIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var4, "booleanToYesNo()");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.WALK_ASSIST_CONFIGURABLE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = WalkAssistConfigurableIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.walkAssistConfigurableByIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.walkAssistConfigurableByIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.WALK_ASSIST_CONFIGURABLE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.WALK_ASSIST_CONFIGURABLE, "WALK_ASSIST_CONFIGURABLE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getWalkAssistEnabled(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = WalkAssistEnabledIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.walkassistEnabledIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.walkassistEnabledIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.booleanToEnabledDisabled();
-      Intrinsics.checkNotNullExpressionValue(var4, "booleanToEnabledDisabled()");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.WALK_ASSIST_ENABLED;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = WalkAssistEnabledIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.walkassistEnabledIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.walkassistEnabledIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToEnabledDisabled();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToEnabledDisabled()");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.WALK_ASSIST_ENABLED;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.WALK_ASSIST_ENABLED, "WALK_ASSIST_ENABLED");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getWalkAssistConfigurationMaximumSpeed(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = WalkAssistanceMaxSpeed.INSTANCE;
-      StringBinding var10002 = this.configurationDetailsI18n.getTranslation().walkAssistSpeed();
-      Intrinsics.checkNotNullExpressionValue(var10002, "configurationDetailsI18n\u2026slation.walkAssistSpeed()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.KMH_MPH).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = WalkAssistanceMaxSpeed.INSTANCE;
+      StringBinding textBinding = this.configurationDetailsI18n.getTranslation().walkAssistSpeed();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "configurationDetailsI18n\u2026slation.walkAssistSpeed()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.KMH_MPH).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Integer> getMaxAssistantSpeed(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MaxAssistanceSpeed.INSTANCE;
-      StringBinding var10002 = this.systemTexts.maxAssistSpeed();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.maxAssistSpeed()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MaxAssistanceSpeed.INSTANCE;
+      StringBinding textBinding = this.systemTexts.maxAssistSpeed();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.maxAssistSpeed()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getMaxAssistantSpeed$1.INSTANCE)
          .setUnitHint(UnitHint.KMH_MPH)
          .build();
@@ -1190,645 +1190,645 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<String, String> getOemFreeTextField(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = OemFreeTextField.INSTANCE;
-      StringBinding var10002 = this.systemTexts.oemFreeTextField();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.oemFreeTextField()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = OemFreeTextField.INSTANCE;
+      StringBinding textBinding = this.systemTexts.oemFreeTextField();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.oemFreeTextField()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationProductCurrentName(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationProductName.INSTANCE;
-      StringBinding var10002 = this.systemTexts.productLine();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.productLine()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_NAME;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationProductName.INSTANCE;
+      StringBinding textBinding = this.systemTexts.productLine();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.productLine()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_NAME;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_NAME, "CONFIG_NAME");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationProductCurrentId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationProductId.INSTANCE;
-      StringBinding var10002 = this.systemTexts.applicationProductCurrent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.applicationProductCurrent()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_ID;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationProductId.INSTANCE;
+      StringBinding textBinding = this.systemTexts.applicationProductCurrent();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.applicationProductCurrent()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_ID;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_ID, "CONFIG_ID");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes3BikeCategory, String> getBikeCategory(@Nullable Bes3BikeCategory detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes3BikeCategory.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeCategory();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeCategory()");
-      return var10000.create(var10001, var10002, detailValue).setConverterBinding(new BdDetailInfoListNew.getBikeCategory$1(this)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes3BikeCategory.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeCategory();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeCategory()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverterBinding(new BdDetailInfoListNew.getBikeCategory$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationRegioSpeedCurrentName(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationRegioSpeedName.INSTANCE;
-      StringBinding var10002 = this.systemTexts.applicationRegioSpeedCurrent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.applicationRegioSpeedCurrent()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_NAME;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationRegioSpeedName.INSTANCE;
+      StringBinding textBinding = this.systemTexts.applicationRegioSpeedCurrent();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.applicationRegioSpeedCurrent()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_NAME;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_NAME, "CONFIG_NAME");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationRegioSpeedCurrentId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationRegioSpeedId.INSTANCE;
-      StringBinding var10002 = this.systemTexts.applicationRegioSpeedCurrentID();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.applicationRegioSpeedCurrentID()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      BdDetailsIdSuffix var3 = BdDetailsIdSuffix.CONFIG_ID;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationRegioSpeedId.INSTANCE;
+      StringBinding textBinding = this.systemTexts.applicationRegioSpeedCurrentID();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.applicationRegioSpeedCurrentID()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.CONFIG_ID;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.CONFIG_ID, "CONFIG_ID");
-      return var2.setIdSuffix(var3).build();
+      return builder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<StartAssistModePositionEnum, String> getStartAssistModeConfiguration(@Nullable StartAssistModePositionEnum detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = StartupAssistModeConfiguration.INSTANCE;
-      StringBinding var10002 = this.configurationDetailsI18n.getTranslation().startupAssistMode();
-      Intrinsics.checkNotNullExpressionValue(var10002, "configurationDetailsI18n\u2026ation.startupAssistMode()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = StartupAssistModeConfiguration.INSTANCE;
+      StringBinding textBinding = this.configurationDetailsI18n.getTranslation().startupAssistMode();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "configurationDetailsI18n\u2026ation.startupAssistMode()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getStartAssistModeConfiguration$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes3OemPortConfiguration, BooleanText> getHighPowerPortConfigurableByIbd(@Nullable Bes3OemPortConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = HighPowerPortConfigurableByIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.highPowerPortConfigurableByIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.highPowerPortConfigurableByIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getHighPowerPortConfigurableByIbd$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var4, "toEnabledDisabled(Bes3Oe\u2026werPortConfigurableByIbd)");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.HIGH_POWER_PORT_CONFIGURABLE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = HighPowerPortConfigurableByIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.highPowerPortConfigurableByIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.highPowerPortConfigurableByIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getHighPowerPortConfigurableByIbd$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toEnabledDisabled(Bes3Oe\u2026werPortConfigurableByIbd)");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.HIGH_POWER_PORT_CONFIGURABLE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.HIGH_POWER_PORT_CONFIGURABLE, "HIGH_POWER_PORT_CONFIGURABLE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes3OemPortConfiguration, BooleanText> getLowPowerPortConfigurableByIbd(@Nullable Bes3OemPortConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = LowPowerPortConfigurableByIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.lowPowerPortConfigurableByIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.lowPowerPortConfigurableByIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getLowPowerPortConfigurableByIbd$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var4, "toEnabledDisabled(Bes3Oe\u2026werPortConfigurableByIbd)");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.LOW_POWER_PORT_CONFIGURABLE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = LowPowerPortConfigurableByIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.lowPowerPortConfigurableByIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.lowPowerPortConfigurableByIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getLowPowerPortConfigurableByIbd$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toEnabledDisabled(Bes3Oe\u2026werPortConfigurableByIbd)");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.LOW_POWER_PORT_CONFIGURABLE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.LOW_POWER_PORT_CONFIGURABLE, "LOW_POWER_PORT_CONFIGURABLE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes3MultiPurposePortConfiguration, BooleanText> getMultiPurposePortConfigurableByIbd(
       @Nullable Bes3MultiPurposePortConfiguration detailValue
    ) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MultiPurposePortConfigurableByIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.multiPurposePortConfigurableByIBD();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.multiPurposePortConfigurableByIBD()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var4 = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getMultiPurposePortConfigurableByIbd$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var4, "toEnabledDisabled(Bes3Mu\u2026osePortConfigurableByIbd)");
-      BdDetailInfoBuilderNew var3 = var2.setConverter(var4);
-      BdDetailsIdSuffix var5 = BdDetailsIdSuffix.MULTI_PURPOSE_PORT_CONFIGURABLE;
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MultiPurposePortConfigurableByIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.multiPurposePortConfigurableByIBD();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.multiPurposePortConfigurableByIBD()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toEnabledDisabled(BdDetailInfoListNew.getMultiPurposePortConfigurableByIbd$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toEnabledDisabled(Bes3Mu\u2026osePortConfigurableByIbd)");
+      BdDetailInfoBuilderNew convertedBuilder = builder.setConverter(converter);
+      BdDetailsIdSuffix idSuffix = BdDetailsIdSuffix.MULTI_PURPOSE_PORT_CONFIGURABLE;
       Intrinsics.checkNotNullExpressionValue(BdDetailsIdSuffix.MULTI_PURPOSE_PORT_CONFIGURABLE, "MULTI_PURPOSE_PORT_CONFIGURABLE");
-      return var3.setIdSuffix(var5).build();
+      return convertedBuilder.setIdSuffix(idSuffix).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getBikeLightAvailable(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BikeLightAvailable.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeLightAvailable();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeLightAvailable()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BikeLightAvailable.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeLightAvailable();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeLightAvailable()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes3BikeLightConfiguration, String> getBikeLightConfiguration(@Nullable Bes3BikeLightConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes3BikeLightConfiguration.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeLightConfiguration();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeLightConfiguration()");
-      return var10000.create(var10001, var10002, detailValue).setConverterBinding(new BdDetailInfoListNew.getBikeLightConfiguration$1(this)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes3BikeLightConfiguration.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeLightConfiguration();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeLightConfiguration()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverterBinding(new BdDetailInfoListNew.getBikeLightConfiguration$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getBikeLightPower(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BikeLightPower.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeLightPower();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeLightPower()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.WATT).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BikeLightPower.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeLightPower();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeLightPower()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.WATT).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getBikeLightConfigurableIbd(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BikeLightConfigurableIbd.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeLightConfigurationOEM();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeLightConfigurationOEM()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToEnabledDisabled();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToEnabledDisabled()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BikeLightConfigurableIbd.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeLightConfigurationOEM();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeLightConfigurationOEM()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToEnabledDisabled();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToEnabledDisabled()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getConnectModuleReady(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ConnectModuleReady.INSTANCE;
-      StringBinding var10002 = this.systemTexts.connectModuleReady();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.connectModuleReady()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ConnectModuleReady.INSTANCE;
+      StringBinding textBinding = this.systemTexts.connectModuleReady();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.connectModuleReady()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getRangeExtenderReady(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = RangeExtenderReady.INSTANCE;
-      StringBinding var10002 = this.systemTexts.rangeExtenderReady();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.rangeExtenderReady()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = RangeExtenderReady.INSTANCE;
+      StringBinding textBinding = this.systemTexts.rangeExtenderReady();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.rangeExtenderReady()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getAutoGearEnabled(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AutoGearEnabled.INSTANCE;
-      StringBinding var10002 = this.componentTexts.autoGearEnabled();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.autoGearEnabled()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AutoGearEnabled.INSTANCE;
+      StringBinding textBinding = this.componentTexts.autoGearEnabled();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.autoGearEnabled()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getAutoDownShift(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AutoDownShift.INSTANCE;
-      StringBinding var10002 = this.componentTexts.autoDownShift();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.autoDownShift()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AutoDownShift.INSTANCE;
+      StringBinding textBinding = this.componentTexts.autoDownShift();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.autoDownShift()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getDefaultGear(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = DefaultGear.INSTANCE;
-      StringBinding var10002 = this.componentTexts.defaultGear();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.defaultGear()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = DefaultGear.INSTANCE;
+      StringBinding textBinding = this.componentTexts.defaultGear();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.defaultGear()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getGearboxHwVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxHwVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.hwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.hwVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxHwVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.hwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.hwVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getGearboxProductId(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxProductId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.productId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.productId()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxProductId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.productId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.productId()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getGearboxSerialNumber(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxSerialNumber.INSTANCE;
-      StringBinding var10002 = this.componentTexts.serialNumber();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.serialNumber()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxSerialNumber.INSTANCE;
+      StringBinding textBinding = this.componentTexts.serialNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.serialNumber()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getGearboxSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxSwVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.swVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.swVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxSwVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.swVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.swVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2VendorId, Bes2VendorId> getGearboxVendorId(@Nullable Bes2VendorId detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxVendorId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.vendorId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.vendorId()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxVendorId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.vendorId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.vendorId()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2GearboxType, Bes2GearboxType> getGearboxType(@Nullable Bes2GearboxType detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = GearboxType.INSTANCE;
-      StringBinding var10002 = this.componentTexts.gearboxType();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.gearboxType()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = GearboxType.INSTANCE;
+      StringBinding textBinding = this.componentTexts.gearboxType();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.gearboxType()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getNumberOfGears(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = NumberOfGears.INSTANCE;
-      StringBinding var10002 = this.componentTexts.numberOfGears();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.numberOfGears()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = NumberOfGears.INSTANCE;
+      StringBinding textBinding = this.componentTexts.numberOfGears();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.numberOfGears()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getDisablerFunction(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = EbikeDisablerFunction.INSTANCE;
-      StringBinding var10002 = this.componentTexts.disablerFunction();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.disablerFunction()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = EbikeDisablerFunction.INSTANCE;
+      StringBinding textBinding = this.componentTexts.disablerFunction();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.disablerFunction()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getDisablerFunctionStatus(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = StatusDisablerFunction.INSTANCE;
-      StringBinding var10002 = this.componentTexts.disablerFunctionStatus();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.disablerFunctionStatus()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = StatusDisablerFunction.INSTANCE;
+      StringBinding textBinding = this.componentTexts.disablerFunctionStatus();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.disablerFunctionStatus()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getDisablerRecoveryIdentifier(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = EbikeRecoveryIdentifier.INSTANCE;
-      StringBinding var10002 = this.componentTexts.disablerRecoveryIdentifier();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.disablerRecoveryIdentifier()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = EbikeRecoveryIdentifier.INSTANCE;
+      StringBinding textBinding = this.componentTexts.disablerRecoveryIdentifier();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.disablerRecoveryIdentifier()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2ComponentType, String> getComponentType(@Nullable Bes2ComponentType detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ComponentType.INSTANCE;
-      StringBinding var10002 = this.componentTexts.componentType();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.componentType()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(BdDetailInfoListNew.getComponentType$1.INSTANCE).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ComponentType.INSTANCE;
+      StringBinding textBinding = this.componentTexts.componentType();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.componentType()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(BdDetailInfoListNew.getComponentType$1.INSTANCE).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<LocalDate, String> getManufacturingDateUnformatted(@Nullable LocalDate detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ManufacturingDateUnformatted.INSTANCE;
-      StringBinding var10002 = this.componentTexts.dateOfManufacture();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.dateOfManufacture()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(new BdDetailInfoListNew.getManufacturingDateUnformatted$1(this)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ManufacturingDateUnformatted.INSTANCE;
+      StringBinding textBinding = this.componentTexts.dateOfManufacture();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.dateOfManufacture()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(new BdDetailInfoListNew.getManufacturingDateUnformatted$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<UByte, String> getAbsVariantChecksum$3swpYEE(@Nullable UByte detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsVariantChecksum.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absVariantChecksum();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absVariantChecksum()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getAbsVariantChecksum$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsVariantChecksum.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absVariantChecksum();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absVariantChecksum()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getAbsVariantChecksum$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<UByte, String> getAbsVariantId$3swpYEE(@Nullable UByte detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsVariantId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absVariantId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absVariantId()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getAbsVariantId$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsVariantId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absVariantId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absVariantId()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getAbsVariantId$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getApplicationId(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ApplicationId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.applicationId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.applicationId()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ApplicationId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.applicationId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.applicationId()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2BikeCategory, String> getBes2BikeCategory(@Nullable Bes2BikeCategory detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes2BikeCategory.INSTANCE;
-      StringBinding var10002 = this.componentTexts.bes2BikeCategory();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.bes2BikeCategory()");
-      return var10000.create(var10001, var10002, detailValue, new BdDetailInfoListNew.getBes2BikeCategory$1(this));
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes2BikeCategory.INSTANCE;
+      StringBinding textBinding = this.componentTexts.bes2BikeCategory();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.bes2BikeCategory()");
+      return builderCompanion.create(detailId, textBinding, detailValue, new BdDetailInfoListNew.getBes2BikeCategory$1(this));
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2BduLightOutput, Integer> getBikeLightOutput(@Nullable Bes2BduLightOutput detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BikeLightOutput.INSTANCE;
-      StringBinding var10002 = this.componentTexts.bikeLightOutput();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.bikeLightOutput()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getBikeLightOutput$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BikeLightOutput.INSTANCE;
+      StringBinding textBinding = this.componentTexts.bikeLightOutput();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.bikeLightOutput()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getBikeLightOutput$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2BikeLightConfiguration, String> getBes2BikeLightConfiguration(@Nullable Bes2BikeLightConfiguration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes2BikeLightConfiguration.INSTANCE;
-      StringBinding var10002 = this.systemTexts.bikeLightConfiguration();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.bikeLightConfiguration()");
-      return var10000.create(var10001, var10002, detailValue, new BdDetailInfoListNew.getBes2BikeLightConfiguration$1(this));
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = com.bosch.ebike.diagnostic.feature.diagnostic.detail.DiagnosticDetailId.Bes2BikeLightConfiguration.INSTANCE;
+      StringBinding textBinding = this.systemTexts.bikeLightConfiguration();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.bikeLightConfiguration()");
+      return builderCompanion.create(detailId, textBinding, detailValue, new BdDetailInfoListNew.getBes2BikeLightConfiguration$1(this));
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getDriveOffEnabled(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = DriveOffEnabled.INSTANCE;
-      StringBinding var10002 = this.componentTexts.driveOffEnabled();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.driveOffEnabled()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getDriveOffEnabled$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = DriveOffEnabled.INSTANCE;
+      StringBinding textBinding = this.componentTexts.driveOffEnabled();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.driveOffEnabled()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getDriveOffEnabled$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMinimumGearRatio(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MinimumGearRatio.INSTANCE;
-      StringBinding var10002 = this.componentTexts.minimumGearRatio();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.minimumGearRatio()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getMinimumGearRatio$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MinimumGearRatio.INSTANCE;
+      StringBinding textBinding = this.componentTexts.minimumGearRatio();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.minimumGearRatio()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getMinimumGearRatio$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2ModelYear, String> getModelYear(@Nullable Bes2ModelYear detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ModelYear.INSTANCE;
-      StringBinding var10002 = this.componentTexts.modelYear();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.modelYear()");
-      return var10000.create(var10001, var10002, detailValue, new BdDetailInfoListNew.getModelYear$1(this));
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ModelYear.INSTANCE;
+      StringBinding textBinding = this.componentTexts.modelYear();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.modelYear()");
+      return builderCompanion.create(detailId, textBinding, detailValue, new BdDetailInfoListNew.getModelYear$1(this));
    }
 
    @NotNull
    public final BdDetailInfoNew<UShort, String> getRearWheelCircumferenceChecksum$ffyZV3s(@Nullable UShort detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = RearWheelCircumferenceChecksum.INSTANCE;
-      StringBinding var10002 = this.componentTexts.rearWheelCircumferenceChecksum();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.rearWheelCircumferenceChecksum()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getRearWheelCircumferenceChecksum$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = RearWheelCircumferenceChecksum.INSTANCE;
+      StringBinding textBinding = this.componentTexts.rearWheelCircumferenceChecksum();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.rearWheelCircumferenceChecksum()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getRearWheelCircumferenceChecksum$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2BuiPurionBatteryChargeState, BooleanText> getPurionBatteryChargeState(@Nullable Bes2BuiPurionBatteryChargeState detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = PurionBatteryChargeState.INSTANCE;
-      StringBinding var10002 = this.componentTexts.purionBatteryChargeState();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.purionBatteryChargeState()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.toOkNotOk(BdDetailInfoListNew.getPurionBatteryChargeState$1.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var3, "toOkNotOk { it == Bes2Bu\u2026onBatteryChargeState.OK }");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = PurionBatteryChargeState.INSTANCE;
+      StringBinding textBinding = this.componentTexts.purionBatteryChargeState();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.purionBatteryChargeState()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.toOkNotOk(BdDetailInfoListNew.getPurionBatteryChargeState$1.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(converter, "toOkNotOk { it == Bes2Bu\u2026onBatteryChargeState.OK }");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getNyonBatteryChargeValue(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = NyonBatteryChargeValue.INSTANCE;
-      StringBinding var10002 = this.componentTexts.nyonBatteryChargeValue();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.nyonBatteryChargeValue()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.PERCENT).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = NyonBatteryChargeValue.INSTANCE;
+      StringBinding textBinding = this.componentTexts.nyonBatteryChargeValue();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.nyonBatteryChargeValue()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.PERCENT).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getBackendSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BackendSoftwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.softwareVersionBackend();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.softwareVersionBackend()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BackendSoftwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.softwareVersionBackend();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.softwareVersionBackend()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getFrontendSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = FrontendSoftwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.swVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.swVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = FrontendSoftwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.swVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.swVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, String> getMapSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MapSoftwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.mapSoftwareVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.mapSoftwareVersion()");
-      return var10000.create(var10001, var10002, detailValue, BdDetailInfoListNew.getMapSoftwareVersion$1.INSTANCE);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MapSoftwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.mapSoftwareVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.mapSoftwareVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue, BdDetailInfoListNew.getMapSoftwareVersion$1.INSTANCE);
    }
 
    @NotNull
    public final BdDetailInfoNew<Duration, String> getTripTime$BwNAW2A(@Nullable Duration detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = TripTime.INSTANCE;
-      StringBinding var10002 = this.systemTexts.tripTime();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.tripTime()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(BdDetailInfoListNew.getTripTime$1.INSTANCE).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = TripTime.INSTANCE;
+      StringBinding textBinding = this.systemTexts.tripTime();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.tripTime()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(BdDetailInfoListNew.getTripTime$1.INSTANCE).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getTripDistance(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = TripDistance.INSTANCE;
-      StringBinding var10002 = this.systemTexts.tripDistance();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.tripDistance()");
-      return var10000.create(var10001, var10002, detailValue).setNumberFormat("#0.00").setUnitHint(UnitHint.KM_MI).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = TripDistance.INSTANCE;
+      StringBinding textBinding = this.systemTexts.tripDistance();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.tripDistance()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setNumberFormat("#0.00").setUnitHint(UnitHint.KM_MI).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Integer> getMaxSpeed(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MaxSpeed.INSTANCE;
-      StringBinding var10002 = this.systemTexts.maxSpeed();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.maxSpeed()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(BdDetailInfoListNew.getMaxSpeed$1.INSTANCE).setUnitHint(UnitHint.KMH_MPH).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MaxSpeed.INSTANCE;
+      StringBinding textBinding = this.systemTexts.maxSpeed();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.maxSpeed()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(BdDetailInfoListNew.getMaxSpeed$1.INSTANCE).setUnitHint(UnitHint.KMH_MPH).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getAbsPartNumberKit(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsPartNumberKit.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absPartNumberKit();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absPartNumberKit()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsPartNumberKit.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absPartNumberKit();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absPartNumberKit()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getAbsPartNumberHydraulicUnit(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsPartNumberHydraulicUnit.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absPartNumberHydraulicUnit();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absPartNumberHydraulicUnit()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsPartNumberHydraulicUnit.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absPartNumberHydraulicUnit();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absPartNumberHydraulicUnit()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getAbsSerialNumber(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsSerialNumber.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absSerialNumber();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absSerialNumber()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsSerialNumber.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absSerialNumber();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absSerialNumber()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getAbsSoftwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsSoftwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absSoftwareVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absSoftwareVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsSoftwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absSoftwareVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absSoftwareVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Semver, Semver> getAbsHardwareVersion(@Nullable Semver detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsHardwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absHardwareVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absHardwareVersion()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsHardwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absHardwareVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absHardwareVersion()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<LocalDate, LocalDate> getAbsManufactureDate(@Nullable LocalDate detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsManufactureDate.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absManufactureDate();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absManufactureDate()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsManufactureDate.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absManufactureDate();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absManufactureDate()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getAbsNumberOfControls(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsHardwareVersion.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absNumberOfControls();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absNumberOfControls()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsHardwareVersion.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absNumberOfControls();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absNumberOfControls()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getAbsNumberOfFrontWheelSlipEvents(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = NumberOfFrontWheelSlipEvents.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absNumberOfFrontWheelSlipEvents();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absNumberOfFrontWheelSlipEvents()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = NumberOfFrontWheelSlipEvents.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absNumberOfFrontWheelSlipEvents();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absNumberOfFrontWheelSlipEvents()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getAbsNumberOfRearWheelLiftEvents(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = NumberOfRearWheelLiftEvents.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absNumberOfRearWheelLiftEvents();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absNumberOfRearWheelLiftEvents()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = NumberOfRearWheelLiftEvents.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absNumberOfRearWheelLiftEvents();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absNumberOfRearWheelLiftEvents()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Bes2AbsSynchronizationStatus, String> getBes2AbsSynchronizationStatus(@Nullable Bes2AbsSynchronizationStatus detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsSynchronizationStatus.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absSynchronizationStatus();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absSynchronizationStatus()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsSynchronizationStatus.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absSynchronizationStatus();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absSynchronizationStatus()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getBes2AbsSynchronizationStatus$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getAbsNumberOfSoftwareUpdates(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = AbsNumberOfSoftwareUpdates.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absNumberOfSoftwareUpdates();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absNumberOfSoftwareUpdates()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = AbsNumberOfSoftwareUpdates.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absNumberOfSoftwareUpdates();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absNumberOfSoftwareUpdates()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<AbsWssTestStatus, String> getAbsWssTestStatusFront(@Nullable AbsWssTestStatus detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = WssTestStatusFront.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absWssTestFront();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absWssTestFront()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = WssTestStatusFront.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absWssTestFront();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absWssTestFront()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getAbsWssTestStatusFront$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<AbsWssTestStatus, String> getAbsWssTestStatusBack(@Nullable AbsWssTestStatus detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = WssTestStatusBack.INSTANCE;
-      StringBinding var10002 = this.componentTexts.absWssTestBack();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.absWssTestBack()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = WssTestStatusBack.INSTANCE;
+      StringBinding textBinding = this.componentTexts.absWssTestBack();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.absWssTestBack()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverterBinding(new BdDetailInfoListNew.getAbsWssTestStatusBack$1(this.configurationDetailsI18n))
          .build();
    }
 
    @NotNull
    public final BdDetailInfoNew<byte[], String> getBatteryCode(@Nullable byte[] detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BatteryCode.INSTANCE;
-      StringBinding var10002 = this.componentTexts.batteryCode();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.batteryCode()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(BdDetailInfoListNew.getBatteryCode$1.INSTANCE).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BatteryCode.INSTANCE;
+      StringBinding textBinding = this.componentTexts.batteryCode();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.batteryCode()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(BdDetailInfoListNew.getBatteryCode$1.INSTANCE).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getDeliveredAhOverLifetime(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = DeliveredAhOverLifetime.INSTANCE;
-      StringBinding var10002 = this.componentTexts.deliveredKAhOverLifetime();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.deliveredKAhOverLifetime()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = DeliveredAhOverLifetime.INSTANCE;
+      StringBinding textBinding = this.componentTexts.deliveredKAhOverLifetime();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.deliveredKAhOverLifetime()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getDeliveredAhOverLifetime$1.INSTANCE)
          .setUnitHint(UnitHint.KILO_AMPERE_HOURS)
          .build();
@@ -1836,29 +1836,29 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Double, Double> getMinimumCellVoltage(@Nullable Double detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = MinimumCellVoltage.INSTANCE;
-      StringBinding var10002 = this.componentTexts.minimumCellVoltage();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.minimumCellVoltage()");
-      return var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.VOLT).setNumberFormat("#0.0").build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = MinimumCellVoltage.INSTANCE;
+      StringBinding textBinding = this.componentTexts.minimumCellVoltage();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.minimumCellVoltage()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.VOLT).setNumberFormat("#0.0").build();
    }
 
    @NotNull
    public final BdDetailInfoNew<UUID, UUID> getSystemIdBrc(@Nullable UUID detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BrcSystemId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.boschSystemId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.boschSystemId()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BrcSystemId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.boschSystemId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.boschSystemId()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Double> getInternalBatteryVoltageBrc(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BrcBatterySoc.INSTANCE;
-      StringBinding var10002 = this.componentTexts.internalBatterySOC();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.internalBatterySOC()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BrcBatterySoc.INSTANCE;
+      StringBinding textBinding = this.componentTexts.internalBatterySOC();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.internalBatterySOC()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getInternalBatteryVoltageBrc$1.INSTANCE)
          .setUnitHint(UnitHint.VOLT)
          .setNumberFormat("#0.0")
@@ -1867,35 +1867,35 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Timestamp, String> getTimeBrcOld(@Nullable Timestamp detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BrcTime.INSTANCE;
-      StringBinding var10002 = this.componentTexts.time();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.time()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = this.typeTranslator.getTimestampTranslatorOld();
-      Intrinsics.checkNotNullExpressionValue(var3, "typeTranslator.timestampTranslatorOld");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BrcTime.INSTANCE;
+      StringBinding textBinding = this.componentTexts.time();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.time()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = this.typeTranslator.getTimestampTranslatorOld();
+      Intrinsics.checkNotNullExpressionValue(converter, "typeTranslator.timestampTranslatorOld");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Instant, String> getTimeBrc(@Nullable Instant detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = Time.INSTANCE;
-      StringBinding var10002 = this.componentTexts.time();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.time()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = this.typeTranslator.getTimestampTranslator();
-      Intrinsics.checkNotNullExpressionValue(var3, "typeTranslator.timestampTranslator");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = Time.INSTANCE;
+      StringBinding textBinding = this.componentTexts.time();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.time()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = this.typeTranslator.getTimestampTranslator();
+      Intrinsics.checkNotNullExpressionValue(converter, "typeTranslator.timestampTranslator");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getLanguage(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = Language.INSTANCE;
-      StringBinding var10002 = this.systemTexts.language();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.language()");
-      return var10000.create(var10001, var10002, detailValue)
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = Language.INSTANCE;
+      StringBinding textBinding = this.systemTexts.language();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.language()");
+      return builderCompanion.create(detailId, textBinding, detailValue)
          .setConverter(BdDetailInfoListNew.getLanguage$1.INSTANCE)
          .chainConverterBinding(new BdDetailInfoListNew.getLanguage$2(this.configurationDetailsI18n))
          .build();
@@ -1903,126 +1903,126 @@ public final class BdDetailInfoListNew {
 
    @NotNull
    public final BdDetailInfoNew<Bes2BuiLanguage, String> getBes2language(@Nullable Bes2BuiLanguage detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = Bes2Language.INSTANCE;
-      StringBinding var10002 = this.systemTexts.language();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.language()");
-      return var10000.create(var10001, var10002, detailValue, new BdDetailInfoListNew.getBes2language$1(this));
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = Bes2Language.INSTANCE;
+      StringBinding textBinding = this.systemTexts.language();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.language()");
+      return builderCompanion.create(detailId, textBinding, detailValue, new BdDetailInfoListNew.getBes2language$1(this));
    }
 
    @NotNull
    public final BdDetailInfoNew<BikeTimeFormat, String> getTimeFormat(@Nullable BikeTimeFormat detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = TimeFormat.INSTANCE;
-      StringBinding var10002 = this.systemTexts.timeFormat();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.timeFormat()");
-      return var10000.create(var10001, var10002, detailValue).setConverterBinding(new BdDetailInfoListNew.getTimeFormat$1(this)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = TimeFormat.INSTANCE;
+      StringBinding textBinding = this.systemTexts.timeFormat();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.timeFormat()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverterBinding(new BdDetailInfoListNew.getTimeFormat$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getTimeZone(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = TimeZone.INSTANCE;
-      StringBinding var10002 = this.systemTexts.timeZone();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.timeZone()");
-      return var10000.create(var10001, var10002, detailValue).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = TimeZone.INSTANCE;
+      StringBinding textBinding = this.systemTexts.timeZone();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.timeZone()");
+      return builderCompanion.create(detailId, textBinding, detailValue).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<BikeUnits, String> getUnits(@Nullable BikeUnits detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = Units.INSTANCE;
-      StringBinding var10002 = this.systemTexts.units();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.units()");
-      return var10000.create(var10001, var10002, detailValue).setConverterBinding(new BdDetailInfoListNew.getUnits$1(this)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = Units.INSTANCE;
+      StringBinding textBinding = this.systemTexts.units();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.units()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverterBinding(new BdDetailInfoListNew.getUnits$1(this)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getSystemLockFeatureEnabled(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = SystemLockFeatureEnabled.INSTANCE;
-      StringBinding var10002 = this.systemTexts.systemLockFeatureEnabled();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.systemLockFeatureEnabled()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = SystemLockFeatureEnabled.INSTANCE;
+      StringBinding textBinding = this.systemTexts.systemLockFeatureEnabled();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.systemLockFeatureEnabled()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Boolean, BooleanText> getSystemLocked(@Nullable Boolean detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = SystemLocked.INSTANCE;
-      StringBinding var10002 = this.systemTexts.systemLocked();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.systemLocked()");
-      BdDetailInfoBuilderNew var2 = var10000.create(var10001, var10002, detailValue);
-      Function1 var3 = BooleanTranslator.booleanToYesNo();
-      Intrinsics.checkNotNullExpressionValue(var3, "booleanToYesNo()");
-      return var2.setConverter(var3).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = SystemLocked.INSTANCE;
+      StringBinding textBinding = this.systemTexts.systemLocked();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.systemLocked()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue);
+      Function1 converter = BooleanTranslator.booleanToYesNo();
+      Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+      return builder.setConverter(converter).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getBleBatteryCharge(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BleBatteryCharge.INSTANCE;
-      StringBinding var10002 = this.systemTexts.batteryCharge();
-      Intrinsics.checkNotNullExpressionValue(var10002, "systemTexts.batteryCharge()");
-      BdDetailInfoBuilderNew builder = var10000.create(var10001, var10002, detailValue).setUnitHint(UnitHint.PERCENT);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BleBatteryCharge.INSTANCE;
+      StringBinding textBinding = this.systemTexts.batteryCharge();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "systemTexts.batteryCharge()");
+      BdDetailInfoBuilderNew builder = builderCompanion.create(detailId, textBinding, detailValue).setUnitHint(UnitHint.PERCENT);
       return builder.build();
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getBleHwVersion(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = HardwareVersionStr.INSTANCE;
-      StringBinding var10002 = this.componentTexts.hwVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.hwVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = HardwareVersionStr.INSTANCE;
+      StringBinding textBinding = this.componentTexts.hwVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.hwVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getBleSwVersion(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = SoftwareVersionStr.INSTANCE;
-      StringBinding var10002 = this.componentTexts.swVersion();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.swVersion()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = SoftwareVersionStr.INSTANCE;
+      StringBinding textBinding = this.componentTexts.swVersion();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.swVersion()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<byte[], String> getBleMacAddress(@Nullable byte[] detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BleMacAddress.INSTANCE;
-      StringBinding var10002 = this.componentTexts.macAddress();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.macAddress()");
-      return var10000.create(var10001, var10002, detailValue).setConverter(new BdDetailInfoListNew.getBleMacAddress$1(this.formatter)).build();
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BleMacAddress.INSTANCE;
+      StringBinding textBinding = this.componentTexts.macAddress();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.macAddress()");
+      return builderCompanion.create(detailId, textBinding, detailValue).setConverter(new BdDetailInfoListNew.getBleMacAddress$1(this.formatter)).build();
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getBleVendorId(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BleVendorId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.bleVendorId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.bleVendorId()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BleVendorId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.bleVendorId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.bleVendorId()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<Integer, Integer> getBleComponentId(@Nullable Integer detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = BleComponentId.INSTANCE;
-      StringBinding var10002 = this.componentTexts.bleComponentId();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.bleComponentId()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = BleComponentId.INSTANCE;
+      StringBinding textBinding = this.componentTexts.bleComponentId();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.bleComponentId()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    @NotNull
    public final BdDetailInfoNew<String, String> getManufacturerName(@Nullable String detailValue) {
-      BdDetailInfoBuilderNew.Companion var10000 = BdDetailInfoBuilderNew.Companion;
-      DiagnosticDetailId var10001 = ManufacturerName.INSTANCE;
-      StringBinding var10002 = this.componentTexts.manufacturerName();
-      Intrinsics.checkNotNullExpressionValue(var10002, "componentTexts.manufacturerName()");
-      return var10000.simple(var10001, var10002, detailValue);
+      BdDetailInfoBuilderNew.Companion builderCompanion = BdDetailInfoBuilderNew.Companion;
+      DiagnosticDetailId detailId = ManufacturerName.INSTANCE;
+      StringBinding textBinding = this.componentTexts.manufacturerName();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "componentTexts.manufacturerName()");
+      return builderCompanion.simple(detailId, textBinding, detailValue);
    }
 
    public static final ConfigurationDetailsI18n access$getConfigurationDetailsI18n$p(BdDetailInfoListNew $this) {
@@ -2077,12 +2077,12 @@ public final class BdDetailInfoListNew {
          // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
          public final String invoke(@NotNull UByte it) {
-            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
-            String var10000 = Hex.encodeHexString(var2);
-            Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
-            var10000 = var10000.toUpperCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-            return "0x" + var10000;
+            byte[] bytes = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
+            String hexValue = Hex.encodeHexString(bytes);
+            Intrinsics.checkNotNullExpressionValue(hexValue, "encodeHexString(byteArrayOf(it.toByte()))");
+            hexValue = hexValue.toUpperCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(hexValue, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+            return "0x" + hexValue;
          }
       }
    }
@@ -2127,12 +2127,12 @@ public final class BdDetailInfoListNew {
          // die Brücke invoke(Object) macht im Original checkcast kotlin/UByte + unbox-impl.
          @NotNull
          public final String invoke(@NotNull UByte it) {
-            byte[] var2 = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
-            String var10000 = Hex.encodeHexString(var2);
-            Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(byteArrayOf(it.toByte()))");
-            var10000 = var10000.toUpperCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-            return "0x" + var10000;
+            byte[] bytes = new byte[]{KotlinBruecke.UByte_unbox$impl(it)};
+            String hexValue = Hex.encodeHexString(bytes);
+            Intrinsics.checkNotNullExpressionValue(hexValue, "encodeHexString(byteArrayOf(it.toByte()))");
+            hexValue = hexValue.toUpperCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(hexValue, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+            return "0x" + hexValue;
          }
       }
    }
@@ -2325,9 +2325,9 @@ public final class BdDetailInfoListNew {
          @NotNull
          public final StringBinding invoke(@NotNull Bes3BikeLightConfigurationEnum it) {
             Intrinsics.checkNotNullParameter(it, "it");
-            StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
-            Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
-            return var10000;
+            StringBinding translatedText = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
+            Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
+            return translatedText;
          }
       }
    }
@@ -2380,7 +2380,7 @@ public final class BdDetailInfoListNew {
          public final String invoke(@NotNull Bes2BuiLanguage lang) {
             Intrinsics.checkNotNullParameter(lang, "lang");
 
-            String var4;
+            String displayName;
             label27: {
                BdLanguage bdLanguage = switch (BdDetailInfoListNew$getBes2language$1$1$WhenMappings.$EnumSwitchMapping$0[lang.ordinal()]) {
                   case 1 -> BdLanguage.GERMAN;
@@ -2397,20 +2397,20 @@ public final class BdDetailInfoListNew {
                   default -> throw new NoWhenBranchMatchedException();
                };
                if (bdLanguage != null) {
-                  Locale var3 = bdLanguage.getLocale();
-                  if (var3 != null) {
-                     var4 = var3.getDisplayLanguage(BdDetailInfoListNew.access$getLanguageWrapper$p(this.this$0).selectedLanguageProperty().get().getLocale());
-                     if (var4 != null) {
+                  Locale locale = bdLanguage.getLocale();
+                  if (locale != null) {
+                     displayName = locale.getDisplayLanguage(BdDetailInfoListNew.access$getLanguageWrapper$p(this.this$0).selectedLanguageProperty().get().getLocale());
+                     if (displayName != null) {
                         break label27;
                      }
                   }
                }
 
-               var4 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).getSharedProperties().unknown().get();
+               displayName = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).getSharedProperties().unknown().get();
             }
 
-            Intrinsics.checkNotNullExpressionValue(var4, "bdLanguage?.locale?.getD\u2026roperties.unknown().get()");
-            return var4;
+            Intrinsics.checkNotNullExpressionValue(displayName, "bdLanguage?.locale?.getD\u2026roperties.unknown().get()");
+            return displayName;
          }
       }
    }
@@ -2433,9 +2433,9 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final StringBinding invoke(@NotNull Bes3BikeCategory it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
-         Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
-         return var10000;
+         StringBinding translatedText = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
+         Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
+         return translatedText;
       }
    }
 
@@ -2457,9 +2457,9 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final StringBinding invoke(@NotNull Bes3BikeLightConfiguration it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.getValue().toMessageBus());
-         Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026(it.value.toMessageBus())");
-         return var10000;
+         StringBinding translatedText = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.getValue().toMessageBus());
+         Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n\u2026(it.value.toMessageBus())");
+         return translatedText;
       }
    }
 
@@ -2604,9 +2604,9 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final BdDetailInfoBuilderNew<Boolean, BooleanText> invoke(@NotNull BdDetailInfoBuilderNew<Boolean, Boolean> $this$create) {
          Intrinsics.checkNotNullParameter($this$create, "$this$create");
-         Function1 var10001 = BooleanTranslator.booleanToYesNo();
-         Intrinsics.checkNotNullExpressionValue(var10001, "booleanToYesNo()");
-         return $this$create.setConverter(var10001);
+         Function1 converter = BooleanTranslator.booleanToYesNo();
+         Intrinsics.checkNotNullExpressionValue(converter, "booleanToYesNo()");
+         return $this$create.setConverter(converter);
       }
    }
 
@@ -2723,27 +2723,27 @@ public final class BdDetailInfoListNew {
          public final String invoke(@NotNull Semver semver) {
             Intrinsics.checkNotNullParameter(semver, "semver");
             StringBuilder customMapVersion = new StringBuilder();
-            int var10001 = semver.getMajor() * 256;
-            Integer var10002 = semver.getMinor();
-            Intrinsics.checkNotNullExpressionValue(var10002, "semver.minor");
-            customMapVersion.append(var10001 + var10002.intValue());
-            Integer var10000 = semver.getPatch();
-            Intrinsics.checkNotNullExpressionValue(var10000, "semver.patch");
-            if (var10000.intValue() < 10) {
+            int majorPart = semver.getMajor() * 256;
+            Integer minor = semver.getMinor();
+            Intrinsics.checkNotNullExpressionValue(minor, "semver.minor");
+            customMapVersion.append(majorPart + minor.intValue());
+            Integer patchNumber = semver.getPatch();
+            Intrinsics.checkNotNullExpressionValue(patchNumber, "semver.patch");
+            if (patchNumber.intValue() < 10) {
                customMapVersion.append(0);
             }
 
-            Integer var4 = semver.getPatch();
-            Intrinsics.checkNotNullExpressionValue(var4, "semver.patch");
-            customMapVersion.append(var4.intValue());
+            Integer patchValue = semver.getPatch();
+            Intrinsics.checkNotNullExpressionValue(patchValue, "semver.patch");
+            customMapVersion.append(patchValue.intValue());
             if (semver.getBuild().length() < 2) {
                customMapVersion.append(0);
             }
 
             customMapVersion.append(semver.getBuild());
-            String var3 = customMapVersion.toString();
-            Intrinsics.checkNotNullExpressionValue(var3, "customMapVersion.toString()");
-            return var3;
+            String versionText = customMapVersion.toString();
+            Intrinsics.checkNotNullExpressionValue(versionText, "customMapVersion.toString()");
+            return versionText;
          }
       }
    }
@@ -2819,13 +2819,13 @@ public final class BdDetailInfoListNew {
          public final String invoke(@NotNull Bes2ModelYear it) {
             Intrinsics.checkNotNullParameter(it, "it");
 
-            String var10000 = switch (BdDetailInfoListNew$getModelYear$1$1$WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
+            String modelYearText = switch (BdDetailInfoListNew$getModelYear$1$1$WhenMappings.$EnumSwitchMapping$0[it.ordinal()]) {
                case 1 -> "< MY17";
                case 2 -> BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).getSharedProperties().unknown().get();
                default -> it.name();
             };
-            Intrinsics.checkNotNullExpressionValue(var10000, "when (it) {\n          Be\u2026else -> it.name\n        }");
-            return var10000;
+            Intrinsics.checkNotNullExpressionValue(modelYearText, "when (it) {\n          Be\u2026else -> it.name\n        }");
+            return modelYearText;
          }
       }
    }
@@ -2897,11 +2897,11 @@ public final class BdDetailInfoListNew {
          // die Brücke invoke(Object) macht im Original checkcast kotlin/UShort + unbox-impl.
          @NotNull
          public final String invoke(@NotNull UShort it) {
-            String var10000 = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(KotlinBruecke.UShort_unbox$impl(it)).array());
-            Intrinsics.checkNotNullExpressionValue(var10000, "encodeHexString(ByteBuff\u2026rt(it.toShort()).array())");
-            var10000 = var10000.toUpperCase(Locale.ROOT);
-            Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).toUpperCase(Locale.ROOT)");
-            return "0x" + var10000;
+            String hexValue = Hex.encodeHexString(ByteBuffer.allocate(2).putShort(KotlinBruecke.UShort_unbox$impl(it)).array());
+            Intrinsics.checkNotNullExpressionValue(hexValue, "encodeHexString(ByteBuff\u2026rt(it.toShort()).array())");
+            hexValue = hexValue.toUpperCase(Locale.ROOT);
+            Intrinsics.checkNotNullExpressionValue(hexValue, "this as java.lang.String).toUpperCase(Locale.ROOT)");
+            return "0x" + hexValue;
          }
       }
    }
@@ -2953,9 +2953,9 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final StringBinding invoke(@NotNull BikeTimeFormat it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
-         Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
-         return var10000;
+         StringBinding translatedText = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
+         Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
+         return translatedText;
       }
    }
 
@@ -3007,12 +3007,12 @@ public final class BdDetailInfoListNew {
          long it$raw = KotlinBruecke.Duration_unbox$impl(it);
          long hour = KotlinBruecke.Duration_getInWholeHours$impl(it$raw);
          long minute = KotlinBruecke.Duration_getInWholeMinutes$impl(it$raw) - KotlinBruecke.Duration_getInWholeHours$impl(it$raw) * 60;
-         String var7 = "%02d:%02d";
-         Object[] var8 = new Object[]{hour, minute};
-         var8 = var8;
-         String var10000 = String.format(var7, Arrays.copyOf(var8, var8.length));
-         Intrinsics.checkNotNullExpressionValue(var10000, "format(this, *args)");
-         return var10000;
+         String timeFormat = "%02d:%02d";
+         Object[] formatArgs = new Object[]{hour, minute};
+         formatArgs = formatArgs;
+         String formattedTime = String.format(timeFormat, Arrays.copyOf(formatArgs, formatArgs.length));
+         Intrinsics.checkNotNullExpressionValue(formattedTime, "format(this, *args)");
+         return formattedTime;
       }
    }
 
@@ -3061,9 +3061,9 @@ public final class BdDetailInfoListNew {
       @NotNull
       public final StringBinding invoke(@NotNull BikeUnits it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         StringBinding var10000 = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
-         Intrinsics.checkNotNullExpressionValue(var10000, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
-         return var10000;
+         StringBinding translatedText = BdDetailInfoListNew.access$getConfigurationDetailsI18n$p(this.this$0).translate(it.toMessageBus());
+         Intrinsics.checkNotNullExpressionValue(translatedText, "configurationDetailsI18n\u2026nslate(it.toMessageBus())");
+         return translatedText;
       }
    }
 

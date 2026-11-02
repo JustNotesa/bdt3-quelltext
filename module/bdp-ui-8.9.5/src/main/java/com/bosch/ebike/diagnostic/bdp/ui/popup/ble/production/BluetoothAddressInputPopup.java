@@ -131,6 +131,6 @@ public class BluetoothAddressInputPopup extends BdJavaViewPopup<BluetoothAddress
    }
 
    public interface Provider {
-      BluetoothAddressInputPopup get(List<String> var1, Consumer<List<String>> var2);
+      BluetoothAddressInputPopup get(List<String> macAddresses, Consumer<List<String>> consumer);
    }
 }

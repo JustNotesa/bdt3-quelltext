@@ -86,16 +86,16 @@ public final class SwsmDriverConfig {
       return new SwsmDriverConfig(path, extension);
    }
 
-   public static SwsmDriverConfig copy$default(SwsmDriverConfig var0, Path var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.path;
+   public static SwsmDriverConfig copy$default(SwsmDriverConfig config, Path path, String extension, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         path = config.path;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.extension;
+      if ((mask & 2) != 0) {
+         extension = config.extension;
       }
 
-      return var0.copy(var1, var2);
+      return config.copy(path, extension);
    }
 
    @NotNull
@@ -114,10 +114,10 @@ public final class SwsmDriverConfig {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SwsmDriverConfig var2)) {
+      } else if (!(other instanceof SwsmDriverConfig otherSwsmDriverConfig)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.path, var2.path) ? false : Intrinsics.areEqual(this.extension, var2.extension);
+         return !Intrinsics.areEqual(this.path, otherSwsmDriverConfig.path) ? false : Intrinsics.areEqual(this.extension, otherSwsmDriverConfig.extension);
       }
    }
 
@@ -126,12 +126,12 @@ public final class SwsmDriverConfig {
    }
 
    static {
-      String var10000 = System.getenv("PROGRAMDATA");
-      String[] var0 = new String[]{"BoschDiagnosticTool3"};
-      PROGRAMDATA = Paths.get(var10000, var0);
-      Path var10002 = PROGRAMDATA;
+      String programdataEnv = System.getenv("PROGRAMDATA");
+      String[] pathSegments = new String[]{"BoschDiagnosticTool3"};
+      PROGRAMDATA = Paths.get(programdataEnv, pathSegments);
+      Path defaultPath = PROGRAMDATA;
       Intrinsics.checkNotNullExpressionValue(PROGRAMDATA, "PROGRAMDATA");
-      DEFAULT = new SwsmDriverConfig(var10002, ".bssp");
+      DEFAULT = new SwsmDriverConfig(defaultPath, ".bssp");
    }
 
    @Metadata(

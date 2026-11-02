@@ -242,6 +242,6 @@ public class NavigationTileViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      NavigationTileViewModel get(DiagnosticOverviewComponentId var1);
+      NavigationTileViewModel get(DiagnosticOverviewComponentId base);
    }
 }

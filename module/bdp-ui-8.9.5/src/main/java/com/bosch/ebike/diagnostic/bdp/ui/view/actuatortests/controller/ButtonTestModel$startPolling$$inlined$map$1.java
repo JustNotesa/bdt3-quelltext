@@ -35,24 +35,24 @@ public final class ButtonTestModel$startPolling$$inlined$map$1 implements Flow<B
    final ButtonTestModel this$0;
    final DeviceIdentifier $deviceIdentifier$inlined;
 
-   public ButtonTestModel$startPolling$$inlined$map$1(Flow var1, boolean var2, ButtonTestModel var3, DeviceIdentifier var4) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$isBle$inlined = var2;
-      this.this$0 = var3;
-      this.$deviceIdentifier$inlined = var4;
+   public ButtonTestModel$startPolling$$inlined$map$1(Flow upstreamFlow, boolean isBle, ButtonTestModel model, DeviceIdentifier deviceIdentifier) {
+      this.$this_unsafeTransform$inlined = upstreamFlow;
+      this.$isBle$inlined = isBle;
+      this.this$0 = model;
+      this.$deviceIdentifier$inlined = deviceIdentifier;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(
             new ButtonTestModel$startPolling$$inlined$map$1$$2(
                $this$unsafeTransform_u24lambda_u2d0, this.$isBle$inlined, this.this$0, this.$deviceIdentifier$inlined
             ),
             $completion
          );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

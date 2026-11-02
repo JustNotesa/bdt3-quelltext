@@ -20,6 +20,6 @@ public class Bes2BikeTransferPopup extends BdViewPopup<Bes2BikeTransferView, Bes
    }
 
    public interface Provider {
-      Bes2BikeTransferPopup get(SubscribableProgress var1, BikeTransferDetails var2);
+      Bes2BikeTransferPopup get(SubscribableProgress progress, BikeTransferDetails bikeTransferDetails);
    }
 }

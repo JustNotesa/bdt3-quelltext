@@ -31,6 +31,6 @@ public class SpeedIndicatorPopup extends BdViewPopup<SpeedIndicatorView, SpeedIn
    }
 
    public interface Provider {
-      SpeedIndicatorPopup get(EventHandler<ActionEvent> var1, StringProperty var2, BooleanProperty var3);
+      SpeedIndicatorPopup get(EventHandler<ActionEvent> onClose, StringProperty speedText, BooleanProperty testSuccessful);
    }
 }

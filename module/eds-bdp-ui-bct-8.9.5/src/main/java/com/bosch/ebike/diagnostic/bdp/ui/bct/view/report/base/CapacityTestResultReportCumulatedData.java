@@ -77,8 +77,8 @@ public final class CapacityTestResultReportCumulatedData {
       this.testWasCanceled = testWasCanceled;
    }
 
-   public CapacityTestResultReportCumulatedData(Integer var1, Integer var2, Integer var3, Integer var4, boolean var5, int var6, DefaultConstructorMarker var7) {
-      this(var1, var2, var3, var4, (var6 & 16) != 0 ? false : var5);
+   public CapacityTestResultReportCumulatedData(Integer nominalCapacity, Integer fullChargeCycles, Integer measuredCapacity, Integer measuredCapacityPercentage, boolean testWasCanceled, int mask, DefaultConstructorMarker constructorMarker) {
+      this(nominalCapacity, fullChargeCycles, measuredCapacity, measuredCapacityPercentage, (mask & 16) != 0 ? false : testWasCanceled);
    }
 
    @Nullable
@@ -161,29 +161,29 @@ public final class CapacityTestResultReportCumulatedData {
    }
 
    public static CapacityTestResultReportCumulatedData copy$default(
-      CapacityTestResultReportCumulatedData var0, Integer var1, Integer var2, Integer var3, Integer var4, boolean var5, int var6, Object var7
+      CapacityTestResultReportCumulatedData this$0, Integer nominalCapacity, Integer fullChargeCycles, Integer measuredCapacity, Integer measuredCapacityPercentage, boolean testWasCanceled, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.nominalCapacity;
+      if ((mask & 1) != 0) {
+         nominalCapacity = this$0.nominalCapacity;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.fullChargeCycles;
+      if ((mask & 2) != 0) {
+         fullChargeCycles = this$0.fullChargeCycles;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.measuredCapacity;
+      if ((mask & 4) != 0) {
+         measuredCapacity = this$0.measuredCapacity;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.measuredCapacityPercentage;
+      if ((mask & 8) != 0) {
+         measuredCapacityPercentage = this$0.measuredCapacityPercentage;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.testWasCanceled;
+      if ((mask & 16) != 0) {
+         testWasCanceled = this$0.testWasCanceled;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(nominalCapacity, fullChargeCycles, measuredCapacity, measuredCapacityPercentage, testWasCanceled);
    }
 
    @NotNull
@@ -208,29 +208,29 @@ public final class CapacityTestResultReportCumulatedData {
       result = result * 31 + (this.fullChargeCycles == null ? 0 : this.fullChargeCycles.hashCode());
       result = result * 31 + (this.measuredCapacity == null ? 0 : this.measuredCapacity.hashCode());
       result = result * 31 + (this.measuredCapacityPercentage == null ? 0 : this.measuredCapacityPercentage.hashCode());
-      int var10000 = result * 31;
-      int var10001 = this.testWasCanceled ? 1 : 0;
+      int resultTimes31 = result * 31;
+      int booleanFlag = this.testWasCanceled ? 1 : 0;
       if (this.testWasCanceled) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CapacityTestResultReportCumulatedData var2)) {
+      } else if (!(other instanceof CapacityTestResultReportCumulatedData otherCapacityTestResultReportCumulatedData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nominalCapacity, var2.nominalCapacity)) {
+      } else if (!Intrinsics.areEqual(this.nominalCapacity, otherCapacityTestResultReportCumulatedData.nominalCapacity)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.fullChargeCycles, var2.fullChargeCycles)) {
+      } else if (!Intrinsics.areEqual(this.fullChargeCycles, otherCapacityTestResultReportCumulatedData.fullChargeCycles)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.measuredCapacity, var2.measuredCapacity)) {
+      } else if (!Intrinsics.areEqual(this.measuredCapacity, otherCapacityTestResultReportCumulatedData.measuredCapacity)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.measuredCapacityPercentage, var2.measuredCapacityPercentage) ? false : this.testWasCanceled == var2.testWasCanceled;
+         return !Intrinsics.areEqual(this.measuredCapacityPercentage, otherCapacityTestResultReportCumulatedData.measuredCapacityPercentage) ? false : this.testWasCanceled == otherCapacityTestResultReportCumulatedData.testWasCanceled;
       }
    }
 }

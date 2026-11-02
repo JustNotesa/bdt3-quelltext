@@ -49,18 +49,18 @@ public final class BatteryTestFactory extends DiagnosableTestFactory {
    @NotNull
    public final ComponentTest createComponentTest(int id) {
       Battery diagnosable = Components.INSTANCE.Battery(id);
-      TYPE_VARIANT var10000 = this.bus.read(diagnosable.getDataPoints().getTypeVariant());
-      if (var10000 == null) {
-         var10000 = TYPE_VARIANT.BATTERY_UNKNOWN;
+      TYPE_VARIANT typeVariantValue = this.bus.read(diagnosable.getDataPoints().getTypeVariant());
+      if (typeVariantValue == null) {
+         typeVariantValue = TYPE_VARIANT.BATTERY_UNKNOWN;
       }
 
-      TYPE_VARIANT typeVariant = var10000;
+      TYPE_VARIANT typeVariant = typeVariantValue;
       DeviceIdentifier deviceId = this.createDeviceIdentifier(diagnosable);
-      ActuatorTest[] var6 = new ActuatorTest[]{
+      ActuatorTest[] batteryActuatorTests = new ActuatorTest[]{
          new ActuatorTest(ActuatorTestId.BBP_BUTTON_TEST, CollectionsKt.listOf(ActuatorTestStepId.BBP_BUTTON_POWER), typeVariant, deviceId),
          new ActuatorTest(ActuatorTestId.BBP_LED_TEST, CollectionsKt.listOf(ActuatorTestStepId.BBP_LED_BLUE), typeVariant, deviceId)
       };
-      List actuatorTests = CollectionsKt.listOf(var6);
+      List actuatorTests = CollectionsKt.listOf(batteryActuatorTests);
       return new ComponentTest(Components.INSTANCE.Battery(id), actuatorTests);
    }
 }

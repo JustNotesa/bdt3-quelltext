@@ -86,21 +86,21 @@ public enum Bes3BikeCategory {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[Bes3BikeCategory.values().length];
-         var0[Bes3BikeCategory.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
-         var0[Bes3BikeCategory.CITY.ordinal()] = 2;
-         var0[Bes3BikeCategory.TREKKING.ordinal()] = 3;
-         var0[Bes3BikeCategory.M_T_B_TOUR.ordinal()] = 4;
-         var0[Bes3BikeCategory.M_T_B_TRAIL.ordinal()] = 5;
-         var0[Bes3BikeCategory.ROAD.ordinal()] = 6;
-         var0[Bes3BikeCategory.GRAVEL.ordinal()] = 7;
-         var0[Bes3BikeCategory.KIDS.ordinal()] = 8;
-         var0[Bes3BikeCategory.CARGO.ordinal()] = 9;
-         var0[Bes3BikeCategory.FLEET.ordinal()] = 10;
-         var0[Bes3BikeCategory.OTHERS.ordinal()] = 11;
-         var0[Bes3BikeCategory.E_CARGO_LONG_TAIL.ordinal()] = 12;
-         var0[Bes3BikeCategory.UNRECOGNIZED.ordinal()] = 13;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[Bes3BikeCategory.values().length];
+         enumSwitchMapping[Bes3BikeCategory.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
+         enumSwitchMapping[Bes3BikeCategory.CITY.ordinal()] = 2;
+         enumSwitchMapping[Bes3BikeCategory.TREKKING.ordinal()] = 3;
+         enumSwitchMapping[Bes3BikeCategory.M_T_B_TOUR.ordinal()] = 4;
+         enumSwitchMapping[Bes3BikeCategory.M_T_B_TRAIL.ordinal()] = 5;
+         enumSwitchMapping[Bes3BikeCategory.ROAD.ordinal()] = 6;
+         enumSwitchMapping[Bes3BikeCategory.GRAVEL.ordinal()] = 7;
+         enumSwitchMapping[Bes3BikeCategory.KIDS.ordinal()] = 8;
+         enumSwitchMapping[Bes3BikeCategory.CARGO.ordinal()] = 9;
+         enumSwitchMapping[Bes3BikeCategory.FLEET.ordinal()] = 10;
+         enumSwitchMapping[Bes3BikeCategory.OTHERS.ordinal()] = 11;
+         enumSwitchMapping[Bes3BikeCategory.E_CARGO_LONG_TAIL.ordinal()] = 12;
+         enumSwitchMapping[Bes3BikeCategory.UNRECOGNIZED.ordinal()] = 13;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -156,21 +156,21 @@ public enum Bes3BikeCategory {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CITY.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.TREKKING.ordinal()] = 3;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TOUR.ordinal()] = 4;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TRAIL.ordinal()] = 5;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.ROAD.ordinal()] = 6;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.GRAVEL.ordinal()] = 7;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.KIDS.ordinal()] = 8;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CARGO.ordinal()] = 9;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.FLEET.ordinal()] = 10;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.OTHERS.ordinal()] = 11;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.E_CARGO_LONG_TAIL.ordinal()] = 12;
-            var0[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.UNRECOGNIZED.ordinal()] = 13;
-            $EnumSwitchMapping$0 = var0;
+            int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.values().length];
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.BIKE_CATEGORY_NOT_CONFIGURED.ordinal()] = 1;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CITY.ordinal()] = 2;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.TREKKING.ordinal()] = 3;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TOUR.ordinal()] = 4;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.M_T_B_TRAIL.ordinal()] = 5;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.ROAD.ordinal()] = 6;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.GRAVEL.ordinal()] = 7;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.KIDS.ordinal()] = 8;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.CARGO.ordinal()] = 9;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.FLEET.ordinal()] = 10;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.OTHERS.ordinal()] = 11;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.E_CARGO_LONG_TAIL.ordinal()] = 12;
+            enumSwitchMapping[com.bosch.ebike.bes3.messagebus.BikeCategoryEnumType.BikeCategoryEnum.UNRECOGNIZED.ordinal()] = 13;
+            $EnumSwitchMapping$0 = enumSwitchMapping;
          }
       }
    }

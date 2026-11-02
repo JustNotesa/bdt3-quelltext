@@ -32,6 +32,6 @@ public class ActuatorTestErrorHint extends BdJavaViewPopup<BdSimplePopupView, Bd
    }
 
    public interface Provider {
-      ActuatorTestErrorHint get(StringProperty var1);
+      ActuatorTestErrorHint get(StringProperty errorHintText);
    }
 }

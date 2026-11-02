@@ -399,109 +399,109 @@ public final class Product2 {
    }
 
    public Product2(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      Boolean var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      Product2.Family var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      Product2.QuantityUnitOfMeasure var16,
-      Boolean var17,
-      Boolean var18,
-      String var19,
-      String var20,
-      String var21,
-      Product2.BikeType var22,
-      String var23,
-      Boolean var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      String var29,
-      String var30,
-      String var31,
-      String var32,
-      String var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      Product2.ProductType var38,
-      String var39,
-      String var40,
-      Product2.ReplacementType var41,
-      Product2.SerialNumberComputationMethod var42,
-      Product2.Status var43,
-      Product2.TransportationRequirements var44,
-      Boolean var45,
-      Boolean var46,
-      String var47,
-      String var48,
-      String var49,
-      int var50,
-      int var51,
-      DefaultConstructorMarker var52
+      String id,
+      String name,
+      String productCode,
+      String description,
+      Boolean isActive,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      Product2.Family family,
+      String recordTypeId,
+      String externalDataSourceId,
+      String externalId,
+      String displayUrl,
+      Product2.QuantityUnitOfMeasure quantityUnitOfMeasure,
+      Boolean isDeleted,
+      Boolean isArchived,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String stockKeepingUnit,
+      Product2.BikeType bikeType,
+      String extId,
+      Boolean isValuableProduct,
+      String modelYear,
+      String parentHierarchy,
+      String partNumber,
+      String productDescriptionDe,
+      String productDescriptionEn,
+      String productDescriptionJa,
+      String productDescriptionKo,
+      String productDescriptionTranslated,
+      String productNameDe,
+      String productNameEn,
+      String productNameJa,
+      String productNameKo,
+      String productNameTranslated,
+      Product2.ProductType productType,
+      String recordTypeName,
+      String replacementProduct,
+      Product2.ReplacementType replacementType,
+      Product2.SerialNumberComputationMethod serialNumberComputationMethod,
+      Product2.Status status,
+      Product2.TransportationRequirements transportationRequirements,
+      Boolean isDigitalProduct,
+      Boolean isPhysicalProduct,
+      String productCategory,
+      String productFamily,
+      String generation,
+      int mask1,
+      int mask2,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var50 & 1) != 0 ? null : var1),
-         (String)((var50 & 2) != 0 ? null : var2),
-         (String)((var50 & 4) != 0 ? null : var3),
-         (String)((var50 & 8) != 0 ? null : var4),
-         (Boolean)((var50 & 16) != 0 ? null : var5),
-         (String)((var50 & 32) != 0 ? null : var6),
-         (String)((var50 & 64) != 0 ? null : var7),
-         (String)((var50 & 128) != 0 ? null : var8),
-         (String)((var50 & 256) != 0 ? null : var9),
-         (String)((var50 & 512) != 0 ? null : var10),
-         (Product2.Family)((var50 & 1024) != 0 ? null : var11),
-         (String)((var50 & 2048) != 0 ? null : var12),
-         (String)((var50 & 4096) != 0 ? null : var13),
-         (String)((var50 & 8192) != 0 ? null : var14),
-         (String)((var50 & 16384) != 0 ? null : var15),
-         (Product2.QuantityUnitOfMeasure)((var50 & 32768) != 0 ? null : var16),
-         (Boolean)((var50 & 65536) != 0 ? null : var17),
-         (Boolean)((var50 & 131072) != 0 ? null : var18),
-         (String)((var50 & 262144) != 0 ? null : var19),
-         (String)((var50 & 524288) != 0 ? null : var20),
-         (String)((var50 & 1048576) != 0 ? null : var21),
-         (Product2.BikeType)((var50 & 2097152) != 0 ? null : var22),
-         (String)((var50 & 4194304) != 0 ? null : var23),
-         (Boolean)((var50 & 8388608) != 0 ? null : var24),
-         (String)((var50 & 16777216) != 0 ? null : var25),
-         (String)((var50 & 33554432) != 0 ? null : var26),
-         (String)((var50 & 67108864) != 0 ? null : var27),
-         (String)((var50 & 134217728) != 0 ? null : var28),
-         (String)((var50 & 268435456) != 0 ? null : var29),
-         (String)((var50 & 536870912) != 0 ? null : var30),
-         (String)((var50 & 1073741824) != 0 ? null : var31),
-         (String)((var50 & -2147483648) != 0 ? null : var32),
-         (String)((var51 & 1) != 0 ? null : var33),
-         (String)((var51 & 2) != 0 ? null : var34),
-         (String)((var51 & 4) != 0 ? null : var35),
-         (String)((var51 & 8) != 0 ? null : var36),
-         (String)((var51 & 16) != 0 ? null : var37),
-         (Product2.ProductType)((var51 & 32) != 0 ? null : var38),
-         (String)((var51 & 64) != 0 ? null : var39),
-         (String)((var51 & 128) != 0 ? null : var40),
-         (Product2.ReplacementType)((var51 & 256) != 0 ? null : var41),
-         (Product2.SerialNumberComputationMethod)((var51 & 512) != 0 ? null : var42),
-         (Product2.Status)((var51 & 1024) != 0 ? null : var43),
-         (Product2.TransportationRequirements)((var51 & 2048) != 0 ? null : var44),
-         (Boolean)((var51 & 4096) != 0 ? null : var45),
-         (Boolean)((var51 & 8192) != 0 ? null : var46),
-         (String)((var51 & 16384) != 0 ? null : var47),
-         (String)((var51 & 32768) != 0 ? null : var48),
-         (String)((var51 & 65536) != 0 ? null : var49)
+         (String)((mask1 & 1) != 0 ? null : id),
+         (String)((mask1 & 2) != 0 ? null : name),
+         (String)((mask1 & 4) != 0 ? null : productCode),
+         (String)((mask1 & 8) != 0 ? null : description),
+         (Boolean)((mask1 & 16) != 0 ? null : isActive),
+         (String)((mask1 & 32) != 0 ? null : createdDate),
+         (String)((mask1 & 64) != 0 ? null : createdById),
+         (String)((mask1 & 128) != 0 ? null : lastModifiedDate),
+         (String)((mask1 & 256) != 0 ? null : lastModifiedById),
+         (String)((mask1 & 512) != 0 ? null : systemModstamp),
+         (Product2.Family)((mask1 & 1024) != 0 ? null : family),
+         (String)((mask1 & 2048) != 0 ? null : recordTypeId),
+         (String)((mask1 & 4096) != 0 ? null : externalDataSourceId),
+         (String)((mask1 & 8192) != 0 ? null : externalId),
+         (String)((mask1 & 16384) != 0 ? null : displayUrl),
+         (Product2.QuantityUnitOfMeasure)((mask1 & 32768) != 0 ? null : quantityUnitOfMeasure),
+         (Boolean)((mask1 & 65536) != 0 ? null : isDeleted),
+         (Boolean)((mask1 & 131072) != 0 ? null : isArchived),
+         (String)((mask1 & 262144) != 0 ? null : lastViewedDate),
+         (String)((mask1 & 524288) != 0 ? null : lastReferencedDate),
+         (String)((mask1 & 1048576) != 0 ? null : stockKeepingUnit),
+         (Product2.BikeType)((mask1 & 2097152) != 0 ? null : bikeType),
+         (String)((mask1 & 4194304) != 0 ? null : extId),
+         (Boolean)((mask1 & 8388608) != 0 ? null : isValuableProduct),
+         (String)((mask1 & 16777216) != 0 ? null : modelYear),
+         (String)((mask1 & 33554432) != 0 ? null : parentHierarchy),
+         (String)((mask1 & 67108864) != 0 ? null : partNumber),
+         (String)((mask1 & 134217728) != 0 ? null : productDescriptionDe),
+         (String)((mask1 & 268435456) != 0 ? null : productDescriptionEn),
+         (String)((mask1 & 536870912) != 0 ? null : productDescriptionJa),
+         (String)((mask1 & 1073741824) != 0 ? null : productDescriptionKo),
+         (String)((mask1 & -2147483648) != 0 ? null : productDescriptionTranslated),
+         (String)((mask2 & 1) != 0 ? null : productNameDe),
+         (String)((mask2 & 2) != 0 ? null : productNameEn),
+         (String)((mask2 & 4) != 0 ? null : productNameJa),
+         (String)((mask2 & 8) != 0 ? null : productNameKo),
+         (String)((mask2 & 16) != 0 ? null : productNameTranslated),
+         (Product2.ProductType)((mask2 & 32) != 0 ? null : productType),
+         (String)((mask2 & 64) != 0 ? null : recordTypeName),
+         (String)((mask2 & 128) != 0 ? null : replacementProduct),
+         (Product2.ReplacementType)((mask2 & 256) != 0 ? null : replacementType),
+         (Product2.SerialNumberComputationMethod)((mask2 & 512) != 0 ? null : serialNumberComputationMethod),
+         (Product2.Status)((mask2 & 1024) != 0 ? null : status),
+         (Product2.TransportationRequirements)((mask2 & 2048) != 0 ? null : transportationRequirements),
+         (Boolean)((mask2 & 4096) != 0 ? null : isDigitalProduct),
+         (Boolean)((mask2 & 8192) != 0 ? null : isPhysicalProduct),
+         (String)((mask2 & 16384) != 0 ? null : productCategory),
+         (String)((mask2 & 32768) != 0 ? null : productFamily),
+         (String)((mask2 & 65536) != 0 ? null : generation)
       );
    }
 
@@ -1101,306 +1101,306 @@ public final class Product2 {
    }
 
    public static Product2 copy$default(
-      Product2 var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      Boolean var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      Product2.Family var11,
-      String var12,
-      String var13,
-      String var14,
-      String var15,
-      Product2.QuantityUnitOfMeasure var16,
-      Boolean var17,
-      Boolean var18,
-      String var19,
-      String var20,
-      String var21,
-      Product2.BikeType var22,
-      String var23,
-      Boolean var24,
-      String var25,
-      String var26,
-      String var27,
-      String var28,
-      String var29,
-      String var30,
-      String var31,
-      String var32,
-      String var33,
-      String var34,
-      String var35,
-      String var36,
-      String var37,
-      Product2.ProductType var38,
-      String var39,
-      String var40,
-      Product2.ReplacementType var41,
-      Product2.SerialNumberComputationMethod var42,
-      Product2.Status var43,
-      Product2.TransportationRequirements var44,
-      Boolean var45,
-      Boolean var46,
-      String var47,
-      String var48,
-      String var49,
-      int var50,
-      int var51,
-      Object var52
+      Product2 source,
+      String id,
+      String name,
+      String productCode,
+      String description,
+      Boolean isActive,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      Product2.Family family,
+      String recordTypeId,
+      String externalDataSourceId,
+      String externalId,
+      String displayUrl,
+      Product2.QuantityUnitOfMeasure quantityUnitOfMeasure,
+      Boolean isDeleted,
+      Boolean isArchived,
+      String lastViewedDate,
+      String lastReferencedDate,
+      String stockKeepingUnit,
+      Product2.BikeType bikeType,
+      String extId,
+      Boolean isValuableProduct,
+      String modelYear,
+      String parentHierarchy,
+      String partNumber,
+      String productDescriptionDe,
+      String productDescriptionEn,
+      String productDescriptionJa,
+      String productDescriptionKo,
+      String productDescriptionTranslated,
+      String productNameDe,
+      String productNameEn,
+      String productNameJa,
+      String productNameKo,
+      String productNameTranslated,
+      Product2.ProductType productType,
+      String recordTypeName,
+      String replacementProduct,
+      Product2.ReplacementType replacementType,
+      Product2.SerialNumberComputationMethod serialNumberComputationMethod,
+      Product2.Status status,
+      Product2.TransportationRequirements transportationRequirements,
+      Boolean isDigitalProduct,
+      Boolean isPhysicalProduct,
+      String productCategory,
+      String productFamily,
+      String generation,
+      int mask1,
+      int mask2,
+      Object marker
    ) {
-      if ((var50 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask1 & 1) != 0) {
+         id = source.id;
       }
 
-      if ((var50 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask1 & 2) != 0) {
+         name = source.name;
       }
 
-      if ((var50 & 4) != 0) {
-         var3 = var0.productCode;
+      if ((mask1 & 4) != 0) {
+         productCode = source.productCode;
       }
 
-      if ((var50 & 8) != 0) {
-         var4 = var0.description;
+      if ((mask1 & 8) != 0) {
+         description = source.description;
       }
 
-      if ((var50 & 16) != 0) {
-         var5 = var0.isActive;
+      if ((mask1 & 16) != 0) {
+         isActive = source.isActive;
       }
 
-      if ((var50 & 32) != 0) {
-         var6 = var0.createdDate;
+      if ((mask1 & 32) != 0) {
+         createdDate = source.createdDate;
       }
 
-      if ((var50 & 64) != 0) {
-         var7 = var0.createdById;
+      if ((mask1 & 64) != 0) {
+         createdById = source.createdById;
       }
 
-      if ((var50 & 128) != 0) {
-         var8 = var0.lastModifiedDate;
+      if ((mask1 & 128) != 0) {
+         lastModifiedDate = source.lastModifiedDate;
       }
 
-      if ((var50 & 256) != 0) {
-         var9 = var0.lastModifiedById;
+      if ((mask1 & 256) != 0) {
+         lastModifiedById = source.lastModifiedById;
       }
 
-      if ((var50 & 512) != 0) {
-         var10 = var0.systemModstamp;
+      if ((mask1 & 512) != 0) {
+         systemModstamp = source.systemModstamp;
       }
 
-      if ((var50 & 1024) != 0) {
-         var11 = var0.family;
+      if ((mask1 & 1024) != 0) {
+         family = source.family;
       }
 
-      if ((var50 & 2048) != 0) {
-         var12 = var0.recordTypeId;
+      if ((mask1 & 2048) != 0) {
+         recordTypeId = source.recordTypeId;
       }
 
-      if ((var50 & 4096) != 0) {
-         var13 = var0.externalDataSourceId;
+      if ((mask1 & 4096) != 0) {
+         externalDataSourceId = source.externalDataSourceId;
       }
 
-      if ((var50 & 8192) != 0) {
-         var14 = var0.externalId;
+      if ((mask1 & 8192) != 0) {
+         externalId = source.externalId;
       }
 
-      if ((var50 & 16384) != 0) {
-         var15 = var0.displayUrl;
+      if ((mask1 & 16384) != 0) {
+         displayUrl = source.displayUrl;
       }
 
-      if ((var50 & 32768) != 0) {
-         var16 = var0.quantityUnitOfMeasure;
+      if ((mask1 & 32768) != 0) {
+         quantityUnitOfMeasure = source.quantityUnitOfMeasure;
       }
 
-      if ((var50 & 65536) != 0) {
-         var17 = var0.isDeleted;
+      if ((mask1 & 65536) != 0) {
+         isDeleted = source.isDeleted;
       }
 
-      if ((var50 & 131072) != 0) {
-         var18 = var0.isArchived;
+      if ((mask1 & 131072) != 0) {
+         isArchived = source.isArchived;
       }
 
-      if ((var50 & 262144) != 0) {
-         var19 = var0.lastViewedDate;
+      if ((mask1 & 262144) != 0) {
+         lastViewedDate = source.lastViewedDate;
       }
 
-      if ((var50 & 524288) != 0) {
-         var20 = var0.lastReferencedDate;
+      if ((mask1 & 524288) != 0) {
+         lastReferencedDate = source.lastReferencedDate;
       }
 
-      if ((var50 & 1048576) != 0) {
-         var21 = var0.stockKeepingUnit;
+      if ((mask1 & 1048576) != 0) {
+         stockKeepingUnit = source.stockKeepingUnit;
       }
 
-      if ((var50 & 2097152) != 0) {
-         var22 = var0.bikeType;
+      if ((mask1 & 2097152) != 0) {
+         bikeType = source.bikeType;
       }
 
-      if ((var50 & 4194304) != 0) {
-         var23 = var0.extId;
+      if ((mask1 & 4194304) != 0) {
+         extId = source.extId;
       }
 
-      if ((var50 & 8388608) != 0) {
-         var24 = var0.isValuableProduct;
+      if ((mask1 & 8388608) != 0) {
+         isValuableProduct = source.isValuableProduct;
       }
 
-      if ((var50 & 16777216) != 0) {
-         var25 = var0.modelYear;
+      if ((mask1 & 16777216) != 0) {
+         modelYear = source.modelYear;
       }
 
-      if ((var50 & 33554432) != 0) {
-         var26 = var0.parentHierarchy;
+      if ((mask1 & 33554432) != 0) {
+         parentHierarchy = source.parentHierarchy;
       }
 
-      if ((var50 & 67108864) != 0) {
-         var27 = var0.partNumber;
+      if ((mask1 & 67108864) != 0) {
+         partNumber = source.partNumber;
       }
 
-      if ((var50 & 134217728) != 0) {
-         var28 = var0.productDescriptionDe;
+      if ((mask1 & 134217728) != 0) {
+         productDescriptionDe = source.productDescriptionDe;
       }
 
-      if ((var50 & 268435456) != 0) {
-         var29 = var0.productDescriptionEn;
+      if ((mask1 & 268435456) != 0) {
+         productDescriptionEn = source.productDescriptionEn;
       }
 
-      if ((var50 & 536870912) != 0) {
-         var30 = var0.productDescriptionJa;
+      if ((mask1 & 536870912) != 0) {
+         productDescriptionJa = source.productDescriptionJa;
       }
 
-      if ((var50 & 1073741824) != 0) {
-         var31 = var0.productDescriptionKo;
+      if ((mask1 & 1073741824) != 0) {
+         productDescriptionKo = source.productDescriptionKo;
       }
 
-      if ((var50 & -2147483648) != 0) {
-         var32 = var0.productDescriptionTranslated;
+      if ((mask1 & -2147483648) != 0) {
+         productDescriptionTranslated = source.productDescriptionTranslated;
       }
 
-      if ((var51 & 1) != 0) {
-         var33 = var0.productNameDe;
+      if ((mask2 & 1) != 0) {
+         productNameDe = source.productNameDe;
       }
 
-      if ((var51 & 2) != 0) {
-         var34 = var0.productNameEn;
+      if ((mask2 & 2) != 0) {
+         productNameEn = source.productNameEn;
       }
 
-      if ((var51 & 4) != 0) {
-         var35 = var0.productNameJa;
+      if ((mask2 & 4) != 0) {
+         productNameJa = source.productNameJa;
       }
 
-      if ((var51 & 8) != 0) {
-         var36 = var0.productNameKo;
+      if ((mask2 & 8) != 0) {
+         productNameKo = source.productNameKo;
       }
 
-      if ((var51 & 16) != 0) {
-         var37 = var0.productNameTranslated;
+      if ((mask2 & 16) != 0) {
+         productNameTranslated = source.productNameTranslated;
       }
 
-      if ((var51 & 32) != 0) {
-         var38 = var0.productType;
+      if ((mask2 & 32) != 0) {
+         productType = source.productType;
       }
 
-      if ((var51 & 64) != 0) {
-         var39 = var0.recordTypeName;
+      if ((mask2 & 64) != 0) {
+         recordTypeName = source.recordTypeName;
       }
 
-      if ((var51 & 128) != 0) {
-         var40 = var0.replacementProduct;
+      if ((mask2 & 128) != 0) {
+         replacementProduct = source.replacementProduct;
       }
 
-      if ((var51 & 256) != 0) {
-         var41 = var0.replacementType;
+      if ((mask2 & 256) != 0) {
+         replacementType = source.replacementType;
       }
 
-      if ((var51 & 512) != 0) {
-         var42 = var0.serialNumberComputationMethod;
+      if ((mask2 & 512) != 0) {
+         serialNumberComputationMethod = source.serialNumberComputationMethod;
       }
 
-      if ((var51 & 1024) != 0) {
-         var43 = var0.status;
+      if ((mask2 & 1024) != 0) {
+         status = source.status;
       }
 
-      if ((var51 & 2048) != 0) {
-         var44 = var0.transportationRequirements;
+      if ((mask2 & 2048) != 0) {
+         transportationRequirements = source.transportationRequirements;
       }
 
-      if ((var51 & 4096) != 0) {
-         var45 = var0.isDigitalProduct;
+      if ((mask2 & 4096) != 0) {
+         isDigitalProduct = source.isDigitalProduct;
       }
 
-      if ((var51 & 8192) != 0) {
-         var46 = var0.isPhysicalProduct;
+      if ((mask2 & 8192) != 0) {
+         isPhysicalProduct = source.isPhysicalProduct;
       }
 
-      if ((var51 & 16384) != 0) {
-         var47 = var0.productCategory;
+      if ((mask2 & 16384) != 0) {
+         productCategory = source.productCategory;
       }
 
-      if ((var51 & 32768) != 0) {
-         var48 = var0.productFamily;
+      if ((mask2 & 32768) != 0) {
+         productFamily = source.productFamily;
       }
 
-      if ((var51 & 65536) != 0) {
-         var49 = var0.generation;
+      if ((mask2 & 65536) != 0) {
+         generation = source.generation;
       }
 
-      return var0.copy(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var18,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26,
-         var27,
-         var28,
-         var29,
-         var30,
-         var31,
-         var32,
-         var33,
-         var34,
-         var35,
-         var36,
-         var37,
-         var38,
-         var39,
-         var40,
-         var41,
-         var42,
-         var43,
-         var44,
-         var45,
-         var46,
-         var47,
-         var48,
-         var49
+      return source.copy(
+         id,
+         name,
+         productCode,
+         description,
+         isActive,
+         createdDate,
+         createdById,
+         lastModifiedDate,
+         lastModifiedById,
+         systemModstamp,
+         family,
+         recordTypeId,
+         externalDataSourceId,
+         externalId,
+         displayUrl,
+         quantityUnitOfMeasure,
+         isDeleted,
+         isArchived,
+         lastViewedDate,
+         lastReferencedDate,
+         stockKeepingUnit,
+         bikeType,
+         extId,
+         isValuableProduct,
+         modelYear,
+         parentHierarchy,
+         partNumber,
+         productDescriptionDe,
+         productDescriptionEn,
+         productDescriptionJa,
+         productDescriptionKo,
+         productDescriptionTranslated,
+         productNameDe,
+         productNameEn,
+         productNameJa,
+         productNameKo,
+         productNameTranslated,
+         productType,
+         recordTypeName,
+         replacementProduct,
+         replacementType,
+         serialNumberComputationMethod,
+         status,
+         transportationRequirements,
+         isDigitalProduct,
+         isPhysicalProduct,
+         productCategory,
+         productFamily,
+         generation
       );
    }
 
@@ -1565,104 +1565,104 @@ public final class Product2 {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Product2 var2)) {
+      } else if (!(other instanceof Product2 otherProduct2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherProduct2.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherProduct2.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherProduct2.productCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherProduct2.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isActive, var2.isActive)) {
+      } else if (!Intrinsics.areEqual(this.isActive, otherProduct2.isActive)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherProduct2.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherProduct2.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherProduct2.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherProduct2.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherProduct2.systemModstamp)) {
          return false;
-      } else if (this.family != var2.family) {
+      } else if (this.family != otherProduct2.family) {
          return false;
-      } else if (!Intrinsics.areEqual(this.recordTypeId, var2.recordTypeId)) {
+      } else if (!Intrinsics.areEqual(this.recordTypeId, otherProduct2.recordTypeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.externalDataSourceId, var2.externalDataSourceId)) {
+      } else if (!Intrinsics.areEqual(this.externalDataSourceId, otherProduct2.externalDataSourceId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.externalId, var2.externalId)) {
+      } else if (!Intrinsics.areEqual(this.externalId, otherProduct2.externalId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.displayUrl, var2.displayUrl)) {
+      } else if (!Intrinsics.areEqual(this.displayUrl, otherProduct2.displayUrl)) {
          return false;
-      } else if (this.quantityUnitOfMeasure != var2.quantityUnitOfMeasure) {
+      } else if (this.quantityUnitOfMeasure != otherProduct2.quantityUnitOfMeasure) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherProduct2.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isArchived, var2.isArchived)) {
+      } else if (!Intrinsics.areEqual(this.isArchived, otherProduct2.isArchived)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastViewedDate, var2.lastViewedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastViewedDate, otherProduct2.lastViewedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastReferencedDate, var2.lastReferencedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastReferencedDate, otherProduct2.lastReferencedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stockKeepingUnit, var2.stockKeepingUnit)) {
+      } else if (!Intrinsics.areEqual(this.stockKeepingUnit, otherProduct2.stockKeepingUnit)) {
          return false;
-      } else if (this.bikeType != var2.bikeType) {
+      } else if (this.bikeType != otherProduct2.bikeType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.extId, var2.extId)) {
+      } else if (!Intrinsics.areEqual(this.extId, otherProduct2.extId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isValuableProduct, var2.isValuableProduct)) {
+      } else if (!Intrinsics.areEqual(this.isValuableProduct, otherProduct2.isValuableProduct)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modelYear, var2.modelYear)) {
+      } else if (!Intrinsics.areEqual(this.modelYear, otherProduct2.modelYear)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentHierarchy, var2.parentHierarchy)) {
+      } else if (!Intrinsics.areEqual(this.parentHierarchy, otherProduct2.parentHierarchy)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.partNumber, var2.partNumber)) {
+      } else if (!Intrinsics.areEqual(this.partNumber, otherProduct2.partNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescriptionDe, var2.productDescriptionDe)) {
+      } else if (!Intrinsics.areEqual(this.productDescriptionDe, otherProduct2.productDescriptionDe)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescriptionEn, var2.productDescriptionEn)) {
+      } else if (!Intrinsics.areEqual(this.productDescriptionEn, otherProduct2.productDescriptionEn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescriptionJa, var2.productDescriptionJa)) {
+      } else if (!Intrinsics.areEqual(this.productDescriptionJa, otherProduct2.productDescriptionJa)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescriptionKo, var2.productDescriptionKo)) {
+      } else if (!Intrinsics.areEqual(this.productDescriptionKo, otherProduct2.productDescriptionKo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productDescriptionTranslated, var2.productDescriptionTranslated)) {
+      } else if (!Intrinsics.areEqual(this.productDescriptionTranslated, otherProduct2.productDescriptionTranslated)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productNameDe, var2.productNameDe)) {
+      } else if (!Intrinsics.areEqual(this.productNameDe, otherProduct2.productNameDe)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productNameEn, var2.productNameEn)) {
+      } else if (!Intrinsics.areEqual(this.productNameEn, otherProduct2.productNameEn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productNameJa, var2.productNameJa)) {
+      } else if (!Intrinsics.areEqual(this.productNameJa, otherProduct2.productNameJa)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productNameKo, var2.productNameKo)) {
+      } else if (!Intrinsics.areEqual(this.productNameKo, otherProduct2.productNameKo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productNameTranslated, var2.productNameTranslated)) {
+      } else if (!Intrinsics.areEqual(this.productNameTranslated, otherProduct2.productNameTranslated)) {
          return false;
-      } else if (this.productType != var2.productType) {
+      } else if (this.productType != otherProduct2.productType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.recordTypeName, var2.recordTypeName)) {
+      } else if (!Intrinsics.areEqual(this.recordTypeName, otherProduct2.recordTypeName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.replacementProduct, var2.replacementProduct)) {
+      } else if (!Intrinsics.areEqual(this.replacementProduct, otherProduct2.replacementProduct)) {
          return false;
-      } else if (this.replacementType != var2.replacementType) {
+      } else if (this.replacementType != otherProduct2.replacementType) {
          return false;
-      } else if (this.serialNumberComputationMethod != var2.serialNumberComputationMethod) {
+      } else if (this.serialNumberComputationMethod != otherProduct2.serialNumberComputationMethod) {
          return false;
-      } else if (this.status != var2.status) {
+      } else if (this.status != otherProduct2.status) {
          return false;
-      } else if (this.transportationRequirements != var2.transportationRequirements) {
+      } else if (this.transportationRequirements != otherProduct2.transportationRequirements) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDigitalProduct, var2.isDigitalProduct)) {
+      } else if (!Intrinsics.areEqual(this.isDigitalProduct, otherProduct2.isDigitalProduct)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isPhysicalProduct, var2.isPhysicalProduct)) {
+      } else if (!Intrinsics.areEqual(this.isPhysicalProduct, otherProduct2.isPhysicalProduct)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCategory, var2.productCategory)) {
+      } else if (!Intrinsics.areEqual(this.productCategory, otherProduct2.productCategory)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.productFamily, var2.productFamily) ? false : Intrinsics.areEqual(this.generation, var2.generation);
+         return !Intrinsics.areEqual(this.productFamily, otherProduct2.productFamily) ? false : Intrinsics.areEqual(this.generation, otherProduct2.generation);
       }
    }
 

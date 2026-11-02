@@ -58,8 +58,8 @@ public final class SoftwareComponentCompatibility {
       this.productLine = productLine;
    }
 
-   public SoftwareComponentCompatibility(String var1, String var2, String var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public SoftwareComponentCompatibility(String productCode, String hardwareVersion, String productLine, int mask, DefaultConstructorMarker marker) {
+      this(productCode, hardwareVersion, ((mask & 4) != 0 ? null : productLine));
    }
 
    @NotNull
@@ -103,20 +103,20 @@ public final class SoftwareComponentCompatibility {
       return new SoftwareComponentCompatibility(productCode, hardwareVersion, productLine);
    }
 
-   public static SoftwareComponentCompatibility copy$default(SoftwareComponentCompatibility var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.productCode;
+   public static SoftwareComponentCompatibility copy$default(SoftwareComponentCompatibility self, String productCode, String hardwareVersion, String productLine, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         productCode = self.productCode;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.hardwareVersion;
+      if ((mask & 2) != 0) {
+         hardwareVersion = self.hardwareVersion;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.productLine;
+      if ((mask & 4) != 0) {
+         productLine = self.productLine;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(productCode, hardwareVersion, productLine);
    }
 
    @NotNull
@@ -145,11 +145,11 @@ public final class SoftwareComponentCompatibility {
       } else if (!(other instanceof SoftwareComponentCompatibility)) {
          return false;
       } else {
-         SoftwareComponentCompatibility var2 = (SoftwareComponentCompatibility)other;
-         if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+         SoftwareComponentCompatibility otherModel = (SoftwareComponentCompatibility)other;
+         if (!Intrinsics.areEqual(this.productCode, otherModel.productCode)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.hardwareVersion, var2.hardwareVersion) ? false : Intrinsics.areEqual(this.productLine, var2.productLine);
+            return !Intrinsics.areEqual(this.hardwareVersion, otherModel.hardwareVersion) ? false : Intrinsics.areEqual(this.productLine, otherModel.productLine);
          }
       }
    }

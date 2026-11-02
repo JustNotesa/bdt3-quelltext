@@ -100,6 +100,6 @@ public class BctCapacityTestOutcomeViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      BctCapacityTestOutcomeViewModel get(BctDomainElement var1);
+      BctCapacityTestOutcomeViewModel get(BctDomainElement bctDomainElement);
    }
 }

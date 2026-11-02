@@ -112,8 +112,8 @@ public final class ComponentTestResultHelper {
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTest it = (ComponentTest)item$iv$iv;
-            Collection var13 = destination$iv$iv;
-            var13.add((ComponentTestResult)createComponentTestResult.invoke(it));
+            Collection destination = destination$iv$iv;
+            destination.add((ComponentTestResult)createComponentTestResult.invoke(it));
          }
 
          List resultList = (List)destination$iv$iv;
@@ -121,13 +121,13 @@ public final class ComponentTestResultHelper {
       }
 
       public static ComponentTestResultList createComponentTestResultList$default(
-         ComponentTestResultHelper.Companion var0, ComponentTestList var1, Function1 var2, int var3, Object var4
+         ComponentTestResultHelper.Companion this$0, ComponentTestList componentTestList, Function1 createComponentTestResult, int mask, Object marker
       ) {
-         if ((var3 & 2) != 0) {
-            var2 = new ComponentTestResultHelper.Companion.createComponentTestResultList$1(ComponentTestResultHelper.Companion);
+         if ((mask & 2) != 0) {
+            createComponentTestResult = new ComponentTestResultHelper.Companion.createComponentTestResultList$1(ComponentTestResultHelper.Companion);
          }
 
-         return var0.createComponentTestResultList(var1, var2);
+         return this$0.createComponentTestResultList(componentTestList, createComponentTestResult);
       }
 
       @JvmStatic
@@ -140,8 +140,8 @@ public final class ComponentTestResultHelper {
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ActuatorTest it = (ActuatorTest)item$iv$iv;
-            Collection var12 = destination$iv$iv;
-            var12.add(ComponentTestResultHelper.Companion.createActuatorTestResult(it));
+            Collection destination = destination$iv$iv;
+            destination.add(ComponentTestResultHelper.Companion.createActuatorTestResult(it));
          }
 
          List testResults = (List)destination$iv$iv;
@@ -155,10 +155,10 @@ public final class ComponentTestResultHelper {
          Map destination$iv$iv = new LinkedHashMap(capacity$iv);
 
          for (Object element$iv$iv : $this$associateTo$iv$iv) {
-            Map var11 = destination$iv$iv;
+            Map destination = destination$iv$iv;
             ActuatorTestStep it = (ActuatorTestStep)element$iv$iv;
-            Pair var14 = new Pair<>(it.getId(), ActuatorTestStepResult.NOT_TESTED);
-            var11.put(var14.getFirst(), var14.getSecond());
+            Pair stepIdAndResult = new Pair<>(it.getId(), ActuatorTestStepResult.NOT_TESTED);
+            destination.put(stepIdAndResult.getFirst(), stepIdAndResult.getSecond());
          }
 
          Map stepResults = destination$iv$iv;
@@ -179,8 +179,8 @@ public final class ComponentTestResultHelper {
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ComponentTestResult newTestResults = (ComponentTestResult)item$iv$iv;
-            Collection var19 = destination$iv$iv;
-            var19.add(newTestResults.getComponent());
+            Collection destination = destination$iv$iv;
+            destination.add(newTestResults.getComponent());
          }
 
          List newComponents = (List)destination$iv$iv;
@@ -199,24 +199,24 @@ public final class ComponentTestResultHelper {
             ComponentTestResult resultToAdd = (ComponentTestResult)element$iv;
             Component component = resultToAdd.getComponent();
             List newTestResults = componentTestResultList.getAllResults();
-            Iterator var14 = newTestResults.iterator();
+            Iterator iterator = newTestResults.iterator();
 
-            Object var10000;
+            Object foundComponentTestResult;
             while (true) {
-               if (!var14.hasNext()) {
-                  var10000 = null;
+               if (!iterator.hasNext()) {
+                  foundComponentTestResult = null;
                   break;
                }
 
-               Object element$ivx = var14.next();
+               Object element$ivx = iterator.next();
                ComponentTestResult it = (ComponentTestResult)element$ivx;
                if (Intrinsics.areEqual(it.getComponent(), resultToAdd.getComponent())) {
-                  var10000 = element$ivx;
+                  foundComponentTestResult = element$ivx;
                   break;
                }
             }
 
-            ComponentTestResult matchingOldComponentTestResult = (ComponentTestResult)var10000;
+            ComponentTestResult matchingOldComponentTestResult = (ComponentTestResult)foundComponentTestResult;
             if (matchingOldComponentTestResult != null) {
                newTestResults = ComponentTestResultHelper.Companion.mergeActuatorTestResultsOfComponentTestResult(matchingOldComponentTestResult, resultToAdd);
                newList.add(new ComponentTestResult(component, newTestResults));
@@ -239,28 +239,28 @@ public final class ComponentTestResultHelper {
          for (Object element$iv$iv : $this$filterTo$iv$iv) {
             ActuatorTestResult newResult = (ActuatorTestResult)element$iv$iv;
             var $this$none$iv = oldTestResults;
-            boolean var10000;
+            boolean noMatchingOldTestResult;
             if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
-               var10000 = true;
+               noMatchingOldTestResult = true;
             } else {
-               Iterator var18 = $this$none$iv.iterator();
+               Iterator oldResultIterator = $this$none$iv.iterator();
 
                while (true) {
-                  if (!var18.hasNext()) {
-                     var10000 = true;
+                  if (!oldResultIterator.hasNext()) {
+                     noMatchingOldTestResult = true;
                      break;
                   }
 
-                  Object element$iv = var18.next();
+                  Object element$iv = oldResultIterator.next();
                   ActuatorTestResult oldResult = (ActuatorTestResult)element$iv;
                   if (newResult.getActuatorTestId() == oldResult.getActuatorTestId() && Intrinsics.areEqual(newResult.getDeviceId(), oldResult.getDeviceId())) {
-                     var10000 = false;
+                     noMatchingOldTestResult = false;
                      break;
                   }
                }
             }
 
-            if (var10000) {
+            if (noMatchingOldTestResult) {
                destination$iv$iv.add(element$iv$iv);
             }
          }

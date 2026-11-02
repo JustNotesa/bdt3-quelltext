@@ -36,9 +36,9 @@ public final class ByteArrayAdapter {
    @NotNull
    public final byte[] fromJson(@NotNull String data) {
       Intrinsics.checkNotNullParameter(data, "data");
-      String var2 = data;
-      byte[] var10000 = var2.getBytes(Charsets.UTF_8);
-      Intrinsics.checkNotNullExpressionValue(var10000, "this as java.lang.String).getBytes(charset)");
-      return var10000;
+      String stringValue = data;
+      byte[] bytes = stringValue.getBytes(Charsets.UTF_8);
+      Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+      return bytes;
    }
 }

@@ -129,24 +129,24 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.values().length];
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BUI_FAILED.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 8;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 9;
-         var0[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 10;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.values().length];
-         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fLASHDRV.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.aPP.ordinal()] = 2;
-         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fRONTENDAPP.ordinal()] = 3;
-         var1[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.bACKENDAPP.ordinal()] = 4;
-         $EnumSwitchMapping$1 = var1;
+         int[] statusMapping = new int[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.values().length];
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.UNKNOWN.ordinal()] = 1;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.SUCCESSFUL.ordinal()] = 2;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_GENERAL.ordinal()] = 3;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_NETWORK.ordinal()] = 4;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.ERROR_PRECONDITIONS.ordinal()] = 5;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BDU_FAILED.ordinal()] = 6;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BUI_FAILED.ordinal()] = 7;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BAS_FAILED.ordinal()] = 8;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP1_FAILED.ordinal()] = 9;
+         statusMapping[com.bosch.ebike.diagnostic.base.domain.obc.service.obc.ibdupdate.Bes2IbdUpdateInstallationResultStatus.BBP2_FAILED.ordinal()] = 10;
+         $EnumSwitchMapping$0 = statusMapping;
+         int[] componentTypeMapping = new int[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.values().length];
+         componentTypeMapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fLASHDRV.ordinal()] = 1;
+         componentTypeMapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.aPP.ordinal()] = 2;
+         componentTypeMapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.fRONTENDAPP.ordinal()] = 3;
+         componentTypeMapping[com.bosch.ebike.diagnostic.communication.obc.bes2.client.modelPackage.SoftwareComponentType.bACKENDAPP.ordinal()] = 4;
+         $EnumSwitchMapping$1 = componentTypeMapping;
       }
    }
 
@@ -187,7 +187,7 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       Intrinsics.checkNotNullParameter(components, "components");
       AbstractService this_$iv = this;
 
-      Either var22;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          Iterable $this$map$iv = components;
@@ -196,49 +196,49 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
 
          for (Object item$iv$iv : $i$f$mapx) {
             Bes2BikeComponent item$iv$ivx = (Bes2BikeComponent)item$iv$iv;
-            Collection var18 = destination$iv$iv;
-            var18.add(this.toObcComponent(item$iv$ivx));
+            Collection obcComponents = destination$iv$iv;
+            obcComponents.add(this.toObcComponent(item$iv$ivx));
          }
 
-         List var38 = (List)destination$iv$iv;
-         String var24 = applicationId;
-         List var25 = var38;
-         UpdateSetJsonApiRequest request = new UpdateSetJsonApiRequest(var25, var24);
+         List obcComponentList = (List)destination$iv$iv;
+         String applicationIdValue = applicationId;
+         List obcComponentListValue = obcComponentList;
+         UpdateSetJsonApiRequest request = new UpdateSetJsonApiRequest(obcComponentListValue, applicationIdValue);
          String locale = this.settings.get(Setting.Language).getLanguageTag();
-         UpdateSetControllerApi var39 = this.api;
+         UpdateSetControllerApi updateSetApi = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
-            var39 = null;
+            updateSetApi = null;
          }
 
-         Iterable $this$map$ivx = var39.updateSetsPost(this.getUserAgent(), request, locale).getData();
-         Iterable var31 = $this$map$ivx;
+         Iterable $this$map$ivx = updateSetApi.updateSetsPost(this.getUserAgent(), request, locale).getData();
+         Iterable releaseSets = $this$map$ivx;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
-         for (Object item$iv$iv : var31) {
-            JsonApiResourceUpdateSetRestModel var36 = (JsonApiResourceUpdateSetRestModel)item$iv$iv;
-            Collection var10 = destination$iv$ivx;
-            var10.add(this.fromObcComponent(var36));
+         for (Object item$iv$iv : releaseSets) {
+            JsonApiResourceUpdateSetRestModel updateSetResource = (JsonApiResourceUpdateSetRestModel)item$iv$iv;
+            Collection releaseSetDestination = destination$iv$ivx;
+            releaseSetDestination.add(this.fromObcComponent(updateSetResource));
          }
 
-         Either var40 = Either.right((List)destination$iv$ivx);
-         Intrinsics.checkNotNullExpressionValue(var40, "right(actual())");
-         var22 = var40;
+         Either rightResult = Either.right((List)destination$iv$ivx);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var37 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var37, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var22 = var37;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var22 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var22;
+      return result;
    }
 
    @NotNull
@@ -255,190 +255,190 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
       Intrinsics.checkNotNullParameter(status, "status");
       AbstractService this_$iv = this;
 
-      Either var33;
+      Either result;
       try {
          if (false) throw (InterruptedException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
-         Status var54 = this.toObcStatus$bdp_communication_adapter(status);
+         Status obcStatus = this.toObcStatus$bdp_communication_adapter(status);
          Iterable $this$map$iv = bikeBeforeUpdate;
-         Status var16 = var54;
+         Status obcStatusValue = obcStatus;
          Iterable $i$a$$let$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2 = $this$map$iv;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $i$a$$let$Bes2IbdUpdateFacadeImpl$reportInstallationResult$1$report$2) {
             Bes2BikeComponent $this$mapTo$iv$iv = (Bes2BikeComponent)item$iv$iv;
-            Collection var24 = destination$iv$iv;
-            var24.add(this.toObcComponent($this$mapTo$iv$iv));
+            Collection beforeUpdateComponents = destination$iv$iv;
+            beforeUpdateComponents.add(this.toObcComponent($this$mapTo$iv$iv));
          }
 
-         List var10001 = (List)destination$iv$iv;
-         var54 = var16;
-         String var35 = applicationBeforeUpdate;
-         List var36 = var10001;
-         UpdateSetJsonApiRequest var59 = new UpdateSetJsonApiRequest(var36, var35);
-         UpdateSetJsonApiRequest var10002;
+         List beforeUpdateComponentList = (List)destination$iv$iv;
+         obcStatus = obcStatusValue;
+         String applicationBeforeUpdateValue = applicationBeforeUpdate;
+         List beforeUpdateComponentListValue = beforeUpdateComponentList;
+         UpdateSetJsonApiRequest beforeUpdateRequest = new UpdateSetJsonApiRequest(beforeUpdateComponentListValue, applicationBeforeUpdateValue);
+         UpdateSetJsonApiRequest afterUpdateRequest;
          if (bikeAfterUpdate == null) {
-            var10002 = null;
+            afterUpdateRequest = null;
          } else {
-            UpdateSetJsonApiRequest var15 = var59;
-            var16 = var16;
+            UpdateSetJsonApiRequest beforeUpdateRequestValue = beforeUpdateRequest;
+            obcStatusValue = obcStatusValue;
             Iterable $this$map$ivx = bikeAfterUpdate;
             int $i$f$mapx = 0;
-            Iterable var51 = $this$map$ivx;
+            Iterable afterUpdateComponents = $this$map$ivx;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
 
-            for (Object item$iv$iv : var51) {
+            for (Object item$iv$iv : afterUpdateComponents) {
                Bes2BikeComponent p0 = (Bes2BikeComponent)item$iv$iv;
-               Collection var30 = destination$iv$ivx;
-               var30.add(this.toObcComponent(p0));
+               Collection afterUpdateComponentDestination = destination$iv$ivx;
+               afterUpdateComponentDestination.add(this.toObcComponent(p0));
             }
 
-            List var56 = (List)destination$iv$ivx;
-            String var37 = applicationAfterUpdate;
-            List var38 = var56;
-            UpdateSetJsonApiRequest var14 = new UpdateSetJsonApiRequest(var38, var37);
-            var54 = var16;
-            var59 = var15;
-            var10002 = var14;
+            List afterUpdateComponentList = (List)destination$iv$ivx;
+            String applicationAfterUpdateValue = applicationAfterUpdate;
+            List afterUpdateComponentListValue = afterUpdateComponentList;
+            UpdateSetJsonApiRequest afterUpdateRequestValue = new UpdateSetJsonApiRequest(afterUpdateComponentListValue, applicationAfterUpdateValue);
+            obcStatus = obcStatusValue;
+            beforeUpdateRequest = beforeUpdateRequestValue;
+            afterUpdateRequest = afterUpdateRequestValue;
          }
 
-         Object var39 = null;
-         Object var40 = null;
-         String var41 = msg;
-         UpdateSetJsonApiRequest var42 = var10002;
-         UpdateSetJsonApiRequest var43 = var59;
-         Status var44 = var54;
+         Object failedCommand = null;
+         Object errorCause = null;
+         String message = msg;
+         UpdateSetJsonApiRequest afterUpdateRequestParam = afterUpdateRequest;
+         UpdateSetJsonApiRequest beforeUpdateRequestParam = beforeUpdateRequest;
+         Status obcStatusParam = obcStatus;
          InstallationReportApiRequest report = new InstallationReportApiRequest(
-            var44, var43, var42, var41, (ErrorCause)var40, (InstallationReportApiRequestFailedCommand)var39
+            obcStatusParam, beforeUpdateRequestParam, afterUpdateRequestParam, message, (ErrorCause)errorCause, (InstallationReportApiRequestFailedCommand)failedCommand
          );
          AbstractService.Companion.getLOGGER().info("Reporting BES2 installation result {}", report);
-         InstallationReportControllerApi var57 = this.reportApi;
+         InstallationReportControllerApi installationReportApi = this.reportApi;
          if (this.reportApi == null) {
             Intrinsics.throwUninitializedPropertyAccessException("reportApi");
-            var57 = null;
+            installationReportApi = null;
          }
 
-         var57.installationReportsPost(this.getUserAgent(), report);
-         Either var58 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var58, "right(actual())");
-         var33 = var58;
+         installationReportApi.installationReportsPost(this.getUserAgent(), report);
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var53 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var53, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var33 = var53;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         result = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var33 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         result = exceptionResult;
       }
 
-      return var33;
+      return result;
    }
 
    private final IbdUpdateReleaseSetBes2 fromObcComponent(JsonApiResourceUpdateSetRestModel data) {
-      UUID var10000 = data.getId();
-      String var10001 = data.getAttributes().getName();
-      Semver var10002 = new Semver(data.getAttributes().getMinimumBdpVersion());
+      UUID id = data.getId();
+      String name = data.getAttributes().getName();
+      Semver minimumBdpVersion = new Semver(data.getAttributes().getMinimumBdpVersion());
       Iterable $this$map$iv = data.getAttributes().getSoftware();
-      Semver var13 = var10002;
-      String var12 = var10001;
-      UUID var11 = var10000;
+      Semver minimumBdpVersionValue = minimumBdpVersion;
+      String nameValue = name;
+      UUID idValue = id;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          SoftwareRestModel it = (SoftwareRestModel)item$iv$iv;
-         Collection var14 = destination$iv$iv;
-         var14.add(this.fromObcComponentFirmware(it));
+         Collection softwareDestination = destination$iv$iv;
+         softwareDestination.add(this.fromObcComponentFirmware(it));
       }
 
-      List var33 = (List)destination$iv$iv;
+      List softwareList = (List)destination$iv$iv;
       $this$map$iv = data.getAttributes().getApplications();
-      var33 = var33;
-      var13 = var13;
-      var12 = var12;
-      var11 = var11;
+      softwareList = softwareList;
+      minimumBdpVersionValue = minimumBdpVersionValue;
+      nameValue = nameValue;
+      idValue = idValue;
       $this$mapTo$iv$iv = $this$map$iv;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         ApplicationRestModel1 var28 = (ApplicationRestModel1)item$iv$iv;
-         Collection var15 = destination$iv$iv;
-         var15.add(this.fromObcApplication(var28));
+         ApplicationRestModel1 application = (ApplicationRestModel1)item$iv$iv;
+         Collection applicationsDestination = destination$iv$iv;
+         applicationsDestination.add(this.fromObcApplication(application));
       }
 
-      List var35 = (List)destination$iv$iv;
-      List var16 = var35;
-      List var17 = var33;
-      Semver var18 = var13;
-      String var19 = var12;
-      UUID var20 = var11;
-      return new IbdUpdateReleaseSetBes2(var20, var19, var18, var17, var16);
+      List applicationList = (List)destination$iv$iv;
+      List applicationListFinal = applicationList;
+      List softwareListFinal = softwareList;
+      Semver minimumBdpVersionFinal = minimumBdpVersionValue;
+      String nameFinal = nameValue;
+      UUID idFinal = idValue;
+      return new IbdUpdateReleaseSetBes2(idFinal, nameFinal, minimumBdpVersionFinal, softwareListFinal, applicationListFinal);
    }
 
    private final Bes2ComponentFirmware fromObcComponentFirmware(SoftwareRestModel data) {
-      Bes2ComponentType var10000 = this.fromObcProductCode(data.getProductCode());
-      Semver var10001 = new Semver(data.getVersion());
-      Bes2SoftwareComponentType var10002 = this.fromObcType(data.getType());
-      String var10003 = data.getReleaseNotesI18n();
-      String var10004 = data.getFiles().getHexFile().getUrl();
-      int var10005 = data.getFiles().getHexFile().getPropertySize();
-      List var10006 = data.getFiles().getFileSegmentSize();
-      String var10007 = data.getFiles().getRsaFile();
-      byte[] var20;
-      if (var10007 != null) {
-         String it = var10007;
-         List var10 = var10006;
-         int var9 = var10005;
-         String var8 = var10004;
-         String var7 = var10003;
-         Bes2SoftwareComponentType var6 = var10002;
-         Semver var5 = var10001;
-         Bes2ComponentType var4 = var10000;
-         byte[] var11 = Base64.decodeBase64(it);
-         var10000 = var4;
-         var10001 = var5;
-         var10002 = var6;
-         var10003 = var7;
-         var10004 = var8;
-         var10005 = var9;
-         var10006 = var10;
-         var20 = var11;
+      Bes2ComponentType componentType = this.fromObcProductCode(data.getProductCode());
+      Semver version = new Semver(data.getVersion());
+      Bes2SoftwareComponentType softwareComponentType = this.fromObcType(data.getType());
+      String releaseNotes = data.getReleaseNotesI18n();
+      String hexFileUrl = data.getFiles().getHexFile().getUrl();
+      int propertySize = data.getFiles().getHexFile().getPropertySize();
+      List fileSegmentSize = data.getFiles().getFileSegmentSize();
+      String rsaFile = data.getFiles().getRsaFile();
+      byte[] signature;
+      if (rsaFile != null) {
+         String it = rsaFile;
+         List fileSegmentSizeValue = fileSegmentSize;
+         int propertySizeValue = propertySize;
+         String hexFileUrlValue = hexFileUrl;
+         String releaseNotesValue = releaseNotes;
+         Bes2SoftwareComponentType softwareComponentTypeValue = softwareComponentType;
+         Semver versionValue = version;
+         Bes2ComponentType componentTypeValue = componentType;
+         byte[] rsaFileDecoded = Base64.decodeBase64(it);
+         componentType = componentTypeValue;
+         version = versionValue;
+         softwareComponentType = softwareComponentTypeValue;
+         releaseNotes = releaseNotesValue;
+         hexFileUrl = hexFileUrlValue;
+         propertySize = propertySizeValue;
+         fileSegmentSize = fileSegmentSizeValue;
+         signature = rsaFileDecoded;
       } else {
-         var20 = null;
+         signature = null;
       }
 
-      byte[] var12 = var20;
-      List var13 = var10006;
-      int var14 = var10005;
-      String var15 = var10004;
-      String var16 = var10003;
-      Bes2SoftwareComponentType var17 = var10002;
-      Semver var18 = var10001;
-      Bes2ComponentType var19 = var10000;
-      return new Bes2ComponentFirmware(var19, var18, var17, var16, var15, var14, var13, var12);
+      byte[] signatureValue = signature;
+      List fileSegmentSizeFinal = fileSegmentSize;
+      int propertySizeFinal = propertySize;
+      String hexFileUrlFinal = hexFileUrl;
+      String releaseNotesFinal = releaseNotes;
+      Bes2SoftwareComponentType softwareComponentTypeFinal = softwareComponentType;
+      Semver versionFinal = version;
+      Bes2ComponentType componentTypeFinal = componentType;
+      return new Bes2ComponentFirmware(componentTypeFinal, versionFinal, softwareComponentTypeFinal, releaseNotesFinal, hexFileUrlFinal, propertySizeFinal, fileSegmentSizeFinal, signatureValue);
    }
 
    private final Bes2DuApplication fromObcApplication(ApplicationRestModel1 $this$fromObcApplication) {
-      String var10002 = $this$fromObcApplication.getId();
-      Semver var10003 = new Semver($this$fromObcApplication.getVersion());
-      String var10004 = $this$fromObcApplication.getPublicDescriptionI18n();
-      String var10005 = $this$fromObcApplication.getFiles().getHexFile().getUrl();
-      int var10006 = $this$fromObcApplication.getFiles().getHexFile().getPropertySize();
-      List var10007 = $this$fromObcApplication.getFiles().getFileSegmentSize();
-      byte[] var10008 = Base64.decodeBase64($this$fromObcApplication.getFiles().getRsaFile());
-      Intrinsics.checkNotNullExpressionValue(var10008, "decodeBase64(files.rsaFile)");
+      String id = $this$fromObcApplication.getId();
+      Semver version = new Semver($this$fromObcApplication.getVersion());
+      String publicDescription = $this$fromObcApplication.getPublicDescriptionI18n();
+      String hexFileUrl = $this$fromObcApplication.getFiles().getHexFile().getUrl();
+      int propertySize = $this$fromObcApplication.getFiles().getHexFile().getPropertySize();
+      List fileSegmentSize = $this$fromObcApplication.getFiles().getFileSegmentSize();
+      byte[] rsaFile = Base64.decodeBase64($this$fromObcApplication.getFiles().getRsaFile());
+      Intrinsics.checkNotNullExpressionValue(rsaFile, "decodeBase64(files.rsaFile)");
       return new Bes2DuApplication(
-         var10002,
-         var10003,
-         var10004,
-         var10005,
-         var10006,
-         var10007,
-         var10008,
+         id,
+         version,
+         publicDescription,
+         hexFileUrl,
+         propertySize,
+         fileSegmentSize,
+         rsaFile,
          Bes2DuProductLine.valueOf($this$fromObcApplication.getProductLine()),
          $this$fromObcApplication.getEBikeModel()
       );
@@ -486,9 +486,9 @@ public class Bes2IbdUpdateFacadeImpl extends HttpService implements Bes2IbdUpdat
    }
 
    private final String toObcString(Semver $this$toObcString) {
-      String var10000 = $this$toObcString.toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "this.toString()");
-      return KotlinBruecke.StringsKt_replace$default(var10000, "+", ".", false, 4, null);
+      String versionString = $this$toObcString.toString();
+      Intrinsics.checkNotNullExpressionValue(versionString, "this.toString()");
+      return KotlinBruecke.StringsKt_replace$default(versionString, "+", ".", false, 4, null);
    }
 
    private final Bes2SoftwareComponentType fromObcType(SoftwareComponentType $this$fromObcType) {

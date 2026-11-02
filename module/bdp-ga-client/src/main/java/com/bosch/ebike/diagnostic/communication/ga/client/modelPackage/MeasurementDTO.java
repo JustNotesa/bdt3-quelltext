@@ -76,8 +76,8 @@ public final class MeasurementDTO {
       this.events = events;
    }
 
-   public MeasurementDTO(String var1, String var2, String var3, Boolean var4, List var5, int var6, DefaultConstructorMarker var7) {
-      this(((var6 & 1) != 0 ? null : var1), ((var6 & 2) != 0 ? null : var2), ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+   public MeasurementDTO(String clientId, String userId, String timestampMicros, Boolean nonPersonalizedAds, List events, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : clientId), ((mask & 2) != 0 ? null : userId), ((mask & 4) != 0 ? null : timestampMicros), ((mask & 8) != 0 ? null : nonPersonalizedAds), ((mask & 16) != 0 ? null : events));
    }
 
    @Nullable
@@ -141,28 +141,28 @@ public final class MeasurementDTO {
       return new MeasurementDTO(clientId, userId, timestampMicros, nonPersonalizedAds, events);
    }
 
-   public static MeasurementDTO copy$default(MeasurementDTO var0, String var1, String var2, String var3, Boolean var4, List var5, int var6, Object var7) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.clientId;
+   public static MeasurementDTO copy$default(MeasurementDTO this$0, String clientId, String userId, String timestampMicros, Boolean nonPersonalizedAds, List events, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         clientId = this$0.clientId;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.userId;
+      if ((mask & 2) != 0) {
+         userId = this$0.userId;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.timestampMicros;
+      if ((mask & 4) != 0) {
+         timestampMicros = this$0.timestampMicros;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.nonPersonalizedAds;
+      if ((mask & 8) != 0) {
+         nonPersonalizedAds = this$0.nonPersonalizedAds;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.events;
+      if ((mask & 16) != 0) {
+         events = this$0.events;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(clientId, userId, timestampMicros, nonPersonalizedAds, events);
    }
 
    @NotNull
@@ -197,15 +197,15 @@ public final class MeasurementDTO {
       } else if (!(other instanceof MeasurementDTO)) {
          return false;
       } else {
-         MeasurementDTO var2 = (MeasurementDTO)other;
-         if (!Intrinsics.areEqual(this.clientId, var2.clientId)) {
+         MeasurementDTO otherMeasurement = (MeasurementDTO)other;
+         if (!Intrinsics.areEqual(this.clientId, otherMeasurement.clientId)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.userId, var2.userId)) {
+         } else if (!Intrinsics.areEqual(this.userId, otherMeasurement.userId)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.timestampMicros, var2.timestampMicros)) {
+         } else if (!Intrinsics.areEqual(this.timestampMicros, otherMeasurement.timestampMicros)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.nonPersonalizedAds, var2.nonPersonalizedAds) ? false : Intrinsics.areEqual(this.events, var2.events);
+            return !Intrinsics.areEqual(this.nonPersonalizedAds, otherMeasurement.nonPersonalizedAds) ? false : Intrinsics.areEqual(this.events, otherMeasurement.events);
          }
       }
    }

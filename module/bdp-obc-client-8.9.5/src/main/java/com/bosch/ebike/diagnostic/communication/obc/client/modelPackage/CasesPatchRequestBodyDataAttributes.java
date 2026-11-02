@@ -58,12 +58,16 @@ public final class CasesPatchRequestBodyDataAttributes {
    }
 
    public CasesPatchRequestBodyDataAttributes(
-      String var1, String var2, CasesPatchRequestBodyDataAttributesOemHsmProof var3, int var4, DefaultConstructorMarker var5
+      String updatedConfiguration,
+      String denyingReason,
+      CasesPatchRequestBodyDataAttributesOemHsmProof oemHsmProof,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var4 & 1) != 0 ? null : var1),
-         (String)((var4 & 2) != 0 ? null : var2),
-         (CasesPatchRequestBodyDataAttributesOemHsmProof)((var4 & 4) != 0 ? null : var3)
+         (String)((mask & 1) != 0 ? null : updatedConfiguration),
+         (String)((mask & 2) != 0 ? null : denyingReason),
+         (CasesPatchRequestBodyDataAttributesOemHsmProof)((mask & 4) != 0 ? null : oemHsmProof)
       );
    }
 
@@ -107,21 +111,26 @@ public final class CasesPatchRequestBodyDataAttributes {
    }
 
    public static CasesPatchRequestBodyDataAttributes copy$default(
-      CasesPatchRequestBodyDataAttributes var0, String var1, String var2, CasesPatchRequestBodyDataAttributesOemHsmProof var3, int var4, Object var5
+      CasesPatchRequestBodyDataAttributes self,
+      String updatedConfiguration,
+      String denyingReason,
+      CasesPatchRequestBodyDataAttributesOemHsmProof oemHsmProof,
+      int mask,
+      Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.updatedConfiguration;
+      if ((mask & 1) != 0) {
+         updatedConfiguration = self.updatedConfiguration;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.denyingReason;
+      if ((mask & 2) != 0) {
+         denyingReason = self.denyingReason;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.oemHsmProof;
+      if ((mask & 4) != 0) {
+         oemHsmProof = self.oemHsmProof;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(updatedConfiguration, denyingReason, oemHsmProof);
    }
 
    @NotNull
@@ -147,12 +156,14 @@ public final class CasesPatchRequestBodyDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPatchRequestBodyDataAttributes var2)) {
+      } else if (!(other instanceof CasesPatchRequestBodyDataAttributes otherCasesPatchRequestBodyDataAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.updatedConfiguration, var2.updatedConfiguration)) {
+      } else if (!Intrinsics.areEqual(this.updatedConfiguration, otherCasesPatchRequestBodyDataAttributes.updatedConfiguration)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.denyingReason, var2.denyingReason) ? false : Intrinsics.areEqual(this.oemHsmProof, var2.oemHsmProof);
+         return !Intrinsics.areEqual(this.denyingReason, otherCasesPatchRequestBodyDataAttributes.denyingReason)
+            ? false
+            : Intrinsics.areEqual(this.oemHsmProof, otherCasesPatchRequestBodyDataAttributes.oemHsmProof);
       }
    }
 

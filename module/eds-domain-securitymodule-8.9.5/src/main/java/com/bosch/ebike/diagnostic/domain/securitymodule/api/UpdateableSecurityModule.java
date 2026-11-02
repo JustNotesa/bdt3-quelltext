@@ -34,10 +34,10 @@ public interface UpdateableSecurityModule extends AutoCloseable {
    Either<ErrorResult, UpdateableSecurityModule.CertChain> getCertificateChain();
 
    @NotNull
-   Either<ErrorResult, byte[]> signEddsa(@NotNull byte[] var1);
+   Either<ErrorResult, byte[]> signEddsa(@NotNull byte[] msg);
 
    @NotNull
-   Either<ErrorResult, Unit> putOrUpdateCertificateChain(@NotNull byte[] var1);
+   Either<ErrorResult, Unit> putOrUpdateCertificateChain(@NotNull byte[] chainBytes);
 
    @Metadata(
       mv = {1, 7, 1},

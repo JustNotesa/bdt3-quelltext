@@ -72,7 +72,7 @@ public abstract class AbstractProblemViewModel implements BdViewModel {
       this.deleteIssues(issues, onSuccess, onError);
    }
 
-   public abstract void deleteIssues(List<Issue<?>> var1, Runnable var2, Runnable var3);
+   public abstract void deleteIssues(List<Issue<?>> issues, Runnable onSuccess, Runnable onError);
 
    public BooleanProperty deletableIssueExistsProperty() {
       return this.deletableIssueExistsProperty;

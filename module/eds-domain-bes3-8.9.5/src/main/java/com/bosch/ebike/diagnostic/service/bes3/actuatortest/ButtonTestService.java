@@ -88,33 +88,33 @@ public final class ButtonTestService extends AbstractService {
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
    @Nullable
    public final Object getPeripheralForButtonDevice(
-      @NotNull ButtonDevice device, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> var3
+      @NotNull ButtonDevice device, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> completion
    ) {
       ButtonTestService.getPeripheralForButtonDevice$1 $continuation;
       label50: {
-         if (var3 instanceof ButtonTestService.getPeripheralForButtonDevice$1) {
-            $continuation = (ButtonTestService.getPeripheralForButtonDevice$1)var3;
+         if (completion instanceof ButtonTestService.getPeripheralForButtonDevice$1) {
+            $continuation = (ButtonTestService.getPeripheralForButtonDevice$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label50;
             }
          }
 
-         $continuation = new ButtonTestService.getPeripheralForButtonDevice$1(this, var3);
+         $continuation = new ButtonTestService.getPeripheralForButtonDevice$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var11 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var23;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object peripheralResult;
       // Kotlin-Inline-Marker: werden im Bytecode in beiden Zweigen nur auf 0 gesetzt und nie gelesen.
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
 
             try {
-               Bes3BrcAdapter var26 = this.brcAdapter;
+               Bes3BrcAdapter brcAdapter = this.brcAdapter;
                $continuation.label = 1;
-               var23 = var26.getPeripheralForButtonDevice(device, inForeground, $continuation);
+               peripheralResult = brcAdapter.getPeripheralForButtonDevice(device, inForeground, $continuation);
             } catch (Throwable e$iv) {
                // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
                // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -125,88 +125,88 @@ public final class ButtonTestService extends AbstractService {
                   Thread.currentThread().interrupt();
                   String msg$iv = "call was interrupted";
                   AbstractService.Companion.getLOGGER().warn(msg$iv, e$iv);
-                  Either var25 = Either.left(new Interrupted(msg$iv));
-                  Intrinsics.checkNotNullExpressionValue(var25, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                  Either var30 = var25;
-                  return var30;
+                  Either interruptedResultRaw = Either.left(new Interrupted(msg$iv));
+                  Intrinsics.checkNotNullExpressionValue(interruptedResultRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  Either interruptedResult = interruptedResultRaw;
+                  return interruptedResult;
                } else {
                   AbstractService.Companion.getLOGGER().error("call threw {}", e$iv.getClass().getSimpleName(), e$iv);
-                  Either var24 = Either.left(new ExceptionThrown(e$iv));
-                  Intrinsics.checkNotNullExpressionValue(var24, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                  Either var29 = var24;
-                  return var29;
+                  Either exceptionResultRaw = Either.left(new ExceptionThrown(e$iv));
+                  Intrinsics.checkNotNullExpressionValue(exceptionResultRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                  Either exceptionResult = exceptionResultRaw;
+                  return exceptionResult;
                }
             }
 
-            if (var23 == var11) {
-               return var11;
+            if (peripheralResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
-            Either var6;
+            Either eitherResult;
             try {
                ResultKt.throwOnFailure($result);
-               var23 = $result;
+               peripheralResult = $result;
                break;
-            } catch (Throwable var17) {
+            } catch (Throwable throwable) {
                // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
                // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
                // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
                // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
                // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
-               if (var17 instanceof InterruptedException) {
+               if (throwable instanceof InterruptedException) {
                   Thread.currentThread().interrupt();
                   String msg$iv = "call was interrupted";
-                  AbstractService.Companion.getLOGGER().warn(msg$iv, var17);
-                  Either var22 = Either.left(new Interrupted(msg$iv));
-                  Intrinsics.checkNotNullExpressionValue(var22, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-                  var6 = var22;
+                  AbstractService.Companion.getLOGGER().warn(msg$iv, throwable);
+                  Either interruptedResultRaw = Either.left(new Interrupted(msg$iv));
+                  Intrinsics.checkNotNullExpressionValue(interruptedResultRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+                  eitherResult = interruptedResultRaw;
                } else {
-                  AbstractService.Companion.getLOGGER().error("call threw {}", var17.getClass().getSimpleName(), var17);
-                  Either var10000 = Either.left(new ExceptionThrown(var17));
-                  Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-                  var6 = var10000;
+                  AbstractService.Companion.getLOGGER().error("call threw {}", throwable.getClass().getSimpleName(), throwable);
+                  Either exceptionResultRaw = Either.left(new ExceptionThrown(throwable));
+                  Intrinsics.checkNotNullExpressionValue(exceptionResultRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+                  eitherResult = exceptionResultRaw;
                }
             }
 
-            return var6;
+            return eitherResult;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var31;
+      Either eitherResult;
       try {
-         var31 = (Either)var23;
-      } catch (Throwable var13) {
+         eitherResult = (Either)peripheralResult;
+      } catch (Throwable throwable) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
          // InterruptedException werfen (Kotlin kennt keine gepruefften Ausnahmen).
          // Daher wird der InterruptedException-Zweig ueber eine instanceof-Pruefung
          // gebildet - gleiche Reihenfolge, gleiche Log-Texte, gleiches Ergebnis.
-         if (var13 instanceof InterruptedException) {
+         if (throwable instanceof InterruptedException) {
             Thread.currentThread().interrupt();
-            String var21 = "call was interrupted";
-            AbstractService.Companion.getLOGGER().warn(var21, var13);
-            Either var28 = Either.left(new Interrupted(var21));
-            Intrinsics.checkNotNullExpressionValue(var28, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var31 = var28;
+            String interruptedMessage = "call was interrupted";
+            AbstractService.Companion.getLOGGER().warn(interruptedMessage, throwable);
+            Either interruptedResultRaw = Either.left(new Interrupted(interruptedMessage));
+            Intrinsics.checkNotNullExpressionValue(interruptedResultRaw, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            eitherResult = interruptedResultRaw;
          } else {
-            AbstractService.Companion.getLOGGER().error("call threw {}", var13.getClass().getSimpleName(), var13);
-            Either var27 = Either.left(new ExceptionThrown(var13));
-            Intrinsics.checkNotNullExpressionValue(var27, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var31 = var27;
+            AbstractService.Companion.getLOGGER().error("call threw {}", throwable.getClass().getSimpleName(), throwable);
+            Either exceptionResultRaw = Either.left(new ExceptionThrown(throwable));
+            Intrinsics.checkNotNullExpressionValue(exceptionResultRaw, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            eitherResult = exceptionResultRaw;
          }
       }
 
-      return var31;
+      return eitherResult;
    }
 
-   public static Object getPeripheralForButtonDevice$default(ButtonTestService var0, ButtonDevice var1, boolean var2, Continuation var3, int var4, Object var5) {
-      if ((var4 & 2) != 0) {
-         var2 = true;
+   public static Object getPeripheralForButtonDevice$default(ButtonTestService this$0, ButtonDevice device, boolean inForeground, Continuation completion, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         inForeground = true;
       }
 
-      return var0.getPeripheralForButtonDevice(var1, var2, var3);
+      return this$0.getPeripheralForButtonDevice(device, inForeground, completion);
    }
 
    @DebugMetadata(

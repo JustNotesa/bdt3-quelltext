@@ -63,8 +63,8 @@ public final class AssistModeUpdateDetails implements IApplicationUpdateDetails 
       this.isActive = isActive;
    }
 
-   public AssistModeUpdateDetails(String var1, String var2, SoftwareUpdateVersions var3, Boolean var4, int var5, DefaultConstructorMarker var6) {
-      this(var1, var2, var3, ((var5 & 8) != 0 ? null : var4));
+   public AssistModeUpdateDetails(String longName, String appId, SoftwareUpdateVersions versions, Boolean isActive, int mask, DefaultConstructorMarker marker) {
+      this(longName, appId, versions, ((mask & 8) != 0 ? null : isActive));
    }
 
    @Nullable
@@ -119,25 +119,25 @@ public final class AssistModeUpdateDetails implements IApplicationUpdateDetails 
    }
 
    public static AssistModeUpdateDetails copy$default(
-      AssistModeUpdateDetails var0, String var1, String var2, SoftwareUpdateVersions var3, Boolean var4, int var5, Object var6
+      AssistModeUpdateDetails self, String longName, String appId, SoftwareUpdateVersions versions, Boolean isActive, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.getLongName();
+      if ((mask & 1) != 0) {
+         longName = self.getLongName();
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.getAppId();
+      if ((mask & 2) != 0) {
+         appId = self.getAppId();
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.getVersions();
+      if ((mask & 4) != 0) {
+         versions = self.getVersions();
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.isActive;
+      if ((mask & 8) != 0) {
+         isActive = self.isActive;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return self.copy(longName, appId, versions, isActive);
    }
 
    @NotNull
@@ -166,14 +166,14 @@ public final class AssistModeUpdateDetails implements IApplicationUpdateDetails 
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof AssistModeUpdateDetails var2)) {
+      } else if (!(other instanceof AssistModeUpdateDetails otherDetails)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getLongName(), var2.getLongName())) {
+      } else if (!Intrinsics.areEqual(this.getLongName(), otherDetails.getLongName())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getAppId(), var2.getAppId())) {
+      } else if (!Intrinsics.areEqual(this.getAppId(), otherDetails.getAppId())) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.getVersions(), var2.getVersions()) ? false : Intrinsics.areEqual(this.isActive, var2.isActive);
+         return !Intrinsics.areEqual(this.getVersions(), otherDetails.getVersions()) ? false : Intrinsics.areEqual(this.isActive, otherDetails.isActive);
       }
    }
 }

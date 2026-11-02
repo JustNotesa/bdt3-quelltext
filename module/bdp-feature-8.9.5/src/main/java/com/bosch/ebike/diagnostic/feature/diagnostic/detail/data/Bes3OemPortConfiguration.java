@@ -84,20 +84,20 @@ public final class Bes3OemPortConfiguration {
       return new Bes3OemPortConfiguration(productCode, lowPowerPortConfigurableByIbd, highPowerPortConfigurableByIbd);
    }
 
-   public static Bes3OemPortConfiguration copy$default(Bes3OemPortConfiguration var0, String var1, boolean var2, boolean var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.productCode;
+   public static Bes3OemPortConfiguration copy$default(Bes3OemPortConfiguration this$0, String productCode, boolean lowPowerPortConfigurableByIbd, boolean highPowerPortConfigurableByIbd, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         productCode = this$0.productCode;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.lowPowerPortConfigurableByIbd;
+      if ((mask & 2) != 0) {
+         lowPowerPortConfigurableByIbd = this$0.lowPowerPortConfigurableByIbd;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.highPowerPortConfigurableByIbd;
+      if ((mask & 4) != 0) {
+         highPowerPortConfigurableByIbd = this$0.highPowerPortConfigurableByIbd;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(productCode, lowPowerPortConfigurableByIbd, highPowerPortConfigurableByIbd);
    }
 
    @NotNull
@@ -115,26 +115,26 @@ public final class Bes3OemPortConfiguration {
    @Override
    public int hashCode() {
       int result = this.productCode == null ? 0 : this.productCode.hashCode();
-      int var10000 = result * 31;
+      int resultTimes31 = result * 31;
 
-      result = var10000 + (this.lowPowerPortConfigurableByIbd ? 1 : 0);
-      var10000 = result * 31;
+      result = resultTimes31 + (this.lowPowerPortConfigurableByIbd ? 1 : 0);
+      resultTimes31 = result * 31;
 
-      return var10000 + (this.highPowerPortConfigurableByIbd ? 1 : 0);
+      return resultTimes31 + (this.highPowerPortConfigurableByIbd ? 1 : 0);
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3OemPortConfiguration var2)) {
+      } else if (!(other instanceof Bes3OemPortConfiguration otherBes3OemPortConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productCode, var2.productCode)) {
+      } else if (!Intrinsics.areEqual(this.productCode, otherBes3OemPortConfiguration.productCode)) {
          return false;
       } else {
-         return this.lowPowerPortConfigurableByIbd != var2.lowPowerPortConfigurableByIbd
+         return this.lowPowerPortConfigurableByIbd != otherBes3OemPortConfiguration.lowPowerPortConfigurableByIbd
             ? false
-            : this.highPowerPortConfigurableByIbd == var2.highPowerPortConfigurableByIbd;
+            : this.highPowerPortConfigurableByIbd == otherBes3OemPortConfiguration.highPowerPortConfigurableByIbd;
       }
    }
 

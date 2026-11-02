@@ -41,5 +41,5 @@ public interface Bes2FlashAdapter {
    StateFlow<Integer> getProgress();
 
    @Nullable
-   Object programComponent(@NotNull Bes2ComponentType var1, @NotNull Bes2FlashData var2, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3);
+   Object programComponent(@NotNull Bes2ComponentType componentType, @NotNull Bes2FlashData data, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 }

@@ -487,15 +487,15 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       this.softwareUpdateDownloadsFinished = Bes3ComponentAdapterImpl.bikeStateSubscribable$default(
          this, this.messageBusWrapper.getSoftwareUpdateDownloadsFinished(), null, null, Bes3BrcAdapterImpl.softwareUpdateDownloadsFinished$1.INSTANCE, 4, null
       );
-      ReadableDataPoint var10002 = this.messageBusWrapper.getLanguage();
-      MainUseCase[] var5 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      this.language = (BikeState<String>)this.bikeState(var10002, null, SetsKt.setOf(var5), Bes3BrcAdapterImpl.language$1.INSTANCE);
-      var10002 = this.messageBusWrapper.getTimeFormat();
-      var5 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      this.timeFormat = (BikeState<TimeFormat>)this.bikeState(var10002, null, SetsKt.setOf(var5), Bes3BrcAdapterImpl.timeFormat$1.INSTANCE);
-      var10002 = this.messageBusWrapper.getUnits();
-      var5 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      this.units = (BikeState<UnitSystem>)this.bikeState(var10002, null, SetsKt.setOf(var5), Bes3BrcAdapterImpl.units$1.INSTANCE);
+      ReadableDataPoint dataPoint = this.messageBusWrapper.getLanguage();
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      this.language = (BikeState<String>)this.bikeState(dataPoint, null, SetsKt.setOf(mainUseCases), Bes3BrcAdapterImpl.language$1.INSTANCE);
+      dataPoint = this.messageBusWrapper.getTimeFormat();
+      mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      this.timeFormat = (BikeState<TimeFormat>)this.bikeState(dataPoint, null, SetsKt.setOf(mainUseCases), Bes3BrcAdapterImpl.timeFormat$1.INSTANCE);
+      dataPoint = this.messageBusWrapper.getUnits();
+      mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      this.units = (BikeState<UnitSystem>)this.bikeState(dataPoint, null, SetsKt.setOf(mainUseCases), Bes3BrcAdapterImpl.units$1.INSTANCE);
       this.keyExchangePending = this.bikeStateSubscribable(
          this.messageBusWrapper.getKeyExchangePending(), false, SetsKt.emptySet(), Bes3BrcAdapterImpl.keyExchangePending$1.INSTANCE
       );
@@ -661,47 +661,47 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
    @Nullable
    @Override
    public Object getPeripheralForButtonDevice(
-      @NotNull ButtonDevice device, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> var3
+      @NotNull ButtonDevice device, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Integer>> completion
    ) {
       Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1 $continuation;
       label25: {
-         if (var3 instanceof Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1) {
-            $continuation = (Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1)var3;
+         if (completion instanceof Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1) {
+            $continuation = (Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1(this, var3);
+         $continuation = new Bes3BrcAdapterImpl.getPeripheralForButtonDevice$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            CallableDataPoint var10001 = this.messageBusWrapper.getBleCentralGetPeripheralForButtonDevice();
-            ButtonDeviceEnumMessage var5 = ButtonDeviceEnumMessage.newBuilder().setValue(ButtonConverter.INSTANCE.toMessageBus(device)).build();
-            Intrinsics.checkNotNullExpressionValue(var5, "newBuilder().setValue(Bu\u2026ssageBus(device)).build()");
+            CallableDataPoint peripheralForButtonDeviceDataPoint = this.messageBusWrapper.getBleCentralGetPeripheralForButtonDevice();
+            ButtonDeviceEnumMessage buttonDeviceMessage = ButtonDeviceEnumMessage.newBuilder().setValue(ButtonConverter.INSTANCE.toMessageBus(device)).build();
+            Intrinsics.checkNotNullExpressionValue(buttonDeviceMessage, "newBuilder().setValue(Bu\u2026ssageBus(device)).build()");
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, var5, inForeground, $continuation);
-            if (var10000 == var8) {
-               return var8;
+            rpcResult = this.callMessageBusRpc(peripheralForButtonDeviceDataPoint, buttonDeviceMessage, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var4 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.getPeripheralForButtonDevice$lambda$0((com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var4, "callMessageBusRpc(messag\u2026pRight { it.value.value }");
-      return var4;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BrcAdapterImpl.getPeripheralForButtonDevice$lambda$0((com.bosch.ebike.bes3.messagebus.BleCentralPeripheralIdentifierNullable)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026pRight { it.value.value }");
+      return result;
    }
 
    @NotNull
@@ -765,159 +765,159 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
    @Nullable
    @Override
    public Object downloadSoftwareUpdateManifest(
-      @NotNull Resource manifest, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> var3
+      @NotNull Resource manifest, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> completion
    ) {
       Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1 $continuation;
       label33: {
-         if (var3 instanceof Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1) {
-            $continuation = (Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1)var3;
+         if (completion instanceof Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1) {
+            $continuation = (Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1(this, var3);
+         $continuation = new Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Either $this$andThenKt$iv = StringPreconditions.INSTANCE.checkResourceName("mf").invoke(manifest.getId());
             if ($this$andThenKt$iv.isLeft()) {
-               Either var15 = $this$andThenKt$iv.coerceLeft();
-               Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
-               return var15;
+               Either errorResult = $this$andThenKt$iv.coerceLeft();
+               Intrinsics.checkNotNullExpressionValue(errorResult, "{\n    this.coerceLeft()\n  }");
+               return errorResult;
             }
 
             String id = (String)$this$andThenKt$iv.getRight();
-            CallableDataPoint var10001 = this.messageBusWrapper.getDownloadSoftwareUpdateManifest();
-            String35Message var8 = String35Message.newBuilder().setValue(id).build();
-            Intrinsics.checkNotNullExpressionValue(var8, "newBuilder().setValue(id).build()");
+            CallableDataPoint downloadSoftwareUpdateManifestDataPoint = this.messageBusWrapper.getDownloadSoftwareUpdateManifest();
+            String35Message resourceIdMessage = String35Message.newBuilder().setValue(id).build();
+            Intrinsics.checkNotNullExpressionValue(resourceIdMessage, "newBuilder().setValue(id).build()");
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, var8, inForeground, $continuation);
-            if (var10000 == var12) {
-               return var12;
+            rpcResult = this.callMessageBusRpc(downloadSoftwareUpdateManifestDataPoint, resourceIdMessage, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          }
          case 1: {
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var9 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$lambda$2$lambda$1((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var9, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
-      return var9;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadSoftwareUpdateManifest$lambda$2$lambda$1((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
+      return result;
    }
 
    @Nullable
    @Override
    public Object downloadConfigurationContainer(
-      @NotNull Resource ccf, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> var3
+      @NotNull Resource ccf, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, DownloadRequestReturn>> completion
    ) {
       Bes3BrcAdapterImpl.downloadConfigurationContainer$1 $continuation;
       label33: {
-         if (var3 instanceof Bes3BrcAdapterImpl.downloadConfigurationContainer$1) {
-            $continuation = (Bes3BrcAdapterImpl.downloadConfigurationContainer$1)var3;
+         if (completion instanceof Bes3BrcAdapterImpl.downloadConfigurationContainer$1) {
+            $continuation = (Bes3BrcAdapterImpl.downloadConfigurationContainer$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new Bes3BrcAdapterImpl.downloadConfigurationContainer$1(this, var3);
+         $continuation = new Bes3BrcAdapterImpl.downloadConfigurationContainer$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Either $this$andThenKt$iv = StringPreconditions.INSTANCE.checkResourceName("ccf").invoke(ccf.getId());
             if ($this$andThenKt$iv.isLeft()) {
-               Either var15 = $this$andThenKt$iv.coerceLeft();
-               Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
-               return var15;
+               Either errorResult = $this$andThenKt$iv.coerceLeft();
+               Intrinsics.checkNotNullExpressionValue(errorResult, "{\n    this.coerceLeft()\n  }");
+               return errorResult;
             }
 
             String id = (String)$this$andThenKt$iv.getRight();
-            CallableDataPoint var10001 = this.messageBusWrapper.getDownloadConfigurationContainer();
-            String36Message var8 = String36Message.newBuilder().setValue(id).build();
-            Intrinsics.checkNotNullExpressionValue(var8, "newBuilder().setValue(id).build()");
+            CallableDataPoint downloadConfigurationContainerDataPoint = this.messageBusWrapper.getDownloadConfigurationContainer();
+            String36Message resourceIdMessage = String36Message.newBuilder().setValue(id).build();
+            Intrinsics.checkNotNullExpressionValue(resourceIdMessage, "newBuilder().setValue(id).build()");
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, var8, inForeground, $continuation);
-            if (var10000 == var12) {
-               return var12;
+            rpcResult = this.callMessageBusRpc(downloadConfigurationContainerDataPoint, resourceIdMessage, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          }
          case 1: {
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          }
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var9 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadConfigurationContainer$lambda$4$lambda$3((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var9, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
-      return var9;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BrcAdapterImpl.downloadConfigurationContainer$lambda$4$lambda$3((com.bosch.ebike.bes3.messagebus.DownloadRequestReturnEnumMessage)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
+      return result;
    }
 
    @Nullable
    @Override
    public Object installSoftwareUpdate(
-      boolean forceInstall, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, InstallSoftwareUpdateReturn>> var3
+      boolean forceInstall, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, InstallSoftwareUpdateReturn>> completion
    ) {
       Bes3BrcAdapterImpl.installSoftwareUpdate$1 $continuation;
       label30: {
-         if (var3 instanceof Bes3BrcAdapterImpl.installSoftwareUpdate$1) {
-            $continuation = (Bes3BrcAdapterImpl.installSoftwareUpdate$1)var3;
+         if (completion instanceof Bes3BrcAdapterImpl.installSoftwareUpdate$1) {
+            $continuation = (Bes3BrcAdapterImpl.installSoftwareUpdate$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label30;
             }
          }
 
-         $continuation = new Bes3BrcAdapterImpl.installSoftwareUpdate$1(this, var3);
+         $continuation = new Bes3BrcAdapterImpl.installSoftwareUpdate$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object rpcResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            CallableDataPoint var10001 = this.messageBusWrapper.getInstallSoftwareUpdate();
-            InstallSoftwareUpdateParameters var10002 = InstallSoftwareUpdateParameters.newBuilder().setForceInstallation(forceInstall).build();
-            Intrinsics.checkNotNullExpressionValue(var10002, "newBuilder().setForceIns\u2026ion(forceInstall).build()");
+            CallableDataPoint installSoftwareUpdateDataPoint = this.messageBusWrapper.getInstallSoftwareUpdate();
+            InstallSoftwareUpdateParameters installParameters = InstallSoftwareUpdateParameters.newBuilder().setForceInstallation(forceInstall).build();
+            Intrinsics.checkNotNullExpressionValue(installParameters, "newBuilder().setForceIns\u2026ion(forceInstall).build()");
             $continuation.label = 1;
-            var10000 = this.callMessageBusRpc(var10001, var10002, inForeground, $continuation);
-            if (var10000 == var7) {
-               return var7;
+            rpcResult = this.callMessageBusRpc(installSoftwareUpdateDataPoint, installParameters, inForeground, $continuation);
+            if (rpcResult == suspended) {
+               return suspended;
             }
             break;
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            rpcResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either var4 = ((Either)var10000).mapRight(lp$0 -> Bes3BrcAdapterImpl.installSoftwareUpdate$lambda$5((com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumMessage)lp$0));
-      Intrinsics.checkNotNullExpressionValue(var4, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
-      return var4;
+      Either result = ((Either)rpcResult).mapRight(lp$0 -> Bes3BrcAdapterImpl.installSoftwareUpdate$lambda$5((com.bosch.ebike.bes3.messagebus.InstallSoftwareUpdateReturnEnumMessage)lp$0));
+      Intrinsics.checkNotNullExpressionValue(result, "callMessageBusRpc(messag\u2026romMessageBus(it.value) }");
+      return result;
    }
 
    @Nullable
@@ -925,13 +925,13 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
    public Object overwriteSoftwareUpdateFinalizeBehaviour(
       int delay, @NotNull SoftwareUpdateFinalAction finalAction, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> $completion
    ) {
-      CallableDataPoint var10001 = this.messageBusWrapper.getOverwriteSoftwareUpdateFinalizeBehaviour();
-      OverwriteSoftwareUpdateFinalizeBehaviourParameters var10002 = OverwriteSoftwareUpdateFinalizeBehaviourParameters.newBuilder()
+      CallableDataPoint overwriteFinalizeBehaviourDataPoint = this.messageBusWrapper.getOverwriteSoftwareUpdateFinalizeBehaviour();
+      OverwriteSoftwareUpdateFinalizeBehaviourParameters finalizeBehaviourParameters = OverwriteSoftwareUpdateFinalizeBehaviourParameters.newBuilder()
          .setDelay(delay)
          .setFinalAction(SoftwareUpdateFinalActionConverter.INSTANCE.toMessageBus(finalAction))
          .build();
-      Intrinsics.checkNotNullExpressionValue(var10002, "newBuilder()\n        .se\u2026Action))\n        .build()");
-      return this.callMessageBusRpc(var10001, var10002, inForeground, $completion);
+      Intrinsics.checkNotNullExpressionValue(finalizeBehaviourParameters, "newBuilder()\n        .se\u2026Action))\n        .build()");
+      return this.callMessageBusRpc(overwriteFinalizeBehaviourDataPoint, finalizeBehaviourParameters, inForeground, $completion);
    }
 
    @Nullable
@@ -939,13 +939,13 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
    public Object storeConfigurationBackupRecord(
       int slot, @NotNull byte[] content, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Boolean>> $completion
    ) {
-      CallableDataPoint var10001 = this.messageBusWrapper.getStoreConfigurationBackupRecord();
-      StoreConfigurationBackupRecordParameters var10002 = StoreConfigurationBackupRecordParameters.newBuilder()
+      CallableDataPoint storeBackupRecordDataPoint = this.messageBusWrapper.getStoreConfigurationBackupRecord();
+      StoreConfigurationBackupRecordParameters backupRecordParameters = StoreConfigurationBackupRecordParameters.newBuilder()
          .setSlot(slot)
          .setRecord(ConfigurationBackupRecord.newBuilder().setValue(ByteString.copyFrom(content)))
          .build();
-      Intrinsics.checkNotNullExpressionValue(var10002, "newBuilder()\n      .setS\u2026content)))\n      .build()");
-      return this.callMessageBusRpc(var10001, var10002, inForeground, $completion);
+      Intrinsics.checkNotNullExpressionValue(backupRecordParameters, "newBuilder()\n      .setS\u2026content)))\n      .build()");
+      return this.callMessageBusRpc(storeBackupRecordDataPoint, backupRecordParameters, inForeground, $completion);
    }
 
    @NotNull
@@ -976,29 +976,29 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
    }
 
    private static final DownloadRequestReturn downloadSoftwareUpdateManifest$lambda$2$lambda$1(DownloadRequestReturnEnumMessage it) {
-      DownloadRequestReturnConverter var10000 = DownloadRequestReturnConverter.INSTANCE;
-      DownloadRequestReturnEnum var10001 = it.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-      return var10000.fromMessageBus(var10001);
+      DownloadRequestReturnConverter converter = DownloadRequestReturnConverter.INSTANCE;
+      DownloadRequestReturnEnum downloadRequestReturnValue = it.getValue();
+      Intrinsics.checkNotNullExpressionValue(downloadRequestReturnValue, "it.value");
+      return converter.fromMessageBus(downloadRequestReturnValue);
    }
 
    private static final DownloadRequestReturn downloadConfigurationContainer$lambda$4$lambda$3(DownloadRequestReturnEnumMessage it) {
-      DownloadRequestReturnConverter var10000 = DownloadRequestReturnConverter.INSTANCE;
-      DownloadRequestReturnEnum var10001 = it.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-      return var10000.fromMessageBus(var10001);
+      DownloadRequestReturnConverter converter = DownloadRequestReturnConverter.INSTANCE;
+      DownloadRequestReturnEnum downloadRequestReturnValue = it.getValue();
+      Intrinsics.checkNotNullExpressionValue(downloadRequestReturnValue, "it.value");
+      return converter.fromMessageBus(downloadRequestReturnValue);
    }
 
    private static final InstallSoftwareUpdateReturn installSoftwareUpdate$lambda$5(InstallSoftwareUpdateReturnEnumMessage it) {
-      InstallSoftwareUpdateReturnConverter var10000 = InstallSoftwareUpdateReturnConverter.INSTANCE;
-      InstallSoftwareUpdateReturnEnum var10001 = it.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-      return var10000.fromMessageBus(var10001);
+      InstallSoftwareUpdateReturnConverter converter = InstallSoftwareUpdateReturnConverter.INSTANCE;
+      InstallSoftwareUpdateReturnEnum installSoftwareUpdateReturnValue = it.getValue();
+      Intrinsics.checkNotNullExpressionValue(installSoftwareUpdateReturnValue, "it.value");
+      return converter.fromMessageBus(installSoftwareUpdateReturnValue);
    }
 
    static {
-      MainUseCase[] var0 = new MainUseCase[]{MainUseCase.PRODUCTION, MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      forBikeFlashing = SetsKt.setOf(var0);
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.PRODUCTION, MainUseCase.DIAGNOSIS, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      forBikeFlashing = SetsKt.setOf(mainUseCases);
    }
 
    @Metadata(
@@ -1437,10 +1437,10 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final DownloadStatus invoke(@NotNull DownloadStatusEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         DownloadStatusConverter var10000 = DownloadStatusConverter.INSTANCE;
-         DownloadStatusEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.fromMessageBus(var10001);
+         DownloadStatusConverter converter = DownloadStatusConverter.INSTANCE;
+         DownloadStatusEnum downloadStatusValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(downloadStatusValue, "it.value");
+         return converter.fromMessageBus(downloadStatusValue);
       }
    }
 
@@ -1845,10 +1845,10 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final List<Button> invoke(@NotNull ListOfButtons buttons) {
          Intrinsics.checkNotNullParameter(buttons, "buttons");
-         ButtonConverter var10000 = ButtonConverter.INSTANCE;
-         List var10001 = buttons.getValueList();
-         Intrinsics.checkNotNullExpressionValue(var10001, "buttons.valueList");
-         return var10000.fromMessageBus(var10001);
+         ButtonConverter converter = ButtonConverter.INSTANCE;
+         List buttonValues = buttons.getValueList();
+         Intrinsics.checkNotNullExpressionValue(buttonValues, "buttons.valueList");
+         return converter.fromMessageBus(buttonValues);
       }
    }
 
@@ -1940,10 +1940,10 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final DownloadStatus invoke(@NotNull DownloadStatusEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         DownloadStatusConverter var10000 = DownloadStatusConverter.INSTANCE;
-         DownloadStatusEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.fromMessageBus(var10001);
+         DownloadStatusConverter converter = DownloadStatusConverter.INSTANCE;
+         DownloadStatusEnum downloadStatusValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(downloadStatusValue, "it.value");
+         return converter.fromMessageBus(downloadStatusValue);
       }
    }
 
@@ -1995,10 +1995,10 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final TimeFormat invoke(@NotNull TimeFormatEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         TimeFormatConverter var10000 = TimeFormatConverter.INSTANCE;
-         TimeFormatEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.fromMessageBus(var10001);
+         TimeFormatConverter converter = TimeFormatConverter.INSTANCE;
+         TimeFormatEnum timeFormatValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(timeFormatValue, "it.value");
+         return converter.fromMessageBus(timeFormatValue);
       }
    }
 
@@ -2025,10 +2025,10 @@ public final class Bes3BrcAdapterImpl extends Bes3ComponentAdapterImpl implement
       @Nullable
       public final UnitSystem invoke(@NotNull UnitEnumMessage it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         UnitSystemConverter var10000 = UnitSystemConverter.INSTANCE;
-         UnitEnum var10001 = it.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10001, "it.value");
-         return var10000.fromMessageBus(var10001);
+         UnitSystemConverter converter = UnitSystemConverter.INSTANCE;
+         UnitEnum unitValue = it.getValue();
+         Intrinsics.checkNotNullExpressionValue(unitValue, "it.value");
+         return converter.fromMessageBus(unitValue);
       }
    }
 

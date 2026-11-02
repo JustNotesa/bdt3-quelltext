@@ -132,9 +132,9 @@ public final class ReportsValuesFormatter {
       this.bdSwingFXUtils = bdSwingFXUtils;
       this.pngChartConverter = pngChartConverter;
       this.settings = settings;
-      TextProperties var10001 = propertiesFactory.createTextProperties(ComponentTileTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026entTileTexts::class.java)");
-      this.componentTileTexts = (ComponentTileTexts)var10001;
+      TextProperties componentTileTextsRaw = propertiesFactory.createTextProperties(ComponentTileTexts.class);
+      Intrinsics.checkNotNullExpressionValue(componentTileTextsRaw, "propertiesFactory.create\u2026entTileTexts::class.java)");
+      this.componentTileTexts = (ComponentTileTexts)componentTileTextsRaw;
    }
 
    @NotNull
@@ -147,31 +147,31 @@ public final class ReportsValuesFormatter {
 
       for (Object element$iv : $this$forEach$iv) {
          ReportComponentData it;
-         String var22;
+         String textValue;
          label41: {
             it = (ReportComponentData)element$iv;
             ProductName componentName = it.getProductName();
-            Given var10000 = componentName instanceof Given ? (Given)componentName : null;
+            Given givenProductName = componentName instanceof Given ? (Given)componentName : null;
             if ((componentName instanceof Given ? (Given)componentName : null) != null) {
-               var22 = var10000.getName();
-               if (var22 != null) {
+               textValue = givenProductName.getName();
+               if (textValue != null) {
                   break label41;
                }
             }
 
-            var22 = "";
+            textValue = "";
          }
 
-         String productName = var22;
+         String productName = textValue;
          String typeVariantName = this.getTypeVariantName(it.getTypeVariant(), !StringsKt.isBlank(productName));
          String componentName = StringsKt.trim(typeVariantName + " " + productName).toString();
          ComponentReportData componentReportData = new ComponentReportData(componentName);
          if (it.getConnected()) {
-            Map var23 = componentReportData.getComponentDataMap();
-            Intrinsics.checkNotNullExpressionValue(var23, "componentReportData.componentDataMap");
-            List var10002 = it.getContentList().stream().flatMap(ReportsValuesFormatter::getComponentReportData$lambda$1$lambda$0).toList();
-            Intrinsics.checkNotNullExpressionValue(var10002, "it.contentList.stream().\u2026tails.stream() }.toList()");
-            MapsKt.putAll(var23, this.formatDetailList(var10002, reportData.getDependencyList(), isCustomerReport, context));
+            Map componentDataMapRaw = componentReportData.getComponentDataMap();
+            Intrinsics.checkNotNullExpressionValue(componentDataMapRaw, "componentReportData.componentDataMap");
+            List contentDetailsRaw = it.getContentList().stream().flatMap(ReportsValuesFormatter::getComponentReportData$lambda$1$lambda$0).toList();
+            Intrinsics.checkNotNullExpressionValue(contentDetailsRaw, "it.contentList.stream().\u2026tails.stream() }.toList()");
+            MapsKt.putAll(componentDataMapRaw, this.formatDetailList(contentDetailsRaw, reportData.getDependencyList(), isCustomerReport, context));
          }
 
          TYPE_VARIANT typeVariant = it.getTypeVariant();
@@ -183,9 +183,9 @@ public final class ReportsValuesFormatter {
          if (worstComponentState != null) {
             StringBinding componentStateTextBinding = componentStateTextWrapper.stateToTextBinding(worstComponentState);
             if (componentStateTextBinding != null) {
-               var22 = componentStateTextBinding.get();
-               Intrinsics.checkNotNullExpressionValue(var22, "componentStateTextBinding.get()");
-               componentStateText = var22;
+               textValue = componentStateTextBinding.get();
+               Intrinsics.checkNotNullExpressionValue(textValue, "componentStateTextBinding.get()");
+               componentStateText = textValue;
             }
          }
 
@@ -198,15 +198,15 @@ public final class ReportsValuesFormatter {
    }
 
    private final String getTypeVariantName(TYPE_VARIANT typeVariant, boolean hasProductName) {
-      String var10000;
+      String typeVariantName;
       if (hasProductName && typeVariant == TYPE_VARIANT.BOSCH_BLE_DEVICE_UNKNOWN) {
-         var10000 = "";
+         typeVariantName = "";
       } else {
-         var10000 = this.sharedProperties.typeToProperty(typeVariant).get();
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      sharedProperties\u2026(typeVariant).get()\n    }");
+         typeVariantName = this.sharedProperties.typeToProperty(typeVariant).get();
+         Intrinsics.checkNotNullExpressionValue(typeVariantName, "{\n      sharedProperties\u2026(typeVariant).get()\n    }");
       }
 
-      return var10000;
+      return typeVariantName;
    }
 
    @NotNull
@@ -221,13 +221,13 @@ public final class ReportsValuesFormatter {
    private final List<Pair<String, String>> formatDetailList(
       List<? extends DiagnosticDetail<?>> details, List<? extends DiagnosticDetail<?>> dependencies, boolean isCustomerReport, Context context
    ) {
-      List var10000 = details.stream()
+      List formattedDetails = details.stream()
          .filter(it -> formatDetailList$lambda$2(details, isCustomerReport, context, this, it))
          .map(it -> formatDetailList$lambda$3(this, it))
          .map(it -> formatDetailList$lambda$4(this, details, dependencies, it))
          .toList();
-      Intrinsics.checkNotNullExpressionValue(var10000, "details\n      .stream()\n\u2026encies) }\n      .toList()");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(formattedDetails, "details\n      .stream()\n\u2026encies) }\n      .toList()");
+      return formattedDetails;
    }
 
    private final <T> Pair<String, String> formatDetail(
@@ -253,9 +253,9 @@ public final class ReportsValuesFormatter {
 
    private static final BdDetailInfoNew formatDetailList$lambda$3(ReportsValuesFormatter this$0, DiagnosticDetail it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      DiagnosticDetailFormatterListNew var10000 = this$0.detailList;
+      DiagnosticDetailFormatterListNew detailListFormatter = this$0.detailList;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return var10000.getDetailInfo(it);
+      return detailListFormatter.getDetailInfo(it);
    }
 
    private static final Pair formatDetailList$lambda$4(ReportsValuesFormatter this$0, List $details, List $dependencies, BdDetailInfoNew it) {

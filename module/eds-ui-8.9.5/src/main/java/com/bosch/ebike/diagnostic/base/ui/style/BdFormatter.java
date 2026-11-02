@@ -10,41 +10,41 @@ import javafx.beans.binding.StringExpression;
 import javafx.beans.value.ObservableValue;
 
 public interface BdFormatter {
-   String formatNumber(Number var1);
+   String formatNumber(Number number);
 
-   String formatNumber(Number var1, String var2);
+   String formatNumber(Number number, String styleStr);
 
-   String formatNumber(Number var1, String var2, RoundingMode var3);
+   String formatNumber(Number number, String styleStr, RoundingMode roundingMode);
 
-   String formatDateTime(ZonedDateTime var1, FormatStyle var2);
+   String formatDateTime(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   String formatDate(ZonedDateTime var1, FormatStyle var2);
+   String formatDate(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   String formatDate(LocalDateTime var1, FormatStyle var2);
+   String formatDate(LocalDateTime localDateTime, FormatStyle formatStyle);
 
-   String formatDate(LocalDate var1, FormatStyle var2);
+   String formatDate(LocalDate localDate, FormatStyle formatStyle);
 
-   String formatTime(ZonedDateTime var1, FormatStyle var2);
+   String formatTime(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   LocalDate parseLocalDate(String var1, FormatStyle var2);
+   LocalDate parseLocalDate(String date, FormatStyle formatStyle);
 
-   StringBinding localizeNumber(Number var1);
+   StringBinding localizeNumber(Number number);
 
-   StringBinding localizeNumber(Number var1, String var2);
+   StringBinding localizeNumber(Number number, String styleStr);
 
-   StringBinding localizeNumber(Number var1, String var2, RoundingMode var3);
+   StringBinding localizeNumber(Number number, String styleStr, RoundingMode roundingMode);
 
-   StringBinding localizeDateAndTime(ZonedDateTime var1, FormatStyle var2);
+   StringBinding localizeDateAndTime(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   StringBinding localizeDate(ZonedDateTime var1, FormatStyle var2);
+   StringBinding localizeDate(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   StringBinding localizeTime(ZonedDateTime var1, FormatStyle var2);
+   StringBinding localizeTime(ZonedDateTime zonedDateTime, FormatStyle formatStyle);
 
-   ZonedDateTime timestampToZonedDateTime(String var1);
+   ZonedDateTime timestampToZonedDateTime(String utcTimestamp);
 
-   String formatPartNumber(String var1);
+   String formatPartNumber(String partNumber);
 
-   String macToString(byte[] var1);
+   String macToString(byte[] mac);
 
-   StringExpression messageFormat(ObservableValue<String> var1, Object... var2);
+   StringExpression messageFormat(ObservableValue<String> formatProperty, Object... args);
 }

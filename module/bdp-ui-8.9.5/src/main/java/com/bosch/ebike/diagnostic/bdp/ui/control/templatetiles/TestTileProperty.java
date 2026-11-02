@@ -83,7 +83,7 @@ public class TestTileProperty extends ATileProperty {
    }
 
    public interface Provider {
-      TestTileProperty get(@Nullable Diagnosable var1, @Nullable TYPE_VARIANT var2, @Nullable String var3);
+      TestTileProperty get(@Nullable Diagnosable diagnosable, @Nullable TYPE_VARIANT typeVariant, @Nullable String id);
    }
 
    public enum TestTypeVariant implements Translated {

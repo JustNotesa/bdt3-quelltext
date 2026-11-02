@@ -60,6 +60,6 @@ public class ProductionPopup extends BdViewPopup<ProductionPopupWrapperView, Pro
    }
 
    public interface Provider {
-      ProductionPopup get(Consumer<BikeProductionData> var1, ConfigurationBrowserModel var2, ConfigurationDetails var3, boolean var4);
+      ProductionPopup get(Consumer<BikeProductionData> listener, ConfigurationBrowserModel configurationBrowserModel, ConfigurationDetails configurationDetails, boolean editWithoutContainer);
    }
 }

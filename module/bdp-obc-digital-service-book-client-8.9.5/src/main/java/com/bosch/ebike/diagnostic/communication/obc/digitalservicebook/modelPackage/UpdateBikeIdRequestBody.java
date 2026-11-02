@@ -57,12 +57,12 @@ public final class UpdateBikeIdRequestBody {
       return new UpdateBikeIdRequestBody(data);
    }
 
-   public static UpdateBikeIdRequestBody copy$default(UpdateBikeIdRequestBody var0, UpdateBikeIdRequestBodyData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static UpdateBikeIdRequestBody copy$default(UpdateBikeIdRequestBody instance, UpdateBikeIdRequestBodyData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      return var0.copy(var1);
+      return instance.copy(data);
    }
 
    @NotNull
@@ -81,7 +81,7 @@ public final class UpdateBikeIdRequestBody {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof UpdateBikeIdRequestBody var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof UpdateBikeIdRequestBody otherUpdateBikeIdRequestBody) ? false : Intrinsics.areEqual(this.data, otherUpdateBikeIdRequestBody.data);
       }
    }
 }

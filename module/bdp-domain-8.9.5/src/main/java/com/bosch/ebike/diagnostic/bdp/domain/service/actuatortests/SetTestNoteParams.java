@@ -57,8 +57,8 @@ public final class SetTestNoteParams {
       this.deviceId = deviceId;
    }
 
-   public SetTestNoteParams(ActuatorTestId var1, String var2, DeviceIdentifier var3, int var4, DefaultConstructorMarker var5) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+   public SetTestNoteParams(ActuatorTestId testId, String note, DeviceIdentifier deviceId, int mask, DefaultConstructorMarker marker) {
+      this(testId, note, ((mask & 4) != 0 ? null : deviceId));
    }
 
    @NotNull
@@ -97,20 +97,20 @@ public final class SetTestNoteParams {
       return new SetTestNoteParams(testId, note, deviceId);
    }
 
-   public static SetTestNoteParams copy$default(SetTestNoteParams var0, ActuatorTestId var1, String var2, DeviceIdentifier var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.testId;
+   public static SetTestNoteParams copy$default(SetTestNoteParams this$0, ActuatorTestId testId, String note, DeviceIdentifier deviceId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         testId = this$0.testId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.note;
+      if ((mask & 2) != 0) {
+         note = this$0.note;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.deviceId;
+      if ((mask & 4) != 0) {
+         deviceId = this$0.deviceId;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(testId, note, deviceId);
    }
 
    @NotNull
@@ -130,12 +130,12 @@ public final class SetTestNoteParams {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SetTestNoteParams var2)) {
+      } else if (!(other instanceof SetTestNoteParams otherParams)) {
          return false;
-      } else if (this.testId != var2.testId) {
+      } else if (this.testId != otherParams.testId) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.note, var2.note) ? false : Intrinsics.areEqual(this.deviceId, var2.deviceId);
+         return !Intrinsics.areEqual(this.note, otherParams.note) ? false : Intrinsics.areEqual(this.deviceId, otherParams.deviceId);
       }
    }
 }

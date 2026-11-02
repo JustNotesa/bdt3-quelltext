@@ -34,23 +34,23 @@ public final class Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1
    final Bes3ProductNameService2 this$0;
    final Bes3ComponentAdapter $adapter$inlined;
 
-   public Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1(Flow[] var1, Bes3ProductNameService2 var2, Bes3ComponentAdapter var3) {
-      this.$flowArray$inlined = var1;
-      this.this$0 = var2;
-      this.$adapter$inlined = var3;
+   public Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1(Flow[] flowArray, Bes3ProductNameService2 service, Bes3ComponentAdapter adapter) {
+      this.$flowArray$inlined = flowArray;
+      this.this$0 = service;
+      this.$adapter$inlined = adapter;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object result = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$2(this.$flowArray$inlined),
          new Bes3ProductNameService2$getProductNameImpl$$inlined$combine$1$$3(null, this.this$0, this.$adapter$inlined),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 }

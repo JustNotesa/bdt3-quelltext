@@ -13,6 +13,6 @@ public final class BdSimplePopup extends BdJavaViewPopup<BdSimplePopupView, BdSi
    }
 
    public interface Provider {
-      BdSimplePopup get(PopupPriority var1);
+      BdSimplePopup get(PopupPriority popupPriority);
    }
 }

@@ -88,9 +88,9 @@ public final class CustomerReportComponent {
    }
 
    public CustomerReportComponent(
-      ServiceBookTypeVariant var1, SpecialState var2, Boolean var3, String var4, List var5, List var6, int var7, DefaultConstructorMarker var8
+      ServiceBookTypeVariant typeVariant, SpecialState highestSpecialState, Boolean connected, String productName, List issues, List datapointValues, int mask, DefaultConstructorMarker marker
    ) {
-      this(((var7 & 1) != 0 ? null : var1), ((var7 & 2) != 0 ? null : var2), ((var7 & 4) != 0 ? null : var3), ((var7 & 8) != 0 ? null : var4), ((var7 & 16) != 0 ? null : var5), ((var7 & 32) != 0 ? null : var6));
+      this(((mask & 1) != 0 ? null : typeVariant), ((mask & 2) != 0 ? null : highestSpecialState), ((mask & 4) != 0 ? null : connected), ((mask & 8) != 0 ? null : productName), ((mask & 16) != 0 ? null : issues), ((mask & 32) != 0 ? null : datapointValues));
    }
 
    @Nullable
@@ -166,33 +166,33 @@ public final class CustomerReportComponent {
    }
 
    public static CustomerReportComponent copy$default(
-      CustomerReportComponent var0, ServiceBookTypeVariant var1, SpecialState var2, Boolean var3, String var4, List var5, List var6, int var7, Object var8
+      CustomerReportComponent instance, ServiceBookTypeVariant typeVariant, SpecialState highestSpecialState, Boolean connected, String productName, List issues, List datapointValues, int mask, Object marker
    ) {
-      if ((var7 & 1) != 0) {
-         var1 = var0.typeVariant;
+      if ((mask & 1) != 0) {
+         typeVariant = instance.typeVariant;
       }
 
-      if ((var7 & 2) != 0) {
-         var2 = var0.highestSpecialState;
+      if ((mask & 2) != 0) {
+         highestSpecialState = instance.highestSpecialState;
       }
 
-      if ((var7 & 4) != 0) {
-         var3 = var0.connected;
+      if ((mask & 4) != 0) {
+         connected = instance.connected;
       }
 
-      if ((var7 & 8) != 0) {
-         var4 = var0.productName;
+      if ((mask & 8) != 0) {
+         productName = instance.productName;
       }
 
-      if ((var7 & 16) != 0) {
-         var5 = var0.issues;
+      if ((mask & 16) != 0) {
+         issues = instance.issues;
       }
 
-      if ((var7 & 32) != 0) {
-         var6 = var0.datapointValues;
+      if ((mask & 32) != 0) {
+         datapointValues = instance.datapointValues;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6);
+      return instance.copy(typeVariant, highestSpecialState, connected, productName, issues, datapointValues);
    }
 
    @NotNull
@@ -227,18 +227,18 @@ public final class CustomerReportComponent {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CustomerReportComponent var2)) {
+      } else if (!(other instanceof CustomerReportComponent otherComponent)) {
          return false;
-      } else if (this.typeVariant != var2.typeVariant) {
+      } else if (this.typeVariant != otherComponent.typeVariant) {
          return false;
-      } else if (this.highestSpecialState != var2.highestSpecialState) {
+      } else if (this.highestSpecialState != otherComponent.highestSpecialState) {
          return false;
-      } else if (!Intrinsics.areEqual(this.connected, var2.connected)) {
+      } else if (!Intrinsics.areEqual(this.connected, otherComponent.connected)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.productName, var2.productName)) {
+      } else if (!Intrinsics.areEqual(this.productName, otherComponent.productName)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.issues, var2.issues) ? false : Intrinsics.areEqual(this.datapointValues, var2.datapointValues);
+         return !Intrinsics.areEqual(this.issues, otherComponent.issues) ? false : Intrinsics.areEqual(this.datapointValues, otherComponent.datapointValues);
       }
    }
 

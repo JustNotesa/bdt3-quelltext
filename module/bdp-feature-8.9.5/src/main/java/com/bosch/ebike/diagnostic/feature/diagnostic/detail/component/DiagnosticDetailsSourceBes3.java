@@ -150,9 +150,9 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       Intrinsics.checkNotNullParameter(base, "base");
       List connectedDps = DiagnosticOverviewSourceBes3.Companion.getConnectedDps(base.getBase());
       Diagnosable b = base.getBase();
-      List var10000;
+      List extraDpsRaw;
       if (b instanceof ConnectModule) {
-         BikeDataPoint[] var5 = new BikeDataPoint[]{
+         BikeDataPoint[] connectModuleDataPoints = new BikeDataPoint[]{
             ((ConnectModule)b).getDataPoints().getBatteryVoltage(),
             ((ConnectModule)b).getDataPoints().getShippingMode(),
             ((ConnectModule)b).getDataPoints().getBatteryStatus(),
@@ -160,17 +160,17 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
             ((ConnectModule)b).getDataPoints().getAlarmFeatureSettings(),
             ((ConnectModule)b).getDataPoints().getModemFirmwareVersion()
          };
-         var10000 = CollectionsKt.listOf(var5);
+         extraDpsRaw = CollectionsKt.listOf(connectModuleDataPoints);
       } else if (b instanceof RemoteControl) {
-         BikeDataPoint[] var6 = new BikeDataPoint[]{
+         BikeDataPoint[] remoteControlDataPoints = new BikeDataPoint[]{
             ((RemoteControl)b).getDataPoints().getSystemLocked(),
             ((RemoteControl)b).getDataPoints().getTime(),
             ((RemoteControl)b).getDataPoints().getTimeZone(),
             ((RemoteControl)b).getDataPoints().getInternalBatteryVoltage()
          };
-         var10000 = CollectionsKt.listOf(var6);
+         extraDpsRaw = CollectionsKt.listOf(remoteControlDataPoints);
       } else {
-         var10000 = b instanceof DriveUnit
+         extraDpsRaw = b instanceof DriveUnit
             ? CollectionsKt.listOf(((DriveUnit)b).getDataPoints().getComponentLocked())
             : (
                b instanceof BleDevice
@@ -179,7 +179,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
             );
       }
 
-      List extraDpsToSubscribeTo = var10000;
+      List extraDpsToSubscribeTo = extraDpsRaw;
       return BusFlowKt.busFlow(
          this.bus, CollectionsKt.plus(connectedDps, extraDpsToSubscribeTo), new DiagnosticDetailsSourceBes3.getDetailsFlow$1(this, base, null)
       );
@@ -190,13 +190,13 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
    }
 
    private final List<DiagnosticDetailsGroup> getDetailsGroups(Bes3DiagnosticOverviewComponent comp) {
-      DiagnosticDetailsGroup[] var2 = new DiagnosticDetailsGroup[]{
+      DiagnosticDetailsGroup[] groups = new DiagnosticDetailsGroup[]{
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.MANUFACTURE_INFORMATION, this.getManufacturerInformation(comp)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_SETTINGS, this.getComponentSettings(comp)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.COMPONENT_INFORMATION, this.getComponentInformation(comp)),
          new DiagnosticDetailsGroup(DiagnosticDetailsGroupType.FEATURE_PROPERTY, this.getComponentFeatureProperties(comp))
       };
-      return CollectionsKt.listOf(var2);
+      return CollectionsKt.listOf(groups);
    }
 
    private final List<DiagnosticDetail<?>> getManufacturerInformation(Bes3DiagnosticOverviewComponent comp) {
@@ -211,21 +211,21 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
    }
 
    private final List<DiagnosticDetail<?>> getManufacturerInformation(Component comp) {
-      RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-      List manufacturingDateIfNotIbd = (var10000 != null ? var10000.isIbd() : false)
+      RoleType role = this.bus.read(CurrentRole.INSTANCE);
+      List manufacturingDateIfNotIbd = (role != null ? role.isIbd() : false)
          ? CollectionsKt.emptyList()
          : CollectionsKt.listOf(
             new DiagnosticDetail<>(
                new DiagnosticDetailId.WrappedHardwareDetailId<>(ManufacturingDate.INSTANCE), this.bus.read(comp.getDataPoints().getManufacturingDate())
             )
          );
-      DiagnosticDetail[] var4 = new DiagnosticDetail[]{
+      DiagnosticDetail[] details = new DiagnosticDetail[]{
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(PartNumber.INSTANCE), this.bus.read(comp.getDataPoints().getPartNumber())),
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE), this.bus.read(comp.getDataPoints().getProductCode())),
          new DiagnosticDetail<>(new DiagnosticDetailId.WrappedHardwareDetailId<>(SerialNumber.INSTANCE), this.bus.read(comp.getDataPoints().getSerialNumber()))
       };
-      Collection var6 = CollectionsKt.plus(CollectionsKt.listOf(var4), manufacturingDateIfNotIbd);
-      var4 = new DiagnosticDetail[]{
+      Collection detailsWithDate = CollectionsKt.plus(CollectionsKt.listOf(details), manufacturingDateIfNotIbd);
+      details = new DiagnosticDetail[]{
          new DiagnosticDetail<>(
             new DiagnosticDetailId.WrappedHardwareDetailId<>(HardwareVersion.INSTANCE), this.bus.read(comp.getDataPoints().getHardwareVersion())
          ),
@@ -241,7 +241,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
             this.bus.read(comp.getDataPoints().getBootloaderSoftwareVersion())
          )
       };
-      List baseDetails = CollectionsKt.plus(var6, CollectionsKt.listOf(var4));
+      List baseDetails = CollectionsKt.plus(detailsWithDate, CollectionsKt.listOf(details));
       return Intrinsics.areEqual(comp, ConnectModule.INSTANCE)
          ? CollectionsKt.plus(
             baseDetails,
@@ -269,8 +269,8 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       );
       DiagnosticDetail bleAddress = new DiagnosticDetail<>(DiagnosticDetailId.BleMacAddress.INSTANCE, this.bus.read(comp.getDataPoints().getBleAddress()));
       if (comp instanceof BoschBleDevice) {
-         RoleType var10000 = this.bus.read(CurrentRole.INSTANCE);
-         List manufacturingDateIfNotIbd = (var10000 != null ? var10000.isIbd() : false)
+         RoleType role = this.bus.read(CurrentRole.INSTANCE);
+         List manufacturingDateIfNotIbd = (role != null ? role.isIbd() : false)
             ? CollectionsKt.emptyList()
             : CollectionsKt.listOf(
                new DiagnosticDetail<>(
@@ -278,15 +278,15 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
                   this.bus.read(((BoschBleDevice)comp).getDataPoints().getManufacturingDate())
                )
             );
-         DiagnosticDetail[] var8 = new DiagnosticDetail[]{
+         DiagnosticDetail[] details = new DiagnosticDetail[]{
             partNumber,
             new DiagnosticDetail<>(
                new DiagnosticDetailId.WrappedHardwareDetailId<>(ProductCode.INSTANCE), this.bus.read(((BoschBleDevice)comp).getDataPoints().getProductCode())
             ),
             serialNumber
          };
-         Collection var12 = CollectionsKt.plus(CollectionsKt.listOf(var8), manufacturingDateIfNotIbd);
-         var8 = new DiagnosticDetail[]{
+         Collection detailsWithDate = CollectionsKt.plus(CollectionsKt.listOf(details), manufacturingDateIfNotIbd);
+         details = new DiagnosticDetail[]{
             hwVersion,
             swVersion,
             new DiagnosticDetail<>(
@@ -295,9 +295,9 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
             ),
             bleAddress
          };
-         return CollectionsKt.plus(var12, CollectionsKt.listOf(var8));
+         return CollectionsKt.plus(detailsWithDate, CollectionsKt.listOf(details));
       } else if (this.bus.read(comp.getDataPoints().getTypeVariant()) == TYPE_VARIANT.BLE_E_SHIFT_DEVICE) {
-         DiagnosticDetail[] var9 = new DiagnosticDetail[]{
+         DiagnosticDetail[] shiftDeviceDetails = new DiagnosticDetail[]{
             serialNumber,
             new DiagnosticDetail<>(DiagnosticDetailId.BleVendorId.INSTANCE, this.bus.read(comp.getDataPoints().getVendorId())),
             new DiagnosticDetail<>(DiagnosticDetailId.BleComponentId.INSTANCE, this.bus.read(comp.getDataPoints().getComponentId())),
@@ -305,7 +305,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
             swVersion,
             bleAddress
          };
-         return CollectionsKt.listOf(var9);
+         return CollectionsKt.listOf(shiftDeviceDetails);
       } else {
          DiagnosticDetail[] manufacturingDateIfNotIbd = new DiagnosticDetail[]{partNumber, serialNumber, hwVersion, swVersion, bleAddress};
          return CollectionsKt.listOf(manufacturingDateIfNotIbd);
@@ -325,18 +325,18 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail swVersion = new DiagnosticDetail<>(
          new DiagnosticDetailId.WrappedHardwareDetailId<>(SoftwareVersion.INSTANCE), this.bus.read(comp.getDataPoints().getSoftwareVersion())
       );
-      DiagnosticDetail[] var6 = new DiagnosticDetail[]{manufacturerName, serialNumber, hwVersion, swVersion};
-      return CollectionsKt.listOf(var6);
+      DiagnosticDetail[] details = new DiagnosticDetail[]{manufacturerName, serialNumber, hwVersion, swVersion};
+      return CollectionsKt.listOf(details);
    }
 
    private final List<DiagnosticDetail<?>> getComponentSettings(Bes3DiagnosticOverviewComponent base) {
-      Diagnosable var2 = base.getBase();
-      return Intrinsics.areEqual(var2, DriveUnit.INSTANCE)
+      Diagnosable component = base.getBase();
+      return Intrinsics.areEqual(component, DriveUnit.INSTANCE)
          ? this.getComponentSettingsBdu(base)
          : (
-            Intrinsics.areEqual(var2, HeadUnit.INSTANCE)
+            Intrinsics.areEqual(component, HeadUnit.INSTANCE)
                ? CollectionsKt.emptyList()
-               : (Intrinsics.areEqual(var2, AntiLockBrakeSystem.INSTANCE) ? this.getComponentSettingsAbs() : CollectionsKt.emptyList())
+               : (Intrinsics.areEqual(component, AntiLockBrakeSystem.INSTANCE) ? this.getComponentSettingsAbs() : CollectionsKt.emptyList())
          );
    }
 
@@ -356,27 +356,27 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail isLocked = new DiagnosticDetail<>(
          DiagnosticDetailId.BduLocked.INSTANCE, this.bus.read(DriveUnit.INSTANCE.getDataPoints().getComponentLocked())
       );
-      DiagnosticDetailId var10002 = DiagnosticDetailId.BduLockFeatureEnabled.INSTANCE;
-      ComponentLockConfiguration var10003 = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getComponentLockConfiguration());
-      DiagnosticDetail bduLockFeatureEnabled = new DiagnosticDetail<>(var10002, var10003 != null ? var10003.getComponentLockFeatureEnabled() : null);
+      DiagnosticDetailId bduLockFeatureEnabledId = DiagnosticDetailId.BduLockFeatureEnabled.INSTANCE;
+      ComponentLockConfiguration componentLockConfiguration = this.bus.read(DriveUnit.INSTANCE.getDataPoints().getComponentLockConfiguration());
+      DiagnosticDetail bduLockFeatureEnabled = new DiagnosticDetail<>(bduLockFeatureEnabledId, componentLockConfiguration != null ? componentLockConfiguration.getComponentLockFeatureEnabled() : null);
       DiagnosticDetail startupAssistModeConfiguration = new DiagnosticDetail<>(
          DiagnosticDetailId.StartupAssistModeConfiguration.INSTANCE, this.bus.read(DriveUnit.INSTANCE.getDataPoints().getStartAssistModeConfiguration())
       );
-      List var10000;
+      List componentSettings;
       if (ProductCodeUtils.matches("BDU3x8x", base.getProductCode())) {
          DiagnosticDetail secondarySpeedSource = new DiagnosticDetail<>(
             DiagnosticDetailId.SecondarySpeedSource.INSTANCE, this.bus.read(DriveUnit.INSTANCE.getDataPoints().getOemSpeedSourceConfiguration())
          );
-         DiagnosticDetail[] var10 = new DiagnosticDetail[]{
+         DiagnosticDetail[] detailsWithSecondarySpeedSource = new DiagnosticDetail[]{
             hpp, lpp, mpp, primarySpeedSource, secondarySpeedSource, bduLockFeatureEnabled, isLocked, startupAssistModeConfiguration
          };
-         var10000 = CollectionsKt.listOf(var10);
+         componentSettings = CollectionsKt.listOf(detailsWithSecondarySpeedSource);
       } else {
-         DiagnosticDetail[] var11 = new DiagnosticDetail[]{hpp, lpp, mpp, primarySpeedSource, bduLockFeatureEnabled, isLocked, startupAssistModeConfiguration};
-         var10000 = CollectionsKt.listOf(var11);
+         DiagnosticDetail[] detailsWithoutSecondarySpeedSource = new DiagnosticDetail[]{hpp, lpp, mpp, primarySpeedSource, bduLockFeatureEnabled, isLocked, startupAssistModeConfiguration};
+         componentSettings = CollectionsKt.listOf(detailsWithoutSecondarySpeedSource);
       }
 
-      return var10000;
+      return componentSettings;
    }
 
    private final List<DiagnosticDetail<?>> getComponentSettingsAbs() {
@@ -400,7 +400,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
          DiagnosticDetailId.AbsBrakeHoseLengthFromMasterCylinder.INSTANCE,
          this.bus.read(absDps.getBrakeHoseLengthFromMasterCylinderToFrontAntiLockBrakeSystem())
       );
-      DiagnosticDetail[] var8 = new DiagnosticDetail[]{
+      DiagnosticDetail[] absDetails = new DiagnosticDetail[]{
          absFrontWheelCircumference,
          absBrakeDiskSizeFront,
          absBrakeFoundationFront,
@@ -408,7 +408,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
          absBrakeHoseLengthFromCaliper,
          absBrakeHoseLengthFromMasterCylinder
       };
-      return CollectionsKt.listOf(var8);
+      return CollectionsKt.listOf(absDetails);
    }
 
    private final List<DiagnosticDetail<?>> getComponentInformation(Bes3DiagnosticOverviewComponent comp) {
@@ -439,8 +439,8 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail brcSystemId = new DiagnosticDetail<>(DiagnosticDetailId.BrcSystemId.INSTANCE, this.bus.read(brcDps.getBikeId()));
       DiagnosticDetail time = new DiagnosticDetail<>(DiagnosticDetailId.BrcTime.INSTANCE, this.bus.read(brcDps.getTime()));
       DiagnosticDetail internalSoc = new DiagnosticDetail<>(DiagnosticDetailId.BrcBatterySoc.INSTANCE, this.bus.read(brcDps.getInternalBatteryVoltage()));
-      DiagnosticDetail[] var5 = new DiagnosticDetail[]{brcSystemId, time, internalSoc};
-      return CollectionsKt.listOf(var5);
+      DiagnosticDetail[] brcDetails = new DiagnosticDetail[]{brcSystemId, time, internalSoc};
+      return CollectionsKt.listOf(brcDetails);
    }
 
    private final List<DiagnosticDetail<?>> getBasComponentInformation() {
@@ -455,8 +455,8 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail absRearWheelSpeedSensorTest = new DiagnosticDetail<>(
          DiagnosticDetailId.RearWheelSpeedSensorAssemblyTest.INSTANCE, this.bus.read(absDps.getRearWheelSpeedSensorAssemblyTest())
       );
-      DiagnosticDetail[] var6 = new DiagnosticDetail[]{absMode, absStatusSynchronization, absFrontWheelSpeedSensorTest, absRearWheelSpeedSensorTest};
-      return CollectionsKt.listOf(var6);
+      DiagnosticDetail[] absDetails = new DiagnosticDetail[]{absMode, absStatusSynchronization, absFrontWheelSpeedSensorTest, absRearWheelSpeedSensorTest};
+      return CollectionsKt.listOf(absDetails);
    }
 
    private final List<DiagnosticDetail<?>> getBcmComponentInformation() {
@@ -473,16 +473,16 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail alarmActivated = new DiagnosticDetail<>(
          DiagnosticDetailId.BcmAlarmFeatureEnabledConfiguration.INSTANCE, this.bus.read(bcmDps.getAlarmFeatureEnabledConfiguration())
       );
-      DiagnosticDetailId var10002 = DiagnosticDetailId.BcmAlarmFeatureSettingsMotionAlarm.INSTANCE;
-      AlarmFeatureSettings var10003 = this.bus.read(bcmDps.getAlarmFeatureSettings());
-      DiagnosticDetail motionAlarm = new DiagnosticDetail<>(var10002, var10003 != null ? var10003.getAlarmOnMovement() : null);
-      var10002 = DiagnosticDetailId.BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE;
-      var10003 = this.bus.read(bcmDps.getAlarmFeatureSettings());
-      DiagnosticDetail significantMotionAlarm = new DiagnosticDetail<>(var10002, var10003 != null ? var10003.getAlarmOnSignificantMovement() : null);
-      DiagnosticDetail[] var10 = new DiagnosticDetail[]{
+      DiagnosticDetailId detailId = DiagnosticDetailId.BcmAlarmFeatureSettingsMotionAlarm.INSTANCE;
+      AlarmFeatureSettings alarmFeatureSettings = this.bus.read(bcmDps.getAlarmFeatureSettings());
+      DiagnosticDetail motionAlarm = new DiagnosticDetail<>(detailId, alarmFeatureSettings != null ? alarmFeatureSettings.getAlarmOnMovement() : null);
+      detailId = DiagnosticDetailId.BcmAlarmFeatureSettingsSignificantMotionAlarm.INSTANCE;
+      alarmFeatureSettings = this.bus.read(bcmDps.getAlarmFeatureSettings());
+      DiagnosticDetail significantMotionAlarm = new DiagnosticDetail<>(detailId, alarmFeatureSettings != null ? alarmFeatureSettings.getAlarmOnSignificantMovement() : null);
+      DiagnosticDetail[] bcmDetails = new DiagnosticDetail[]{
          shippingMode, transportModeActivated, batteryState, internalBatterySOC, lastGPSTimestamp, alarmActivated, motionAlarm, significantMotionAlarm
       };
-      return CollectionsKt.listOf(var10);
+      return CollectionsKt.listOf(bcmDetails);
    }
 
    private final List<DiagnosticDetail<?>> getBduComponentInformation() {
@@ -494,8 +494,8 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
       DiagnosticDetail maximumMotorTorque = new DiagnosticDetail<>(
          DiagnosticDetailId.BduMaximumMotorTorque.INSTANCE, this.bus.read(bduDps.getMaximumAvailableMotorTorque())
       );
-      DiagnosticDetail[] var5 = new DiagnosticDetail[]{bduSystemId, nonceValue, maximumMotorTorque};
-      return CollectionsKt.listOf(var5);
+      DiagnosticDetail[] bduDetails = new DiagnosticDetail[]{bduSystemId, nonceValue, maximumMotorTorque};
+      return CollectionsKt.listOf(bduDetails);
    }
 
    private final List<DiagnosticDetail<?>> getBbpComponentInformation(Battery base) {
@@ -525,7 +525,7 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
          DiagnosticDetailId.NumberOfChargeCycles.INSTANCE, this.bus.read(bbpDps.getNumberOfFullChargeCycles())
       );
       DiagnosticDetail stateOfCharge = new DiagnosticDetail<>(DiagnosticDetailId.StateOfChargeBbp.INSTANCE, this.bus.read(bbpDps.getStateOfCharge()));
-      DiagnosticDetail[] var12 = new DiagnosticDetail[]{
+      DiagnosticDetail[] bbpDetails = new DiagnosticDetail[]{
          presentCellVoltage,
          deliveredWhOverLifetime,
          durationInThermalProtection,
@@ -536,27 +536,27 @@ public final class DiagnosticDetailsSourceBes3 extends AbstractService implement
          numberOfChargeCycles,
          stateOfCharge
       };
-      return CollectionsKt.listOf(var12);
+      return CollectionsKt.listOf(bbpDetails);
    }
 
    private final List<DiagnosticDetail<?>> getBleComponentInformation(BleDevice base) {
       BleDeviceDataPoints bleDps = base.getDataPoints();
-      List var10000;
+      List bleDetails;
       if (this.bus.read(base.getDataPoints().getTypeVariant()) != TYPE_VARIANT.BLE_E_SHIFT_DEVICE) {
          DiagnosticDetail bleBatteryCharge = new DiagnosticDetail<>(DiagnosticDetailId.BleBatteryCharge.INSTANCE, this.bus.read(bleDps.getBatteryLevel()));
-         var10000 = CollectionsKt.listOf(bleBatteryCharge);
+         bleDetails = CollectionsKt.listOf(bleBatteryCharge);
       } else {
-         var10000 = CollectionsKt.emptyList();
+         bleDetails = CollectionsKt.emptyList();
       }
 
-      return var10000;
+      return bleDetails;
    }
 
    private final List<DiagnosticDetail<?>> getComponentFeatureProperties(Bes3DiagnosticOverviewComponent comp) {
-      Diagnosable var2 = comp.getBase();
-      return Intrinsics.areEqual(var2, RemoteControl.INSTANCE)
+      Diagnosable component = comp.getBase();
+      return Intrinsics.areEqual(component, RemoteControl.INSTANCE)
          ? this.getBrcComponentFeatureProperties()
-         : (Intrinsics.areEqual(var2, DriveUnit.INSTANCE) ? this.getBduComponentFeatureProperties() : CollectionsKt.emptyList());
+         : (Intrinsics.areEqual(component, DriveUnit.INSTANCE) ? this.getBduComponentFeatureProperties() : CollectionsKt.emptyList());
    }
 
    private final List<DiagnosticDetail<?>> getBrcComponentFeatureProperties() {

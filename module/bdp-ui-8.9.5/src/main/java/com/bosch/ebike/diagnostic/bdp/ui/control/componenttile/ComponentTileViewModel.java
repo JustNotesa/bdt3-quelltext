@@ -398,6 +398,6 @@ public class ComponentTileViewModel implements BdViewModel {
    }
 
    public interface Provider {
-      ComponentTileViewModel get(ATileProperty var1);
+      ComponentTileViewModel get(ATileProperty tileProperty);
    }
 }

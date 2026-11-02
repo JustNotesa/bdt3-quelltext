@@ -148,9 +148,9 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       try {
          if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          ServiceBookEntries entriesx = this.fetchEntriesFromCloudAndConvert(bikeId);
-         Either var11 = Either.right(entriesx);
-         Intrinsics.checkNotNullExpressionValue(var11, "right(entries)");
-         return var11;
+         Either rightEntries = Either.right(entriesx);
+         Intrinsics.checkNotNullExpressionValue(rightEntries, "right(entries)");
+         return rightEntries;
       } catch (ClientException e) {
          entries = new HttpError("Client error fetching service book entries: " + e.getMessage(), e.getStatusCode());
       } catch (ServerException e) {
@@ -164,9 +164,9 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       }
 
       Errors errorResult = entries;
-      Either var10000 = Either.left(errorResult);
-      Intrinsics.checkNotNullExpressionValue(var10000, "left(errorResult)");
-      return var10000;
+      Either leftError = Either.left(errorResult);
+      Intrinsics.checkNotNullExpressionValue(leftError, "left(errorResult)");
+      return leftError;
    }
 
    @NotNull
@@ -175,27 +175,27 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
       Intrinsics.checkNotNullParameter(entry, "entry");
 
-      Errors var4;
+      Errors error;
       try {
          if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.postEntryInCloud(entry, bikeId);
-         Either var10 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
-         return var10;
+         Either rightUnit = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightUnit, "right(Unit)");
+         return rightUnit;
       } catch (ClientException e) {
-         var4 = new HttpError("Client error creating service book entry: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Client error creating service book entry: " + e.getMessage(), e.getStatusCode());
       } catch (ServerException e) {
-         var4 = new HttpError("Server error creating service book entry: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Server error creating service book entry: " + e.getMessage(), e.getStatusCode());
       } catch (IOException e) {
-         var4 = new ConnectionError("Could not establish connection to server: " + e.getMessage());
+         error = new ConnectionError("Could not establish connection to server: " + e.getMessage());
       } catch (Throwable e) {
-         var4 = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
+         error = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
       }
 
-      Errors errorResult = var4;
-      Either var10000 = Either.left(errorResult);
-      Intrinsics.checkNotNullExpressionValue(var10000, "left(errorResult)");
-      return var10000;
+      Errors errorResult = error;
+      Either leftError = Either.left(errorResult);
+      Intrinsics.checkNotNullExpressionValue(leftError, "left(errorResult)");
+      return leftError;
    }
 
    @NotNull
@@ -204,27 +204,27 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
       Intrinsics.checkNotNullParameter(entryId, "entryId");
 
-      Errors var4;
+      Errors error;
       try {
          if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.deleteEntryByIdInCloud(bikeId, entryId);
-         Either var10 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10, "right(Unit)");
-         return var10;
+         Either rightUnit = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightUnit, "right(Unit)");
+         return rightUnit;
       } catch (ClientException e) {
-         var4 = new HttpError("Client error deleting service book entry: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Client error deleting service book entry: " + e.getMessage(), e.getStatusCode());
       } catch (ServerException e) {
-         var4 = new HttpError("Server error deleting service book entry: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Server error deleting service book entry: " + e.getMessage(), e.getStatusCode());
       } catch (IOException e) {
-         var4 = new ConnectionError("Could not establish connection to server: " + e.getMessage());
+         error = new ConnectionError("Could not establish connection to server: " + e.getMessage());
       } catch (Throwable e) {
-         var4 = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
+         error = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
       }
 
-      Errors errorResult = var4;
-      Either var10000 = Either.left(errorResult);
-      Intrinsics.checkNotNullExpressionValue(var10000, "left(errorResult)");
-      return var10000;
+      Errors errorResult = error;
+      Either leftError = Either.left(errorResult);
+      Intrinsics.checkNotNullExpressionValue(leftError, "left(errorResult)");
+      return leftError;
    }
 
    @NotNull
@@ -232,27 +232,27 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
    public Either<ErrorResult, Unit> deleteAllEntriesFromCloud(@NotNull UUID bikeId) {
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
 
-      Errors var3;
+      Errors error;
       try {
          if (false) throw (IOException)null; // Kotlin: ungeprüfte Ausnahme, kein Bytecode
          this.deleteAllEntriesForEBikeFromCloud(bikeId);
-         Either var9 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var9, "right(Unit)");
-         return var9;
+         Either rightUnit = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightUnit, "right(Unit)");
+         return rightUnit;
       } catch (ClientException e) {
-         var3 = new HttpError("Client error deleting all service book entries: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Client error deleting all service book entries: " + e.getMessage(), e.getStatusCode());
       } catch (ServerException e) {
-         var3 = new HttpError("Server error deleting all service book entries: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Server error deleting all service book entries: " + e.getMessage(), e.getStatusCode());
       } catch (IOException e) {
-         var3 = new ConnectionError("Could not establish connection to server: " + e.getMessage());
+         error = new ConnectionError("Could not establish connection to server: " + e.getMessage());
       } catch (Throwable e) {
-         var3 = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
+         error = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
       }
 
-      Errors errorResult = var3;
-      Either var10000 = Either.left(errorResult);
-      Intrinsics.checkNotNullExpressionValue(var10000, "left(errorResult)");
-      return var10000;
+      Errors errorResult = error;
+      Either leftError = Either.left(errorResult);
+      Intrinsics.checkNotNullExpressionValue(leftError, "left(errorResult)");
+      return leftError;
    }
 
    @NotNull
@@ -261,133 +261,133 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
       Intrinsics.checkNotNullParameter(bikeIdChangeInformation, "bikeIdChangeInformation");
       UpdateBikeIdRequestBody body = this.bikeIdChangeConverter.convertBikeIdChangeInfo(bikeIdChangeInformation);
 
-      ErrorResult var4;
+      ErrorResult error;
       try {
-         DigitalServiceBookApi var10 = this.api;
+         DigitalServiceBookApi apiInstance = this.api;
          if (this.api == null) {
             Intrinsics.throwUninitializedPropertyAccessException("api");
-            var10 = null;
+            apiInstance = null;
          }
 
-         String var10001 = this.getUserAgent();
-         Intrinsics.checkNotNullExpressionValue(var10001, "userAgent");
-         var10.serviceBooksUpdateBikeIdPost(var10001, body);
-         Either var11 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var11, "right(Unit)");
-         return var11;
+         String userAgent = this.getUserAgent();
+         Intrinsics.checkNotNullExpressionValue(userAgent, "userAgent");
+         apiInstance.serviceBooksUpdateBikeIdPost(userAgent, body);
+         Either rightUnit = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightUnit, "right(Unit)");
+         return rightUnit;
       } catch (UnsupportedOperationException e) {
-         var4 = new ErrorMessage("Unsupported operation.");
+         error = new ErrorMessage("Unsupported operation.");
       } catch (ServerException e) {
-         var4 = new HttpError("Server error on update Id request: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Server error on update Id request: " + e.getMessage(), e.getStatusCode());
       } catch (ClientException e) {
-         var4 = new HttpError("Client error on update Id request: " + e.getMessage(), e.getStatusCode());
+         error = new HttpError("Client error on update Id request: " + e.getMessage(), e.getStatusCode());
       } catch (Throwable e) {
-         var4 = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
+         error = new UnspecificConnectionError("Unknown error while trying to connect to server: " + e.getMessage());
       }
 
-      ErrorResult errorResult = var4;
-      Either var10000 = Either.left(errorResult);
-      Intrinsics.checkNotNullExpressionValue(var10000, "left(errorResult)");
-      return var10000;
+      ErrorResult errorResult = error;
+      Either leftError = Either.left(errorResult);
+      Intrinsics.checkNotNullExpressionValue(leftError, "left(errorResult)");
+      return leftError;
    }
 
    protected void postEntryInCloud(@NotNull ServiceBookEntry entry, @NotNull UUID bikeId) {
       Intrinsics.checkNotNullParameter(entry, "entry");
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
       ServiceRecordCreateBody body = this.serviceBookConverter.toCreateEntryBody(entry);
-      DigitalServiceBookApi var10000 = this.api;
+      DigitalServiceBookApi apiInstance = this.api;
       if (this.api == null) {
          Intrinsics.throwUninitializedPropertyAccessException("api");
-         var10000 = null;
+         apiInstance = null;
       }
 
-      String var10002 = this.getUserAgent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "userAgent");
-      var10000.serviceBooksBikeIdServiceRecordsPost(bikeId, var10002, body);
+      String userAgent = this.getUserAgent();
+      Intrinsics.checkNotNullExpressionValue(userAgent, "userAgent");
+      apiInstance.serviceBooksBikeIdServiceRecordsPost(bikeId, userAgent, body);
    }
 
    @NotNull
    protected ServiceBookEntries fetchEntriesFromCloudAndConvert(@NotNull UUID bikeId) {
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
-      DigitalServiceBookApi var10000 = this.api;
+      DigitalServiceBookApi apiInstance = this.api;
       if (this.api == null) {
          Intrinsics.throwUninitializedPropertyAccessException("api");
-         var10000 = null;
+         apiInstance = null;
       }
 
-      String var10002 = this.getUserAgent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "userAgent");
-      ExtendedServiceRecordResponse response = var10000.serviceBooksBikeIdServiceRecordsGet(bikeId, var10002, "application/vnd.api.v2+json");
-      ExtendedServiceRecordResponseData var5 = response.getData();
-      List var6 = var5 != null ? var5.getServiceRecords() : null;
-      if (var6 == null) {
-         var6 = CollectionsKt.emptyList();
+      String userAgent = this.getUserAgent();
+      Intrinsics.checkNotNullExpressionValue(userAgent, "userAgent");
+      ExtendedServiceRecordResponse response = apiInstance.serviceBooksBikeIdServiceRecordsGet(bikeId, userAgent, "application/vnd.api.v2+json");
+      ExtendedServiceRecordResponseData responseData = response.getData();
+      List serviceRecords = responseData != null ? responseData.getServiceRecords() : null;
+      if (serviceRecords == null) {
+         serviceRecords = CollectionsKt.emptyList();
       }
 
       List serviceBookEntries;
-      Integer var9;
-      DeactivatedServiceBookEntries var10003;
+      Integer deactivatedCount;
+      DeactivatedServiceBookEntries deactivatedEntries;
       label33: {
-         List var4 = (List)var6.stream().map(it -> ServiceBookCloudFacadeImpl.fetchEntriesFromCloudAndConvert$lambda$0(this, (ServiceRecordResponseItem)it)).collect(Collectors.toList());
-         serviceBookEntries = var4 == null ? Util.immutableListOf() : var4;
+         List convertedEntries = (List)serviceRecords.stream().map(it -> ServiceBookCloudFacadeImpl.fetchEntriesFromCloudAndConvert$lambda$0(this, (ServiceRecordResponseItem)it)).collect(Collectors.toList());
+         serviceBookEntries = convertedEntries == null ? Util.immutableListOf() : convertedEntries;
 
 
-         ExtendedServiceRecordResponseData var10005 = response.getData();
-         if (var10005 != null) {
-            DeactivatedRecords var8 = var10005.getDeactivatedRecords();
-            if (var8 != null) {
-               var9 = var8.getNumber();
+         ExtendedServiceRecordResponseData deactivatedCountData = response.getData();
+         if (deactivatedCountData != null) {
+            DeactivatedRecords deactivatedCountRecords = deactivatedCountData.getDeactivatedRecords();
+            if (deactivatedCountRecords != null) {
+               deactivatedCount = deactivatedCountRecords.getNumber();
                break label33;
             }
          }
 
-         var9 = null;
+         deactivatedCount = null;
       }
 
-      OffsetDateTime var11;
+      OffsetDateTime nextDeletionTimestamp;
       label28: {
-         ExtendedServiceRecordResponseData var10006 = response.getData();
-         if (var10006 != null) {
-            DeactivatedRecords var10 = var10006.getDeactivatedRecords();
-            if (var10 != null) {
-               var11 = var10.getNextDeletionTimestamp();
+         ExtendedServiceRecordResponseData deactivatedTimestampData = response.getData();
+         if (deactivatedTimestampData != null) {
+            DeactivatedRecords deactivatedTimestampRecords = deactivatedTimestampData.getDeactivatedRecords();
+            if (deactivatedTimestampRecords != null) {
+               nextDeletionTimestamp = deactivatedTimestampRecords.getNextDeletionTimestamp();
                break label28;
             }
          }
 
-         var11 = null;
+         nextDeletionTimestamp = null;
       }
 
-      var10003 = new DeactivatedServiceBookEntries(var9, var11);
-      ServiceBookEntries var7 = new ServiceBookEntries(serviceBookEntries, var10003);
-      return var7;
+      deactivatedEntries = new DeactivatedServiceBookEntries(deactivatedCount, nextDeletionTimestamp);
+      ServiceBookEntries entries = new ServiceBookEntries(serviceBookEntries, deactivatedEntries);
+      return entries;
    }
 
    protected void deleteEntryByIdInCloud(@NotNull UUID bikeId, @NotNull UUID entryId) {
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
       Intrinsics.checkNotNullParameter(entryId, "entryId");
-      DigitalServiceBookApi var10000 = this.api;
+      DigitalServiceBookApi apiInstance = this.api;
       if (this.api == null) {
          Intrinsics.throwUninitializedPropertyAccessException("api");
-         var10000 = null;
+         apiInstance = null;
       }
 
-      String var10003 = this.getUserAgent();
-      Intrinsics.checkNotNullExpressionValue(var10003, "userAgent");
-      var10000.serviceBooksBikeIdServiceRecordsServiceRecordIdDelete(bikeId, entryId, var10003, "");
+      String userAgent = this.getUserAgent();
+      Intrinsics.checkNotNullExpressionValue(userAgent, "userAgent");
+      apiInstance.serviceBooksBikeIdServiceRecordsServiceRecordIdDelete(bikeId, entryId, userAgent, "");
    }
 
    protected void deleteAllEntriesForEBikeFromCloud(@NotNull UUID bikeId) {
       Intrinsics.checkNotNullParameter(bikeId, "bikeId");
-      DigitalServiceBookApi var10000 = this.api;
+      DigitalServiceBookApi apiInstance = this.api;
       if (this.api == null) {
          Intrinsics.throwUninitializedPropertyAccessException("api");
-         var10000 = null;
+         apiInstance = null;
       }
 
-      String var10002 = this.getUserAgent();
-      Intrinsics.checkNotNullExpressionValue(var10002, "userAgent");
-      var10000.serviceBooksBikeIdDelete(bikeId, var10002, "");
+      String userAgent = this.getUserAgent();
+      Intrinsics.checkNotNullExpressionValue(userAgent, "userAgent");
+      apiInstance.serviceBooksBikeIdDelete(bikeId, userAgent, "");
    }
 
    @Override
@@ -398,15 +398,15 @@ public class ServiceBookCloudFacadeImpl extends HttpServiceLegacy implements Ser
    @NotNull
    @Override
    protected List<? extends ApiConfiguration> getConfigurations() {
-      DigitalServiceBookConfiguration[] var1 = new DigitalServiceBookConfiguration[]{this.getConfig()};
-      return CollectionsKt.mutableListOf(var1);
+      DigitalServiceBookConfiguration[] configurations = new DigitalServiceBookConfiguration[]{this.getConfig()};
+      return CollectionsKt.mutableListOf(configurations);
    }
 
    private static final ServiceBookEntry fetchEntriesFromCloudAndConvert$lambda$0(ServiceBookCloudFacadeImpl this$0, ServiceRecordResponseItem it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      ServiceBookEntryConverter var10000 = this$0.serviceBookConverter;
+      ServiceBookEntryConverter converter = this$0.serviceBookConverter;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return var10000.toServiceBookEntry(it);
+      return converter.toServiceBookEntry(it);
    }
 
    @Metadata(

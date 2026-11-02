@@ -197,14 +197,14 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
    @Override
    public void startSubscriptions() {
       super.startSubscriptions();
-      UnitSystem var10001 = this.settings.get(Setting.UnitSystem);
-      Intrinsics.checkNotNullExpressionValue(var10001, "settings[Setting.UnitSystem]");
-      this.setUnitFlow(StateFlowKt.MutableStateFlow(var10001));
+      UnitSystem unitSystem = this.settings.get(Setting.UnitSystem);
+      Intrinsics.checkNotNullExpressionValue(unitSystem, "settings[Setting.UnitSystem]");
+      this.setUnitFlow(StateFlowKt.MutableStateFlow(unitSystem));
       this.settings.subscribe(Setting.UnitSystem, this.unitSystemListener);
-      UiFlowUtils var10003 = UiFlowUtils.INSTANCE;
-      ObjectProperty<BdLanguage> var10002 = this.languageWrapper.selectedLanguageProperty();
-      Intrinsics.checkNotNullExpressionValue(var10002, "languageWrapper.selectedLanguageProperty()");
-      this.setLanguageFlow(var10003.asFlow(var10002));
+      UiFlowUtils uiFlowUtils = UiFlowUtils.INSTANCE;
+      ObjectProperty<BdLanguage> selectedLanguageProperty = this.languageWrapper.selectedLanguageProperty();
+      Intrinsics.checkNotNullExpressionValue(selectedLanguageProperty, "languageWrapper.selectedLanguageProperty()");
+      this.setLanguageFlow(uiFlowUtils.asFlow(selectedLanguageProperty));
       Flow idConflictFlow = BusFlowKt.busFlow(this.bus, IdConflict.INSTANCE);
       Flow profileFlow = BusFlowKt.busFlow(this.bus, Profile.INSTANCE);
       FlowKt.launchIn(FlowKt.onEach(idConflictFlow, new AbstractReportModel.startSubscriptions$1(this, null)), this.getScope());
@@ -224,9 +224,9 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
 
    private static final void unitSystemListener$lambda$0(AbstractReportModel this$0, UnitSystem it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      MutableStateFlow var10000 = this$0.getUnitFlow();
+      MutableStateFlow unitFlow = this$0.getUnitFlow();
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      var10000.setValue(it);
+      unitFlow.setValue(it);
    }
 
    public static final CoroutineDispatcher access$getJavaFx(AbstractReportModel $this) {
@@ -262,17 +262,17 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Boolean it = (Boolean)this.L$0;
-               CoroutineContext var10000 = AbstractReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractReportModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = AbstractReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new AbstractReportModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -288,9 +288,9 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractReportModel.startSubscriptions$1 var3 = new AbstractReportModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         AbstractReportModel.startSubscriptions$1 continuation = new AbstractReportModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -390,17 +390,17 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                UserProfileData it = (UserProfileData)this.L$0;
-               CoroutineContext var10000 = AbstractReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new AbstractReportModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = AbstractReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new AbstractReportModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -416,9 +416,9 @@ public abstract class AbstractReportModel<DATA extends ReportData> extends BdMod
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         AbstractReportModel.startSubscriptions$2 var3 = new AbstractReportModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         AbstractReportModel.startSubscriptions$2 continuation = new AbstractReportModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

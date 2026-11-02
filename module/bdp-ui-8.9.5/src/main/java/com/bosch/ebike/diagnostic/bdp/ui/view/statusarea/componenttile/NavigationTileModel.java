@@ -140,9 +140,9 @@ public final class NavigationTileModel extends BdModel {
       this.latestComponentInfoProperty = new SimpleObjectProperty<>();
       this.icoStatusProperty = new BdIconViewProperty();
       this.componentFlow = this.diagnosticOverviewService.getOverviewFlow(base);
-      ProductNameService var10001 = this.diagnosableProductNameProvider.get((Flow<DiagnosticOverviewComponent>)(Object)this.componentFlow);
-      Intrinsics.checkNotNullExpressionValue(var10001, "diagnosableProductNameProvider.get(componentFlow)");
-      this.productNameService = var10001;
+      ProductNameService productNameServiceValue = this.diagnosableProductNameProvider.get((Flow<DiagnosticOverviewComponent>)(Object)this.componentFlow);
+      Intrinsics.checkNotNullExpressionValue(productNameServiceValue, "diagnosableProductNameProvider.get(componentFlow)");
+      this.productNameService = productNameServiceValue;
       this.isIbdAndLoggedInFlow = FlowKt.combine(
          BusFlowKt.busFlow(this.mixin.getBus(), CurrentRole.INSTANCE),
          BusFlowKt.busFlow(this.mixin.getBus(), IsLoggedIn.INSTANCE),
@@ -213,8 +213,8 @@ public final class NavigationTileModel extends BdModel {
       }
 
       if (isIbdAndLoggedIn && componentInfo.getUpdateAvailable()) {
-         Severity[] var5 = new Severity[]{Severity.CRITICAL_ERROR, Severity.ERROR};
-         if (!CollectionsKt.contains(SetsKt.setOf(var5), worstIssueSeverity)) {
+         Severity[] criticalSeverities = new Severity[]{Severity.CRITICAL_ERROR, Severity.ERROR};
+         if (!CollectionsKt.contains(SetsKt.setOf(criticalSeverities), worstIssueSeverity)) {
             return TuplesKt.to(BdIcon.COMPONENT_UPDATE_WARNING_COLOR, BdColor.WARNING);
          }
       }
@@ -274,10 +274,10 @@ public final class NavigationTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(@Nullable RoleType p1, @Nullable Boolean p2, @Nullable Continuation<? super Boolean> p3) {
-         NavigationTileModel.$1 var4 = new NavigationTileModel.$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         NavigationTileModel.$1 continuation = new NavigationTileModel.$1(p3);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -298,7 +298,7 @@ public final class NavigationTileModel extends BdModel {
    )
    public interface Provider {
       @NotNull
-      NavigationTileModel get(@NotNull DiagnosticOverviewComponentId var1);
+      NavigationTileModel get(@NotNull DiagnosticOverviewComponentId base);
    }
 
    @DebugMetadata(
@@ -330,17 +330,17 @@ public final class NavigationTileModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                DiagnosticOverviewComponent it = (DiagnosticOverviewComponent)this.L$0;
-               CoroutineContext var10000 = NavigationTileModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new NavigationTileModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = NavigationTileModel.access$getJavaFx(this.this$0);
+               Function2 block = new NavigationTileModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -356,9 +356,9 @@ public final class NavigationTileModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         NavigationTileModel.startSubscriptions$1 var3 = new NavigationTileModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         NavigationTileModel.startSubscriptions$1 continuation = new NavigationTileModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable
@@ -450,7 +450,7 @@ public final class NavigationTileModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -458,14 +458,14 @@ public final class NavigationTileModel extends BdModel {
                DiagnosticOverviewComponent componentInfo = (DiagnosticOverviewComponent)this.L$0;
                ComponentStateWrapper worstComponentState = SpecialStateUtils.getWorstComponentState(componentInfo.getRuntimeStates());
                Severity worstIssueSeverity = ComponentUtils.evaluateWorstIssueSeverity(componentInfo.getIssues());
-               CoroutineContext var10000 = NavigationTileModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new NavigationTileModel.startSubscriptions$2.$1(
+               CoroutineContext context = NavigationTileModel.access$getJavaFx(this.this$0);
+               Function2 block = new NavigationTileModel.startSubscriptions$2.$1(
                   this.this$0, worstComponentState, worstIssueSeverity, isIbdAndLoggedIn, componentInfo, null
                );
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var6) {
-                  return var6;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -480,10 +480,10 @@ public final class NavigationTileModel extends BdModel {
 
       @Nullable
       public final Object invoke(boolean p1, @NotNull DiagnosticOverviewComponent p2, @Nullable Continuation<? super Unit> p3) {
-         NavigationTileModel.startSubscriptions$2 var4 = new NavigationTileModel.startSubscriptions$2(this.this$0, p3);
-         var4.Z$0 = p1;
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         NavigationTileModel.startSubscriptions$2 continuation = new NavigationTileModel.startSubscriptions$2(this.this$0, p3);
+         continuation.Z$0 = p1;
+         continuation.L$0 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       // Original: Brücke Object invoke(Object,Object,Object) -> boolean; in Java eine zweite Überladung
@@ -538,10 +538,10 @@ public final class NavigationTileModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  Pair var2 = this.this$0
+                  Pair iconAndColor = this.this$0
                      .updateStateIcon$bdp_ui(this.$worstComponentState, this.$worstIssueSeverity, this.$isIbdAndLoggedIn, this.$componentInfo);
-                  BdIcon newIcon = (BdIcon)var2.component1();
-                  BdColor newColor = (BdColor)var2.component2();
+                  BdIcon newIcon = (BdIcon)iconAndColor.component1();
+                  BdColor newColor = (BdColor)iconAndColor.component2();
                   this.this$0.getIcoStatusProperty().iconProperty().set(newIcon);
                   this.this$0.getIcoStatusProperty().fillProperty().set(newColor.get());
                   return Unit.INSTANCE;
@@ -574,12 +574,12 @@ public final class NavigationTileModel extends BdModel {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[Severity.values().length];
-         var0[Severity.CRITICAL_ERROR.ordinal()] = 1;
-         var0[Severity.ERROR.ordinal()] = 2;
-         var0[Severity.WARNING.ordinal()] = 3;
-         var0[Severity.INFO.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[Severity.values().length];
+         enumSwitchMapping[Severity.CRITICAL_ERROR.ordinal()] = 1;
+         enumSwitchMapping[Severity.ERROR.ordinal()] = 2;
+         enumSwitchMapping[Severity.WARNING.ordinal()] = 3;
+         enumSwitchMapping[Severity.INFO.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

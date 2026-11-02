@@ -302,9 +302,9 @@ public final class BctBbpModel extends BdModel {
       $errorCallback.accept(status.getBctProtocolError());
    }
 
-   private static final void connectBattery$lambda$8$lambda$7$lambda$5(Consumer $errorCallback, BctError var1) {
+   private static final void connectBattery$lambda$8$lambda$7$lambda$5(Consumer $errorCallback, BctError bctError) {
       Intrinsics.checkNotNullParameter($errorCallback, "$errorCallback");
-      BctStatusInfo status = var1.component1();
+      BctStatusInfo status = bctError.component1();
       $errorCallback.accept(status.getBctProtocolError());
    }
 
@@ -317,7 +317,7 @@ public final class BctBbpModel extends BdModel {
       Intrinsics.checkNotNullParameter($errorCallback, "$errorCallback");
       Intrinsics.checkNotNullParameter($successCallback, "$successCallback");
       Intrinsics.checkNotNullParameter(either, "either");
-      either.observeLeft(var1 -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$5($errorCallback, (BctError)var1)).handleRight(it -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$6($successCallback, (BctStatusInfo)it));
+      either.observeLeft(bctError -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$5($errorCallback, (BctError)bctError)).handleRight(it -> BctBbpModel.connectBattery$lambda$8$lambda$7$lambda$6($successCallback, (BctStatusInfo)it));
    }
 
    private static final void connectBattery$lambda$8(Consumer $errorCallback, Runnable $successCallback, CompletableFuture future) {
@@ -388,17 +388,17 @@ public final class BctBbpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BbpDetails it = (BbpDetails)this.L$0;
-               CoroutineContext var10000 = BctBbpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctBbpModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctBbpModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctBbpModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -414,9 +414,9 @@ public final class BctBbpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctBbpModel.startSubscriptions$1 var3 = new BctBbpModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctBbpModel.startSubscriptions$1 continuation = new BctBbpModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -509,17 +509,17 @@ public final class BctBbpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctDetails it = (BctDetails)this.L$0;
-               CoroutineContext var10000 = BctBbpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctBbpModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctBbpModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctBbpModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -535,9 +535,9 @@ public final class BctBbpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctBbpModel.startSubscriptions$2 var3 = new BctBbpModel.startSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctBbpModel.startSubscriptions$2 continuation = new BctBbpModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -579,12 +579,12 @@ public final class BctBbpModel extends BdModel {
             switch (this.label) {
                case 0:
                   ResultKt.throwOnFailure($result);
-                  StringProperty var10000 = this.this$0.getBctProductName();
-                  BctDomainElement var10001 = this.$it.getProductName();
-                  var10000.setValue(var10001 != null ? var10001.name() : null);
-                  var10000 = this.this$0.getBctProductCode();
-                  BctProductCode var3 = this.$it.getProductCode();
-                  var10000.setValue(var3 != null ? var3.name() : null);
+                  StringProperty targetProperty = this.this$0.getBctProductName();
+                  BctDomainElement productName = this.$it.getProductName();
+                  targetProperty.setValue(productName != null ? productName.name() : null);
+                  targetProperty = this.this$0.getBctProductCode();
+                  BctProductCode productCode = this.$it.getProductCode();
+                  targetProperty.setValue(productCode != null ? productCode.name() : null);
                   return Unit.INSTANCE;
                default:
                   throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -633,17 +633,17 @@ public final class BctBbpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctBatterySpecialState it = (BctBatterySpecialState)this.L$0;
-               CoroutineContext var10000 = BctBbpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctBbpModel.startSubscriptions$3.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctBbpModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctBbpModel.startSubscriptions$3.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -659,9 +659,9 @@ public final class BctBbpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctBbpModel.startSubscriptions$3 var3 = new BctBbpModel.startSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctBbpModel.startSubscriptions$3 continuation = new BctBbpModel.startSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -752,17 +752,17 @@ public final class BctBbpModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BctStatusInfo it = (BctStatusInfo)this.L$0;
-               CoroutineContext var10000 = BctBbpModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BctBbpModel.startSubscriptions$4.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = BctBbpModel.access$getJavaFx(this.this$0);
+               Function2 block = new BctBbpModel.startSubscriptions$4.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -778,9 +778,9 @@ public final class BctBbpModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctBbpModel.startSubscriptions$4 var3 = new BctBbpModel.startSubscriptions$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         BctBbpModel.startSubscriptions$4 continuation = new BctBbpModel.startSubscriptions$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

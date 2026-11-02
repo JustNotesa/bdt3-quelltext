@@ -251,7 +251,7 @@ public class AbsStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      AbsStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      AbsStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 
    @Bundle(tag = "enum", prefix = "Production")

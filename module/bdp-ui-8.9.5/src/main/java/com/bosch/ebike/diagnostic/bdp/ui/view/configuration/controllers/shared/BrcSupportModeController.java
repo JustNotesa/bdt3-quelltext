@@ -121,6 +121,6 @@ public class BrcSupportModeController<M extends HasDirty, W extends Wrapper<M>> 
    }
 
    public interface Factory<M extends HasDirty, W extends Wrapper<M>> {
-      BrcSupportModeController<M, W> get(RemoteSupportModeTileViewModel var1, ObservableList<Pair<AssistModeDetails, Boolean>> var2);
+      BrcSupportModeController<M, W> get(RemoteSupportModeTileViewModel remoteModel, ObservableList<Pair<AssistModeDetails, Boolean>> compatibleAssistModes);
    }
 }

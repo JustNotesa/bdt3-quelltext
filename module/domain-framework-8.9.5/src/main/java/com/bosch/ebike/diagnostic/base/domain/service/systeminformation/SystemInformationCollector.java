@@ -6,9 +6,9 @@ import java.util.Map;
 public interface SystemInformationCollector {
    String getSystemId();
 
-   String getSystemId(boolean var1);
+   String getSystemId(boolean logToHwid);
 
-   Map<SystemInformation, String> getInfos(Collection<SystemInformation> var1);
+   Map<SystemInformation, String> getInfos(Collection<SystemInformation> systemInfos);
 
-   String get(SystemInformation var1);
+   String get(SystemInformation systemInformation);
 }

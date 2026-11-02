@@ -76,16 +76,16 @@ public final class ServiceBookEntries {
       return new ServiceBookEntries(savedRecords, deactivatedServiceBookEntries);
    }
 
-   public static ServiceBookEntries copy$default(ServiceBookEntries var0, List var1, DeactivatedServiceBookEntries var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.savedRecords;
+   public static ServiceBookEntries copy$default(ServiceBookEntries this$0, List savedRecords, DeactivatedServiceBookEntries deactivatedServiceBookEntries, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         savedRecords = this$0.savedRecords;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.deactivatedServiceBookEntries;
+      if ((mask & 2) != 0) {
+         deactivatedServiceBookEntries = this$0.deactivatedServiceBookEntries;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(savedRecords, deactivatedServiceBookEntries);
    }
 
    @NotNull
@@ -104,12 +104,12 @@ public final class ServiceBookEntries {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServiceBookEntries var2)) {
+      } else if (!(other instanceof ServiceBookEntries otherServiceBookEntries)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.savedRecords, var2.savedRecords)
+         return !Intrinsics.areEqual(this.savedRecords, otherServiceBookEntries.savedRecords)
             ? false
-            : Intrinsics.areEqual(this.deactivatedServiceBookEntries, var2.deactivatedServiceBookEntries);
+            : Intrinsics.areEqual(this.deactivatedServiceBookEntries, otherServiceBookEntries.deactivatedServiceBookEntries);
       }
    }
 }

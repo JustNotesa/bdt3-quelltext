@@ -55,17 +55,17 @@ public final class ServiceCaseChecksumCalculator {
    public static final String calculateChecksum(@Nullable String boschUUID, long metaCreationDate, @Nullable String serialNumber, int measuredData) {
       if (!Strings.isNullOrEmpty(boschUUID) && !Strings.isNullOrEmpty(serialNumber) && measuredData >= 0) {
          StringBuilder sb = new StringBuilder();
-         String var10000 = sb.append(boschUUID).append(metaCreationDate).append(serialNumber).append(measuredData).toString();
-         Intrinsics.checkNotNullExpressionValue(var10000, "sb.append(boschUUID).app\u2026(measuredData).toString()");
-         String textToHash = var10000;
+         String textToHashRaw = sb.append(boschUUID).append(metaCreationDate).append(serialNumber).append(measuredData).toString();
+         Intrinsics.checkNotNullExpressionValue(textToHashRaw, "sb.append(boschUUID).app\u2026(measuredData).toString()");
+         String textToHash = textToHashRaw;
 
          String md;
          try {
             MessageDigest mdx = MessageDigest.getInstance("SHA-256");
             String noSuchAlgorithmException = textToHash;
-            byte[] var10004 = noSuchAlgorithmException.getBytes(Charsets.UTF_8);
-            Intrinsics.checkNotNullExpressionValue(var10004, "this as java.lang.String).getBytes(charset)");
-            md = new BigInteger(1, mdx.digest(var10004)).toString(16);
+            byte[] bytes = noSuchAlgorithmException.getBytes(Charsets.UTF_8);
+            Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
+            md = new BigInteger(1, mdx.digest(bytes)).toString(16);
          } catch (NoSuchAlgorithmException noSuchAlgorithmException) {
             LOGGER.error("Exception occurred! ", noSuchAlgorithmException);
             md = (String)null;

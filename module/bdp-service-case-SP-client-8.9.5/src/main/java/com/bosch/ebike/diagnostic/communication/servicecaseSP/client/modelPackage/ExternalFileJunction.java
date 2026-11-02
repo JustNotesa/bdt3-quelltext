@@ -114,32 +114,32 @@ public final class ExternalFileJunction {
    }
 
    public ExternalFileJunction(
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      int var12,
-      DefaultConstructorMarker var13
+      String id,
+      Boolean isDeleted,
+      String name,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String externalFile,
+      String uniqueId,
+      String linkedEntityId,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var12 & 1) != 0 ? null : var1),
-         (Boolean)((var12 & 2) != 0 ? null : var2),
-         (String)((var12 & 4) != 0 ? null : var3),
-         (String)((var12 & 8) != 0 ? null : var4),
-         (String)((var12 & 16) != 0 ? null : var5),
-         (String)((var12 & 32) != 0 ? null : var6),
-         (String)((var12 & 64) != 0 ? null : var7),
-         (String)((var12 & 128) != 0 ? null : var8),
-         (String)((var12 & 256) != 0 ? null : var9),
-         (String)((var12 & 512) != 0 ? null : var10),
-         (String)((var12 & 1024) != 0 ? null : var11)
+         (String)((mask & 1) != 0 ? null : id),
+         (Boolean)((mask & 2) != 0 ? null : isDeleted),
+         (String)((mask & 4) != 0 ? null : name),
+         (String)((mask & 8) != 0 ? null : createdDate),
+         (String)((mask & 16) != 0 ? null : createdById),
+         (String)((mask & 32) != 0 ? null : lastModifiedDate),
+         (String)((mask & 64) != 0 ? null : lastModifiedById),
+         (String)((mask & 128) != 0 ? null : systemModstamp),
+         (String)((mask & 256) != 0 ? null : externalFile),
+         (String)((mask & 512) != 0 ? null : uniqueId),
+         (String)((mask & 1024) != 0 ? null : linkedEntityId)
       );
    }
 
@@ -273,66 +273,66 @@ public final class ExternalFileJunction {
    }
 
    public static ExternalFileJunction copy$default(
-      ExternalFileJunction var0,
-      String var1,
-      Boolean var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      int var12,
-      Object var13
+      ExternalFileJunction self,
+      String id,
+      Boolean isDeleted,
+      String name,
+      String createdDate,
+      String createdById,
+      String lastModifiedDate,
+      String lastModifiedById,
+      String systemModstamp,
+      String externalFile,
+      String uniqueId,
+      String linkedEntityId,
+      int mask,
+      Object marker
    ) {
-      if ((var12 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var12 & 2) != 0) {
-         var2 = var0.isDeleted;
+      if ((mask & 2) != 0) {
+         isDeleted = self.isDeleted;
       }
 
-      if ((var12 & 4) != 0) {
-         var3 = var0.name;
+      if ((mask & 4) != 0) {
+         name = self.name;
       }
 
-      if ((var12 & 8) != 0) {
-         var4 = var0.createdDate;
+      if ((mask & 8) != 0) {
+         createdDate = self.createdDate;
       }
 
-      if ((var12 & 16) != 0) {
-         var5 = var0.createdById;
+      if ((mask & 16) != 0) {
+         createdById = self.createdById;
       }
 
-      if ((var12 & 32) != 0) {
-         var6 = var0.lastModifiedDate;
+      if ((mask & 32) != 0) {
+         lastModifiedDate = self.lastModifiedDate;
       }
 
-      if ((var12 & 64) != 0) {
-         var7 = var0.lastModifiedById;
+      if ((mask & 64) != 0) {
+         lastModifiedById = self.lastModifiedById;
       }
 
-      if ((var12 & 128) != 0) {
-         var8 = var0.systemModstamp;
+      if ((mask & 128) != 0) {
+         systemModstamp = self.systemModstamp;
       }
 
-      if ((var12 & 256) != 0) {
-         var9 = var0.externalFile;
+      if ((mask & 256) != 0) {
+         externalFile = self.externalFile;
       }
 
-      if ((var12 & 512) != 0) {
-         var10 = var0.uniqueId;
+      if ((mask & 512) != 0) {
+         uniqueId = self.uniqueId;
       }
 
-      if ((var12 & 1024) != 0) {
-         var11 = var0.linkedEntityId;
+      if ((mask & 1024) != 0) {
+         linkedEntityId = self.linkedEntityId;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
+      return self.copy(id, isDeleted, name, createdDate, createdById, lastModifiedDate, lastModifiedById, systemModstamp, externalFile, uniqueId, linkedEntityId);
    }
 
    @NotNull
@@ -382,28 +382,28 @@ public final class ExternalFileJunction {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ExternalFileJunction var2)) {
+      } else if (!(other instanceof ExternalFileJunction otherExternalFileJunction)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherExternalFileJunction.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isDeleted, var2.isDeleted)) {
+      } else if (!Intrinsics.areEqual(this.isDeleted, otherExternalFileJunction.isDeleted)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherExternalFileJunction.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdDate, var2.createdDate)) {
+      } else if (!Intrinsics.areEqual(this.createdDate, otherExternalFileJunction.createdDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.createdById, var2.createdById)) {
+      } else if (!Intrinsics.areEqual(this.createdById, otherExternalFileJunction.createdById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedDate, var2.lastModifiedDate)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedDate, otherExternalFileJunction.lastModifiedDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.lastModifiedById, var2.lastModifiedById)) {
+      } else if (!Intrinsics.areEqual(this.lastModifiedById, otherExternalFileJunction.lastModifiedById)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemModstamp, var2.systemModstamp)) {
+      } else if (!Intrinsics.areEqual(this.systemModstamp, otherExternalFileJunction.systemModstamp)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.externalFile, var2.externalFile)) {
+      } else if (!Intrinsics.areEqual(this.externalFile, otherExternalFileJunction.externalFile)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.uniqueId, var2.uniqueId) ? false : Intrinsics.areEqual(this.linkedEntityId, var2.linkedEntityId);
+         return !Intrinsics.areEqual(this.uniqueId, otherExternalFileJunction.uniqueId) ? false : Intrinsics.areEqual(this.linkedEntityId, otherExternalFileJunction.linkedEntityId);
       }
    }
 

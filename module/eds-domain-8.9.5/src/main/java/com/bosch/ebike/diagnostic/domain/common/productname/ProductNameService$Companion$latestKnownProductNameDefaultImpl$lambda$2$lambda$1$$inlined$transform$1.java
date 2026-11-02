@@ -39,29 +39,29 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
    final BooleanRef $wasGiven$inlined;
 
    public ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1(
-      Flow $receiver, Continuation $completion, BooleanRef var3
+      Flow $receiver, Continuation $completion, BooleanRef wasGiven
    ) {
       super(2, $completion);
       this.$this_transform = $receiver;
-      this.$wasGiven$inlined = var3;
+      this.$wasGiven$inlined = wasGiven;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$flow = (FlowCollector)this.L$0;
-            Flow var10000 = this.$this_transform;
-            FlowCollector var10001 = new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1$$1(
+            Flow flow = this.$this_transform;
+            FlowCollector collector = new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1$$1(
                $this$flow, this.$wasGiven$inlined
             );
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (var10000.collect(var10001, var10002) == var2) {
-               return var2;
+            if (flow.collect(collector, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -77,11 +77,12 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
    @NotNull
    @Override
    public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-      ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1 var3 = new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1(
-         this.$this_transform, $completion, this.$wasGiven$inlined
-      );
-      var3.L$0 = value;
-      return (Continuation)var3;
+      ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1 continuation =
+         new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1(
+            this.$this_transform, $completion, this.$wasGiven$inlined
+         );
+      continuation.L$0 = value;
+      return (Continuation)continuation;
    }
 
    @Nullable

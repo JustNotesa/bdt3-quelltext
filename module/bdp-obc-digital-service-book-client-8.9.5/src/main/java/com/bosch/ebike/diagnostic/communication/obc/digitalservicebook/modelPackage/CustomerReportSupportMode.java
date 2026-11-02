@@ -87,9 +87,9 @@ public final class CustomerReportSupportMode {
    }
 
    public CustomerReportSupportMode(
-      Boolean var1, String var2, Integer var3, String var4, String var5, String var6, Boolean var7, int var8, DefaultConstructorMarker var9
+      Boolean isActive, String id, Integer version, String shortName, String longName, String application, Boolean isUserAdjusted, int mask, DefaultConstructorMarker marker
    ) {
-      this(((var8 & 1) != 0 ? null : var1), ((var8 & 2) != 0 ? null : var2), ((var8 & 4) != 0 ? null : var3), ((var8 & 8) != 0 ? null : var4), ((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? null : var7));
+      this(((mask & 1) != 0 ? null : isActive), ((mask & 2) != 0 ? null : id), ((mask & 4) != 0 ? null : version), ((mask & 8) != 0 ? null : shortName), ((mask & 16) != 0 ? null : longName), ((mask & 32) != 0 ? null : application), ((mask & 64) != 0 ? null : isUserAdjusted));
    }
 
    @Nullable
@@ -176,37 +176,37 @@ public final class CustomerReportSupportMode {
    }
 
    public static CustomerReportSupportMode copy$default(
-      CustomerReportSupportMode var0, Boolean var1, String var2, Integer var3, String var4, String var5, String var6, Boolean var7, int var8, Object var9
+      CustomerReportSupportMode instance, Boolean isActive, String id, Integer version, String shortName, String longName, String application, Boolean isUserAdjusted, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.isActive;
+      if ((mask & 1) != 0) {
+         isActive = instance.isActive;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = instance.id;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.version;
+      if ((mask & 4) != 0) {
+         version = instance.version;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.shortName;
+      if ((mask & 8) != 0) {
+         shortName = instance.shortName;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.longName;
+      if ((mask & 16) != 0) {
+         longName = instance.longName;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.application;
+      if ((mask & 32) != 0) {
+         application = instance.application;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.isUserAdjusted;
+      if ((mask & 64) != 0) {
+         isUserAdjusted = instance.isUserAdjusted;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return instance.copy(isActive, id, version, shortName, longName, application, isUserAdjusted);
    }
 
    @NotNull
@@ -244,20 +244,20 @@ public final class CustomerReportSupportMode {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CustomerReportSupportMode var2)) {
+      } else if (!(other instanceof CustomerReportSupportMode otherSupportMode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.isActive, var2.isActive)) {
+      } else if (!Intrinsics.areEqual(this.isActive, otherSupportMode.isActive)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherSupportMode.id)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherSupportMode.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.shortName, var2.shortName)) {
+      } else if (!Intrinsics.areEqual(this.shortName, otherSupportMode.shortName)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.longName, var2.longName)) {
+      } else if (!Intrinsics.areEqual(this.longName, otherSupportMode.longName)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.application, var2.application) ? false : Intrinsics.areEqual(this.isUserAdjusted, var2.isUserAdjusted);
+         return !Intrinsics.areEqual(this.application, otherSupportMode.application) ? false : Intrinsics.areEqual(this.isUserAdjusted, otherSupportMode.isUserAdjusted);
       }
    }
 

@@ -106,7 +106,7 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
    public static final Logger LOGGER;
 
    @NotNull
-   public abstract Report generateReport(@NotNull DATA var1);
+   public abstract Report generateReport(@NotNull DATA reportData);
 
    @Nullable
    public final String generateJson(@NotNull DATA reportData) {
@@ -132,25 +132,25 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
       Intrinsics.checkNotNullParameter(reportData, "reportData");
       Header header = this.generateHeader(reportData);
       Report report = new Report(header);
-      CommonPdfReportUtils var10000 = this.reportUtils;
+      CommonPdfReportUtils reportUtilsValue = this.reportUtils;
       if (this.reportUtils == null) {
          Intrinsics.throwUninitializedPropertyAccessException("reportUtils");
-         var10000 = null;
+         reportUtilsValue = null;
       }
 
-      String fontFamily = var10000.getReportFontFamily().name();
+      String fontFamily = reportUtilsValue.getReportFontFamily().name();
       report.setFontFamily(fontFamily);
-      String var10003 = reportData.getSubtitleLabel();
-      if (var10003 == null) {
-         var10003 = " ";
+      String executedOnLabel = reportData.getSubtitleLabel();
+      if (executedOnLabel == null) {
+         executedOnLabel = " ";
       }
 
-      String var10004 = reportData.getSubtitleValue();
-      if (var10004 == null) {
-         var10004 = " ";
+      String executedOnValue = reportData.getSubtitleValue();
+      if (executedOnValue == null) {
+         executedOnValue = " ";
       }
 
-      report.addContent(this.generateTitleContent(reportData, var10003, var10004));
+      report.addContent(this.generateTitleContent(reportData, executedOnLabel, executedOnValue));
       return report;
    }
 
@@ -187,12 +187,12 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
          row.addColumn(new ColoredTextIcon(capacityData.getErrorText(), TextIconLevel.ERROR));
       } else {
          BatteryCharge nominalCharge = new BatteryCharge(capacityData.getLabelNominalValue(), 100, capacityData.getNominalEnergyCapacity(), true);
-         Integer var10003 = capacityData.getMeasuredCapacityPercentage();
+         Integer measuredCapacityPercentage = capacityData.getMeasuredCapacityPercentage();
          BatteryCharge measuredCharge = new BatteryCharge(
-            capacityData.getLabelTestResult(), var10003 != null ? var10003 : 0, capacityData.getMeasuredEnergyCapacity(), false
+            capacityData.getLabelTestResult(), measuredCapacityPercentage != null ? measuredCapacityPercentage : 0, capacityData.getMeasuredEnergyCapacity(), false
          );
-         BatteryCharge[] var8 = new BatteryCharge[]{nominalCharge, measuredCharge};
-         BatteryChargeTable chargeTable = new BatteryChargeTable(CollectionsKt.listOf(var8));
+         BatteryCharge[] charges = new BatteryCharge[]{nominalCharge, measuredCharge};
+         BatteryChargeTable chargeTable = new BatteryChargeTable(CollectionsKt.listOf(charges));
          row.addColumn(chargeTable);
       }
 
@@ -247,9 +247,9 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
       tableComponent.addRow(rowComponent);
       componentContent.addProperty(subHeadlineComponent);
       componentContent.addProperty(tableComponent);
-      ErrorCodeReportData var10000 = componentReportData.getErrorCodeReportData();
-      if (var10000 != null) {
-         ErrorCodeReportData it = var10000;
+      ErrorCodeReportData errorCodeReportData = componentReportData.getErrorCodeReportData();
+      if (errorCodeReportData != null) {
+         ErrorCodeReportData it = errorCodeReportData;
          this.generateErrorContent(componentContent, it);
       }
 
@@ -259,16 +259,16 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
    public final void generateErrorContent(@NotNull ComponentContent componentContent, @NotNull ErrorCodeReportData errorCodeReportData) {
       Intrinsics.checkNotNullParameter(componentContent, "componentContent");
       Intrinsics.checkNotNullParameter(errorCodeReportData, "errorCodeReportData");
-      List var10000 = errorCodeReportData.getErrorCodeDataList();
-      Intrinsics.checkNotNullExpressionValue(var10000, "errorCodeReportData.errorCodeDataList");
-      if (!var10000.isEmpty()) {
+      List errorCodeDataListValue = errorCodeReportData.getErrorCodeDataList();
+      Intrinsics.checkNotNullExpressionValue(errorCodeDataListValue, "errorCodeReportData.errorCodeDataList");
+      if (!errorCodeDataListValue.isEmpty()) {
          List errorCodeDataList = errorCodeReportData.getErrorCodeDataList();
          SubheadlineComponentBlock tableErrorCodeSubHeadline = new SubheadlineComponentBlock(errorCodeReportData.getHeader(), "continuous");
-         TableComponentBlock var14 = new TableComponentBlock();
+         TableComponentBlock errorCodeTable = new TableComponentBlock();
          String[] $this$forEach$iv = new String[]{
             errorCodeReportData.getErrorCodeHeader(), errorCodeReportData.getErrorCodeTitleHeader(), errorCodeReportData.getErrorCodeDescriptionHeader()
          };
-         TableComponentBlock tableErrorCode = var14.setHeader(CollectionsKt.listOf($this$forEach$iv));
+         TableComponentBlock tableErrorCode = errorCodeTable.setHeader(CollectionsKt.listOf($this$forEach$iv));
          Intrinsics.checkNotNullExpressionValue(errorCodeDataList, "errorCodeDataList");
          Iterable $this$forEach$ivx = errorCodeDataList;
 
@@ -295,9 +295,9 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
          Regex $i$f$trim = new Regex("\\</?\\w+\\s*/?\\>");
          String $this$trim$iv$iv = " ";
          String valueWithoutHtmlTags = $i$f$trim.replace($this$trim$iv, $this$trim$iv$iv);
-         String var10000 = StringEscapeUtils.unescapeHtml4(valueWithoutHtmlTags);
-         Intrinsics.checkNotNullExpressionValue(var10000, "unescapeHtml4(valueWithoutHtmlTags)");
-         $this$trim$iv = KotlinBruecke.StringsKt_replace$default(var10000, "\n", " ", false, 4, null);
+         String unescapedText = StringEscapeUtils.unescapeHtml4(valueWithoutHtmlTags);
+         Intrinsics.checkNotNullExpressionValue(unescapedText, "unescapeHtml4(valueWithoutHtmlTags)");
+         $this$trim$iv = KotlinBruecke.StringsKt_replace$default(unescapedText, "\n", " ", false, 4, null);
          CharSequence $this$trim$iv$ivx = $this$trim$iv;
          int startIndex$iv$iv = 0;
          int endIndex$iv$iv = $this$trim$iv$ivx.length() - 1;
@@ -337,9 +337,9 @@ public abstract class AbstractCapacityReportJsonGenerator<DATA extends AbstractC
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(AbstractCapacityReportJsonGenerator.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(AbstractCapaci\u2026sonGenerator::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(AbstractCapacityReportJsonGenerator.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(AbstractCapaci\u2026sonGenerator::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

@@ -57,9 +57,9 @@ public final class SecurityModuleProofUtil {
       Intrinsics.checkNotNullParameter(smDriver, "smDriver");
       Intrinsics.checkNotNullParameter(payload, "payload");
       Either signature = smDriver.signEddsa(payload).mapRight(SecurityModuleProofUtil::getSignatureAndChain$lambda$0);
-      Either var10000 = signature.andLazy(() -> SecurityModuleProofUtil.getSignatureAndChain$lambda$4(smDriver));
-      Intrinsics.checkNotNullExpressionValue(var10000, "signature.andLazy {\n    \u2026tring(it) }\n      }\n    }");
-      return var10000;
+      Either signatureAndChain = signature.andLazy(() -> SecurityModuleProofUtil.getSignatureAndChain$lambda$4(smDriver));
+      Intrinsics.checkNotNullExpressionValue(signatureAndChain, "signature.andLazy {\n    \u2026tring(it) }\n      }\n    }");
+      return signatureAndChain;
    }
 
    private static final String getSignatureAndChain$lambda$0(byte[] it) {
@@ -67,16 +67,16 @@ public final class SecurityModuleProofUtil {
    }
 
    private static final List getSignatureAndChain$lambda$4$lambda$3(byte[] chain) {
-      CvcDecoder var10000 = decoder;
+      CvcDecoder cvcDecoder = decoder;
       Intrinsics.checkNotNullExpressionValue(chain, "chain");
-      Iterable $this$map$iv = var10000.decodeList(chain);
+      Iterable $this$map$iv = cvcDecoder.decodeList(chain);
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Certificate it = (Bes3Certificate)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(encoder.encode(it));
+         Collection encodedCertificates = destination$iv$iv;
+         encodedCertificates.add(encoder.encode(it));
       }
 
       $this$map$iv = (Iterable & List)destination$iv$iv;
@@ -84,9 +84,9 @@ public final class SecurityModuleProofUtil {
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
-         byte[] var18 = (byte[])item$iv$iv;
-         Collection var20 = destination$iv$iv;
-         var20.add(Base64.encodeBase64String(var18));
+         byte[] encodedCertificate = (byte[])item$iv$iv;
+         Collection encodedCertificateStrings = destination$iv$iv;
+         encodedCertificateStrings.add(Base64.encodeBase64String(encodedCertificate));
       }
 
       return (List)destination$iv$iv;

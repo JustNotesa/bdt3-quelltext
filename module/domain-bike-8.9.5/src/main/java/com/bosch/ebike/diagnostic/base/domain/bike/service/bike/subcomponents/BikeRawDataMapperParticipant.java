@@ -147,40 +147,40 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    public final Either<ErrorResult, Map<String, Object>> getBikeRawDataMap() {
       Either connectedComponentsResult = this.getBus().rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication());
       if (connectedComponentsResult.isLeft()) {
-         Either var7 = Either.left(connectedComponentsResult.getLeft());
-         Intrinsics.checkNotNullExpressionValue(var7, "left(connectedComponentsResult.left)");
-         return var7;
+         Either leftResult = Either.left(connectedComponentsResult.getLeft());
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(connectedComponentsResult.left)");
+         return leftResult;
       }
 
-      List var10000 = (List)connectedComponentsResult.getRight();
-      Intrinsics.checkNotNullExpressionValue(var10000, "connectedComponentsResult.right");
+      List rawList = (List)connectedComponentsResult.getRight();
+      Intrinsics.checkNotNullExpressionValue(rawList, "connectedComponentsResult.right");
       Sequence bikeRawDataMap = SequencesKt.map(
          SequencesKt.flatMapIterable(
-            SequencesKt.map(CollectionsKt.asSequence(var10000), new BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$1(this)),
+            SequencesKt.map(CollectionsKt.asSequence(rawList), new BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$1(this)),
             BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$2.INSTANCE
          ),
          BikeRawDataMapperParticipant.getBikeRawDataMap$bikeRawDataMap$3.INSTANCE
       );
-      var10000 = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
-      if (var10000 == null) {
-         var10000 = CollectionsKt.emptyList();
+      rawList = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getBleDevices());
+      if (rawList == null) {
+         rawList = CollectionsKt.emptyList();
       }
 
-      List bleDevices = var10000;
+      List bleDevices = rawList;
       Sequence bleDataMap = SequencesKt.map(CollectionsKt.asSequence(bleDevices), new BikeRawDataMapperParticipant.getBikeRawDataMap$bleDataMap$1(this));
-      Either var6 = Either.right(MapsKt.toMap(SequencesKt.plus(bikeRawDataMap, bleDataMap)));
-      Intrinsics.checkNotNullExpressionValue(var6, "right((bikeRawDataMap + bleDataMap).toMap())");
-      return var6;
+      Either rightResult = Either.right(MapsKt.toMap(SequencesKt.plus(bikeRawDataMap, bleDataMap)));
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right((bikeRawDataMap + bleDataMap).toMap())");
+      return rightResult;
    }
 
    private final Collection<KProperty1<BleDeviceDataPoints, ?>> getBaseBleDataPointAccessors() {
-      Lazy var1 = this.baseBleDataPointAccessors$delegate;
-      return (Collection<KProperty1<BleDeviceDataPoints, ?>>)var1.getValue();
+      Lazy lazyDelegate = this.baseBleDataPointAccessors$delegate;
+      return (Collection<KProperty1<BleDeviceDataPoints, ?>>)lazyDelegate.getValue();
    }
 
    private final Collection<KProperty1<BoschBleDeviceDataPoints, ?>> getBoschBleDataPointAccessors() {
-      Lazy var1 = this.boschBleDataPointAccessors$delegate;
-      return (Collection<KProperty1<BoschBleDeviceDataPoints, ?>>)var1.getValue();
+      Lazy lazyDelegate = this.boschBleDataPointAccessors$delegate;
+      return (Collection<KProperty1<BoschBleDeviceDataPoints, ?>>)lazyDelegate.getValue();
    }
 
    private final Map<String, Object> getMapOfDataPointsForBleDevice(BleDevice bleDevice) {
@@ -221,15 +221,15 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       Set dps = this.getBus().rpcSync(component.getMethods().getGetAllDatapoints()).orElse(SetsKt.emptySet());
       Intrinsics.checkNotNullExpressionValue(dps, "dps");
       Sequence $this$filterIsInstance$iv = CollectionsKt.asSequence(dps);
-      Sequence var10000 = SequencesKt.filter(
+      Sequence bikeDataPointSequence = SequencesKt.filter(
          $this$filterIsInstance$iv, BikeRawDataMapperParticipant$getMapOfDataPointsForComponent$$inlined$filterIsInstance$1.INSTANCE
       );
       Intrinsics.checkNotNull(
-         var10000, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
+         bikeDataPointSequence, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
       Map dataPointsMap = MapsKt.toMap(
          SequencesKt.filter(
-            SequencesKt.map(var10000, new BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$1(this, component)),
+            SequencesKt.map(bikeDataPointSequence, new BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$1(this, component)),
             BikeRawDataMapperParticipant.getMapOfDataPointsForComponent$dataPointsMap$2.INSTANCE
          ),
          new LinkedHashMap()
@@ -249,20 +249,20 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    public final List<IssueMetaData> getIssuesForComponent$domain_bike(@NotNull Component component) {
       Intrinsics.checkNotNullParameter(component, "component");
       RoleType currentRole = this.getBus().read(CurrentRole.INSTANCE);
-      List var10000;
+      List issueList;
       if ((currentRole != null ? currentRole.isOem() : false) && Intrinsics.areEqual(this.getBus().read(component.getDataPoints().getIssuesReadOut()), true)) {
-         var10000 = this.getBus().read(component.getDataPoints().getIssues());
-         if (var10000 == null) {
-            var10000 = this.getIssuesFromBikeLiveBlocking(component);
+         issueList = this.getBus().read(component.getDataPoints().getIssues());
+         if (issueList == null) {
+            issueList = this.getIssuesFromBikeLiveBlocking(component);
          }
       } else {
-         var10000 = this.getIssuesFromBikeLiveBlocking(component);
+         issueList = this.getIssuesFromBikeLiveBlocking(component);
       }
 
-      List issues = var10000;
-      var10000 = (List)issues.stream().map(x$0 -> BikeRawDataMapperParticipant.getIssuesForComponent$lambda$0((BikeComponentIssue)x$0)).collect(Collectors.toList());
-      Intrinsics.checkNotNullExpressionValue(var10000, "issues.stream().map { ob\u2026lect(Collectors.toList())");
-      return var10000;
+      List issues = issueList;
+      issueList = (List)issues.stream().map(x$0 -> BikeRawDataMapperParticipant.getIssuesForComponent$lambda$0((BikeComponentIssue)x$0)).collect(Collectors.toList());
+      Intrinsics.checkNotNullExpressionValue(issueList, "issues.stream().map { ob\u2026lect(Collectors.toList())");
+      return issueList;
    }
 
    private final List<BikeComponentIssue> getIssuesFromBikeLiveBlocking(Component component) {
@@ -270,20 +270,20 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
          .rpcAsyncNative(component.getMethods().getGetIssuesForRole(), IssueRole.BOSCH)
          .thenCompose(x$0 -> BikeRawDataMapperParticipant.getIssuesFromBikeLiveBlocking$lambda$2(this, component, (Either)x$0));
 
-      List var3;
+      List bikeComponentIssues;
       try {
-         Object var10000 = ((Either)get$sneaky(issuesFuture, 10000L, TimeUnit.MILLISECONDS))
+         Object bikeComponentIssuesRaw = ((Either)get$sneaky(issuesFuture, 10000L, TimeUnit.MILLISECONDS))
             .observeLeft(EitherUtils.log(LOGGER, "Error getting issues"))
             .orElse(CollectionsKt.emptyList());
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      issuesFuture\n   \u2026  .orElse(listOf())\n    }");
-         var3 = (List)var10000;
+         Intrinsics.checkNotNullExpressionValue(bikeComponentIssuesRaw, "{\n      issuesFuture\n   \u2026  .orElse(listOf())\n    }");
+         bikeComponentIssues = (List)bikeComponentIssuesRaw;
       } catch (InterruptedException e) {
          LOGGER.warn("Interrupted getting issues", e);
          Thread.currentThread().interrupt();
-         var3 = CollectionsKt.emptyList();
+         bikeComponentIssues = CollectionsKt.emptyList();
       }
 
-      return var3;
+      return bikeComponentIssues;
    }
 
    // Kotlin kennt keine geprüften Ausnahmen: ExecutionException/TimeoutException laufen unverändert durch (wie im Bytecode)
@@ -301,19 +301,19 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
    }
 
    private final Map<String, Map<String, Integer>> getAssistModeStatistics() {
-      Set var10000 = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation());
-      if (var10000 == null) {
-         var10000 = SetsKt.emptySet();
+      Set assistModeStatsRaw = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getAssistModesInformation());
+      if (assistModeStatsRaw == null) {
+         assistModeStatsRaw = SetsKt.emptySet();
       }
 
-      Set assistModeStats = var10000;
+      Set assistModeStats = assistModeStatsRaw;
       Map assistModeToStats = new LinkedHashMap();
       Iterable $this$forEach$iv = assistModeStats;
 
       for (Object element$iv : $this$forEach$iv) {
          IbdAssistMode it = (IbdAssistMode)element$iv;
-         Pair[] var9 = new Pair[]{TuplesKt.to("distanceDriven", it.getDistanceDriven()), TuplesKt.to("energyConsumed", it.getEnergyConsumed())};
-         Map stats = MapsKt.mapOf(var9);
+         Pair[] statPairs = new Pair[]{TuplesKt.to("distanceDriven", it.getDistanceDriven()), TuplesKt.to("energyConsumed", it.getEnergyConsumed())};
+         Map stats = MapsKt.mapOf(statPairs);
          assistModeToStats.put(it.getId(), stats);
       }
 
@@ -676,11 +676,11 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<String, ? extends Object> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         String first = (String)var1.component1();
-         CharSequence var3 = first;
-         return var3 != null && !StringsKt.isBlank(var3);
+      public final Boolean invoke(@NotNull Pair<String, ? extends Object> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         String first = (String)pair.component1();
+         CharSequence text = first;
+         return text != null && !StringsKt.isBlank(text);
       }
 
       // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
@@ -730,18 +730,18 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       @Nullable
-      public final Pair<String, DataPoint<?>> invoke(@NotNull Pair<String, ? extends Object> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         String name = (String)var1.component1();
-         Object dp = var1.component2();
-         Pair var10000;
+      public final Pair<String, DataPoint<?>> invoke(@NotNull Pair<String, ? extends Object> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         String name = (String)pair.component1();
+         Object dp = pair.component2();
+         Pair dataPointPair;
          if ((dp instanceof DataPoint ? (DataPoint)dp : null) != null) {
-            var10000 = TuplesKt.to(name, dp);
+            dataPointPair = TuplesKt.to(name, dp);
          } else {
-            var10000 = null;
+            dataPointPair = null;
          }
 
-         return var10000;
+         return dataPointPair;
       }
 
       // Brückenmethode (im Bytecode vorhanden, von Vineflower weggelassen)
@@ -776,9 +776,9 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       @NotNull
-      public final Boolean invoke(@NotNull Pair<String, ? extends DataPoint<?>> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         DataPoint dp = (DataPoint)var1.component2();
+      public final Boolean invoke(@NotNull Pair<String, ? extends DataPoint<?>> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         DataPoint dp = (DataPoint)pair.component2();
          return this.$dpFilter.invoke(dp);
       }
 
@@ -806,10 +806,10 @@ public final class BikeRawDataMapperParticipant extends AbstractParticipant {
       }
 
       @NotNull
-      public final Pair<String, Object> invoke(@NotNull Pair<String, ? extends DataPoint<?>> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         String name = (String)var1.component1();
-         DataPoint dp = (DataPoint)var1.component2();
+      public final Pair<String, Object> invoke(@NotNull Pair<String, ? extends DataPoint<?>> pair) {
+         Intrinsics.checkNotNullParameter(pair, "<name for destructuring parameter 0>");
+         String name = (String)pair.component1();
+         DataPoint dp = (DataPoint)pair.component2();
          return TuplesKt.to(name, this.this$0.getBus().read(dp));
       }
 

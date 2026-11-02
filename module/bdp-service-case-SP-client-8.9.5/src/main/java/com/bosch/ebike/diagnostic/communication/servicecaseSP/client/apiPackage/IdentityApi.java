@@ -96,9 +96,9 @@ public final class IdentityApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public IdentityApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public IdentityApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -111,9 +111,9 @@ public final class IdentityApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var5 = ((Success)localVarResponse).getData();
-            Intrinsics.checkNotNull(var5, "null cannot be cast to non-null type kotlin.Any");
-            return var5;
+            Object data = ((Success)localVarResponse).getData();
+            Intrinsics.checkNotNull(data, "null cannot be cast to non-null type kotlin.Any");
+            return data;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -124,32 +124,32 @@ public final class IdentityApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var4;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var4 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var4;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -169,8 +169,8 @@ public final class IdentityApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
-      RequestMethod var4 = RequestMethod.GET;
-      return new RequestConfig<>(var4, "/action/identity", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod method = RequestMethod.GET;
+      return new RequestConfig<>(method, "/action/identity", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @NotNull
@@ -184,11 +184,11 @@ public final class IdentityApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var10 = ((Success)localVarResponse).getData();
+            Object data = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var10, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.modelPackage.CaseResponse"
+               data, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.modelPackage.CaseResponse"
             );
-            return (CaseResponse)var10;
+            return (CaseResponse)data;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -199,32 +199,32 @@ public final class IdentityApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var9;
-            int var11 = localVarError.getStatusCode();
-            String var12 = localVarError.getMessage();
-            if (var12 == null) {
-               var12 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var9 = new ClientException("Client error : " + var11 + " " + var12, localVarError.getStatusCode(), localVarResponse);
-            throw var9;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -270,8 +270,8 @@ public final class IdentityApi extends ApiClient {
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
-      RequestMethod var12 = RequestMethod.GET;
-      return new RequestConfig<>(var12, "/action/identity-cases", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod method = RequestMethod.GET;
+      return new RequestConfig<>(method, "/action/identity-cases", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @NotNull
@@ -283,9 +283,9 @@ public final class IdentityApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var5 = ((Success)localVarResponse).getData();
-            Intrinsics.checkNotNull(var5, "null cannot be cast to non-null type kotlin.Any");
-            return var5;
+            Object data = ((Success)localVarResponse).getData();
+            Intrinsics.checkNotNull(data, "null cannot be cast to non-null type kotlin.Any");
+            return data;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -296,32 +296,32 @@ public final class IdentityApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var4;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int clientStatusCode = localVarError.getStatusCode();
+            String clientErrorMessage = localVarError.getMessage();
+            if (clientErrorMessage == null) {
+               clientErrorMessage = "";
             }
 
-            var4 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var4;
+            clientException = new ClientException("Client error : " + clientStatusCode + " " + clientErrorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecaseSP.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -341,8 +341,8 @@ public final class IdentityApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
-      RequestMethod var4 = RequestMethod.GET;
-      return new RequestConfig<>(var4, "/action/identity-contact", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod method = RequestMethod.GET;
+      return new RequestConfig<>(method, "/action/identity-contact", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public IdentityApi() {
@@ -383,10 +383,10 @@ public final class IdentityApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = IdentityApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy lazyDelegate = IdentityApi.access$getDefaultBasePath$delegate$cp();
+         Object value = lazyDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(value, "<get-defaultBasePath>(...)");
+         return (String)value;
       }
 
       /** @deprecated */
@@ -426,13 +426,13 @@ public final class IdentityApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[ResponseType.values().length];
+         mapping[ResponseType.Success.ordinal()] = 1;
+         mapping[ResponseType.Informational.ordinal()] = 2;
+         mapping[ResponseType.Redirection.ordinal()] = 3;
+         mapping[ResponseType.ClientError.ordinal()] = 4;
+         mapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
 
       private WhenMappings() {

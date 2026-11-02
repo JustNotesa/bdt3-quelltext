@@ -151,10 +151,10 @@ public final class ResourceRegistryParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<? extends UShort, ? extends String> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         short address = KotlinBruecke.UShort_unbox$impl((UShort)var1.component1());
-         String id = (String)var1.component2();
+      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<? extends UShort, ? extends String> addressAndId) {
+         Intrinsics.checkNotNullParameter(addressAndId, "<name for destructuring parameter 0>");
+         short address = KotlinBruecke.UShort_unbox$impl((UShort)addressAndId.component1());
+         String id = (String)addressAndId.component2();
          return this.this$0.getDelegate().createResourceForLbtpPushToDataPoint$vckuEUM(address, id);
       }
    }

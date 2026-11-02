@@ -14,11 +14,11 @@ public abstract class AbstractBasicSystemInformation {
    static final String TITLE_SUCCESSOR = ": ";
    private static final String TEXT_NO_DATA = "no Data";
 
-   abstract void writeSnapshotToStringBuilder(StringBuilder var1);
+   abstract void writeSnapshotToStringBuilder(StringBuilder stringBuilder);
 
-   abstract void makeSnapshot(SystemInfo var1);
+   abstract void makeSnapshot(SystemInfo systemInfo);
 
-   abstract Map<SystemInformation, String> getInformationsMap(SystemInfo var1);
+   abstract Map<SystemInformation, String> getInformationsMap(SystemInfo systemInfo);
 
    public final void getSnapshot(StringBuilder stringBuilder) {
       if (stringBuilder == null) {

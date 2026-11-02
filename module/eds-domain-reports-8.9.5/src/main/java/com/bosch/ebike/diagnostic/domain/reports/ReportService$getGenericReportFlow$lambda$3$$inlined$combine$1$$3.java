@@ -44,19 +44,19 @@ public final class ReportService$getGenericReportFlow$lambda$3$$inlined$combine$
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             ReportComponentData[] components = (ReportComponentData[])it;
-            List var10001 = ArraysKt.asList(components);
-            Continuation var10002 = this;
+            List componentsList = ArraysKt.asList(components);
+            Continuation completion = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(componentsList, completion) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -75,9 +75,10 @@ public final class ReportService$getGenericReportFlow$lambda$3$$inlined$combine$
       @NotNull Object[] p2,
       @Nullable Continuation<? super Unit> p3
    ) {
-      ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3 var4 = new ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3(p3);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3 combineLambda =
+         new ReportService$getGenericReportFlow$lambda$3$$inlined$combine$1$$3(p3);
+      combineLambda.L$0 = p1;
+      combineLambda.L$1 = p2;
+      return combineLambda.invokeSuspend(Unit.INSTANCE);
    }
 }

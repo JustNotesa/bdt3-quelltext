@@ -89,12 +89,12 @@ public final class CommonPdfReportUtils {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.JAPANESE.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.CHINESE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.TAIWANESE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.KOREAN.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.JAPANESE.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.CHINESE.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.TAIWANESE.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.language.BdLanguage.KOREAN.ordinal()] = 4;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -131,12 +131,12 @@ public final class CommonPdfReportUtils {
       this.languageWrapper = languageWrapper;
       this.formatter = formatter;
       this.kilometerMilesUnitSystemWrapper = kilometerMilesUnitSystemWrapper;
-      TextProperties var10001 = this.propertiesFactory.createTextProperties(ReportsViewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "this.propertiesFactory.c\u2026rtsViewTexts::class.java)");
-      this.reportsViewTexts = (ReportsViewTexts)var10001;
-      var10001 = this.propertiesFactory.createTextProperties(InspectionViewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "this.propertiesFactory.c\u2026ionViewTexts::class.java)");
-      this.inspectionViewTexts = (InspectionViewTexts)var10001;
+      TextProperties textProperties = this.propertiesFactory.createTextProperties(ReportsViewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "this.propertiesFactory.c\u2026rtsViewTexts::class.java)");
+      this.reportsViewTexts = (ReportsViewTexts)textProperties;
+      textProperties = this.propertiesFactory.createTextProperties(InspectionViewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "this.propertiesFactory.c\u2026ionViewTexts::class.java)");
+      this.inspectionViewTexts = (InspectionViewTexts)textProperties;
    }
 
    @NotNull
@@ -151,8 +151,8 @@ public final class CommonPdfReportUtils {
 
    @NotNull
    public final FontFamily getReportFontFamily() {
-      BdLanguage var10000 = (BdLanguage)this.languageWrapper.selectedLanguageProperty().get();
-      return switch (var10000 == null ? -1 : CommonPdfReportUtils.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      BdLanguage selectedLanguage = (BdLanguage)this.languageWrapper.selectedLanguageProperty().get();
+      return switch (selectedLanguage == null ? -1 : CommonPdfReportUtils.WhenMappings.$EnumSwitchMapping$0[selectedLanguage.ordinal()]) {
          case 1 -> FontFamily.JAPANESE;
          case 2 -> FontFamily.CHINESE;
          case 3 -> FontFamily.TAIWANESE;
@@ -163,17 +163,17 @@ public final class CommonPdfReportUtils {
 
    @NotNull
    public final String getFormattedDate() {
-      ZonedDateTime var10001 = OffsetDateTime.now().toZonedDateTime();
-      Intrinsics.checkNotNullExpressionValue(var10001, "now().toZonedDateTime()");
-      return this.getFormattedDate(var10001);
+      ZonedDateTime zonedDateTime = OffsetDateTime.now().toZonedDateTime();
+      Intrinsics.checkNotNullExpressionValue(zonedDateTime, "now().toZonedDateTime()");
+      return this.getFormattedDate(zonedDateTime);
    }
 
    @NotNull
    public final String getFormattedDate(@NotNull ZonedDateTime zonedDateTime) {
       Intrinsics.checkNotNullParameter(zonedDateTime, "zonedDateTime");
-      String var10000 = this.formatter.formatDate(zonedDateTime, FormatStyle.SHORT);
-      Intrinsics.checkNotNullExpressionValue(var10000, "formatter.formatDate(zon\u2026eTime, FormatStyle.SHORT)");
-      return var10000;
+      String formattedDate = this.formatter.formatDate(zonedDateTime, FormatStyle.SHORT);
+      Intrinsics.checkNotNullExpressionValue(formattedDate, "formatter.formatDate(zon\u2026eTime, FormatStyle.SHORT)");
+      return formattedDate;
    }
 
    @NotNull
@@ -183,30 +183,30 @@ public final class CommonPdfReportUtils {
 
    @NotNull
    public final ReportHeaderTexts getServiceBookReportHeaderTexts(@Nullable ZonedDateTime date, @Nullable String toolVersion) {
-      String var10000;
+      String version;
       if (StringUtils.isBlank(toolVersion)) {
-         var10000 = "-";
+         version = "-";
       } else {
-         var10000 = toolVersion;
+         version = toolVersion;
          Intrinsics.checkNotNull(toolVersion);
       }
 
-      String versionString = var10000;
+      String versionString = version;
       String formattedDate = date == null ? "-" : this.getFormattedDate(date);
-      String var10002 = this.reportsViewTexts.headerTextCreated().get();
-      Intrinsics.checkNotNullExpressionValue(var10002, "reportsViewTexts.headerTextCreated().get()");
-      String var10004 = this.reportsViewTexts.headerTextToolVersion().get();
-      Intrinsics.checkNotNullExpressionValue(var10004, "reportsViewTexts.headerTextToolVersion().get()");
-      return new ReportHeaderTexts(var10002, formattedDate, var10004, versionString);
+      String headerTextCreated = this.reportsViewTexts.headerTextCreated().get();
+      Intrinsics.checkNotNullExpressionValue(headerTextCreated, "reportsViewTexts.headerTextCreated().get()");
+      String headerTextToolVersion = this.reportsViewTexts.headerTextToolVersion().get();
+      Intrinsics.checkNotNullExpressionValue(headerTextToolVersion, "reportsViewTexts.headerTextToolVersion().get()");
+      return new ReportHeaderTexts(headerTextCreated, formattedDate, headerTextToolVersion, versionString);
    }
 
    @NotNull
    public final ReportFooterTexts getReportFooterTexts() {
-      String var10002 = this.reportsViewTexts.footerHeading().get();
-      Intrinsics.checkNotNullExpressionValue(var10002, "reportsViewTexts.footerHeading().get()");
-      String var10003 = this.reportsViewTexts.footerText().get();
-      Intrinsics.checkNotNullExpressionValue(var10003, "reportsViewTexts.footerText().get()");
-      return new ReportFooterTexts(var10002, var10003);
+      String footerHeading = this.reportsViewTexts.footerHeading().get();
+      Intrinsics.checkNotNullExpressionValue(footerHeading, "reportsViewTexts.footerHeading().get()");
+      String footerText = this.reportsViewTexts.footerText().get();
+      Intrinsics.checkNotNullExpressionValue(footerText, "reportsViewTexts.footerText().get()");
+      return new ReportFooterTexts(footerHeading, footerText);
    }
 
    public final void addTitleWithExecutedOnInSubtitle(
@@ -226,12 +226,12 @@ public final class CommonPdfReportUtils {
       StringBuilder executedOnTextBuilder = new StringBuilder();
       if (executedOnDate != null) {
          String executedOnDateFormatted = this.getFormattedDate(executedOnDate);
-         String var6 = "%s";
-         Object[] var7 = new Object[]{executedOnDateFormatted};
-         var7 = var7;
-         String var10001 = String.format(var6, Arrays.copyOf(var7, var7.length));
-         Intrinsics.checkNotNullExpressionValue(var10001, "format(format, *args)");
-         executedOnTextBuilder.append(var10001);
+         String format = "%s";
+         Object[] args = new Object[]{executedOnDateFormatted};
+         args = args;
+         String formattedDate = String.format(format, Arrays.copyOf(args, args.length));
+         Intrinsics.checkNotNullExpressionValue(formattedDate, "format(format, *args)");
+         executedOnTextBuilder.append(formattedDate);
       }
 
       if (executedOnDate != null && executedOnOdometer != null) {
@@ -241,16 +241,16 @@ public final class CommonPdfReportUtils {
       if (executedOnOdometer != null) {
          executedOnTextBuilder.append("(");
          ObjectProperty executedOnOdometerProperty = new SimpleObjectProperty<>(executedOnOdometer);
-         String var10000 = this.kilometerMilesUnitSystemWrapper.getFormattedLongBinding(executedOnOdometerProperty, 1000.0, "").get();
-         Intrinsics.checkNotNullExpressionValue(var10000, "kilometerMilesUnitSystem\u2026000.0, \"\")\n        .get()");
-         String executedOnOdometerFormatted = var10000;
+         String formattedOdometer = this.kilometerMilesUnitSystemWrapper.getFormattedLongBinding(executedOnOdometerProperty, 1000.0, "").get();
+         Intrinsics.checkNotNullExpressionValue(formattedOdometer, "kilometerMilesUnitSystem\u2026000.0, \"\")\n        .get()");
+         String executedOnOdometerFormatted = formattedOdometer;
          executedOnTextBuilder.append(executedOnOdometerFormatted);
          executedOnTextBuilder.append(")");
       }
 
-      String var10 = executedOnTextBuilder.toString();
-      Intrinsics.checkNotNullExpressionValue(var10, "executedOnTextBuilder.toString()");
-      return var10;
+      String executedOnText = executedOnTextBuilder.toString();
+      Intrinsics.checkNotNullExpressionValue(executedOnText, "executedOnTextBuilder.toString()");
+      return executedOnText;
    }
 
    @Metadata(

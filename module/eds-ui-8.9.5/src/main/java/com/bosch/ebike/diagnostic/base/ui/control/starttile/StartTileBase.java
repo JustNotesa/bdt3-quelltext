@@ -16,29 +16,29 @@ public interface StartTileBase extends ControlDeactivationImpl {
 
    BdIcon getIcon();
 
-   void setIcon(BdIcon var1);
+   void setIcon(BdIcon icon);
 
    ObjectProperty<Paint> iconFillProperty();
 
    Paint getIconFill();
 
-   void setIconFill(Paint var1);
+   void setIconFill(Paint fill);
 
    StringProperty headingProperty();
 
    String getHeading();
 
-   void setHeading(String var1);
+   void setHeading(String heading);
 
    StringProperty descriptionProperty();
 
    String getDescription();
 
-   void setDescription(String var1);
+   void setDescription(String description);
 
    ObjectProperty<BdButtonProperty> btnDisabledActionProperty();
 
    BdButtonProperty getBtnDisabledActionProperty();
 
-   void setBtnDisabledActionProperty(BdButtonProperty var1);
+   void setBtnDisabledActionProperty(BdButtonProperty bdButtonProperty);
 }

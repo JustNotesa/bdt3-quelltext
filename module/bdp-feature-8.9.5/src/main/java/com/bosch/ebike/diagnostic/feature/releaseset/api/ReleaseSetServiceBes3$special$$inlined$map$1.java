@@ -32,17 +32,17 @@ public final class ReleaseSetServiceBes3$special$$inlined$map$1 implements Flow<
    final Flow $this_unsafeTransform$inlined;
    final ReleaseSetServiceBes3 this$0;
 
-   public ReleaseSetServiceBes3$special$$inlined$map$1(Flow var1, ReleaseSetServiceBes3 var2) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.this$0 = var2;
+   public ReleaseSetServiceBes3$special$$inlined$map$1(Flow flow, ReleaseSetServiceBes3 service) {
+      this.$this_unsafeTransform$inlined = flow;
+      this.this$0 = service;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(new ReleaseSetServiceBes3$special$$inlined$map$1$$2($this$unsafeTransform_u24lambda_u2d0, this.this$0), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

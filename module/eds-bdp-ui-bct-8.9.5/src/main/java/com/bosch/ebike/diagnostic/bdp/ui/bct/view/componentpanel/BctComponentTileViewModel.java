@@ -84,6 +84,6 @@ public class BctComponentTileViewModel extends AbstractBctTileViewModel {
    }
 
    public interface Provider {
-      BctComponentTileViewModel get(BctDomainElement var1);
+      BctComponentTileViewModel get(BctDomainElement bctDomainElement);
    }
 }

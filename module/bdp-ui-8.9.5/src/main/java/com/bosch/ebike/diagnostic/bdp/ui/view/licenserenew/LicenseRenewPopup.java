@@ -30,6 +30,6 @@ public class LicenseRenewPopup extends BdViewPopup<LicenseRenewPopupView, Licens
    }
 
    public interface Provider {
-      LicenseRenewPopup get(Consumer<Boolean> var1, ObjectProperty<LicenseRenewState> var2, Runnable var3);
+      LicenseRenewPopup get(Consumer<Boolean> consumer, ObjectProperty<LicenseRenewState> licenseRenewState, Runnable retryAction);
    }
 }

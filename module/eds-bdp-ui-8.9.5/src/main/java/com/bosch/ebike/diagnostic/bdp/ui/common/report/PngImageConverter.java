@@ -21,5 +21,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface PngImageConverter {
    @Nullable
-   String createBase64String(@Nullable BufferedImage var1);
+   String createBase64String(@Nullable BufferedImage image);
 }

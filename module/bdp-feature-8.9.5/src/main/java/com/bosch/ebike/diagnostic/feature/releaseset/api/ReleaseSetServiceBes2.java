@@ -145,10 +145,10 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       super(CollectionsKt.listOf(bike), display, motor, battery1, battery2, abs);
       this.bike = bike;
       this.obcApi = obcApi;
-      com.bosch.ebike.diagnostic.common.service.AbstractService.Companion var10001 = AbstractService.Companion;
-      Either var10002 = Either.left(ComponentUpdateCheckStatus.PENDING);
-      Intrinsics.checkNotNullExpressionValue(var10002, "left(ComponentUpdateCheckStatus.PENDING)");
-      this._availableReleaseSets = var10001.state(var10002);
+      com.bosch.ebike.diagnostic.common.service.AbstractService.Companion abstractServiceCompanion = AbstractService.Companion;
+      Either pending = Either.left(ComponentUpdateCheckStatus.PENDING);
+      Intrinsics.checkNotNullExpressionValue(pending, "left(ComponentUpdateCheckStatus.PENDING)");
+      this._availableReleaseSets = abstractServiceCompanion.state(pending);
       this.triggerUpdateAgain = AbstractService.Companion.state(false);
    }
 
@@ -182,22 +182,22 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
 
       for (Object item$iv$iv : $i$f$toTypedArray) {
-         Bes2Component var26 = (Bes2Component)item$iv$iv;
-         Collection var12 = destination$iv$iv;
-         var12.add(this.getInfos(var26));
+         Bes2Component component = (Bes2Component)item$iv$iv;
+         Collection destination = destination$iv$iv;
+         destination.add(this.getInfos(component));
       }
 
       List infos = (List)destination$iv$iv;
-      ReleaseSetServiceBes2.Companion var10000 = Companion;
+      ReleaseSetServiceBes2.Companion companion = Companion;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(infos);
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
-      Object[] var10001 = thisCollection$iv$iv.toArray(new Flow[0]);
-      if (var10001 == null) {
+      Object[] flowArrayRaw = thisCollection$iv$iv.toArray(new Flow[0]);
+      if (flowArrayRaw == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
 
-      Flow[] flowArray$iv = (Flow[])var10001;
-      return var10000.ensureAllNotNull$bdp_feature(new ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1(flowArray$iv));
+      Flow[] flowArray$iv = (Flow[])flowArrayRaw;
+      return companion.ensureAllNotNull$bdp_feature(new ReleaseSetServiceBes2$getInfosForComponents$$inlined$combine$1(flowArray$iv));
    }
 
    @Override
@@ -291,8 +291,8 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
    }
 
    static {
-      Bes2Component[] var0 = new Bes2Component[]{Display.INSTANCE, BatteryOne.INSTANCE, BatteryTwo.INSTANCE, ABS.INSTANCE, Motor.INSTANCE};
-      UPDATABLE_COMPONENTS = CollectionsKt.listOf(var0);
+      Bes2Component[] updatableComponents = new Bes2Component[]{Display.INSTANCE, BatteryOne.INSTANCE, BatteryTwo.INSTANCE, ABS.INSTANCE, Motor.INSTANCE};
+      UPDATABLE_COMPONENTS = CollectionsKt.listOf(updatableComponents);
    }
 
    @Metadata(
@@ -399,10 +399,10 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          @Nullable String p2,
          @Nullable Continuation<? super Pair<? extends List<? extends Bes2BikeComponent>, String>> p3
       ) {
-         ReleaseSetServiceBes2.doInit$1 var4 = new ReleaseSetServiceBes2.doInit$1(p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ReleaseSetServiceBes2.doInit$1 lambda = new ReleaseSetServiceBes2.doInit$1(p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -452,7 +452,7 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          FlowCollector $this$transformLatest;
          List infos;
          String applicationId;
@@ -460,29 +460,29 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
             case 0:
                ResultKt.throwOnFailure($result);
                $this$transformLatest = (FlowCollector)this.L$0;
-               Pair var3 = (Pair)this.L$1;
-               infos = (List)var3.component1();
-               applicationId = (String)var3.component2();
+               Pair pair = (Pair)this.L$1;
+               infos = (List)pair.component1();
+               applicationId = (String)pair.component2();
                if (infos == null) {
-                  Either var8 = Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED);
-                  Continuation var10 = this;
+                  Either noBikeConnected = Either.left(ComponentUpdateCheckStatus.NO_BIKE_CONNECTED);
+                  Continuation noBikeConnectedContinuation = this;
                   this.L$0 = null;
                   this.label = 1;
-                  if ($this$transformLatest.emit(var8, var10) == var6) {
-                     return var6;
+                  if ($this$transformLatest.emit(noBikeConnected, noBikeConnectedContinuation) == suspended) {
+                     return suspended;
                   }
 
                   return Unit.INSTANCE;
                }
 
-               Either var10001 = Either.left(ComponentUpdateCheckStatus.CHECKING_FOR_UPDATES);
-               Continuation var10002 = this;
+               Either checkingForUpdates = Either.left(ComponentUpdateCheckStatus.CHECKING_FOR_UPDATES);
+               Continuation checkingContinuation = this;
                this.L$0 = $this$transformLatest;
                this.L$1 = infos;
                this.L$2 = applicationId;
                this.label = 2;
-               if ($this$transformLatest.emit(var10001, var10002) == var6) {
-                  return var6;
+               if ($this$transformLatest.emit(checkingForUpdates, checkingContinuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -502,17 +502,17 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          }
 
          ReleaseSetServiceBes2.access$getLOGGER$cp$ReleaseSetServiceBes2().info("Getting new release sets for bike {} | {}", infos, applicationId);
-         Either var7 = ReleaseSetServiceBes2.access$getObcApi$p(this.this$0)
+         Either releaseSets = ReleaseSetServiceBes2.access$getObcApi$p(this.this$0)
             .getReleaseSets(infos, applicationId)
             .observeLeft(EitherUtils.log(ReleaseSetServiceBes2.access$getLOGGER$cp$ReleaseSetServiceBes2(), "Error fetching release sets"))
             .mapLeft(($a0) -> invokeSuspend$lambda$0((ErrorResult)$a0))
             .mapRight(($a0) -> invokeSuspend$lambda$2(infos, applicationId, (List)$a0));
-         Continuation var9 = this;
+         Continuation releaseSetsContinuation = this;
          this.L$0 = null;
          this.L$1 = null;
          this.L$2 = null;
          this.label = 3;
-         return $this$transformLatest.emit(var7, var9) == var6 ? var6 : Unit.INSTANCE;
+         return $this$transformLatest.emit(releaseSets, releaseSetsContinuation) == suspended ? suspended : Unit.INSTANCE;
       }
 
       @Nullable
@@ -521,10 +521,10 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          @NotNull Pair<? extends List<? extends Bes2BikeComponent>, String> p2,
          @Nullable Continuation<? super Unit> p3
       ) {
-         ReleaseSetServiceBes2.doInit$2 var4 = new ReleaseSetServiceBes2.doInit$2(this.this$0, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         ReleaseSetServiceBes2.doInit$2 lambda = new ReleaseSetServiceBes2.doInit$2(this.this$0, p3);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
 
       private static final ComponentUpdateCheckStatus invokeSuspend$lambda$0(ErrorResult it) {
@@ -540,8 +540,8 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             IbdUpdateReleaseSetBes2 it = (IbdUpdateReleaseSetBes2)item$iv$iv;
-            Collection var12 = destination$iv$iv;
-            var12.add(new IbdUpdateReleaseSetInfoBes2(it, $infos, $applicationId));
+            Collection destination = destination$iv$iv;
+            destination.add(new IbdUpdateReleaseSetInfoBes2(it, $infos, $applicationId));
          }
 
          return (List)destination$iv$iv;
@@ -594,9 +594,9 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
                ResultKt.throwOnFailure($result);
                Either it = (Either)this.L$0;
                it.observeRight(($a0) -> invokeSuspend$lambda$0((List)$a0));
-               MutableStateFlow var10000 = ReleaseSetServiceBes2.access$get_availableReleaseSets$p(this.this$0);
+               MutableStateFlow availableReleaseSets = ReleaseSetServiceBes2.access$get_availableReleaseSets$p(this.this$0);
                Intrinsics.checkNotNullExpressionValue(it, "it");
-               var10000.setValue(it);
+               availableReleaseSets.setValue(it);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -606,9 +606,9 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ReleaseSetServiceBes2.doInit$3 var3 = new ReleaseSetServiceBes2.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ReleaseSetServiceBes2.doInit$3 continuation = new ReleaseSetServiceBes2.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -690,11 +690,11 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
       public final Object invoke(
          @Nullable Bes2BikeComponent p1, @Nullable Bes2DuProductLine p2, @Nullable String p3, @Nullable Continuation<? super Bes2BikeComponentMotor> p4
       ) {
-         ReleaseSetServiceBes2.getInfos$1 var5 = new ReleaseSetServiceBes2.getInfos$1(this.$it, p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         ReleaseSetServiceBes2.getInfos$1 lambda = new ReleaseSetServiceBes2.getInfos$1(this.$it, p4);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -766,12 +766,12 @@ public final class ReleaseSetServiceBes2 extends Bes2CombiningBikeService implem
          @NotNull EConnectedState p4,
          @Nullable Continuation<? super Bes2BikeComponent> p5
       ) {
-         ReleaseSetServiceBes2.getInfos$basicComponentFlow$1 var6 = new ReleaseSetServiceBes2.getInfos$basicComponentFlow$1(this.$it, p5);
-         var6.L$0 = p1;
-         var6.L$1 = p2;
-         var6.L$2 = p3;
-         var6.L$3 = p4;
-         return var6.invokeSuspend(Unit.INSTANCE);
+         ReleaseSetServiceBes2.getInfos$basicComponentFlow$1 lambda = new ReleaseSetServiceBes2.getInfos$basicComponentFlow$1(this.$it, p5);
+         lambda.L$0 = p1;
+         lambda.L$1 = p2;
+         lambda.L$2 = p3;
+         lambda.L$3 = p4;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 }

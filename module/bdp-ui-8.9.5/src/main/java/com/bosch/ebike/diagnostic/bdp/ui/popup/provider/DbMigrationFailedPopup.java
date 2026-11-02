@@ -57,6 +57,6 @@ public class DbMigrationFailedPopup extends BdJavaViewPopup<BdSimplePopupView, B
    }
 
    public interface Provider {
-      DbMigrationFailedPopup get(ErrorResult var1);
+      DbMigrationFailedPopup get(ErrorResult error);
    }
 }

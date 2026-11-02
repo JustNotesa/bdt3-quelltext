@@ -90,11 +90,11 @@ public enum BikeUnits {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.METRIC.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.IMPERIAL.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.UNRECOGNIZED.ordinal()] = 3;
-            $EnumSwitchMapping$0 = var0;
+            int[] switchMapping = new int[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.values().length];
+            switchMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.METRIC.ordinal()] = 1;
+            switchMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.IMPERIAL.ordinal()] = 2;
+            switchMapping[com.bosch.ebike.bes3.messagebus.UnitEnumType.UnitEnum.UNRECOGNIZED.ordinal()] = 3;
+            $EnumSwitchMapping$0 = switchMapping;
          }
       }
    }
@@ -105,11 +105,11 @@ public enum BikeUnits {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.data.BikeUnits.values().length];
-         var0[com.bosch.ebike.diagnostic.data.BikeUnits.METRIC.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.data.BikeUnits.IMPERIAL.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.data.BikeUnits.UNRECOGNIZED.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] switchMapping = new int[com.bosch.ebike.diagnostic.data.BikeUnits.values().length];
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeUnits.METRIC.ordinal()] = 1;
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeUnits.IMPERIAL.ordinal()] = 2;
+         switchMapping[com.bosch.ebike.diagnostic.data.BikeUnits.UNRECOGNIZED.ordinal()] = 3;
+         $EnumSwitchMapping$0 = switchMapping;
       }
    }
 }

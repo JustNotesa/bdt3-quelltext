@@ -35,24 +35,26 @@ public final class ReportService$getFilteredComponentFlow$$inlined$map$1 impleme
    final ReportService this$0;
    final Set $idFilterSet$inlined;
 
-   public ReportService$getFilteredComponentFlow$$inlined$map$1(Flow var1, DiagnosticOverviewComponent var2, ReportService var3, Set var4) {
-      this.$this_unsafeTransform$inlined = var1;
-      this.$component$inlined = var2;
-      this.this$0 = var3;
-      this.$idFilterSet$inlined = var4;
+   public ReportService$getFilteredComponentFlow$$inlined$map$1(
+      Flow sourceFlow, DiagnosticOverviewComponent component, ReportService reportService, Set idFilterSet
+   ) {
+      this.$this_unsafeTransform$inlined = sourceFlow;
+      this.$component$inlined = component;
+      this.this$0 = reportService;
+      this.$idFilterSet$inlined = idFilterSet;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$unsafeTransform_u24lambda_u2d0 = collector;
-      Object var10000 = this.$this_unsafeTransform$inlined
+      Object collectResult = this.$this_unsafeTransform$inlined
          .collect(
             new ReportService$getFilteredComponentFlow$$inlined$map$1$$2(
                $this$unsafeTransform_u24lambda_u2d0, this.$component$inlined, this.this$0, this.$idFilterSet$inlined
             ),
             $completion
          );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return collectResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collectResult : Unit.INSTANCE;
    }
 }

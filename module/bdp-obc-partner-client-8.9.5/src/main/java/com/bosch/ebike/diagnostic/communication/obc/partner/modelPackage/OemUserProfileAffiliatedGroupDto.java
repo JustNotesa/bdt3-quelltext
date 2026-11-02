@@ -78,16 +78,16 @@ public final class OemUserProfileAffiliatedGroupDto {
       return new OemUserProfileAffiliatedGroupDto(name, oems);
    }
 
-   public static OemUserProfileAffiliatedGroupDto copy$default(OemUserProfileAffiliatedGroupDto var0, String var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.name;
+   public static OemUserProfileAffiliatedGroupDto copy$default(OemUserProfileAffiliatedGroupDto self, String name, List oems, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         name = self.name;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.oems;
+      if ((mask & 2) != 0) {
+         oems = self.oems;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(name, oems);
    }
 
    @NotNull
@@ -106,10 +106,10 @@ public final class OemUserProfileAffiliatedGroupDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof OemUserProfileAffiliatedGroupDto var2)) {
+      } else if (!(other instanceof OemUserProfileAffiliatedGroupDto otherOemUserProfileAffiliatedGroupDto)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.name, var2.name) ? false : Intrinsics.areEqual(this.oems, var2.oems);
+         return !Intrinsics.areEqual(this.name, otherOemUserProfileAffiliatedGroupDto.name) ? false : Intrinsics.areEqual(this.oems, otherOemUserProfileAffiliatedGroupDto.oems);
       }
    }
 }

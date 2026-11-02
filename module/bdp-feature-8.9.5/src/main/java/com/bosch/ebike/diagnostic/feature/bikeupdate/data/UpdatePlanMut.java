@@ -79,33 +79,33 @@ public final class UpdatePlanMut {
       Iterable $this$associateByTo$iv$iv$iv = $this$mapValuesTo$iv$iv.entrySet();
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
-         Object var16;
-         Map var17;
+         Object componentId;
+         Map targetMap;
          ComponentPlanState state;
-         Object var24;
+         Object typeValue;
          label17: {
             Entry it$iv$iv = (Entry)element$iv$iv$iv;
-            Map var13 = destination$iv$iv;
-            var24 = it$iv$iv.getKey();
-            Entry var15 = (Entry)element$iv$iv$iv;
-            var16 = var24;
-            var17 = var13;
-            IbdUpdateComponentId c = (IbdUpdateComponentId)var15.getKey();
-            state = (ComponentPlanState)var15.getValue();
-            var24 = (BikeUpdateComponentInfo)it.get(c);
-            if (var24 != null) {
-               TYPE_VARIANT var23 = ((BikeUpdateComponentInfo)var24).getTypeVariant();
-               if (var23 != null) {
-                  var24 = var23.getType();
+            Map destinationMap = destination$iv$iv;
+            typeValue = it$iv$iv.getKey();
+            Entry entry = (Entry)element$iv$iv$iv;
+            componentId = typeValue;
+            targetMap = destinationMap;
+            IbdUpdateComponentId c = (IbdUpdateComponentId)entry.getKey();
+            state = (ComponentPlanState)entry.getValue();
+            typeValue = (BikeUpdateComponentInfo)it.get(c);
+            if (typeValue != null) {
+               TYPE_VARIANT typeVariant = ((BikeUpdateComponentInfo)typeValue).getTypeVariant();
+               if (typeVariant != null) {
+                  typeValue = typeVariant.getType();
                   break label17;
                }
             }
 
-            var24 = null;
+            typeValue = null;
          }
 
-         Pair var21 = TuplesKt.to(state, var24);
-         var17.put(var16, var21);
+         Pair statePair = TuplesKt.to(state, typeValue);
+         targetMap.put(componentId, statePair);
       }
 
       return destination$iv$iv;
@@ -118,50 +118,50 @@ public final class UpdatePlanMut {
       }
    }
 
-   private static final BikeUpdateComponentInfo update$lambda$2(BikeUpdateComponentInfo $info, IbdUpdateComponentId var1, BikeUpdateComponentInfo old) {
-      Intrinsics.checkNotNullParameter(var1, "<anonymous parameter 0>");
-      BikeUpdateComponentInfo var3 = old;
-      BikeUpdateComponentInfo var10000;
-      if (var3 == null) {
-         var10000 = $info.getConnectedState().getConnected() ? $info : (BikeUpdateComponentInfo)null;
-      } else if (var3 instanceof BikeUpdateComponentInfoBes2) {
-         var10000 = $info;
+   private static final BikeUpdateComponentInfo update$lambda$2(BikeUpdateComponentInfo $info, IbdUpdateComponentId componentId, BikeUpdateComponentInfo old) {
+      Intrinsics.checkNotNullParameter(componentId, "<anonymous parameter 0>");
+      BikeUpdateComponentInfo oldInfo = old;
+      BikeUpdateComponentInfo result;
+      if (oldInfo == null) {
+         result = $info.getConnectedState().getConnected() ? $info : (BikeUpdateComponentInfo)null;
+      } else if (oldInfo instanceof BikeUpdateComponentInfoBes2) {
+         result = $info;
       } else {
-         if (!(var3 instanceof BikeUpdateComponentInfoBes3)) {
+         if (!(oldInfo instanceof BikeUpdateComponentInfoBes3)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         BikeUpdateComponentInfo var4 = $info;
-         if (var4 instanceof BikeUpdateComponentInfoBes2) {
-            var10000 = $info;
+         BikeUpdateComponentInfo currentInfo = $info;
+         if (currentInfo instanceof BikeUpdateComponentInfoBes2) {
+            result = $info;
          } else {
-            if (!(var4 instanceof BikeUpdateComponentInfoBes3)) {
+            if (!(currentInfo instanceof BikeUpdateComponentInfoBes3)) {
                throw new NoWhenBranchMatchedException();
             }
 
 
-            EConnectedState var10002 = ((BikeUpdateComponentInfoBes3)$info).getConnectedState();
-            TYPE_VARIANT var10003 = ((BikeUpdateComponentInfoBes3)$info).getTypeVariant();
-            String var10004 = ((BikeUpdateComponentInfoBes3)$info).getProductCode();
-            if (var10004 == null) {
-               var10004 = ((BikeUpdateComponentInfoBes3)old).getProductCode();
+            EConnectedState connectedState = ((BikeUpdateComponentInfoBes3)$info).getConnectedState();
+            TYPE_VARIANT typeVariant = ((BikeUpdateComponentInfoBes3)$info).getTypeVariant();
+            String productCode = ((BikeUpdateComponentInfoBes3)$info).getProductCode();
+            if (productCode == null) {
+               productCode = ((BikeUpdateComponentInfoBes3)old).getProductCode();
             }
 
-            Semver var10005 = ((BikeUpdateComponentInfoBes3)$info).getSoftwareVersion();
-            if (var10005 == null) {
-               var10005 = ((BikeUpdateComponentInfoBes3)old).getSoftwareVersion();
+            Semver softwareVersion = ((BikeUpdateComponentInfoBes3)$info).getSoftwareVersion();
+            if (softwareVersion == null) {
+               softwareVersion = ((BikeUpdateComponentInfoBes3)old).getSoftwareVersion();
             }
 
-            Semver var10006 = ((BikeUpdateComponentInfoBes3)$info).getHardwareSoftwareVersion();
-            if (var10006 == null) {
-               var10006 = ((BikeUpdateComponentInfoBes3)old).getHardwareSoftwareVersion();
+            Semver hardwareSoftwareVersion = ((BikeUpdateComponentInfoBes3)$info).getHardwareSoftwareVersion();
+            if (hardwareSoftwareVersion == null) {
+               hardwareSoftwareVersion = ((BikeUpdateComponentInfoBes3)old).getHardwareSoftwareVersion();
             }
 
-            var10000 = new BikeUpdateComponentInfoBes3(var10002, var10003, var10004, var10005, var10006);
-            var10000 = var10000;
+            result = new BikeUpdateComponentInfoBes3(connectedState, typeVariant, productCode, softwareVersion, hardwareSoftwareVersion);
+            result = result;
          }
       }
 
-      return var10000;
+      return result;
    }
 }

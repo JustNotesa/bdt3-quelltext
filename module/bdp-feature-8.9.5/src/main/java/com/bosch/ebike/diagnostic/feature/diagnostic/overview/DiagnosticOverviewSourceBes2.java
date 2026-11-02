@@ -107,11 +107,11 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.values().length];
+         mapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.DISCONNECTED.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.APPLICATION.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.common.common.data.EConnectedState.BOOTLOADER.ordinal()] = 3;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -162,84 +162,84 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
       Iterable flows$iv = this.readComponentDependencies(base);
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList(flows$iv);
       Collection thisCollection$iv$iv = $this$toTypedArray$iv$iv;
-      Object[] var10000 = thisCollection$iv$iv.toArray(new Flow[0]);
-      if (var10000 == null) {
+      Object[] flowArrayRaw = thisCollection$iv$iv.toArray(new Flow[0]);
+      if (flowArrayRaw == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
 
-      Flow[] flowArray$iv = (Flow[])var10000;
+      Flow[] flowArray$iv = (Flow[])flowArrayRaw;
       return new DiagnosticOverviewSourceBes2$createComponent$$inlined$combine$1(flowArray$iv, this, base, type, service);
    }
 
    private final Set<Flow<?>> readComponentDependencies(Bes2Component $this$readComponentDependencies) {
       Bes2ComponentInformationService service = this.getInformationService($this$readComponentDependencies);
-      Flow<?>[] var3 = new Flow<?>[]{
+      Flow<?>[] dependencies = new Flow<?>[]{
          service.getTypeVariant(),
          service.getConnectedState(),
          this.productNameService.productNames($this$readComponentDependencies),
          service.getSerialNumber(),
          service.getIssues()
       };
-      return SetsKt.<Flow<?>>plus(SetsKt.<Flow<?>>setOf(var3), this.componentRuntimeStatesDependencies($this$readComponentDependencies));
+      return SetsKt.<Flow<?>>plus(SetsKt.<Flow<?>>setOf(dependencies), this.componentRuntimeStatesDependencies($this$readComponentDependencies));
    }
 
    private final Bes2DiagnosticOverviewComponent readComponent(Bes2Component base, TYPE_VARIANT fallbackType, Bes2BasicComponentInformationService service) {
-      Bes2DiagnosticOverviewComponent var10000;
-      String var10003 = base.toString();
-      TYPE_VARIANT var10004 = service.getTypeVariant().getValue();
-      if (var10004 == null) {
-         var10004 = fallbackType;
+      Bes2DiagnosticOverviewComponent diagnosticComponent;
+      String idStr = base.toString();
+      TYPE_VARIANT type = service.getTypeVariant().getValue();
+      if (type == null) {
+         type = fallbackType;
       }
 
-      boolean var10005 = EConnectedState.Companion.isConnected(service.getConnectedState().getValue());
-      ProductName var10007 = this.productNameService.getProductNameNow(base);
-      List var10008 = this.componentRuntimeStates(service);
-      List var10009 = service.getIssues().getValue();
-      if (var10009 == null) {
-         var10009 = CollectionsKt.emptyList();
+      boolean connected = EConnectedState.Companion.isConnected(service.getConnectedState().getValue());
+      ProductName productName = this.productNameService.getProductNameNow(base);
+      List runtimeStates = this.componentRuntimeStates(service);
+      List issues = service.getIssues().getValue();
+      if (issues == null) {
+         issues = CollectionsKt.emptyList();
       }
 
-      boolean var10010 = this.checkIfUpdateIsAvailableForComponent(base);
-      String var10011 = service.getSerialNumber().getValue();
-      if (var10011 == null) {
-         var10011 = "";
+      boolean updateAvailable = this.checkIfUpdateIsAvailableForComponent(base);
+      String serialNumber = service.getSerialNumber().getValue();
+      if (serialNumber == null) {
+         serialNumber = "";
       }
 
-      var10000 = new Bes2DiagnosticOverviewComponent(base, var10003, var10004, var10005, null, var10007, var10008, var10009, var10010, var10011);
-      return var10000;
+      diagnosticComponent = new Bes2DiagnosticOverviewComponent(base, idStr, type, connected, null, productName, runtimeStates, issues, updateAvailable, serialNumber);
+      return diagnosticComponent;
    }
 
    private final boolean checkIfUpdateIsAvailableForComponent(Bes2Component component) {
-      Either var10000 = (Either)this.releaseSetService.getAvailableReleaseSets().getValue();
-      Object var10001 = var10000
+      Either releaseSets = (Either)this.releaseSetService.getAvailableReleaseSets().getValue();
+      Object updateAvailable = releaseSets
          .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6(component, (List)$a0))
          .observeLeft(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$7((ComponentUpdateCheckStatus)$a0))
          .orElse(false);
-      Intrinsics.checkNotNullExpressionValue(var10001, "releaseSetService.availa\u2026, it)\n    }.orElse(false)");
-      return (Boolean)var10001;
+      Intrinsics.checkNotNullExpressionValue(updateAvailable, "releaseSetService.availa\u2026, it)\n    }.orElse(false)");
+      return (Boolean)updateAvailable;
    }
 
    private final Set<Flow<?>> componentRuntimeStatesDependencies(Bes2Component $this$componentRuntimeStatesDependencies) {
       Bes2ComponentInformationService service = this.getInformationService($this$componentRuntimeStatesDependencies);
-      Bes2ComponentInformationService var4 = service;
-      Set var10000;
-      if (var4 instanceof Bes2MotorInformationService) {
-         StateFlow[] var5 = new StateFlow[]{((Bes2MotorInformationService)service).getApplicationId(), ((Bes2MotorInformationService)service).getLocked()};
-         var10000 = SetsKt.setOf(var5);
+      Bes2ComponentInformationService componentInfoService = service;
+      Set componentSpecificDependenciesRaw;
+      if (componentInfoService instanceof Bes2MotorInformationService) {
+         StateFlow[] motorSpecificFlows = new StateFlow[]{((Bes2MotorInformationService)service).getApplicationId(), ((Bes2MotorInformationService)service).getLocked()};
+         componentSpecificDependenciesRaw = SetsKt.setOf(motorSpecificFlows);
       } else {
-         var10000 = var4 instanceof Bes2BatteryInformationService ? SetsKt.setOf(((Bes2BatteryInformationService)service).getDeactivated()) : SetsKt.emptySet();
+         componentSpecificDependenciesRaw = componentInfoService instanceof Bes2BatteryInformationService ? SetsKt.setOf(((Bes2BatteryInformationService)service).getDeactivated()) : SetsKt.emptySet();
       }
 
-      Set componentSpecificDependencies = var10000;
-      StateFlow[] var6 = new StateFlow[]{service.getConnectedState(), service.isSampleHardware(), service.isSampleSoftware()};
-      return SetsKt.plus(SetsKt.setOf(var6), componentSpecificDependencies);
+      Set componentSpecificDependencies = componentSpecificDependenciesRaw;
+      StateFlow[] commonFlows = new StateFlow[]{service.getConnectedState(), service.isSampleHardware(), service.isSampleSoftware()};
+      return SetsKt.plus(SetsKt.setOf(commonFlows), componentSpecificDependencies);
    }
 
    private final List<ComponentRuntimeState> componentRuntimeStates(Bes2BasicComponentInformationService service) {
       List fromConnectionState;
       List fromSampleHw;
       List fromSampleSw;
-      List var9;
+      List fromNotConfiguredRaw;
       label57: {
          fromConnectionState = switch (DiagnosticOverviewSourceBes2.WhenMappings.$EnumSwitchMapping$0[service.getConnectedState().getValue().ordinal()]) {
             case 1 -> CollectionsKt.listOf(ComponentRuntimeState.MISSING);
@@ -256,15 +256,15 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
          if (service instanceof Bes2MotorInformationService) {
             CharSequence fromLocked = ((Bes2MotorInformationService)service).getApplicationId().getValue();
             if ((fromLocked == null || fromLocked.length() == 0) && service.getConnectedState().getValue() == EConnectedState.APPLICATION) {
-               var9 = CollectionsKt.listOf(ComponentRuntimeState.NOT_CONFIGURED);
+               fromNotConfiguredRaw = CollectionsKt.listOf(ComponentRuntimeState.NOT_CONFIGURED);
                break label57;
             }
          }
 
-         var9 = CollectionsKt.emptyList();
+         fromNotConfiguredRaw = CollectionsKt.emptyList();
       }
 
-      List fromNotConfigured = var9;
+      List fromNotConfigured = fromNotConfiguredRaw;
       List fromLocked = service instanceof Bes2MotorInformationService
             && Intrinsics.areEqual(((Bes2MotorInformationService)service).getLocked().getValue(), true)
          ? CollectionsKt.listOf(ComponentRuntimeState.LOCKED)
@@ -305,42 +305,42 @@ public final class DiagnosticOverviewSourceBes2 extends Bes2CombiningBikeService
 
    private static final Boolean checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4(Bes2Component $component, Map it) {
       Intrinsics.checkNotNullParameter($component, "$component");
-      List var10000 = (List)it.get(new IbdUpdateComponentIdBes2($component));
-      return var10000 != null ? !var10000.isEmpty() : false;
+      List componentUpdates = (List)it.get(new IbdUpdateComponentIdBes2($component));
+      return componentUpdates != null ? !componentUpdates.isEmpty() : false;
    }
 
    private static final Boolean checkIfUpdateIsAvailableForComponent$lambda$6(Bes2Component $component, List ibdUpdateInfos) {
       Intrinsics.checkNotNullParameter($component, "$component");
       Intrinsics.checkNotNullExpressionValue(ibdUpdateInfos, "ibdUpdateInfos");
       var $this$any$iv = ibdUpdateInfos;
-      boolean var8;
+      boolean updateAvailable;
       if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
-         var8 = false;
+         updateAvailable = false;
       } else {
-         Iterator var4 = $this$any$iv.iterator();
+         Iterator iterator = $this$any$iv.iterator();
 
          while (true) {
-            if (!var4.hasNext()) {
-               var8 = false;
+            if (!iterator.hasNext()) {
+               updateAvailable = false;
                break;
             }
 
-            Object element$iv = var4.next();
+            Object element$iv = iterator.next();
             IbdUpdateReleaseSetInfoBes2 ibdUpdateReleaseSetInfo = (IbdUpdateReleaseSetInfoBes2)element$iv;
-            Object var10000 = ibdUpdateReleaseSetInfo.getWithoutSamegradesExceptComponentInBootloaderMode()
+            Object releaseSetHasUpdate = ibdUpdateReleaseSetInfo.getWithoutSamegradesExceptComponentInBootloaderMode()
                .andThen(DiagnosticOverviewSourceBes2::checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$3)
                .mapRight(($a0) -> checkIfUpdateIsAvailableForComponent$lambda$6$lambda$5$lambda$4($component, (Map)$a0))
                .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Could not resolve release set info"))
                .orElse(false);
-            Intrinsics.checkNotNullExpressionValue(var10000, "ibdUpdateReleaseSetInfo\n\u2026\n          .orElse(false)");
-            if ((Boolean)var10000) {
-               var8 = true;
+            Intrinsics.checkNotNullExpressionValue(releaseSetHasUpdate, "ibdUpdateReleaseSetInfo\n\u2026\n          .orElse(false)");
+            if ((Boolean)releaseSetHasUpdate) {
+               updateAvailable = true;
                break;
             }
          }
       }
 
-      return var8;
+      return updateAvailable;
    }
 
    private static final void checkIfUpdateIsAvailableForComponent$lambda$7(ComponentUpdateCheckStatus it) {

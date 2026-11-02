@@ -78,16 +78,16 @@ public final class Bes2BuiDateTime {
       return new Bes2BuiDateTime(date, time);
    }
 
-   public static Bes2BuiDateTime copy$default(Bes2BuiDateTime var0, LocalDate var1, LocalTime var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.date;
+   public static Bes2BuiDateTime copy$default(Bes2BuiDateTime this$0, LocalDate date, LocalTime time, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         date = this$0.date;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.time;
+      if ((mask & 2) != 0) {
+         time = this$0.time;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(date, time);
    }
 
    @NotNull
@@ -106,10 +106,10 @@ public final class Bes2BuiDateTime {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2BuiDateTime var2)) {
+      } else if (!(other instanceof Bes2BuiDateTime otherBes2BuiDateTime)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.date, var2.date) ? false : Intrinsics.areEqual(this.time, var2.time);
+         return !Intrinsics.areEqual(this.date, otherBes2BuiDateTime.date) ? false : Intrinsics.areEqual(this.time, otherBes2BuiDateTime.time);
       }
    }
 }

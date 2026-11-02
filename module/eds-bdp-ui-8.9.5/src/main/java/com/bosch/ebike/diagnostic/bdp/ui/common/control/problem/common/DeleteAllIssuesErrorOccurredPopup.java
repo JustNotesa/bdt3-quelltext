@@ -42,7 +42,7 @@ public class DeleteAllIssuesErrorOccurredPopup extends BdJavaViewPopup<BdSimpleP
    }
 
    public interface Provider {
-      DeleteAllIssuesErrorOccurredPopup get(Runnable var1);
+      DeleteAllIssuesErrorOccurredPopup get(Runnable deleteAllIssues);
    }
 
    @Bundle(tag = "diagnostic", prefix = "ProblemDiagnosticView")

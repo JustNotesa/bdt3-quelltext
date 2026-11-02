@@ -68,10 +68,10 @@ public final class DiagnosticDetailsService extends AbstractService {
    @NotNull
    public final Flow<DiagnosticDetails> getDetailsFlow(@NotNull DiagnosticOverviewComponent base) {
       Intrinsics.checkNotNullParameter(base, "base");
-      DiagnosticOverviewComponent var2 = base;
-      return var2 instanceof Bes2DiagnosticOverviewComponent
+      DiagnosticOverviewComponent overviewComponent = base;
+      return overviewComponent instanceof Bes2DiagnosticOverviewComponent
          ? this.bes2.getDetailsFlow((Bes2DiagnosticOverviewComponent)base)
-         : (var2 instanceof Bes3DiagnosticOverviewComponent ? this.bes3.getDetailsFlow((Bes3DiagnosticOverviewComponent)base) : FlowKt.flowOf());
+         : (overviewComponent instanceof Bes3DiagnosticOverviewComponent ? this.bes3.getDetailsFlow((Bes3DiagnosticOverviewComponent)base) : FlowKt.flowOf());
    }
 
    @Override

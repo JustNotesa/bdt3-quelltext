@@ -49,17 +49,17 @@ public final class SystemInformationLogService {
 
    public final synchronized void log(@NotNull String text) {
       Intrinsics.checkNotNullParameter(text, "text");
-      Path var10002 = LOGFILE_PATH;
+      Path logFilePath = LOGFILE_PATH;
       Intrinsics.checkNotNullExpressionValue(LOGFILE_PATH, "LOGFILE_PATH");
-      File file = new File(var10002.toAbsolutePath().toString());
+      File file = new File(logFilePath.toAbsolutePath().toString());
       KotlinBruecke.FilesKt_appendText$default(
          file, LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME) + " " + text + "\n", null, 2, null
       );
    }
 
    static {
-      String var10000 = System.getenv("PROGRAMDATA");
-      String[] var0 = new String[]{"BoschDiagnosticTool3", "data", "HW-ID.log"};
-      LOGFILE_PATH = Paths.get(var10000, var0);
+      String programData = System.getenv("PROGRAMDATA");
+      String[] logFilePathParts = new String[]{"BoschDiagnosticTool3", "data", "HW-ID.log"};
+      LOGFILE_PATH = Paths.get(programData, logFilePathParts);
    }
 }

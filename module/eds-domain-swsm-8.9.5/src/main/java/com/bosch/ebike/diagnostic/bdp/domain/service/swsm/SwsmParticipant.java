@@ -59,11 +59,11 @@ public class SwsmParticipant extends LegacyParticipant {
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(SwsmService delegate) {
       Intrinsics.checkNotNullParameter(delegate, "delegate");
-      AddressBook var10001 = Swsm.INSTANCE;
-      Swsm.DataPoints[] var2 = new Swsm.DataPoints[]{
+      AddressBook addressBook = Swsm.INSTANCE;
+      Swsm.DataPoints[] dataPoints = new Swsm.DataPoints[]{
          Swsm.DataPoints.Role.INSTANCE, Swsm.DataPoints.SerialNumber.INSTANCE, Swsm.DataPoints.ExpirationDate.INSTANCE
       };
-      return (T)((List)(CollectionsKt.listOf(var2)));
+      return (T)((List)(CollectionsKt.listOf(dataPoints)));
    }
 
    @NotNull
@@ -195,9 +195,9 @@ public class SwsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SwsmParticipant.doInit$1$3 var3 = new SwsmParticipant.doInit$1$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SwsmParticipant.doInit$1$3 continuation = new SwsmParticipant.doInit$1$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -250,9 +250,9 @@ public class SwsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SwsmParticipant.doInit$1$4 var3 = new SwsmParticipant.doInit$1$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SwsmParticipant.doInit$1$4 continuation = new SwsmParticipant.doInit$1$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -305,9 +305,9 @@ public class SwsmParticipant extends LegacyParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         SwsmParticipant.doInit$1$5 var3 = new SwsmParticipant.doInit$1$5(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         SwsmParticipant.doInit$1$5 continuation = new SwsmParticipant.doInit$1$5(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

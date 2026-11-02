@@ -63,9 +63,9 @@ public final class SoftwareComponentCreateJsonApiResource {
    }
 
    public SoftwareComponentCreateJsonApiResource(
-      SoftwareComponentType var1, CreateSoftwareComponentRestModel var2, String var3, int var4, DefaultConstructorMarker var5
+      SoftwareComponentType type, CreateSoftwareComponentRestModel attributes, String id, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var4 & 4) != 0 ? null : var3));
+      this(type, attributes, ((mask & 4) != 0 ? null : id));
    }
 
    @NotNull
@@ -110,21 +110,21 @@ public final class SoftwareComponentCreateJsonApiResource {
    }
 
    public static SoftwareComponentCreateJsonApiResource copy$default(
-      SoftwareComponentCreateJsonApiResource var0, SoftwareComponentType var1, CreateSoftwareComponentRestModel var2, String var3, int var4, Object var5
+      SoftwareComponentCreateJsonApiResource self, SoftwareComponentType type, CreateSoftwareComponentRestModel attributes, String id, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = self.type;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.attributes;
+      if ((mask & 2) != 0) {
+         attributes = self.attributes;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.id;
+      if ((mask & 4) != 0) {
+         id = self.id;
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(type, attributes, id);
    }
 
    @NotNull
@@ -147,11 +147,11 @@ public final class SoftwareComponentCreateJsonApiResource {
       } else if (!(other instanceof SoftwareComponentCreateJsonApiResource)) {
          return false;
       } else {
-         SoftwareComponentCreateJsonApiResource var2 = (SoftwareComponentCreateJsonApiResource)other;
-         if (this.type != var2.type) {
+         SoftwareComponentCreateJsonApiResource otherResource = (SoftwareComponentCreateJsonApiResource)other;
+         if (this.type != otherResource.type) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.attributes, var2.attributes) ? false : Intrinsics.areEqual(this.id, var2.id);
+            return !Intrinsics.areEqual(this.attributes, otherResource.attributes) ? false : Intrinsics.areEqual(this.id, otherResource.id);
          }
       }
    }

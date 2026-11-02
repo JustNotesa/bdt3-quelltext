@@ -103,16 +103,16 @@ public sealed interface BikeIdentifier permits BikeIdentifier.Bes2BikeIdentifier
          return new BikeIdentifier.Bes2BikeIdentifier(bduSerialNumber, bduPartNumber);
       }
 
-      public static BikeIdentifier.Bes2BikeIdentifier copy$default(BikeIdentifier.Bes2BikeIdentifier var0, String var1, String var2, int var3, Object var4) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.bduSerialNumber;
+      public static BikeIdentifier.Bes2BikeIdentifier copy$default(BikeIdentifier.Bes2BikeIdentifier this$0, String bduSerialNumber, String bduPartNumber, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            bduSerialNumber = this$0.bduSerialNumber;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.bduPartNumber;
+         if ((mask & 2) != 0) {
+            bduPartNumber = this$0.bduPartNumber;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(bduSerialNumber, bduPartNumber);
       }
 
       @NotNull
@@ -131,10 +131,10 @@ public sealed interface BikeIdentifier permits BikeIdentifier.Bes2BikeIdentifier
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof BikeIdentifier.Bes2BikeIdentifier var2)) {
+         } else if (!(other instanceof BikeIdentifier.Bes2BikeIdentifier otherBes2BikeIdentifier)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.bduSerialNumber, var2.bduSerialNumber) ? false : Intrinsics.areEqual(this.bduPartNumber, var2.bduPartNumber);
+            return !Intrinsics.areEqual(this.bduSerialNumber, otherBes2BikeIdentifier.bduSerialNumber) ? false : Intrinsics.areEqual(this.bduPartNumber, otherBes2BikeIdentifier.bduPartNumber);
          }
       }
    }
@@ -184,9 +184,9 @@ public sealed interface BikeIdentifier permits BikeIdentifier.Bes2BikeIdentifier
       @NotNull
       @Override
       public String asString() {
-         String var10000 = this.sessionId.toString();
-         Intrinsics.checkNotNullExpressionValue(var10000, "sessionId.toString()");
-         return var10000;
+         String sessionIdString = this.sessionId.toString();
+         Intrinsics.checkNotNullExpressionValue(sessionIdString, "sessionId.toString()");
+         return sessionIdString;
       }
 
       @NotNull
@@ -200,12 +200,12 @@ public sealed interface BikeIdentifier permits BikeIdentifier.Bes2BikeIdentifier
          return new BikeIdentifier.Bes3BikeIdentifier(sessionId);
       }
 
-      public static BikeIdentifier.Bes3BikeIdentifier copy$default(BikeIdentifier.Bes3BikeIdentifier var0, UUID var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.sessionId;
+      public static BikeIdentifier.Bes3BikeIdentifier copy$default(BikeIdentifier.Bes3BikeIdentifier this$0, UUID sessionId, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            sessionId = this$0.sessionId;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(sessionId);
       }
 
       @NotNull
@@ -224,7 +224,7 @@ public sealed interface BikeIdentifier permits BikeIdentifier.Bes2BikeIdentifier
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof BikeIdentifier.Bes3BikeIdentifier var2) ? false : Intrinsics.areEqual(this.sessionId, var2.sessionId);
+            return !(other instanceof BikeIdentifier.Bes3BikeIdentifier otherBes3BikeIdentifier) ? false : Intrinsics.areEqual(this.sessionId, otherBes3BikeIdentifier.sessionId);
          }
       }
    }

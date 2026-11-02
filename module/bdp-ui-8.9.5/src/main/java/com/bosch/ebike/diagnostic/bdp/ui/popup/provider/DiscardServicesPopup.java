@@ -45,6 +45,6 @@ public class DiscardServicesPopup extends BdJavaViewPopup<BdSimplePopupView, BdS
    }
 
    public interface Provider {
-      DiscardServicesPopup get(Consumer<Boolean> var1);
+      DiscardServicesPopup get(Consumer<Boolean> consumer);
    }
 }

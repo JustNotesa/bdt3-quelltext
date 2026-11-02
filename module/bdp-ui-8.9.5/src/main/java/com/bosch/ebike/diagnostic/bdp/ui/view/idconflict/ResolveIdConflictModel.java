@@ -111,23 +111,23 @@ public final class ResolveIdConflictModel extends BdModel {
    }
 
    private final void atLeastOneServiceBookEntryExists(UUID brcBikeId, UUID bduBikeId, Function1<? super Boolean, Unit> onEntryChecksDone) {
-      CompletableFuture<Either<ErrorResult, Boolean>> var10000;
+      CompletableFuture<Either<ErrorResult, Boolean>> entriesExistFuture;
       if (brcBikeId != null) {
-         var10000 = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, brcBikeId);
+         entriesExistFuture = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, brcBikeId);
       } else {
-         var10000 = CompletableFuture.completedFuture(Either.right(false));
-         Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(\n      Either.right(false))");
+         entriesExistFuture = CompletableFuture.completedFuture(Either.right(false));
+         Intrinsics.checkNotNullExpressionValue(entriesExistFuture, "completedFuture(\n      Either.right(false))");
       }
 
-      CompletableFuture<Either<ErrorResult, Boolean>> brcEntriesExistFuture = var10000;
+      CompletableFuture<Either<ErrorResult, Boolean>> brcEntriesExistFuture = entriesExistFuture;
       if (bduBikeId != null) {
-         var10000 = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, bduBikeId);
+         entriesExistFuture = this.bus.rpcAsync(IsServiceBookNonEmptyForId.INSTANCE, bduBikeId);
       } else {
-         var10000 = CompletableFuture.completedFuture(Either.right(false));
-         Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(\n      Either.right(false))");
+         entriesExistFuture = CompletableFuture.completedFuture(Either.right(false));
+         Intrinsics.checkNotNullExpressionValue(entriesExistFuture, "completedFuture(\n      Either.right(false))");
       }
 
-      CompletableFuture<Either<ErrorResult, Boolean>> bduEntriesExistFuture = var10000;
+      CompletableFuture<Either<ErrorResult, Boolean>> bduEntriesExistFuture = entriesExistFuture;
       // Kotlin-Methodenreferenz mit eingefangenem onEntryChecksDone: im Bytecode ein invokedynamic
       // accept:(Lkotlin/jvm/functions/Function1;)Ljava/util/function/BiConsumer; -> hier als Lambda.
       brcEntriesExistFuture.thenAcceptBoth(
@@ -141,7 +141,7 @@ public final class ResolveIdConflictModel extends BdModel {
    private static final void atLeastOneServiceBookEntryExists$lambda$0(
       Function1 $onEntryChecksDone, Either<ErrorResult, Boolean> brcEntriesExistResult, Either<ErrorResult, Boolean> bduEntriesExistResult
    ) {
-      boolean var10001;
+      boolean entriesExist;
       label12: {
          Intrinsics.checkNotNullParameter($onEntryChecksDone, "$onEntryChecksDone");
          Boolean entriesExistForBrc = brcEntriesExistResult.orElse(false);
@@ -150,15 +150,15 @@ public final class ResolveIdConflictModel extends BdModel {
          if (!entriesExistForBdu) {
             Intrinsics.checkNotNullExpressionValue(entriesExistForBrc, "entriesExistForBrc");
             if (!entriesExistForBrc) {
-               var10001 = false;
+               entriesExist = false;
                break label12;
             }
          }
 
-         var10001 = true;
+         entriesExist = true;
       }
 
-      $onEntryChecksDone.invoke(var10001);
+      $onEntryChecksDone.invoke(entriesExist);
    }
 
    public static final boolean access$isEmptyId(ResolveIdConflictModel $this, UUID id) {
@@ -217,15 +217,15 @@ public final class ResolveIdConflictModel extends BdModel {
 
       public final void invoke(boolean entriesExist) {
          boolean brcIsNew = ResolveIdConflictModel.access$isEmptyId(this.this$0, this.$brcBikeId);
-         boolean var10000;
+         boolean bduIsNewRaw;
          if (this.$odometer != null) {
             long it = this.$odometer.longValue();
-            var10000 = it <= 5000L;
+            bduIsNewRaw = it <= 5000L;
          } else {
-            var10000 = false;
+            bduIsNewRaw = false;
          }
 
-         boolean bduIsNew = var10000;
+         boolean bduIsNew = bduIsNewRaw;
          boolean brcOrBduIsNew = brcIsNew || bduIsNew;
          this.this$0.getServiceBookWillBeDeactivated().setValue(entriesExist && !brcOrBduIsNew);
          this.this$0.getServiceBookWillBeTransferred().setValue(entriesExist && brcOrBduIsNew);

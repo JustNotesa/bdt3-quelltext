@@ -38,6 +38,6 @@ public class BpcImportFailedPopup extends BdJavaViewPopup<BdSimplePopupView, BdS
    }
 
    public interface Provider {
-      BpcImportFailedPopup get(Consumer<Boolean> var1, @Assisted("heading") String var2, @Assisted("description") String var3);
+      BpcImportFailedPopup get(Consumer<Boolean> consumer, @Assisted("heading") String heading, @Assisted("description") String description);
    }
 }

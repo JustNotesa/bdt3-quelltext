@@ -299,15 +299,15 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       Intrinsics.checkNotNullParameter(baseAddressBook, "baseAddressBook");
       Intrinsics.checkNotNullParameter(additionalDataPointTypes, "additionalDataPointTypes");
       Intrinsics.checkNotNullParameter(componentAddresses, "componentAddresses");
-      AddressBook var10001 = baseAddressBook;
-      DataPoint[] var4 = new DataPoint[]{
+      AddressBook addressBook = baseAddressBook;
+      DataPoint[] baseDataPoints = new DataPoint[]{
          baseAddressBook.getDataPoints().getConnectedState(),
          baseAddressBook.getDataPoints().getManufacturingDate(),
          baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()
       };
-      Object var10002 = Stream.concat(Stream.of(var4), additionalDataPointTypes.stream()).collect(Collectors.toList());
-      Intrinsics.checkNotNullExpressionValue(var10002, "concat(Stream.of(baseAdd\u2026lect(Collectors.toList())");
-      return (T)((List<? extends DataPoint<?>>)var10002);
+      Object allDataPoints = Stream.concat(Stream.of(baseDataPoints), additionalDataPointTypes.stream()).collect(Collectors.toList());
+      Intrinsics.checkNotNullExpressionValue(allDataPoints, "concat(Stream.of(baseAdd\u2026lect(Collectors.toList())");
+      return (T)((List<? extends DataPoint<?>>)allDataPoints);
    }
 
    @NotNull
@@ -519,12 +519,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       Intrinsics.checkNotNullParameter(mapping, "mapping");
       this.registerDataPoint(mapping.getBdpDataPoint());
       if (mapping.getBdpDataPoint() instanceof BikeDataPoint) {
-         DataPoint var10001 = mapping.getBdpDataPoint();
+         DataPoint bdpDataPoint = mapping.getBdpDataPoint();
          Intrinsics.checkNotNull(
-            var10001,
+            bdpDataPoint,
             "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.BikeDataPoint<P1 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.registerBikeDataPoint>"
          );
-         this.registerDataPoint(((BikeDataPoint)var10001).getRawValue());
+         this.registerDataPoint(((BikeDataPoint)bdpDataPoint).getRawValue());
       }
 
       this.mappingToBikeDataPoints.put(mapping.getBdpDataPoint(), mapping);
@@ -535,18 +535,18 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       if (mapping.getBdpDataPoint() instanceof SettableBikeDataPoint
          && mapping.getMessageBusDataPoint() instanceof WritableDataPoint
          && mapping.getWriteFunction() != null) {
-         ReadableDataPoint var10000 = mapping.getMessageBusDataPoint();
+         ReadableDataPoint messageBusDataPointRaw = mapping.getMessageBusDataPoint();
          Intrinsics.checkNotNull(
-            var10000,
+            messageBusDataPointRaw,
             "null cannot be cast to non-null type com.bosch.ebike.messagebus.WritableDataPoint<P2 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.registerBikeDataPoint>"
          );
-         WritableDataPoint messageBusDataPoint = (WritableDataPoint)var10000;
-         DataPoint var10002 = mapping.getBdpDataPoint();
+         WritableDataPoint messageBusDataPoint = (WritableDataPoint)messageBusDataPointRaw;
+         DataPoint settableBdpDataPoint = mapping.getBdpDataPoint();
          Intrinsics.checkNotNull(
-            var10002,
+            settableBdpDataPoint,
             "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.SettableBikeDataPoint<P1 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.registerBikeDataPoint>"
          );
-         this.registerWriteToMessageBus(mapping, (SettableBikeDataPoint<P1>)var10002, messageBusDataPoint);
+         this.registerWriteToMessageBus(mapping, (SettableBikeDataPoint<P1>)settableBdpDataPoint, messageBusDataPoint);
       }
 
       this.registerForceUpdate(mapping);
@@ -574,50 +574,50 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    ) {
       EConnectedState connectedState = this.readOwn(this.baseAddressBook.getDataPoints().getConnectedState());
       if (connectedState != EConnectedState.APPLICATION) {
-         Either var11 = Either.left(new ComponentDisconnected(this.baseAddressBook));
-         Intrinsics.checkNotNullExpressionValue(var11, "left(ComponentDisconnected(baseAddressBook))");
-         return var11;
+         Either disconnected = Either.left(new ComponentDisconnected(this.baseAddressBook));
+         Intrinsics.checkNotNullExpressionValue(disconnected, "left(ComponentDisconnected(baseAddressBook))");
+         return disconnected;
       } else {
          Constraint constraint = this.getBus().getConstraints(mapping.getBdpDataPoint());
          if (!constraint.validate(value)) {
             String msg = constraint.getMessage(value);
-            Either var10 = Either.left(new Forbidden(msg));
-            Intrinsics.checkNotNullExpressionValue(var10, "left(Forbidden(msg))");
-            return var10;
+            Either forbidden = Either.left(new Forbidden(msg));
+            Intrinsics.checkNotNullExpressionValue(forbidden, "left(Forbidden(msg))");
+            return forbidden;
          } else {
             CompletableFuture result = new CompletableFuture();
-            MessageBusSchedulerService var10000 = this.getMessageBusSchedulerService();
-            boolean var10003 = !inBackground;
-            Function1 var10005 = mapping.getWriteFunction();
-            Intrinsics.checkNotNull(var10005);
-            var10000.receiveRequest(
+            MessageBusSchedulerService schedulerService = this.getMessageBusSchedulerService();
+            boolean inForeground = !inBackground;
+            Function1 writeFunction = mapping.getWriteFunction();
+            Intrinsics.checkNotNull(writeFunction);
+            schedulerService.receiveRequest(
                   new WriteRequest(
-                     var10003,
+                     inForeground,
                      messageBusDataPoint,
-                     var10005.invoke(value),
+                     writeFunction.invoke(value),
                      (Function1)(new ProductParticipant.writeToMessageBus$1<>(this, result, mapping))
                   )
                )
                .handleLeft(x$0 -> ProductParticipant.writeToMessageBus$lambda$0(this, result, (ErrorResult)x$0));
-            Either var9 = Either.right(result);
-            Intrinsics.checkNotNullExpressionValue(var9, "right(result)");
-            return var9;
+            Either success = Either.right(result);
+            Intrinsics.checkNotNullExpressionValue(success, "right(result)");
+            return success;
          }
       }
    }
 
    private final <P1, P2> void autoReadOrSubscribeViaMessageBus(ProductParticipant.MessageBusMapping<P1, P2> mapping) {
       if (mapping.getMessageBusDataPoint() instanceof SubscribableDataPoint && mapping.getSubscribeIfPossible()) {
-         String var10001 = mapping.getBdpDataPoint().getBaseAddress().toString();
-         Intrinsics.checkNotNullExpressionValue(var10001, "mapping.bdpDataPoint.baseAddress.toString()");
-         ReadableDataPoint var10002 = mapping.getMessageBusDataPoint();
+         String dpName = mapping.getBdpDataPoint().getBaseAddress().toString();
+         Intrinsics.checkNotNullExpressionValue(dpName, "mapping.bdpDataPoint.baseAddress.toString()");
+         ReadableDataPoint subscribableDataPoint = mapping.getMessageBusDataPoint();
          Intrinsics.checkNotNull(
-            var10002,
+            subscribableDataPoint,
             "null cannot be cast to non-null type com.bosch.ebike.messagebus.SubscribableDataPoint<P2 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.autoReadOrSubscribeViaMessageBus>"
          );
          this.subscribeViaMessagebus(
-            var10001,
-            (SubscribableDataPoint<P2>)var10002,
+            dpName,
+            (SubscribableDataPoint<P2>)subscribableDataPoint,
             mapping.getReadFunction(),
             (Function1<? super P1, Unit>)(new ProductParticipant.autoReadOrSubscribeViaMessageBus$1<>(this, mapping))
          );
@@ -642,19 +642,19 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       );
       dataPoint.subscribeWithCallback(subscriber);
       synchronized (this.subscriptions) {
-         boolean var9 = this.subscriptions.add(subscriber);
+         boolean added = this.subscriptions.add(subscriber);
       }
    }
 
    private final <P1, P2> void registerForceUpdate(ProductParticipant.MessageBusMapping<P1, P2> mapping) {
       if (mapping.getBdpDataPoint() instanceof BikeDataPoint) {
-         DataPoint var10001 = mapping.getBdpDataPoint();
+         DataPoint bdpDataPoint = mapping.getBdpDataPoint();
          Intrinsics.checkNotNull(
-            var10001,
+            bdpDataPoint,
             "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.BikeDataPoint<P1 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.registerForceUpdate>"
          );
          this.registerMethod(
-            ((BikeDataPoint)var10001).getForceUpdate(),
+            ((BikeDataPoint)bdpDataPoint).getForceUpdate(),
             (Function1<? super A, ? extends Either<ErrorResult, P1>>)(new ProductParticipant.registerForceUpdate$1<>(this, mapping))
          );
          this.registerMethodWrapped(
@@ -668,8 +668,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    protected void doInit() {
       this.registerMethodWrapped(this.baseAddressBook.getMethods().getMessagBusDataPointName(), new ProductParticipant.doInit$1(this));
       this.update(this.baseAddressBook.getDataPoints().getConnectedState(), EConnectedState.DISCONNECTED);
-      MainUseCase[] var2 = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
-      Set everywhereButStartCenter = SetsKt.setOf(var2);
+      MainUseCase[] mainUseCases = new MainUseCase[]{MainUseCase.DIAGNOSIS, MainUseCase.PRODUCTION, MainUseCase.LOAD_CONFIGURATION_FROM_BIKE};
+      Set everywhereButStartCenter = SetsKt.setOf(mainUseCases);
       this.registerBikeDataPoint(
          this.baseAddressBook.getDataPoints().getProductCode(), this.getMessageBusWrapper().getProductCode(), ProductParticipant.doInit$2.INSTANCE
       );
@@ -744,15 +744,15 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    }
 
    protected final void doBulkReadOrClear(@Nullable Set<? extends MainUseCase> useCases, @Nullable EConnectedState connected) {
-      Set var10000 = useCases;
+      Set effectiveUseCases = useCases;
       if (useCases == null) {
-         var10000 = SetsKt.emptySet();
+         effectiveUseCases = SetsKt.emptySet();
       }
 
-      Set finalUseCases = var10000;
-      Logger var5 = LOGGER;
-      Object[] var4 = new Object[]{useCases, connected, this.getClass().getSimpleName()};
-      var5.trace("doBulkReadOrClear with useCases {} connectedState {} in {}", var4);
+      Set finalUseCases = effectiveUseCases;
+      Logger logger = LOGGER;
+      Object[] logValues = new Object[]{useCases, connected, this.getClass().getSimpleName()};
+      logger.trace("doBulkReadOrClear with useCases {} connectedState {} in {}", logValues);
       if (connected == EConnectedState.APPLICATION) {
          this.onProductConnection(finalUseCases);
       } else if (connected != EConnectedState.BOOTLOADER) {
@@ -764,12 +764,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
    @NotNull
    protected List<DataPoint<?>> getDataPointsForClearOnConnectionLoss() {
-      DataPoint[] var2 = new DataPoint[]{
+      DataPoint[] additionalDataPoints = new DataPoint[]{
          this.baseAddressBook.getDataPoints().getManufacturingDate(),
          this.retryCount,
          this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut()
       };
-      ArrayList result = new ArrayList<>(CollectionsKt.listOf(var2));
+      ArrayList result = new ArrayList<>(CollectionsKt.listOf(additionalDataPoints));
       result.addAll(this.mappingToBikeDataPoints.keySet());
       return result;
    }
@@ -784,12 +784,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          .filter(x$0 -> ProductParticipant.onProductConnection$lambda$7(useCases, this, (ProductParticipant.MessageBusMapping)x$0))
          .collect(Collectors.toList());
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
-         Set var10001 = this.bulkReadSinceLastConnect;
+         Set readSinceLastConnect = this.bulkReadSinceLastConnect;
          Intrinsics.checkNotNullExpressionValue(this.bulkReadSinceLastConnect, "bulkReadSinceLastConnect");
-         dpsToRead.removeAll(var10001);
-         Set var10000 = this.bulkReadSinceLastConnect;
+         dpsToRead.removeAll(readSinceLastConnect);
+         Set bulkReadQueue = this.bulkReadSinceLastConnect;
          Intrinsics.checkNotNullExpressionValue(dpsToRead, "dpsToRead");
-         var10000.addAll(dpsToRead);
+         bulkReadQueue.addAll(dpsToRead);
          Iterable element$iv = dpsToRead;
          Set mapping = this.dataPointsInBulkReadQueue;
          Iterable $this$mapTo$iv$iv = element$iv;
@@ -797,8 +797,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             ProductParticipant.MessageBusMapping p0 = (ProductParticipant.MessageBusMapping)item$iv$iv;
-            Collection var15 = destination$iv$iv;
-            var15.add(p0.getBdpDataPoint());
+            Collection destination = destination$iv$iv;
+            destination.add(p0.getBdpDataPoint());
          }
 
          mapping.addAll((Collection & List)destination$iv$iv);
@@ -806,7 +806,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             this.update(this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut(), false);
          }
 
-         Unit var19 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
 
       Iterable $this$forEach$iv = dpsToRead;
@@ -834,9 +834,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       ProductParticipant.MessageBusMapping mapping = this.getMapping(dp);
       if (mapping == null) {
          LOGGER.error("Unknown data point: {}", dp);
-         CompletableFuture var10000 = CompletableFuture.completedFuture(Either.left(InvalidArgument.INSTANCE));
-         Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(Either.l\u2026rResult.InvalidArgument))");
-         return var10000;
+         CompletableFuture invalidArgumentFuture = CompletableFuture.completedFuture(Either.left(InvalidArgument.INSTANCE));
+         Intrinsics.checkNotNullExpressionValue(invalidArgumentFuture, "completedFuture(Either.l\u2026rResult.InvalidArgument))");
+         return invalidArgumentFuture;
       } else {
          return this.readOwnBikeDataPoint(inBackground, mapping);
       }
@@ -880,7 +880,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             this.update(this.baseAddressBook.getDataPoints().getComponentConnectedAndFullyReadOut(), false);
          }
 
-         Unit var5 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
    }
 
@@ -894,15 +894,15 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
             this.logMainIdentificationData();
          }
 
-         Unit var6 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
    }
 
    @NotNull
    protected final Object getDataPointsInBulkReadQueueMutex() {
-      Set var10000 = this.dataPointsInBulkReadQueue;
+      Set bulkReadQueue = this.dataPointsInBulkReadQueue;
       Intrinsics.checkNotNullExpressionValue(this.dataPointsInBulkReadQueue, "dataPointsInBulkReadQueue");
-      return var10000;
+      return bulkReadQueue;
    }
 
    protected boolean calculateComponentConnectedAndReadOut() {
@@ -928,15 +928,15 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    protected void onConnectionLoss() {
       synchronized (this.getDataPointsInBulkReadQueueMutex()) {
          this.bulkReadSinceLastConnect.clear();
-         Unit var9 = Unit.INSTANCE;
+         Unit unit = Unit.INSTANCE;
       }
 
-      Object var10000 = this.getDataPointsForClearOnConnectionLoss()
+      Object clearOnConnectionLossMessages = this.getDataPointsForClearOnConnectionLoss()
          .stream()
          .flatMap(x$0 -> ProductParticipant.onConnectionLoss$lambda$19(this, (DataPoint)x$0))
          .collect(Collectors.toList());
-      Intrinsics.checkNotNullExpressionValue(var10000, "dataPointsForClearOnConn\u2026lect(Collectors.toList())");
-      Iterable $this$forEach$iv = (Iterable)var10000;
+      Intrinsics.checkNotNullExpressionValue(clearOnConnectionLossMessages, "dataPointsForClearOnConn\u2026lect(Collectors.toList())");
+      Iterable $this$forEach$iv = (Iterable)clearOnConnectionLossMessages;
 
       for (Object element$iv : $this$forEach$iv) {
          SilentUpdateMessage it = (SilentUpdateMessage)element$iv;
@@ -948,9 +948,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    @NotNull
    protected final <T1> SilentUpdateMessage<T1> resetDataPoint(@NotNull DataPoint<T1> dp) {
       Intrinsics.checkNotNullParameter(dp, "dp");
-      SilentUpdateMessage var10000 = this.silentUpdate(dp, this.getDataPointDefaultValue(dp));
-      Intrinsics.checkNotNull(var10000);
-      return var10000;
+      SilentUpdateMessage resetMessage = this.silentUpdate(dp, this.getDataPointDefaultValue(dp));
+      Intrinsics.checkNotNull(resetMessage);
+      return resetMessage;
    }
 
    @Nullable
@@ -964,8 +964,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          return (T1)Boolean.FALSE;
       }
 
-      ProductParticipant.MessageBusMapping var10000 = this.getMapping(dp);
-      return (T1)(var10000 != null ? var10000.getDisconnectedValue() : null);
+      ProductParticipant.MessageBusMapping mapping = this.getMapping(dp);
+      return (T1)(mapping != null ? mapping.getDisconnectedValue() : null);
    }
 
    protected final <A> void registerBikeEvent(@NotNull Event<A> event, @NotNull SubscribableDataPoint<A> dataPoint) {
@@ -1043,25 +1043,25 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    @NotNull
    public final String getMessageBusDataPointName(@NotNull BikeDataPoint<?> dataPoint) {
       Intrinsics.checkNotNullParameter(dataPoint, "dataPoint");
-      ProductParticipant.MessageBusMapping var10000 = this.mappingToBikeDataPoints.get(dataPoint);
-      if (var10000 == null) {
-         Object var6 = this.fallbackDataPointName.invoke(dataPoint);
-         Intrinsics.checkNotNullExpressionValue(var6, "fallbackDataPointName(dataPoint)");
-         return (String)var6;
+      ProductParticipant.MessageBusMapping mapping = this.mappingToBikeDataPoints.get(dataPoint);
+      if (mapping == null) {
+         Object fallbackName = this.fallbackDataPointName.invoke(dataPoint);
+         Intrinsics.checkNotNullExpressionValue(fallbackName, "fallbackDataPointName(dataPoint)");
+         return (String)fallbackName;
       }
 
-      ProductParticipant.MessageBusMapping busMapping = var10000;
-      String var3 = this.componentAddresses.getCamelCaseName(this.baseAddressBook, busMapping.getMessageBusDataPoint().getAddress());
-      String var5;
-      if (var3 == null) {
-         Object var4 = this.fallbackDataPointName.invoke(dataPoint);
-         Intrinsics.checkNotNullExpressionValue(var4, "fallbackDataPointName(dataPoint)");
-         var5 = (String)var4;
+      ProductParticipant.MessageBusMapping busMapping = mapping;
+      String camelCaseName = this.componentAddresses.getCamelCaseName(this.baseAddressBook, busMapping.getMessageBusDataPoint().getAddress());
+      String result;
+      if (camelCaseName == null) {
+         Object fallbackName = this.fallbackDataPointName.invoke(dataPoint);
+         Intrinsics.checkNotNullExpressionValue(fallbackName, "fallbackDataPointName(dataPoint)");
+         result = (String)fallbackName;
       } else {
-         var5 = var3;
+         result = camelCaseName;
       }
 
-      return var5;
+      return result;
    }
 
    @NotNull
@@ -1088,9 +1088,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
    private static final ProductParticipant.MessageBusMapping onProductConnection$lambda$5(ProductParticipant this$0, DataPoint key) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      Object var10000 = this$0.mappingToBikeDataPoints.get(key);
-      Intrinsics.checkNotNull(var10000);
-      return (ProductParticipant.MessageBusMapping)var10000;
+      Object mapping = this$0.mappingToBikeDataPoints.get(key);
+      Intrinsics.checkNotNull(mapping);
+      return (ProductParticipant.MessageBusMapping)mapping;
    }
 
    private static final boolean onProductConnection$lambda$7$lambda$6(ProductParticipant this$0, ProductParticipant.MessageBusMapping $it, MainUseCase c) {
@@ -1117,10 +1117,10 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       return TuplesKt.to(it, $mapping.getReadFunction().invoke(it));
    }
 
-   private static final Either updateCache$lambda$15$lambda$12(ProductParticipant.MessageBusMapping $mapping, Pair var1) {
+   private static final Either updateCache$lambda$15$lambda$12(ProductParticipant.MessageBusMapping $mapping, Pair pair) {
       Intrinsics.checkNotNullParameter($mapping, "$mapping");
-      Object originalValue = var1.component1();
-      Object it = var1.component2();
+      Object originalValue = pair.component1();
+      Object it = pair.component2();
       return it == null ? Either.left(new TransformerReturnedNull($mapping.getMessageBusDataPoint(), originalValue)) : Either.right(it);
    }
 
@@ -1135,12 +1135,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          LOGGER.warn("Issue when reading datapoint '{}' -> '{}'", $mapping.getBdpDataPoint().getBaseAddress(), ((MessageBusError)error).getStatusCode());
          this$0.publishSilencedUpdate(this$0.resetDataPoint($mapping.getBdpDataPoint()));
          if ($mapping.getBdpDataPoint() instanceof BikeDataPoint) {
-            DataPoint var10001 = $mapping.getBdpDataPoint();
+            DataPoint bdpDataPoint = $mapping.getBdpDataPoint();
             Intrinsics.checkNotNull(
-               var10001,
+               bdpDataPoint,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.BikeDataPoint<P1 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.updateCache$lambda-15$lambda-13>"
             );
-            this$0.update(((BikeDataPoint)var10001).getRawValue(), null);
+            this$0.update(((BikeDataPoint)bdpDataPoint).getRawValue(), null);
          }
       } else if (error == RetiredRequest.INSTANCE) {
          LOGGER.trace("Component was disconnected, so our request was retired. We ignore this, since later request might already have re-set the data point");
@@ -1159,12 +1159,12 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       LOGGER.trace($actionName + " datapoint '{}' -> '{}'", $mapping.getBdpDataPoint().getBaseAddress(), convertedData);
       this$0.update($mapping.getBdpDataPoint(), convertedData);
       if ($mapping.getBdpDataPoint() instanceof BikeDataPoint) {
-         DataPoint var10001 = $mapping.getBdpDataPoint();
+         DataPoint bdpDataPoint = $mapping.getBdpDataPoint();
          Intrinsics.checkNotNull(
-            var10001,
+            bdpDataPoint,
             "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.BikeDataPoint<P1 of com.bosch.ebike.diagnostic.base.domain.bike.service.bike.subcomponents.ProductParticipant.updateCache$lambda-15$lambda-14>"
          );
-         this$0.update(((BikeDataPoint)var10001).getRawValue(), $dataFromBike.getRight());
+         this$0.update(((BikeDataPoint)bdpDataPoint).getRawValue(), $dataFromBike.getRight());
       }
    }
 
@@ -1175,19 +1175,19 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       Intrinsics.checkNotNullParameter($dataFromBike, "$dataFromBike");
       Intrinsics.checkNotNullParameter($mapping, "$mapping");
       Intrinsics.checkNotNullParameter($actionName, "$actionName");
-      Either var10000;
+      Either result;
       if (this$0.readOwn(this$0.baseAddressBook.getDataPoints().getConnectedState()) != EConnectedState.APPLICATION) {
-         var10000 = Either.left(RetiredRequest.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n        Either.left(Me\u2026e.RetiredRequest)\n      }");
+         result = Either.left(RetiredRequest.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(result, "{\n        Either.left(Me\u2026e.RetiredRequest)\n      }");
       } else {
-         var10000 = $dataFromBike.mapRight(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$11($mapping, x$0))
+         result = $dataFromBike.mapRight(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$11($mapping, x$0))
             .andThen(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$12($mapping, (Pair)x$0))
             .observeLeft(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$13($mapping, this$0, $actionName, (ErrorResult)x$0))
             .observeRight(x$0 -> ProductParticipant.updateCache$lambda$15$lambda$14($actionName, $mapping, this$0, $dataFromBike, x$0));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n        dataFromBike.m\u2026      }\n        }\n      }");
+         Intrinsics.checkNotNullExpressionValue(result, "{\n        dataFromBike.m\u2026      }\n        }\n      }");
       }
 
-      Either futureResult = var10000;
+      Either futureResult = result;
       this$0.removeDataPointFromBulkReadQueue($mapping.getBdpDataPoint());
       return futureResult;
    }
@@ -1195,18 +1195,18 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
    private static final Stream onConnectionLoss$lambda$19(ProductParticipant this$0, DataPoint dp) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(dp, "dp");
-      Stream var10000;
+      Stream messageStream;
       if (dp instanceof BikeDataPoint) {
-         SilentUpdateMessage[] var2 = new SilentUpdateMessage[]{this$0.resetDataPoint(dp), null};
-         SilentUpdateMessage var10002 = this$0.silentUpdate(((BikeDataPoint)dp).getRawValue(), null);
-         Intrinsics.checkNotNull(var10002);
-         var2[1] = var10002;
-         var10000 = Stream.of(var2);
+         SilentUpdateMessage[] messages = new SilentUpdateMessage[]{this$0.resetDataPoint(dp), null};
+         SilentUpdateMessage clearMessage = this$0.silentUpdate(((BikeDataPoint)dp).getRawValue(), null);
+         Intrinsics.checkNotNull(clearMessage);
+         messages[1] = clearMessage;
+         messageStream = Stream.of(messages);
       } else {
-         var10000 = Stream.of(this$0.resetDataPoint(dp));
+         messageStream = Stream.of(this$0.resetDataPoint(dp));
       }
 
-      return var10000;
+      return messageStream;
    }
 
    private static final void callBikeRpcFuture$lambda$21(CompletableFuture $result, ErrorResult e) {
@@ -1407,9 +1407,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
 
       public MessageBusMapping(
-         Set var1, DataPoint var2, ReadableDataPoint var3, Function1 var4, Object var5, Function1 var6, boolean var7, int var8, DefaultConstructorMarker var9
+         Set roleFilterForBulkRead, DataPoint bdpDataPoint, ReadableDataPoint messageBusDataPoint, Function1 readFunction, Object disconnectedValue, Function1 writeFunction, boolean subscribeIfPossible, int mask, DefaultConstructorMarker marker
       ) {
-         this(((var8 & 1) != 0 ? SetsKt.emptySet() : var1), var2, var3, var4, (P1)((var8 & 16) != 0 ? null : var5), ((var8 & 32) != 0 ? null : var6), ((var8 & 64) != 0 ? false : var7));
+         this(((mask & 1) != 0 ? SetsKt.emptySet() : roleFilterForBulkRead), bdpDataPoint, messageBusDataPoint, readFunction, (P1)((mask & 16) != 0 ? null : disconnectedValue), ((mask & 32) != 0 ? null : writeFunction), ((mask & 64) != 0 ? false : subscribeIfPossible));
       }
 
       @NotNull
@@ -1504,46 +1504,46 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       }
 
       public static ProductParticipant.MessageBusMapping copy$default(
-         ProductParticipant.MessageBusMapping var0,
-         Set var1,
-         DataPoint var2,
-         ReadableDataPoint var3,
-         Function1 var4,
-         Object var5,
-         Function1 var6,
-         boolean var7,
-         int var8,
-         Object var9
+         ProductParticipant.MessageBusMapping mapping,
+         Set roleFilterForBulkRead,
+         DataPoint bdpDataPoint,
+         ReadableDataPoint messageBusDataPoint,
+         Function1 readFunction,
+         Object disconnectedValue,
+         Function1 writeFunction,
+         boolean subscribeIfPossible,
+         int mask,
+         Object marker
       ) {
-         if ((var8 & 1) != 0) {
-            var1 = var0.roleFilterForBulkRead;
+         if ((mask & 1) != 0) {
+            roleFilterForBulkRead = mapping.roleFilterForBulkRead;
          }
 
-         if ((var8 & 2) != 0) {
-            var2 = var0.bdpDataPoint;
+         if ((mask & 2) != 0) {
+            bdpDataPoint = mapping.bdpDataPoint;
          }
 
-         if ((var8 & 4) != 0) {
-            var3 = var0.messageBusDataPoint;
+         if ((mask & 4) != 0) {
+            messageBusDataPoint = mapping.messageBusDataPoint;
          }
 
-         if ((var8 & 8) != 0) {
-            var4 = var0.readFunction;
+         if ((mask & 8) != 0) {
+            readFunction = mapping.readFunction;
          }
 
-         if ((var8 & 16) != 0) {
-            var5 = var0.disconnectedValue;
+         if ((mask & 16) != 0) {
+            disconnectedValue = mapping.disconnectedValue;
          }
 
-         if ((var8 & 32) != 0) {
-            var6 = var0.writeFunction;
+         if ((mask & 32) != 0) {
+            writeFunction = mapping.writeFunction;
          }
 
-         if ((var8 & 64) != 0) {
-            var7 = var0.subscribeIfPossible;
+         if ((mask & 64) != 0) {
+            subscribeIfPossible = mapping.subscribeIfPossible;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+         return mapping.copy(roleFilterForBulkRead, bdpDataPoint, messageBusDataPoint, readFunction, disconnectedValue, writeFunction, subscribeIfPossible);
       }
 
       @NotNull
@@ -1574,33 +1574,33 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          result = result * 31 + this.readFunction.hashCode();
          result = result * 31 + (this.disconnectedValue == null ? 0 : this.disconnectedValue.hashCode());
          result = result * 31 + (this.writeFunction == null ? 0 : this.writeFunction.hashCode());
-         int var10000 = result * 31;
-         byte var10001 = (byte)(this.subscribeIfPossible ? 1 : 0);
+         int hash = result * 31;
+         byte subscribeIfPossibleByte = (byte)(this.subscribeIfPossible ? 1 : 0);
          if (this.subscribeIfPossible) {
-            var10001 = 1;
+            subscribeIfPossibleByte = 1;
          }
 
-         return var10000 + var10001;
+         return hash + subscribeIfPossibleByte;
       }
 
       @Override
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof ProductParticipant.MessageBusMapping var2)) {
+         } else if (!(other instanceof ProductParticipant.MessageBusMapping otherMapping)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.roleFilterForBulkRead, var2.roleFilterForBulkRead)) {
+         } else if (!Intrinsics.areEqual(this.roleFilterForBulkRead, otherMapping.roleFilterForBulkRead)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.bdpDataPoint, var2.bdpDataPoint)) {
+         } else if (!Intrinsics.areEqual(this.bdpDataPoint, otherMapping.bdpDataPoint)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.messageBusDataPoint, var2.messageBusDataPoint)) {
+         } else if (!Intrinsics.areEqual(this.messageBusDataPoint, otherMapping.messageBusDataPoint)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.readFunction, var2.readFunction)) {
+         } else if (!Intrinsics.areEqual(this.readFunction, otherMapping.readFunction)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.disconnectedValue, var2.disconnectedValue)) {
+         } else if (!Intrinsics.areEqual(this.disconnectedValue, otherMapping.disconnectedValue)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.writeFunction, var2.writeFunction) ? false : this.subscribeIfPossible == var2.subscribeIfPossible;
+            return !Intrinsics.areEqual(this.writeFunction, otherMapping.writeFunction) ? false : this.subscribeIfPossible == otherMapping.subscribeIfPossible;
          }
       }
    }
@@ -1829,9 +1829,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       @NotNull
       public final DateDDMMYYYY invoke(@Nullable String s) {
-         DateDDMMYYYY var10000 = DateDDMMYYYY.newBuilder().setValue(s).build();
-         Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(s).build()");
-         return var10000;
+         DateDDMMYYYY date = DateDDMMYYYY.newBuilder().setValue(s).build();
+         Intrinsics.checkNotNullExpressionValue(date, "newBuilder().setValue(s).build()");
+         return date;
       }
    }
 
@@ -2065,7 +2065,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       @NotNull
       public final Either<ErrorResult, R2> invoke(A1 a1) {
          try {
-            Object var6 = this.this$0
+            Object result = this.this$0
                .callBikeRpcFuture(
                   false,
                   this.$dataPoint,
@@ -2074,19 +2074,19 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                   a1
                )
                .get();
-            Intrinsics.checkNotNullExpressionValue(var6, "callBikeRpcFuture(false,\u2026Bike, fromBike, a1).get()");
-            return (Either<ErrorResult, R2>)var6;
+            Intrinsics.checkNotNullExpressionValue(result, "callBikeRpcFuture(false,\u2026Bike, fromBike, a1).get()");
+            return (Either<ErrorResult, R2>)result;
          } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             ProductParticipant.access$getLOGGER$cp().warn("rpc ({}) was interrupted", this.$method, e);
-            Either var5 = Either.left(new Interrupted("rpc was interrupted!"));
-            Intrinsics.checkNotNullExpressionValue(var5, "left<ErrorResult, R2>(In\u2026(\"rpc was interrupted!\"))");
-            return var5;
+            Either interrupted = Either.left(new Interrupted("rpc was interrupted!"));
+            Intrinsics.checkNotNullExpressionValue(interrupted, "left<ErrorResult, R2>(In\u2026(\"rpc was interrupted!\"))");
+            return interrupted;
          } catch (ExecutionException e) {
             ProductParticipant.access$getLOGGER$cp().error("error doing rpc ({})", this.$method, e);
-            Either var10000 = Either.left(new ExceptionThrown(e));
-            Intrinsics.checkNotNullExpressionValue(var10000, "left<ErrorResult, R2>(ExceptionThrown(e))");
-            return var10000;
+            Either exceptionThrown = Either.left(new ExceptionThrown(e));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrown, "left<ErrorResult, R2>(ExceptionThrown(e))");
+            return exceptionThrown;
          }
       }
 
@@ -2139,7 +2139,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       @NotNull
       public final Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>> invoke(A1 a1) {
-         Either var10000 = Either.right(
+         Either result = Either.right(
             this.this$0
                .callBikeRpcFuture(
                   false,
@@ -2149,8 +2149,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                   a1
                )
          );
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(callBikeRpcFuture(\u2026t, toBike, fromBike, a1))");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(result, "right(callBikeRpcFuture(\u2026t, toBike, fromBike, a1))");
+         return result;
       }
 
       private static final Object invoke$lambda$0(Function1 $tmp0, Object p0) {
@@ -2202,7 +2202,7 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
 
       @NotNull
       public final Either<ErrorResult, CompletableFuture<Either<ErrorResult, R2>>> invoke(A1 a1) {
-         Either var10000 = Either.right(
+         Either result = Either.right(
             this.this$0
                .callBikeRpcFuture(
                   true,
@@ -2212,8 +2212,8 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
                   a1
                )
          );
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(callBikeRpcFuture(\u2026t, toBike, fromBike, a1))");
-         return var10000;
+         Intrinsics.checkNotNullExpressionValue(result, "right(callBikeRpcFuture(\u2026t, toBike, fromBike, a1))");
+         return result;
       }
 
       private static final Object invoke$lambda$0(Function1 $tmp0, Object p0) {
@@ -2261,20 +2261,20 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
          CompletableFuture result = ProductParticipant.access$readOwnBikeDataPoint(this.this$0, inBackground, this.$mapping);
 
          try {
-            Object var7 = result.get();
-            Intrinsics.checkNotNullExpressionValue(var7, "result.get()");
-            return (Either<ErrorResult, P1>)var7;
+            Object value = result.get();
+            Intrinsics.checkNotNullExpressionValue(value, "result.get()");
+            return (Either<ErrorResult, P1>)value;
          } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             ProductParticipant.access$getLOGGER$cp().warn("force update of {} was interrupted", this.$mapping.getBdpDataPoint());
-            Either var6 = Either.left(new Interrupted("force update was interrupted!"));
-            Intrinsics.checkNotNullExpressionValue(var6, "left<ErrorResult, P1>(In\u2026pdate was interrupted!\"))");
-            return var6;
+            Either interrupted = Either.left(new Interrupted("force update was interrupted!"));
+            Intrinsics.checkNotNullExpressionValue(interrupted, "left<ErrorResult, P1>(In\u2026pdate was interrupted!\"))");
+            return interrupted;
          } catch (ExecutionException e) {
             ProductParticipant.access$getLOGGER$cp().error("error doing force update of {}", this.$mapping.getBdpDataPoint(), e);
-            Either var10000 = Either.left(new ExceptionThrown(e));
-            Intrinsics.checkNotNullExpressionValue(var10000, "left<ErrorResult, P1>(ExceptionThrown(e))");
-            return var10000;
+            Either exceptionThrown = Either.left(new ExceptionThrown(e));
+            Intrinsics.checkNotNullExpressionValue(exceptionThrown, "left<ErrorResult, P1>(ExceptionThrown(e))");
+            return exceptionThrown;
          }
       }
 
@@ -2434,9 +2434,9 @@ public abstract class ProductParticipant<A extends Product> extends LegacyPartic
       @NotNull
       @Override
       public URI getBaseAddress() {
-         URI var10000 = this.this$0.getBaseAddressBook().getAddress().resolve("retryCount");
-         Intrinsics.checkNotNullExpressionValue(var10000, "baseAddressBook.address.resolve(\"retryCount\")");
-         return var10000;
+         URI address = this.this$0.getBaseAddressBook().getAddress().resolve("retryCount");
+         Intrinsics.checkNotNullExpressionValue(address, "baseAddressBook.address.resolve(\"retryCount\")");
+         return address;
       }
    }
 

@@ -69,9 +69,9 @@ public class BleDevice extends AddressBook implements Diagnosable {
 
    public BleDevice(int id) {
       this.id = id;
-      URI var10001 = Components.RemoteControl.INSTANCE.getAddress().resolve("BLE/" + this.id + "/*");
-      Intrinsics.checkNotNullExpressionValue(var10001, "RemoteControl.address.resolve(\"BLE/${id}/*\")");
-      this.address = var10001;
+      URI resolvedAddress = Components.RemoteControl.INSTANCE.getAddress().resolve("BLE/" + this.id + "/*");
+      Intrinsics.checkNotNullExpressionValue(resolvedAddress, "RemoteControl.address.resolve(\"BLE/${id}/*\")");
+      this.address = resolvedAddress;
       this.DataPoints$delegate = LazyKt.lazy(new BleDevice.DataPoints$2(this));
       this.Methods$delegate = LazyKt.lazy(new BleDevice.Methods$2(this));
    }
@@ -88,14 +88,14 @@ public class BleDevice extends AddressBook implements Diagnosable {
 
    @NotNull
    public BleDevice.BleDeviceDataPoints getDataPoints() {
-      Lazy var1 = this.DataPoints$delegate;
-      return (BleDevice.BleDeviceDataPoints)var1.getValue();
+      Lazy dataPointsDelegate = this.DataPoints$delegate;
+      return (BleDevice.BleDeviceDataPoints)dataPointsDelegate.getValue();
    }
 
    @NotNull
    public BleDevice.BleDeviceMethods getMethods() {
-      Lazy var1 = this.Methods$delegate;
-      return (BleDevice.BleDeviceMethods)var1.getValue();
+      Lazy methodsDelegate = this.Methods$delegate;
+      return (BleDevice.BleDeviceMethods)methodsDelegate.getValue();
    }
 
    @NotNull

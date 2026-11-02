@@ -41,9 +41,9 @@ public final class InlineObject {
       this.producedBikes = (List)producedBikes;
    }
 
-   public InlineObject(List var1, int var2, DefaultConstructorMarker var3) {
+   public InlineObject(List producedBikes, int mask, DefaultConstructorMarker marker) {
       this(
-         (List)((var2 & 1) != 0 ? null : var1)
+         (List)((mask & 1) != 0 ? null : producedBikes)
       );
    }
 
@@ -62,12 +62,12 @@ public final class InlineObject {
       return new InlineObject(producedBikes);
    }
 
-   public static InlineObject copy$default(InlineObject var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.producedBikes;
+   public static InlineObject copy$default(InlineObject self, List producedBikes, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         producedBikes = self.producedBikes;
       }
 
-      return var0.copy(var1);
+      return self.copy(producedBikes);
    }
 
    @NotNull
@@ -86,7 +86,7 @@ public final class InlineObject {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InlineObject var2) ? false : Intrinsics.areEqual(this.producedBikes, var2.producedBikes);
+         return !(other instanceof InlineObject otherInlineObject) ? false : Intrinsics.areEqual(this.producedBikes, otherInlineObject.producedBikes);
       }
    }
 

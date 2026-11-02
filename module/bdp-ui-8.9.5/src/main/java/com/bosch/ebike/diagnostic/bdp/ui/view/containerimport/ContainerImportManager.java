@@ -12,15 +12,15 @@ import javafx.beans.property.BooleanProperty;
 public interface ContainerImportManager {
    ErrorResult bdpVersionToLow = new ErrorResult();
 
-   List<ImportContainer> parseLocalContainers(List<File> var1) throws ContainerParsingException;
+   List<ImportContainer> parseLocalContainers(List<File> containers) throws ContainerParsingException;
 
    BooleanProperty isLoggedInProperty();
 
-   List<ImportContainer> downloadContainers(List<ImportContainer> var1);
+   List<ImportContainer> downloadContainers(List<ImportContainer> containers);
 
-   void cancelContainerDownload(ImportContainer var1);
+   void cancelContainerDownload(ImportContainer container);
 
-   SubscribableProgress importContainers(Set<ImportContainer> var1);
+   SubscribableProgress importContainers(Set<ImportContainer> containers);
 
    void onCloseActionTriggered();
 

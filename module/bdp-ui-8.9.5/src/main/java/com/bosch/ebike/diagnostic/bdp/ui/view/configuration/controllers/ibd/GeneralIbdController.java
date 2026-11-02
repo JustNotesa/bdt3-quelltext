@@ -193,6 +193,6 @@ public class GeneralIbdController extends WorkshopConfigurationController {
    }
 
    public interface Factory {
-      GeneralIbdController get(CommonTileViewModel var1);
+      GeneralIbdController get(CommonTileViewModel viewModel);
    }
 }

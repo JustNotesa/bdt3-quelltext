@@ -45,19 +45,19 @@ public final class SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             AssistModeChartData.ActualAssistModeChartData[] udams = (AssistModeChartData.ActualAssistModeChartData[])it;
-            List var10001 = ArraysKt.toList(udams);
-            Continuation var10002 = this;
+            List udamList = ArraysKt.toList(udams);
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(udamList, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -76,9 +76,9 @@ public final class SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3
       @NotNull Object[] p2,
       @Nullable Continuation<? super Unit> p3
    ) {
-      SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3 var4 = new SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3(p3);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3 lambda = new SystemDetailsSourceBes2$udams$lambda$13$$inlined$combine$1$$3(p3);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

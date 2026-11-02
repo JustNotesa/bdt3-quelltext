@@ -88,8 +88,8 @@ public class PermissionsService extends AbstractService {
       super(init$args$0(dongleSource, licenseSource, obcSource, tokenSource));
       this._currentPermissions = AbstractService.Companion.state(Permissions.Companion.getNONE());
       this.currentPermissions = FlowKt.asStateFlow(this._currentPermissions);
-      PermissionSource[] var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
-      this.sources = CollectionsKt.listOf(var5);
+      PermissionSource[] sourcesRaw = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
+      this.sources = CollectionsKt.listOf(sourcesRaw);
    }
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht).
@@ -100,8 +100,8 @@ public class PermissionsService extends AbstractService {
       Intrinsics.checkNotNullParameter(licenseSource, "licenseSource");
       Intrinsics.checkNotNullParameter(obcSource, "obcSource");
       Intrinsics.checkNotNullParameter(tokenSource, "tokenSource");
-      PermissionSource[] var5 = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
-      return CollectionsKt.listOf(var5);
+      PermissionSource[] sourcesRaw = new PermissionSource[]{dongleSource, licenseSource, obcSource, tokenSource};
+      return CollectionsKt.listOf(sourcesRaw);
    }
 
    @NotNull
@@ -116,18 +116,18 @@ public class PermissionsService extends AbstractService {
 
       for (Object item$iv$iv : $this$map$iv) {
          PermissionSource it = (PermissionSource)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(it.getCurrentPermissions());
+         Collection destination = destination$iv$iv;
+         destination.add(it.getCurrentPermissions());
       }
 
       $this$map$iv = (Iterable)destination$iv$iv;
       Collection $this$toTypedArray$iv$iv = CollectionsKt.toList($this$map$iv);
-      Object[] var10000 = $this$toTypedArray$iv$iv.toArray(new Flow[0]);
-      if (var10000 == null) {
+      Object[] flowArrayRaw = $this$toTypedArray$iv$iv.toArray(new Flow[0]);
+      if (flowArrayRaw == null) {
          throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
       }
 
-      Flow[] flowArray$iv = (Flow[])var10000;
+      Flow[] flowArray$iv = (Flow[])flowArrayRaw;
       FlowKt.launchIn(
          FlowKt.onEach(new PermissionsService$doInit$$inlined$combine$1(flowArray$iv), new PermissionsService.doInit$3(this, null)), this.getScope()
       );
@@ -194,9 +194,9 @@ public class PermissionsService extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         PermissionsService.doInit$3 var3 = new PermissionsService.doInit$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         PermissionsService.doInit$3 continuation = new PermissionsService.doInit$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

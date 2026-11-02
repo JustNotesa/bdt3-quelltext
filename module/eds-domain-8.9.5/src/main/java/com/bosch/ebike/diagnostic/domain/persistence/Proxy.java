@@ -73,40 +73,40 @@ public final class Proxy extends AddressBook {
    @JvmStatic
    @Nullable
    public static final Credentials mkCredentials(@Nullable String username, @Nullable String password) {
-      String var7;
+      String usernameValue;
       if (username != null) {
-         CharSequence var2 = username;
-         if (var2.length() == 0) {
-            var7 = null;
+         CharSequence usernameRaw = username;
+         if (usernameRaw.length() == 0) {
+            usernameValue = null;
          } else {
-            var7 = (String)var2;
+            usernameValue = (String)usernameRaw;
          }
 
-         var7 = var7;
+         usernameValue = usernameValue;
       } else {
-         var7 = null;
+         usernameValue = null;
       }
 
       if (password != null) {
-         CharSequence var6 = password;
-         String var10001;
-         if (var6.length() == 0) {
-            String var5 = var7;
-            var10001 = null;
-            var7 = var5;
+         CharSequence passwordRaw = password;
+         String passwordValue;
+         if (passwordRaw.length() == 0) {
+            String usernameValueCopy = usernameValue;
+            passwordValue = null;
+            usernameValue = usernameValueCopy;
          } else {
-            var10001 = (String)var6;
+            passwordValue = (String)passwordRaw;
          }
 
-         var10001 = var10001;
-         if (var10001 != null) {
-            char[] var9 = var10001.toCharArray();
-            Intrinsics.checkNotNullExpressionValue(var9, "this as java.lang.String).toCharArray()");
-            return mkCredentials(var7, var9);
+         passwordValue = passwordValue;
+         if (passwordValue != null) {
+            char[] passwordChars = passwordValue.toCharArray();
+            Intrinsics.checkNotNullExpressionValue(passwordChars, "this as java.lang.String).toCharArray()");
+            return mkCredentials(usernameValue, passwordChars);
          }
       }
 
-      return mkCredentials(var7, (char[])null);
+      return mkCredentials(usernameValue, (char[])null);
    }
 
    @JvmStatic
@@ -120,12 +120,12 @@ public final class Proxy extends AddressBook {
          return null;
       }
 
-      Credentials var2 = new Credentials();
-      Credentials it = var2;
+      Credentials credentials = new Credentials();
+      Credentials it = credentials;
       it.setUsername(username);
       it.setPassword(password);
       it.setAddress("632748d8-575a-4860-8641-4ede57539752");
-      return var2;
+      return credentials;
    }
 
    @Metadata(

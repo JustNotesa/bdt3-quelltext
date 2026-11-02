@@ -97,19 +97,19 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
-         var1[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
-         $EnumSwitchMapping$1 = var1;
+         int[] overallStateMapping = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.values().length];
+         overallStateMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_SUCCESSFULLY.ordinal()] = 1;
+         overallStateMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.bikeupdate.Bes3OverallUpdateState.SYSTEM_UPDATE_FINISHED_ERROR.ordinal()] = 2;
+         $EnumSwitchMapping$0 = overallStateMapping;
+         int[] finishedReasonMapping = new int[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.values().length];
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ALL_OK.ordinal()] = 1;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BRC_CHARGE.ordinal()] = 2;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP1_CHARGE.ordinal()] = 3;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_LOW_BBP2_CHARGE.ordinal()] = 4;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_COMPONENT_DISCONNECTED.ordinal()] = 5;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.ERROR_TRANSFER_FAILED.ordinal()] = 6;
+         finishedReasonMapping[com.bosch.ebike.diagnostic.feature.bikeupdate.data.BikeUpdateResult.BikeUpdateFinishedReason.OTHER_ERROR.ordinal()] = 7;
+         $EnumSwitchMapping$1 = finishedReasonMapping;
       }
    }
 
@@ -143,17 +143,17 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       Bes3IbdUpdateInstallationResultStatus status = report.component2();
       String msg = report.component3();
       LOGGER.info("Reporting installation status {}: {}", status, msg);
-      Bes3InstallationResultStatus var10000;
+      Bes3InstallationResultStatus installationResultStatusRaw;
       if (status != null) {
-         var10000 = new Bes3InstallationResultStatus(updateSet.getReleaseSet(), status, msg, this.lastNonNullBrcUpdateStatus);
+         installationResultStatusRaw = new Bes3InstallationResultStatus(updateSet.getReleaseSet(), status, msg, this.lastNonNullBrcUpdateStatus);
       } else {
-         Pair var6 = this.brcResultToOverallResult$bdp_feature(this.lastNonNullBrcUpdateStatus);
-         Bes3IbdUpdateInstallationResultStatus status1 = (Bes3IbdUpdateInstallationResultStatus)var6.component1();
-         String msg1 = (String)var6.component2();
-         var10000 = new Bes3InstallationResultStatus(updateSet.getReleaseSet(), status1, msg1, this.lastNonNullBrcUpdateStatus);
+         Pair overallResult = this.brcResultToOverallResult$bdp_feature(this.lastNonNullBrcUpdateStatus);
+         Bes3IbdUpdateInstallationResultStatus status1 = (Bes3IbdUpdateInstallationResultStatus)overallResult.component1();
+         String msg1 = (String)overallResult.component2();
+         installationResultStatusRaw = new Bes3InstallationResultStatus(updateSet.getReleaseSet(), status1, msg1, this.lastNonNullBrcUpdateStatus);
       }
 
-      Bes3InstallationResultStatus installationResultStatus = var10000;
+      Bes3InstallationResultStatus installationResultStatus = installationResultStatusRaw;
       this.bes3IbdUpdateFacade
          .reportInstallationResult(installationResultStatus)
          .handle(EitherUtils.log(LOGGER, "Error reporting installation result: {}"), IbdBikeUpdateServiceBes3::reportInstallationResult$lambda$0);
@@ -179,39 +179,39 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
                }
             }
 
-            Entry var3 = CollectionsKt.firstOrNull((List<? extends Entry>)destination$iv$iv);
-            if (var3 != null) {
-               Entry var14 = var3;
-               Bes3Component errorneousComponent = (Bes3Component)var14.getKey();
-               Bes3BikeUpdateComponentProgress errorneousState = (Bes3BikeUpdateComponentProgress)var14.getValue();
-               Bes3Component var18 = errorneousComponent;
-               Bes3IbdUpdateInstallationResultStatus var20;
-               if (Intrinsics.areEqual(var18, AntiLockBrakeSystem.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BAS_FAILED;
-               } else if (Intrinsics.areEqual(var18, BatteryOne.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BBP1_FAILED;
-               } else if (Intrinsics.areEqual(var18, BatteryThree.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BBP3_FAILED;
-               } else if (Intrinsics.areEqual(var18, BatteryTwo.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BBP2_FAILED;
-               } else if (Intrinsics.areEqual(var18, ConnectModule.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BCM_FAILED;
-               } else if (Intrinsics.areEqual(var18, Display.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BHU_FAILED;
-               } else if (Intrinsics.areEqual(var18, Motor.INSTANCE)) {
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BDU_FAILED;
+            Entry firstErrorEntry = CollectionsKt.firstOrNull((List<? extends Entry>)destination$iv$iv);
+            if (firstErrorEntry != null) {
+               Entry errorEntry = firstErrorEntry;
+               Bes3Component errorneousComponent = (Bes3Component)errorEntry.getKey();
+               Bes3BikeUpdateComponentProgress errorneousState = (Bes3BikeUpdateComponentProgress)errorEntry.getValue();
+               Bes3Component component = errorneousComponent;
+               Bes3IbdUpdateInstallationResultStatus errorResultRaw;
+               if (Intrinsics.areEqual(component, AntiLockBrakeSystem.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BAS_FAILED;
+               } else if (Intrinsics.areEqual(component, BatteryOne.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BBP1_FAILED;
+               } else if (Intrinsics.areEqual(component, BatteryThree.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BBP3_FAILED;
+               } else if (Intrinsics.areEqual(component, BatteryTwo.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BBP2_FAILED;
+               } else if (Intrinsics.areEqual(component, ConnectModule.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BCM_FAILED;
+               } else if (Intrinsics.areEqual(component, Display.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BHU_FAILED;
+               } else if (Intrinsics.areEqual(component, Motor.INSTANCE)) {
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BDU_FAILED;
                } else {
-                  if (!Intrinsics.areEqual(var18, RemoteControl.INSTANCE)) {
+                  if (!Intrinsics.areEqual(component, RemoteControl.INSTANCE)) {
                      throw new NoWhenBranchMatchedException();
                   }
 
-                  var20 = Bes3IbdUpdateInstallationResultStatus.BRC_FAILED;
+                  errorResultRaw = Bes3IbdUpdateInstallationResultStatus.BRC_FAILED;
                }
 
-               Bes3IbdUpdateInstallationResultStatus errorResult = var20;
-               Pair var13 = TuplesKt.to(errorResult, errorneousState.getErrorMessage());
-               if (var13 != null) {
-                  yield var13;
+               Bes3IbdUpdateInstallationResultStatus errorResult = errorResultRaw;
+               Pair errorResultPair = TuplesKt.to(errorResult, errorneousState.getErrorMessage());
+               if (errorResultPair != null) {
+                  yield errorResultPair;
                }
             }
 
@@ -227,7 +227,7 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       Intrinsics.checkNotNullParameter(overallState, "overallState");
       AbstractService this_$iv = this;
 
-      Either var11;
+      Either result;
       try {
 
          BikeUpdateInstallationReport.Bes3BikeUpdateInstallationReport report = switch (IbdBikeUpdateServiceBes3.WhenMappings.$EnumSwitchMapping$1[overallState.getReason()
@@ -249,9 +249,9 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
             default -> throw new NoWhenBranchMatchedException();
          };
          this.reportInstallationResult(report);
-         Either var18 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var18, "right(actual())");
-         var11 = var18;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(actual())");
+         result = rightResult;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -262,18 +262,18 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var16 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var16, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var11 = var16;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var11 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var11;
+      return result;
    }
 
    private static final void reportInstallationResult$lambda$0(InstallationReportRequest it) {
@@ -352,9 +352,9 @@ public final class IbdBikeUpdateServiceBes3 extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         IbdBikeUpdateServiceBes3.doInit$1 var3 = new IbdBikeUpdateServiceBes3.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         IbdBikeUpdateServiceBes3.doInit$1 continuation = new IbdBikeUpdateServiceBes3.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

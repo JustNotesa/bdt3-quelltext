@@ -115,24 +115,24 @@ public final class BctCapacityTestOutcomeSuccessfulViewModel implements BdViewMo
 
    @Nullable
    public final StringExpression getFormattedBctCapacityTestFinishedValue() {
-      BctOverviewTexts var10000 = this.bctOverviewTexts;
+      BctOverviewTexts bctOverviewTextsValue = this.bctOverviewTexts;
       if (this.bctOverviewTexts == null) {
          Intrinsics.throwUninitializedPropertyAccessException("bctOverviewTexts");
-         var10000 = null;
+         bctOverviewTextsValue = null;
       }
 
-      ObservableValue var4 = var10000.bctCapacityTestFinishedValue();
-      ObjectProperty var10001 = this.languageWrapper.selectedLanguageProperty();
-      Object[] var1 = new Object[4];
-      var1[0] = BindingUtils.createMappedBinding(
+      ObservableValue formatProperty = bctOverviewTextsValue.bctCapacityTestFinishedValue();
+      ObjectProperty languageProperty = this.languageWrapper.selectedLanguageProperty();
+      Object[] args = new Object[4];
+      args[0] = BindingUtils.createMappedBinding(
          this.bctMeasurementModel.getCalculatedPercentage(), BctCapacityTestOutcomeSuccessfulViewModel::getFormattedBctCapacityTestFinishedValue$lambda$2
       );
-      Object[] var2 = new Object[]{this.measuredCapacityProperty, UnitHint.WATT_HOURS.getUnitString()};
-      var1[1] = Bindings.concat(var2);
-      var1[2] = 1.0;
-      var2 = new Object[]{this.nominalCapacityProperty, UnitHint.WATT_HOURS.getUnitString()};
-      var1[3] = Bindings.concat(var2);
-      return BindingUtils.messageFormat(var4, var10001, var1);
+      Object[] concatArgs = new Object[]{this.measuredCapacityProperty, UnitHint.WATT_HOURS.getUnitString()};
+      args[1] = Bindings.concat(concatArgs);
+      args[2] = 1.0;
+      concatArgs = new Object[]{this.nominalCapacityProperty, UnitHint.WATT_HOURS.getUnitString()};
+      args[3] = Bindings.concat(concatArgs);
+      return BindingUtils.messageFormat(formatProperty, languageProperty, args);
    }
 
    private static final void init$lambda$0(BctCapacityTestOutcomeSuccessfulViewModel this$0, Number newPercentage) {
@@ -142,9 +142,9 @@ public final class BctCapacityTestOutcomeSuccessfulViewModel implements BdViewMo
 
    private static final void init$lambda$1(BctCapacityTestOutcomeSuccessfulViewModel this$0, BbpDetails bbpDetails) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      SimpleIntegerProperty var10000 = this$0.nominalCapacityProperty;
-      Integer var10001 = bbpDetails.getNominalCapacity();
-      var10000.set(var10001 != null ? var10001 : 0);
+      SimpleIntegerProperty nominalCapacityProperty = this$0.nominalCapacityProperty;
+      Integer nominalCapacity = bbpDetails.getNominalCapacity();
+      nominalCapacityProperty.set(nominalCapacity != null ? nominalCapacity : 0);
    }
 
    private static final Double getFormattedBctCapacityTestFinishedValue$lambda$2(Number it) {

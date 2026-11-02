@@ -95,8 +95,8 @@ public final class AttachmentApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public AttachmentApi(String var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1));
+   public AttachmentApi(String basePath, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath));
    }
 
    @NotNull
@@ -110,12 +110,12 @@ public final class AttachmentApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8,
+               successData,
                "null cannot be cast to non-null type kotlin.collections.List<com.bosch.ebike.diagnostic.communication.servicecase.client.modelPackage.AttachmentResponse>"
             );
-            return (List<AttachmentResponse>)var8;
+            return (List<AttachmentResponse>)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -126,32 +126,32 @@ public final class AttachmentApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -184,11 +184,11 @@ public final class AttachmentApi extends ApiClient {
       localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
       localVariableHeaders.put("Content-Type", "application/json");
-      String var11 = userAgent;
-      String $this$addAttachmentRequestConfig_u24lambda_u2d1 = var11;
+      String userAgentValue = userAgent;
+      String $this$addAttachmentRequestConfig_u24lambda_u2d1 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$addAttachmentRequestConfig_u24lambda_u2d1.toString());
-      RequestMethod var12 = RequestMethod.POST;
-      return new RequestConfig<>(var12, "/", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @NotNull
@@ -202,11 +202,11 @@ public final class AttachmentApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var7 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var7, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.modelPackage.AttachmentResponse"
+               successData, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.modelPackage.AttachmentResponse"
             );
-            return (AttachmentResponse)var7;
+            return (AttachmentResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -217,32 +217,32 @@ public final class AttachmentApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var6;
-            int var8 = localVarError.getStatusCode();
-            String var9 = localVarError.getMessage();
-            if (var9 == null) {
-               var9 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var6 = new ClientException("Client error : " + var8 + " " + var9, localVarError.getStatusCode(), localVarResponse);
-            throw var6;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -264,12 +264,12 @@ public final class AttachmentApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/json");
-      String var6 = userAgent;
-      String $this$getAttachmentByIdRequestConfig_u24lambda_u2d2 = var6;
+      String userAgentValue = userAgent;
+      String $this$getAttachmentByIdRequestConfig_u24lambda_u2d2 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$getAttachmentByIdRequestConfig_u24lambda_u2d2.toString());
-      RequestMethod var9 = RequestMethod.GET;
+      RequestMethod requestMethod = RequestMethod.GET;
       $this$getAttachmentByIdRequestConfig_u24lambda_u2d2 = KotlinBruecke.StringsKt_replace$default("/{id}", "{id}", String.valueOf(id), false, 4, null);
-      return new RequestConfig<>(var9, $this$getAttachmentByIdRequestConfig_u24lambda_u2d2, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, $this$getAttachmentByIdRequestConfig_u24lambda_u2d2, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public AttachmentApi() {
@@ -310,10 +310,10 @@ public final class AttachmentApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = AttachmentApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = AttachmentApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -355,13 +355,13 @@ public final class AttachmentApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.values().length];
-         var0[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.values().length];
+         mapping[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Success.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Informational.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.Redirection.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.ClientError.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.communication.servicecase.client.invokerPackage.infrastructure.ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

@@ -54,16 +54,16 @@ public final class DownloadStatusConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.NEVER_DOWNLOADED_OR_CALLED_CANCEL.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.DOWNLOADS_PENDING.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.LAST_DOWNLOAD_SUCCESSFUL.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.RESOURCE_INVALID.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.FILESYSTEM_ERROR.ordinal()] = 5;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.FILESYSTEM_CORRUPTED.ordinal()] = 6;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.LAST_DOWNLOAD_FAILED.ordinal()] = 7;
-         var0[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.UNRECOGNIZED.ordinal()] = 8;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.values().length];
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.NEVER_DOWNLOADED_OR_CALLED_CANCEL.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.DOWNLOADS_PENDING.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.LAST_DOWNLOAD_SUCCESSFUL.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.RESOURCE_INVALID.ordinal()] = 4;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.FILESYSTEM_ERROR.ordinal()] = 5;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.FILESYSTEM_CORRUPTED.ordinal()] = 6;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.LAST_DOWNLOAD_FAILED.ordinal()] = 7;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.DownloadStatusEnumType.DownloadStatusEnum.UNRECOGNIZED.ordinal()] = 8;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

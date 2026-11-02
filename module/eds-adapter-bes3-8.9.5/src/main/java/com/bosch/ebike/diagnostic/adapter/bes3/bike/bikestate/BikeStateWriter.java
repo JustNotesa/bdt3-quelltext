@@ -30,5 +30,5 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface BikeStateWriter<T> {
    @Nullable
-   Object write(T var1, boolean var2, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3);
+   Object write(T newValue, boolean inForeground, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 }

@@ -112,9 +112,9 @@ public final class BctImpl implements BctConnectionStateProvider, Bes3BctConnect
          );
          this.bes3BctAdapters.put(bctConnectionState.getDevicePath(), bes3Adapter);
       } else {
-         Object var10000 = this.bes3BctAdapters.remove(bctConnectionState.getDevicePath());
-         Intrinsics.checkNotNull(var10000);
-         bes3Adapter = (Bes3BctAdapter)var10000;
+         Object removedAdapter = this.bes3BctAdapters.remove(bctConnectionState.getDevicePath());
+         Intrinsics.checkNotNull(removedAdapter);
+         bes3Adapter = (Bes3BctAdapter)removedAdapter;
       }
 
       Iterable $this$forEach$iv = this.connectionStateListener;

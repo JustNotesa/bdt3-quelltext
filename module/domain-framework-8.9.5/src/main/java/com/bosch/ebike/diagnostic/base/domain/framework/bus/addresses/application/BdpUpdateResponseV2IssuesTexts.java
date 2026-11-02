@@ -56,8 +56,8 @@ public final class BdpUpdateResponseV2IssuesTexts {
       this.sp = sp;
    }
 
-   public BdpUpdateResponseV2IssuesTexts(Map var1, Map var2, Map var3, int var4, DefaultConstructorMarker var5) {
-      this(((var4 & 1) != 0 ? null : var1), ((var4 & 2) != 0 ? null : var2), ((var4 & 4) != 0 ? null : var3));
+   public BdpUpdateResponseV2IssuesTexts(Map ibd, Map oem, Map sp, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : ibd), ((mask & 2) != 0 ? null : oem), ((mask & 4) != 0 ? null : sp));
    }
 
    @Nullable
@@ -95,20 +95,20 @@ public final class BdpUpdateResponseV2IssuesTexts {
       return new BdpUpdateResponseV2IssuesTexts(ibd, oem, sp);
    }
 
-   public static BdpUpdateResponseV2IssuesTexts copy$default(BdpUpdateResponseV2IssuesTexts var0, Map var1, Map var2, Map var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.ibd;
+   public static BdpUpdateResponseV2IssuesTexts copy$default(BdpUpdateResponseV2IssuesTexts this$0, Map ibd, Map oem, Map sp, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         ibd = this$0.ibd;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.oem;
+      if ((mask & 2) != 0) {
+         oem = this$0.oem;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.sp;
+      if ((mask & 4) != 0) {
+         sp = this$0.sp;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(ibd, oem, sp);
    }
 
    @NotNull
@@ -128,12 +128,12 @@ public final class BdpUpdateResponseV2IssuesTexts {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BdpUpdateResponseV2IssuesTexts var2)) {
+      } else if (!(other instanceof BdpUpdateResponseV2IssuesTexts otherResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ibd, var2.ibd)) {
+      } else if (!Intrinsics.areEqual(this.ibd, otherResponse.ibd)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.oem, var2.oem) ? false : Intrinsics.areEqual(this.sp, var2.sp);
+         return !Intrinsics.areEqual(this.oem, otherResponse.oem) ? false : Intrinsics.areEqual(this.sp, otherResponse.sp);
       }
    }
 

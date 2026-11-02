@@ -43,8 +43,8 @@ public final class InlineResponse2001 {
       this.propertyKeys = (List)propertyKeys;
    }
 
-   public InlineResponse2001(List var1, int var2, DefaultConstructorMarker var3) {
-      this(((var2 & 1) != 0 ? null : var1));
+   public InlineResponse2001(List propertyKeys, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : propertyKeys));
    }
 
    @Nullable
@@ -62,12 +62,12 @@ public final class InlineResponse2001 {
       return new InlineResponse2001(propertyKeys);
    }
 
-   public static InlineResponse2001 copy$default(InlineResponse2001 var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.propertyKeys;
+   public static InlineResponse2001 copy$default(InlineResponse2001 self, List propertyKeys, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         propertyKeys = self.propertyKeys;
       }
 
-      return var0.copy(var1);
+      return self.copy(propertyKeys);
    }
 
    @NotNull
@@ -86,7 +86,7 @@ public final class InlineResponse2001 {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InlineResponse2001 var2) ? false : Intrinsics.areEqual(this.propertyKeys, var2.propertyKeys);
+         return !(other instanceof InlineResponse2001 otherInlineResponse2001) ? false : Intrinsics.areEqual(this.propertyKeys, otherInlineResponse2001.propertyKeys);
       }
    }
 

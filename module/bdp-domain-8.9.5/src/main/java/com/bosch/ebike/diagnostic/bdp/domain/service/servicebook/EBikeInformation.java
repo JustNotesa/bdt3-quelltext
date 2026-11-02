@@ -87,20 +87,20 @@ public final class EBikeInformation {
       return new EBikeInformation(oemBikeId, brandName, systemId);
    }
 
-   public static EBikeInformation copy$default(EBikeInformation var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.oemBikeId;
+   public static EBikeInformation copy$default(EBikeInformation this$0, String oemBikeId, String brandName, String systemId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         oemBikeId = this$0.oemBikeId;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.brandName;
+      if ((mask & 2) != 0) {
+         brandName = this$0.brandName;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.systemId;
+      if ((mask & 4) != 0) {
+         systemId = this$0.systemId;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(oemBikeId, brandName, systemId);
    }
 
    @NotNull
@@ -120,12 +120,12 @@ public final class EBikeInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EBikeInformation var2)) {
+      } else if (!(other instanceof EBikeInformation otherEBikeInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, otherEBikeInformation.oemBikeId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.brandName, var2.brandName) ? false : Intrinsics.areEqual(this.systemId, var2.systemId);
+         return !Intrinsics.areEqual(this.brandName, otherEBikeInformation.brandName) ? false : Intrinsics.areEqual(this.systemId, otherEBikeInformation.systemId);
       }
    }
 }

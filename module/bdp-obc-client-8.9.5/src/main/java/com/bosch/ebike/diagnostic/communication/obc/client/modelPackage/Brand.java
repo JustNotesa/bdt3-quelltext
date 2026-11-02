@@ -45,10 +45,10 @@ public final class Brand {
       this.name = name;
    }
 
-   public Brand(String var1, String var2, int var3, DefaultConstructorMarker var4) {
+   public Brand(String id, String name, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var3 & 1) != 0 ? null : var1),
-         (String)((var3 & 2) != 0 ? null : var2)
+         (String)((mask & 1) != 0 ? null : id),
+         (String)((mask & 2) != 0 ? null : name)
       );
    }
 
@@ -77,16 +77,16 @@ public final class Brand {
       return new Brand(id, name);
    }
 
-   public static Brand copy$default(Brand var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.id;
+   public static Brand copy$default(Brand self, String id, String name, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = self.id;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = self.name;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(id, name);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class Brand {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Brand var2)) {
+      } else if (!(other instanceof Brand otherBrand)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.name, var2.name);
+         return !Intrinsics.areEqual(this.id, otherBrand.id) ? false : Intrinsics.areEqual(this.name, otherBrand.name);
       }
    }
 

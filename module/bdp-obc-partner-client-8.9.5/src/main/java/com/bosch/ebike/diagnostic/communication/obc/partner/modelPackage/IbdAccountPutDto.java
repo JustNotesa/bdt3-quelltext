@@ -139,38 +139,38 @@ public final class IbdAccountPutDto {
    }
 
    public IbdAccountPutDto(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      int var15,
-      DefaultConstructorMarker var16
+      String accountId,
+      String name,
+      String stateCode,
+      String type,
+      String modifiedOn,
+      String phoneNumber,
+      String parentAccountId,
+      String city,
+      String street,
+      String postalCode,
+      String countryCode,
+      String websiteUrl,
+      String maxAmountOfLicenses,
+      String contactsCertifiedForBdp,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         (String)((var15 & 32) != 0 ? null : var6),
-         (String)((var15 & 64) != 0 ? null : var7),
-         (String)((var15 & 128) != 0 ? null : var8),
-         (String)((var15 & 256) != 0 ? null : var9),
-         (String)((var15 & 512) != 0 ? null : var10),
-         (String)((var15 & 1024) != 0 ? null : var11),
-         (String)((var15 & 2048) != 0 ? null : var12),
-         (String)((var15 & 4096) != 0 ? null : var13),
-         (String)((var15 & 8192) != 0 ? null : var14)
+         accountId,
+         name,
+         stateCode,
+         type,
+         modifiedOn,
+         (String)((mask & 32) != 0 ? null : phoneNumber),
+         (String)((mask & 64) != 0 ? null : parentAccountId),
+         (String)((mask & 128) != 0 ? null : city),
+         (String)((mask & 256) != 0 ? null : street),
+         (String)((mask & 512) != 0 ? null : postalCode),
+         (String)((mask & 1024) != 0 ? null : countryCode),
+         (String)((mask & 2048) != 0 ? null : websiteUrl),
+         (String)((mask & 4096) != 0 ? null : maxAmountOfLicenses),
+         (String)((mask & 8192) != 0 ? null : contactsCertifiedForBdp)
       );
    }
 
@@ -355,81 +355,81 @@ public final class IbdAccountPutDto {
    }
 
    public static IbdAccountPutDto copy$default(
-      IbdAccountPutDto var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      String var9,
-      String var10,
-      String var11,
-      String var12,
-      String var13,
-      String var14,
-      int var15,
-      Object var16
+      IbdAccountPutDto instance,
+      String accountId,
+      String name,
+      String stateCode,
+      String type,
+      String modifiedOn,
+      String phoneNumber,
+      String parentAccountId,
+      String city,
+      String street,
+      String postalCode,
+      String countryCode,
+      String websiteUrl,
+      String maxAmountOfLicenses,
+      String contactsCertifiedForBdp,
+      int mask,
+      Object marker
    ) {
-      if ((var15 & 1) != 0) {
-         var1 = var0.accountId;
+      if ((mask & 1) != 0) {
+         accountId = instance.accountId;
       }
 
-      if ((var15 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = instance.name;
       }
 
-      if ((var15 & 4) != 0) {
-         var3 = var0.stateCode;
+      if ((mask & 4) != 0) {
+         stateCode = instance.stateCode;
       }
 
-      if ((var15 & 8) != 0) {
-         var4 = var0.type;
+      if ((mask & 8) != 0) {
+         type = instance.type;
       }
 
-      if ((var15 & 16) != 0) {
-         var5 = var0.modifiedOn;
+      if ((mask & 16) != 0) {
+         modifiedOn = instance.modifiedOn;
       }
 
-      if ((var15 & 32) != 0) {
-         var6 = var0.phoneNumber;
+      if ((mask & 32) != 0) {
+         phoneNumber = instance.phoneNumber;
       }
 
-      if ((var15 & 64) != 0) {
-         var7 = var0.parentAccountId;
+      if ((mask & 64) != 0) {
+         parentAccountId = instance.parentAccountId;
       }
 
-      if ((var15 & 128) != 0) {
-         var8 = var0.city;
+      if ((mask & 128) != 0) {
+         city = instance.city;
       }
 
-      if ((var15 & 256) != 0) {
-         var9 = var0.street;
+      if ((mask & 256) != 0) {
+         street = instance.street;
       }
 
-      if ((var15 & 512) != 0) {
-         var10 = var0.postalCode;
+      if ((mask & 512) != 0) {
+         postalCode = instance.postalCode;
       }
 
-      if ((var15 & 1024) != 0) {
-         var11 = var0.countryCode;
+      if ((mask & 1024) != 0) {
+         countryCode = instance.countryCode;
       }
 
-      if ((var15 & 2048) != 0) {
-         var12 = var0.websiteUrl;
+      if ((mask & 2048) != 0) {
+         websiteUrl = instance.websiteUrl;
       }
 
-      if ((var15 & 4096) != 0) {
-         var13 = var0.maxAmountOfLicenses;
+      if ((mask & 4096) != 0) {
+         maxAmountOfLicenses = instance.maxAmountOfLicenses;
       }
 
-      if ((var15 & 8192) != 0) {
-         var14 = var0.contactsCertifiedForBdp;
+      if ((mask & 8192) != 0) {
+         contactsCertifiedForBdp = instance.contactsCertifiedForBdp;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14);
+      return instance.copy(accountId, name, stateCode, type, modifiedOn, phoneNumber, parentAccountId, city, street, postalCode, countryCode, websiteUrl, maxAmountOfLicenses, contactsCertifiedForBdp);
    }
 
    @NotNull
@@ -488,36 +488,36 @@ public final class IbdAccountPutDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdAccountPutDto var2)) {
+      } else if (!(other instanceof IbdAccountPutDto otherIbdAccountPutDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.accountId, var2.accountId)) {
+      } else if (!Intrinsics.areEqual(this.accountId, otherIbdAccountPutDto.accountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherIbdAccountPutDto.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.stateCode, var2.stateCode)) {
+      } else if (!Intrinsics.areEqual(this.stateCode, otherIbdAccountPutDto.stateCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.type, var2.type)) {
+      } else if (!Intrinsics.areEqual(this.type, otherIbdAccountPutDto.type)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.modifiedOn, var2.modifiedOn)) {
+      } else if (!Intrinsics.areEqual(this.modifiedOn, otherIbdAccountPutDto.modifiedOn)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber)) {
+      } else if (!Intrinsics.areEqual(this.phoneNumber, otherIbdAccountPutDto.phoneNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.parentAccountId, var2.parentAccountId)) {
+      } else if (!Intrinsics.areEqual(this.parentAccountId, otherIbdAccountPutDto.parentAccountId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, otherIbdAccountPutDto.city)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, otherIbdAccountPutDto.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.postalCode, var2.postalCode)) {
+      } else if (!Intrinsics.areEqual(this.postalCode, otherIbdAccountPutDto.postalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.countryCode, var2.countryCode)) {
+      } else if (!Intrinsics.areEqual(this.countryCode, otherIbdAccountPutDto.countryCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.websiteUrl, var2.websiteUrl)) {
+      } else if (!Intrinsics.areEqual(this.websiteUrl, otherIbdAccountPutDto.websiteUrl)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.maxAmountOfLicenses, var2.maxAmountOfLicenses)
+         return !Intrinsics.areEqual(this.maxAmountOfLicenses, otherIbdAccountPutDto.maxAmountOfLicenses)
             ? false
-            : Intrinsics.areEqual(this.contactsCertifiedForBdp, var2.contactsCertifiedForBdp);
+            : Intrinsics.areEqual(this.contactsCertifiedForBdp, otherIbdAccountPutDto.contactsCertifiedForBdp);
       }
    }
 }

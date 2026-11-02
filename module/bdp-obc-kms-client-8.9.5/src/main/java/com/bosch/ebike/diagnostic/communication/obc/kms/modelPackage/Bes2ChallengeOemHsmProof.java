@@ -79,16 +79,16 @@ public final class Bes2ChallengeOemHsmProof {
       return new Bes2ChallengeOemHsmProof(signature, certificateChain);
    }
 
-   public static Bes2ChallengeOemHsmProof copy$default(Bes2ChallengeOemHsmProof var0, String var1, List var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.signature;
+   public static Bes2ChallengeOemHsmProof copy$default(Bes2ChallengeOemHsmProof self, String signature, List certificateChain, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         signature = self.signature;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificateChain;
+      if ((mask & 2) != 0) {
+         certificateChain = self.certificateChain;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(signature, certificateChain);
    }
 
    @NotNull
@@ -107,10 +107,10 @@ public final class Bes2ChallengeOemHsmProof {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2ChallengeOemHsmProof var2)) {
+      } else if (!(other instanceof Bes2ChallengeOemHsmProof otherBes2ChallengeOemHsmProof)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.signature, var2.signature) ? false : Intrinsics.areEqual(this.certificateChain, var2.certificateChain);
+         return !Intrinsics.areEqual(this.signature, otherBes2ChallengeOemHsmProof.signature) ? false : Intrinsics.areEqual(this.certificateChain, otherBes2ChallengeOemHsmProof.certificateChain);
       }
    }
 }

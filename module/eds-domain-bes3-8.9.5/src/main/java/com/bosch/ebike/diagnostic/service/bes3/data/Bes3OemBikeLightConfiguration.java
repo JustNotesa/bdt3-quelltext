@@ -84,21 +84,21 @@ public final class Bes3OemBikeLightConfiguration {
    }
 
    public static Bes3OemBikeLightConfiguration copy$default(
-      Bes3OemBikeLightConfiguration var0, Bes3BikeLightConfigurationEnum var1, boolean var2, boolean var3, int var4, Object var5
+      Bes3OemBikeLightConfiguration this$0, Bes3BikeLightConfigurationEnum configuration, boolean lightAvailable, boolean lightConfigurable, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.configuration;
+      if ((mask & 1) != 0) {
+         configuration = this$0.configuration;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.lightAvailable;
+      if ((mask & 2) != 0) {
+         lightAvailable = this$0.lightAvailable;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.lightConfigurable;
+      if ((mask & 4) != 0) {
+         lightConfigurable = this$0.lightConfigurable;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(configuration, lightAvailable, lightConfigurable);
    }
 
    @NotNull
@@ -116,32 +116,32 @@ public final class Bes3OemBikeLightConfiguration {
    @Override
    public int hashCode() {
       int result = this.configuration.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.lightAvailable ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.lightAvailable ? 1 : 0);
       if (this.lightAvailable) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
-      var10000 = result * 31;
-      var10001 = (byte)(this.lightConfigurable ? 1 : 0);
+      result = resultTimes31 + booleanFlag;
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.lightConfigurable ? 1 : 0);
       if (this.lightConfigurable) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3OemBikeLightConfiguration var2)) {
+      } else if (!(other instanceof Bes3OemBikeLightConfiguration otherBes3OemBikeLightConfiguration)) {
          return false;
-      } else if (this.configuration != var2.configuration) {
+      } else if (this.configuration != otherBes3OemBikeLightConfiguration.configuration) {
          return false;
       } else {
-         return this.lightAvailable != var2.lightAvailable ? false : this.lightConfigurable == var2.lightConfigurable;
+         return this.lightAvailable != otherBes3OemBikeLightConfiguration.lightAvailable ? false : this.lightConfigurable == otherBes3OemBikeLightConfiguration.lightConfigurable;
       }
    }
 }

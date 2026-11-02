@@ -495,8 +495,8 @@ public abstract sealed class DiagnosticDetailId<T>
    private final TypeToken<T> type;
 
    private DiagnosticDetailId() {
-      Class var1 = this.getClass();
-      this.type = new DiagnosticDetailId.type$1<>(var1);
+      Class thisClass = this.getClass();
+      this.type = new DiagnosticDetailId.type$1<>(thisClass);
    }
 
    @NotNull
@@ -3655,13 +3655,13 @@ public abstract sealed class DiagnosticDetailId<T>
       }
 
       public static DiagnosticDetailId.WrappedHardwareDetailId copy$default(
-         DiagnosticDetailId.WrappedHardwareDetailId var0, HardwareDetailId var1, int var2, Object var3
+         DiagnosticDetailId.WrappedHardwareDetailId this$0, HardwareDetailId hardwareDetailId, int mask, Object marker
       ) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.hardwareDetailId;
+         if ((mask & 1) != 0) {
+            hardwareDetailId = this$0.hardwareDetailId;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(hardwareDetailId);
       }
 
       @NotNull
@@ -3680,9 +3680,9 @@ public abstract sealed class DiagnosticDetailId<T>
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof DiagnosticDetailId.WrappedHardwareDetailId var2)
+            return !(other instanceof DiagnosticDetailId.WrappedHardwareDetailId otherWrappedHardwareDetailId)
                ? false
-               : Intrinsics.areEqual(this.hardwareDetailId, var2.hardwareDetailId);
+               : Intrinsics.areEqual(this.hardwareDetailId, otherWrappedHardwareDetailId.hardwareDetailId);
          }
       }
    }

@@ -63,16 +63,16 @@ public final class StatisticComponentCodeArgs {
       return new StatisticComponentCodeArgs(blockNum, privacyStatisticBlock);
    }
 
-   public static StatisticComponentCodeArgs copy$default(StatisticComponentCodeArgs var0, byte var1, boolean var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.blockNum;
+   public static StatisticComponentCodeArgs copy$default(StatisticComponentCodeArgs this$0, byte blockNum, boolean privacyStatisticBlock, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         blockNum = this$0.blockNum;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.privacyStatisticBlock;
+      if ((mask & 2) != 0) {
+         privacyStatisticBlock = this$0.privacyStatisticBlock;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(blockNum, privacyStatisticBlock);
    }
 
    @NotNull
@@ -84,20 +84,20 @@ public final class StatisticComponentCodeArgs {
    @Override
    public int hashCode() {
       int result = Byte.hashCode(this.blockNum);
-      int var10000 = result * 31;
-      int var10001 = this.privacyStatisticBlock ? 1 : 0;
+      int resultTimes31 = result * 31;
+      int booleanFlag = this.privacyStatisticBlock ? 1 : 0;
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof StatisticComponentCodeArgs var2)) {
+      } else if (!(other instanceof StatisticComponentCodeArgs otherStatisticComponentCodeArgs)) {
          return false;
       } else {
-         return this.blockNum != var2.blockNum ? false : this.privacyStatisticBlock == var2.privacyStatisticBlock;
+         return this.blockNum != otherStatisticComponentCodeArgs.blockNum ? false : this.privacyStatisticBlock == otherStatisticComponentCodeArgs.privacyStatisticBlock;
       }
    }
 }

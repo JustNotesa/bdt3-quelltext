@@ -52,9 +52,9 @@ public final class PermissionServicesInitializer extends ServicesInitializer {
    // Der Rückgabetyp List<? extends Initializable> sorgt dafür, dass die Varargs-Überladung
    // CollectionsKt.listOf(Object[]) gewählt wird (wie im Kotlin-Bytecode), nicht listOf(Object).
    private static List<? extends Initializable> init$args$0(DonglePermissionSource donglePermissionSource, IbdLicensePermissionSource ibdLicensePermissionSource, ObcPermissionSource obcPermissionSource, TokenPermissionSource tokenPermissionSource, PermissionsService permissionsService) {
-      AbstractService[] var6 = new AbstractService[]{
+      AbstractService[] servicesRaw = new AbstractService[]{
          donglePermissionSource, ibdLicensePermissionSource, obcPermissionSource, tokenPermissionSource, permissionsService
       };
-      return CollectionsKt.listOf(var6);
+      return CollectionsKt.listOf(servicesRaw);
    }
 }

@@ -29,37 +29,37 @@ public interface Task<T> extends TaskCallbackRegistry<T, Task<T>> {
 
    void cancelNow();
 
-   void awaitDone(long var1) throws InterruptedException, ExecutionException, TimeoutException;
+   void awaitDone(long timeoutMillis) throws InterruptedException, ExecutionException, TimeoutException;
 
-   Task<T> onStart(Runnable var1);
+   Task<T> onStart(Runnable action);
 
-   Task<T> onStartUI(Runnable var1);
+   Task<T> onStartUI(Runnable action);
 
-   Task<T> onDone(Runnable var1);
+   Task<T> onDone(Runnable action);
 
-   Task<T> onDoneUI(Runnable var1);
+   Task<T> onDoneUI(Runnable action);
 
-   Task<T> onDone(BiConsumer<T, Throwable> var1);
+   Task<T> onDone(BiConsumer<T, Throwable> consumer);
 
-   Task<T> onDoneUI(BiConsumer<T, Throwable> var1);
+   Task<T> onDoneUI(BiConsumer<T, Throwable> consumer);
 
-   Task<T> onSuccess(Consumer<T> var1);
+   Task<T> onSuccess(Consumer<T> consumer);
 
-   Task<T> onSuccessUI(Consumer<T> var1);
+   Task<T> onSuccessUI(Consumer<T> consumer);
 
-   Task<T> onFailure(Consumer<Throwable> var1);
+   Task<T> onFailure(Consumer<Throwable> consumer);
 
-   Task<T> onFailureUI(Consumer<Throwable> var1);
+   Task<T> onFailureUI(Consumer<Throwable> consumer);
 
-   Task<T> onCancel(Runnable var1);
+   Task<T> onCancel(Runnable action);
 
-   Task<T> onCancelUI(Runnable var1);
+   Task<T> onCancelUI(Runnable action);
 
-   Task<T> onProgress(IntConsumer var1);
+   Task<T> onProgress(IntConsumer progressListener);
 
-   Task<T> onProgressUI(IntConsumer var1);
+   Task<T> onProgressUI(IntConsumer progressListener);
 
-   Task<T> onPublish(Consumer<?> var1);
+   Task<T> onPublish(Consumer<?> publisher);
 
-   Task<T> onPublishUI(Consumer<?> var1);
+   Task<T> onPublishUI(Consumer<?> publisher);
 }

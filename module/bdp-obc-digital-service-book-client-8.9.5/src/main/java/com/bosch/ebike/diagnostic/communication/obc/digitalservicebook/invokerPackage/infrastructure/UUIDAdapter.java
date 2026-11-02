@@ -30,17 +30,17 @@ public final class UUIDAdapter {
    @NotNull
    public final String toJson(@NotNull UUID uuid) {
       Intrinsics.checkNotNullParameter(uuid, "uuid");
-      String var10000 = uuid.toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "uuid.toString()");
-      return var10000;
+      String uuidText = uuid.toString();
+      Intrinsics.checkNotNullExpressionValue(uuidText, "uuid.toString()");
+      return uuidText;
    }
 
    @FromJson
    @NotNull
    public final UUID fromJson(@NotNull String s) {
       Intrinsics.checkNotNullParameter(s, "s");
-      UUID var10000 = UUID.fromString(s);
-      Intrinsics.checkNotNullExpressionValue(var10000, "fromString(s)");
-      return var10000;
+      UUID uuid = UUID.fromString(s);
+      Intrinsics.checkNotNullExpressionValue(uuid, "fromString(s)");
+      return uuid;
    }
 }

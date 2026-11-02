@@ -79,9 +79,9 @@ public final class SoftwareUpdateGeneralInfo {
    }
 
    public SoftwareUpdateGeneralInfo(
-      UUID var1, String var2, SoftwareUpdateSource var3, SoftwareUpdateBikeInfo var4, boolean var5, int var6, DefaultConstructorMarker var7
+      UUID releaseSetId, String releaseSetName, SoftwareUpdateSource updateSource, SoftwareUpdateBikeInfo bikeInfo, boolean forcedUpdate, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var6 & 4) != 0 ? SoftwareUpdateSource.BDP : var3), var4, var5);
+      this(releaseSetId, releaseSetName, ((mask & 4) != 0 ? SoftwareUpdateSource.BDP : updateSource), bikeInfo, forcedUpdate);
    }
 
    @Nullable
@@ -146,29 +146,29 @@ public final class SoftwareUpdateGeneralInfo {
    }
 
    public static SoftwareUpdateGeneralInfo copy$default(
-      SoftwareUpdateGeneralInfo var0, UUID var1, String var2, SoftwareUpdateSource var3, SoftwareUpdateBikeInfo var4, boolean var5, int var6, Object var7
+      SoftwareUpdateGeneralInfo self, UUID releaseSetId, String releaseSetName, SoftwareUpdateSource updateSource, SoftwareUpdateBikeInfo bikeInfo, boolean forcedUpdate, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.releaseSetId;
+      if ((mask & 1) != 0) {
+         releaseSetId = self.releaseSetId;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.releaseSetName;
+      if ((mask & 2) != 0) {
+         releaseSetName = self.releaseSetName;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.updateSource;
+      if ((mask & 4) != 0) {
+         updateSource = self.updateSource;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.bikeInfo;
+      if ((mask & 8) != 0) {
+         bikeInfo = self.bikeInfo;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.forcedUpdate;
+      if ((mask & 16) != 0) {
+         forcedUpdate = self.forcedUpdate;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(releaseSetId, releaseSetName, updateSource, bikeInfo, forcedUpdate);
    }
 
    @NotNull
@@ -193,29 +193,29 @@ public final class SoftwareUpdateGeneralInfo {
       result = result * 31 + (this.releaseSetName == null ? 0 : this.releaseSetName.hashCode());
       result = result * 31 + this.updateSource.hashCode();
       result = result * 31 + this.bikeInfo.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.forcedUpdate ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte forcedUpdateFlag = (byte)(this.forcedUpdate ? 1 : 0);
       if (this.forcedUpdate) {
-         var10001 = 1;
+         forcedUpdateFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + forcedUpdateFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SoftwareUpdateGeneralInfo var2)) {
+      } else if (!(other instanceof SoftwareUpdateGeneralInfo otherGeneralInfo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.releaseSetId, var2.releaseSetId)) {
+      } else if (!Intrinsics.areEqual(this.releaseSetId, otherGeneralInfo.releaseSetId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.releaseSetName, var2.releaseSetName)) {
+      } else if (!Intrinsics.areEqual(this.releaseSetName, otherGeneralInfo.releaseSetName)) {
          return false;
-      } else if (this.updateSource != var2.updateSource) {
+      } else if (this.updateSource != otherGeneralInfo.updateSource) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bikeInfo, var2.bikeInfo) ? false : this.forcedUpdate == var2.forcedUpdate;
+         return !Intrinsics.areEqual(this.bikeInfo, otherGeneralInfo.bikeInfo) ? false : this.forcedUpdate == otherGeneralInfo.forcedUpdate;
       }
    }
 }

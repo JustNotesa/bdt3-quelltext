@@ -127,19 +127,19 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
       if (usbEvent.getUsbDevice().getDeviceType() == DeviceType.BCT) {
          if (usbEvent.getEventType() == UsbEventType.CONNECTED) {
             WinUsb winUsb = this.usbControl.getUsbHardwareInterface();
-            String var10003 = usbEvent.getUsbDevice().getDevicePath();
-            Intrinsics.checkNotNullExpressionValue(var10003, "usbEvent.usbDevice.devicePath");
-            SimpleProtocolWinUsbAdapter newAdapter = new SimpleProtocolWinUsbAdapter(winUsb, var10003, detectBrcInBootloaderAsBct);
+            String devicePath = usbEvent.getUsbDevice().getDevicePath();
+            Intrinsics.checkNotNullExpressionValue(devicePath, "usbEvent.usbDevice.devicePath");
+            SimpleProtocolWinUsbAdapter newAdapter = new SimpleProtocolWinUsbAdapter(winUsb, devicePath, detectBrcInBootloaderAsBct);
             newAdapter.openUsbDevice();
-            Map var4 = this.simpleProtocolWinUsbAdapters;
-            String var10000 = usbEvent.getUsbDevice().getDevicePath();
-            Intrinsics.checkNotNullExpressionValue(var10000, "usbEvent.usbDevice.devicePath");
-            var4.put(var10000, newAdapter);
+            Map adapters = this.simpleProtocolWinUsbAdapters;
+            String devicePathKey = usbEvent.getUsbDevice().getDevicePath();
+            Intrinsics.checkNotNullExpressionValue(devicePathKey, "usbEvent.usbDevice.devicePath");
+            adapters.put(devicePathKey, newAdapter);
             this.updateConnectionStateListeners(usbEvent);
          } else {
-            SimpleProtocolWinUsbAdapter var5 = this.simpleProtocolWinUsbAdapters.get(usbEvent.getUsbDevice().getDevicePath());
-            if (var5 != null) {
-               var5.closeUsbDevice();
+            SimpleProtocolWinUsbAdapter adapter = this.simpleProtocolWinUsbAdapters.get(usbEvent.getUsbDevice().getDevicePath());
+            if (adapter != null) {
+               adapter.closeUsbDevice();
             }
 
             this.updateConnectionStateListeners(usbEvent);
@@ -153,14 +153,14 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
 
       for (Object element$iv : $this$forEach$iv) {
          Bes3BctConnectionStateListener listener = (Bes3BctConnectionStateListener)element$iv;
-         boolean var10003 = usbEvent.getEventType().getValue();
-         String var10004 = usbEvent.getUsbDevice().getDevicePath();
-         Intrinsics.checkNotNullExpressionValue(var10004, "usbEvent.usbDevice.devicePath");
-         Object var10005 = this.simpleProtocolWinUsbAdapters.get(usbEvent.getUsbDevice().getDevicePath());
+         boolean connected = usbEvent.getEventType().getValue();
+         String devicePath = usbEvent.getUsbDevice().getDevicePath();
+         Intrinsics.checkNotNullExpressionValue(devicePath, "usbEvent.usbDevice.devicePath");
+         Object simpleProtocolTransport = this.simpleProtocolWinUsbAdapters.get(usbEvent.getUsbDevice().getDevicePath());
          Intrinsics.checkNotNull(
-            var10005, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.communication.simpleprotocol.SimpleProtocolTransport"
+            simpleProtocolTransport, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.communication.simpleprotocol.SimpleProtocolTransport"
          );
-         listener.bctConnectionStateChanged(new Bes3BctConnectionState(var10003, var10004, (SimpleProtocolTransport)var10005));
+         listener.bctConnectionStateChanged(new Bes3BctConnectionState(connected, devicePath, (SimpleProtocolTransport)simpleProtocolTransport));
       }
    }
 
@@ -198,9 +198,9 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(BctUsbHandler.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctUsbHandler::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(BctUsbHandler.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctUsbHandler::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -291,9 +291,9 @@ public final class BctUsbHandler extends AbstractService implements Bes3BctConne
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BctUsbHandler.doInit$1 var3 = new BctUsbHandler.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return var3;
+         BctUsbHandler.doInit$1 continuation = new BctUsbHandler.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

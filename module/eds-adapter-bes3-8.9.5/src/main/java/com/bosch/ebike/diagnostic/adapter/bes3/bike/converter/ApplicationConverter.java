@@ -32,10 +32,10 @@ public final class ApplicationConverter {
    @NotNull
    public final BduApplicationWithName fromMessageBus(@NotNull IdentifierAvailableApplication value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      String var10002 = value.getName();
-      Intrinsics.checkNotNullExpressionValue(var10002, "value.name");
-      String var10003 = value.getConfigId().getValue();
-      Intrinsics.checkNotNullExpressionValue(var10003, "value.configId.value");
-      return new BduApplicationWithName(var10002, var10003, value.getConfigVersion());
+      String name = value.getName();
+      Intrinsics.checkNotNullExpressionValue(name, "value.name");
+      String configIdValue = value.getConfigId().getValue();
+      Intrinsics.checkNotNullExpressionValue(configIdValue, "value.configId.value");
+      return new BduApplicationWithName(name, configIdValue, value.getConfigVersion());
    }
 }

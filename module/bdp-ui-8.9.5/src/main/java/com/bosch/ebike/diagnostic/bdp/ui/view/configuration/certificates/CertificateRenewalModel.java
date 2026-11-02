@@ -197,9 +197,9 @@ public final class CertificateRenewalModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         CertificateRenewalModel.startSubscriptions$1 var3 = new CertificateRenewalModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         CertificateRenewalModel.startSubscriptions$1 continuation = new CertificateRenewalModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -238,19 +238,19 @@ public final class CertificateRenewalModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                Either result = CertificateRenewalModel.access$getHsmService$p(this.this$0)
                   .getUpdateableSm()
                   .andThen(sm -> CertificateRenewalModel.updateHsm$1.invokeSuspend$lambda$1(this.this$0, sm));
-               CoroutineContext var10000 = CertificateRenewalModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new CertificateRenewalModel.updateHsm$1.$1(result, this.$onDone, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = CertificateRenewalModel.access$getJavaFx(this.this$0);
+               Function2 block = new CertificateRenewalModel.updateHsm$1.$1(result, this.$onDone, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, block, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -275,19 +275,19 @@ public final class CertificateRenewalModel extends BdModel {
       }
 
       private static final Either<ErrorResult, Unit> invokeSuspend$lambda$1(CertificateRenewalModel this$0, UpdateableSecurityModule it) {
-         var var2 = it;
-         Throwable var3 = null;
+         var updateableSm = it;
+         Throwable throwable = null;
 
          try {
-            UpdateableSecurityModule itx = (UpdateableSecurityModule)var2;
-            SmUpdateService var10000 = CertificateRenewalModel.access$getSmUpdateService$p(this$0);
+            UpdateableSecurityModule itx = (UpdateableSecurityModule)updateableSm;
+            SmUpdateService smUpdateService = CertificateRenewalModel.access$getSmUpdateService$p(this$0);
             Intrinsics.checkNotNullExpressionValue(itx, "it");
-            return var10000.updateHsm(itx);
-         } catch (Throwable var8) {
-            var3 = var8;
-            throw var8;
+            return smUpdateService.updateHsm(itx);
+         } catch (Throwable caughtThrowable) {
+            throwable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(var2, var3);
+            AutoCloseableKt.closeFinally(updateableSm, throwable);
          }
       }
 

@@ -106,25 +106,25 @@ public final class OemSpeedSourceConfiguration {
    }
 
    public static OemSpeedSourceConfiguration copy$default(
-      OemSpeedSourceConfiguration var0, SpeedSource var1, boolean var2, SpeedSource var3, boolean var4, int var5, Object var6
+      OemSpeedSourceConfiguration this$0, SpeedSource speedSource, boolean secondSpeedSourceRequired, SpeedSource secondSpeedSource, boolean speedSourceConfigurableIbd, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.speedSource;
+      if ((mask & 1) != 0) {
+         speedSource = this$0.speedSource;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.secondSpeedSourceRequired;
+      if ((mask & 2) != 0) {
+         secondSpeedSourceRequired = this$0.secondSpeedSourceRequired;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.secondSpeedSource;
+      if ((mask & 4) != 0) {
+         secondSpeedSource = this$0.secondSpeedSource;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.speedSourceConfigurableIbd;
+      if ((mask & 8) != 0) {
+         speedSourceConfigurableIbd = this$0.speedSourceConfigurableIbd;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return this$0.copy(speedSource, secondSpeedSourceRequired, secondSpeedSource, speedSourceConfigurableIbd);
    }
 
    @NotNull
@@ -144,35 +144,35 @@ public final class OemSpeedSourceConfiguration {
    @Override
    public int hashCode() {
       int result = this.speedSource.hashCode();
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.secondSpeedSourceRequired ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte booleanFlag = (byte)(this.secondSpeedSourceRequired ? 1 : 0);
       if (this.secondSpeedSourceRequired) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + booleanFlag;
       result = result * 31 + this.secondSpeedSource.hashCode();
-      var10000 = result * 31;
-      var10001 = (byte)(this.speedSourceConfigurableIbd ? 1 : 0);
+      resultTimes31 = result * 31;
+      booleanFlag = (byte)(this.speedSourceConfigurableIbd ? 1 : 0);
       if (this.speedSourceConfigurableIbd) {
-         var10001 = 1;
+         booleanFlag = 1;
       }
 
-      return var10000 + var10001;
+      return resultTimes31 + booleanFlag;
    }
 
    @Override
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof OemSpeedSourceConfiguration var2)) {
+      } else if (!(other instanceof OemSpeedSourceConfiguration otherOemSpeedSourceConfiguration)) {
          return false;
-      } else if (this.speedSource != var2.speedSource) {
+      } else if (this.speedSource != otherOemSpeedSourceConfiguration.speedSource) {
          return false;
-      } else if (this.secondSpeedSourceRequired != var2.secondSpeedSourceRequired) {
+      } else if (this.secondSpeedSourceRequired != otherOemSpeedSourceConfiguration.secondSpeedSourceRequired) {
          return false;
       } else {
-         return this.secondSpeedSource != var2.secondSpeedSource ? false : this.speedSourceConfigurableIbd == var2.speedSourceConfigurableIbd;
+         return this.secondSpeedSource != otherOemSpeedSourceConfiguration.secondSpeedSource ? false : this.speedSourceConfigurableIbd == otherOemSpeedSourceConfiguration.speedSourceConfigurableIbd;
       }
    }
 }

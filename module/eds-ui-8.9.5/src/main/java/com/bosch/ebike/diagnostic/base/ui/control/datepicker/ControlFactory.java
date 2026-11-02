@@ -8,5 +8,5 @@ public interface ControlFactory {
 
    BdDatePickerInternal createBdDatePickerInternal();
 
-   BdDatePickerSkin createBdDatePickerSkin(BdDatePickerInternal var1);
+   BdDatePickerSkin createBdDatePickerSkin(BdDatePickerInternal datePickerInternal);
 }

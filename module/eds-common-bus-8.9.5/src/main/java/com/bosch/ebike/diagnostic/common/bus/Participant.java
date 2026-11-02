@@ -58,18 +58,18 @@ public interface Participant {
    URI getAddress();
 
    @Nullable
-   <T> T readOwn(@NotNull DataPoint<T> var1);
+   <T> T readOwn(@NotNull DataPoint<T> d);
 
-   <T> void writeOwn(@NotNull WritableDataPoint<T> var1, @Nullable T var2);
+   <T> void writeOwn(@NotNull WritableDataPoint<T> d, @Nullable T data);
 
    @NotNull
-   <ArgType, ReturnType> Either<ErrorResult, ReturnType> call(@NotNull Method<ArgType, ReturnType> var1, ArgType var2);
+   <ArgType, ReturnType> Either<ErrorResult, ReturnType> call(@NotNull Method<ArgType, ReturnType> m, ArgType arg);
 
-   <PayloadType> void receiveEvent(@NotNull Event<PayloadType> var1, @Nullable PayloadType var2);
+   <PayloadType> void receiveEvent(@NotNull Event<PayloadType> e, @Nullable PayloadType arg);
 
-   void noticeSubscription(@NotNull Event<?> var1);
+   void noticeSubscription(@NotNull Event<?> e);
 
-   void noticeUnsubscription(@NotNull Event<?> var1);
+   void noticeUnsubscription(@NotNull Event<?> e);
 
    @NotNull
    Set<Event<?>> getAllOpenSubscriptions();

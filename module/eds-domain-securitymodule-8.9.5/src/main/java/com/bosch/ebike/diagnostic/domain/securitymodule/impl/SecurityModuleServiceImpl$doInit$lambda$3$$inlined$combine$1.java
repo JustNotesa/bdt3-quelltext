@@ -33,22 +33,22 @@ public final class SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1 
    final Flow[] $flowArray$inlined;
    final Collection $securityModuleModules$inlined;
 
-   public SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1(Flow[] var1, Collection var2) {
-      this.$flowArray$inlined = var1;
-      this.$securityModuleModules$inlined = var2;
+   public SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1(Flow[] flowArray, Collection securityModuleModules) {
+      this.$flowArray$inlined = flowArray;
+      this.$securityModuleModules$inlined = securityModuleModules;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object combineResult = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$2(this.$flowArray$inlined),
          new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1$$3(null, this.$securityModuleModules$inlined),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return combineResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? combineResult : Unit.INSTANCE;
    }
 }

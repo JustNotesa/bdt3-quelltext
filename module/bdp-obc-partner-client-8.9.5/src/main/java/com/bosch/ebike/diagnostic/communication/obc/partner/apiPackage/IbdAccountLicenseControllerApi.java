@@ -92,9 +92,9 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public IbdAccountLicenseControllerApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public IbdAccountLicenseControllerApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -114,32 +114,32 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var5;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int statusCode = localVarError.getStatusCode();
+            String errorMessage = localVarError.getMessage();
+            if (errorMessage == null) {
+               errorMessage = "";
             }
 
-            var5 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var5;
+            clientException = new ClientException("Client error : " + statusCode + " " + errorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -160,11 +160,11 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
-      RequestMethod var5 = RequestMethod.DELETE;
-      String var6 = KotlinBruecke.StringsKt_replace$default(
+      RequestMethod requestMethod = RequestMethod.DELETE;
+      String path = KotlinBruecke.StringsKt_replace$default(
          "/ibd/account/license/{licenseIdentifier}", "{licenseIdentifier}", String.valueOf(licenseIdentifier), false, 4, null
       );
-      return new RequestConfig<>(var5, var6, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, path, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public final void deleteLicenseBinding1(@NotNull UUID licenseIdentifier) throws UnsupportedOperationException, ClientException, ServerException {
@@ -183,32 +183,32 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var5;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int statusCode = localVarError.getStatusCode();
+            String errorMessage = localVarError.getMessage();
+            if (errorMessage == null) {
+               errorMessage = "";
             }
 
-            var5 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var5;
+            clientException = new ClientException("Client error : " + statusCode + " " + errorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -229,11 +229,11 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       Void localVariableBody = null;
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
-      RequestMethod var5 = RequestMethod.DELETE;
-      String var6 = KotlinBruecke.StringsKt_replace$default(
+      RequestMethod requestMethod = RequestMethod.DELETE;
+      String path = KotlinBruecke.StringsKt_replace$default(
          "/v1/ibd/account/license/{licenseIdentifier}", "{licenseIdentifier}", String.valueOf(licenseIdentifier), false, 4, null
       );
-      return new RequestConfig<>(var5, var6, localVariableHeaders, localVariableQuery, localVariableBody);
+      return new RequestConfig<>(requestMethod, path, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @Nullable
@@ -256,32 +256,32 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var4;
-            int var5 = localVarError.getStatusCode();
-            String var6 = localVarError.getMessage();
-            if (var6 == null) {
-               var6 = "";
+            ClientException clientException;
+            int statusCode = localVarError.getStatusCode();
+            String errorMessage = localVarError.getMessage();
+            if (errorMessage == null) {
+               errorMessage = "";
             }
 
-            var4 = new ClientException("Client error : " + var5 + " " + var6, localVarError.getStatusCode(), localVarResponse);
-            throw var4;
+            clientException = new ClientException("Client error : " + statusCode + " " + errorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -301,8 +301,8 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "*/*");
-      RequestMethod var4 = RequestMethod.GET;
-      return new RequestConfig<>(var4, "/ibd/account/license", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.GET;
+      return new RequestConfig<>(requestMethod, "/ibd/account/license", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    @Nullable
@@ -326,32 +326,32 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var5;
-            int var6 = localVarError.getStatusCode();
-            String var7 = localVarError.getMessage();
-            if (var7 == null) {
-               var7 = "";
+            ClientException clientException;
+            int statusCode = localVarError.getStatusCode();
+            String errorMessage = localVarError.getMessage();
+            if (errorMessage == null) {
+               errorMessage = "";
             }
 
-            var5 = new ClientException("Client error : " + var6 + " " + var7, localVarError.getStatusCode(), localVarResponse);
-            throw var5;
+            clientException = new ClientException("Client error : " + statusCode + " " + errorMessage, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.partner.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverStatusCode = localVarServerError.getStatusCode();
+            String serverErrorMessage = localVarServerError.getMessage();
+            if (serverErrorMessage == null) {
+               serverErrorMessage = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverStatusCode + " " + serverErrorMessage, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -373,11 +373,11 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "*/*");
-      String var5 = userAgent;
-      String $this$getIbdAccountLicenseList1RequestConfig_u24lambda_u2d0 = var5;
+      String userAgentValue = userAgent;
+      String $this$getIbdAccountLicenseList1RequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$getIbdAccountLicenseList1RequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var8 = RequestMethod.GET;
-      return new RequestConfig<>(var8, "/v1/ibd/account/license", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.GET;
+      return new RequestConfig<>(requestMethod, "/v1/ibd/account/license", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public IbdAccountLicenseControllerApi() {
@@ -418,10 +418,10 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = IbdAccountLicenseControllerApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = IbdAccountLicenseControllerApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -459,13 +459,13 @@ public final class IbdAccountLicenseControllerApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] responseTypeMapping = new int[ResponseType.values().length];
+         responseTypeMapping[ResponseType.Success.ordinal()] = 1;
+         responseTypeMapping[ResponseType.Informational.ordinal()] = 2;
+         responseTypeMapping[ResponseType.Redirection.ordinal()] = 3;
+         responseTypeMapping[ResponseType.ClientError.ordinal()] = 4;
+         responseTypeMapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = responseTypeMapping;
       }
 
       private WhenMappings() {

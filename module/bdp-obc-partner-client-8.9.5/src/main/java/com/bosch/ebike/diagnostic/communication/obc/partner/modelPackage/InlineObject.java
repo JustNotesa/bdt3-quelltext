@@ -40,9 +40,9 @@ public final class InlineObject {
       this.data = data;
    }
 
-   public InlineObject(V1BdpInstallationSystemIdentifierAssociateLicenseData var1, int var2, DefaultConstructorMarker var3) {
+   public InlineObject(V1BdpInstallationSystemIdentifierAssociateLicenseData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (V1BdpInstallationSystemIdentifierAssociateLicenseData)((var2 & 1) != 0 ? null : var1)
+         (V1BdpInstallationSystemIdentifierAssociateLicenseData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -61,12 +61,12 @@ public final class InlineObject {
       return new InlineObject(data);
    }
 
-   public static InlineObject copy$default(InlineObject var0, V1BdpInstallationSystemIdentifierAssociateLicenseData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static InlineObject copy$default(InlineObject instance, V1BdpInstallationSystemIdentifierAssociateLicenseData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = instance.data;
       }
 
-      return var0.copy(var1);
+      return instance.copy(data);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class InlineObject {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InlineObject var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof InlineObject otherInlineObject) ? false : Intrinsics.areEqual(this.data, otherInlineObject.data);
       }
    }
 

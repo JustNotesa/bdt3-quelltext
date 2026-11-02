@@ -58,6 +58,6 @@ public class DriveUnitTransmissionRatioController extends ConfigurationDetailsCo
    }
 
    public interface Factory {
-      DriveUnitTransmissionRatioController get(DriveUnitTileViewModel var1);
+      DriveUnitTransmissionRatioController get(DriveUnitTileViewModel model);
    }
 }

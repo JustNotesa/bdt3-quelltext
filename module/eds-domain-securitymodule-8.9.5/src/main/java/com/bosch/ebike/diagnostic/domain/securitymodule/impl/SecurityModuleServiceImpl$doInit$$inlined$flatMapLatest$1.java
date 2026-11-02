@@ -49,13 +49,13 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             Collection securityModuleModules = (Collection)it;
             Iterable $this$map$iv = securityModuleModules;
             Iterable $i$f$toTypedArray = $this$map$iv;
@@ -63,24 +63,24 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
 
             for (Object item$iv$iv : $i$f$toTypedArray) {
                SecurityModuleModule itx = (SecurityModuleModule)item$iv$iv;
-               Collection var16 = destination$iv$iv;
-               var16.add(itx.isAvailable());
+               Collection destination = destination$iv$iv;
+               destination.add(itx.isAvailable());
             }
 
             List allAvailabilities = (List)destination$iv$iv;
             Collection $this$toTypedArray$iv$iv = (Collection)CollectionsKt.toList(allAvailabilities);
             destination$iv$iv = $this$toTypedArray$iv$iv;
-            Object[] var10000 = destination$iv$iv.toArray(new Flow[0]);
-            if (var10000 == null) {
+            Object[] flowArrayRaw = destination$iv$iv.toArray(new Flow[0]);
+            if (flowArrayRaw == null) {
                throw new NullPointerException("null cannot be cast to non-null type kotlin.Array<T of kotlin.collections.ArraysKt__ArraysJVMKt.toTypedArray>");
             }
 
-            Flow[] flowArray$iv = (Flow[])var10000;
-            Flow var10001 = new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1(flowArray$iv, securityModuleModules);
-            Continuation var10002 = this;
+            Flow[] flowArray$iv = (Flow[])flowArrayRaw;
+            Flow combinedFlow = new SecurityModuleServiceImpl$doInit$lambda$3$$inlined$combine$1(flowArray$iv, securityModuleModules);
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10001, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, combinedFlow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -95,9 +95,9 @@ public final class SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super SecurityModuleModule> p1, Collection<? extends SecurityModuleModule> p2, @Nullable Continuation<? super Unit> p3) {
-      SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1 var4 = new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1(p3);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1 continuation = new SecurityModuleServiceImpl$doInit$$inlined$flatMapLatest$1(p3);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

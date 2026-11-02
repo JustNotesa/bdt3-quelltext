@@ -43,30 +43,30 @@ public final class PermissionsService$doInit$$inlined$combine$1$$3
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             Permissions[] listOfPermissions = (Permissions[])it;
             Permissions[] $this$fold$iv = listOfPermissions;
             Object initial$iv = Permissions.Companion.getNONE();
             Object accumulator$iv = initial$iv;
-            int var12 = 0;
+            int index = 0;
 
-            for (int var13 = $this$fold$iv.length; var12 < var13; var12++) {
-               Object element$iv = $this$fold$iv[var12];
+            for (int length = $this$fold$iv.length; index < length; index++) {
+               Object element$iv = $this$fold$iv[index];
                Object b = element$iv;
                Permissions a = (Permissions)accumulator$iv;
                accumulator$iv = a.plus((Permissions)b);
             }
 
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(accumulator$iv, var10002) == var2) {
-               return var2;
+            if (collector.emit(accumulator$iv, continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -81,9 +81,9 @@ public final class PermissionsService$doInit$$inlined$combine$1$$3
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super Permissions> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3) {
-      PermissionsService$doInit$$inlined$combine$1$$3 var4 = new PermissionsService$doInit$$inlined$combine$1$$3(p3);
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      PermissionsService$doInit$$inlined$combine$1$$3 continuation = new PermissionsService$doInit$$inlined$combine$1$$3(p3);
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

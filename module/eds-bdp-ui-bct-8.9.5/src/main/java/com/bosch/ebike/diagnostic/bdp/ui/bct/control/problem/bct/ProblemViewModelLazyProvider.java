@@ -36,11 +36,11 @@ public final class ProblemViewModelLazyProvider implements Function1<BctDomainEl
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BCT.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 3;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 
@@ -66,14 +66,14 @@ public final class ProblemViewModelLazyProvider implements Function1<BctDomainEl
 
       return switch (ProblemViewModelLazyProvider.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
          case 1 -> {
-            Object var3 = this.bctProblemViewModelProvider.get();
-            Intrinsics.checkNotNullExpressionValue(var3, "bctProblemViewModelProvider.get()");
-            yield (AbstractProblemViewModel)var3;
+            Object bctProblemViewModel = this.bctProblemViewModelProvider.get();
+            Intrinsics.checkNotNullExpressionValue(bctProblemViewModel, "bctProblemViewModelProvider.get()");
+            yield (AbstractProblemViewModel)bctProblemViewModel;
          }
          case 2, 3 -> {
-            Object var10000 = this.bctActionProblemViewModelProvider.get();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctActionProblemViewModelProvider.get()");
-            yield (AbstractProblemViewModel)var10000;
+            Object bctActionProblemViewModel = this.bctActionProblemViewModelProvider.get();
+            Intrinsics.checkNotNullExpressionValue(bctActionProblemViewModel, "bctActionProblemViewModelProvider.get()");
+            yield (AbstractProblemViewModel)bctActionProblemViewModel;
          }
          default -> throw new UnsupportedOperationException("No such ProblemViewModel: " + bctDomainElement);
       };

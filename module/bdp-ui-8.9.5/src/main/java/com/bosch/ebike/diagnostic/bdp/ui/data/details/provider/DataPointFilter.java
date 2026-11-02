@@ -134,8 +134,8 @@ public final class DataPointFilter {
       this.bus = bus;
       this.blankFilter = DataPointFilter.blankFilter$1.INSTANCE;
       this.lightAvailableFilter = DataPointFilter.lightAvailableFilter$1.INSTANCE;
-      DataPoint[] var2 = new DataPoint[]{DriveUnit.INSTANCE.getDataPoints().getBikeLightAvailable(), Bes2Bike.INSTANCE};
-      this.lightAvailableFilterDependencies = SetsKt.setOf(var2);
+      DataPoint[] lightAvailableDataPoints = new DataPoint[]{DriveUnit.INSTANCE.getDataPoints().getBikeLightAvailable(), Bes2Bike.INSTANCE};
+      this.lightAvailableFilterDependencies = SetsKt.setOf(lightAvailableDataPoints);
       this.absHoseFilter = new DataPointFilter.absHoseFilter$1(this);
       this.absHoseFilterDependencies = SetsKt.setOf(AntiLockBrakeSystem.INSTANCE.getDataPoints().getAbsCalibrationType());
       this.bduLockFilterDependencies = SetsKt.setOf(DriveUnit.INSTANCE.getDataPoints().getFeaturePropertiesRelease1());
@@ -266,9 +266,9 @@ public final class DataPointFilter {
    }
 
    static {
-      Instant var10000 = Instant.ofEpochSecond(946684800L);
-      Intrinsics.checkNotNullExpressionValue(var10000, "ofEpochSecond(946684800)");
-      YEAR_2000 = var10000;
+      Instant year2000Instant = Instant.ofEpochSecond(946684800L);
+      Intrinsics.checkNotNullExpressionValue(year2000Instant, "ofEpochSecond(946684800)");
+      YEAR_2000 = year2000Instant;
    }
 
    @Metadata(
@@ -434,15 +434,15 @@ public final class DataPointFilter {
 
       @NotNull
       public final FilterResult invoke(T it) {
-         FilterResult var10000;
+         FilterResult filterResult;
          if (Boolean.valueOf(true).equals(this.this$0.getBus().read(Bes2Bike.INSTANCE))) {
-            var10000 = FilterResult.PASSED;
+            filterResult = FilterResult.PASSED;
          } else {
             Boolean lightAvailable = this.this$0.getBus().read(DriveUnit.INSTANCE.getDataPoints().getBikeLightAvailable());
-            var10000 = Intrinsics.areEqual(true, lightAvailable) ? FilterResult.PASSED : FilterResult.NOT_APPLICABLE;
+            filterResult = Intrinsics.areEqual(true, lightAvailable) ? FilterResult.PASSED : FilterResult.NOT_APPLICABLE;
          }
 
-         return var10000;
+         return filterResult;
       }
    }
 

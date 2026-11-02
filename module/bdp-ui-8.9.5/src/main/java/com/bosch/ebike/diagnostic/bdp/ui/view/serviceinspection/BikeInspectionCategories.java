@@ -80,16 +80,16 @@ public final class BikeInspectionCategories {
       return new BikeInspectionCategories(inspectionCategories, bikeIdentifier);
    }
 
-   public static BikeInspectionCategories copy$default(BikeInspectionCategories var0, List var1, BikeIdentifier var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.inspectionCategories;
+   public static BikeInspectionCategories copy$default(BikeInspectionCategories instance, List inspectionCategories, BikeIdentifier bikeIdentifier, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         inspectionCategories = instance.inspectionCategories;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.bikeIdentifier;
+      if ((mask & 2) != 0) {
+         bikeIdentifier = instance.bikeIdentifier;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(inspectionCategories, bikeIdentifier);
    }
 
    @NotNull
@@ -108,12 +108,12 @@ public final class BikeInspectionCategories {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeInspectionCategories var2)) {
+      } else if (!(other instanceof BikeInspectionCategories otherBikeInspectionCategories)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.inspectionCategories, var2.inspectionCategories)
+         return !Intrinsics.areEqual(this.inspectionCategories, otherBikeInspectionCategories.inspectionCategories)
             ? false
-            : Intrinsics.areEqual(this.bikeIdentifier, var2.bikeIdentifier);
+            : Intrinsics.areEqual(this.bikeIdentifier, otherBikeInspectionCategories.bikeIdentifier);
       }
    }
 }

@@ -73,7 +73,7 @@ public interface BikeFlashStateMachineListener {
    @NotNull
    BikeFlashParticipantData getParticipantData();
 
-   void statemachineTimeoutNoBrcReconnectAction(@NotNull String var1);
+   void statemachineTimeoutNoBrcReconnectAction(@NotNull String expectedAction);
 
    void onUpdateStatusChangedAction();
 

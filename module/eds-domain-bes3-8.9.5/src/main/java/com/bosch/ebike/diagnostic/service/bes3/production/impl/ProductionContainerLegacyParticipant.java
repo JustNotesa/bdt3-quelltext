@@ -123,11 +123,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullExpressionValue(productionContainers, "productionContainers");
       Iterable $this$forEach$iv = productionContainers;
-      ProductionContainerService var3 = this$0.productionContainerService;
+      ProductionContainerService productionContainerServiceValue = this$0.productionContainerService;
 
       for (Object element$iv : $this$forEach$iv) {
          ProductionContainerData p0 = (ProductionContainerData)element$iv;
-         var3.loadProductionContainer(p0);
+         productionContainerServiceValue.loadProductionContainer(p0);
       }
    }
 
@@ -190,10 +190,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, ComponentResources> invoke(@NotNull Pair<Long, ? extends IdentificationData> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         long id = ((Number)var1.component1()).longValue();
-         IdentificationData bikeData = (IdentificationData)var1.component2();
+      public final Either<ErrorResult, ComponentResources> invoke(@NotNull Pair<Long, ? extends IdentificationData> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         long id = ((Number)params.component1()).longValue();
+         IdentificationData bikeData = (IdentificationData)params.component2();
          return this.this$0.getProductionContainerService().getResourcesForComponent(id, bikeData);
       }
 
@@ -233,11 +233,11 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Unit> invoke(@NotNull Triple<? extends Path, Long, ? extends List<? extends ConfigurationData>> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         Path path = (Path)var1.component1();
-         long id = ((Number)var1.component2()).longValue();
-         List configs = (List)var1.component3();
+      public final Either<ErrorResult, Unit> invoke(@NotNull Triple<? extends Path, Long, ? extends List<? extends ConfigurationData>> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         Path path = (Path)params.component1();
+         long id = ((Number)params.component2()).longValue();
+         List configs = (List)params.component3();
          return this.this$0.getProductionContainerService().exportConfigurations(path, id, configs);
       }
 
@@ -275,10 +275,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Long> invoke(@NotNull Pair<? extends ProductionContainerFile, ProductionContainerRepr> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         ProductionContainerFile file = (ProductionContainerFile)var1.component1();
-         ProductionContainerRepr repr = (ProductionContainerRepr)var1.component2();
+      public final Either<ErrorResult, Long> invoke(@NotNull Pair<? extends ProductionContainerFile, ProductionContainerRepr> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         ProductionContainerFile file = (ProductionContainerFile)params.component1();
+         ProductionContainerRepr repr = (ProductionContainerRepr)params.component2();
          return this.this$0.getProductionContainerService().importProductionContainerDirect(file, repr);
       }
 
@@ -316,10 +316,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Long> invoke(@NotNull Pair<? extends Path, ProductionContainerRepr> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         Path path = (Path)var1.component1();
-         ProductionContainerRepr repr = (ProductionContainerRepr)var1.component2();
+      public final Either<ErrorResult, Long> invoke(@NotNull Pair<? extends Path, ProductionContainerRepr> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         Path path = (Path)params.component1();
+         ProductionContainerRepr repr = (ProductionContainerRepr)params.component2();
          return this.this$0.getProductionContainerService().importParsedProductionContainer(path, repr);
       }
 
@@ -356,10 +356,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Long> invoke(@NotNull Pair<String, String> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         String brandId = (String)var1.component1();
-         String releaseSetId = (String)var1.component2();
+      public final Either<ErrorResult, Long> invoke(@NotNull Pair<String, String> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         String brandId = (String)params.component1();
+         String releaseSetId = (String)params.component2();
          return this.this$0.getProductionContainerService().findProductionContainer(brandId, releaseSetId);
       }
 
@@ -398,10 +398,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Stream<Firmware>> invoke(@NotNull Pair<Long, String> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         long id = ((Number)var1.component1()).longValue();
-         String productCode = (String)var1.component2();
+      public final Either<ErrorResult, Stream<Firmware>> invoke(@NotNull Pair<Long, String> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         long id = ((Number)params.component1()).longValue();
+         String productCode = (String)params.component2();
          return this.this$0.getProductionContainerService().getFirmwareData(id, productCode);
       }
 
@@ -440,10 +440,10 @@ public class ProductionContainerLegacyParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Stream<Bootloader>> invoke(@NotNull Pair<Long, String> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         long id = ((Number)var1.component1()).longValue();
-         String productCode = (String)var1.component2();
+      public final Either<ErrorResult, Stream<Bootloader>> invoke(@NotNull Pair<Long, String> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         long id = ((Number)params.component1()).longValue();
+         String productCode = (String)params.component2();
          return this.this$0.getProductionContainerService().getBootloaderData(id, productCode);
       }
 

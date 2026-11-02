@@ -411,7 +411,7 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
    )
    public interface Provider {
       @NotNull
-      Bes2BatteryInformationService get(@NotNull Bes2BbpAdapter var1);
+      Bes2BatteryInformationService get(@NotNull Bes2BbpAdapter bbp);
    }
 
    @Metadata(
@@ -430,12 +430,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final String invoke(@Nullable String pn1, @Nullable String pn2) {
-         String var10000 = pn1;
+         String partNumber = pn1;
          if (pn1 == null) {
-            var10000 = pn2;
+            partNumber = pn2;
          }
 
-         return var10000;
+         return partNumber;
       }
    }
 
@@ -482,24 +482,24 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       @Nullable
       public final String invoke(@Nullable String sn1, @Nullable byte[] sn2) {
          if (sn1 != null) {
-            String var10000 = StringsKt.trim(sn1).toString();
-            if (var10000 != null) {
-               return var10000;
+            String trimmedSerialNumber = StringsKt.trim(sn1).toString();
+            if (trimmedSerialNumber != null) {
+               return trimmedSerialNumber;
             }
          }
 
-         String var6;
+         String serialNumber;
          if (sn2 != null) {
             byte[] it = sn2;
-            Bes2SerialNumberParser var5 = Bes2SerialNumberParser.INSTANCE;
-            String var10001 = Hex.encodeHexString(it);
-            Intrinsics.checkNotNullExpressionValue(var10001, "encodeHexString(it)");
-            var6 = var5.getSerialnumberBmsVictor(var10001);
+            Bes2SerialNumberParser serialNumberParser = Bes2SerialNumberParser.INSTANCE;
+            String hexString = Hex.encodeHexString(it);
+            Intrinsics.checkNotNullExpressionValue(hexString, "encodeHexString(it)");
+            serialNumber = serialNumberParser.getSerialnumberBmsVictor(hexString);
          } else {
-            var6 = null;
+            serialNumber = null;
          }
 
-         return var6;
+         return serialNumber;
       }
    }
 
@@ -547,9 +547,9 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BatteryInformationService.doInit$4 var3 = new Bes2BatteryInformationService.doInit$4(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2BatteryInformationService.doInit$4 continuation = new Bes2BatteryInformationService.doInit$4(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -602,9 +602,9 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BatteryInformationService.doInit$6 var3 = new Bes2BatteryInformationService.doInit$6(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2BatteryInformationService.doInit$6 continuation = new Bes2BatteryInformationService.doInit$6(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -758,13 +758,13 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       public final Object invoke$4XFHN7s(
          @Nullable Bes2ComponentType p1, @NotNull EConnectedState p2, @Nullable UShort p3, @Nullable Continuation<? super String> p4
       ) {
-         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$1 var5 = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$1(
+         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$1 continuation = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$1(
             this.this$0, p4
          );
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -812,11 +812,11 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2 var3 = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2(
+         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2 continuation = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$2(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -880,12 +880,12 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
 
       @Nullable
       public final Object invoke(@Nullable Bes2ComponentType p1, @NotNull EConnectedState p2, @Nullable Continuation<? super TYPE_VARIANT> p3) {
-         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$3 var4 = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$3(
+         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$3 continuation = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$3(
             this.this$0, p3
          );
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -933,11 +933,11 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4 var3 = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4(
+         Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4 continuation = new Bes2BatteryInformationService.initTypeVariantAndProductNameCalculation$4(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -952,16 +952,16 @@ public final class Bes2BatteryInformationService extends Bes2ComponentInformatio
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP200.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP210.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP280.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP281.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP290.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP291.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP100.ordinal()] = 7;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP250.ordinal()] = 8;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.values().length];
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP200.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP210.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP280.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP281.ordinal()] = 4;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP290.ordinal()] = 5;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP291.ordinal()] = 6;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP100.ordinal()] = 7;
+         mapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2ComponentType.COMP_BBP250.ordinal()] = 8;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 }

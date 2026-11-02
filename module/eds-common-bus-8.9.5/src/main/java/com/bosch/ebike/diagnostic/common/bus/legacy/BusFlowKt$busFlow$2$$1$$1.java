@@ -58,16 +58,16 @@ final class BusFlowKt$busFlow$2$$1$$1<T> extends SuspendLambda implements Functi
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            ProducerScope var10000 = this.$$this$callbackFlow;
-            Object var10001 = this.$dpVal;
-            Continuation var10002 = this;
+            ProducerScope producerScope = this.$$this$callbackFlow;
+            Object dpValue = this.$dpVal;
+            Continuation continuation = this;
             this.label = 1;
-            if (var10000.send(var10001, var10002) == var2) {
-               return var2;
+            if (producerScope.send(dpValue, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:

@@ -9,13 +9,13 @@ import com.bosch.ebike.diagnostic.bdp.ui.view.report.reportdata.InspectionReport
 import com.bosch.ebike.diagnostic.bdp.ui.view.report.reportdata.SoftwareUpdateReportData;
 
 public interface JsonReportGenerator {
-   String generateCustomerReport(CustomerReportData var1);
+   String generateCustomerReport(CustomerReportData reportData);
 
-   String generateDealerReport(DealerReportData var1);
+   String generateDealerReport(DealerReportData reportData);
 
-   <C extends InspectionReportDataCategory, H extends InspectionReportDataChecks> String generateInspectionReport(InspectionReportData<C, H> var1);
+   <C extends InspectionReportDataCategory, H extends InspectionReportDataChecks> String generateInspectionReport(InspectionReportData<C, H> reportData);
 
-   String generateSoftwareUpdateReport(SoftwareUpdateReportData var1);
+   String generateSoftwareUpdateReport(SoftwareUpdateReportData reportData);
 
-   String generateBikeIdChangeReport(BikeIdChangeReportData var1);
+   String generateBikeIdChangeReport(BikeIdChangeReportData reportData);
 }

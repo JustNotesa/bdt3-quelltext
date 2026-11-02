@@ -120,43 +120,43 @@ public final class ProductionContainerParser {
       Intrinsics.checkNotNullParameter(path, "path");
       ProductionContainerData filesInZip = this.zipFileHelper.getJsonFromFileInZip(path, CFF4_META_INFO_FILE, ProductionContainerData.class);
       if (filesInZip == null) {
-         Either var12 = Either.left(NoContainerData.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var12, "left(ProductionContainer.Errors.NoContainerData)");
-         return var12;
+         Either noMetaInfoResult = Either.left(NoContainerData.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(noMetaInfoResult, "left(ProductionContainer.Errors.NoContainerData)");
+         return noMetaInfoResult;
       } else {
          ProductionContainerData mainData = filesInZip;
          this.correctPkiValuesInProductionContainer(mainData);
          if (!this.validateProductionContainerData(mainData)) {
-            Either var11 = Either.left(InvalidContainerData.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var11, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-            return var11;
+            Either invalidContainerDataResult = Either.left(InvalidContainerData.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(invalidContainerDataResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+            return invalidContainerDataResult;
          } else {
             List filesInZipx = this.zipFileHelper.allFilesInZip(path);
             if (filesInZipx.isEmpty()) {
-               Either var10 = Either.left(NoContainerData.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var10, "left(ProductionContainer.Errors.NoContainerData)");
-               return var10;
+               Either noContainerDataResult = Either.left(NoContainerData.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(noContainerDataResult, "left(ProductionContainer.Errors.NoContainerData)");
+               return noContainerDataResult;
             } else {
                Intrinsics.checkNotNullExpressionValue(filesInZipx, "filesInZip");
-               Set var10002 = mainData.getFilePaths();
-               Intrinsics.checkNotNullExpressionValue(var10002, "mainData.filePaths");
-               if (!this.validateProductionContainerFiles(filesInZipx, var10002)) {
-                  Either var9 = Either.left(InvalidContainerData.INSTANCE);
-                  Intrinsics.checkNotNullExpressionValue(var9, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-                  return var9;
+               Set filePaths = mainData.getFilePaths();
+               Intrinsics.checkNotNullExpressionValue(filePaths, "mainData.filePaths");
+               if (!this.validateProductionContainerFiles(filesInZipx, filePaths)) {
+                  Either invalidFilesResult = Either.left(InvalidContainerData.INSTANCE);
+                  Intrinsics.checkNotNullExpressionValue(invalidFilesResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+                  return invalidFilesResult;
                } else {
                   AbsConfigData containers = this.zipFileHelper.getJsonFromFileInZip(path, CFF4_ABS_INFO_FILE, AbsConfigData.class);
                   if (containers == null) {
-                     Either var8 = Either.left(NoContainerData.INSTANCE);
-                     Intrinsics.checkNotNullExpressionValue(var8, "left(ProductionContainer.Errors.NoContainerData)");
-                     return var8;
+                     Either noAbsInfoResult = Either.left(NoContainerData.INSTANCE);
+                     Intrinsics.checkNotNullExpressionValue(noAbsInfoResult, "left(ProductionContainer.Errors.NoContainerData)");
+                     return noAbsInfoResult;
                   } else {
                      AbsConfigData absData = containers;
                      Either containersx = this.zipFileHelper.getEntriesFromZip(path, CONFIGS_DIRECTORY, ConfigurationDataExportContainer.class);
-                     Either var10000 = containersx.andThen(lp$0 -> ProductionContainerParser.parseContainer$lambda$0(this, (java.util.List)lp$0))
+                     Either parseResult = containersx.andThen(lp$0 -> ProductionContainerParser.parseContainer$lambda$0(this, (java.util.List)lp$0))
                         .mapRight(lp$0 -> ProductionContainerParser.parseContainer$lambda$1(mainData, absData, (java.util.List)lp$0));
-                     Intrinsics.checkNotNullExpressionValue(var10000, "containers\n      .andThe\u2026Data, absData, configs) }");
-                     return var10000;
+                     Intrinsics.checkNotNullExpressionValue(parseResult, "containers\n      .andThe\u2026Data, absData, configs) }");
+                     return parseResult;
                   }
                }
             }
@@ -168,27 +168,27 @@ public final class ProductionContainerParser {
       boolean skipImportChecksumCheck = this.settings.get(Setting.DisableConfigImportChecksumCheck);
       if (!skipImportChecksumCheck && container.isManipulated()) {
          LOGGER.error("Manipulation detected during configuration data import.");
-         Either var9 = Either.left(InvalidContainerData.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var9, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-         return var9;
+         Either manipulatedContainerResult = Either.left(InvalidContainerData.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(manipulatedContainerResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+         return manipulatedContainerResult;
       }
 
       Either result = ConfigurationUtils.validateAbsChecksums(container.getUpdatedConfigurationData());
       if (result.isLeft()) {
-         Logger var7 = LOGGER;
-         Object var10002 = result.getLeft();
-         Intrinsics.checkNotNull(var10002, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.common.common.ErrorResult.ErrorMessage");
-         var7.error("Manipulation detected during configuration data import: {}", ((ErrorMessage)var10002).getMsg());
-         Either var8 = Either.left(InvalidContainerData.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var8, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-         return var8;
+         Logger logger = LOGGER;
+         Object errorMessage = result.getLeft();
+         Intrinsics.checkNotNull(errorMessage, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.common.common.ErrorResult.ErrorMessage");
+         logger.error("Manipulation detected during configuration data import: {}", ((ErrorMessage)errorMessage).getMsg());
+         Either invalidContainerDataResult = Either.left(InvalidContainerData.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(invalidContainerDataResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+         return invalidContainerDataResult;
       }
 
       if (container.getSchemaVersion() > 30) {
          LOGGER.error("Container is from the future, will not import version {}", container.getSchemaVersion());
-         Either var6 = Either.left(InvalidContainerData.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var6, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-         return var6;
+         Either futureVersionResult = Either.left(InvalidContainerData.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(futureVersionResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+         return futureVersionResult;
       }
 
       if (container.getSchemaVersion() < 30) {
@@ -198,9 +198,9 @@ public final class ProductionContainerParser {
       ConfigurationData configurationData = container.getUpdatedConfigurationData();
       if (configurationData == null) {
          LOGGER.error("Error importing configuration data.");
-         Either var5 = Either.left(InvalidContainerData.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var5, "left(ProductionContainer\u2026ors.InvalidContainerData)");
-         return var5;
+         Either missingConfigurationDataResult = Either.left(InvalidContainerData.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(missingConfigurationDataResult, "left(ProductionContainer\u2026ors.InvalidContainerData)");
+         return missingConfigurationDataResult;
       }
 
       if (container.getSchemaVersion() < 10) {
@@ -219,9 +219,9 @@ public final class ProductionContainerParser {
          configurationData.setDisplayLanguage("en-GB");
       }
 
-      Either var10000 = Either.right(configurationData);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(configurationData)");
-      return var10000;
+      Either rightResult = Either.right(configurationData);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(configurationData)");
+      return rightResult;
    }
 
    private final void correctPkiValuesInProductionContainer(ProductionContainerData productionContainerData) {
@@ -234,79 +234,79 @@ public final class ProductionContainerParser {
    }
 
    private final Set<HasPath> getAllArtifacts(ProductionContainerData $this$getAllArtifacts) {
-      Set var10000 = $this$getAllArtifacts.getApplications().getAssistModes();
-      Intrinsics.checkNotNullExpressionValue(var10000, "applications.assistModes");
-      Set var10001 = $this$getAllArtifacts.getApplications().getProduct();
-      Intrinsics.checkNotNullExpressionValue(var10001, "applications.product");
-      var10000 = SetsKt.plus(var10000, var10001);
-      var10001 = $this$getAllArtifacts.getApplications().getGear();
-      Intrinsics.checkNotNullExpressionValue(var10001, "applications.gear");
-      var10000 = SetsKt.plus(var10000, var10001);
-      var10001 = $this$getAllArtifacts.getApplications().getSpeedRegion();
-      Intrinsics.checkNotNullExpressionValue(var10001, "applications.speedRegion");
-      var10000 = SetsKt.plus(var10000, var10001);
-      var10001 = $this$getAllArtifacts.getSoftware().getBootloader();
-      Intrinsics.checkNotNullExpressionValue(var10001, "software.bootloader");
-      var10000 = SetsKt.plus(var10000, var10001);
-      var10001 = $this$getAllArtifacts.getSoftware().getFirmware();
-      Intrinsics.checkNotNullExpressionValue(var10001, "software.firmware");
-      return SetsKt.plus(var10000, var10001);
+      Set artifacts = $this$getAllArtifacts.getApplications().getAssistModes();
+      Intrinsics.checkNotNullExpressionValue(artifacts, "applications.assistModes");
+      Set artifact = $this$getAllArtifacts.getApplications().getProduct();
+      Intrinsics.checkNotNullExpressionValue(artifact, "applications.product");
+      artifacts = SetsKt.plus(artifacts, artifact);
+      artifact = $this$getAllArtifacts.getApplications().getGear();
+      Intrinsics.checkNotNullExpressionValue(artifact, "applications.gear");
+      artifacts = SetsKt.plus(artifacts, artifact);
+      artifact = $this$getAllArtifacts.getApplications().getSpeedRegion();
+      Intrinsics.checkNotNullExpressionValue(artifact, "applications.speedRegion");
+      artifacts = SetsKt.plus(artifacts, artifact);
+      artifact = $this$getAllArtifacts.getSoftware().getBootloader();
+      Intrinsics.checkNotNullExpressionValue(artifact, "software.bootloader");
+      artifacts = SetsKt.plus(artifacts, artifact);
+      artifact = $this$getAllArtifacts.getSoftware().getFirmware();
+      Intrinsics.checkNotNullExpressionValue(artifact, "software.firmware");
+      return SetsKt.plus(artifacts, artifact);
    }
 
    private final boolean validateProductionContainerData(ProductionContainerData mainData) {
-      Set var10000 = mainData.getFilePaths();
-      Intrinsics.checkNotNullExpressionValue(var10000, "mainData.filePaths");
-      var $this$all$iv = var10000;
-      boolean var16;
+      Set paths = mainData.getFilePaths();
+      Intrinsics.checkNotNullExpressionValue(paths, "mainData.filePaths");
+      var $this$all$iv = paths;
+      boolean filenamesValidRaw;
       if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
-         var16 = true;
+         filenamesValidRaw = true;
       } else {
          Iterator $i$f$allx = $this$all$iv.iterator();
 
          while (true) {
             if (!$i$f$allx.hasNext()) {
-               var16 = true;
+               filenamesValidRaw = true;
                break;
             }
 
             Object element$iv = $i$f$allx.next();
             Path p0 = (Path)element$iv;
             if (!this.fileNameIsValid(p0)) {
-               var16 = false;
+               filenamesValidRaw = false;
                break;
             }
          }
       }
 
-      boolean filenamesValid = var16;
-      var10000 = mainData.getSoftware().getFirmware();
-      Intrinsics.checkNotNullExpressionValue(var10000, "mainData.software.firmware");
-      Set var10001 = mainData.getSoftware().getBootloader();
-      Intrinsics.checkNotNullExpressionValue(var10001, "mainData.software.bootloader");
-      var $this$all$ivx = SetsKt.plus(var10000, var10001);
+      boolean filenamesValid = filenamesValidRaw;
+      paths = mainData.getSoftware().getFirmware();
+      Intrinsics.checkNotNullExpressionValue(paths, "mainData.software.firmware");
+      Set bootloaderPaths = mainData.getSoftware().getBootloader();
+      Intrinsics.checkNotNullExpressionValue(bootloaderPaths, "mainData.software.bootloader");
+      var $this$all$ivx = SetsKt.plus(paths, bootloaderPaths);
       int $i$f$allx = 0;
-      boolean var18;
+      boolean firmwaresValidRaw;
       if ($this$all$ivx instanceof Collection && ((Collection)$this$all$ivx).isEmpty()) {
-         var18 = true;
+         firmwaresValidRaw = true;
       } else {
-         Iterator var13 = $this$all$ivx.iterator();
+         Iterator versionsIterator = $this$all$ivx.iterator();
 
          while (true) {
-            if (!var13.hasNext()) {
-               var18 = true;
+            if (!versionsIterator.hasNext()) {
+               firmwaresValidRaw = true;
                break;
             }
 
-            Object element$iv = var13.next();
+            Object element$iv = versionsIterator.next();
             HasVersions p0 = (HasVersions)element$iv;
             if (!this.hasVersionsIsValid(p0)) {
-               var18 = false;
+               firmwaresValidRaw = false;
                break;
             }
          }
       }
 
-      boolean firmwaresValid = var18;
+      boolean firmwaresValid = firmwaresValidRaw;
       return filenamesValid && firmwaresValid;
    }
 
@@ -318,15 +318,15 @@ public final class ProductionContainerParser {
 
          for (Object item$iv$iv : $i$f$filter) {
             Path element$iv$iv = (Path)item$iv$iv;
-            Collection var14 = destination$iv$iv;
-            var14.add(PathsKt.getName(element$iv$iv));
+            Collection fileNames = destination$iv$iv;
+            fileNames.add(PathsKt.getName(element$iv$iv));
          }
 
          List fileNamesInZip = CollectionsKt.toList((Iterable & List)destination$iv$iv);
-         Iterable var16 = filesInInfoJson;
+         Iterable infoJsonFiles = filesInInfoJson;
          var destination$iv$ivx = new ArrayList();
 
-         for (Object element$iv$iv : var16) {
+         for (Object element$iv$iv : infoJsonFiles) {
             Path it = (Path)element$iv$iv;
             if (!it.endsWith(".json") && !fileNamesInZip.contains(PathsKt.getName(it))) {
                destination$iv$ivx.add(element$iv$iv);
@@ -341,8 +341,8 @@ public final class ProductionContainerParser {
    }
 
    private final void setDefaultPkiIfEmpty(HasPath hasPath) {
-      String var10000 = hasPath.getPki();
-      if (var10000 != null ? var10000.length() == 0 : false) {
+      String pki = hasPath.getPki();
+      if (pki != null ? pki.length() == 0 : false) {
          hasPath.setPki("UNKNOWN");
       }
    }
@@ -358,18 +358,18 @@ public final class ProductionContainerParser {
    }
 
    private final boolean hasVersionsIsValid(HasVersions it) {
-      boolean var2;
+      boolean versionsValid;
       try {
          new Semver(it.getSoftwareVersion());
          new Semver(it.getHardwareSoftwareVersion());
          new Semver(it.getMinimumRequiredBootloaderVersion());
          new Semver(it.getMinimumRequiredOemSoftwareVersion());
-         var2 = true;
+         versionsValid = true;
       } catch (Exception e) {
-         var2 = false;
+         versionsValid = false;
       }
 
-      return var2;
+      return versionsValid;
    }
 
    private static final Either parseContainer$lambda$0(ProductionContainerParser this$0, List<ConfigurationDataExportContainer> it) {
@@ -397,18 +397,18 @@ public final class ProductionContainerParser {
    }
 
    static {
-      Path var10000 = Path.of("info.json");
-      Intrinsics.checkNotNullExpressionValue(var10000, "of(\"info.json\")");
-      CFF4_META_INFO_FILE = var10000;
-      var10000 = Path.of("absconfig.json");
-      Intrinsics.checkNotNullExpressionValue(var10000, "of(\"absconfig.json\")");
-      CFF4_ABS_INFO_FILE = var10000;
-      var10000 = Path.of("CONFIG");
-      Intrinsics.checkNotNullExpressionValue(var10000, "of(\"CONFIG\")");
-      CONFIGS_DIRECTORY = var10000;
-      Pattern var2 = Pattern.compile("^[0-9a-fA-F]{32}\\.((ucf)|(ccf))$");
-      Intrinsics.checkNotNullExpressionValue(var2, "compile(\"^[0-9a-fA-F]{32}\\\\.((ucf)|(ccf))$\")");
-      FILE_NAME_PATTERN = var2;
+      Path path = Path.of("info.json");
+      Intrinsics.checkNotNullExpressionValue(path, "of(\"info.json\")");
+      CFF4_META_INFO_FILE = path;
+      path = Path.of("absconfig.json");
+      Intrinsics.checkNotNullExpressionValue(path, "of(\"absconfig.json\")");
+      CFF4_ABS_INFO_FILE = path;
+      path = Path.of("CONFIG");
+      Intrinsics.checkNotNullExpressionValue(path, "of(\"CONFIG\")");
+      CONFIGS_DIRECTORY = path;
+      Pattern fileNamePattern = Pattern.compile("^[0-9a-fA-F]{32}\\.((ucf)|(ccf))$");
+      Intrinsics.checkNotNullExpressionValue(fileNamePattern, "compile(\"^[0-9a-fA-F]{32}\\\\.((ucf)|(ccf))$\")");
+      FILE_NAME_PATTERN = fileNamePattern;
    }
 
    @Metadata(

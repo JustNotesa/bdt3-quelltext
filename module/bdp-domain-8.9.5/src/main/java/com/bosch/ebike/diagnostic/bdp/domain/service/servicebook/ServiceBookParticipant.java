@@ -337,37 +337,37 @@ public final class ServiceBookParticipant extends AbstractParticipant {
 
    private final Either<ErrorResult, Unit> addUnsavedCustomerReportEntry(EntryDetail.CustomerReportDetails entryDetails, DealerInformation modifiedDealerInfo) {
       LOGGER.debug("Creating new service book entry of type customer report: {}", entryDetails.getReportData());
-      ServiceBookEntry var10000;
-      EntryType var10002 = EntryType.CUSTOMER_REPORT;
-      ZonedDateTime var10003 = ZonedDateTime.now();
-      Long var10004 = this.getOdometer();
-      DealerInformation var10005 = modifiedDealerInfo;
+      ServiceBookEntry newServiceBookEntryRaw;
+      EntryType entryType = EntryType.CUSTOMER_REPORT;
+      ZonedDateTime entryDate = ZonedDateTime.now();
+      Long odometer = this.getOdometer();
+      DealerInformation dealerInformation = modifiedDealerInfo;
       if (modifiedDealerInfo == null) {
-         var10005 = this.getDealerInformation();
+         dealerInformation = this.getDealerInformation();
       }
 
-      var10000 = new ServiceBookEntry(
-         var10002, var10003, var10004, var10005, getEBikeInformation$default(this, null, null, null, 7, null), this.getToolVersion(), entryDetails, null
+      newServiceBookEntryRaw = new ServiceBookEntry(
+         entryType, entryDate, odometer, dealerInformation, getEBikeInformation$default(this, null, null, null, 7, null), this.getToolVersion(), entryDetails, null
       );
-      ServiceBookEntry newServiceBookEntry = var10000;
+      ServiceBookEntry newServiceBookEntry = newServiceBookEntryRaw;
       return this.serviceBookService.addOrReplaceUnsavedEntry(newServiceBookEntry);
    }
 
    private final Either<ErrorResult, Unit> updateSystemId() {
       LOGGER.debug("Requesting System ID change in OBC.");
       Either bikeIdChangeInformation = this.createBikeIdChangeInformation();
-      Either var10000;
+      Either result;
       if (bikeIdChangeInformation.isLeft()) {
-         var10000 = Either.left(bikeIdChangeInformation.getLeft());
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Either.left(bike\u2026geInformation.left)\n    }");
+         result = Either.left(bikeIdChangeInformation.getLeft());
+         Intrinsics.checkNotNullExpressionValue(result, "{\n      Either.left(bike\u2026geInformation.left)\n    }");
       } else {
-         ServiceBookService var2 = this.serviceBookService;
-         Object var10001 = bikeIdChangeInformation.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10001, "bikeIdChangeInformation.right");
-         var10000 = var2.updateBikeIdInCloudSync((BikeIdChangeInformation)var10001);
+         ServiceBookService serviceBookServiceLocal = this.serviceBookService;
+         Object bikeIdChangeInformationRight = bikeIdChangeInformation.getRight();
+         Intrinsics.checkNotNullExpressionValue(bikeIdChangeInformationRight, "bikeIdChangeInformation.right");
+         result = serviceBookServiceLocal.updateBikeIdInCloudSync((BikeIdChangeInformation)bikeIdChangeInformationRight);
       }
 
-      return var10000;
+      return result;
    }
 
    private final Either<ErrorResult, BikeIdChangeInformation> createBikeIdChangeInformation() {
@@ -383,15 +383,15 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       Long odometer = this.getOdometer();
       if (bduBikeId != null && odometer != null) {
          BikeIdChangeResult bikeIdChangeResult = new BikeIdChangeResult(brcBikeId, bduBikeId, brcTypeVariant);
-         Either var8 = Either.right(
+         Either rightResult = Either.right(
             new BikeIdChangeInformation(bikeIdChangeResult, odometer, this.getDealerInformation(), oemBikeId, brandId, this.getToolVersion())
          );
-         Intrinsics.checkNotNullExpressionValue(var8, "right(\n      BikeIdChang\u2026       getToolVersion()))");
-         return var8;
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(\n      BikeIdChang\u2026       getToolVersion()))");
+         return rightResult;
       } else {
-         Either var10000 = Either.left(new ErrorMessage("Couldn't read all necessary information needed for bike Id change request in OBC."));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(\n        ErrorResul\u2026change request in OBC.\"))");
-         return var10000;
+         Either leftResult = Either.left(new ErrorMessage("Couldn't read all necessary information needed for bike Id change request in OBC."));
+         Intrinsics.checkNotNullExpressionValue(leftResult, "left(\n        ErrorResul\u2026change request in OBC.\"))");
+         return leftResult;
       }
    }
 
@@ -555,137 +555,144 @@ public final class ServiceBookParticipant extends AbstractParticipant {
 
    private final DealerInformation getDealerInformation() {
       UserProfileData userProfile;
-      String var6;
+      String shopValue;
       label51: {
          userProfile = this.getBus().read(Profile.INSTANCE);
          if (userProfile != null) {
-            IbdUserProfileDto var10000 = userProfile.getIbd();
-            if (var10000 != null) {
-               IbdUserProfileShopDto var5 = var10000.getShop();
-               if (var5 != null) {
-                  var6 = var5.getName();
-                  if (var6 != null) {
+            IbdUserProfileDto nameIbdProfile = userProfile.getIbd();
+            if (nameIbdProfile != null) {
+               IbdUserProfileShopDto nameShop = nameIbdProfile.getShop();
+               if (nameShop != null) {
+                  shopValue = nameShop.getName();
+                  if (shopValue != null) {
                      break label51;
                   }
                }
             }
          }
 
-         var6 = "";
+         shopValue = "";
       }
 
       String name;
       label44: {
-         name = var6;
+         name = shopValue;
          if (userProfile != null) {
-            IbdUserProfileDto var7 = userProfile.getIbd();
-            if (var7 != null) {
-               IbdUserProfileShopDto var8 = var7.getShop();
-               if (var8 != null) {
-                  var6 = var8.getStreet();
-                  if (var6 != null) {
+            IbdUserProfileDto streetIbdProfile = userProfile.getIbd();
+            if (streetIbdProfile != null) {
+               IbdUserProfileShopDto streetShop = streetIbdProfile.getShop();
+               if (streetShop != null) {
+                  shopValue = streetShop.getStreet();
+                  if (shopValue != null) {
                      break label44;
                   }
                }
             }
          }
 
-         var6 = "";
+         shopValue = "";
       }
 
       String street;
       label37: {
-         street = var6;
+         street = shopValue;
          if (userProfile != null) {
-            IbdUserProfileDto var10 = userProfile.getIbd();
-            if (var10 != null) {
-               IbdUserProfileShopDto var11 = var10.getShop();
-               if (var11 != null) {
-                  var6 = var11.getPostalCode();
-                  if (var6 != null) {
+            IbdUserProfileDto postalCodeIbdProfile = userProfile.getIbd();
+            if (postalCodeIbdProfile != null) {
+               IbdUserProfileShopDto postalCodeShop = postalCodeIbdProfile.getShop();
+               if (postalCodeShop != null) {
+                  shopValue = postalCodeShop.getPostalCode();
+                  if (shopValue != null) {
                      break label37;
                   }
                }
             }
          }
 
-         var6 = "";
+         shopValue = "";
       }
 
-      String var14;
+      String cityName;
       label30: {
          if (userProfile != null) {
-            IbdUserProfileDto var10001 = userProfile.getIbd();
-            if (var10001 != null) {
-               IbdUserProfileShopDto var13 = var10001.getShop();
-               if (var13 != null) {
-                  var14 = var13.getCity();
-                  if (var14 != null) {
+            IbdUserProfileDto cityIbdProfile = userProfile.getIbd();
+            if (cityIbdProfile != null) {
+               IbdUserProfileShopDto cityShop = cityIbdProfile.getShop();
+               if (cityShop != null) {
+                  cityName = cityShop.getCity();
+                  if (cityName != null) {
                      break label30;
                   }
                }
             }
          }
 
-         var14 = "";
+         cityName = "";
       }
 
-      String city = var6 + " " + var14;
+      String city = shopValue + " " + cityName;
       return new DealerInformation(name, street, city);
    }
 
    private final EBikeInformation getEBikeInformation(String defaultOemBikeId, String defaultBrandName, String defaultSystemId) {
-      String var10000 = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBikeId());
-      if (var10000 == null) {
-         var10000 = defaultOemBikeId;
+      String ebikeValue = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBikeId());
+      if (ebikeValue == null) {
+         ebikeValue = defaultOemBikeId;
       }
 
-      String oemBikeId = var10000;
-      var10000 = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBrandName());
-      if (var10000 == null) {
-         var10000 = defaultBrandName;
+      String oemBikeId = ebikeValue;
+      ebikeValue = this.getBus().read(DriveUnit.INSTANCE.getDataPoints().getOemBrandName());
+      if (ebikeValue == null) {
+         ebikeValue = defaultBrandName;
       }
 
       String brandName;
       label16: {
-         brandName = var10000;
-         UUID var8 = this.serviceBookService.getBikeSession().getBikeId();
-         if (var8 != null) {
-            var10000 = var8.toString();
-            if (var10000 != null) {
+         brandName = ebikeValue;
+         UUID bikeId = this.serviceBookService.getBikeSession().getBikeId();
+         if (bikeId != null) {
+            ebikeValue = bikeId.toString();
+            if (ebikeValue != null) {
                break label16;
             }
          }
 
-         var10000 = defaultSystemId;
+         ebikeValue = defaultSystemId;
       }
 
-      Intrinsics.checkNotNullExpressionValue(var10000, "serviceBookService.bikeS\u2026ring() ?: defaultSystemId");
-      String systemId = var10000;
+      Intrinsics.checkNotNullExpressionValue(ebikeValue, "serviceBookService.bikeS\u2026ring() ?: defaultSystemId");
+      String systemId = ebikeValue;
       return new EBikeInformation(oemBikeId, brandName, systemId);
    }
 
-   static EBikeInformation getEBikeInformation$default(ServiceBookParticipant var0, String var1, String var2, String var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = "";
+   static EBikeInformation getEBikeInformation$default(
+      ServiceBookParticipant this$0,
+      String defaultOemBikeId,
+      String defaultBrandName,
+      String defaultSystemId,
+      int mask,
+      Object marker
+   ) {
+      if ((mask & 1) != 0) {
+         defaultOemBikeId = "";
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = "";
+      if ((mask & 2) != 0) {
+         defaultBrandName = "";
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = "";
+      if ((mask & 4) != 0) {
+         defaultSystemId = "";
       }
 
-      return var0.getEBikeInformation(var1, var2, var3);
+      return this$0.getEBikeInformation(defaultOemBikeId, defaultBrandName, defaultSystemId);
    }
 
    private final String getToolVersion() {
       Either toolVersion = this.getBus().rpcSync(GetCurrentBdpVersion.INSTANCE);
-      String var10000 = toolVersion.orElse(new Semver("0.0.0")).toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "toolVersion.orElse(Semver(\"0.0.0\")).toString()");
-      return var10000;
+      String toolVersionString = toolVersion.orElse(new Semver("0.0.0")).toString();
+      Intrinsics.checkNotNullExpressionValue(toolVersionString, "toolVersion.orElse(Semver(\"0.0.0\")).toString()");
+      return toolVersionString;
    }
 
    private static final Object registerSubscriptions$onSoftwareUpdateChanged(
@@ -760,9 +767,9 @@ public final class ServiceBookParticipant extends AbstractParticipant {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(ServiceBookParticipant.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(ServiceBookParticipant::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(ServiceBookParticipant.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(ServiceBookParticipant::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -1155,9 +1162,9 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceBookParticipant.registerSubscriptions$2 var3 = new ServiceBookParticipant.registerSubscriptions$2(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         ServiceBookParticipant.registerSubscriptions$2 continuation = new ServiceBookParticipant.registerSubscriptions$2(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable
@@ -1203,12 +1210,12 @@ public final class ServiceBookParticipant extends AbstractParticipant {
                ServiceBookParticipant.access$getServiceBookService$p(this.this$0).updateBikeSession(it);
                if (it.isRelevantBikeConnected()) {
                   List unsavedEntries = this.this$0.readOwn(ServiceBookAddress.DataPoints.UnsavedEntriesOfCurrentBike.INSTANCE);
-                  List var10000 = unsavedEntries;
+                  List unsavedEntriesOrEmpty = unsavedEntries;
                   if (unsavedEntries == null) {
-                     var10000 = CollectionsKt.emptyList();
+                     unsavedEntriesOrEmpty = CollectionsKt.emptyList();
                   }
 
-                  if (!var10000.isEmpty()) {
+                  if (!unsavedEntriesOrEmpty.isEmpty()) {
                      this.this$0.getBus().publish(ServiceBookAddress.Events.BikeReconnectedWithExistingUnsavedEntries.INSTANCE);
                   }
                }
@@ -1222,9 +1229,9 @@ public final class ServiceBookParticipant extends AbstractParticipant {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ServiceBookParticipant.registerSubscriptions$3 var3 = new ServiceBookParticipant.registerSubscriptions$3(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         ServiceBookParticipant.registerSubscriptions$3 continuation = new ServiceBookParticipant.registerSubscriptions$3(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

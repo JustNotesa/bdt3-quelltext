@@ -39,74 +39,74 @@ public final class ButtonTestModel$startPolling$$inlined$map$1$$2<T> implements 
    final ButtonTestModel this$0;
    final DeviceIdentifier $deviceIdentifier$inlined;
 
-   public ButtonTestModel$startPolling$$inlined$map$1$$2(FlowCollector $receiver, boolean var2, ButtonTestModel var3, DeviceIdentifier var4) {
+   public ButtonTestModel$startPolling$$inlined$map$1$$2(FlowCollector $receiver, boolean isBle, ButtonTestModel model, DeviceIdentifier deviceIdentifier) {
       this.$this_unsafeFlow = $receiver;
-      this.$isBle$inlined = var2;
-      this.this$0 = var3;
-      this.$deviceIdentifier$inlined = var4;
+      this.$isBle$inlined = isBle;
+      this.this$0 = model;
+      this.$deviceIdentifier$inlined = deviceIdentifier;
    }
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       ButtonTestModel$startPolling$$inlined$map$1$$2$$1 $continuation;
       label63: {
-         if (var2 instanceof ButtonTestModel$startPolling$$inlined$map$1$$2$$1) {
-            $continuation = (ButtonTestModel$startPolling$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof ButtonTestModel$startPolling$$inlined$map$1$$2$$1) {
+            $continuation = (ButtonTestModel$startPolling$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label63;
             }
          }
 
-         $continuation = new ButtonTestModel$startPolling$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new ButtonTestModel$startPolling$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector downstreamCollector = $this$map_u24lambda_u2d4;
             List it = (List)valuex;
-            Button var22;
+            Button matchingButton;
             if (it == null) {
-               var22 = null;
+               matchingButton = null;
             } else {
                Iterable $this$firstOrNull$iv = it;
-               Iterator var14 = $this$firstOrNull$iv.iterator();
+               Iterator iterator = $this$firstOrNull$iv.iterator();
 
                while (true) {
-                  if (!var14.hasNext()) {
-                     var22 = null;
+                  if (!iterator.hasNext()) {
+                     matchingButton = null;
                      break;
                   }
 
-                  Object element$iv = var14.next();
+                  Object element$iv = iterator.next();
                   Button button = (Button)element$iv;
-                  boolean var10000;
+                  boolean matches;
                   if (this.$isBle$inlined && button.getDevice() != ButtonDevice.REMOTE_CONTROL) {
-                     Integer var20 = ButtonTestModel$startPolling$$inlined$map$1$$2.cacheGet(this.this$0.getBrcButtonDeviceToDeviceIdCache(), button.getDevice());
-                     int var18 = this.this$0.getDeviceId(this.$deviceIdentifier$inlined);
-                     var10000 = var20 != null && var20 == var18;
+                     Integer cachedDeviceId = ButtonTestModel$startPolling$$inlined$map$1$$2.cacheGet(this.this$0.getBrcButtonDeviceToDeviceIdCache(), button.getDevice());
+                     int deviceId = this.this$0.getDeviceId(this.$deviceIdentifier$inlined);
+                     matches = cachedDeviceId != null && cachedDeviceId == deviceId;
                   } else {
-                     var10000 = !this.$isBle$inlined ? ButtonDevice.REMOTE_CONTROL == button.getDevice() : false;
+                     matches = !this.$isBle$inlined ? ButtonDevice.REMOTE_CONTROL == button.getDevice() : false;
                   }
 
-                  if (var10000) {
-                     var22 = (Button)element$iv;
+                  if (matches) {
+                     matchingButton = (Button)element$iv;
                      break;
                   }
                }
 
-               var22 = var22;
+               matchingButton = matchingButton;
             }
 
             $continuation.label = 1;
-            if (var9.emit(var22, $continuation) == var5) {
-               return var5;
+            if (downstreamCollector.emit(matchingButton, $continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          }

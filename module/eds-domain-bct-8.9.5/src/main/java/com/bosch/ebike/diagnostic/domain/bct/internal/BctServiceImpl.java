@@ -239,20 +239,20 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       String serialNumber = bct.getSerialNumberBct().orElse(null);
       String hwVersion = bct.getHwVersionBct().orElse(null);
       String swVersion = bct.getSwVersionBct().orElse(null);
-      Logger var10000 = LOGGER;
-      Object[] var6 = new Object[]{bct.getProductName(), partNumber, serialNumber, hwVersion, swVersion};
-      var10000.debug("getBctDetails() was called,\nproductName: {}, \npartNumber: {}, \nserialNumber: {}, \nhwVersion: {}, \nswVersion: {} ", var6);
+      Logger logger = LOGGER;
+      Object[] arguments = new Object[]{bct.getProductName(), partNumber, serialNumber, hwVersion, swVersion};
+      logger.debug("getBctDetails() was called,\nproductName: {}, \npartNumber: {}, \nserialNumber: {}, \nhwVersion: {}, \nswVersion: {} ", arguments);
       return new BctDetails(bct.getProductName(), bct.getProductCode(), partNumber, serialNumber, hwVersion, swVersion);
    }
 
    @NotNull
    public final BctBatterySpecialState bctOperationStatusToBatterySpecialState(@NotNull BctOperationStatus bctOperationStatus) {
       Intrinsics.checkNotNullParameter(bctOperationStatus, "bctOperationStatus");
-      BctOperationStatus var2 = bctOperationStatus;
-      return BctOperationStatus.Companion.getSTORED_DATA_AVAILABLE_STATES().contains(var2)
+      BctOperationStatus operationStatus = bctOperationStatus;
+      return BctOperationStatus.Companion.getSTORED_DATA_AVAILABLE_STATES().contains(operationStatus)
          ? BctBatterySpecialState.STORED_DATA
          : (
-            (var2 == BctOperationStatus.BATTERY_DATA_QUERY_ERROR ? true : var2 == BctOperationStatus.READY)
+            (operationStatus == BctOperationStatus.BATTERY_DATA_QUERY_ERROR ? true : operationStatus == BctOperationStatus.READY)
                ? BctBatterySpecialState.NOT_CONNECTED
                : BctBatterySpecialState.LIVE_DATA
          );
@@ -312,12 +312,12 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       return this.getIssues$eds_domain_bct(BctServiceImpl.getIssues$1.INSTANCE, status);
    }
 
-   public static Either getIssues$default(BctServiceImpl var0, BctStatusInfo var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.getStatus();
+   public static Either getIssues$default(BctServiceImpl $this, BctStatusInfo status, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         status = $this.getStatus();
       }
 
-      return var0.getIssues(var1);
+      return $this.getIssues(status);
    }
 
    @NotNull
@@ -326,12 +326,12 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
       return this.getIssues$eds_domain_bct(new BctServiceImpl.getBctActionIssues$1(status), status);
    }
 
-   public static Either getBctActionIssues$default(BctServiceImpl var0, BctStatusInfo var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.getStatus();
+   public static Either getBctActionIssues$default(BctServiceImpl $this, BctStatusInfo status, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         status = $this.getStatus();
       }
 
-      return var0.getBctActionIssues(var1);
+      return $this.getBctActionIssues(status);
    }
 
    @NotNull
@@ -340,49 +340,49 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
    ) {
       Intrinsics.checkNotNullParameter(issuesSupplier, "issuesSupplier");
       Intrinsics.checkNotNullParameter(status, "status");
-      Either var10000;
+      Either issuesResult;
       if (BctOperationStatus.Companion.getBCT_BUSY_OR_NOT_CONNECTED().contains(status.getOperationStatus())) {
          String errorMessage = "Get Issues not possible in this state!";
          LOGGER.warn(errorMessage + " " + status + ".operationStatus");
-         var10000 = Either.left(new BctError(status.withErrorText(errorMessage)));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      val errorMessage\u2026ext(errorMessage)))\n    }");
+         issuesResult = Either.left(new BctError(status.withErrorText(errorMessage)));
+         Intrinsics.checkNotNullExpressionValue(issuesResult, "{\n      val errorMessage\u2026ext(errorMessage)))\n    }");
       } else {
-         var10000 = Either.right(
+         issuesResult = Either.right(
             Either.fromEither(
                ((Either)issuesSupplier.invoke(CollectionsKt.last(this.bcts)))
                   .mapLeft(x$0 -> BctServiceImpl.getIssues$lambda$1(BctErrorToComponentIssueMapper.INSTANCE, (BctError)x$0))
                   .mapLeft(x$0 -> BctServiceImpl.getIssues$lambda$2((BctIssue)x$0))
             )
          );
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(fromEither( // eve\u2026.mapLeft { listOf(it) }))");
+         Intrinsics.checkNotNullExpressionValue(issuesResult, "right(fromEither( // eve\u2026.mapLeft { listOf(it) }))");
       }
 
-      return var10000;
+      return issuesResult;
    }
 
-   public static Either getIssues$eds_domain_bct$default(BctServiceImpl var0, Function1 var1, BctStatusInfo var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = var0.getStatus();
+   public static Either getIssues$eds_domain_bct$default(BctServiceImpl $this, Function1 issuesSupplier, BctStatusInfo status, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         status = $this.getStatus();
       }
 
-      return var0.getIssues$eds_domain_bct(var1, var2);
+      return $this.getIssues$eds_domain_bct(issuesSupplier, status);
    }
 
    @NotNull
    public final Either<BctError, BctStatusInfo> deleteAllIssues() {
       BctStatusInfo status = this.getStatus();
-      Either var10000;
+      Either issuesResult;
       if (BctOperationStatus.Companion.getBCT_BUSY_OR_NOT_CONNECTED().contains(status.getOperationStatus())) {
          String errorMessage = "Delete Issues not possible in this state: " + status;
          LOGGER.warn(errorMessage);
-         var10000 = Either.left(new BctError(status.withErrorText(errorMessage)));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      val errorMessage\u2026ext(errorMessage)))\n    }");
+         issuesResult = Either.left(new BctError(status.withErrorText(errorMessage)));
+         Intrinsics.checkNotNullExpressionValue(issuesResult, "{\n      val errorMessage\u2026ext(errorMessage)))\n    }");
       } else {
-         var10000 = CollectionsKt.last(this.bcts).deleteAllIssues().mapRight(x$0 -> BctServiceImpl.deleteAllIssues$lambda$3(status, (BctStatusInfo)x$0));
-         Intrinsics.checkNotNullExpressionValue(var10000, "bcts.last().deleteAllIss\u2026mapRight { it ?: status }");
+         issuesResult = CollectionsKt.last(this.bcts).deleteAllIssues().mapRight(x$0 -> BctServiceImpl.deleteAllIssues$lambda$3(status, (BctStatusInfo)x$0));
+         Intrinsics.checkNotNullExpressionValue(issuesResult, "bcts.last().deleteAllIss\u2026mapRight { it ?: status }");
       }
 
-      return var10000;
+      return issuesResult;
    }
 
    @NotNull
@@ -406,15 +406,15 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
          return this.connectBatteryFuture;
       } else if (BctOperationStatus.Companion.getSTORED_DATA_AVAILABLE_STATES().contains(status.getOperationStatus())) {
          this.connectBatteryFuture.cancel(true);
-         CompletableFuture var10001 = CompletableFuture.completedFuture(Either.right(status));
-         Intrinsics.checkNotNullExpressionValue(var10001, "completedFuture(Either.right(status))");
-         this.connectBatteryFuture = var10001;
+         CompletableFuture storedDataFuture = CompletableFuture.completedFuture(Either.right(status));
+         Intrinsics.checkNotNullExpressionValue(storedDataFuture, "completedFuture(Either.right(status))");
+         this.connectBatteryFuture = storedDataFuture;
          return this.connectBatteryFuture;
       } else {
          LOGGER.debug("connectBattery not possible in status {}", status);
-         CompletableFuture var10000 = CompletableFuture.completedFuture(Either.left(new BctError(status)));
-         Intrinsics.checkNotNullExpressionValue(var10000, "completedFuture(Either.l\u2026BctError(\n      status)))");
-         return var10000;
+         CompletableFuture errorFuture = CompletableFuture.completedFuture(Either.left(new BctError(status)));
+         Intrinsics.checkNotNullExpressionValue(errorFuture, "completedFuture(Either.l\u2026BctError(\n      status)))");
+         return errorFuture;
       }
    }
 
@@ -439,9 +439,9 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
 
       if (BctOperationStatus.BLOCK_START_BCT_ACTIONS_STATES.contains(status.getOperationStatus())) {
          LOGGER.debug("BctAction {} not possible from state {}", bctAction, status.getOperationStatus());
-         Either var10000 = Either.left(new BctError(status));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(BctError(status))");
-         return var10000;
+         Either blockedResult = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(blockedResult, "left(BctError(status))");
+         return blockedResult;
       }
 
       Either response = bct.startBctAction(bctAction);
@@ -485,21 +485,21 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
    public final Either<BctError, Unit> stopBctAction() {
       BctInterface bct = CollectionsKt.last(this.bcts);
       BctStatusInfo status = bct.getStatus();
-      BctOperationStatus var3 = status.getOperationStatus();
-      Either var10000;
-      if (BctOperationStatus.STOP_MEASUREMENT_STATES.contains(var3)) {
+      BctOperationStatus operationStatus = status.getOperationStatus();
+      Either stopResult;
+      if (BctOperationStatus.STOP_MEASUREMENT_STATES.contains(operationStatus)) {
          LOGGER.debug("sending stopMeasurement to BCT....");
-         var10000 = bct.stopBctAction(BctAction.CAPACITY_TEST);
-      } else if (BctOperationStatus.STOP_DISCHARGE_STATES.contains(var3)) {
+         stopResult = bct.stopBctAction(BctAction.CAPACITY_TEST);
+      } else if (BctOperationStatus.STOP_DISCHARGE_STATES.contains(operationStatus)) {
          LOGGER.debug("sending stopDischarge to BCT....");
-         var10000 = bct.stopBctAction(BctAction.WINTER_STORAGE);
+         stopResult = bct.stopBctAction(BctAction.WINTER_STORAGE);
       } else {
          LOGGER.warn("Stop Action not initiated as BCT operation status is: {}", status.getOperationStatus());
-         var10000 = Either.left(new BctError(status));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n        LOGGER.warn(\"S\u2026BctError(status))\n      }");
+         stopResult = Either.left(new BctError(status));
+         Intrinsics.checkNotNullExpressionValue(stopResult, "{\n        LOGGER.warn(\"S\u2026BctError(status))\n      }");
       }
 
-      return var10000;
+      return stopResult;
    }
 
    @NotNull
@@ -520,17 +520,17 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
    @NotNull
    public final Either<BctError, Unit> reinitBattery() {
       BctStatusInfo status = CollectionsKt.last(this.bcts).getStatus();
-      Either var10000;
+      Either reinitResult;
       if (BctOperationStatus.REINIT_POSSIBLE_STATES.contains(status.getOperationStatus())) {
          LOGGER.debug("sending reinitBattery");
-         var10000 = CollectionsKt.last(this.bcts).reinitBattery();
+         reinitResult = CollectionsKt.last(this.bcts).reinitBattery();
       } else {
          LOGGER.warn("reinitBattery not possible in this state {}", status);
-         var10000 = Either.left(new BctError(status.withErrorText("Reinit not possible in this state!")));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.warn(\"rei\u2026 in this state!\")))\n    }");
+         reinitResult = Either.left(new BctError(status.withErrorText("Reinit not possible in this state!")));
+         Intrinsics.checkNotNullExpressionValue(reinitResult, "{\n      LOGGER.warn(\"rei\u2026 in this state!\")))\n    }");
       }
 
-      return var10000;
+      return reinitResult;
    }
 
    private static final BctIssue getIssues$lambda$1(BctErrorToComponentIssueMapper $tmp0, BctError p0) {
@@ -544,12 +544,12 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
 
    private static final BctStatusInfo deleteAllIssues$lambda$3(BctStatusInfo $status, BctStatusInfo it) {
       Intrinsics.checkNotNullParameter($status, "$status");
-      BctStatusInfo var10000 = it;
+      BctStatusInfo resolvedStatus = it;
       if (it == null) {
-         var10000 = $status;
+         resolvedStatus = $status;
       }
 
-      return var10000;
+      return resolvedStatus;
    }
 
    // Original: public static final access$getLOGGER$cp() – in Java nicht möglich (verdeckt static final aus AbstractService)
@@ -558,9 +558,9 @@ public final class BctServiceImpl extends AbstractService implements BctConnecti
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(BctServiceImpl.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(BctServiceImpl::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(BctServiceImpl.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(BctServiceImpl::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

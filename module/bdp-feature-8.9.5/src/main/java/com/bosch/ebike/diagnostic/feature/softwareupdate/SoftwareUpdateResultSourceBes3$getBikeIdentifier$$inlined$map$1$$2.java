@@ -38,36 +38,36 @@ public final class SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map
 
    @Nullable
    @Override
-   public final Object emit(Object value, @NotNull Continuation var2) {
+   public final Object emit(Object value, @NotNull Continuation completion) {
       SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1 $continuation;
       label25: {
-         if (var2 instanceof SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1) {
-            $continuation = (SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1)var2;
+         if (completion instanceof SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1) {
+            $continuation = (SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label25;
             }
          }
 
-         $continuation = new SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1(this, var2);
+         $continuation = new SoftwareUpdateResultSourceBes3$getBikeIdentifier$$inlined$map$1$$2$$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
             Object valuex = value;
             FlowCollector $this$map_u24lambda_u2d4 = this.$this_unsafeFlow;
-            FlowCollector var9 = $this$map_u24lambda_u2d4;
+            FlowCollector collector = $this$map_u24lambda_u2d4;
             BikeSession it = (BikeSession)valuex;
             UUID sessionId = it.getSessionId();
-            BikeIdentifier.Bes3BikeIdentifier var10001 = sessionId != null
+            BikeIdentifier.Bes3BikeIdentifier bikeIdentifier = sessionId != null
                ? new BikeIdentifier.Bes3BikeIdentifier(sessionId)
                : (BikeIdentifier.Bes3BikeIdentifier)null;
             $continuation.label = 1;
-            if (var9.emit(var10001, $continuation) == var5) {
-               return var5;
+            if (collector.emit(bikeIdentifier, $continuation) == suspended) {
+               return suspended;
             }
             break;
          }

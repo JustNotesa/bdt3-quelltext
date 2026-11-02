@@ -45,6 +45,6 @@ public class LimitedConfigurationConfirmPopup extends BdJavaViewPopup<BdSimplePo
    }
 
    public interface Provider {
-      LimitedConfigurationConfirmPopup get(Consumer<Boolean> var1);
+      LimitedConfigurationConfirmPopup get(Consumer<Boolean> consumer);
    }
 }

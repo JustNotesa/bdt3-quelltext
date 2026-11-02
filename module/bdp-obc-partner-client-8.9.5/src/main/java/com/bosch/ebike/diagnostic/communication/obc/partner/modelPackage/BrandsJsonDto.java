@@ -59,12 +59,12 @@ public final class BrandsJsonDto {
       return new BrandsJsonDto(brands);
    }
 
-   public static BrandsJsonDto copy$default(BrandsJsonDto var0, List var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.brands;
+   public static BrandsJsonDto copy$default(BrandsJsonDto self, List brands, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         brands = self.brands;
       }
 
-      return var0.copy(var1);
+      return self.copy(brands);
    }
 
    @NotNull
@@ -83,7 +83,7 @@ public final class BrandsJsonDto {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof BrandsJsonDto var2) ? false : Intrinsics.areEqual(this.brands, var2.brands);
+         return !(other instanceof BrandsJsonDto otherBrandsJsonDto) ? false : Intrinsics.areEqual(this.brands, otherBrandsJsonDto.brands);
       }
    }
 }

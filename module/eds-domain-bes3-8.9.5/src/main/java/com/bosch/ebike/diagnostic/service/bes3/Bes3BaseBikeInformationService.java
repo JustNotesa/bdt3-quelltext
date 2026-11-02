@@ -161,8 +161,8 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       this.bas = bas;
       this.bhu = bhu;
       this.bcm = bcm;
-      Bes3ComponentAdapter[] var11 = new Bes3ComponentAdapter[]{this.brc, this.bdu, this.bbp1, this.bbp2, this.bbp3, this.bhu, this.bas, this.bcm};
-      this.allMessageBusAdapters = CollectionsKt.listOf(var11);
+      Bes3ComponentAdapter[] allMessageBusAdaptersArray = new Bes3ComponentAdapter[]{this.brc, this.bdu, this.bbp1, this.bbp2, this.bbp3, this.bhu, this.bas, this.bcm};
+      this.allMessageBusAdapters = CollectionsKt.listOf(allMessageBusAdaptersArray);
    }
 
    // REKONSTRUIERT aus Bytecode: die Prüfungen und das Zusammenstellen der Abhängigkeiten passieren
@@ -215,31 +215,31 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    @NotNull
    public final Bes3ComponentAdapter getAdapter(@NotNull Bes3Component forComponent) {
       Intrinsics.checkNotNullParameter(forComponent, "forComponent");
-      Bes3Component var2 = forComponent;
-      Bes3ComponentAdapter var10000;
-      if (Intrinsics.areEqual(var2, Bes3Component.AntiLockBrakeSystem.INSTANCE)) {
-         var10000 = this.bas;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryOne.INSTANCE)) {
-         var10000 = this.bbp1;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryTwo.INSTANCE)) {
-         var10000 = this.bbp2;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryThree.INSTANCE)) {
-         var10000 = this.bbp3;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.ConnectModule.INSTANCE)) {
-         var10000 = this.bcm;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.Display.INSTANCE)) {
-         var10000 = this.bhu;
-      } else if (Intrinsics.areEqual(var2, Bes3Component.Motor.INSTANCE)) {
-         var10000 = this.bdu;
+      Bes3Component component = forComponent;
+      Bes3ComponentAdapter adapter;
+      if (Intrinsics.areEqual(component, Bes3Component.AntiLockBrakeSystem.INSTANCE)) {
+         adapter = this.bas;
+      } else if (Intrinsics.areEqual(component, Bes3Component.BatteryOne.INSTANCE)) {
+         adapter = this.bbp1;
+      } else if (Intrinsics.areEqual(component, Bes3Component.BatteryTwo.INSTANCE)) {
+         adapter = this.bbp2;
+      } else if (Intrinsics.areEqual(component, Bes3Component.BatteryThree.INSTANCE)) {
+         adapter = this.bbp3;
+      } else if (Intrinsics.areEqual(component, Bes3Component.ConnectModule.INSTANCE)) {
+         adapter = this.bcm;
+      } else if (Intrinsics.areEqual(component, Bes3Component.Display.INSTANCE)) {
+         adapter = this.bhu;
+      } else if (Intrinsics.areEqual(component, Bes3Component.Motor.INSTANCE)) {
+         adapter = this.bdu;
       } else {
-         if (!Intrinsics.areEqual(var2, Bes3Component.RemoteControl.INSTANCE)) {
+         if (!Intrinsics.areEqual(component, Bes3Component.RemoteControl.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.brc;
+         adapter = this.brc;
       }
 
-      return var10000;
+      return adapter;
    }
 
    @NotNull
@@ -252,7 +252,7 @@ public class Bes3BaseBikeInformationService extends AbstractService {
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponents() {
       AbstractService this_$iv = this;
 
-      Either var17;
+      Either result;
       try {
          Iterable $this$map$iv = this.allMessageBusAdapters;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -270,14 +270,14 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
-            Collection var16 = destination$iv$iv;
-            var16.add(var28.getComponentId());
+            Bes3ComponentAdapter adapter = (Bes3ComponentAdapter)item$iv$iv;
+            Collection destination = destination$iv$iv;
+            destination.add(adapter.getComponentId());
          }
 
-         Either var31 = Either.right((List)destination$iv$iv);
-         Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
-         var17 = var31;
+         Either rightValue = Either.right((List)destination$iv$iv);
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right(actual())");
+         result = rightValue;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -288,25 +288,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var30 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var17 = var30;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var17 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var17;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnected() {
       AbstractService this_$iv = this;
 
-      Either var17;
+      Either result;
       try {
          Iterable $this$filter$iv = this.allMessageBusAdapters;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
@@ -324,14 +324,14 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
-            Collection var16 = destination$iv$iv;
-            var16.add(var28.getComponentId());
+            Bes3ComponentAdapter adapter = (Bes3ComponentAdapter)item$iv$iv;
+            Collection destination = destination$iv$iv;
+            destination.add(adapter.getComponentId());
          }
 
-         Either var31 = Either.right((List)destination$iv$iv);
-         Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
-         var17 = var31;
+         Either rightValue = Either.right((List)destination$iv$iv);
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right(actual())");
+         result = rightValue;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -342,25 +342,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var30 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var17 = var30;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var17 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var17;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnectedInApplication() {
       AbstractService this_$iv = this;
 
-      Either var17;
+      Either result;
       try {
          Iterable $this$filter$iv = this.allMessageBusAdapters;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
@@ -378,14 +378,14 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
-            Collection var16 = destination$iv$iv;
-            var16.add(var28.getComponentId());
+            Bes3ComponentAdapter adapter = (Bes3ComponentAdapter)item$iv$iv;
+            Collection destination = destination$iv$iv;
+            destination.add(adapter.getComponentId());
          }
 
-         Either var31 = Either.right((List)destination$iv$iv);
-         Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
-         var17 = var31;
+         Either rightValue = Either.right((List)destination$iv$iv);
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right(actual())");
+         result = rightValue;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -396,25 +396,25 @@ public class Bes3BaseBikeInformationService extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var30 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var17 = var30;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var17 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var17;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, List<Bes3Component>> getMessageBusComponentsConnectedInBootloader() {
       AbstractService this_$iv = this;
 
-      Either var17;
+      Either result;
       try {
          Iterable $this$filter$iv = this.allMessageBusAdapters;
          Iterable $this$mapTo$iv$iv = $this$filter$iv;
@@ -432,14 +432,14 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
-            Bes3ComponentAdapter var28 = (Bes3ComponentAdapter)item$iv$iv;
-            Collection var16 = destination$iv$iv;
-            var16.add(var28.getComponentId());
+            Bes3ComponentAdapter adapter = (Bes3ComponentAdapter)item$iv$iv;
+            Collection destination = destination$iv$iv;
+            destination.add(adapter.getComponentId());
          }
 
-         Either var31 = Either.right((List)destination$iv$iv);
-         Intrinsics.checkNotNullExpressionValue(var31, "right(actual())");
-         var17 = var31;
+         Either rightValue = Either.right((List)destination$iv$iv);
+         Intrinsics.checkNotNullExpressionValue(rightValue, "right(actual())");
+         result = rightValue;
       } catch (Throwable e$iv$iv) {
          // Der Original-Bytecode hat hier je einen Exception-Tabellen-Eintrag fuer
          // InterruptedException und fuer Throwable; im Rumpf wird aber nichts
@@ -450,18 +450,18 @@ public class Bes3BaseBikeInformationService extends AbstractService {
             Thread.currentThread().interrupt();
             String msg$iv$iv = "call was interrupted";
             AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-            Either var30 = Either.left(new Interrupted(msg$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var30, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-            var17 = var30;
+            Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+            result = interruptedResult;
          } else {
             AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-            Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-            var17 = var10000;
+            Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+            Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+            result = exceptionResult;
          }
       }
 
-      return var17;
+      return result;
    }
 
    @NotNull
@@ -471,81 +471,81 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       data.setTimeFormat(TimeFormatLegacyConverter.INSTANCE.toMessageBus(this.brc.getTimeFormat().getValue()));
       data.setLengthUnit(UnitSystemLegacyConverter.INSTANCE.toMessageBus(this.brc.getUnits().getValue()));
       data.setConnectModuleReadiness(this.getConnectModuleReadiness());
-      Double var10000 = this.bdu.getMaximumGearRatio().getValue();
-      if (var10000 != null) {
-         Double p0 = var10000;
+      Double maximumGearRatio = this.bdu.getMaximumGearRatio().getValue();
+      if (maximumGearRatio != null) {
+         Double p0 = maximumGearRatio;
          data.setMaxGearTransmissionRatio(p0);
       }
 
-      OemSpeedSourceConfiguration var56 = this.bdu.getOemSpeedSourceConfiguration().getValue();
-      if (var56 != null) {
-         OemSpeedSourceConfiguration it = var56;
+      OemSpeedSourceConfiguration oemSpeedSourceConfiguration = this.bdu.getOemSpeedSourceConfiguration().getValue();
+      if (oemSpeedSourceConfiguration != null) {
+         OemSpeedSourceConfiguration it = oemSpeedSourceConfiguration;
          data.setSpeedSource(SpeedSourceLegacyConverter.INSTANCE.toMessageBus(it.getSpeedSource()));
          data.setSecondSpeedSource(SpeedSourceLegacyConverter.INSTANCE.toMessageBus(it.getSecondSpeedSource()));
       }
 
-      ConfigurationData var57 = data;
-      BikeCategoryEnum var10001;
+      ConfigurationData bikeCategoryData = data;
+      BikeCategoryEnum bikeCategory;
       label85: {
-         var57 = data;
+         bikeCategoryData = data;
          Bes3BikeCategory $this$map$iv = this.bdu.getBikeCategory().getValue();
          if ($this$map$iv != null) {
             BikeCategoryEnum $i$f$map = $this$map$iv.toMessageBus();
             if ($i$f$map != null) {
-               BikeCategoryEnum var24 = $i$f$map;
-               BikeCategoryEnum var36 = var24;
-               ConfigurationData var12 = data;
-               data.setBikeCategoryChecksum(Bike.INSTANCE.calculateBikeCategoryChecksum(var36));
-               var57 = var12;
-               var10001 = var24;
+               BikeCategoryEnum bikeCategoryMessageBus = $i$f$map;
+               BikeCategoryEnum bikeCategoryValue = bikeCategoryMessageBus;
+               ConfigurationData bikeCategoryChecksumData = data;
+               data.setBikeCategoryChecksum(Bike.INSTANCE.calculateBikeCategoryChecksum(bikeCategoryValue));
+               bikeCategoryData = bikeCategoryChecksumData;
+               bikeCategory = bikeCategoryMessageBus;
                break label85;
             }
          }
 
-         var10001 = null;
+         bikeCategory = null;
       }
 
-      var57.setBikeCategory(var10001);
-      BduApplicationWithName var58 = this.bdu.getRegioSpeedApplicationAvailable().getValue();
-      if (var58 != null) {
-         BduApplicationWithName it = var58;
+      bikeCategoryData.setBikeCategory(bikeCategory);
+      BduApplicationWithName regioSpeedApplication = this.bdu.getRegioSpeedApplicationAvailable().getValue();
+      if (regioSpeedApplication != null) {
+         BduApplicationWithName it = regioSpeedApplication;
          data.setRegioSpeedId(it.getConfigId());
       }
 
-      BduApplicationWithName var59 = this.bdu.getGearshiftApplicationAvailable().getValue();
-      if (var59 != null) {
-         BduApplicationWithName it = var59;
+      BduApplicationWithName gearshiftApplication = this.bdu.getGearshiftApplicationAvailable().getValue();
+      if (gearshiftApplication != null) {
+         BduApplicationWithName it = gearshiftApplication;
          data.setGearshiftTypeId(it.getConfigId());
       }
 
       this.readLightConfiguration(data);
       data.setProductionSite(this.bdu.getOemManufacturingLocation().getValue());
-      ConfigurationData var60 = data;
-      Double var67 = this.bdu.getRearWheelCircumferenceOem().getValue();
-      Double var68;
-      if (var67 != null) {
-         Double var15 = var67;
-         double var27 = var15.doubleValue();
-         ConfigurationData var48 = data;
-         data.setRearWheelCircumferenceChecksum(Bike.INSTANCE.calculateRearWheelCircumferenceChecksum(var27));
-         var60 = var48;
-         var68 = var15;
+      ConfigurationData rearWheelCircumferenceData = data;
+      Double rearWheelCircumferenceOemRaw = this.bdu.getRearWheelCircumferenceOem().getValue();
+      Double rearWheelCircumferenceOemValue;
+      if (rearWheelCircumferenceOemRaw != null) {
+         Double rearWheelCircumferenceOem = rearWheelCircumferenceOemRaw;
+         double rearWheelCircumferenceOemNumber = rearWheelCircumferenceOem.doubleValue();
+         ConfigurationData rearWheelCircumferenceChecksumData = data;
+         data.setRearWheelCircumferenceChecksum(Bike.INSTANCE.calculateRearWheelCircumferenceChecksum(rearWheelCircumferenceOemNumber));
+         rearWheelCircumferenceData = rearWheelCircumferenceChecksumData;
+         rearWheelCircumferenceOemValue = rearWheelCircumferenceOem;
       } else {
-         var68 = null;
+         rearWheelCircumferenceOemValue = null;
       }
 
-      var60.setRearWheelCircumferenceOem(var68);
-      BduApplicationWithName var69 = this.bdu.getProductApplicationAvailable().getValue();
-      data.setProductApplicationId(var69 != null ? var69.getConfigId() : null);
-      Iterable var14 = this.bdu.getAssistModes().getValue();
-      ConfigurationData var49 = data;
+      rearWheelCircumferenceData.setRearWheelCircumferenceOem(rearWheelCircumferenceOemValue);
+      BduApplicationWithName productApplication = this.bdu.getProductApplicationAvailable().getValue();
+      data.setProductApplicationId(productApplication != null ? productApplication.getConfigId() : null);
+      Iterable assistModes = this.bdu.getAssistModes().getValue();
+      ConfigurationData configurationData = data;
       int $i$f$map = 0;
-      Iterable var28 = var14;
-      var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var14, 10));
+      Iterable assistModesIterable = assistModes;
+      var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(assistModes, 10));
 
-      for (Object item$iv$iv : var28) {
+      for (Object item$iv$iv : assistModesIterable) {
          BduAssistMode bikeAssistMode = (BduAssistMode)item$iv$iv;
-         Collection var13 = destination$iv$iv;
+         Collection destination = destination$iv$iv;
          AssistModeData result = new AssistModeData();
          result.setName(bikeAssistMode.getLongName());
          result.setIdInProductionContainer(bikeAssistMode.getConfigId());
@@ -554,117 +554,117 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          result.setVersion(bikeAssistMode.getConfigVersion());
          result.setAvailableOnBike(true);
          result.setAvailableOnBrc(bikeAssistMode.getAvailableOnBrc());
-         var13.add(result);
+         destination.add(result);
       }
 
-      var49.setAssistModes(CollectionsKt.toSet(destination$iv$iv));
+      configurationData.setAssistModes(CollectionsKt.toSet(destination$iv$iv));
       data.setAssistModesConfigurableIbd(!this.bdu.getAddingAssistModesLocked().getValue());
       data.setAbsBuiltIn(this.bdu.getFrontAntiLockBrakeSystemConfigured().getValue());
       data.setRangeExtenderReadiness(this.bdu.getRangeExtenderReady().getValue());
       this.readPortConfigurationValues(data);
-      ConfigurationData var61 = data;
-      String var70 = this.bas.getAbsCalibration().getValue();
-      String var71;
-      if (var70 != null) {
-         String var17 = var70;
-         String var29 = var17;
-         var49 = data;
-         data.setAbsCalibrationChecksum(Bike.INSTANCE.getChecksum(var29));
-         var61 = var49;
-         var71 = var17;
+      ConfigurationData absCalibrationData = data;
+      String absCalibrationRaw = this.bas.getAbsCalibration().getValue();
+      String absCalibrationValue;
+      if (absCalibrationRaw != null) {
+         String absCalibration = absCalibrationRaw;
+         String absCalibrationChecksumValue = absCalibration;
+         configurationData = data;
+         data.setAbsCalibrationChecksum(Bike.INSTANCE.getChecksum(absCalibrationChecksumValue));
+         absCalibrationData = configurationData;
+         absCalibrationValue = absCalibration;
       } else {
-         var71 = null;
+         absCalibrationValue = null;
       }
 
-      var61.setAbsCalibration(var71);
-      ConfigurationData var62 = data;
-      String var72 = this.bas.getFrontBrakeFoundation().getValue();
-      String var73;
-      if (var72 != null) {
-         String var18 = var72;
-         String var30 = var18;
-         var49 = data;
-         data.setFrontBrakeDiscCalliperChecksum(Bike.INSTANCE.getChecksum(var30));
-         var62 = var49;
-         var73 = var18;
+      absCalibrationData.setAbsCalibration(absCalibrationValue);
+      ConfigurationData frontBrakeDiscCalliperData = data;
+      String frontBrakeFoundationRaw = this.bas.getFrontBrakeFoundation().getValue();
+      String frontBrakeFoundationValue;
+      if (frontBrakeFoundationRaw != null) {
+         String frontBrakeFoundation = frontBrakeFoundationRaw;
+         String frontBrakeDiscCalliperChecksumValue = frontBrakeFoundation;
+         configurationData = data;
+         data.setFrontBrakeDiscCalliperChecksum(Bike.INSTANCE.getChecksum(frontBrakeDiscCalliperChecksumValue));
+         frontBrakeDiscCalliperData = configurationData;
+         frontBrakeFoundationValue = frontBrakeFoundation;
       } else {
-         var73 = null;
+         frontBrakeFoundationValue = null;
       }
 
-      var62.setFrontBrakeDiscCalliper(var73);
-      ConfigurationData var63 = data;
-      Integer var74 = this.bas.getFrontBrakeDiscDiameter().getValue();
-      Integer var75;
-      if (var74 != null) {
-         Integer var19 = var74;
-         int var31 = var19.intValue();
-         var49 = data;
-         data.setFrontBrakeDiscDiameterChecksum(Bike.INSTANCE.getChecksum((short)var31));
-         var63 = var49;
-         var75 = var19;
+      frontBrakeDiscCalliperData.setFrontBrakeDiscCalliper(frontBrakeFoundationValue);
+      ConfigurationData frontBrakeDiscDiameterData = data;
+      Integer frontBrakeDiscDiameterRaw = this.bas.getFrontBrakeDiscDiameter().getValue();
+      Integer frontBrakeDiscDiameterValue;
+      if (frontBrakeDiscDiameterRaw != null) {
+         Integer frontBrakeDiscDiameter = frontBrakeDiscDiameterRaw;
+         int frontBrakeDiscDiameterNumber = frontBrakeDiscDiameter.intValue();
+         configurationData = data;
+         data.setFrontBrakeDiscDiameterChecksum(Bike.INSTANCE.getChecksum((short)frontBrakeDiscDiameterNumber));
+         frontBrakeDiscDiameterData = configurationData;
+         frontBrakeDiscDiameterValue = frontBrakeDiscDiameter;
       } else {
-         var75 = null;
+         frontBrakeDiscDiameterValue = null;
       }
 
-      var63.setFrontBrakeDiscDiameter(var75);
-      ConfigurationData var64 = data;
-      Double var76 = this.bas.getFrontWheelCircumference().getValue();
-      Double var77;
-      if (var76 != null) {
-         Double var20 = var76;
-         double var32 = var20.doubleValue();
-         var49 = data;
-         data.setFrontWheelCircumferenceChecksum(Bike.INSTANCE.calculateFrontWheelCircumferenceChecksum(var32));
-         var64 = var49;
-         var77 = var20;
+      frontBrakeDiscDiameterData.setFrontBrakeDiscDiameter(frontBrakeDiscDiameterValue);
+      ConfigurationData frontWheelCircumferenceData = data;
+      Double frontWheelCircumferenceRaw = this.bas.getFrontWheelCircumference().getValue();
+      Double frontWheelCircumferenceValue;
+      if (frontWheelCircumferenceRaw != null) {
+         Double frontWheelCircumference = frontWheelCircumferenceRaw;
+         double frontWheelCircumferenceNumber = frontWheelCircumference.doubleValue();
+         configurationData = data;
+         data.setFrontWheelCircumferenceChecksum(Bike.INSTANCE.calculateFrontWheelCircumferenceChecksum(frontWheelCircumferenceNumber));
+         frontWheelCircumferenceData = configurationData;
+         frontWheelCircumferenceValue = frontWheelCircumference;
       } else {
-         var77 = null;
+         frontWheelCircumferenceValue = null;
       }
 
-      var64.setFrontWheelCircumference(var77);
-      ConfigurationData var65 = data;
-      Integer var78 = this.bas.getBrakeHoseLengthFromFrontAbsToCaliper().getValue();
-      Integer var79;
-      if (var78 != null) {
-         Integer var21 = var78;
-         int var33 = var21.intValue();
-         var49 = data;
-         data.setBrakeHoseLengthFromCaliperChecksum(Bike.INSTANCE.getChecksum((short)var33));
-         var65 = var49;
-         var79 = var21;
+      frontWheelCircumferenceData.setFrontWheelCircumference(frontWheelCircumferenceValue);
+      ConfigurationData brakeHoseLengthFromCaliperData = data;
+      Integer brakeHoseLengthFromCaliperRaw = this.bas.getBrakeHoseLengthFromFrontAbsToCaliper().getValue();
+      Integer brakeHoseLengthFromCaliperValue;
+      if (brakeHoseLengthFromCaliperRaw != null) {
+         Integer brakeHoseLengthFromCaliper = brakeHoseLengthFromCaliperRaw;
+         int brakeHoseLengthFromCaliperNumber = brakeHoseLengthFromCaliper.intValue();
+         configurationData = data;
+         data.setBrakeHoseLengthFromCaliperChecksum(Bike.INSTANCE.getChecksum((short)brakeHoseLengthFromCaliperNumber));
+         brakeHoseLengthFromCaliperData = configurationData;
+         brakeHoseLengthFromCaliperValue = brakeHoseLengthFromCaliper;
       } else {
-         var79 = null;
+         brakeHoseLengthFromCaliperValue = null;
       }
 
-      var65.setBrakeHoseLengthFromCaliper(var79);
-      ConfigurationData var66 = data;
-      Integer var80 = this.bas.getBrakeHoseLengthFromMasterCylinderToFrontAbs().getValue();
-      Integer var81;
-      if (var80 != null) {
-         Integer var22 = var80;
-         int var34 = var22.intValue();
-         var49 = data;
-         data.setBrakeHoseLengthFromMasterCylinderChecksum(Bike.INSTANCE.getChecksum((short)var34));
-         var66 = var49;
-         var81 = var22;
+      brakeHoseLengthFromCaliperData.setBrakeHoseLengthFromCaliper(brakeHoseLengthFromCaliperValue);
+      ConfigurationData brakeHoseLengthFromMasterCylinderData = data;
+      Integer brakeHoseLengthFromMasterCylinderRaw = this.bas.getBrakeHoseLengthFromMasterCylinderToFrontAbs().getValue();
+      Integer brakeHoseLengthFromMasterCylinderValue;
+      if (brakeHoseLengthFromMasterCylinderRaw != null) {
+         Integer brakeHoseLengthFromMasterCylinder = brakeHoseLengthFromMasterCylinderRaw;
+         int brakeHoseLengthFromMasterCylinderNumber = brakeHoseLengthFromMasterCylinder.intValue();
+         configurationData = data;
+         data.setBrakeHoseLengthFromMasterCylinderChecksum(Bike.INSTANCE.getChecksum((short)brakeHoseLengthFromMasterCylinderNumber));
+         brakeHoseLengthFromMasterCylinderData = configurationData;
+         brakeHoseLengthFromMasterCylinderValue = brakeHoseLengthFromMasterCylinder;
       } else {
-         var81 = null;
+         brakeHoseLengthFromMasterCylinderValue = null;
       }
 
-      var66.setBrakeHoseLengthFromMasterCylinder(var81);
+      brakeHoseLengthFromMasterCylinderData.setBrakeHoseLengthFromMasterCylinder(brakeHoseLengthFromMasterCylinderValue);
       return data;
    }
 
-   public static ConfigurationData readOemConfiguration$default(Bes3BaseBikeInformationService var0, ConfigurationData var1, int var2, Object var3) {
-      if (var3 != null) {
+   public static ConfigurationData readOemConfiguration$default(Bes3BaseBikeInformationService this$0, ConfigurationData data, int mask, Object marker) {
+      if (marker != null) {
          throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: readOemConfiguration");
       }
 
-      if ((var2 & 1) != 0) {
-         var1 = new ConfigurationData();
+      if ((mask & 1) != 0) {
+         data = new ConfigurationData();
       }
 
-      return var0.readOemConfiguration(var1);
+      return this$0.readOemConfiguration(data);
    }
 
    private final void readLightConfiguration(ConfigurationData data) {
@@ -674,9 +674,9 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          data.setLightConfigurableIbd(bikeConfigOem.getLightConfigurable());
       }
 
-      Bes3BikeLightConfigurationEnum var10000 = this.bdu.getBikeLightConfiguration().getValue();
-      if (var10000 != null) {
-         Bes3BikeLightConfigurationEnum it = var10000;
+      Bes3BikeLightConfigurationEnum bikeLightConfiguration = this.bdu.getBikeLightConfiguration().getValue();
+      if (bikeLightConfiguration != null) {
+         Bes3BikeLightConfigurationEnum it = bikeLightConfiguration;
          data.setLightStatus(it.toMessageBus());
       }
 
@@ -686,9 +686,9 @@ public class Bes3BaseBikeInformationService extends AbstractService {
          data.setLightAttached(data.getLightStatus() != BikeLightConfigurationEnum.LIGHT_ALWAYS_OFF);
       }
 
-      Double var7 = this.bdu.getBikeLightPower().getValue();
-      if (var7 != null) {
-         double it = var7.doubleValue();
+      Double bikeLightPower = this.bdu.getBikeLightPower().getValue();
+      if (bikeLightPower != null) {
+         double it = bikeLightPower.doubleValue();
          data.setLightPower(it);
       }
    }
@@ -700,9 +700,9 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       } else {
          data.setLowPowerPortStatus(PowerPortStatus.Companion.of(this.bdu.getLowPowerPortActive().getValue()));
          data.setHighPowerPortStatus(PowerPortStatus.Companion.of(this.bdu.getHighPowerPortActive().getValue()));
-         PowerPortsConfigurable var10000 = this.bdu.getPowerPortsConfigurable().getValue();
-         if (var10000 != null) {
-            PowerPortsConfigurable it = var10000;
+         PowerPortsConfigurable powerPortsConfigurable = this.bdu.getPowerPortsConfigurable().getValue();
+         if (powerPortsConfigurable != null) {
+            PowerPortsConfigurable it = powerPortsConfigurable;
             data.setLowPowerPortConfigurableIbd(it.getLppConfigurable());
             data.setHighPowerPortConfigurableIbd(it.getHppConfigurable());
          }
@@ -711,8 +711,8 @@ public class Bes3BaseBikeInformationService extends AbstractService {
 
    private final EConnectModuleReadiness getConnectModuleReadiness() {
       boolean isConnectModuleReady = this.bdu.getConnectModuleReady().getValue();
-      EConnectedState[] var3 = new EConnectedState[]{EConnectedState.APPLICATION, EConnectedState.BOOTLOADER};
-      boolean isConnectModuleConnected = CollectionsKt.listOf(var3).contains(this.bcm.getConnectedState().getValue());
+      EConnectedState[] connectModuleStates = new EConnectedState[]{EConnectedState.APPLICATION, EConnectedState.BOOTLOADER};
+      boolean isConnectModuleConnected = CollectionsKt.listOf(connectModuleStates).contains(this.bcm.getConnectedState().getValue());
       return EConnectModuleReadiness.Companion.fromBooleans(isConnectModuleReady, isConnectModuleConnected);
    }
 
@@ -744,62 +744,62 @@ public class Bes3BaseBikeInformationService extends AbstractService {
       @NotNull
       public final Bes3Component toBes3Component(@NotNull Component it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Component var2 = it;
-         Bes3Component var10000;
-         if (Intrinsics.areEqual(var2, RemoteControl.INSTANCE)) {
-            var10000 = Bes3Component.RemoteControl.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, AntiLockBrakeSystem.INSTANCE)) {
-            var10000 = Bes3Component.AntiLockBrakeSystem.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Components.INSTANCE.Battery(0))) {
-            var10000 = Bes3Component.BatteryOne.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Components.INSTANCE.Battery(1))) {
-            var10000 = Bes3Component.BatteryTwo.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Components.INSTANCE.Battery(2))) {
-            var10000 = Bes3Component.BatteryThree.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, ConnectModule.INSTANCE)) {
-            var10000 = Bes3Component.ConnectModule.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, DriveUnit.INSTANCE)) {
-            var10000 = Bes3Component.Motor.INSTANCE;
+         Component component = it;
+         Bes3Component bes3Component;
+         if (Intrinsics.areEqual(component, RemoteControl.INSTANCE)) {
+            bes3Component = Bes3Component.RemoteControl.INSTANCE;
+         } else if (Intrinsics.areEqual(component, AntiLockBrakeSystem.INSTANCE)) {
+            bes3Component = Bes3Component.AntiLockBrakeSystem.INSTANCE;
+         } else if (Intrinsics.areEqual(component, Components.INSTANCE.Battery(0))) {
+            bes3Component = Bes3Component.BatteryOne.INSTANCE;
+         } else if (Intrinsics.areEqual(component, Components.INSTANCE.Battery(1))) {
+            bes3Component = Bes3Component.BatteryTwo.INSTANCE;
+         } else if (Intrinsics.areEqual(component, Components.INSTANCE.Battery(2))) {
+            bes3Component = Bes3Component.BatteryThree.INSTANCE;
+         } else if (Intrinsics.areEqual(component, ConnectModule.INSTANCE)) {
+            bes3Component = Bes3Component.ConnectModule.INSTANCE;
+         } else if (Intrinsics.areEqual(component, DriveUnit.INSTANCE)) {
+            bes3Component = Bes3Component.Motor.INSTANCE;
          } else {
-            if (!Intrinsics.areEqual(var2, HeadUnit.INSTANCE)) {
-               String var3 = "Won't be implemented: " + it + ".toBes3Component()";
-               throw new NotImplementedError("An operation is not implemented: " + var3);
+            if (!Intrinsics.areEqual(component, HeadUnit.INSTANCE)) {
+               String notImplementedMessage = "Won't be implemented: " + it + ".toBes3Component()";
+               throw new NotImplementedError("An operation is not implemented: " + notImplementedMessage);
             }
 
-            var10000 = Bes3Component.Display.INSTANCE;
+            bes3Component = Bes3Component.Display.INSTANCE;
          }
 
-         return var10000;
+         return bes3Component;
       }
 
       @NotNull
       public final Component toComponent(@NotNull Bes3Component it) {
          Intrinsics.checkNotNullParameter(it, "it");
-         Bes3Component var2 = it;
-         Component var10000;
-         if (Intrinsics.areEqual(var2, Bes3Component.AntiLockBrakeSystem.INSTANCE)) {
-            var10000 = AntiLockBrakeSystem.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryOne.INSTANCE)) {
-            var10000 = Components.INSTANCE.Battery(0);
-         } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryTwo.INSTANCE)) {
-            var10000 = Components.INSTANCE.Battery(1);
-         } else if (Intrinsics.areEqual(var2, Bes3Component.BatteryThree.INSTANCE)) {
-            var10000 = Components.INSTANCE.Battery(2);
-         } else if (Intrinsics.areEqual(var2, Bes3Component.ConnectModule.INSTANCE)) {
-            var10000 = ConnectModule.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Bes3Component.Display.INSTANCE)) {
-            var10000 = HeadUnit.INSTANCE;
-         } else if (Intrinsics.areEqual(var2, Bes3Component.Motor.INSTANCE)) {
-            var10000 = DriveUnit.INSTANCE;
+         Bes3Component bes3Component = it;
+         Component component;
+         if (Intrinsics.areEqual(bes3Component, Bes3Component.AntiLockBrakeSystem.INSTANCE)) {
+            component = AntiLockBrakeSystem.INSTANCE;
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.BatteryOne.INSTANCE)) {
+            component = Components.INSTANCE.Battery(0);
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.BatteryTwo.INSTANCE)) {
+            component = Components.INSTANCE.Battery(1);
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.BatteryThree.INSTANCE)) {
+            component = Components.INSTANCE.Battery(2);
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.ConnectModule.INSTANCE)) {
+            component = ConnectModule.INSTANCE;
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.Display.INSTANCE)) {
+            component = HeadUnit.INSTANCE;
+         } else if (Intrinsics.areEqual(bes3Component, Bes3Component.Motor.INSTANCE)) {
+            component = DriveUnit.INSTANCE;
          } else {
-            if (!Intrinsics.areEqual(var2, Bes3Component.RemoteControl.INSTANCE)) {
+            if (!Intrinsics.areEqual(bes3Component, Bes3Component.RemoteControl.INSTANCE)) {
                throw new NoWhenBranchMatchedException();
             }
 
-            var10000 = RemoteControl.INSTANCE;
+            component = RemoteControl.INSTANCE;
          }
 
-         return var10000;
+         return component;
       }
 
       @NotNull

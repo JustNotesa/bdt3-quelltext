@@ -52,15 +52,15 @@ public final class BctActionToBctActionStringBindingMapper {
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
-         var1[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
-         $EnumSwitchMapping$1 = var1;
+         int[] domainElementMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.values().length];
+         domainElementMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.CAPACITY_TEST.ordinal()] = 1;
+         domainElementMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.WINTER_STORAGE.ordinal()] = 2;
+         domainElementMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctDomain.BctDomainElement.BATTERY.ordinal()] = 3;
+         $EnumSwitchMapping$0 = domainElementMapping;
+         int[] actionMapping = new int[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.values().length];
+         actionMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.CAPACITY_TEST.ordinal()] = 1;
+         actionMapping[com.bosch.ebike.diagnostic.domain.bct.api.data.BctAction.WINTER_STORAGE.ordinal()] = 2;
+         $EnumSwitchMapping$1 = actionMapping;
       }
    }
 
@@ -77,122 +77,122 @@ public final class BctActionToBctActionStringBindingMapper {
    public BctActionToBctActionStringBindingMapper(@NotNull BdPropertiesFactory propertiesFactory) {
       super();
       Intrinsics.checkNotNullParameter(propertiesFactory, "propertiesFactory");
-      TextProperties var10001 = propertiesFactory.createTextProperties(TxtProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026xtProperties::class.java)");
-      this.sharedTxtProperties = (TxtProperties)var10001;
-      var10001 = propertiesFactory.createTextProperties(BctOverviewTexts.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "propertiesFactory.create\u2026verviewTexts::class.java)");
-      this.bctOverviewTexts = (BctOverviewTexts)var10001;
+      TextProperties textProperties = propertiesFactory.createTextProperties(TxtProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026xtProperties::class.java)");
+      this.sharedTxtProperties = (TxtProperties)textProperties;
+      textProperties = propertiesFactory.createTextProperties(BctOverviewTexts.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "propertiesFactory.create\u2026verviewTexts::class.java)");
+      this.bctOverviewTexts = (BctOverviewTexts)textProperties;
    }
 
    @NotNull
    public final StringBinding title(@NotNull BctDomainElement bctDomainElement) {
       Intrinsics.checkNotNullParameter(bctDomainElement, "bctDomainElement");
-      StringBinding var10000;
+      StringBinding titleBinding;
       switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
          case 1:
-            var10000 = this.bctOverviewTexts.testResultTitle();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.testResultTitle()");
+            titleBinding = this.bctOverviewTexts.testResultTitle();
+            Intrinsics.checkNotNullExpressionValue(titleBinding, "bctOverviewTexts.testResultTitle()");
             break;
          case 2:
-            var10000 = this.sharedTxtProperties.batteryInfo();
-            Intrinsics.checkNotNullExpressionValue(var10000, "sharedTxtProperties.batteryInfo()");
+            titleBinding = this.sharedTxtProperties.batteryInfo();
+            Intrinsics.checkNotNullExpressionValue(titleBinding, "sharedTxtProperties.batteryInfo()");
             break;
          case 3:
-            var10000 = this.bctOverviewTexts.availableCapacity();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.availableCapacity()");
+            titleBinding = this.bctOverviewTexts.availableCapacity();
+            Intrinsics.checkNotNullExpressionValue(titleBinding, "bctOverviewTexts.availableCapacity()");
             break;
          default:
             LOGGER.warn("BctDomainElement." + bctDomainElement + " is not supported for BctAction-Outcome title.");
-            var10000 = new ConstantBinding("");
+            titleBinding = new ConstantBinding("");
       }
 
-      return var10000;
+      return titleBinding;
    }
 
    @NotNull
    public final StringBinding description(@NotNull BctAction bctAction) {
       Intrinsics.checkNotNullParameter(bctAction, "bctAction");
-      StringBinding var10000;
+      StringBinding descriptionBinding;
       switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
          case 1:
-            var10000 = this.bctOverviewTexts.batteryCapacityTestDescription();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.batteryCapacityTestDescription()");
+            descriptionBinding = this.bctOverviewTexts.batteryCapacityTestDescription();
+            Intrinsics.checkNotNullExpressionValue(descriptionBinding, "bctOverviewTexts.batteryCapacityTestDescription()");
             break;
          case 2:
-            var10000 = this.bctOverviewTexts.winterStorageDescription();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.winterStorageDescription()");
+            descriptionBinding = this.bctOverviewTexts.winterStorageDescription();
+            Intrinsics.checkNotNullExpressionValue(descriptionBinding, "bctOverviewTexts.winterStorageDescription()");
             break;
          default:
             throw new NoWhenBranchMatchedException();
       }
 
-      return var10000;
+      return descriptionBinding;
    }
 
    @NotNull
    public final StringBinding button(@NotNull BctAction bctAction) {
       Intrinsics.checkNotNullParameter(bctAction, "bctAction");
-      StringBinding var10000;
+      StringBinding buttonBinding;
       switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
          case 1:
-            var10000 = this.bctOverviewTexts.startNewTest();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.startNewTest()");
+            buttonBinding = this.bctOverviewTexts.startNewTest();
+            Intrinsics.checkNotNullExpressionValue(buttonBinding, "bctOverviewTexts.startNewTest()");
             break;
          case 2:
-            var10000 = this.bctOverviewTexts.startNewWinterStorage();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.startNewWinterStorage()");
+            buttonBinding = this.bctOverviewTexts.startNewWinterStorage();
+            Intrinsics.checkNotNullExpressionValue(buttonBinding, "bctOverviewTexts.startNewWinterStorage()");
             break;
          default:
             throw new NoWhenBranchMatchedException();
       }
 
-      return var10000;
+      return buttonBinding;
    }
 
    @NotNull
    public final StringBinding resultNotPresent(@NotNull BctDomainElement bctDomainElement) {
       Intrinsics.checkNotNullParameter(bctDomainElement, "bctDomainElement");
-      StringBinding var10000;
+      StringBinding resultNotPresentBinding;
       switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$0[bctDomainElement.ordinal()]) {
          case 1:
-            var10000 = this.bctOverviewTexts.testResultNotPresent();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.testResultNotPresent()");
+            resultNotPresentBinding = this.bctOverviewTexts.testResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(resultNotPresentBinding, "bctOverviewTexts.testResultNotPresent()");
             break;
          case 2:
-            var10000 = this.bctOverviewTexts.winterStorageResultNotPresent();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.winterStorageResultNotPresent()");
+            resultNotPresentBinding = this.bctOverviewTexts.winterStorageResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(resultNotPresentBinding, "bctOverviewTexts.winterStorageResultNotPresent()");
             break;
          case 3:
-            var10000 = this.bctOverviewTexts.capacityTestResultNotPresent();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.capacityTestResultNotPresent()");
+            resultNotPresentBinding = this.bctOverviewTexts.capacityTestResultNotPresent();
+            Intrinsics.checkNotNullExpressionValue(resultNotPresentBinding, "bctOverviewTexts.capacityTestResultNotPresent()");
             break;
          default:
             LOGGER.warn("BctDomainElement." + bctDomainElement + " is not supported for BctAction-Outcome resultNotPresent.");
-            var10000 = new ConstantBinding("");
+            resultNotPresentBinding = new ConstantBinding("");
       }
 
-      return var10000;
+      return resultNotPresentBinding;
    }
 
    @NotNull
    public final StringBinding error(@NotNull BctAction bctAction) {
       Intrinsics.checkNotNullParameter(bctAction, "bctAction");
-      StringBinding var10000;
+      StringBinding errorBinding;
       switch (BctActionToBctActionStringBindingMapper.WhenMappings.$EnumSwitchMapping$1[bctAction.ordinal()]) {
          case 1:
-            var10000 = this.bctOverviewTexts.bctMeasurementErrorResult();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.bctMeasurementErrorResult()");
+            errorBinding = this.bctOverviewTexts.bctMeasurementErrorResult();
+            Intrinsics.checkNotNullExpressionValue(errorBinding, "bctOverviewTexts.bctMeasurementErrorResult()");
             break;
          case 2:
-            var10000 = this.bctOverviewTexts.bctDischargeErrorResult();
-            Intrinsics.checkNotNullExpressionValue(var10000, "bctOverviewTexts.bctDischargeErrorResult()");
+            errorBinding = this.bctOverviewTexts.bctDischargeErrorResult();
+            Intrinsics.checkNotNullExpressionValue(errorBinding, "bctOverviewTexts.bctDischargeErrorResult()");
             break;
          default:
             throw new NoWhenBranchMatchedException();
       }
 
-      return var10000;
+      return errorBinding;
    }
 
    public static final Logger access$getLOGGER$cp() {
@@ -200,9 +200,9 @@ public final class BctActionToBctActionStringBindingMapper {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(Companion.getClass());
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(this::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(Companion.getClass());
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(this::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

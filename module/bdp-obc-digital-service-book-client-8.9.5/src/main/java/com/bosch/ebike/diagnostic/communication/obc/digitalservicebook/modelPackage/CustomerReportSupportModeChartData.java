@@ -65,8 +65,8 @@ public final class CustomerReportSupportModeChartData {
       this.tooltipName = tooltipName;
    }
 
-   public CustomerReportSupportModeChartData(Integer var1, Integer var2, String var3, String var4, int var5, DefaultConstructorMarker var6) {
-      this(((var5 & 1) != 0 ? null : var1), ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+   public CustomerReportSupportModeChartData(Integer distanceValue, Integer energyValue, String displayName, String tooltipName, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : distanceValue), ((mask & 2) != 0 ? null : energyValue), ((mask & 4) != 0 ? null : displayName), ((mask & 8) != 0 ? null : tooltipName));
    }
 
    @Nullable
@@ -120,25 +120,25 @@ public final class CustomerReportSupportModeChartData {
    }
 
    public static CustomerReportSupportModeChartData copy$default(
-      CustomerReportSupportModeChartData var0, Integer var1, Integer var2, String var3, String var4, int var5, Object var6
+      CustomerReportSupportModeChartData instance, Integer distanceValue, Integer energyValue, String displayName, String tooltipName, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.distanceValue;
+      if ((mask & 1) != 0) {
+         distanceValue = instance.distanceValue;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.energyValue;
+      if ((mask & 2) != 0) {
+         energyValue = instance.energyValue;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.displayName;
+      if ((mask & 4) != 0) {
+         displayName = instance.displayName;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.tooltipName;
+      if ((mask & 8) != 0) {
+         tooltipName = instance.tooltipName;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(distanceValue, energyValue, displayName, tooltipName);
    }
 
    @NotNull
@@ -167,14 +167,14 @@ public final class CustomerReportSupportModeChartData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CustomerReportSupportModeChartData var2)) {
+      } else if (!(other instanceof CustomerReportSupportModeChartData otherChartData)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.distanceValue, var2.distanceValue)) {
+      } else if (!Intrinsics.areEqual(this.distanceValue, otherChartData.distanceValue)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.energyValue, var2.energyValue)) {
+      } else if (!Intrinsics.areEqual(this.energyValue, otherChartData.energyValue)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.displayName, var2.displayName) ? false : Intrinsics.areEqual(this.tooltipName, var2.tooltipName);
+         return !Intrinsics.areEqual(this.displayName, otherChartData.displayName) ? false : Intrinsics.areEqual(this.tooltipName, otherChartData.tooltipName);
       }
    }
 

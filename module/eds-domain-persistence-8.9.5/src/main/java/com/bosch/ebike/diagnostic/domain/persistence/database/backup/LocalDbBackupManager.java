@@ -139,8 +139,8 @@ public final class LocalDbBackupManager {
    }
 
    public final DateTimeFormatter getDateTimeFormat() {
-      Lazy var1 = this.dateTimeFormat$delegate;
-      return (DateTimeFormatter)var1.getValue();
+      Lazy dateTimeFormatDelegate = this.dateTimeFormat$delegate;
+      return (DateTimeFormatter)dateTimeFormatDelegate.getValue();
    }
 
    @NotNull
@@ -156,16 +156,16 @@ public final class LocalDbBackupManager {
             return customDbPath;
          }
 
-         Object var6 = this.bus.rpcSync(Database.INSTANCE).getRight();
-         Intrinsics.checkNotNullExpressionValue(var6, "bus.rpcSync(Filesystem.Methods.Database).right");
-         return (Path)var6;
+         Object pathValue = this.bus.rpcSync(Database.INSTANCE).getRight();
+         Intrinsics.checkNotNullExpressionValue(pathValue, "bus.rpcSync(Filesystem.Methods.Database).right");
+         return (Path)pathValue;
       } catch (Exception e) {
          LOGGER.warn("Error getting DB backup path, using fallback...");
-         String var10000 = System.getenv("PROGRAMDATA");
-         String[] var3 = new String[]{"BoschDiagnosticTool3"};
-         Path var5 = Path.of(var10000, var3).resolve("db");
-         Intrinsics.checkNotNullExpressionValue(var5, "of(System.getenv(\"PROGRA\u2026sticTool3\").resolve(\"db\")");
-         return var5;
+         String programData = System.getenv("PROGRAMDATA");
+         String[] pathParts = new String[]{"BoschDiagnosticTool3"};
+         Path backupPath = Path.of(programData, pathParts).resolve("db");
+         Intrinsics.checkNotNullExpressionValue(backupPath, "of(System.getenv(\"PROGRA\u2026sticTool3\").resolve(\"db\")");
+         return backupPath;
       }
    }
 
@@ -206,12 +206,12 @@ public final class LocalDbBackupManager {
          return false;
       }
 
-      FileTime var10000 = this.getLatestBackupTimestamp(backupPath);
-      if (var10000 == null) {
+      FileTime latestBackupValue = this.getLatestBackupTimestamp(backupPath);
+      if (latestBackupValue == null) {
          return true;
       }
 
-      FileTime latestBackup = var10000;
+      FileTime latestBackup = latestBackupValue;
       Object lastModified = new String[]{"Configuration", "ConfigurationData$ConfigurationDeletion", "productioncontainerdata"};
       List<String> tablesToCheck = CollectionsKt.<String>listOf((String[])lastModified);
       lastModified = null;
@@ -219,69 +219,69 @@ public final class LocalDbBackupManager {
 
       try {
          var e = DatabaseConnector.INSTANCE.getConnection(dbConf, creds);
-         Throwable var8 = null;
+         Throwable connectionThrowable = null;
 
          try {
             Connection conn = (Connection)e;
-            var var11 = conn.createStatement();
-            Throwable var12 = null;
+            var statement = conn.createStatement();
+            Throwable statementThrowable = null;
 
             try {
-               Statement stmt = (Statement)var11;
+               Statement stmt = (Statement)statement;
 
                for (String table : tablesToCheck) {
                   try {
                      var ex = stmt.executeQuery(
                         "SELECT MAX(" + DatabaseObject._created.getName() + "), MAX(" + DatabaseObject._modified.getName() + ") FROM " + table
                      );
-                     Throwable var18 = null;
+                     Throwable resultSetThrowable = null;
 
                      try {
                         ResultSet resultSet = (ResultSet)ex;
                         if (resultSet.next()) {
                            Timestamp created = resultSet.getTimestamp(1);
                            Timestamp modified = resultSet.getTimestamp(2);
-                           Comparable var60 = (Comparable)lastModified;
-                           Comparable var10001 = (Comparable)created;
+                           Comparable lastModifiedValue = (Comparable)lastModified;
+                           Comparable createdValue = (Comparable)created;
                            if (created == null) {
-                              var10001 = (Comparable)(Timestamp)lastModified;
+                              createdValue = (Comparable)(Timestamp)lastModified;
                            }
 
-                           var10001 = var10001;
-                           Comparable var10002 = (Comparable)modified;
+                           createdValue = createdValue;
+                           Comparable modifiedValue = (Comparable)modified;
                            if (modified == null) {
-                              var10002 = (Comparable)(Timestamp)lastModified;
+                              modifiedValue = (Comparable)(Timestamp)lastModified;
                            }
 
-                           lastModified = ComparisonsKt.<Comparable<Object>>maxOf(var60, var10001, var10002);
+                           lastModified = ComparisonsKt.<Comparable<Object>>maxOf(lastModifiedValue, createdValue, modifiedValue);
                         }
 
-                        Unit var59 = Unit.INSTANCE;
-                     } catch (Throwable var47) {
-                        var18 = var47;
-                        throw var47;
+                        Unit unitResult = Unit.INSTANCE;
+                     } catch (Throwable caughtThrowable) {
+                        resultSetThrowable = caughtThrowable;
+                        throw caughtThrowable;
                      } finally {
-                        AutoCloseableKt.closeFinally(ex, var18);
+                        AutoCloseableKt.closeFinally(ex, resultSetThrowable);
                      }
                   } catch (SQLException ex) {
                      LOGGER.info("Error reading DB, this is probably fine (table not found or smth.)", ex);
                   }
                }
 
-               Unit var58 = Unit.INSTANCE;
-            } catch (Throwable var50) {
-               var12 = var50;
-               throw var50;
+               Unit unitResult = Unit.INSTANCE;
+            } catch (Throwable caughtThrowable) {
+               statementThrowable = caughtThrowable;
+               throw caughtThrowable;
             } finally {
-               AutoCloseableKt.closeFinally(var11, var12);
+               AutoCloseableKt.closeFinally(statement, statementThrowable);
             }
 
-            Unit var57 = Unit.INSTANCE;
-         } catch (Throwable var52) {
-            var8 = var52;
-            throw var52;
+            Unit unitResult = Unit.INSTANCE;
+         } catch (Throwable caughtThrowable) {
+            connectionThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            AutoCloseableKt.closeFinally(e, var8);
+            AutoCloseableKt.closeFinally(e, connectionThrowable);
          }
       } catch (SQLException e) {
          LOGGER.error("Error reading DB!", e);
@@ -302,21 +302,21 @@ public final class LocalDbBackupManager {
    @NotNull
    public final Stream<Path> getBackups$eds_domain_persistence(@NotNull Path backupPath) {
       Intrinsics.checkNotNullParameter(backupPath, "backupPath");
-      Stream var10000;
+      Stream backups;
       if (!Files.exists(backupPath)) {
-         var10000 = Stream.of();
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Stream.of()\n    }");
+         backups = Stream.of();
+         Intrinsics.checkNotNullExpressionValue(backups, "{\n      Stream.of()\n    }");
       } else {
          try {
-            var10000 = Files.list(backupPath).filter(x$0 -> LocalDbBackupManager.getBackups$lambda$6(this, (Path)x$0));
+            backups = Files.list(backupPath).filter(x$0 -> LocalDbBackupManager.getBackups$lambda$6(this, (Path)x$0));
          } catch (IOException $e) {
             throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
          }
 
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      Files.list(backu\u2026eName.toString()) }\n    }");
+         Intrinsics.checkNotNullExpressionValue(backups, "{\n      Files.list(backu\u2026eName.toString()) }\n    }");
       }
 
-      return var10000;
+      return backups;
    }
 
    @NotNull
@@ -331,37 +331,37 @@ public final class LocalDbBackupManager {
       Path backupFilePath = targetPath.resolve("backup_" + LocalDateTime.now().format(this.getDateTimeFormat()) + ".zip");
       Monotonic $this$measureTime$iv$iv = Monotonic.INSTANCE;
       long mark$iv$iv = KotlinBruecke.TimeSource_Monotonic_markNow$z9LOYto($this$measureTime$iv$iv);
-      String var10000 = dbConf.getJdbcPath();
-      String var13 = creds != null ? creds.getUsername() : null;
-      String var10001;
-      if (var13 == null) {
-         var10001 = "";
+      String jdbcPath = dbConf.getJdbcPath();
+      String usernameRaw = creds != null ? creds.getUsername() : null;
+      String username;
+      if (usernameRaw == null) {
+         username = "";
       } else {
-         Intrinsics.checkNotNullExpressionValue(var13, "creds?.username ?: \"\"");
-         var10001 = var13;
+         Intrinsics.checkNotNullExpressionValue(usernameRaw, "creds?.username ?: \"\"");
+         username = usernameRaw;
       }
 
-      String var19;
+      String password;
       label21: {
          if (creds != null) {
-            char[] var10002 = creds.getPassword();
-            if (var10002 != null) {
-               char[] p0 = var10002;
-               String var15 = var10001;
-               String var16 = var10000;
-               String var18 = new String(p0);
-               var10000 = var16;
-               var10001 = var15;
-               var19 = var18;
+            char[] passwordChars = creds.getPassword();
+            if (passwordChars != null) {
+               char[] p0 = passwordChars;
+               String usernameValue = username;
+               String jdbcPathValue = jdbcPath;
+               String passwordValue = new String(p0);
+               jdbcPath = jdbcPathValue;
+               username = usernameValue;
+               password = passwordValue;
                break label21;
             }
          }
 
-         var19 = "";
+         password = "";
       }
 
       try {
-         Script.process(var10000, var10001, var19, backupFilePath.toString(), "", "compression zip");
+         Script.process(jdbcPath, username, password, backupFilePath.toString(), "", "compression zip");
       } catch (SQLException $e) {
          throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
       }
@@ -373,32 +373,32 @@ public final class LocalDbBackupManager {
 
    private static final FileTime autoDeleteOldBackups$lambda$0(Path it) {
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      Path var1 = it;
-      LinkOption[] var2 = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
-      var2 = var2;
-      FileTime var10000;
+      Path path = it;
+      LinkOption[] options = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
+      options = options;
+      FileTime lastModifiedTime;
       try {
-         var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+         lastModifiedTime = Files.getLastModifiedTime(path, Arrays.copyOf(options, options.length));
       } catch (IOException $e) {
          throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
       }
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLastModifiedTime(this, *options)");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(lastModifiedTime, "getLastModifiedTime(this, *options)");
+      return lastModifiedTime;
    }
 
    private static final FileTime getLatestBackupTimestamp$lambda$5(Path it) {
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      Path var1 = it;
-      LinkOption[] var2 = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
-      var2 = var2;
-      FileTime var10000;
+      Path path = it;
+      LinkOption[] options = new LinkOption[]{LinkOption.NOFOLLOW_LINKS};
+      options = options;
+      FileTime lastModifiedTime;
       try {
-         var10000 = Files.getLastModifiedTime(var1, Arrays.copyOf(var2, var2.length));
+         lastModifiedTime = Files.getLastModifiedTime(path, Arrays.copyOf(options, options.length));
       } catch (IOException $e) {
          throw LocalDbBackupManager.<RuntimeException>$sneakyThrow($e);
       }
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLastModifiedTime(this, *options)");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(lastModifiedTime, "getLastModifiedTime(this, *options)");
+      return lastModifiedTime;
    }
 
    private static final boolean getBackups$lambda$6(LocalDbBackupManager this$0, Path it) {

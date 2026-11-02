@@ -47,13 +47,13 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
 
    @Override
    protected void doInit() {
-      ConfigurationContainerService var10001 = this.delegate;
+      ConfigurationContainerService delegateValue = this.delegate;
       if (this.delegate == null) {
          Intrinsics.throwUninitializedPropertyAccessException("delegate");
-         var10001 = null;
+         delegateValue = null;
       }
 
-      this.afterInitialization(var10001, () -> ConfigurationContainerParticipant.doInit$lambda$0(this));
+      this.afterInitialization(delegateValue, () -> ConfigurationContainerParticipant.doInit$lambda$0(this));
    }
 
    private static final void doInit$lambda$0(ConfigurationContainerParticipant this$0) {
@@ -94,17 +94,17 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<? extends IdentificationData, CompleteConfiguration> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         IdentificationData component = (IdentificationData)var1.component1();
-         CompleteConfiguration config = (CompleteConfiguration)var1.component2();
-         ConfigurationContainerService var10000 = ConfigurationContainerParticipant.access$getDelegate$p(this.this$0);
-         if (var10000 == null) {
+      public final Either<ErrorResult, Resource> invoke(@NotNull Pair<? extends IdentificationData, CompleteConfiguration> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         IdentificationData component = (IdentificationData)params.component1();
+         CompleteConfiguration config = (CompleteConfiguration)params.component2();
+         ConfigurationContainerService delegateValue = ConfigurationContainerParticipant.access$getDelegate$p(this.this$0);
+         if (delegateValue == null) {
             Intrinsics.throwUninitializedPropertyAccessException("delegate");
-            var10000 = null;
+            delegateValue = null;
          }
 
-         return var10000.buildConfigurationContainer(component, config);
+         return delegateValue.buildConfigurationContainer(component, config);
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode
@@ -141,17 +141,17 @@ public final class ConfigurationContainerParticipant extends LegacyParticipant {
       }
 
       @NotNull
-      public final Either<ErrorResult, byte[]> invoke(@NotNull Pair<? extends IdentificationData, CompleteConfiguration> var1) {
-         Intrinsics.checkNotNullParameter(var1, "<name for destructuring parameter 0>");
-         IdentificationData component = (IdentificationData)var1.component1();
-         CompleteConfiguration config = (CompleteConfiguration)var1.component2();
-         ConfigurationContainerService var10000 = ConfigurationContainerParticipant.access$getDelegate$p(this.this$0);
-         if (var10000 == null) {
+      public final Either<ErrorResult, byte[]> invoke(@NotNull Pair<? extends IdentificationData, CompleteConfiguration> params) {
+         Intrinsics.checkNotNullParameter(params, "<name for destructuring parameter 0>");
+         IdentificationData component = (IdentificationData)params.component1();
+         CompleteConfiguration config = (CompleteConfiguration)params.component2();
+         ConfigurationContainerService delegateValue = ConfigurationContainerParticipant.access$getDelegate$p(this.this$0);
+         if (delegateValue == null) {
             Intrinsics.throwUninitializedPropertyAccessException("delegate");
-            var10000 = null;
+            delegateValue = null;
          }
 
-         return var10000.buildConfigurationContainerForBackup(component, config);
+         return delegateValue.buildConfigurationContainerForBackup(component, config);
       }
 
       // REKONSTRUIERT aus Bytecode: synthetische Bridge-Methode

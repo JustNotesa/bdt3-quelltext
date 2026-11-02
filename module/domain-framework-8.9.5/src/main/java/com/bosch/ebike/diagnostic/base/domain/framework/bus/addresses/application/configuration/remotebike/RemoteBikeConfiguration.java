@@ -205,13 +205,13 @@ public final class RemoteBikeConfiguration extends AddressBook {
          }
 
          public static RemoteBikeConfiguration.Errors.NotProcessedByOem copy$default(
-            RemoteBikeConfiguration.Errors.NotProcessedByOem var0, String var1, int var2, Object var3
+            RemoteBikeConfiguration.Errors.NotProcessedByOem this$0, String internalReference, int mask, Object marker
          ) {
-            if ((var2 & 1) != 0) {
-               var1 = var0.internalReference;
+            if ((mask & 1) != 0) {
+               internalReference = this$0.internalReference;
             }
 
-            return var0.copy(var1);
+            return this$0.copy(internalReference);
          }
 
          @NotNull
@@ -230,9 +230,9 @@ public final class RemoteBikeConfiguration extends AddressBook {
             if (this == other) {
                return true;
             } else {
-               return !(other instanceof RemoteBikeConfiguration.Errors.NotProcessedByOem var2)
+               return !(other instanceof RemoteBikeConfiguration.Errors.NotProcessedByOem otherNotProcessedByOem)
                   ? false
-                  : Intrinsics.areEqual(this.internalReference, var2.internalReference);
+                  : Intrinsics.areEqual(this.internalReference, otherNotProcessedByOem.internalReference);
             }
          }
       }
@@ -305,17 +305,17 @@ public final class RemoteBikeConfiguration extends AddressBook {
          }
 
          public static RemoteBikeConfiguration.Errors.RequestRejected copy$default(
-            RemoteBikeConfiguration.Errors.RequestRejected var0, String var1, String var2, int var3, Object var4
+            RemoteBikeConfiguration.Errors.RequestRejected this$0, String internalReference, String reason, int mask, Object marker
          ) {
-            if ((var3 & 1) != 0) {
-               var1 = var0.internalReference;
+            if ((mask & 1) != 0) {
+               internalReference = this$0.internalReference;
             }
 
-            if ((var3 & 2) != 0) {
-               var2 = var0.reason;
+            if ((mask & 2) != 0) {
+               reason = this$0.reason;
             }
 
-            return var0.copy(var1, var2);
+            return this$0.copy(internalReference, reason);
          }
 
          @NotNull
@@ -334,10 +334,10 @@ public final class RemoteBikeConfiguration extends AddressBook {
          public boolean equals(@Nullable Object other) {
             if (this == other) {
                return true;
-            } else if (!(other instanceof RemoteBikeConfiguration.Errors.RequestRejected var2)) {
+            } else if (!(other instanceof RemoteBikeConfiguration.Errors.RequestRejected otherRequestRejected)) {
                return false;
             } else {
-               return !Intrinsics.areEqual(this.internalReference, var2.internalReference) ? false : Intrinsics.areEqual(this.reason, var2.reason);
+               return !Intrinsics.areEqual(this.internalReference, otherRequestRejected.internalReference) ? false : Intrinsics.areEqual(this.reason, otherRequestRejected.reason);
             }
          }
       }
@@ -519,19 +519,19 @@ public final class RemoteBikeConfiguration extends AddressBook {
       }
 
       public IbdToOemPayload(
-         int var1,
-         BikeProductionData var2,
-         List var3,
-         Map var4,
-         UUID var5,
-         UUID var6,
-         String var7,
-         String var8,
-         boolean var9,
-         int var10,
-         DefaultConstructorMarker var11
+         int schemaVersion,
+         BikeProductionData bikeProductionData,
+         List identificationDatas,
+         Map componentIdentifications,
+         UUID brcSystemId,
+         UUID bduSystemId,
+         String brandId,
+         String brandName,
+         boolean isDualBatUpdateSupported,
+         int mask,
+         DefaultConstructorMarker marker
       ) {
-         this(var1, var2, var3, ((var10 & 8) != 0 ? MapsKt.emptyMap() : var4), var5, var6, var7, var8, ((var10 & 256) != 0 ? false : var9));
+         this(schemaVersion, bikeProductionData, identificationDatas, ((mask & 8) != 0 ? MapsKt.emptyMap() : componentIdentifications), brcSystemId, bduSystemId, brandId, brandName, ((mask & 256) != 0 ? false : isDualBatUpdateSupported));
       }
 
       public final int getSchemaVersion() {
@@ -754,46 +754,46 @@ public final class RemoteBikeConfiguration extends AddressBook {
       }
 
       public static RemoteBikeConfiguration.IbdUploadConfigurationArgs copy$default(
-         RemoteBikeConfiguration.IbdUploadConfigurationArgs var0,
-         File var1,
-         String var2,
-         String var3,
-         String var4,
-         String var5,
-         String var6,
-         RemoteBikeConfiguration.IbdToOemPayload var7,
-         int var8,
-         Object var9
+         RemoteBikeConfiguration.IbdUploadConfigurationArgs this$0,
+         File fileToPrintJson,
+         String description,
+         String internalReference,
+         String email,
+         String oemEmail,
+         String oemBikeId,
+         RemoteBikeConfiguration.IbdToOemPayload payload,
+         int mask,
+         Object marker
       ) {
-         if ((var8 & 1) != 0) {
-            var1 = var0.fileToPrintJson;
+         if ((mask & 1) != 0) {
+            fileToPrintJson = this$0.fileToPrintJson;
          }
 
-         if ((var8 & 2) != 0) {
-            var2 = var0.description;
+         if ((mask & 2) != 0) {
+            description = this$0.description;
          }
 
-         if ((var8 & 4) != 0) {
-            var3 = var0.internalReference;
+         if ((mask & 4) != 0) {
+            internalReference = this$0.internalReference;
          }
 
-         if ((var8 & 8) != 0) {
-            var4 = var0.email;
+         if ((mask & 8) != 0) {
+            email = this$0.email;
          }
 
-         if ((var8 & 16) != 0) {
-            var5 = var0.oemEmail;
+         if ((mask & 16) != 0) {
+            oemEmail = this$0.oemEmail;
          }
 
-         if ((var8 & 32) != 0) {
-            var6 = var0.oemBikeId;
+         if ((mask & 32) != 0) {
+            oemBikeId = this$0.oemBikeId;
          }
 
-         if ((var8 & 64) != 0) {
-            var7 = var0.payload;
+         if ((mask & 64) != 0) {
+            payload = this$0.payload;
          }
 
-         return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+         return this$0.copy(fileToPrintJson, description, internalReference, email, oemEmail, oemBikeId, payload);
       }
 
       @NotNull
@@ -831,20 +831,20 @@ public final class RemoteBikeConfiguration extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof RemoteBikeConfiguration.IbdUploadConfigurationArgs var2)) {
+         } else if (!(other instanceof RemoteBikeConfiguration.IbdUploadConfigurationArgs otherIbdUploadConfigurationArgs)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.fileToPrintJson, var2.fileToPrintJson)) {
+         } else if (!Intrinsics.areEqual(this.fileToPrintJson, otherIbdUploadConfigurationArgs.fileToPrintJson)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+         } else if (!Intrinsics.areEqual(this.description, otherIbdUploadConfigurationArgs.description)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.internalReference, var2.internalReference)) {
+         } else if (!Intrinsics.areEqual(this.internalReference, otherIbdUploadConfigurationArgs.internalReference)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.email, var2.email)) {
+         } else if (!Intrinsics.areEqual(this.email, otherIbdUploadConfigurationArgs.email)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.oemEmail, var2.oemEmail)) {
+         } else if (!Intrinsics.areEqual(this.oemEmail, otherIbdUploadConfigurationArgs.oemEmail)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId) ? false : Intrinsics.areEqual(this.payload, var2.payload);
+            return !Intrinsics.areEqual(this.oemBikeId, otherIbdUploadConfigurationArgs.oemBikeId) ? false : Intrinsics.areEqual(this.payload, otherIbdUploadConfigurationArgs.payload);
          }
       }
    }
@@ -1180,17 +1180,17 @@ public final class RemoteBikeConfiguration extends AddressBook {
       }
 
       public static RemoteBikeConfiguration.OemRejectRequestArgs copy$default(
-         RemoteBikeConfiguration.OemRejectRequestArgs var0, String var1, String var2, int var3, Object var4
+         RemoteBikeConfiguration.OemRejectRequestArgs this$0, String id, String msg, int mask, Object marker
       ) {
-         if ((var3 & 1) != 0) {
-            var1 = var0.id;
+         if ((mask & 1) != 0) {
+            id = this$0.id;
          }
 
-         if ((var3 & 2) != 0) {
-            var2 = var0.msg;
+         if ((mask & 2) != 0) {
+            msg = this$0.msg;
          }
 
-         return var0.copy(var1, var2);
+         return this$0.copy(id, msg);
       }
 
       @NotNull
@@ -1209,10 +1209,10 @@ public final class RemoteBikeConfiguration extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof RemoteBikeConfiguration.OemRejectRequestArgs var2)) {
+         } else if (!(other instanceof RemoteBikeConfiguration.OemRejectRequestArgs otherOemRejectRequestArgs)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !Intrinsics.areEqual(this.id, otherOemRejectRequestArgs.id) ? false : Intrinsics.areEqual(this.msg, otherOemRejectRequestArgs.msg);
          }
       }
    }
@@ -1478,21 +1478,21 @@ public final class RemoteBikeConfiguration extends AddressBook {
       }
 
       public static RemoteBikeConfiguration.OemUploadConfigurationArgs copy$default(
-         RemoteBikeConfiguration.OemUploadConfigurationArgs var0, File var1, String var2, RemoteBikeConfiguration.OemToIbdPayload var3, int var4, Object var5
+         RemoteBikeConfiguration.OemUploadConfigurationArgs this$0, File fileToPrintJson, String id, RemoteBikeConfiguration.OemToIbdPayload payload, int mask, Object marker
       ) {
-         if ((var4 & 1) != 0) {
-            var1 = var0.fileToPrintJson;
+         if ((mask & 1) != 0) {
+            fileToPrintJson = this$0.fileToPrintJson;
          }
 
-         if ((var4 & 2) != 0) {
-            var2 = var0.id;
+         if ((mask & 2) != 0) {
+            id = this$0.id;
          }
 
-         if ((var4 & 4) != 0) {
-            var3 = var0.payload;
+         if ((mask & 4) != 0) {
+            payload = this$0.payload;
          }
 
-         return var0.copy(var1, var2, var3);
+         return this$0.copy(fileToPrintJson, id, payload);
       }
 
       @NotNull
@@ -1512,12 +1512,12 @@ public final class RemoteBikeConfiguration extends AddressBook {
       public boolean equals(@Nullable Object other) {
          if (this == other) {
             return true;
-         } else if (!(other instanceof RemoteBikeConfiguration.OemUploadConfigurationArgs var2)) {
+         } else if (!(other instanceof RemoteBikeConfiguration.OemUploadConfigurationArgs otherOemUploadConfigurationArgs)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.fileToPrintJson, var2.fileToPrintJson)) {
+         } else if (!Intrinsics.areEqual(this.fileToPrintJson, otherOemUploadConfigurationArgs.fileToPrintJson)) {
             return false;
          } else {
-            return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.payload, var2.payload);
+            return !Intrinsics.areEqual(this.id, otherOemUploadConfigurationArgs.id) ? false : Intrinsics.areEqual(this.payload, otherOemUploadConfigurationArgs.payload);
          }
       }
    }

@@ -62,8 +62,8 @@ public final class BleDeviceIdentifier implements DeviceIdentifier {
    @NotNull
    @Override
    public String toString() {
-      String var10000 = Arrays.toString(this.macAddress);
-      Intrinsics.checkNotNullExpressionValue(var10000, "toString(this)");
-      return "BleDeviceIdentifier(macAddress=" + var10000 + ")";
+      String macAddressText = Arrays.toString(this.macAddress);
+      Intrinsics.checkNotNullExpressionValue(macAddressText, "toString(this)");
+      return "BleDeviceIdentifier(macAddress=" + macAddressText + ")";
    }
 }

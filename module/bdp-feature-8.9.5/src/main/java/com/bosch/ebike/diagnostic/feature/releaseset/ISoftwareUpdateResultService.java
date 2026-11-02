@@ -32,5 +32,5 @@ public interface ISoftwareUpdateResultService {
    @NotNull
    Flow<SoftwareUpdateResult> getLastSoftwareUpdateResult();
 
-   void createSoftwareUpdateResult(@NotNull IbdUpdateReleaseSetInfo var1, @NotNull BikeUpdateResultInfo var2);
+   void createSoftwareUpdateResult(@NotNull IbdUpdateReleaseSetInfo ibdUpdateReleaseSetInfo, @NotNull BikeUpdateResultInfo resultInfo);
 }

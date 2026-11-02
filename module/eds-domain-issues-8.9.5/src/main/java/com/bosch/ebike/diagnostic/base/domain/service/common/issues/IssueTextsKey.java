@@ -95,20 +95,20 @@ public final class IssueTextsKey {
       return new IssueTextsKey(locale, roleIdentifier, bikeGeneration);
    }
 
-   public static IssueTextsKey copy$default(IssueTextsKey var0, String var1, Object var2, BikeGeneration var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.locale;
+   public static IssueTextsKey copy$default(IssueTextsKey this$0, String locale, Object roleIdentifier, BikeGeneration bikeGeneration, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         locale = this$0.locale;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.roleIdentifier;
+      if ((mask & 2) != 0) {
+         roleIdentifier = this$0.roleIdentifier;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.bikeGeneration;
+      if ((mask & 4) != 0) {
+         bikeGeneration = this$0.bikeGeneration;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(locale, roleIdentifier, bikeGeneration);
    }
 
    @NotNull
@@ -128,12 +128,12 @@ public final class IssueTextsKey {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IssueTextsKey var2)) {
+      } else if (!(other instanceof IssueTextsKey otherIssueTextsKey)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.locale, var2.locale)) {
+      } else if (!Intrinsics.areEqual(this.locale, otherIssueTextsKey.locale)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.roleIdentifier, var2.roleIdentifier) ? false : this.bikeGeneration == var2.bikeGeneration;
+         return !Intrinsics.areEqual(this.roleIdentifier, otherIssueTextsKey.roleIdentifier) ? false : this.bikeGeneration == otherIssueTextsKey.bikeGeneration;
       }
    }
 }

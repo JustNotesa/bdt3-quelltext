@@ -127,7 +127,7 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
    private final Map<StepResult, ActuatorTestStepResult> obcStepResultToBdpStepResult;
 
    public ComponentTestDetailsConverter() {
-      Pair[] var1 = new Pair[]{
+      Pair[] pairs = new Pair[]{
          TuplesKt.to(ServiceBookTestName.aBSREARSENSORTEST, ActuatorTestId.ABS_REAR_SENSOR_TEST),
          TuplesKt.to(ServiceBookTestName.aBSWSSTEST, ActuatorTestId.ABS_WSS_TEST),
          TuplesKt.to(ServiceBookTestName.bBPBUTTONTEST, ActuatorTestId.BBP_BUTTON_TEST),
@@ -141,20 +141,20 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
          TuplesKt.to(ServiceBookTestName.bRC3300BUTTONTEST, ActuatorTestId.BRC3300_BUTTON_TEST),
          TuplesKt.to(ServiceBookTestName.bRCAMBIENTLIGHTSENSORTEST, ActuatorTestId.AMBIENT_LIGHT_SENSOR_TEST)
       };
-      this.obcTestNameToActuatorTestId = MapsKt.mapOf(var1);
-      var1 = new Pair[]{
+      this.obcTestNameToActuatorTestId = MapsKt.mapOf(pairs);
+      pairs = new Pair[]{
          TuplesKt.to(TestResult.NOT_PERFORMED, ServiceBookOverallResult.nOTPERFORMED),
          TuplesKt.to(TestResult.SUCCESS_INCOMPLETE, ServiceBookOverallResult.sUCCESSINCOMPLETE),
          TuplesKt.to(TestResult.SUCCESS, ServiceBookOverallResult.sUCCESS),
          TuplesKt.to(TestResult.FAILURE, ServiceBookOverallResult.fAILURE)
       };
-      this.testResultToOverallResult = MapsKt.mapOf(var1);
-      var1 = new Pair[]{
+      this.testResultToOverallResult = MapsKt.mapOf(pairs);
+      pairs = new Pair[]{
          TuplesKt.to(StepResult.nOTTESTED, ActuatorTestStepResult.NOT_TESTED),
          TuplesKt.to(StepResult.sUCCESS, ActuatorTestStepResult.SUCCESS),
          TuplesKt.to(StepResult.fAILURE, ActuatorTestStepResult.FAILURE)
       };
-      this.obcStepResultToBdpStepResult = MapsKt.mapOf(var1);
+      this.obcStepResultToBdpStepResult = MapsKt.mapOf(pairs);
    }
 
    @NotNull
@@ -178,26 +178,26 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
 
       for (Object element$iv : $this$forEach$iv) {
          ComponentTestResult entry = (ComponentTestResult)element$iv;
-         Object var10000 = entry.getActuatorTestResults()
+         Object collectedStepsRaw = entry.getActuatorTestResults()
             .stream()
             .map(it -> ComponentTestDetailsConverter.toObcDetails$lambda$1$lambda$0(this, it))
             .collect(Collectors.toList());
-         Intrinsics.checkNotNullExpressionValue(var10000, "entry.actuatorTestResult\u2026lect(Collectors.toList())");
-         List steps = CollectionsKt.filterNotNull((Iterable)var10000);
-         Component var19 = entry.getComponent();
-         if (var19 instanceof RemoteControl) {
+         Intrinsics.checkNotNullExpressionValue(collectedStepsRaw, "entry.actuatorTestResult\u2026lect(Collectors.toList())");
+         List steps = CollectionsKt.filterNotNull((Iterable)collectedStepsRaw);
+         Component component = entry.getComponent();
+         if (component instanceof RemoteControl) {
             remoteControl = steps;
-         } else if (var19 instanceof DriveUnit) {
+         } else if (component instanceof DriveUnit) {
             driveUnit = steps;
-         } else if (Intrinsics.areEqual(var19, Components.INSTANCE.Battery(0))) {
+         } else if (Intrinsics.areEqual(component, Components.INSTANCE.Battery(0))) {
             battery1 = steps;
-         } else if (Intrinsics.areEqual(var19, Components.INSTANCE.Battery(1))) {
+         } else if (Intrinsics.areEqual(component, Components.INSTANCE.Battery(1))) {
             battery2 = steps;
-         } else if (var19 instanceof HeadUnit) {
+         } else if (component instanceof HeadUnit) {
             headUnit = steps;
-         } else if (var19 instanceof AntiLockBrakeSystem) {
+         } else if (component instanceof AntiLockBrakeSystem) {
             abs = steps;
-         } else if (var19 instanceof ConnectModule) {
+         } else if (component instanceof ConnectModule) {
             connectModule = steps;
          }
       }
@@ -211,8 +211,8 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
          (List<EntryDetailsActuatorTestStep>)abs,
          (List<EntryDetailsActuatorTestStep>)connectModule
       );
-      BikeInformation var21 = this.getBikeDetails(brandName, oemBikeId);
-      return new EntryDetails(2, bdpVersion, var21, details, null, null, null, null, null, 496, null);
+      BikeInformation bikeInformation = this.getBikeDetails(brandName, oemBikeId);
+      return new EntryDetails(2, bdpVersion, bikeInformation, details, null, null, null, null, null, 496, null);
    }
 
    @NotNull
@@ -223,22 +223,22 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
       ComponentTestResult brcResult = this.getRemoteControlTestResults(item);
       ComponentTestResult bduResult = this.getDriveUnitTestResults(item);
       ComponentTestResult absResult = this.getAbsTestResults(item);
-      ComponentTestResult[] var8 = new ComponentTestResult[]{bbp0Result, bbp1Result, brcResult, bduResult, absResult};
-      ComponentTestResultList actuatorTestResultList = new ComponentTestResultList(CollectionsKt.listOf(var8));
+      ComponentTestResult[] componentTestResults = new ComponentTestResult[]{bbp0Result, bbp1Result, brcResult, bduResult, absResult};
+      ComponentTestResultList actuatorTestResultList = new ComponentTestResultList(CollectionsKt.listOf(componentTestResults));
       return new ActuatorTestDetails(actuatorTestResultList);
    }
 
    private final ComponentTestResult getAbsTestResults(ServiceRecordResponseItem item) {
-      List var22;
-      Component var10000;
+      List steps;
+      Component component;
       label26: {
-         var10000 = AntiLockBrakeSystem.INSTANCE;
-         EntryDetailsActuatorTest var10001 = item.getAttributes().getDetails().getActuatorTest();
-         if (var10001 != null) {
-            var22 = var10001.getAntiLockBrakeSystem();
-            if (var22 != null) {
-               Iterable $this$mapNotNull$iv = var22;
-               Component var17 = var10000;
+         component = AntiLockBrakeSystem.INSTANCE;
+         EntryDetailsActuatorTest actuatorTest = item.getAttributes().getDetails().getActuatorTest();
+         if (actuatorTest != null) {
+            steps = actuatorTest.getAntiLockBrakeSystem();
+            if (steps != null) {
+               Iterable $this$mapNotNull$iv = steps;
+               Component componentCopy = component;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -246,38 +246,38 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  ActuatorTestResult var20 = this.createActuatorTestResult(test);
-                  if (var20 != null) {
-                     Object it$iv$iv = var20;
+                  ActuatorTestResult actuatorTestResult = this.createActuatorTestResult(test);
+                  if (actuatorTestResult != null) {
+                     Object it$iv$iv = actuatorTestResult;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
 
-               var22 = (List)destination$iv$iv;
-               var10000 = var17;
+               steps = (List)destination$iv$iv;
+               component = componentCopy;
                break label26;
             }
          }
 
-         var22 = CollectionsKt.emptyList();
+         steps = CollectionsKt.emptyList();
       }
 
-      List var18 = var22;
-      Component var19 = var10000;
-      return new ComponentTestResult(var19, var18);
+      List resultSteps = steps;
+      Component resultComponent = component;
+      return new ComponentTestResult(resultComponent, resultSteps);
    }
 
    private final ComponentTestResult getDriveUnitTestResults(ServiceRecordResponseItem item) {
-      List var22;
-      Component var10000;
+      List steps;
+      Component component;
       label26: {
-         var10000 = DriveUnit.INSTANCE;
-         EntryDetailsActuatorTest var10001 = item.getAttributes().getDetails().getActuatorTest();
-         if (var10001 != null) {
-            var22 = var10001.getDriveUnit();
-            if (var22 != null) {
-               Iterable $this$mapNotNull$iv = var22;
-               Component var17 = var10000;
+         component = DriveUnit.INSTANCE;
+         EntryDetailsActuatorTest actuatorTest = item.getAttributes().getDetails().getActuatorTest();
+         if (actuatorTest != null) {
+            steps = actuatorTest.getDriveUnit();
+            if (steps != null) {
+               Iterable $this$mapNotNull$iv = steps;
+               Component componentCopy = component;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -285,38 +285,38 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  ActuatorTestResult var20 = this.createActuatorTestResult(test);
-                  if (var20 != null) {
-                     Object it$iv$iv = var20;
+                  ActuatorTestResult actuatorTestResult = this.createActuatorTestResult(test);
+                  if (actuatorTestResult != null) {
+                     Object it$iv$iv = actuatorTestResult;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
 
-               var22 = (List)destination$iv$iv;
-               var10000 = var17;
+               steps = (List)destination$iv$iv;
+               component = componentCopy;
                break label26;
             }
          }
 
-         var22 = CollectionsKt.emptyList();
+         steps = CollectionsKt.emptyList();
       }
 
-      List var18 = var22;
-      Component var19 = var10000;
-      return new ComponentTestResult(var19, var18);
+      List resultSteps = steps;
+      Component resultComponent = component;
+      return new ComponentTestResult(resultComponent, resultSteps);
    }
 
    private final ComponentTestResult getRemoteControlTestResults(ServiceRecordResponseItem item) {
-      List var22;
-      Component var10000;
+      List steps;
+      Component component;
       label26: {
-         var10000 = RemoteControl.INSTANCE;
-         EntryDetailsActuatorTest var10001 = item.getAttributes().getDetails().getActuatorTest();
-         if (var10001 != null) {
-            var22 = var10001.getRemoteControl();
-            if (var22 != null) {
-               Iterable $this$mapNotNull$iv = var22;
-               Component var17 = var10000;
+         component = RemoteControl.INSTANCE;
+         EntryDetailsActuatorTest actuatorTest = item.getAttributes().getDetails().getActuatorTest();
+         if (actuatorTest != null) {
+            steps = actuatorTest.getRemoteControl();
+            if (steps != null) {
+               Iterable $this$mapNotNull$iv = steps;
+               Component componentCopy = component;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -324,38 +324,38 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  ActuatorTestResult var20 = this.createActuatorTestResult(test);
-                  if (var20 != null) {
-                     Object it$iv$iv = var20;
+                  ActuatorTestResult actuatorTestResult = this.createActuatorTestResult(test);
+                  if (actuatorTestResult != null) {
+                     Object it$iv$iv = actuatorTestResult;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
 
-               var22 = (List)destination$iv$iv;
-               var10000 = var17;
+               steps = (List)destination$iv$iv;
+               component = componentCopy;
                break label26;
             }
          }
 
-         var22 = CollectionsKt.emptyList();
+         steps = CollectionsKt.emptyList();
       }
 
-      List var18 = var22;
-      Component var19 = var10000;
-      return new ComponentTestResult(var19, var18);
+      List resultSteps = steps;
+      Component resultComponent = component;
+      return new ComponentTestResult(resultComponent, resultSteps);
    }
 
    private final ComponentTestResult getBattery0TestResults(ServiceRecordResponseItem item) {
-      List var22;
-      Component var10000;
+      List steps;
+      Component component;
       label26: {
-         var10000 = Components.INSTANCE.Battery(0);
-         EntryDetailsActuatorTest var10001 = item.getAttributes().getDetails().getActuatorTest();
-         if (var10001 != null) {
-            var22 = var10001.getBattery1();
-            if (var22 != null) {
-               Iterable $this$mapNotNull$iv = var22;
-               Component var17 = var10000;
+         component = Components.INSTANCE.Battery(0);
+         EntryDetailsActuatorTest actuatorTest = item.getAttributes().getDetails().getActuatorTest();
+         if (actuatorTest != null) {
+            steps = actuatorTest.getBattery1();
+            if (steps != null) {
+               Iterable $this$mapNotNull$iv = steps;
+               Component componentCopy = component;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -363,38 +363,38 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  ActuatorTestResult var20 = this.createActuatorTestResult(test);
-                  if (var20 != null) {
-                     Object it$iv$iv = var20;
+                  ActuatorTestResult actuatorTestResult = this.createActuatorTestResult(test);
+                  if (actuatorTestResult != null) {
+                     Object it$iv$iv = actuatorTestResult;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
 
-               var22 = (List)destination$iv$iv;
-               var10000 = var17;
+               steps = (List)destination$iv$iv;
+               component = componentCopy;
                break label26;
             }
          }
 
-         var22 = CollectionsKt.emptyList();
+         steps = CollectionsKt.emptyList();
       }
 
-      List var18 = var22;
-      Component var19 = var10000;
-      return new ComponentTestResult(var19, var18);
+      List resultSteps = steps;
+      Component resultComponent = component;
+      return new ComponentTestResult(resultComponent, resultSteps);
    }
 
    private final ComponentTestResult getBattery1TestResults(ServiceRecordResponseItem item) {
-      List var22;
-      Component var10000;
+      List steps;
+      Component component;
       label26: {
-         var10000 = Components.INSTANCE.Battery(1);
-         EntryDetailsActuatorTest var10001 = item.getAttributes().getDetails().getActuatorTest();
-         if (var10001 != null) {
-            var22 = var10001.getBattery2();
-            if (var22 != null) {
-               Iterable $this$mapNotNull$iv = var22;
-               Component var17 = var10000;
+         component = Components.INSTANCE.Battery(1);
+         EntryDetailsActuatorTest actuatorTest = item.getAttributes().getDetails().getActuatorTest();
+         if (actuatorTest != null) {
+            steps = actuatorTest.getBattery2();
+            if (steps != null) {
+               Iterable $this$mapNotNull$iv = steps;
+               Component componentCopy = component;
                Iterable $this$mapNotNullTo$iv$iv = $this$mapNotNull$iv;
                var destination$iv$iv = new ArrayList();
                Iterable $this$forEach$iv$iv$iv = $this$mapNotNullTo$iv$iv;
@@ -402,34 +402,34 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
                for (Object element$iv$iv$iv : $this$forEach$iv$iv$iv) {
                   Object element$iv$iv = element$iv$iv$iv;
                   EntryDetailsActuatorTestStep test = (EntryDetailsActuatorTestStep)element$iv$iv;
-                  ActuatorTestResult var20 = this.createActuatorTestResult(test);
-                  if (var20 != null) {
-                     Object it$iv$iv = var20;
+                  ActuatorTestResult actuatorTestResult = this.createActuatorTestResult(test);
+                  if (actuatorTestResult != null) {
+                     Object it$iv$iv = actuatorTestResult;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
 
-               var22 = (List)destination$iv$iv;
-               var10000 = var17;
+               steps = (List)destination$iv$iv;
+               component = componentCopy;
                break label26;
             }
          }
 
-         var22 = CollectionsKt.emptyList();
+         steps = CollectionsKt.emptyList();
       }
 
-      List var18 = var22;
-      Component var19 = var10000;
-      return new ComponentTestResult(var19, var18);
+      List resultSteps = steps;
+      Component resultComponent = component;
+      return new ComponentTestResult(resultComponent, resultSteps);
    }
 
    private final ActuatorTest createActuatorTest(EntryDetailsActuatorTestStep test) {
-      ActuatorTestId var10000 = this.getTestId(test.getTestName());
-      if (var10000 == null) {
+      ActuatorTestId testIdRaw = this.getTestId(test.getTestName());
+      if (testIdRaw == null) {
          return null;
       }
 
-      ActuatorTestId id = var10000;
+      ActuatorTestId id = testIdRaw;
       List stepIdsAndResults = this.extractStepIdsAndResult(test.getStepResults());
       Iterable $this$map$iv = stepIdsAndResults;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
@@ -437,8 +437,8 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Pair it = (Pair)item$iv$iv;
-         Collection var14 = destination$iv$iv;
-         var14.add((ActuatorTestStepId)it.getFirst());
+         Collection destination = destination$iv$iv;
+         destination.add((ActuatorTestStepId)it.getFirst());
       }
 
       List stepIds = (List)destination$iv$iv;
@@ -447,19 +447,19 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
    }
 
    private final ActuatorTestResult createActuatorTestResult(EntryDetailsActuatorTestStep test) {
-      ActuatorTest var10000 = this.createActuatorTest(test);
-      if (var10000 == null) {
+      ActuatorTest actuatorTestRaw = this.createActuatorTest(test);
+      if (actuatorTestRaw == null) {
          return null;
       }
 
-      ActuatorTest actuatorTest = var10000;
+      ActuatorTest actuatorTest = actuatorTestRaw;
       List stepIdsAndResults = this.extractStepIdsAndResult(test.getStepResults());
       TYPE_VARIANT typeVariant = this.fromObcTypeVariant(test.getTypeVariant());
-      ActuatorTestId var10002 = actuatorTest.getId();
+      ActuatorTestId actuatorTestId = actuatorTest.getId();
       Collection $this$toTypedArray$iv = stepIdsAndResults;
       Collection thisCollection$iv = $this$toTypedArray$iv;
-      Pair[] var5 = (Pair[])thisCollection$iv.toArray(new Pair[0]);
-      return new ActuatorTestResult(var10002, MapsKt.mapOf(Arrays.copyOf(var5, var5.length)), test.getNote(), test.getProductName(), typeVariant, null);
+      Pair[] stepResultPairs = (Pair[])thisCollection$iv.toArray(new Pair[0]);
+      return new ActuatorTestResult(actuatorTestId, MapsKt.mapOf(Arrays.copyOf(stepResultPairs, stepResultPairs.length)), test.getNote(), test.getProductName(), typeVariant, null);
    }
 
    private final List<Pair<ActuatorTestStepId, ActuatorTestStepResult>> extractStepIdsAndResult(EntryDetailsActuatorTestStepStepResults stepResults) {
@@ -499,35 +499,35 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
    }
 
    private final ActuatorTestStepResult fromObcStepResult(StepResult stepResult) {
-      Object var10000 = this.obcStepResultToBdpStepResult.get(stepResult);
-      Intrinsics.checkNotNull(var10000);
-      return (ActuatorTestStepResult)var10000;
+      Object bdpStepResult = this.obcStepResultToBdpStepResult.get(stepResult);
+      Intrinsics.checkNotNull(bdpStepResult);
+      return (ActuatorTestStepResult)bdpStepResult;
    }
 
    private final StepResult fromBdpStepResult(ActuatorTestStepResult stepResult) {
       Iterable $this$firstOrNull$iv = this.obcStepResultToBdpStepResult.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != stepResult) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      StepResult var8 = (Entry)var10000 != null ? (StepResult)((Entry)var10000).getKey() : null;
-      Intrinsics.checkNotNull(var8);
-      return var8;
+      StepResult obcStepResult = (Entry)matchingEntry != null ? (StepResult)((Entry)matchingEntry).getKey() : null;
+      Intrinsics.checkNotNull(obcStepResult);
+      return obcStepResult;
    }
 
    private final ActuatorTestId getTestId(ServiceBookTestName testName) {
@@ -536,103 +536,103 @@ public final class ComponentTestDetailsConverter extends DetailsConverter<Actuat
 
    private final ServiceBookTestName getObcTestName(ActuatorTestId id) {
       Iterable $this$firstOrNull$iv = this.obcTestNameToActuatorTestId.entrySet();
-      Iterator var4 = $this$firstOrNull$iv.iterator();
+      Iterator iterator = $this$firstOrNull$iv.iterator();
 
-      Object var10000;
+      Object matchingEntry;
       while (true) {
-         if (var4.hasNext()) {
-            Object element$iv = var4.next();
+         if (iterator.hasNext()) {
+            Object element$iv = iterator.next();
             Entry it = (Entry)element$iv;
             if (it.getValue() != id) {
                continue;
             }
 
-            var10000 = element$iv;
+            matchingEntry = element$iv;
             break;
          }
 
-         var10000 = null;
+         matchingEntry = null;
          break;
       }
 
-      return (Entry)var10000 != null ? (ServiceBookTestName)((Entry)var10000).getKey() : null;
+      return (Entry)matchingEntry != null ? (ServiceBookTestName)((Entry)matchingEntry).getKey() : null;
    }
 
    private final ServiceBookOverallResult toOverallResult(TestResult testResult) {
-      Object var10000 = this.testResultToOverallResult.get(testResult);
-      Intrinsics.checkNotNull(var10000);
-      return (ServiceBookOverallResult)var10000;
+      Object overallResult = this.testResultToOverallResult.get(testResult);
+      Intrinsics.checkNotNull(overallResult);
+      return (ServiceBookOverallResult)overallResult;
    }
 
    private final EntryDetailsActuatorTestStep toEntryDetailsActuatorTestStep(ActuatorTestResult test) {
-      ServiceBookTestName var10000 = this.getObcTestName(test.getActuatorTestId());
-      if (var10000 == null) {
+      ServiceBookTestName testNameRaw = this.getObcTestName(test.getActuatorTestId());
+      if (testNameRaw == null) {
          return null;
       }
 
-      ServiceBookTestName testName = var10000;
+      ServiceBookTestName testName = testNameRaw;
       ServiceBookOverallResult overallResult = this.toOverallResult(test.getTestResult());
       EntryDetailsActuatorTestStepStepResults stepResults = this.createStepResults(test);
       ServiceBookTypeVariant typeVariant = this.toObcTypeVariant(test.getTypeVariant());
-      String var6 = test.getNote();
-      String var7 = test.getProductName();
-      return new EntryDetailsActuatorTestStep(testName, overallResult, stepResults, var6, var7, typeVariant);
+      String note = test.getNote();
+      String productName = test.getProductName();
+      return new EntryDetailsActuatorTestStep(testName, overallResult, stepResults, note, productName, typeVariant);
    }
 
    @NotNull
    public final EntryDetailsActuatorTestStepStepResults createStepResults(@NotNull ActuatorTestResult test) {
       Intrinsics.checkNotNullParameter(test, "test");
-      StepResult var2 = this.createResultIfMatches(test, ActuatorTestStepId.ABS_REAR_SENSOR_STEP);
-      StepResult var3 = this.createResultIfMatches(test, ActuatorTestStepId.ABS_WSS_FRONT_WHEEL);
-      StepResult var4 = this.createResultIfMatches(test, ActuatorTestStepId.ABS_WSS_REAR_WHEEL);
-      StepResult var5 = this.createResultIfMatches(test, ActuatorTestStepId.BBP_BUTTON_POWER);
-      StepResult var6 = this.createResultIfMatches(test, ActuatorTestStepId.BBP_LED_BLUE);
-      StepResult var7 = this.createResultIfMatches(test, ActuatorTestStepId.RIM_SENSOR);
-      StepResult var8 = this.createResultIfMatches(test, ActuatorTestStepId.REED_SENSOR);
-      StepResult var9 = this.createResultIfMatches(test, ActuatorTestStepId.LIGHT_POWER_PORT_STEP);
-      StepResult var10 = this.createResultIfMatches(test, ActuatorTestStepId.ILLUMINATE_SENSOR);
-      StepResult var11 = this.createResultIfMatches(test, ActuatorTestStepId.DARKEN_SENSOR);
-      StepResult var12 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_PLUS);
-      StepResult var13 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_MINUS);
-      StepResult var14 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_LEFT);
-      StepResult var15 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_RIGHT);
-      StepResult var16 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_CENTER);
-      StepResult var17 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_POWER);
-      StepResult var18 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_MODE);
-      StepResult var19 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_RED);
-      StepResult var20 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_GREEN);
-      StepResult var21 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_BLUE);
-      StepResult var22 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_ORANGE);
-      StepResult var23 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_RED);
-      StepResult var24 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_GREEN);
-      StepResult var25 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_BLUE);
-      StepResult var26 = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_WHITE);
+      StepResult absRearSensorStepResult = this.createResultIfMatches(test, ActuatorTestStepId.ABS_REAR_SENSOR_STEP);
+      StepResult absWssFrontWheelStepResult = this.createResultIfMatches(test, ActuatorTestStepId.ABS_WSS_FRONT_WHEEL);
+      StepResult absWssRearWheelStepResult = this.createResultIfMatches(test, ActuatorTestStepId.ABS_WSS_REAR_WHEEL);
+      StepResult bbpButtonPowerStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BBP_BUTTON_POWER);
+      StepResult bbpLedBlueStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BBP_LED_BLUE);
+      StepResult rimSensorStepResult = this.createResultIfMatches(test, ActuatorTestStepId.RIM_SENSOR);
+      StepResult reedSensorStepResult = this.createResultIfMatches(test, ActuatorTestStepId.REED_SENSOR);
+      StepResult lightPowerPortStepResult = this.createResultIfMatches(test, ActuatorTestStepId.LIGHT_POWER_PORT_STEP);
+      StepResult illuminateSensorStepResult = this.createResultIfMatches(test, ActuatorTestStepId.ILLUMINATE_SENSOR);
+      StepResult darkenSensorStepResult = this.createResultIfMatches(test, ActuatorTestStepId.DARKEN_SENSOR);
+      StepResult brcButtonPlusStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_PLUS);
+      StepResult brcButtonMinusStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_MINUS);
+      StepResult brcButtonLeftStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_LEFT);
+      StepResult brcButtonRightStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_RIGHT);
+      StepResult brcButtonCenterStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_CENTER);
+      StepResult brcButtonPowerStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_POWER);
+      StepResult brcButtonModeStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_BUTTON_MODE);
+      StepResult brcLedRedStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_RED);
+      StepResult brcLedGreenStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_GREEN);
+      StepResult brcLedBlueStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_BLUE);
+      StepResult brcLedOrangeStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LED_ORANGE);
+      StepResult brcLcdRedStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_RED);
+      StepResult brcLcdGreenStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_GREEN);
+      StepResult brcLcdBlueStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_BLUE);
+      StepResult brcLcdWhiteStepResult = this.createResultIfMatches(test, ActuatorTestStepId.BRC_LCD_WHITE);
       return new EntryDetailsActuatorTestStepStepResults(
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         var12,
-         var18,
-         var13,
-         var14,
-         var15,
-         var16,
-         var17,
-         var19,
-         var20,
-         var21,
-         var22,
-         var23,
-         var24,
-         var25,
-         var26
+         absRearSensorStepResult,
+         absWssFrontWheelStepResult,
+         absWssRearWheelStepResult,
+         bbpButtonPowerStepResult,
+         bbpLedBlueStepResult,
+         rimSensorStepResult,
+         reedSensorStepResult,
+         lightPowerPortStepResult,
+         illuminateSensorStepResult,
+         darkenSensorStepResult,
+         brcButtonPlusStepResult,
+         brcButtonModeStepResult,
+         brcButtonMinusStepResult,
+         brcButtonLeftStepResult,
+         brcButtonRightStepResult,
+         brcButtonCenterStepResult,
+         brcButtonPowerStepResult,
+         brcLedRedStepResult,
+         brcLedGreenStepResult,
+         brcLedBlueStepResult,
+         brcLedOrangeStepResult,
+         brcLcdRedStepResult,
+         brcLcdGreenStepResult,
+         brcLcdBlueStepResult,
+         brcLcdWhiteStepResult
       );
    }
 

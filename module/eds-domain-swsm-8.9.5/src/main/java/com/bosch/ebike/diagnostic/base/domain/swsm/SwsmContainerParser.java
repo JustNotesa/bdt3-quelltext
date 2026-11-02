@@ -84,29 +84,29 @@ public class SwsmContainerParser extends ContainerParser {
          Optional firstFile = FileAccessor.getFirstFileByExtension(path, fileExtension);
          if (firstFile.isEmpty()) {
             LOGGER.info("No Software Security Module file found.");
-            Either var9 = Either.left(SwsmError.NoSwsmFile.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var9, "left(SwsmError.NoSwsmFile)");
-            return var9;
+            Either noFileFoundResult = Either.left(SwsmError.NoSwsmFile.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(noFileFoundResult, "left(SwsmError.NoSwsmFile)");
+            return noFileFoundResult;
          }
 
-         Either var4;
+         Either result;
          try {
             InputStream inputStream = new FileInputStream((File)firstFile.get());
-            Either var8 = Either.right(inputStream);
-            Intrinsics.checkNotNullExpressionValue(var8, "{\n      val inputStream:\u2026.right(inputStream)\n    }");
-            var4 = var8;
+            Either inputStreamResult = Either.right(inputStream);
+            Intrinsics.checkNotNullExpressionValue(inputStreamResult, "{\n      val inputStream:\u2026.right(inputStream)\n    }");
+            result = inputStreamResult;
          } catch (FileNotFoundException e) {
-            Either var7 = Either.left(SwsmError.NoSwsmFile.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var7, "{\n      Either.left(SwsmError.NoSwsmFile)\n    }");
-            var4 = var7;
+            Either fileNotFoundResult = Either.left(SwsmError.NoSwsmFile.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(fileNotFoundResult, "{\n      Either.left(SwsmError.NoSwsmFile)\n    }");
+            result = fileNotFoundResult;
          }
 
-         return var4;
+         return result;
       } else {
          LOGGER.error("Invalid path or extension.");
-         Either var10000 = Either.left(SwsmError.InvalidArguments.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(SwsmError.InvalidArguments)");
-         return var10000;
+         Either invalidArgumentsResult = Either.left(SwsmError.InvalidArguments.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(invalidArgumentsResult, "left(SwsmError.InvalidArguments)");
+         return invalidArgumentsResult;
       }
    }
 
@@ -114,39 +114,39 @@ public class SwsmContainerParser extends ContainerParser {
    public final Either<ErrorResult, Container> parseContainer(@NotNull Path path, @NotNull String fileExtension) {
       Intrinsics.checkNotNullParameter(path, "path");
       Intrinsics.checkNotNullParameter(fileExtension, "fileExtension");
-      Either var10000 = this.openContainerFile(path, fileExtension).andThen(x$0 -> SwsmContainerParser.parseContainer$lambda$0(this, (InputStream)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "openContainerFile(path, \u2026tainer(inputStream)\n    }");
-      return var10000;
+      Either containerResult = this.openContainerFile(path, fileExtension).andThen(x$0 -> SwsmContainerParser.parseContainer$lambda$0(this, (InputStream)x$0));
+      Intrinsics.checkNotNullExpressionValue(containerResult, "openContainerFile(path, \u2026tainer(inputStream)\n    }");
+      return containerResult;
    }
 
    @NotNull
    public final Either<ErrorResult, Container> parseContainer(@Nullable InputStream inputStream) {
-      Either var2;
+      Either result;
       try {
          Optional containerResult = this.parseContainer(inputStream, "BDPSWSUPKG");
-         Either var5 = containerResult.isEmpty() ? Either.left(SwsmError.NoSwsmContainer.INSTANCE) : Either.right(containerResult.get());
-         Intrinsics.checkNotNullExpressionValue(var5, "{\n      val containerRes\u2026tainerResult.get())\n    }");
-         var2 = var5;
+         Either containerEither = containerResult.isEmpty() ? Either.left(SwsmError.NoSwsmContainer.INSTANCE) : Either.right(containerResult.get());
+         Intrinsics.checkNotNullExpressionValue(containerEither, "{\n      val containerRes\u2026tainerResult.get())\n    }");
+         result = containerEither;
       } catch (Exception e) {
          LOGGER.error("Could not parse container: {}", e.getMessage());
-         Either var10000 = Either.left(new SwsmError.ParsingError("Could not parse container: " + e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Co\u2026er: \" + e.message))\n    }");
-         var2 = var10000;
+         Either parsingErrorResult = Either.left(new SwsmError.ParsingError("Could not parse container: " + e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(parsingErrorResult, "{\n      LOGGER.error(\"Co\u2026er: \" + e.message))\n    }");
+         result = parsingErrorResult;
       }
 
-      return var2;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, KnownRoot> validateContainerChain(@NotNull Container container) {
       Intrinsics.checkNotNullParameter(container, "container");
-      CvcDecoder var10000 = new CvcDecoder();
-      byte[] var10001 = container.getCertificates();
-      Intrinsics.checkNotNullExpressionValue(var10001, "container.certificates");
-      List chain = var10000.decodeList(var10001);
-      Either var3 = CertificateVerifier.validateCertificateChainStatic(chain);
-      Intrinsics.checkNotNullExpressionValue(var3, "validateCertificateChainStatic(chain)");
-      return var3;
+      CvcDecoder cvcDecoder = new CvcDecoder();
+      byte[] certificates = container.getCertificates();
+      Intrinsics.checkNotNullExpressionValue(certificates, "container.certificates");
+      List chain = cvcDecoder.decodeList(certificates);
+      Either validationResult = CertificateVerifier.validateCertificateChainStatic(chain);
+      Intrinsics.checkNotNullExpressionValue(validationResult, "validateCertificateChainStatic(chain)");
+      return validationResult;
    }
 
    @NotNull
@@ -155,25 +155,25 @@ public class SwsmContainerParser extends ContainerParser {
       // Typisiertes Either: sonst ist der Parameter von andThen(...) nur Object und die
       // Methodenreferenz passt nicht (Bytecode: andThen auf Either<ErrorResult, Bes3Certificate>).
       Either<ErrorResult, Bes3Certificate> bes3Certificate = this.getCertificate(pkg);
-      Either var10000 = bes3Certificate.andThen(SwsmContainerParser::getExpirationDate$lambda$1);
-      Intrinsics.checkNotNullExpressionValue(var10000, "bes3Certificate.andThen \u2026ay(ZoneOffset.UTC))\n    }");
-      return var10000;
+      Either expirationDateResult = bes3Certificate.andThen(SwsmContainerParser::getExpirationDate$lambda$1);
+      Intrinsics.checkNotNullExpressionValue(expirationDateResult, "bes3Certificate.andThen \u2026ay(ZoneOffset.UTC))\n    }");
+      return expirationDateResult;
    }
 
    @NotNull
    public final Either<ErrorResult, Boolean> isExpired(@NotNull SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(pkg, "pkg");
-      Either var10000 = this.getExpirationDate(pkg).mapRight(SwsmContainerParser::isExpired$lambda$2);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getExpirationDate(pkg).m\u2026m(LocalDate.now()))\n    }");
-      return var10000;
+      Either expiredResult = this.getExpirationDate(pkg).mapRight(SwsmContainerParser::isExpired$lambda$2);
+      Intrinsics.checkNotNullExpressionValue(expiredResult, "getExpirationDate(pkg).m\u2026m(LocalDate.now()))\n    }");
+      return expiredResult;
    }
 
    public final boolean verifyContainerSignature(@NotNull Container container) {
       Intrinsics.checkNotNullParameter(container, "container");
-      CvcDecoder var10000 = new CvcDecoder();
-      byte[] var10001 = container.getCertificates();
-      Intrinsics.checkNotNullExpressionValue(var10001, "container.certificates");
-      List chain = var10000.decodeList(var10001);
+      CvcDecoder cvcDecoder = new CvcDecoder();
+      byte[] certificates = container.getCertificates();
+      Intrinsics.checkNotNullExpressionValue(certificates, "container.certificates");
+      List chain = cvcDecoder.decodeList(certificates);
       byte[] key = ((Bes3Certificate)chain.get(chain.size() - 1)).getBody().getPublicKey().getKey();
       byte[] signedBytes = ByteBuffer.allocate(container.getHeaderBytes().length + container.getPayload().length)
          .put(container.getHeaderBytes())
@@ -188,37 +188,37 @@ public class SwsmContainerParser extends ContainerParser {
    public final Either<ErrorResult, SwSubstitutePkg> extractSwSubstitutePkg(@NotNull Container container) {
       Intrinsics.checkNotNullParameter(container, "container");
 
-      Either var2;
+      Either result;
       try {
-         Either var5 = Either.right(SwSubstitutePkg.parseFrom(container.getPayload()));
-         Intrinsics.checkNotNullExpressionValue(var5, "{\n      Either.right(SwS\u2026container.payload))\n    }");
-         var2 = var5;
+         Either swSubstitutePkgResult = Either.right(SwSubstitutePkg.parseFrom(container.getPayload()));
+         Intrinsics.checkNotNullExpressionValue(swSubstitutePkgResult, "{\n      Either.right(SwS\u2026container.payload))\n    }");
+         result = swSubstitutePkgResult;
       } catch (InvalidProtocolBufferException e) {
          LOGGER.error("Could not parse SwSubstitutePkg: {}", e.getMessage());
-         Either var10000 = Either.left(new SwsmError.SwSubstitutePkgParsingError("Could not parse SwSubstitutePkg: " + e.getMessage()));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      LOGGER.error(\"Co\u2026kg: \" + e.message))\n    }");
-         var2 = var10000;
+         Either parsingErrorResult = Either.left(new SwsmError.SwSubstitutePkgParsingError("Could not parse SwSubstitutePkg: " + e.getMessage()));
+         Intrinsics.checkNotNullExpressionValue(parsingErrorResult, "{\n      LOGGER.error(\"Co\u2026kg: \" + e.message))\n    }");
+         result = parsingErrorResult;
       }
 
-      return var2;
+      return result;
    }
 
    @NotNull
    public final Either<ErrorResult, Bes3Certificate> getCertificate(@NotNull SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(pkg, "pkg");
       if (pkg.getCertificatesCount() == 0) {
-         Either var5 = Either.left(new SwsmError.SwSubstitutePkgParsingError("No certificates available"));
-         Intrinsics.checkNotNullExpressionValue(var5, "left(SwSubstitutePkgPars\u2026certificates available\"))");
-         return var5;
+         Either noCertificatesResult = Either.left(new SwsmError.SwSubstitutePkgParsingError("No certificates available"));
+         Intrinsics.checkNotNullExpressionValue(noCertificatesResult, "left(SwSubstitutePkgPars\u2026certificates available\"))");
+         return noCertificatesResult;
       } else {
          ByteString cert = pkg.getCertificates(pkg.getCertificatesList().size() - 1);
-         CvcDecoder var10000 = new CvcDecoder();
-         byte[] var10001 = cert.toByteArray();
-         Intrinsics.checkNotNullExpressionValue(var10001, "cert.toByteArray()");
-         Bes3Certificate bes3Certificate = var10000.decode(var10001);
-         Either var4 = Either.right(bes3Certificate);
-         Intrinsics.checkNotNullExpressionValue(var4, "right(bes3Certificate)");
-         return var4;
+         CvcDecoder cvcDecoder = new CvcDecoder();
+         byte[] certificateBytes = cert.toByteArray();
+         Intrinsics.checkNotNullExpressionValue(certificateBytes, "cert.toByteArray()");
+         Bes3Certificate bes3Certificate = cvcDecoder.decode(certificateBytes);
+         Either certificateResult = Either.right(bes3Certificate);
+         Intrinsics.checkNotNullExpressionValue(certificateResult, "right(bes3Certificate)");
+         return certificateResult;
       }
    }
 
@@ -226,16 +226,16 @@ public class SwsmContainerParser extends ContainerParser {
    public final Either<ErrorResult, List<Bes3Certificate>> getCertificates(@NotNull SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(pkg, "pkg");
       if (pkg.getCertificatesCount() == 0) {
-         Either var4 = Either.left(new SwsmError.SwSubstitutePkgParsingError("No certificates available"));
-         Intrinsics.checkNotNullExpressionValue(var4, "left(SwSubstitutePkgPars\u2026certificates available\"))");
-         return var4;
+         Either noCertificatesResult = Either.left(new SwsmError.SwSubstitutePkgParsingError("No certificates available"));
+         Intrinsics.checkNotNullExpressionValue(noCertificatesResult, "left(SwSubstitutePkgPars\u2026certificates available\"))");
+         return noCertificatesResult;
       } else {
          List cert = pkg.getCertificatesList();
          ArrayList certList = new ArrayList();
          cert.forEach(x$0 -> SwsmContainerParser.getCertificates$lambda$3(certList, (ByteString)x$0));
-         Either var10000 = Either.right(certList);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(certList)");
-         return var10000;
+         Either certificatesResult = Either.right(certList);
+         Intrinsics.checkNotNullExpressionValue(certificatesResult, "right(certList)");
+         return certificatesResult;
       }
    }
 
@@ -258,10 +258,10 @@ public class SwsmContainerParser extends ContainerParser {
    private static final void getCertificates$lambda$3(ArrayList $certList, ByteString certificate) {
       Intrinsics.checkNotNullParameter($certList, "$certList");
       Intrinsics.checkNotNullParameter(certificate, "certificate");
-      CvcDecoder var10001 = new CvcDecoder();
-      byte[] var10002 = certificate.toByteArray();
-      Intrinsics.checkNotNullExpressionValue(var10002, "certificate.toByteArray()");
-      $certList.add(var10001.decode(var10002));
+      CvcDecoder cvcDecoder = new CvcDecoder();
+      byte[] certificateBytes = certificate.toByteArray();
+      Intrinsics.checkNotNullExpressionValue(certificateBytes, "certificate.toByteArray()");
+      $certList.add(cvcDecoder.decode(certificateBytes));
    }
 
    @Metadata(

@@ -40,9 +40,9 @@ public final class CasesPatchRequestBody {
       this.data = data;
    }
 
-   public CasesPatchRequestBody(CasesPatchRequestBodyData var1, int var2, DefaultConstructorMarker var3) {
+   public CasesPatchRequestBody(CasesPatchRequestBodyData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (CasesPatchRequestBodyData)((var2 & 1) != 0 ? null : var1)
+         (CasesPatchRequestBodyData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -61,12 +61,12 @@ public final class CasesPatchRequestBody {
       return new CasesPatchRequestBody(data);
    }
 
-   public static CasesPatchRequestBody copy$default(CasesPatchRequestBody var0, CasesPatchRequestBodyData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static CasesPatchRequestBody copy$default(CasesPatchRequestBody self, CasesPatchRequestBodyData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class CasesPatchRequestBody {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CasesPatchRequestBody var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof CasesPatchRequestBody otherCasesPatchRequestBody) ? false : Intrinsics.areEqual(this.data, otherCasesPatchRequestBody.data);
       }
    }
 

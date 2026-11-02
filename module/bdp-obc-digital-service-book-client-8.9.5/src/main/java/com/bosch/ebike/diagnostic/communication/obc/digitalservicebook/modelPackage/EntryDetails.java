@@ -111,19 +111,19 @@ public final class EntryDetails {
    }
 
    public EntryDetails(
-      int var1,
-      String var2,
-      BikeInformation var3,
-      EntryDetailsActuatorTest var4,
-      EntryDetailsInspection var5,
-      EntryDetailsSoftwareUpdate var6,
-      Object var7,
-      EntryDetailsCustomerReport var8,
-      EntryDetailsBikeIdChange var9,
-      int var10,
-      DefaultConstructorMarker var11
+      int version,
+      String toolVersion,
+      BikeInformation bike,
+      EntryDetailsActuatorTest actuatorTest,
+      EntryDetailsInspection inspection,
+      EntryDetailsSoftwareUpdate softwareUpdate,
+      Object configurationChange,
+      EntryDetailsCustomerReport customerReport,
+      EntryDetailsBikeIdChange bikeIdChange,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, ((var10 & 2) != 0 ? null : var2), ((var10 & 4) != 0 ? null : var3), ((var10 & 8) != 0 ? null : var4), ((var10 & 16) != 0 ? null : var5), ((var10 & 32) != 0 ? null : var6), ((var10 & 64) != 0 ? null : var7), ((var10 & 128) != 0 ? null : var8), ((var10 & 256) != 0 ? null : var9));
+      this(version, ((mask & 2) != 0 ? null : toolVersion), ((mask & 4) != 0 ? null : bike), ((mask & 8) != 0 ? null : actuatorTest), ((mask & 16) != 0 ? null : inspection), ((mask & 32) != 0 ? null : softwareUpdate), ((mask & 64) != 0 ? null : configurationChange), ((mask & 128) != 0 ? null : customerReport), ((mask & 256) != 0 ? null : bikeIdChange));
    }
 
    public final int getVersion() {
@@ -230,56 +230,56 @@ public final class EntryDetails {
    }
 
    public static EntryDetails copy$default(
-      EntryDetails var0,
-      int var1,
-      String var2,
-      BikeInformation var3,
-      EntryDetailsActuatorTest var4,
-      EntryDetailsInspection var5,
-      EntryDetailsSoftwareUpdate var6,
-      Object var7,
-      EntryDetailsCustomerReport var8,
-      EntryDetailsBikeIdChange var9,
-      int var10,
-      Object var11
+      EntryDetails instance,
+      int version,
+      String toolVersion,
+      BikeInformation bike,
+      EntryDetailsActuatorTest actuatorTest,
+      EntryDetailsInspection inspection,
+      EntryDetailsSoftwareUpdate softwareUpdate,
+      Object configurationChange,
+      EntryDetailsCustomerReport customerReport,
+      EntryDetailsBikeIdChange bikeIdChange,
+      int mask,
+      Object marker
    ) {
-      if ((var10 & 1) != 0) {
-         var1 = var0.version;
+      if ((mask & 1) != 0) {
+         version = instance.version;
       }
 
-      if ((var10 & 2) != 0) {
-         var2 = var0.toolVersion;
+      if ((mask & 2) != 0) {
+         toolVersion = instance.toolVersion;
       }
 
-      if ((var10 & 4) != 0) {
-         var3 = var0.bike;
+      if ((mask & 4) != 0) {
+         bike = instance.bike;
       }
 
-      if ((var10 & 8) != 0) {
-         var4 = var0.actuatorTest;
+      if ((mask & 8) != 0) {
+         actuatorTest = instance.actuatorTest;
       }
 
-      if ((var10 & 16) != 0) {
-         var5 = var0.inspection;
+      if ((mask & 16) != 0) {
+         inspection = instance.inspection;
       }
 
-      if ((var10 & 32) != 0) {
-         var6 = var0.softwareUpdate;
+      if ((mask & 32) != 0) {
+         softwareUpdate = instance.softwareUpdate;
       }
 
-      if ((var10 & 64) != 0) {
-         var7 = var0.configurationChange;
+      if ((mask & 64) != 0) {
+         configurationChange = instance.configurationChange;
       }
 
-      if ((var10 & 128) != 0) {
-         var8 = var0.customerReport;
+      if ((mask & 128) != 0) {
+         customerReport = instance.customerReport;
       }
 
-      if ((var10 & 256) != 0) {
-         var9 = var0.bikeIdChange;
+      if ((mask & 256) != 0) {
+         bikeIdChange = instance.bikeIdChange;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9);
+      return instance.copy(version, toolVersion, bike, actuatorTest, inspection, softwareUpdate, configurationChange, customerReport, bikeIdChange);
    }
 
    @NotNull
@@ -323,24 +323,24 @@ public final class EntryDetails {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetails var2)) {
+      } else if (!(other instanceof EntryDetails otherEntryDetails)) {
          return false;
-      } else if (this.version != var2.version) {
+      } else if (this.version != otherEntryDetails.version) {
          return false;
-      } else if (!Intrinsics.areEqual(this.toolVersion, var2.toolVersion)) {
+      } else if (!Intrinsics.areEqual(this.toolVersion, otherEntryDetails.toolVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bike, var2.bike)) {
+      } else if (!Intrinsics.areEqual(this.bike, otherEntryDetails.bike)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.actuatorTest, var2.actuatorTest)) {
+      } else if (!Intrinsics.areEqual(this.actuatorTest, otherEntryDetails.actuatorTest)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.inspection, var2.inspection)) {
+      } else if (!Intrinsics.areEqual(this.inspection, otherEntryDetails.inspection)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.softwareUpdate, var2.softwareUpdate)) {
+      } else if (!Intrinsics.areEqual(this.softwareUpdate, otherEntryDetails.softwareUpdate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.configurationChange, var2.configurationChange)) {
+      } else if (!Intrinsics.areEqual(this.configurationChange, otherEntryDetails.configurationChange)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.customerReport, var2.customerReport) ? false : Intrinsics.areEqual(this.bikeIdChange, var2.bikeIdChange);
+         return !Intrinsics.areEqual(this.customerReport, otherEntryDetails.customerReport) ? false : Intrinsics.areEqual(this.bikeIdChange, otherEntryDetails.bikeIdChange);
       }
    }
 }

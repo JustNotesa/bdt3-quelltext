@@ -54,8 +54,8 @@ public final class DbConf {
 
    @NotNull
    public final String getDriver() {
-      String var10000 = this.dialect.getParent().getDriverClass();
-      Intrinsics.checkNotNullExpressionValue(var10000, "dialect.parent.driverClass");
-      return var10000;
+      String driverClass = this.dialect.getParent().getDriverClass();
+      Intrinsics.checkNotNullExpressionValue(driverClass, "dialect.parent.driverClass");
+      return driverClass;
    }
 }

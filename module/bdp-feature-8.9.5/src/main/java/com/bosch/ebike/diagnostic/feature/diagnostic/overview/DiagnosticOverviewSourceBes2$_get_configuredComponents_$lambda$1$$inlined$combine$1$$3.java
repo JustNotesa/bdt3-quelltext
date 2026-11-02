@@ -44,19 +44,19 @@ public final class DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambd
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$combineInternal = (FlowCollector)this.L$0;
             Object[] it = (Object[])this.L$1;
-            FlowCollector var5 = $this$combineInternal;
+            FlowCollector collector = $this$combineInternal;
             Bes2DiagnosticOverviewComponent[] itx = (Bes2DiagnosticOverviewComponent[])it;
-            List var10001 = ArraysKt.toList(itx);
-            Continuation var10002 = this;
+            List componentList = ArraysKt.toList(itx);
+            Continuation continuation = this;
             this.label = 1;
-            if (var5.emit(var10001, var10002) == var2) {
-               return var2;
+            if (collector.emit(componentList, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -73,11 +73,11 @@ public final class DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambd
    public final Object invoke(
       @NotNull FlowCollector<? super List<? extends Bes2DiagnosticOverviewComponent>> p1, @NotNull Object[] p2, @Nullable Continuation<? super Unit> p3
    ) {
-      DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$3 var4 = new DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$3(
+      DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$3 lambda = new DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$3(
          p3
       );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      lambda.L$0 = p1;
+      lambda.L$1 = p2;
+      return lambda.invokeSuspend(Unit.INSTANCE);
    }
 }

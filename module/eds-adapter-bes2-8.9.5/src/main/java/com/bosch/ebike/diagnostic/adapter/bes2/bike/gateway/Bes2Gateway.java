@@ -143,26 +143,26 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    public Either<ErrorResult, Object> lockExclusive() {
       AbstractService this_$iv = this;
 
-      Either var7;
+      Either lockResult;
       try {
-         Either var12 = Either.right(this.mutex.writeLockInterruptibly());
-         Intrinsics.checkNotNullExpressionValue(var12, "right(actual())");
-         var7 = var12;
+         Either writeLockResult = Either.right(this.mutex.writeLockInterruptibly());
+         Intrinsics.checkNotNullExpressionValue(writeLockResult, "right(actual())");
+         lockResult = writeLockResult;
       } catch (InterruptedException e$iv$iv) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var11 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var7 = var11;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         lockResult = interruptedResult;
       } catch (Throwable e$iv$iv) {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var7 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         lockResult = exceptionResult;
       }
 
-      return var7;
+      return lockResult;
    }
 
    @NotNull
@@ -171,29 +171,29 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
       Intrinsics.checkNotNullParameter(stamp, "stamp");
       AbstractService this_$iv = this;
 
-      Either var8;
+      Either unlockResult;
       try {
          this.mutex.unlockWrite((Long)stamp);
-         Either var13 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var13, "right(actual())");
-         var8 = var13;
+         Either unitResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(unitResult, "right(actual())");
+         unlockResult = unitResult;
       } catch (Throwable e$iv$iv) {
  if (e$iv$iv instanceof InterruptedException) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
          AbstractService.Companion.getLOGGER().warn(msg$iv$iv, e$iv$iv);
-         Either var12 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         var8 = var12;
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         unlockResult = interruptedResult;
       } else {
          AbstractService.Companion.getLOGGER().error("call threw {}", e$iv$iv.getClass().getSimpleName(), e$iv$iv);
-         Either var10000 = Either.left(new ExceptionThrown(e$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         var8 = var10000;
+         Either exceptionResult = Either.left(new ExceptionThrown(e$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         unlockResult = exceptionResult;
       }
 }
 
-      return var8;
+      return unlockResult;
    }
 
    @Nullable
@@ -205,9 +205,9 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    }
 
    private final void logMessage(String msg, Bes2UdsDataPoint dp, byte[] address, Object value) {
-      String var10003 = Hex.encodeHexString(address);
-      Intrinsics.checkNotNullExpressionValue(var10003, "encodeHexString(address)");
-      this.logMessage(msg, dp, var10003, value);
+      String hexAddress = Hex.encodeHexString(address);
+      Intrinsics.checkNotNullExpressionValue(hexAddress, "encodeHexString(address)");
+      this.logMessage(msg, dp, hexAddress, value);
    }
 
    private final void logMessage$DZ5xr6s(String msg, Bes2UdsDataPoint dp, short address, Object value) {
@@ -215,56 +215,56 @@ public final class Bes2Gateway extends AbstractService implements Bes2GatewayRes
    }
 
    private final void logMessage(String msg, Bes2UdsDataPoint dp, String address, Object value) {
-      Logger var10000 = LOGGER;
-      Marker var10001 = logMarker;
-      Object[] var5 = new Object[]{msg, dp.getBes2ComponentAddresses().getName(), dp.getName(), address, value};
-      var10000.info(var10001, "{} {}.{} (0x{}) -> {}", var5);
+      Logger logger = LOGGER;
+      Marker marker = logMarker;
+      Object[] logArguments = new Object[]{msg, dp.getBes2ComponentAddresses().getName(), dp.getName(), address, value};
+      logger.info(marker, "{} {}.{} (0x{}) -> {}", logArguments);
    }
 
    @Nullable
    @Override
-   public <T> Object readPriority(@NotNull Bes2UdsDataPoint.IReadable<T> dp, @NotNull Continuation<? super Either<ErrorResult, T>> var2) {
+   public <T> Object readPriority(@NotNull Bes2UdsDataPoint.IReadable<T> dp, @NotNull Continuation<? super Either<ErrorResult, T>> $completion) {
       Bes2Gateway.readPriority$1 $continuation;
       label20: {
-         if (var2 instanceof Bes2Gateway.readPriority$1) {
-            $continuation = (Bes2Gateway.readPriority$1)var2;
+         if ($completion instanceof Bes2Gateway.readPriority$1) {
+            $continuation = (Bes2Gateway.readPriority$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2Gateway.readPriority$1(this, var2);
+         $continuation = new Bes2Gateway.readPriority$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object sendResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2UdsAdapter var7 = this.udsApi;
-            UdsRequest var10001 = this.toUdsRequest(dp);
+            Bes2UdsAdapter udsAdapter = this.udsApi;
+            UdsRequest udsRequest = this.toUdsRequest(dp);
             $continuation.L$0 = this;
             $continuation.L$1 = dp;
             $continuation.label = 1;
-            var10000 = var7.sendRequest(var10001, $continuation);
-            if (var10000 == var6) {
-               return var6;
+            sendResult = udsAdapter.sendRequest(udsRequest, $continuation);
+            if (sendResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             dp = (Bes2UdsDataPoint.IReadable)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            sendResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 final var dp$f271 = dp;
 
-      Either result = ((Either)var10000).andThen(lp$0 -> Bes2Gateway.readPriority$lambda$2(this, dp$f271, (byte[])lp$0));
+      Either result = ((Either)sendResult).andThen(lp$0 -> Bes2Gateway.readPriority$lambda$2(this, dp$f271, (byte[])lp$0));
       final var dp$f273 = dp;
       result.handle(lp$0 -> Bes2Gateway.readPriority$lambda$3(this, dp$f273, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.readPriority$lambda$4(this, dp$f273, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
@@ -279,47 +279,47 @@ final var dp$f271 = dp;
 
    @Nullable
    @Override
-   public <T> Object writePriority(@NotNull Bes2UdsDataPoint.IWritable<T> dp, @NotNull T value, @NotNull Continuation<? super Either<ErrorResult, Unit>> var3) {
+   public <T> Object writePriority(@NotNull Bes2UdsDataPoint.IWritable<T> dp, @NotNull T value, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2Gateway.writePriority$1 $continuation;
       label20: {
-         if (var3 instanceof Bes2Gateway.writePriority$1) {
-            $continuation = (Bes2Gateway.writePriority$1)var3;
+         if ($completion instanceof Bes2Gateway.writePriority$1) {
+            $continuation = (Bes2Gateway.writePriority$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2Gateway.writePriority$1(this, var3);
+         $continuation = new Bes2Gateway.writePriority$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object sendResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2UdsAdapter var8 = this.udsApi;
-            UdsRequest var10001 = this.toUdsRequest(dp, value);
+            Bes2UdsAdapter udsAdapter = this.udsApi;
+            UdsRequest udsRequest = this.toUdsRequest(dp, value);
             $continuation.L$0 = this;
             $continuation.L$1 = dp;
             $continuation.label = 1;
-            var10000 = var8.sendRequest(var10001, $continuation);
-            if (var10000 == var7) {
-               return var7;
+            sendResult = udsAdapter.sendRequest(udsRequest, $continuation);
+            if (sendResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             dp = (Bes2UdsDataPoint.IWritable)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            sendResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = ((Either)var10000).discard();
+      Either result = ((Either)sendResult).discard();
       final var dp$f327 = dp;
       result.handle(lp$0 -> Bes2Gateway.writePriority$lambda$5(this, dp$f327, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.writePriority$lambda$6(this, dp$f327, (kotlin.Unit)lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
@@ -334,48 +334,48 @@ final var dp$f271 = dp;
 
    @Nullable
    @Override
-   public <A, R> Object callPriority(@NotNull Bes2UdsDataPoint.ICallable<A, R> dp, @NotNull A arg, @NotNull Continuation<? super Either<ErrorResult, R>> var3) {
+   public <A, R> Object callPriority(@NotNull Bes2UdsDataPoint.ICallable<A, R> dp, @NotNull A arg, @NotNull Continuation<? super Either<ErrorResult, R>> $completion) {
       Bes2Gateway.callPriority$1 $continuation;
       label20: {
-         if (var3 instanceof Bes2Gateway.callPriority$1) {
-            $continuation = (Bes2Gateway.callPriority$1)var3;
+         if ($completion instanceof Bes2Gateway.callPriority$1) {
+            $continuation = (Bes2Gateway.callPriority$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2Gateway.callPriority$1(this, var3);
+         $continuation = new Bes2Gateway.callPriority$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object sendResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Bes2UdsAdapter var8 = this.udsApi;
-            UdsRequest var10001 = this.toUdsRequest(dp, arg);
+            Bes2UdsAdapter udsAdapter = this.udsApi;
+            UdsRequest udsRequest = this.toUdsRequest(dp, arg);
             $continuation.L$0 = this;
             $continuation.L$1 = dp;
             $continuation.label = 1;
-            var10000 = var8.sendRequest(var10001, $continuation);
-            if (var10000 == var7) {
-               return var7;
+            sendResult = udsAdapter.sendRequest(udsRequest, $continuation);
+            if (sendResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
             dp = (Bes2UdsDataPoint.ICallable)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            sendResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 final var dp$f379 = dp;
 
-      Either result = ((Either)var10000).andThen(lp$0 -> Bes2Gateway.callPriority$lambda$7(this, dp$f379, (byte[])lp$0));
+      Either result = ((Either)sendResult).andThen(lp$0 -> Bes2Gateway.callPriority$lambda$7(this, dp$f379, (byte[])lp$0));
       final var dp$f381 = dp;
       result.handle(lp$0 -> Bes2Gateway.callPriority$lambda$8(this, dp$f381, (com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0), lp$0 -> Bes2Gateway.callPriority$lambda$9(this, dp$f381, lp$0));
       Intrinsics.checkNotNullExpressionValue(result, "result");
@@ -388,25 +388,25 @@ final var dp$f379 = dp;
    // Exception-Table: finally (any) um block.invoke bzw. throwOnFailure beim Fortsetzen; InterruptedException/Throwable
    // (safeWrap) um alles ab tryReadLock inkl. unlockRead. Bei Suspendierung wird die Sperre NICHT freigegeben (wie Original).
    private final <T> Object withLock(
-      Function1<? super Continuation<? super Either<ErrorResult, T>>, ? extends Object> block, Continuation<? super Either<ErrorResult, T>> var2
+      Function1<? super Continuation<? super Either<ErrorResult, T>>, ? extends Object> block, Continuation<? super Either<ErrorResult, T>> $completion
    ) {
       Bes2Gateway.withLock$1 $continuation;
       label20: {
-         if ((Object)var2 instanceof Bes2Gateway.withLock$1) {
-            $continuation = (Bes2Gateway.withLock$1)(Object)var2;
+         if ((Object)$completion instanceof Bes2Gateway.withLock$1) {
+            $continuation = (Bes2Gateway.withLock$1)(Object)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2Gateway.withLock$1(this, (Continuation)var2);
+         $continuation = new Bes2Gateway.withLock$1(this, (Continuation)$completion);
       }
 
       Object $result = $continuation.result;
-      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes2Gateway $this = this;
-      Either var9;
+      Either lockResult;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
@@ -415,30 +415,30 @@ final var dp$f379 = dp;
             try {
                long stamp = $this.mutex.tryReadLock();
                if (stamp == 0L) {
-                  Either var10000 = Either.left(Bes2Gateway.ExclusivelyLocked.INSTANCE);
-                  Intrinsics.checkNotNullExpressionValue(var10000, "left(ExclusivelyLocked)");
-                  return var10000;
+                  Either exclusivelyLockedResult = Either.left(Bes2Gateway.ExclusivelyLocked.INSTANCE);
+                  Intrinsics.checkNotNullExpressionValue(exclusivelyLockedResult, "left(ExclusivelyLocked)");
+                  return exclusivelyLockedResult;
                }
 
-               Object var7;
+               Object blockResult;
                try {
                   $continuation.L$0 = $this;
                   $continuation.J$0 = stamp;
                   $continuation.label = 1;
-                  var7 = ((Function1)block).invoke($continuation);
-               } catch (Throwable var8) {
+                  blockResult = ((Function1)block).invoke($continuation);
+               } catch (Throwable blockThrowable) {
                   $this.mutex.unlockRead(stamp);
-                  throw var8;
+                  throw blockThrowable;
                }
 
-               if (var7 == var13) {
-                  return var13;
+               if (blockResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
                $this.mutex.unlockRead(stamp);
-               return var7;
-            } catch (Throwable var10) {
-               var9 = withLock$handle(var10);
+               return blockResult;
+            } catch (Throwable failure) {
+               lockResult = withLock$handle(failure);
             }
             break;
          }
@@ -447,19 +447,19 @@ final var dp$f379 = dp;
             $this = (Bes2Gateway)$continuation.L$0;
 
             try {
-               Object var7;
+               Object blockResult;
                try {
                   ResultKt.throwOnFailure($result);
-                  var7 = $result;
-               } catch (Throwable var8) {
+                  blockResult = $result;
+               } catch (Throwable blockThrowable) {
                   $this.mutex.unlockRead(stamp);
-                  throw var8;
+                  throw blockThrowable;
                }
 
                $this.mutex.unlockRead(stamp);
-               return var7;
-            } catch (Throwable var10) {
-               var9 = withLock$handle(var10);
+               return blockResult;
+            } catch (Throwable failure) {
+               lockResult = withLock$handle(failure);
             }
             break;
          }
@@ -467,71 +467,71 @@ final var dp$f379 = dp;
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      return var9;
+      return lockResult;
    }
 
    // Handler aus AbstractService.safeWrap (inline), wie im Bytecode von withLock (0xe8 InterruptedException, 0x11d Throwable)
-   private static Either withLock$handle(Throwable var10) {
-      if (var10 instanceof InterruptedException) {
+   private static Either withLock$handle(Throwable throwable) {
+      if (throwable instanceof InterruptedException) {
          Thread.currentThread().interrupt();
          String msg$iv$iv = "call was interrupted";
-         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, var10);
-         Either var12 = Either.left(new Interrupted(msg$iv$iv));
-         Intrinsics.checkNotNullExpressionValue(var12, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
-         return var12;
+         AbstractService.Companion.getLOGGER().warn(msg$iv$iv, throwable);
+         Either interruptedResult = Either.left(new Interrupted(msg$iv$iv));
+         Intrinsics.checkNotNullExpressionValue(interruptedResult, "{\n    Thread.currentThre\u2026ult.Interrupted(msg))\n  }");
+         return interruptedResult;
       } else {
-         AbstractService.Companion.getLOGGER().error("call threw {}", var10.getClass().getSimpleName(), var10);
-         Either var11 = Either.left(new ExceptionThrown(var10));
-         Intrinsics.checkNotNullExpressionValue(var11, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
-         return var11;
+         AbstractService.Companion.getLOGGER().error("call threw {}", throwable.getClass().getSimpleName(), throwable);
+         Either exceptionResult = Either.left(new ExceptionThrown(throwable));
+         Intrinsics.checkNotNullExpressionValue(exceptionResult, "{\n    LOGGER.error(\"call\u2026t.ExceptionThrown(e))\n  }");
+         return exceptionResult;
       }
    }
 
    private final UdsRequest toUdsRequest(Bes2UdsDataPoint.IReadable<?> $this$toUdsRequest) {
-      short var10002 = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
-      short var10003 = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
-      byte[] var10004 = ByteBuffer.allocate(3).order(byteOrder).put((byte)34).putShort($this$toUdsRequest.getAddress$Mh2AYeg()).array();
-      Intrinsics.checkNotNullExpressionValue(var10004, "allocate(requestHeaderSi\u2026ddress.toShort()).array()");
-      return new UdsRequest(var10002, var10003, var10004);
+      short txId = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
+      short rxId = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
+      byte[] requestBytes = ByteBuffer.allocate(3).order(byteOrder).put((byte)34).putShort($this$toUdsRequest.getAddress$Mh2AYeg()).array();
+      Intrinsics.checkNotNullExpressionValue(requestBytes, "allocate(requestHeaderSi\u2026ddress.toShort()).array()");
+      return new UdsRequest(txId, rxId, requestBytes);
    }
 
    private final <T> UdsRequest toUdsRequest(Bes2UdsDataPoint.IWritable<T> $this$toUdsRequest, T value) {
       byte[] valueBytes = this.bes2DeSerializer.serialize($this$toUdsRequest.getTypeEnum(), value);
-      short var10002 = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
-      short var10003 = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
-      byte[] var10004 = ByteBuffer.allocate(3 + valueBytes.length)
+      short txId = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
+      short rxId = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
+      byte[] requestBytes = ByteBuffer.allocate(3 + valueBytes.length)
          .order(byteOrder)
          .put((byte)46)
          .putShort($this$toUdsRequest.getAddress$Mh2AYeg())
          .put(valueBytes)
          .array();
-      Intrinsics.checkNotNullExpressionValue(var10004, "allocate(requestHeaderSi\u2026alueBytes)\n      .array()");
-      return new UdsRequest(var10002, var10003, var10004);
+      Intrinsics.checkNotNullExpressionValue(requestBytes, "allocate(requestHeaderSi\u2026alueBytes)\n      .array()");
+      return new UdsRequest(txId, rxId, requestBytes);
    }
 
    private final <T> UdsRequest toUdsRequest(Bes2UdsDataPoint.ICallable<T, ?> $this$toUdsRequest, T value) {
       byte[] valueBytes = this.bes2DeSerializer.serialize($this$toUdsRequest.getArgTypeEnum(), value);
-      short var10002 = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
-      short var10003 = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
-      byte[] var10004 = ByteBuffer.allocate($this$toUdsRequest.getAddress().length + valueBytes.length)
+      short txId = $this$toUdsRequest.getBes2ComponentAddresses().getTxId();
+      short rxId = $this$toUdsRequest.getBes2ComponentAddresses().getRxId();
+      byte[] requestBytes = ByteBuffer.allocate($this$toUdsRequest.getAddress().length + valueBytes.length)
          .order(byteOrder)
          .put($this$toUdsRequest.getAddress())
          .put(valueBytes)
          .array();
-      Intrinsics.checkNotNullExpressionValue(var10004, "allocate(this.address.si\u2026alueBytes)\n      .array()");
-      return new UdsRequest(var10002, var10003, var10004);
+      Intrinsics.checkNotNullExpressionValue(requestBytes, "allocate(this.address.si\u2026alueBytes)\n      .array()");
+      return new UdsRequest(txId, rxId, requestBytes);
    }
 
    private static final Either readPriority$lambda$2(Bes2Gateway this$0, Bes2UdsDataPoint.IReadable $dp, byte[] it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($dp, "$dp");
-      Bes2DeSerializer var10000 = this$0.bes2DeSerializer;
-      Bes2UdsDataType var10001 = $dp.getTypeEnum();
+      Bes2DeSerializer deserializer = this$0.bes2DeSerializer;
+      Bes2UdsDataType dataType = $dp.getTypeEnum();
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      byte[] var3 = it;
-      int var4 = $dp.getResponseHeaderSize();
-      int var5 = it.length;
-      return var10000.deserialize(var10001, ArraysKt.copyOfRange((byte[])var3, var4, var5));
+      byte[] responseBytes = it;
+      int responseHeaderSize = $dp.getResponseHeaderSize();
+      int dataLength = it.length;
+      return deserializer.deserialize(dataType, ArraysKt.copyOfRange((byte[])responseBytes, responseHeaderSize, dataLength));
    }
 
    private static final void readPriority$lambda$3(Bes2Gateway this$0, Bes2UdsDataPoint.IReadable $dp, ErrorResult it) {
@@ -561,11 +561,11 @@ final var dp$f379 = dp;
    private static final Either callPriority$lambda$7(Bes2Gateway this$0, Bes2UdsDataPoint.ICallable $dp, byte[] it) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($dp, "$dp");
-      Bes2DeSerializer var10000 = this$0.bes2DeSerializer;
-      Bes2UdsDataType var10001 = $dp.getRetTypeEnum();
-      UdsCallResultTrimmer var10002 = this$0.dataExtractor;
+      Bes2DeSerializer deserializer = this$0.bes2DeSerializer;
+      Bes2UdsDataType retType = $dp.getRetTypeEnum();
+      UdsCallResultTrimmer resultTrimmer = this$0.dataExtractor;
       Intrinsics.checkNotNullExpressionValue(it, "it");
-      return var10000.deserialize(var10001, var10002.trimAnswer($dp, it));
+      return deserializer.deserialize(retType, resultTrimmer.trimAnswer($dp, it));
    }
 
    private static final void callPriority$lambda$8(Bes2Gateway this$0, Bes2UdsDataPoint.ICallable $dp, ErrorResult it) {
@@ -679,30 +679,30 @@ final var dp$f379 = dp;
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object callResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0;
-               Bes2UdsDataPoint.ICallable var10001 = this.$dp;
-               Object var10002 = this.$arg;
-               Continuation var10003 = this;
+               callResult = this.this$0;
+               Bes2UdsDataPoint.ICallable dataPoint = this.$dp;
+               Object arg = this.$arg;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = ((Bes2Gateway)var10000).callPriority(var10001, var10002, var10003);
-               if (var10000 == var2) {
-                  return var2;
+               callResult = ((Bes2Gateway)callResult).callPriority(dataPoint, arg, continuation);
+               if (callResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Bes2Gateway)$result;
+               callResult = (Bes2Gateway)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return callResult;
       }
 
       @NotNull
@@ -778,29 +778,29 @@ final var dp$f379 = dp;
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object readResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0;
-               Bes2UdsDataPoint.IReadable var10001 = this.$dp;
-               Continuation var10002 = this;
+               readResult = this.this$0;
+               Bes2UdsDataPoint.IReadable dataPoint = this.$dp;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = ((Bes2Gateway)var10000).readPriority(var10001, var10002);
-               if (var10000 == var2) {
-                  return var2;
+               readResult = ((Bes2Gateway)readResult).readPriority(dataPoint, continuation);
+               if (readResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Bes2Gateway)$result;
+               readResult = (Bes2Gateway)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return readResult;
       }
 
       @NotNull
@@ -909,30 +909,30 @@ final var dp$f379 = dp;
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object writeResult;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0;
-               Bes2UdsDataPoint.IWritable var10001 = this.$dp;
-               Object var10002 = this.$value;
-               Continuation var10003 = this;
+               writeResult = this.this$0;
+               Bes2UdsDataPoint.IWritable dataPoint = this.$dp;
+               Object value = this.$value;
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = ((Bes2Gateway)var10000).writePriority(var10001, var10002, var10003);
-               if (var10000 == var2) {
-                  return var2;
+               writeResult = ((Bes2Gateway)writeResult).writePriority(dataPoint, value, continuation);
+               if (writeResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = (Bes2Gateway)$result;
+               writeResult = (Bes2Gateway)$result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return writeResult;
       }
 
       @NotNull

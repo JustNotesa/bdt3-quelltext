@@ -126,17 +126,17 @@ public final class BikeConfigurationModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = BikeConfigurationModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BikeConfigurationModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BikeConfigurationModel.access$getJavaFx(this.this$0);
+               Function2 withContextBlock = new BikeConfigurationModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, withContextBlock, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -152,9 +152,9 @@ public final class BikeConfigurationModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeConfigurationModel.startSubscriptions$1 var3 = new BikeConfigurationModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object) var3;
+         BikeConfigurationModel.startSubscriptions$1 continuation = new BikeConfigurationModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable
@@ -249,17 +249,17 @@ public final class BikeConfigurationModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                boolean it = this.Z$0;
-               CoroutineContext var10000 = BikeConfigurationModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new BikeConfigurationModel.startSubscriptions$2.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext javaFxContext = BikeConfigurationModel.access$getJavaFx(this.this$0);
+               Function2 withContextBlock = new BikeConfigurationModel.startSubscriptions$2.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(javaFxContext, withContextBlock, continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -275,9 +275,9 @@ public final class BikeConfigurationModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BikeConfigurationModel.startSubscriptions$2 var3 = new BikeConfigurationModel.startSubscriptions$2(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object) var3;
+         BikeConfigurationModel.startSubscriptions$2 continuation = new BikeConfigurationModel.startSubscriptions$2(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable

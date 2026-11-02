@@ -311,14 +311,14 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
    }
 
    @NotNull
-   protected abstract TYPE_VARIANT doCalculateTypeVariant(@Nullable Bes2ComponentType var1);
+   protected abstract TYPE_VARIANT doCalculateTypeVariant(@Nullable Bes2ComponentType typ);
 
    private final String calculateProductName(EConnectedState con, Bes2ComponentType typ) {
       return !EConnectedState.Companion.isConnected(con) ? (String)null : this.doCalculateProductName(typ);
    }
 
    @Nullable
-   protected abstract String doCalculateProductName(@Nullable Bes2ComponentType var1);
+   protected abstract String doCalculateProductName(@Nullable Bes2ComponentType typ);
 
    protected final <K, L> void ifConnectedMapNotNull(
       @NotNull StateFlow<? extends K> source, @NotNull MutableStateFlow<L> target, @NotNull Function1<? super K, ? extends L> f
@@ -436,28 +436,28 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object result;
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               var10000 = this.this$0.getAdapter();
-               Continuation var10001 = this;
+               result = this.this$0.getAdapter();
+               Continuation continuation = this;
                this.label = 1;
-               var10000 = ((Bes2ComponentAdapter)var10000).clearAndReadErrorMemory(var10001);
-               if (var10000 == var2) {
-                  return var2;
+               result = ((Bes2ComponentAdapter)result).clearAndReadErrorMemory(continuation);
+               if (result == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               result = $result;
                break;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return result;
       }
 
       @NotNull
@@ -529,11 +529,11 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, K1 p2, K2 p3, @Nullable Continuation<? super L> p4) {
-         Bes2ComponentInformationService.ifConnectedMap$1 var5 = new Bes2ComponentInformationService.ifConnectedMap$1(this.$f, p4);
-         var5.L$0 = p1;
-         var5.L$1 = p2;
-         var5.L$2 = p3;
-         return var5.invokeSuspend(Unit.INSTANCE);
+         Bes2ComponentInformationService.ifConnectedMap$1 continuation = new Bes2ComponentInformationService.ifConnectedMap$1(this.$f, p4);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -581,9 +581,9 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ComponentInformationService.ifConnectedMap$2 var3 = new Bes2ComponentInformationService.ifConnectedMap$2(this.$target, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes2ComponentInformationService.ifConnectedMap$2 continuation = new Bes2ComponentInformationService.ifConnectedMap$2(this.$target, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -645,10 +645,10 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
 
       @Nullable
       public final Object invoke(@NotNull EConnectedState p1, @Nullable K p2, @Nullable Continuation<? super L> p3) {
-         Bes2ComponentInformationService.ifConnectedMapNotNull$1 var4 = new Bes2ComponentInformationService.ifConnectedMapNotNull$1(this.$f, p3);
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         Bes2ComponentInformationService.ifConnectedMapNotNull$1 continuation = new Bes2ComponentInformationService.ifConnectedMapNotNull$1(this.$f, p3);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -696,9 +696,9 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ComponentInformationService.ifConnectedMapNotNull$2 var3 = new Bes2ComponentInformationService.ifConnectedMapNotNull$2(this.$target, $completion);
-         var3.L$0 = value;
-         return var3;
+         Bes2ComponentInformationService.ifConnectedMapNotNull$2 continuation = new Bes2ComponentInformationService.ifConnectedMapNotNull$2(this.$target, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -846,12 +846,12 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
 
       @Nullable
       public final Object invoke(@Nullable Bes2ComponentType p1, @NotNull EConnectedState p2, @Nullable Continuation<? super TYPE_VARIANT> p3) {
-         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$1 var4 = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$1(
+         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$1 continuation = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$1(
             this.this$0, p3
          );
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -908,11 +908,11 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$2 var3 = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$2(
+         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$2 continuation = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$2(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return var3;
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable
@@ -976,12 +976,12 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
 
       @Nullable
       public final Object invoke(@Nullable Bes2ComponentType p1, @NotNull EConnectedState p2, @Nullable Continuation<? super String> p3) {
-         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$3 var4 = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$3(
+         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$3 continuation = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$3(
             this.this$0, p3
          );
-         var4.L$0 = p1;
-         var4.L$1 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1031,11 +1031,11 @@ public abstract class Bes2ComponentInformationService<T extends Bes2ComponentAda
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$4 var3 = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$4(
+         Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$4 continuation = new Bes2ComponentInformationService.initTypeVariantAndProductNameCalculation$4(
             this.this$0, $completion
          );
-         var3.L$0 = value;
-         return var3;
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

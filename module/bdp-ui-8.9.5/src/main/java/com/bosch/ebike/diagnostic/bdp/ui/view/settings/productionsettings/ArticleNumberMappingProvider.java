@@ -129,6 +129,6 @@ public class ArticleNumberMappingProvider {
    }
 
    public interface ArticleNumberToConfigurationIdMapper {
-      Map<Long, String> map(String var1);
+      Map<Long, String> map(String articleNumber);
    }
 }

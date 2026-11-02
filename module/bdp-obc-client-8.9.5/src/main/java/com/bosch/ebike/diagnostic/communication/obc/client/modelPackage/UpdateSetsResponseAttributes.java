@@ -153,36 +153,36 @@ public final class UpdateSetsResponseAttributes {
    }
 
    public UpdateSetsResponseAttributes(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      UUID var5,
-      String var6,
-      String var7,
-      UpdateSetsResponseAttributes.ReleaseState var8,
-      OffsetDateTime var9,
-      int var10,
-      UpdateSetsResponseAttributesSoftware var11,
-      Boolean var12,
-      UpdateSetsResponseAttributesApplications var13,
-      int var14,
-      DefaultConstructorMarker var15
+      String name,
+      String minimumBdpVersion,
+      String minimumAndroidBikeAppVersion,
+      String minimumIosBikeAppVersion,
+      UUID bikeId,
+      String language,
+      String localizedDescription,
+      UpdateSetsResponseAttributes.ReleaseState releaseState,
+      OffsetDateTime releaseStateChangedAt,
+      int releaseIndex,
+      UpdateSetsResponseAttributesSoftware software,
+      Boolean minimumClientVersionSatisfied,
+      UpdateSetsResponseAttributesApplications applications,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         var5,
-         var6,
-         var7,
-         var8,
-         var9,
-         var10,
-         var11,
-         (Boolean)((var14 & 2048) != 0 ? null : var12),
-         (UpdateSetsResponseAttributesApplications)((var14 & 4096) != 0 ? null : var13)
+         name,
+         minimumBdpVersion,
+         minimumAndroidBikeAppVersion,
+         minimumIosBikeAppVersion,
+         bikeId,
+         language,
+         localizedDescription,
+         releaseState,
+         releaseStateChangedAt,
+         releaseIndex,
+         software,
+         (Boolean)((mask & 2048) != 0 ? null : minimumClientVersionSatisfied),
+         (UpdateSetsResponseAttributesApplications)((mask & 4096) != 0 ? null : applications)
       );
    }
 
@@ -358,76 +358,90 @@ public final class UpdateSetsResponseAttributes {
    }
 
    public static UpdateSetsResponseAttributes copy$default(
-      UpdateSetsResponseAttributes var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      UUID var5,
-      String var6,
-      String var7,
-      UpdateSetsResponseAttributes.ReleaseState var8,
-      OffsetDateTime var9,
-      int var10,
-      UpdateSetsResponseAttributesSoftware var11,
-      Boolean var12,
-      UpdateSetsResponseAttributesApplications var13,
-      int var14,
-      Object var15
+      UpdateSetsResponseAttributes self,
+      String name,
+      String minimumBdpVersion,
+      String minimumAndroidBikeAppVersion,
+      String minimumIosBikeAppVersion,
+      UUID bikeId,
+      String language,
+      String localizedDescription,
+      UpdateSetsResponseAttributes.ReleaseState releaseState,
+      OffsetDateTime releaseStateChangedAt,
+      int releaseIndex,
+      UpdateSetsResponseAttributesSoftware software,
+      Boolean minimumClientVersionSatisfied,
+      UpdateSetsResponseAttributesApplications applications,
+      int mask,
+      Object marker
    ) {
-      if ((var14 & 1) != 0) {
-         var1 = var0.name;
+      if ((mask & 1) != 0) {
+         name = self.name;
       }
 
-      if ((var14 & 2) != 0) {
-         var2 = var0.minimumBdpVersion;
+      if ((mask & 2) != 0) {
+         minimumBdpVersion = self.minimumBdpVersion;
       }
 
-      if ((var14 & 4) != 0) {
-         var3 = var0.minimumAndroidBikeAppVersion;
+      if ((mask & 4) != 0) {
+         minimumAndroidBikeAppVersion = self.minimumAndroidBikeAppVersion;
       }
 
-      if ((var14 & 8) != 0) {
-         var4 = var0.minimumIosBikeAppVersion;
+      if ((mask & 8) != 0) {
+         minimumIosBikeAppVersion = self.minimumIosBikeAppVersion;
       }
 
-      if ((var14 & 16) != 0) {
-         var5 = var0.bikeId;
+      if ((mask & 16) != 0) {
+         bikeId = self.bikeId;
       }
 
-      if ((var14 & 32) != 0) {
-         var6 = var0.language;
+      if ((mask & 32) != 0) {
+         language = self.language;
       }
 
-      if ((var14 & 64) != 0) {
-         var7 = var0.localizedDescription;
+      if ((mask & 64) != 0) {
+         localizedDescription = self.localizedDescription;
       }
 
-      if ((var14 & 128) != 0) {
-         var8 = var0.releaseState;
+      if ((mask & 128) != 0) {
+         releaseState = self.releaseState;
       }
 
-      if ((var14 & 256) != 0) {
-         var9 = var0.releaseStateChangedAt;
+      if ((mask & 256) != 0) {
+         releaseStateChangedAt = self.releaseStateChangedAt;
       }
 
-      if ((var14 & 512) != 0) {
-         var10 = var0.releaseIndex;
+      if ((mask & 512) != 0) {
+         releaseIndex = self.releaseIndex;
       }
 
-      if ((var14 & 1024) != 0) {
-         var11 = var0.software;
+      if ((mask & 1024) != 0) {
+         software = self.software;
       }
 
-      if ((var14 & 2048) != 0) {
-         var12 = var0.minimumClientVersionSatisfied;
+      if ((mask & 2048) != 0) {
+         minimumClientVersionSatisfied = self.minimumClientVersionSatisfied;
       }
 
-      if ((var14 & 4096) != 0) {
-         var13 = var0.applications;
+      if ((mask & 4096) != 0) {
+         applications = self.applications;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13);
+      return self.copy(
+         name,
+         minimumBdpVersion,
+         minimumAndroidBikeAppVersion,
+         minimumIosBikeAppVersion,
+         bikeId,
+         language,
+         localizedDescription,
+         releaseState,
+         releaseStateChangedAt,
+         releaseIndex,
+         software,
+         minimumClientVersionSatisfied,
+         applications
+      );
    }
 
    @NotNull
@@ -483,34 +497,34 @@ public final class UpdateSetsResponseAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetsResponseAttributes var2)) {
+      } else if (!(other instanceof UpdateSetsResponseAttributes otherUpdateSetsResponseAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherUpdateSetsResponseAttributes.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minimumBdpVersion, var2.minimumBdpVersion)) {
+      } else if (!Intrinsics.areEqual(this.minimumBdpVersion, otherUpdateSetsResponseAttributes.minimumBdpVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minimumAndroidBikeAppVersion, var2.minimumAndroidBikeAppVersion)) {
+      } else if (!Intrinsics.areEqual(this.minimumAndroidBikeAppVersion, otherUpdateSetsResponseAttributes.minimumAndroidBikeAppVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.minimumIosBikeAppVersion, var2.minimumIosBikeAppVersion)) {
+      } else if (!Intrinsics.areEqual(this.minimumIosBikeAppVersion, otherUpdateSetsResponseAttributes.minimumIosBikeAppVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeId, var2.bikeId)) {
+      } else if (!Intrinsics.areEqual(this.bikeId, otherUpdateSetsResponseAttributes.bikeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.language, var2.language)) {
+      } else if (!Intrinsics.areEqual(this.language, otherUpdateSetsResponseAttributes.language)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.localizedDescription, var2.localizedDescription)) {
+      } else if (!Intrinsics.areEqual(this.localizedDescription, otherUpdateSetsResponseAttributes.localizedDescription)) {
          return false;
-      } else if (this.releaseState != var2.releaseState) {
+      } else if (this.releaseState != otherUpdateSetsResponseAttributes.releaseState) {
          return false;
-      } else if (!Intrinsics.areEqual(this.releaseStateChangedAt, var2.releaseStateChangedAt)) {
+      } else if (!Intrinsics.areEqual(this.releaseStateChangedAt, otherUpdateSetsResponseAttributes.releaseStateChangedAt)) {
          return false;
-      } else if (this.releaseIndex != var2.releaseIndex) {
+      } else if (this.releaseIndex != otherUpdateSetsResponseAttributes.releaseIndex) {
          return false;
-      } else if (!Intrinsics.areEqual(this.software, var2.software)) {
+      } else if (!Intrinsics.areEqual(this.software, otherUpdateSetsResponseAttributes.software)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.minimumClientVersionSatisfied, var2.minimumClientVersionSatisfied)
+         return !Intrinsics.areEqual(this.minimumClientVersionSatisfied, otherUpdateSetsResponseAttributes.minimumClientVersionSatisfied)
             ? false
-            : Intrinsics.areEqual(this.applications, var2.applications);
+            : Intrinsics.areEqual(this.applications, otherUpdateSetsResponseAttributes.applications);
       }
    }
 

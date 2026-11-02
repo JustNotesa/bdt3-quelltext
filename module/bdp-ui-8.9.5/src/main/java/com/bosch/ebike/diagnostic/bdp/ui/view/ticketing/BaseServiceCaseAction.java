@@ -240,9 +240,9 @@ public abstract class BaseServiceCaseAction extends Action {
          LOGGER.info("Cancel button clicked!");
          this.cancellingUpload = true;
          if (this.subscribableProgress != null) {
-            SubscribableProgress var10000 = this.subscribableProgress;
+            SubscribableProgress progressValue = this.subscribableProgress;
             Intrinsics.checkNotNull(this.subscribableProgress);
-            var10000.abort();
+            progressValue.abort();
          }
       }
    }
@@ -251,19 +251,19 @@ public abstract class BaseServiceCaseAction extends Action {
       if (this.getServiceCaseMethod() != null) {
          Map bctBbpData = this.serviceCaseDataCollector.getBctBbpDataProperty().get();
          Map metaData = this.serviceCaseDataCollector.getMetaDataProperty().get();
-         Bus var10000 = this.bus;
-         Methods var10001 = this.getServiceCaseMethod();
-         Intrinsics.checkNotNull(var10001);
-         var10000.rpcAsync(
-            var10001,
+         Bus busValue = this.bus;
+         Methods serviceCaseMethod = this.getServiceCaseMethod();
+         Intrinsics.checkNotNull(serviceCaseMethod);
+         busValue.rpcAsync(
+            serviceCaseMethod,
             new CaseParameters(dealerReportJson, bctBbpData, metaData, this::handleServiceCaseUri),
             new BaseServiceCaseAction.initiateServiceCase$2(this, submittingPopup)
          );
       } else {
          LOGGER.warn("Service case method was null.");
-         Either var10002 = Either.left(new ErrorMessage("Service case method was null."));
-         Intrinsics.checkNotNullExpressionValue(var10002, "left(ErrorResult.ErrorMe\u2026 case method was null.\"))");
-         this.handleInitiateServiceCaseResult(submittingPopup, var10002);
+         Either errorResult = Either.left(new ErrorMessage("Service case method was null."));
+         Intrinsics.checkNotNullExpressionValue(errorResult, "left(ErrorResult.ErrorMe\u2026 case method was null.\"))");
+         this.handleInitiateServiceCaseResult(submittingPopup, errorResult);
       }
    }
 
@@ -305,9 +305,9 @@ public abstract class BaseServiceCaseAction extends Action {
    }
 
    private final String getBdpVersion() {
-      String var10000 = this.bus.rpcSync(GetCurrentBdpVersion.INSTANCE).orElse(new Semver("0.0.0")).toString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus.rpcSync(BdpVersion.M\u2026mver(\"0.0.0\")).toString()");
-      return var10000;
+      String bdpVersion = this.bus.rpcSync(GetCurrentBdpVersion.INSTANCE).orElse(new Semver("0.0.0")).toString();
+      Intrinsics.checkNotNullExpressionValue(bdpVersion, "bus.rpcSync(BdpVersion.M\u2026mver(\"0.0.0\")).toString()");
+      return bdpVersion;
    }
 
    private final AccessToken getAccessToken() {
@@ -335,9 +335,9 @@ public abstract class BaseServiceCaseAction extends Action {
          LOGGER.warn("Error in ticket: {}", e);
          this.abortedCase(submittingPopup);
       } else {
-         Pair var6 = (Pair)either.getRight();
-         SubscribableProgress first = (SubscribableProgress)var6.component1();
-         URI uriForBrowser = (URI)var6.component2();
+         Pair progressAndUri = (Pair)either.getRight();
+         SubscribableProgress first = (SubscribableProgress)progressAndUri.component1();
+         URI uriForBrowser = (URI)progressAndUri.component2();
          this.subscribableProgress = first;
          this.manageSubscribableProgress(submittingPopup, uriForBrowser);
       }
@@ -345,22 +345,22 @@ public abstract class BaseServiceCaseAction extends Action {
 
    private final void manageSubscribableProgress(BdPopupControl<Boolean> submittingPopup, URI uriForBrowser) {
       if (this.cancellingUpload) {
-         SubscribableProgress var10000 = this.subscribableProgress;
+         SubscribableProgress progressValue = this.subscribableProgress;
          Intrinsics.checkNotNull(this.subscribableProgress);
-         var10000.abort();
+         progressValue.abort();
       }
 
-      SubscribableProgress var3 = this.subscribableProgress;
+      SubscribableProgress progressValue = this.subscribableProgress;
       Intrinsics.checkNotNull(this.subscribableProgress);
-      var3.subscribeAndReadProgress(BaseServiceCaseAction::manageSubscribableProgress$lambda$4);
-      var3 = this.subscribableProgress;
+      progressValue.subscribeAndReadProgress(BaseServiceCaseAction::manageSubscribableProgress$lambda$4);
+      progressValue = this.subscribableProgress;
       Intrinsics.checkNotNull(this.subscribableProgress);
-      var3.subscribeAndReadCompleted(
+      progressValue.subscribeAndReadCompleted(
          (Consumer<Boolean>)(isCompleted) -> manageSubscribableProgress$lambda$5(this, submittingPopup, uriForBrowser, isCompleted)
       );
-      var3 = this.subscribableProgress;
+      progressValue = this.subscribableProgress;
       Intrinsics.checkNotNull(this.subscribableProgress);
-      var3.subscribeAndReadAborted((Consumer<ErrorResult>)(aborted) -> manageSubscribableProgress$lambda$6(this, submittingPopup, aborted));
+      progressValue.subscribeAndReadAborted((Consumer<ErrorResult>)(aborted) -> manageSubscribableProgress$lambda$6(this, submittingPopup, aborted));
    }
 
    private final void abortedCase(BdPopupControl<Boolean> submittingPopup) {
@@ -437,9 +437,9 @@ public abstract class BaseServiceCaseAction extends Action {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($submittingPopup, "$submittingPopup");
       if (Intrinsics.areEqual(Boolean.TRUE, isCompleted)) {
-         SubscribableProgress var10000 = this$0.subscribableProgress;
+         SubscribableProgress progressValue = this$0.subscribableProgress;
          Intrinsics.checkNotNull(this$0.subscribableProgress);
-         if (!var10000.isAborted()) {
+         if (!progressValue.isAborted()) {
             $submittingPopup.close(false);
             if (!this$0.settings.get(Setting.EnableEmbeddedBrowser)) {
                this$0.createAndShowSubmitAttachmentSuccessfulPopup($uriForBrowser);

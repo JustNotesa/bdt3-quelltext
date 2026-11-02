@@ -232,9 +232,9 @@ public final class ComponentUpdateCheckModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateCheckModel.startSubscriptions$1 var3 = new ComponentUpdateCheckModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object) var3;
+         ComponentUpdateCheckModel.startSubscriptions$1 continuation = new ComponentUpdateCheckModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object) continuation;
       }
 
       @Nullable

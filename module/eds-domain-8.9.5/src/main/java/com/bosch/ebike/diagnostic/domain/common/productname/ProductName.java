@@ -93,12 +93,12 @@ public sealed interface ProductName permits ProductName.Given, ProductName.NotAv
          return new ProductName.Given(name);
       }
 
-      public static ProductName.Given copy$default(ProductName.Given var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.name;
+      public static ProductName.Given copy$default(ProductName.Given this$0, String name, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            name = this$0.name;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(name);
       }
 
       @Override
@@ -111,7 +111,7 @@ public sealed interface ProductName permits ProductName.Given, ProductName.NotAv
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof ProductName.Given var2) ? false : Intrinsics.areEqual(this.name, var2.name);
+            return !(other instanceof ProductName.Given otherGiven) ? false : Intrinsics.areEqual(this.name, otherGiven.name);
          }
       }
    }

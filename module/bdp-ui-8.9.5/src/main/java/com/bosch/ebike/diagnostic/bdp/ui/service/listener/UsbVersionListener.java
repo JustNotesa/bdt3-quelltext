@@ -89,10 +89,10 @@ public final class UsbVersionListener extends AbstractService {
    }
 
    private final BdPopupControl<Void> getPopup() {
-      Lazy var1 = this.popup$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-popup>(...)");
-      return (BdPopupControl<Void>)var10000;
+      Lazy popupDelegate = this.popup$delegate;
+      Object popupValue = popupDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(popupValue, "<get-popup>(...)");
+      return (BdPopupControl<Void>)popupValue;
    }
 
    @Override
@@ -195,9 +195,9 @@ public final class UsbVersionListener extends AbstractService {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         UsbVersionListener.doInit$1 var3 = new UsbVersionListener.doInit$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         UsbVersionListener.doInit$1 continuation = new UsbVersionListener.doInit$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

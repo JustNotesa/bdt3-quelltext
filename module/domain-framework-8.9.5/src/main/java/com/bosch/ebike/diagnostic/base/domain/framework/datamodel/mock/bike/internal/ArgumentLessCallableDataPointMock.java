@@ -102,19 +102,19 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
    @NotNull
    @Override
    public CompletableFuture<R> callFuture() {
-      Function1 var10000 = this.getFutureCallback();
-      if (var10000 != null) {
-         Function1 it = var10000;
-         CompletableFuture var6 = (CompletableFuture)it.invoke(Unit.INSTANCE);
-         if (var6 != null) {
-            return var6;
+      Function1 callback = this.getFutureCallback();
+      if (callback != null) {
+         Function1 it = callback;
+         CompletableFuture callbackFuture = (CompletableFuture)it.invoke(Unit.INSTANCE);
+         if (callbackFuture != null) {
+            return callbackFuture;
          }
       }
 
-      CompletableFuture var1 = new CompletableFuture();
-      CompletableFuture f = var1;
+      CompletableFuture pendingFuture = new CompletableFuture();
+      CompletableFuture f = pendingFuture;
       this.getPendingFutures().add(new ArgumentLessCallableDataPointMock.callFuture$2$1<>(f));
-      return var1;
+      return pendingFuture;
    }
 
    @Nullable
@@ -125,50 +125,50 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
 
    // $VF: Handled exception range with multiple entry points by splitting it
    // $VF: Duplicated exception handlers to handle obfuscated exceptions
-   static Object invoke$KLykuaI$suspendImpl(ArgumentLessCallableDataPointMock $this, long timeout, int var3, Continuation var4) {
+   static Object invoke$KLykuaI$suspendImpl(ArgumentLessCallableDataPointMock $this, long timeout, int maxAttempts, Continuation $completion) {
       ArgumentLessCallableDataPointMock.invoke$1 $continuation;
       label33: {
-         if (var4 instanceof ArgumentLessCallableDataPointMock.invoke$1) {
-            $continuation = (ArgumentLessCallableDataPointMock.invoke$1)var4;
+         if ($completion instanceof ArgumentLessCallableDataPointMock.invoke$1) {
+            $continuation = (ArgumentLessCallableDataPointMock.invoke$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new ArgumentLessCallableDataPointMock.invoke$1($this, var4);
+         $continuation = new ArgumentLessCallableDataPointMock.invoke$1($this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var13 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object value;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
 
             try {
-               long var6 = timeout;
-               int var8 = KotlinBruecke.Duration_getNanosecondsComponent$impl(var6);
-               long var9 = KotlinBruecke.Duration_getInWholeSeconds$impl(var6);
-               var10000 = Duration.ofSeconds(var9, var8);
-               Intrinsics.checkNotNullExpressionValue(var10000, "toJavaDuration-LRDsOJo");
-               Function2 var10001 = new ArgumentLessCallableDataPointMock.invoke$result$1($this, null);
+               long timeoutMillis = timeout;
+               int nanoseconds = KotlinBruecke.Duration_getNanosecondsComponent$impl(timeoutMillis);
+               long wholeSeconds = KotlinBruecke.Duration_getInWholeSeconds$impl(timeoutMillis);
+               value = Duration.ofSeconds(wholeSeconds, nanoseconds);
+               Intrinsics.checkNotNullExpressionValue(value, "toJavaDuration-LRDsOJo");
+               Function2 block = new ArgumentLessCallableDataPointMock.invoke$result$1($this, null);
                $continuation.label = 1;
-               var10000 = TimeKt.withTimeout((Duration)var10000, var10001, $continuation);
-            } catch (TimeoutCancellationException var16) {
+               value = TimeKt.withTimeout((Duration)value, block, $continuation);
+            } catch (TimeoutCancellationException timeoutException) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
 
-            if (var10000 == var13) {
-               return var13;
+            if (value == suspendedResult) {
+               return suspendedResult;
             }
             break;
          case 1:
             try {
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               value = $result;
                break;
-            } catch (TimeoutCancellationException var15) {
+            } catch (TimeoutCancellationException timeoutException) {
                return new Failure(ResponseMessageStatusCode.TIMEOUT);
             }
          default:
@@ -176,9 +176,9 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       }
 
       try {
-         Object result = var10000;
+         Object result = value;
          return new Success<>(result);
-      } catch (TimeoutCancellationException var14) {
+      } catch (TimeoutCancellationException timeoutException) {
          return new Failure(ResponseMessageStatusCode.TIMEOUT);
       }
    }
@@ -272,39 +272,39 @@ public class ArgumentLessCallableDataPointMock<R> extends CallableDataPointMock<
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var7 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-         Object var10000;
+         Object suspendedResult = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object value;
          switch (this.label) {
             case 0: {
                ResultKt.throwOnFailure($result);
                // Kotlin kennt keine geprüften Ausnahmen: unverändert weiterwerfen (sneakyThrow)
                try {
-                  var10000 = FieldUtils.readField(this.this$0.getAppGateway(), "scope", true);
+                  value = FieldUtils.readField(this.this$0.getAppGateway(), "scope", true);
                } catch (IllegalAccessException e) {
                   throw sneakyThrow(e);
                }
-               Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
-               CoroutineScope scope = (CoroutineScope)var10000;
-               ArgumentLessCallableDataPointMock var4 = this.this$0;
-               CompletableFuture future = var4.callFuture();
-               var10000 = future;
+               Intrinsics.checkNotNull(value, "null cannot be cast to non-null type kotlinx.coroutines.CoroutineScope");
+               CoroutineScope scope = (CoroutineScope)value;
+               ArgumentLessCallableDataPointMock mock = this.this$0;
+               CompletableFuture future = mock.callFuture();
+               value = future;
                this.label = 1;
-               var10000 = FutureKt.await((CompletionStage)var10000, this);
-               if (var10000 == var7) {
-                  return var7;
+               value = FutureKt.await((CompletionStage)value, this);
+               if (value == suspendedResult) {
+                  return suspendedResult;
                }
                break;
             }
             case 1: {
                ResultKt.throwOnFailure($result);
-               var10000 = $result;
+               value = $result;
                break;
             }
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
          }
 
-         return var10000;
+         return value;
       }
 
       @NotNull

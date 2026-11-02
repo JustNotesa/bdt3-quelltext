@@ -51,11 +51,11 @@ public abstract class ProductionStepViewModel implements BdViewModel {
       this.popupInConfigurationBrowser.set(popupInConfigurationBrowser);
    }
 
-   public abstract void reset(boolean var1);
+   public abstract void reset(boolean forceReset);
 
    public abstract List<String> getInputs();
 
-   public abstract InputValidationResult onAnyInputChanged(List<String> var1, ProductionStepProperty.ProductionStep var2);
+   public abstract InputValidationResult onAnyInputChanged(List<String> allInputs, ProductionStepProperty.ProductionStep focussedProductionStep);
 
    public ProductionStepOwner getOwner() {
       return this.owner;

@@ -74,16 +74,16 @@ public final class CertificateAuthorityResponse {
       return new CertificateAuthorityResponse(ownerId, certificate);
    }
 
-   public static CertificateAuthorityResponse copy$default(CertificateAuthorityResponse var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.ownerId;
+   public static CertificateAuthorityResponse copy$default(CertificateAuthorityResponse self, String ownerId, String certificate, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         ownerId = self.ownerId;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.certificate;
+      if ((mask & 2) != 0) {
+         certificate = self.certificate;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(ownerId, certificate);
    }
 
    @NotNull
@@ -102,10 +102,10 @@ public final class CertificateAuthorityResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CertificateAuthorityResponse var2)) {
+      } else if (!(other instanceof CertificateAuthorityResponse otherCertificateAuthorityResponse)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.ownerId, var2.ownerId) ? false : Intrinsics.areEqual(this.certificate, var2.certificate);
+         return !Intrinsics.areEqual(this.ownerId, otherCertificateAuthorityResponse.ownerId) ? false : Intrinsics.areEqual(this.certificate, otherCertificateAuthorityResponse.certificate);
       }
    }
 }

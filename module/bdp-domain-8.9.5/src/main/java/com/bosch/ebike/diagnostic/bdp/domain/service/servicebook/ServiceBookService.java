@@ -222,20 +222,20 @@ public final class ServiceBookService {
                ((BikeIdChanged)bikeSession).getOldBikeId(),
                ((BikeIdChanged)bikeSession).getBikeId()
             );
-            Map var4 = this.unsavedEntriesMap;
-            UUID var5 = ((BikeIdChanged)bikeSession).getBikeId();
+            Map unsavedEntriesMapLocal = this.unsavedEntriesMap;
+            UUID newBikeId = ((BikeIdChanged)bikeSession).getBikeId();
             Iterable $this$map$iv = unconvertedUnsavedEntries;
             Iterable $this$mapTo$iv$iv = $this$map$iv;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
             for (Object item$iv$iv : $this$mapTo$iv$iv) {
                ServiceBookEntry it = (ServiceBookEntry)item$iv$iv;
-               Collection var16 = destination$iv$iv;
-               var16.add(Companion.adaptBikeId(it, ((BikeIdChanged)bikeSession).getBikeId()));
+               Collection destinationCollection = destination$iv$iv;
+               destinationCollection.add(Companion.adaptBikeId(it, ((BikeIdChanged)bikeSession).getBikeId()));
             }
 
-            List var6 = TypeIntrinsics.asMutableList((List)destination$iv$iv);
-            var4.put(var5, var6);
+            List adaptedEntries = TypeIntrinsics.asMutableList((List)destination$iv$iv);
+            unsavedEntriesMapLocal.put(newBikeId, adaptedEntries);
             this.unsavedEntriesMap.remove(((BikeIdChanged)bikeSession).getOldBikeId());
          }
       }
@@ -248,38 +248,38 @@ public final class ServiceBookService {
    public final UUID evaluateIdOfLastMissingSystemWithUnsavedEntries() {
       LinkedList ids = this.evaluateIdsOfMissingSystemsWithUnsavedEntries();
 
-      UUID var2;
+      UUID lastSystemId;
       try {
-         var2 = (UUID)ids.getLast();
+         lastSystemId = (UUID)ids.getLast();
       } catch (NoSuchElementException e) {
-         var2 = (UUID)null;
+         lastSystemId = (UUID)null;
       }
 
-      return var2;
+      return lastSystemId;
    }
 
    @NotNull
    public final LinkedList<UUID> evaluateIdsOfMissingSystemsWithUnsavedEntries() {
-      Object var10000 = this.unsavedEntriesMap
+      Object missingSystemIds = this.unsavedEntriesMap
          .entrySet()
          .stream()
          .filter(x$0 -> ServiceBookService.evaluateIdsOfMissingSystemsWithUnsavedEntries$lambda$1(this, (Entry)x$0))
          .map(ServiceBookService::evaluateIdsOfMissingSystemsWithUnsavedEntries$lambda$2)
          .collect(Collectors.toCollection(LinkedList::new));
-      Intrinsics.checkNotNullExpressionValue(var10000, "unsavedEntriesMap.entrie\u2026Collection(::LinkedList))");
-      return (LinkedList<UUID>)var10000;
+      Intrinsics.checkNotNullExpressionValue(missingSystemIds, "unsavedEntriesMap.entrie\u2026Collection(::LinkedList))");
+      return (LinkedList<UUID>)missingSystemIds;
    }
 
    public final boolean isConsentGranted(@Nullable UUID systemId) {
-      boolean var2;
+      boolean consentGranted;
       if (systemId != null) {
-         Boolean var10000 = this.consentGrantedMap.get(systemId);
-         var2 = var10000 != null ? var10000 : false;
+         Boolean consentGrantedValue = this.consentGrantedMap.get(systemId);
+         consentGranted = consentGrantedValue != null ? consentGrantedValue : false;
       } else {
-         var2 = false;
+         consentGranted = false;
       }
 
-      return var2;
+      return consentGranted;
    }
 
    @NotNull
@@ -287,17 +287,17 @@ public final class ServiceBookService {
       UUID currSystemId = this.bikeSession.getBikeId();
       if (currSystemId == null) {
          LOGGER.error("GRANT CONSENT failed: system id was null");
-         Either var2 = Either.left(new ServiceBookAddress.Errors.SystemIdWasNull("System ID was null"));
-         Intrinsics.checkNotNullExpressionValue(var2, "left(ServiceBookAddress.\u2026ll(\"System ID was null\"))");
-         return var2;
+         Either systemIdNullLeftResult = Either.left(new ServiceBookAddress.Errors.SystemIdWasNull("System ID was null"));
+         Intrinsics.checkNotNullExpressionValue(systemIdNullLeftResult, "left(ServiceBookAddress.\u2026ll(\"System ID was null\"))");
+         return systemIdNullLeftResult;
       } else {
          this.consentGrantedMap.put(currSystemId, true);
          LOGGER.info("CONSENT GRANTED: for system {}", this.bikeSession.getBikeId());
          this.fireChange();
          this.fetchEntriesForCurrentBikeFromCloudAsync();
-         Either var10000 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
-         return var10000;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         return rightResult;
       }
    }
 
@@ -309,40 +309,40 @@ public final class ServiceBookService {
          Either entrySystemIdResult = Companion.extractSystemId(serviceBookEntry);
          if (entrySystemIdResult.isLeft()) {
             LOGGER.error("ADD/REPLACE failed: unsaved entry {}", Companion.entryToString(serviceBookEntry));
-            Either var16 = Either.left(entrySystemIdResult.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var16, "left(entrySystemIdResult.left)");
-            return var16;
+            Either entrySystemIdLeftResult = Either.left(entrySystemIdResult.getLeft());
+            Intrinsics.checkNotNullExpressionValue(entrySystemIdLeftResult, "left(entrySystemIdResult.left)");
+            return entrySystemIdLeftResult;
          }
 
-         Object var12 = entrySystemIdResult.getRight();
-         Intrinsics.checkNotNullExpressionValue(var12, "entrySystemIdResult.right");
-         UUID entrySystemId = (UUID)var12;
+         Object rawValue = entrySystemIdResult.getRight();
+         Intrinsics.checkNotNullExpressionValue(rawValue, "entrySystemIdResult.right");
+         UUID entrySystemId = (UUID)rawValue;
          Map $this$getOrPut$iv = this.unsavedEntriesMap;
          Object value$iv = $this$getOrPut$iv.get(entrySystemId);
          if (value$iv == null) {
             Object answer$iv = new ArrayList();
             $this$getOrPut$iv.put(entrySystemId, answer$iv);
-            var12 = answer$iv;
+            rawValue = answer$iv;
          } else {
-            var12 = value$iv;
+            rawValue = value$iv;
          }
 
-         List unsavedEntries = (List)var12;
+         List unsavedEntries = (List)rawValue;
          String addOrReplace = CollectionsKt.removeAll(unsavedEntries, new ServiceBookService.addOrReplaceUnsavedEntry$addOrReplace$1(serviceBookEntry))
             ? "REPLACED"
             : "ADDED";
          unsavedEntries.add(serviceBookEntry);
-         Logger var14 = LOGGER;
-         Object[] var10 = new Object[]{addOrReplace, Companion.entryToString(serviceBookEntry), entrySystemId};
-         var14.info("{}: unsaved entry {} for system {}", var10);
+         Logger logger = LOGGER;
+         Object[] logArguments = new Object[]{addOrReplace, Companion.entryToString(serviceBookEntry), entrySystemId};
+         logger.info("{}: unsaved entry {} for system {}", logArguments);
          this.fireChange();
-         Either var15 = Either.right(Unit.INSTANCE);
-         Intrinsics.checkNotNullExpressionValue(var15, "right(Unit)");
-         return var15;
+         Either rightResult = Either.right(Unit.INSTANCE);
+         Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+         return rightResult;
       } else {
-         Either var10000 = Either.left(new Forbidden("No permission to add/replace service book entries"));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
-         return var10000;
+         Either forbiddenResult = Either.left(new Forbidden("No permission to add/replace service book entries"));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
+         return forbiddenResult;
       }
    }
 
@@ -357,21 +357,21 @@ public final class ServiceBookService {
          if (entrySystemIdResult.isLeft()) {
             LOGGER.error("REMOVE failed: unsaved entry {}", Companion.entryToString(entryToBeRemoved));
             fireChangeIfNeeded.run();
-            Either var10 = Either.left(entrySystemIdResult.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var10, "left(entrySystemIdResult.left)");
-            return var10;
+            Either entrySystemIdLeftResult = Either.left(entrySystemIdResult.getLeft());
+            Intrinsics.checkNotNullExpressionValue(entrySystemIdLeftResult, "left(entrySystemIdResult.left)");
+            return entrySystemIdLeftResult;
          }
 
-         Object var10000 = entrySystemIdResult.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "entrySystemIdResult.right");
-         UUID entrySystemId = (UUID)var10000;
+         Object entrySystemIdRight = entrySystemIdResult.getRight();
+         Intrinsics.checkNotNullExpressionValue(entrySystemIdRight, "entrySystemIdResult.right");
+         UUID entrySystemId = (UUID)entrySystemIdRight;
          List unsavedEntries = this.unsavedEntriesMap.get(entrySystemId);
          if (unsavedEntries == null || !unsavedEntries.remove(entryToBeRemoved)) {
             LOGGER.error("REMOVE failed: unsaved entry {} for system {}: was not present", Companion.entryToString(entryToBeRemoved), entrySystemId);
             fireChangeIfNeeded.run();
-            Either var9 = Either.left(new ServiceBookAddress.Errors.EntryWasNotPresent(entryToBeRemoved));
-            Intrinsics.checkNotNullExpressionValue(var9, "left(ServiceBookAddress.\u2026resent(entryToBeRemoved))");
-            return var9;
+            Either entryNotPresentLeftResult = Either.left(new ServiceBookAddress.Errors.EntryWasNotPresent(entryToBeRemoved));
+            Intrinsics.checkNotNullExpressionValue(entryNotPresentLeftResult, "left(ServiceBookAddress.\u2026resent(entryToBeRemoved))");
+            return entryNotPresentLeftResult;
          }
 
          removedEntries.add(entryToBeRemoved);
@@ -383,38 +383,38 @@ public final class ServiceBookService {
       }
 
       fireChangeIfNeeded.run();
-      Either var11 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var11, "right(Unit)");
-      return var11;
+      Either rightResult = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+      return rightResult;
    }
 
    @NotNull
    public final List<ServiceBookEntry> getUnsavedEntriesSnapshot(@Nullable UUID systemId) {
-      List var3;
+      List entries;
       if (systemId != null) {
-         var3 = this.unsavedEntriesMap.get(systemId);
-         if (var3 != null) {
-            var3 = Util.toImmutableList(var3);
-            if (var3 != null) {
-               return var3;
+         entries = this.unsavedEntriesMap.get(systemId);
+         if (entries != null) {
+            entries = Util.toImmutableList(entries);
+            if (entries != null) {
+               return entries;
             }
          }
 
-         var3 = CollectionsKt.emptyList();
+         entries = CollectionsKt.emptyList();
       } else {
-         var3 = CollectionsKt.emptyList();
+         entries = CollectionsKt.emptyList();
       }
 
-      return var3;
+      return entries;
    }
 
    @NotNull
    public final List<ServiceBookEntry> getUnsavedEntriesSnapshotOfCurrentBike() {
-      List var10000 = this.unsavedEntriesMap.get(this.bikeSession.getBikeId());
-      if (var10000 != null) {
-         var10000 = Util.toImmutableList(var10000);
-         if (var10000 != null) {
-            return var10000;
+      List entries = this.unsavedEntriesMap.get(this.bikeSession.getBikeId());
+      if (entries != null) {
+         entries = Util.toImmutableList(entries);
+         if (entries != null) {
+            return entries;
          }
       }
 
@@ -445,13 +445,13 @@ public final class ServiceBookService {
       Either entrySystemIdResult = Companion.extractSystemId(entry);
       if (entrySystemIdResult.isLeft()) {
          LOGGER.error("UPLOAD failed: unsaved entry {} to cloud", Companion.entryToString(entry));
-         Either var4 = Either.left(entrySystemIdResult.getLeft());
-         Intrinsics.checkNotNullExpressionValue(var4, "left(entrySystemIdResult.left)");
-         return var4;
+         Either entrySystemIdLeftResult = Either.left(entrySystemIdResult.getLeft());
+         Intrinsics.checkNotNullExpressionValue(entrySystemIdLeftResult, "left(entrySystemIdResult.left)");
+         return entrySystemIdLeftResult;
       } else {
-         Object var10000 = entrySystemIdResult.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "entrySystemIdResult.right");
-         UUID entrySystemId = (UUID)var10000;
+         Object entrySystemIdRight = entrySystemIdResult.getRight();
+         Intrinsics.checkNotNullExpressionValue(entrySystemIdRight, "entrySystemIdResult.right");
+         UUID entrySystemId = (UUID)entrySystemIdRight;
          return this.serviceBookCloudFacade.createEntryInCloud(entrySystemId, entry);
       }
    }
@@ -468,18 +468,18 @@ public final class ServiceBookService {
          this.fireChange();
          Either result = this.serviceBookCloudFacade.fetchEntriesFromCloud(currSystemId);
          if (result.isLeft()) {
-            ServiceBookService.Companion var10000 = Companion;
-            Object var10001 = result.getLeft();
-            Intrinsics.checkNotNullExpressionValue(var10001, "result.left");
-            var10000.logExceptionIfCritical((ErrorResult)var10001);
-            Object var10002 = result.getLeft();
-            Intrinsics.checkNotNullExpressionValue(var10002, "result.left");
-            this.loadingState = this.errorToLoadingState((ErrorResult)var10002);
+            ServiceBookService.Companion companion = Companion;
+            Object errorResult = result.getLeft();
+            Intrinsics.checkNotNullExpressionValue(errorResult, "result.left");
+            companion.logExceptionIfCritical((ErrorResult)errorResult);
+            Object loadingError = result.getLeft();
+            Intrinsics.checkNotNullExpressionValue(loadingError, "result.left");
+            this.loadingState = this.errorToLoadingState((ErrorResult)loadingError);
             LOGGER.error("FETCH failed: saved entries for system {} from cloud: {}", currSystemId, result.getLeft());
             this.fireChange();
-            Either var3 = Either.left(result.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var3, "left(result.left)");
-            return var3;
+            Either fetchFailedLeftResult = Either.left(result.getLeft());
+            Intrinsics.checkNotNullExpressionValue(fetchFailedLeftResult, "left(result.left)");
+            return fetchFailedLeftResult;
          }
 
          this.savedEntriesOfCurrentBike = CollectionsKt.toMutableList(((ServiceBookEntries)result.getRight()).getSavedRecords());
@@ -494,9 +494,9 @@ public final class ServiceBookService {
          this.fireChange();
       }
 
-      Either var4 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var4, "right(Unit)");
-      return var4;
+      Either rightResult = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+      return rightResult;
    }
 
    private final LoadingState errorToLoadingState(ErrorResult error) {
@@ -511,15 +511,15 @@ public final class ServiceBookService {
    public final boolean isServiceBookNonEmptyForIdSync(@NotNull UUID systemId) {
       Intrinsics.checkNotNullParameter(systemId, "systemId");
       Either entriesResult = this.serviceBookCloudFacade.fetchEntriesFromCloud(systemId);
-      boolean var10000;
+      boolean isNonEmpty;
       if (entriesResult.isLeft()) {
          LOGGER.error("Could not load entries for id {}", systemId);
-         var10000 = false;
+         isNonEmpty = false;
       } else {
-         var10000 = !((ServiceBookEntries)entriesResult.getRight()).getSavedRecords().isEmpty();
+         isNonEmpty = !((ServiceBookEntries)entriesResult.getRight()).getSavedRecords().isEmpty();
       }
 
-      return var10000;
+      return isNonEmpty;
    }
 
    @NotNull
@@ -528,9 +528,9 @@ public final class ServiceBookService {
       boolean mayDelete = this.permissionService.hasPermissionNow(Permission.SERVICE_DIGITAL_SERVICE_BOOK_DELETE);
       if (!mayDelete) {
          LOGGER.error("DELETE failed: No permission to delete entries from cloud.");
-         Either var12 = Either.left(new Forbidden("No permission to delete service book entries"));
-         Intrinsics.checkNotNullExpressionValue(var12, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
-         return var12;
+         Either forbiddenResult = Either.left(new Forbidden("No permission to delete service book entries"));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
+         return forbiddenResult;
       }
 
       if (entry.getEntryId() != null) {
@@ -538,37 +538,37 @@ public final class ServiceBookService {
          Either entrySystemIdResult = Companion.extractSystemId(entry);
          if (entrySystemIdResult.isLeft()) {
             LOGGER.error("DELETE failed: saved entry {} from cloud: invalid system id", Companion.entryToString(entry));
-            Either var11 = Either.left(entrySystemIdResult.getLeft());
-            Intrinsics.checkNotNullExpressionValue(var11, "left(entrySystemIdResult.left)");
-            return var11;
+            Either entrySystemIdLeftResult = Either.left(entrySystemIdResult.getLeft());
+            Intrinsics.checkNotNullExpressionValue(entrySystemIdLeftResult, "left(entrySystemIdResult.left)");
+            return entrySystemIdLeftResult;
          } else {
             UUID entrySystemId = (UUID)entrySystemIdResult.getRight();
-            ServiceBookCloudFacade var7 = this.serviceBookCloudFacade;
+            ServiceBookCloudFacade serviceBookCloudFacadeLocal = this.serviceBookCloudFacade;
             Intrinsics.checkNotNullExpressionValue(entrySystemId, "entrySystemId");
-            Either result = var7.deleteEntryFromCloud(entrySystemId, entryId);
+            Either result = serviceBookCloudFacadeLocal.deleteEntryFromCloud(entrySystemId, entryId);
             if (result.isLeft()) {
-               ServiceBookService.Companion var9 = Companion;
-               Object var10001 = result.getLeft();
-               Intrinsics.checkNotNullExpressionValue(var10001, "result.left");
-               var9.logExceptionIfCritical((ErrorResult)var10001);
+               ServiceBookService.Companion companion = Companion;
+               Object errorResult = result.getLeft();
+               Intrinsics.checkNotNullExpressionValue(errorResult, "result.left");
+               companion.logExceptionIfCritical((ErrorResult)errorResult);
                LOGGER.error("DELETE failed: saved entry {} for system {} from cloud", Companion.entryToString(entry), entrySystemId);
-               Either var10 = Either.left(result.getLeft());
-               Intrinsics.checkNotNullExpressionValue(var10, "left(result.left)");
-               return var10;
+               Either deleteFailedLeftResult = Either.left(result.getLeft());
+               Intrinsics.checkNotNullExpressionValue(deleteFailedLeftResult, "left(result.left)");
+               return deleteFailedLeftResult;
             } else {
                LOGGER.info("DELETED: saved entry {} for system {} from cloud", Companion.entryToString(entry), entrySystemId);
                this.fetchEntriesForCurrentBikeFromCloudAsync();
                this.fireChange();
-               Either var8 = Either.right(Unit.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var8, "right(Unit)");
-               return var8;
+               Either rightResult = Either.right(Unit.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+               return rightResult;
             }
          }
       } else {
          LOGGER.error("DELETE failed: saved entry from cloud: entry id was null");
-         Either var10000 = Either.left(new ServiceBookAddress.Errors.EntryIdWasNull(entry));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ServiceBookAddress.\u2026rs.EntryIdWasNull(entry))");
-         return var10000;
+         Either entryIdNullLeftResult = Either.left(new ServiceBookAddress.Errors.EntryIdWasNull(entry));
+         Intrinsics.checkNotNullExpressionValue(entryIdNullLeftResult, "left(ServiceBookAddress.\u2026rs.EntryIdWasNull(entry))");
+         return entryIdNullLeftResult;
       }
    }
 
@@ -577,30 +577,30 @@ public final class ServiceBookService {
       boolean mayDelete = this.permissionService.hasPermissionNow(Permission.SERVICE_DIGITAL_SERVICE_BOOK_DELETE);
       if (!mayDelete) {
          LOGGER.error("DELETE failed: all saved entries from cloud: No permission to delete entries from cloud.");
-         Either var8 = Either.left(new Forbidden("No permission to delete service book entries"));
-         Intrinsics.checkNotNullExpressionValue(var8, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
-         return var8;
+         Either forbiddenResult = Either.left(new Forbidden("No permission to delete service book entries"));
+         Intrinsics.checkNotNullExpressionValue(forbiddenResult, "left(ErrorResult.Forbidd\u2026e service book entries\"))");
+         return forbiddenResult;
       }
 
       UUID currSystemId = this.bikeSession.getBikeId();
       if (currSystemId == null) {
          LOGGER.error("DELETE failed: all saved entries from cloud: system ID was null");
-         Either var7 = Either.left(new ServiceBookAddress.Errors.SystemIdWasNull("System ID was null"));
-         Intrinsics.checkNotNullExpressionValue(var7, "left(ServiceBookAddress.\u2026ll(\"System ID was null\"))");
-         return var7;
+         Either systemIdNullLeftResult = Either.left(new ServiceBookAddress.Errors.SystemIdWasNull("System ID was null"));
+         Intrinsics.checkNotNullExpressionValue(systemIdNullLeftResult, "left(ServiceBookAddress.\u2026ll(\"System ID was null\"))");
+         return systemIdNullLeftResult;
       }
 
       UUID validSystemId = currSystemId;
       Either result = this.serviceBookCloudFacade.deleteAllEntriesFromCloud(validSystemId);
       if (result.isLeft()) {
-         ServiceBookService.Companion var5 = Companion;
-         Object var10001 = result.getLeft();
-         Intrinsics.checkNotNullExpressionValue(var10001, "result.left");
-         var5.logExceptionIfCritical((ErrorResult)var10001);
+         ServiceBookService.Companion companion = Companion;
+         Object errorResult = result.getLeft();
+         Intrinsics.checkNotNullExpressionValue(errorResult, "result.left");
+         companion.logExceptionIfCritical((ErrorResult)errorResult);
          LOGGER.error("DELETE failed: saved entries for system {} from cloud", validSystemId);
-         Either var6 = Either.left(result.getLeft());
-         Intrinsics.checkNotNullExpressionValue(var6, "left(result.left)");
-         return var6;
+         Either deleteFailedLeftResult = Either.left(result.getLeft());
+         Intrinsics.checkNotNullExpressionValue(deleteFailedLeftResult, "left(result.left)");
+         return deleteFailedLeftResult;
       }
 
       LOGGER.info("DELETED: saved entries for system {} from cloud", validSystemId);
@@ -609,9 +609,9 @@ public final class ServiceBookService {
          this.fireChange();
       }
 
-      Either var10000 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
-      return var10000;
+      Either rightResult = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+      return rightResult;
    }
 
    @NotNull
@@ -662,10 +662,10 @@ public final class ServiceBookService {
       for (ServiceBookEntry entry : $entries) {
          Either result = this$0.uploadEntryToCloud(entry);
          if (result.isLeft()) {
-            ServiceBookService.Companion var10000 = Companion;
-            Object var10001 = result.getLeft();
-            Intrinsics.checkNotNullExpressionValue(var10001, "result.left");
-            var10000.logExceptionIfCritical((ErrorResult)var10001);
+            ServiceBookService.Companion companion = Companion;
+            Object errorResult = result.getLeft();
+            Intrinsics.checkNotNullExpressionValue(errorResult, "result.left");
+            companion.logExceptionIfCritical((ErrorResult)errorResult);
             $subscribableProgress.setAbortedReason((ErrorResult)result.getLeft());
             $subscribableProgress.abort();
             break;
@@ -689,9 +689,9 @@ public final class ServiceBookService {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(ServiceBookService.class);
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(ServiceBookService::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(ServiceBookService.class);
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(ServiceBookService::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(
@@ -729,20 +729,20 @@ public final class ServiceBookService {
       public final Either<ErrorResult, UUID> extractSystemId(@NotNull ServiceBookEntry entry) {
          Intrinsics.checkNotNullParameter(entry, "entry");
 
-         Either var2;
+         Either result;
          try {
-            Either var5 = Either.right(UUID.fromString(entry.getEbikeInformation().getSystemId()));
-            Intrinsics.checkNotNullExpressionValue(var5, "{\n        Either.right(U\u2026mation.systemId))\n      }");
-            var2 = var5;
+            Either rightResult = Either.right(UUID.fromString(entry.getEbikeInformation().getSystemId()));
+            Intrinsics.checkNotNullExpressionValue(rightResult, "{\n        Either.right(U\u2026mation.systemId))\n      }");
+            result = rightResult;
          } catch (IllegalArgumentException e) {
             ServiceBookService.LOGGER
                .error("Invalid system id UUID string in entry {}: (\"{}\")", this.entryToString(entry), entry.getEbikeInformation().getSystemId());
-            Either var10000 = Either.left(new ServiceBookAddress.Errors.InvalidEntrySystemId(entry));
-            Intrinsics.checkNotNullExpressionValue(var10000, "{\n        LOGGER.error(\"\u2026ySystemId(entry))\n      }");
-            var2 = var10000;
+            Either leftResult = Either.left(new ServiceBookAddress.Errors.InvalidEntrySystemId(entry));
+            Intrinsics.checkNotNullExpressionValue(leftResult, "{\n        LOGGER.error(\"\u2026ySystemId(entry))\n      }");
+            result = leftResult;
          }
 
-         return var2;
+         return result;
       }
 
       public final void logExceptionIfCritical(@NotNull ErrorResult errorResult) {
@@ -762,20 +762,20 @@ public final class ServiceBookService {
       public final ServiceBookEntry adaptBikeId(@NotNull ServiceBookEntry entry, @NotNull UUID newBikeId) {
          Intrinsics.checkNotNullParameter(entry, "entry");
          Intrinsics.checkNotNullParameter(newBikeId, "newBikeId");
-         EntryType var10002 = entry.getEntryType();
-         ZonedDateTime var10003 = entry.getDate();
-         Long var10004 = entry.getOdometer();
-         DealerInformation var10005 = entry.getDealerInformation();
-         String var10008 = entry.getEbikeInformation().getOemBikeId();
-         String var10009 = entry.getEbikeInformation().getBrandName();
-         String var10010 = newBikeId.toString();
-         Intrinsics.checkNotNullExpressionValue(var10010, "newBikeId.toString()");
+         EntryType entryType = entry.getEntryType();
+         ZonedDateTime entryDate = entry.getDate();
+         Long odometer = entry.getOdometer();
+         DealerInformation dealerInformation = entry.getDealerInformation();
+         String oemBikeId = entry.getEbikeInformation().getOemBikeId();
+         String brandName = entry.getEbikeInformation().getBrandName();
+         String systemId = newBikeId.toString();
+         Intrinsics.checkNotNullExpressionValue(systemId, "newBikeId.toString()");
          return new ServiceBookEntry(
-            var10002,
-            var10003,
-            var10004,
-            var10005,
-            new EBikeInformation(var10008, var10009, var10010),
+            entryType,
+            entryDate,
+            odometer,
+            dealerInformation,
+            new EBikeInformation(oemBikeId, brandName, systemId),
             entry.getToolVersion(),
             entry.getEntryDetails(),
             entry.getEntryId()

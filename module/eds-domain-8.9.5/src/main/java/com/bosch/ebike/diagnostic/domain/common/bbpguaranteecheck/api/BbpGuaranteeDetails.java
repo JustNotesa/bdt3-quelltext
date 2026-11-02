@@ -115,25 +115,31 @@ public final class BbpGuaranteeDetails {
    }
 
    public static BbpGuaranteeDetails copy$default(
-      BbpGuaranteeDetails var0, LocalDate var1, LocalDate var2, double var3, BatteryUsage var5, int var6, Object var7
+      BbpGuaranteeDetails this$0,
+      LocalDate manufacturingDate,
+      LocalDate purchasingDate,
+      double fullChargeCycles,
+      BatteryUsage batteryUsage,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.manufacturingDate;
+      if ((mask & 1) != 0) {
+         manufacturingDate = this$0.manufacturingDate;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.purchasingDate;
+      if ((mask & 2) != 0) {
+         purchasingDate = this$0.purchasingDate;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.fullChargeCycles;
+      if ((mask & 4) != 0) {
+         fullChargeCycles = this$0.fullChargeCycles;
       }
 
-      if ((var6 & 8) != 0) {
-         var5 = var0.batteryUsage;
+      if ((mask & 8) != 0) {
+         batteryUsage = this$0.batteryUsage;
       }
 
-      return var0.copy(var1, var2, var3, var5);
+      return this$0.copy(manufacturingDate, purchasingDate, fullChargeCycles, batteryUsage);
    }
 
    @NotNull
@@ -162,16 +168,16 @@ public final class BbpGuaranteeDetails {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BbpGuaranteeDetails var2)) {
+      } else if (!(other instanceof BbpGuaranteeDetails otherBbpGuaranteeDetails)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manufacturingDate, var2.manufacturingDate)) {
+      } else if (!Intrinsics.areEqual(this.manufacturingDate, otherBbpGuaranteeDetails.manufacturingDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.purchasingDate, var2.purchasingDate)) {
+      } else if (!Intrinsics.areEqual(this.purchasingDate, otherBbpGuaranteeDetails.purchasingDate)) {
          return false;
       } else {
-         return !Intrinsics.areEqual((Object)Double.valueOf(this.fullChargeCycles), (Object)Double.valueOf(var2.fullChargeCycles))
+         return !Intrinsics.areEqual((Object)Double.valueOf(this.fullChargeCycles), (Object)Double.valueOf(otherBbpGuaranteeDetails.fullChargeCycles))
             ? false
-            : this.batteryUsage == var2.batteryUsage;
+            : this.batteryUsage == otherBbpGuaranteeDetails.batteryUsage;
       }
    }
 }

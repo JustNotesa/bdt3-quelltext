@@ -44,34 +44,34 @@ public final class ExtendedCapacityReportJsonGenerator extends AbstractCapacityR
       AbstractCapacityReportJsonGenerator.LOGGER.debug("Generate JSON with report data {}", reportData);
       Report report = this.generateBaseReport(reportData);
       report.addContent(this.generateDealerAddressTableContent(reportData.getDealerInformation(), true, true));
-      ComponentReportData var10000 = reportData.getBctInformationData();
-      if (var10000 != null) {
-         ComponentReportData it = var10000;
+      ComponentReportData componentReportDataRaw = reportData.getBctInformationData();
+      if (componentReportDataRaw != null) {
+         ComponentReportData it = componentReportDataRaw;
          report.addContent(this.generateComponentContent(it));
       }
 
-      var10000 = reportData.getBbpComponentReportData();
-      if (var10000 != null) {
-         ComponentReportData it = var10000;
+      componentReportDataRaw = reportData.getBbpComponentReportData();
+      if (componentReportDataRaw != null) {
+         ComponentReportData it = componentReportDataRaw;
          report.addContent(this.generateComponentContent(it));
       }
 
-      CapacityTestResultReportUiData var15 = reportData.getCapacityTestResultReportData();
-      if (var15 != null) {
-         CapacityTestResultReportUiData it = var15;
+      CapacityTestResultReportUiData capacityTestResultReportDataRaw = reportData.getCapacityTestResultReportData();
+      if (capacityTestResultReportDataRaw != null) {
+         CapacityTestResultReportUiData it = capacityTestResultReportDataRaw;
          ComponentContent capacityTestContent = this.generateCapacityTestContent(it);
-         ErrorCodeReportData var16 = reportData.getCapacityTestErrorData();
-         if (var16 != null) {
-            ErrorCodeReportData errorData = var16;
+         ErrorCodeReportData capacityTestErrorDataRaw = reportData.getCapacityTestErrorData();
+         if (capacityTestErrorDataRaw != null) {
+            ErrorCodeReportData errorData = capacityTestErrorDataRaw;
             this.generateErrorContent(capacityTestContent, errorData);
          }
 
          report.addContent(capacityTestContent);
       }
 
-      GuaranteeResultReportUiData var17 = reportData.getGuaranteeResultReportData();
-      if (var17 != null) {
-         GuaranteeResultReportUiData it = var17;
+      GuaranteeResultReportUiData guaranteeResultReportDataRaw = reportData.getGuaranteeResultReportData();
+      if (guaranteeResultReportDataRaw != null) {
+         GuaranteeResultReportUiData it = guaranteeResultReportDataRaw;
          report.addContent(this.generateGuaranteeResultContent$eds_bdp_ui_bct(it));
       }
 

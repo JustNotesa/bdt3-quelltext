@@ -134,12 +134,12 @@ public final class ProblemModel extends BdModel {
       this.mixin = mixin;
       this.mayDeleteIssuesProperty = new SimpleBooleanProperty(false);
       this.hideDeleteIssuesProperty = new SimpleBooleanProperty(false);
-      BooleanBinding var10001 = this.mayDeleteIssuesProperty.and(this.hideDeleteIssuesProperty.not());
-      Intrinsics.checkNotNullExpressionValue(var10001, "mayDeleteIssuesProperty.\u2026leteIssuesProperty.not())");
-      this.deleteIssuesButtonVisibilityBinding = var10001;
-      ObservableList var4 = FXCollections.observableArrayList();
-      Intrinsics.checkNotNullExpressionValue(var4, "observableArrayList()");
-      this.issues = var4;
+      BooleanBinding deleteIssuesButtonVisibilityBindingValue = this.mayDeleteIssuesProperty.and(this.hideDeleteIssuesProperty.not());
+      Intrinsics.checkNotNullExpressionValue(deleteIssuesButtonVisibilityBindingValue, "mayDeleteIssuesProperty.\u2026leteIssuesProperty.not())");
+      this.deleteIssuesButtonVisibilityBinding = deleteIssuesButtonVisibilityBindingValue;
+      ObservableList issuesValue = FXCollections.observableArrayList();
+      Intrinsics.checkNotNullExpressionValue(issuesValue, "observableArrayList()");
+      this.issues = issuesValue;
    }
 
    @NotNull
@@ -171,19 +171,19 @@ public final class ProblemModel extends BdModel {
       );
       if (this.bes3Component != null) {
          Component it = this.bes3Component;
-         UiParticipantMixin var10000 = this.mixin;
-         Component var10001 = this.bes3Component;
+         UiParticipantMixin mixinValue = this.mixin;
+         Component bes3ComponentValue = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);
-         var10000.subscribeToDataPointAndReadFromUi(var10001.getDataPoints().getIssues(), (Consumer<List<BikeComponentIssue>>)issues -> startSubscriptions$lambda$1$lambda$0(this, issues));
+         mixinValue.subscribeToDataPointAndReadFromUi(bes3ComponentValue.getDataPoints().getIssues(), (Consumer<List<BikeComponentIssue>>)issues -> startSubscriptions$lambda$1$lambda$0(this, issues));
       }
 
       if (this.bes2Component != null) {
          Bes2Component it = this.bes2Component;
-         Bes2BikeInformationService var5 = this.bes2BikeInformationService;
-         Bes2Component var6 = this.bes2Component;
+         Bes2BikeInformationService bes2BikeInformationServiceValue = this.bes2BikeInformationService;
+         Bes2Component bes2ComponentValue = this.bes2Component;
          Intrinsics.checkNotNull(this.bes2Component);
          FlowKt.launchIn(
-            FlowKt.onEach(var5.getInformationService(var6).getIssues(), new ProblemModel.startSubscriptions$3$1(this, null)),
+            FlowKt.onEach(bes2BikeInformationServiceValue.getInformationService(bes2ComponentValue).getIssues(), new ProblemModel.startSubscriptions$3$1(this, null)),
             CoroutineScopeKt.plus(this.getScope(), this.getJavaFx())
          );
       }
@@ -194,10 +194,10 @@ public final class ProblemModel extends BdModel {
       super.stopSubscriptions();
       if (this.bes3Component != null) {
          Component it = this.bes3Component;
-         UiParticipantMixin var10000 = this.mixin;
-         Component var10001 = this.bes3Component;
+         UiParticipantMixin mixinValue = this.mixin;
+         Component bes3ComponentValue = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);
-         var10000.unsubscribeAllFromDataPoint(var10001.getDataPoints().getIssues());
+         mixinValue.unsubscribeAllFromDataPoint(bes3ComponentValue.getDataPoints().getIssues());
       }
    }
 
@@ -205,31 +205,31 @@ public final class ProblemModel extends BdModel {
       Intrinsics.checkNotNullParameter(overviewComponent, "overviewComponent");
       this.issues.setAll(overviewComponent.getIssues());
       if (overviewComponent.getIdObj() instanceof DiagnosticOverviewComponentIdBes3) {
-         DiagnosticOverviewComponentId var10000 = overviewComponent.getIdObj();
+         DiagnosticOverviewComponentId idObj = overviewComponent.getIdObj();
          Intrinsics.checkNotNull(
-            var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes3"
+            idObj, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes3"
          );
-         if (((DiagnosticOverviewComponentIdBes3)var10000).getBase() instanceof Component) {
+         if (((DiagnosticOverviewComponentIdBes3)idObj).getBase() instanceof Component) {
             this.bes2Component = null;
-            DiagnosticOverviewComponentId var2 = overviewComponent.getIdObj();
+            DiagnosticOverviewComponentId bes3IdObj = overviewComponent.getIdObj();
             Intrinsics.checkNotNull(
-               var2, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes3"
+               bes3IdObj, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes3"
             );
-            Diagnosable var3 = ((DiagnosticOverviewComponentIdBes3)var2).getBase();
+            Diagnosable component = ((DiagnosticOverviewComponentIdBes3)bes3IdObj).getBase();
             Intrinsics.checkNotNull(
-               var3, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Component"
+               component, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.bike.components.Component"
             );
-            this.bes3Component = (Component)var3;
+            this.bes3Component = (Component)component;
             return;
          }
       }
 
       if (overviewComponent.getIdObj() instanceof DiagnosticOverviewComponentIdBes2) {
-         DiagnosticOverviewComponentId var10001 = overviewComponent.getIdObj();
+         DiagnosticOverviewComponentId bes2IdObj = overviewComponent.getIdObj();
          Intrinsics.checkNotNull(
-            var10001, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes2"
+            bes2IdObj, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.feature.diagnostic.overview.DiagnosticOverviewComponentIdBes2"
          );
-         this.bes2Component = ((DiagnosticOverviewComponentIdBes2)var10001).getBase();
+         this.bes2Component = ((DiagnosticOverviewComponentIdBes2)bes2IdObj).getBase();
          this.bes3Component = null;
       }
    }
@@ -241,15 +241,15 @@ public final class ProblemModel extends BdModel {
       List allowedIssueIds = issues.stream().filter(ProblemModel::deleteIssues$lambda$4).map(ProblemModel::deleteIssues$lambda$5).toList();
       LOGGER.info("Delete issues: will delete the following allowed issue ids: {}", allowedIssueIds);
       if (this.bes3Component != null) {
-         Bus var5 = this.mixin.getBus();
-         Component var6 = this.bes3Component;
+         Bus bus = this.mixin.getBus();
+         Component bes3ComponentValue = this.bes3Component;
          Intrinsics.checkNotNull(this.bes3Component);
-         var5.rpcSync(var6.getMethods().getDeleteIssues(), new Triple<>(allowedIssueIds, onSuccess, onError));
+         bus.rpcSync(bes3ComponentValue.getMethods().getDeleteIssues(), new Triple<>(allowedIssueIds, onSuccess, onError));
       } else if (this.bes2Component != null) {
-         Bes2BikeInformationService var10000 = this.bes2BikeInformationService;
-         Bes2Component var10001 = this.bes2Component;
+         Bes2BikeInformationService bes2BikeInformationServiceValue = this.bes2BikeInformationService;
+         Bes2Component bes2ComponentValue = this.bes2Component;
          Intrinsics.checkNotNull(this.bes2Component);
-         var10000.getInformationService(var10001).clearErrorMemory().handle(it -> deleteIssues$lambda$6(onError, it), it -> deleteIssues$lambda$7(onSuccess, it));
+         bes2BikeInformationServiceValue.getInformationService(bes2ComponentValue).clearErrorMemory().handle(it -> deleteIssues$lambda$6(onError, it), it -> deleteIssues$lambda$7(onSuccess, it));
       } else {
          onError.run();
       }
@@ -350,9 +350,9 @@ public final class ProblemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProblemModel.startSubscriptions$1 var3 = new ProblemModel.startSubscriptions$1(this.this$0, $completion);
-         var3.Z$0 = (Boolean)value;
-         return (Continuation<Unit>)(Object)var3;
+         ProblemModel.startSubscriptions$1 continuation = new ProblemModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.Z$0 = (Boolean)value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -411,9 +411,9 @@ public final class ProblemModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ProblemModel.startSubscriptions$3$1 var3 = new ProblemModel.startSubscriptions$3$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ProblemModel.startSubscriptions$3$1 continuation = new ProblemModel.startSubscriptions$3$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

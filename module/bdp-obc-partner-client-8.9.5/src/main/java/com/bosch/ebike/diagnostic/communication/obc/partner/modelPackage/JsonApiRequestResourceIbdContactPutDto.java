@@ -99,21 +99,21 @@ public final class JsonApiRequestResourceIbdContactPutDto {
    }
 
    public static JsonApiRequestResourceIbdContactPutDto copy$default(
-      JsonApiRequestResourceIbdContactPutDto var0, String var1, String var2, IbdContactPutDto var3, int var4, Object var5
+      JsonApiRequestResourceIbdContactPutDto instance, String id, String type, IbdContactPutDto attributes, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.id;
+      if ((mask & 1) != 0) {
+         id = instance.id;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.type;
+      if ((mask & 2) != 0) {
+         type = instance.type;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.attributes;
+      if ((mask & 4) != 0) {
+         attributes = instance.attributes;
       }
 
-      return var0.copy(var1, var2, var3);
+      return instance.copy(id, type, attributes);
    }
 
    @NotNull
@@ -133,12 +133,12 @@ public final class JsonApiRequestResourceIbdContactPutDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiRequestResourceIbdContactPutDto var2)) {
+      } else if (!(other instanceof JsonApiRequestResourceIbdContactPutDto otherJsonApiRequestResourceIbdContactPutDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherJsonApiRequestResourceIbdContactPutDto.id)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.type, var2.type) ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return !Intrinsics.areEqual(this.type, otherJsonApiRequestResourceIbdContactPutDto.type) ? false : Intrinsics.areEqual(this.attributes, otherJsonApiRequestResourceIbdContactPutDto.attributes);
       }
    }
 }

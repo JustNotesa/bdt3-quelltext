@@ -72,11 +72,11 @@ public enum Bes2CanBaudRate {
 
       @NotNull
       public final Bes2CanBaudRate fromId(byte id) {
-         Bes2CanBaudRate[] var2 = Bes2CanBaudRate.values();
-         int var3 = 0;
+         Bes2CanBaudRate[] enumValues = Bes2CanBaudRate.values();
+         int index = 0;
 
-         for (int var4 = var2.length; var3 < var4; var3++) {
-            Bes2CanBaudRate value = var2[var3];
+         for (int valuesLength = enumValues.length; index < valuesLength; index++) {
+            Bes2CanBaudRate value = enumValues[index];
             if (value.getId() == id) {
                return value;
             }

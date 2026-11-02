@@ -154,7 +154,7 @@ public abstract class AbstractReportViewModel<MODEL extends AbstractReportModel<
       this.jsonReport.set(reportJson);
    }
 
-   abstract String createReportJson(ReportUserInputFormData[] var1);
+   abstract String createReportJson(ReportUserInputFormData[] userInput);
 
    private void storeReportJsonIfDebugEnabled(String report) {
       if (report != null && this.settings.get(Setting.DebugSaveJsonToDisk)) {

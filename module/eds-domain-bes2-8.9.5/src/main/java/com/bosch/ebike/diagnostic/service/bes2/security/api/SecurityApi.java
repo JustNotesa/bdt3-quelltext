@@ -28,5 +28,5 @@ import org.jetbrains.annotations.NotNull;
 )
 public interface SecurityApi {
    @NotNull
-   Either<ErrorResult, byte[]> getKeyForSeed(@NotNull AccessLevel var1, @NotNull byte[] var2, @NotNull Bes2Device var3);
+   Either<ErrorResult, byte[]> getKeyForSeed(@NotNull AccessLevel level, @NotNull byte[] seed, @NotNull Bes2Device obcDevice);
 }

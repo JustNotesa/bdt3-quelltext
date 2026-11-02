@@ -165,15 +165,15 @@ public final class BdDetailInfoBuilderNew<T, S> {
 
    @NotNull
    public final BdDetailInfoNew<T, S> build() {
-      DiagnosticDetailId var10002 = this.detailId;
-      StringBinding var10003 = this.label;
-      Object var10004 = this.value;
-      Function1 var10005 = this.converter;
-      UnitHint var10006 = this.unitHint;
-      String var10007 = this.id;
-      BdDetailsIdSuffix var10008 = this.idSuffix;
+      DiagnosticDetailId detailIdValue = this.detailId;
+      StringBinding labelValue = this.label;
+      Object valueValue = this.value;
+      Function1 converterValue = this.converter;
+      UnitHint unitHintValue = this.unitHint;
+      String idValue = this.id;
+      BdDetailsIdSuffix idSuffixValue = this.idSuffix;
       Intrinsics.checkNotNullExpressionValue(this.idSuffix, "idSuffix");
-      return new BdDetailInfoNew<>(var10002, var10003, (T)var10004, var10005, var10006, var10007, var10008, this.numberFormat);
+      return new BdDetailInfoNew<>(detailIdValue, labelValue, (T)valueValue, converterValue, unitHintValue, idValue, idSuffixValue, this.numberFormat);
    }
 
    @JvmStatic

@@ -43,6 +43,6 @@ public class BulkOperationRetryPopup extends BdJavaViewPopup<BdSimplePopupView, 
    }
 
    public interface Provider {
-      BulkOperationRetryPopup get(Consumer<Boolean> var1, Boolean var2, StringExpression var3);
+      BulkOperationRetryPopup get(Consumer<Boolean> consumer, Boolean isError, StringExpression description);
    }
 }

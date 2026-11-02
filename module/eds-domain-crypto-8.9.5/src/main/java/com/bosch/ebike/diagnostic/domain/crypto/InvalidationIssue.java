@@ -58,12 +58,12 @@ public final class InvalidationIssue extends ErrorResult {
       return new InvalidationIssue(cause);
    }
 
-   public static InvalidationIssue copy$default(InvalidationIssue var0, ValidationResult var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.cause;
+   public static InvalidationIssue copy$default(InvalidationIssue this$0, ValidationResult cause, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         cause = this$0.cause;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(cause);
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class InvalidationIssue extends ErrorResult {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof InvalidationIssue var2) ? false : this.cause == var2.cause;
+         return !(other instanceof InvalidationIssue otherInvalidationIssue) ? false : this.cause == otherInvalidationIssue.cause;
       }
    }
 }

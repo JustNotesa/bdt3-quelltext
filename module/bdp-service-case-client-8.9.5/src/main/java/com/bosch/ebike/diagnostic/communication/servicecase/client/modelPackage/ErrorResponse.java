@@ -48,8 +48,8 @@ public final class ErrorResponse {
       this.message = message;
    }
 
-   public ErrorResponse(Boolean var1, String var2, int var3, DefaultConstructorMarker var4) {
-      this(((var3 & 1) != 0 ? null : var1), ((var3 & 2) != 0 ? null : var2));
+   public ErrorResponse(Boolean success, String message, int mask, DefaultConstructorMarker marker) {
+      this(((mask & 1) != 0 ? null : success), ((mask & 2) != 0 ? null : message));
    }
 
    @Nullable
@@ -77,16 +77,16 @@ public final class ErrorResponse {
       return new ErrorResponse(success, message);
    }
 
-   public static ErrorResponse copy$default(ErrorResponse var0, Boolean var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.success;
+   public static ErrorResponse copy$default(ErrorResponse errorResponse, Boolean success, String message, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         success = errorResponse.success;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.message;
+      if ((mask & 2) != 0) {
+         message = errorResponse.message;
       }
 
-      return var0.copy(var1, var2);
+      return errorResponse.copy(success, message);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class ErrorResponse {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ErrorResponse var2)) {
+      } else if (!(other instanceof ErrorResponse errorResponse)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.success, var2.success) ? false : Intrinsics.areEqual(this.message, var2.message);
+         return !Intrinsics.areEqual(this.success, errorResponse.success) ? false : Intrinsics.areEqual(this.message, errorResponse.message);
       }
    }
 

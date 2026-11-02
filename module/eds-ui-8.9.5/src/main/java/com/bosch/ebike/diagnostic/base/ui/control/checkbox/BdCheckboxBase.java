@@ -12,7 +12,7 @@ public interface BdCheckboxBase extends ControlBaseImpl, ControlInfoImpl, Contro
 
    IntegerProperty maxLinesProperty();
 
-   void setMaxLines(int var1);
+   void setMaxLines(int maxLines);
 
    int getMaxLines();
 }

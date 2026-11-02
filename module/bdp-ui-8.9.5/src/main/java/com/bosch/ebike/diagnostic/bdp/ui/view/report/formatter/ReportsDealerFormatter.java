@@ -137,39 +137,39 @@ public final class ReportsDealerFormatter {
       report.setToolUpdateAvailable(this.isUpdateAvailable() ? textProperties.yes().get() : textProperties.no().get());
       String pcName = this.mixin.getBus().read(DeviceName.INSTANCE);
       report.setLicenseNumberLabel(this.dealerSettingsTexts.deviceName().get());
-      String var10001 = pcName;
+      String licenseNumber = pcName;
       if (pcName == null) {
-         var10001 = textProperties.notAvailable().get();
+         licenseNumber = textProperties.notAvailable().get();
       }
 
-      report.setLicenseNumber(var10001);
+      report.setLicenseNumber(licenseNumber);
    }
 
    private final boolean isUpdateAvailable() {
       label11: {
          if (this.cachedUpdateAvailableState != null) {
-            long var10000 = System.currentTimeMillis();
-            Pair var10001 = this.cachedUpdateAvailableState;
+            long currentTimeMillis = System.currentTimeMillis();
+            Pair cachedState = this.cachedUpdateAvailableState;
             Intrinsics.checkNotNull(this.cachedUpdateAvailableState);
-            if (var10000 <= ((Number)var10001.getFirst()).longValue()) {
+            if (currentTimeMillis <= ((Number)cachedState.getFirst()).longValue()) {
                break label11;
             }
          }
 
-         Object var4 = this.mixin
+         Object updateAvailableValue = this.mixin
             .getBus()
             .rpcSync(GetLatestBdpVersionInfo.INSTANCE, Unit.INSTANCE)
             .mapRight(p -> isUpdateAvailable$lambda$0(isUpdateAvailable$updateAvailable$1.INSTANCE, p))
             .orElse(false);
-         Intrinsics.checkNotNullExpressionValue(var4, "mixin.bus\n        .rpcSy\u2026e)\n        .orElse(false)");
-         boolean updateAvailable = (Boolean)var4;
+         Intrinsics.checkNotNullExpressionValue(updateAvailableValue, "mixin.bus\n        .rpcSy\u2026e)\n        .orElse(false)");
+         boolean updateAvailable = (Boolean)updateAvailableValue;
          long timestamp = System.currentTimeMillis() + UPDATE_AVAILABLE_CACHE_MS;
          this.cachedUpdateAvailableState = new Pair<>(timestamp, updateAvailable);
       }
 
-      Pair var5 = this.cachedUpdateAvailableState;
+      Pair currentState = this.cachedUpdateAvailableState;
       Intrinsics.checkNotNull(this.cachedUpdateAvailableState);
-      return (Boolean)var5.getSecond();
+      return (Boolean)currentState.getSecond();
    }
 
    // REKONSTRUIERT aus Bytecode: Kotlin-Property-Referenz BdpVersion.LatestBdpVersionInfo::updateAvailable

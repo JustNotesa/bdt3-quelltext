@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface SmUpdateService extends IService {
    @NotNull
-   Either<ErrorResult, Unit> updateHsm(@NotNull UpdateableSecurityModule var1);
+   Either<ErrorResult, Unit> updateHsm(@NotNull UpdateableSecurityModule sm);
 
    @Metadata(
       mv = {1, 7, 1},
@@ -107,12 +107,12 @@ public interface SmUpdateService extends IService {
          return new SmUpdateService.ObcError(cause);
       }
 
-      public static SmUpdateService.ObcError copy$default(SmUpdateService.ObcError var0, ErrorResult var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.cause;
+      public static SmUpdateService.ObcError copy$default(SmUpdateService.ObcError this$0, ErrorResult cause, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            cause = this$0.cause;
          }
 
-         return var0.copy(var1);
+         return this$0.copy(cause);
       }
 
       @NotNull
@@ -131,7 +131,7 @@ public interface SmUpdateService extends IService {
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof SmUpdateService.ObcError var2) ? false : Intrinsics.areEqual(this.cause, var2.cause);
+            return !(other instanceof SmUpdateService.ObcError otherObcError) ? false : Intrinsics.areEqual(this.cause, otherObcError.cause);
          }
       }
    }

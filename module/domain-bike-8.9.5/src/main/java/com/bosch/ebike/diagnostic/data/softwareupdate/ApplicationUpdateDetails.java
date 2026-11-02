@@ -94,21 +94,21 @@ public final class ApplicationUpdateDetails implements IApplicationUpdateDetails
    }
 
    public static ApplicationUpdateDetails copy$default(
-      ApplicationUpdateDetails var0, String var1, String var2, SoftwareUpdateVersions var3, int var4, Object var5
+      ApplicationUpdateDetails self, String longName, String appId, SoftwareUpdateVersions versions, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.getLongName();
+      if ((mask & 1) != 0) {
+         longName = self.getLongName();
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.getAppId();
+      if ((mask & 2) != 0) {
+         appId = self.getAppId();
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.getVersions();
+      if ((mask & 4) != 0) {
+         versions = self.getVersions();
       }
 
-      return var0.copy(var1, var2, var3);
+      return self.copy(longName, appId, versions);
    }
 
    @NotNull
@@ -128,12 +128,12 @@ public final class ApplicationUpdateDetails implements IApplicationUpdateDetails
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ApplicationUpdateDetails var2)) {
+      } else if (!(other instanceof ApplicationUpdateDetails otherDetails)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getLongName(), var2.getLongName())) {
+      } else if (!Intrinsics.areEqual(this.getLongName(), otherDetails.getLongName())) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.getAppId(), var2.getAppId()) ? false : Intrinsics.areEqual(this.getVersions(), var2.getVersions());
+         return !Intrinsics.areEqual(this.getAppId(), otherDetails.getAppId()) ? false : Intrinsics.areEqual(this.getVersions(), otherDetails.getVersions());
       }
    }
 }

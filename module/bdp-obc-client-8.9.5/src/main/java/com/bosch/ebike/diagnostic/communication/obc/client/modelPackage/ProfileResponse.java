@@ -40,9 +40,9 @@ public final class ProfileResponse {
       this.data = data;
    }
 
-   public ProfileResponse(ProfileResponseData var1, int var2, DefaultConstructorMarker var3) {
+   public ProfileResponse(ProfileResponseData data, int mask, DefaultConstructorMarker marker) {
       this(
-         (ProfileResponseData)((var2 & 1) != 0 ? null : var1)
+         (ProfileResponseData)((mask & 1) != 0 ? null : data)
       );
    }
 
@@ -61,12 +61,12 @@ public final class ProfileResponse {
       return new ProfileResponse(data);
    }
 
-   public static ProfileResponse copy$default(ProfileResponse var0, ProfileResponseData var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static ProfileResponse copy$default(ProfileResponse self, ProfileResponseData data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public final class ProfileResponse {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof ProfileResponse var2) ? false : Intrinsics.areEqual(this.data, var2.data);
+         return !(other instanceof ProfileResponse otherProfileResponse) ? false : Intrinsics.areEqual(this.data, otherProfileResponse.data);
       }
    }
 

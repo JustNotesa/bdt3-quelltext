@@ -88,9 +88,9 @@ public final class ComponentUpdateModel extends BdModel {
 
    @NotNull
    public final ComponentUpdateCheckStatus getUpdateCheckStatus() {
-      Object var10000 = this.ibdBikeUpdateService.getUpdateCheckStatusNow().swap().orElse(ComponentUpdateCheckStatus.UPDATE_CHECK_FINISHED);
-      Intrinsics.checkNotNullExpressionValue(var10000, "ibdBikeUpdateService.get\u2026us.UPDATE_CHECK_FINISHED)");
-      return (ComponentUpdateCheckStatus)var10000;
+      Object updateCheckStatusValue = this.ibdBikeUpdateService.getUpdateCheckStatusNow().swap().orElse(ComponentUpdateCheckStatus.UPDATE_CHECK_FINISHED);
+      Intrinsics.checkNotNullExpressionValue(updateCheckStatusValue, "ibdBikeUpdateService.get\u2026us.UPDATE_CHECK_FINISHED)");
+      return (ComponentUpdateCheckStatus)updateCheckStatusValue;
    }
 
    public final void triggerUpdateCheck() {
@@ -130,17 +130,17 @@ public final class ComponentUpdateModel extends BdModel {
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                BikeGeneration it = (BikeGeneration)this.L$0;
-               CoroutineContext var10000 = ComponentUpdateModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ComponentUpdateModel.startSubscriptions$1.$1(this.this$0, it, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ComponentUpdateModel.access$getJavaFx(this.this$0);
+               Function2 block = new ComponentUpdateModel.startSubscriptions$1.$1(this.this$0, it, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var3) {
-                  return var3;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -156,9 +156,9 @@ public final class ComponentUpdateModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         ComponentUpdateModel.startSubscriptions$1 var3 = new ComponentUpdateModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         ComponentUpdateModel.startSubscriptions$1 continuation = new ComponentUpdateModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

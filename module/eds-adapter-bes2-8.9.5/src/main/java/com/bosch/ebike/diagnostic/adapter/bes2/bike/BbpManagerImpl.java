@@ -154,32 +154,32 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
    // $VF: Extended synchronized range to monitorexit
    public final void onBes2BikeConnected() {
       synchronized (this.testerPresentComponentDetectionJobMutex) {
-         Job var4 = KotlinBruecke.BuildersKt_launch$default(
+         Job detectionJob = KotlinBruecke.BuildersKt_launch$default(
             this.getScope(), this.testerPresentComponentDetectionJob.plus(this.getIo()), null, new BbpManagerImpl.onBes2BikeConnected$1$1(this, null), 2, null
          );
       }
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object doOnBes2BikeConnected(CoroutineScope $this$doOnBes2BikeConnected, Continuation<? super Unit> var2) {
+   private final Object doOnBes2BikeConnected(CoroutineScope $this$doOnBes2BikeConnected, Continuation<? super Unit> completion) {
       BbpManagerImpl.doOnBes2BikeConnected$1 $continuation;
       label289: {
-         if (var2 instanceof BbpManagerImpl.doOnBes2BikeConnected$1) {
-            $continuation = (BbpManagerImpl.doOnBes2BikeConnected$1)var2;
+         if (completion instanceof BbpManagerImpl.doOnBes2BikeConnected$1) {
+            $continuation = (BbpManagerImpl.doOnBes2BikeConnected$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label289;
             }
          }
 
-         $continuation = new BbpManagerImpl.doOnBes2BikeConnected$1(this, var2);
+         $continuation = new BbpManagerImpl.doOnBes2BikeConnected$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var16 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes2ComponentContext bbp1Context;
       boolean bbp1Change;
-      Object var56;
+      Object contextAndChangedPair;
       switch ($continuation.label) {
          case 0: {
             ResultKt.throwOnFailure($result);
@@ -187,65 +187,65 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return Unit.INSTANCE;
             }
 
-            Bes2GatewaySharedView var82 = this.gateway;
-            Bes2UdsDataPoint.ICallable var119 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-            Unit var150 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp1C0 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC0 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+            Unit unitArgC0 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 1;
-            Object var83 = var82.call(var119, var150, $continuation);
-            if (var83 == var16) {
-               return var16;
+            Object testerPresentResultC0 = gatewayBbp1C0.call(testerPresentDpC0, unitArgC0, $continuation);
+            if (testerPresentResultC0 == suspended) {
+               return suspended;
             }
 
-            Boolean var22 = (Boolean)((Either)var83)
+            Boolean bbp1ConnectedRawC0 = (Boolean)((Either)testerPresentResultC0)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var84 = this.gateway;
-            var119 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            var150 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C0 = this.gateway;
+            testerPresentDpC0 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            unitArgC0 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var22;
+            $continuation.L$2 = bbp1ConnectedRawC0;
             $continuation.label = 2;
-            Object var85 = var84.call(var119, var150, $continuation);
-            if (var85 == var16) {
-               return var16;
+            Object resultC0 = gatewayBbp2C0.call(testerPresentDpC0, unitArgC0, $continuation);
+            if (resultC0 == suspended) {
+               return suspended;
             }
 
-            Boolean var30 = (Boolean)((Either)var85)
+            Boolean bbp2ConnectedRawC0 = (Boolean)((Either)resultC0)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Intrinsics.checkNotNullExpressionValue(var22, "bbp1Connected");
-            boolean var121 = var22;
-            Bes2BbpAdapterImpl var152 = this.bbp1;
-            Bes2Uds.BBP var170 = Bes2Uds.BBP1.INSTANCE;
+            Intrinsics.checkNotNullExpressionValue(bbp1ConnectedRawC0, "bbp1Connected");
+            boolean bbp1ConnectedC0 = bbp1ConnectedRawC0;
+            Bes2BbpAdapterImpl bbp1AdapterC0 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC0 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var30;
+            $continuation.L$2 = bbp2ConnectedRawC0;
             $continuation.label = 3;
-            var85 = this.getContextAndChanged(var121, var152, var170, $continuation);
-            if (var85 == var16) {
-               return var16;
+            resultC0 = this.getContextAndChanged(bbp1ConnectedC0, bbp1AdapterC0, bbpBaseC0, $continuation);
+            if (resultC0 == suspended) {
+               return suspended;
             }
 
-            Pair var38 = (Pair)var85;
-            bbp1Context = (Bes2ComponentContext)var38.component1();
-            bbp1Change = (Boolean)var38.component2();
-            Intrinsics.checkNotNullExpressionValue(var30, "bbp2Connected");
-            boolean var122 = var30;
-            Bes2BbpAdapterImpl var153 = this.bbp2;
-            var170 = Bes2Uds.BBP2.INSTANCE;
+            Pair contextPairC0 = (Pair)resultC0;
+            bbp1Context = (Bes2ComponentContext)contextPairC0.component1();
+            bbp1Change = (Boolean)contextPairC0.component2();
+            Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawC0, "bbp2Connected");
+            boolean bbp2ConnectedC0 = bbp2ConnectedRawC0;
+            Bes2BbpAdapterImpl bbp2AdapterC0 = this.bbp2;
+            bbpBaseC0 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var122, var153, var170, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC0, bbp2AdapterC0, bbpBaseC0, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -253,54 +253,54 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Boolean var21 = (Boolean)((Either)$result)
+            Boolean bbp1ConnectedRawC1 = (Boolean)((Either)$result)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var79 = this.gateway;
-            Bes2UdsDataPoint.ICallable var116 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            Unit var147 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C1 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC1 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            Unit unitArgC1 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var21;
+            $continuation.L$2 = bbp1ConnectedRawC1;
             $continuation.label = 2;
-            Object var80 = var79.call(var116, var147, $continuation);
-            if (var80 == var16) {
-               return var16;
+            Object resultC1 = gatewayBbp2C1.call(testerPresentDpC1, unitArgC1, $continuation);
+            if (resultC1 == suspended) {
+               return suspended;
             }
 
-            Boolean var29 = (Boolean)((Either)var80)
+            Boolean bbp2ConnectedRawC1 = (Boolean)((Either)resultC1)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Intrinsics.checkNotNullExpressionValue(var21, "bbp1Connected");
-            boolean var117 = var21;
-            Bes2BbpAdapterImpl var148 = this.bbp1;
-            Bes2Uds.BBP var168 = Bes2Uds.BBP1.INSTANCE;
+            Intrinsics.checkNotNullExpressionValue(bbp1ConnectedRawC1, "bbp1Connected");
+            boolean bbp1ConnectedC1 = bbp1ConnectedRawC1;
+            Bes2BbpAdapterImpl bbp1AdapterC1 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC1 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var29;
+            $continuation.L$2 = bbp2ConnectedRawC1;
             $continuation.label = 3;
-            var80 = this.getContextAndChanged(var117, var148, var168, $continuation);
-            if (var80 == var16) {
-               return var16;
+            resultC1 = this.getContextAndChanged(bbp1ConnectedC1, bbp1AdapterC1, bbpBaseC1, $continuation);
+            if (resultC1 == suspended) {
+               return suspended;
             }
 
-            Pair var37 = (Pair)var80;
-            bbp1Context = (Bes2ComponentContext)var37.component1();
-            bbp1Change = (Boolean)var37.component2();
-            Intrinsics.checkNotNullExpressionValue(var29, "bbp2Connected");
-            boolean var118 = var29;
-            Bes2BbpAdapterImpl var149 = this.bbp2;
-            var168 = Bes2Uds.BBP2.INSTANCE;
+            Pair contextPairC1 = (Pair)resultC1;
+            bbp1Context = (Bes2ComponentContext)contextPairC1.component1();
+            bbp1Change = (Boolean)contextPairC1.component2();
+            Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawC1, "bbp2Connected");
+            boolean bbp2ConnectedC1 = bbp2ConnectedRawC1;
+            Bes2BbpAdapterImpl bbp2AdapterC1 = this.bbp2;
+            bbpBaseC1 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var118, var149, var168, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC1, bbp2AdapterC1, bbpBaseC1, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -309,38 +309,38 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Boolean var28 = (Boolean)((Either)$result)
+            Boolean bbp2ConnectedRawC2 = (Boolean)((Either)$result)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
-            boolean var114 = bbp1Connected;
-            Bes2BbpAdapterImpl var145 = this.bbp1;
-            Bes2Uds.BBP var166 = Bes2Uds.BBP1.INSTANCE;
+            boolean connectedC2 = bbp1Connected;
+            Bes2BbpAdapterImpl adapterC2 = this.bbp1;
+            Bes2Uds.BBP baseC2 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var28;
+            $continuation.L$2 = bbp2ConnectedRawC2;
             $continuation.label = 3;
-            var56 = this.getContextAndChanged(var114, var145, var166, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(connectedC2, adapterC2, baseC2, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
 
-            Pair var36 = (Pair)var56;
-            bbp1Context = (Bes2ComponentContext)var36.component1();
-            bbp1Change = (Boolean)var36.component2();
-            Intrinsics.checkNotNullExpressionValue(var28, "bbp2Connected");
-            var114 = var28;
-            var145 = this.bbp2;
-            var166 = Bes2Uds.BBP2.INSTANCE;
+            Pair contextPairC2 = (Pair)contextAndChangedPair;
+            bbp1Context = (Bes2ComponentContext)contextPairC2.component1();
+            bbp1Change = (Boolean)contextPairC2.component2();
+            Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawC2, "bbp2Connected");
+            connectedC2 = bbp2ConnectedRawC2;
+            adapterC2 = this.bbp2;
+            baseC2 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var114, var145, var166, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(connectedC2, adapterC2, baseC2, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -349,21 +349,21 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            Pair var35 = (Pair)$result;
-            bbp1Context = (Bes2ComponentContext)var35.component1();
-            bbp1Change = (Boolean)var35.component2();
+            Pair contextPairC3 = (Pair)$result;
+            bbp1Context = (Bes2ComponentContext)contextPairC3.component1();
+            bbp1Change = (Boolean)contextPairC3.component2();
             Intrinsics.checkNotNullExpressionValue(bbp2Connected, "bbp2Connected");
-            boolean var113 = bbp2Connected;
-            Bes2BbpAdapterImpl var144 = this.bbp2;
-            Bes2Uds.BBP var165 = Bes2Uds.BBP2.INSTANCE;
+            boolean bbp2ConnectedC3 = bbp2Connected;
+            Bes2BbpAdapterImpl bbp2AdapterC3 = this.bbp2;
+            Bes2Uds.BBP bbpBaseC3 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var113, var144, var165, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC3, bbp2AdapterC3, bbpBaseC3, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -373,7 +373,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var56 = $result;
+            contextAndChangedPair = $result;
             break;
          }
          case 5: {
@@ -385,114 +385,114 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
 
             ResultKt.throwOnFailure($result);
             UShort fblCounter = (UShort)$result;
-            boolean var108;
+            boolean booleanFlagC5;
             if (fblCounter != null) {
-               short var12 = KotlinBruecke.UShort_unbox$impl(fblCounter);
-               byte var13 = 0;
-               var108 = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(var12 & 65535), var13) > 0;
+               short fblCounterValueC5 = KotlinBruecke.UShort_unbox$impl(fblCounter);
+               byte zeroC5 = 0;
+               booleanFlagC5 = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(fblCounterValueC5 & 65535), zeroC5) > 0;
             } else {
-               var108 = false;
+               booleanFlagC5 = false;
             }
 
-            this._batteryInFblDetected.setValue(Boxing.boxBoolean(var108));
+            this._batteryInFblDetected.setValue(Boxing.boxBoolean(booleanFlagC5));
             if (bbp1Change) {
-               Bes2BbpAdapterImpl var70 = this.bbp1;
+               Bes2BbpAdapterImpl bbp1AdapterC5 = this.bbp1;
                $continuation.L$0 = this;
                $continuation.L$1 = $this$doOnBes2BikeConnected;
                $continuation.L$2 = bbp2Context;
                $continuation.L$3 = null;
                $continuation.Z$0 = bbp2Change;
                $continuation.label = 6;
-               if (var70.changeContext(bbp1Context, $continuation) == var16) {
-                  return var16;
+               if (bbp1AdapterC5.changeContext(bbp1Context, $continuation) == suspended) {
+                  return suspended;
                }
             }
 
             if (bbp2Change) {
-               Bes2BbpAdapterImpl var71 = this.bbp2;
+               Bes2BbpAdapterImpl bbp2AdapterC5 = this.bbp2;
                $continuation.L$0 = this;
                $continuation.L$1 = $this$doOnBes2BikeConnected;
                $continuation.L$2 = null;
                $continuation.L$3 = null;
                $continuation.label = 7;
-               if (var71.changeContext(bbp2Context, $continuation) == var16) {
-                  return var16;
+               if (bbp2AdapterC5.changeContext(bbp2Context, $continuation) == suspended) {
+                  return suspended;
                }
             }
 
-            long var72 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+            long pollingDelayC5 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = null;
             $continuation.L$3 = null;
             $continuation.label = 8;
-            if (DelayKt.delay(var72, $continuation) == var16) {
-               return var16;
+            if (DelayKt.delay(pollingDelayC5, $continuation) == suspended) {
+               return suspended;
             }
 
             if (!CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
                return Unit.INSTANCE;
             }
 
-            Bes2GatewaySharedView var73 = this.gateway;
-            Bes2UdsDataPoint.ICallable var109 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-            Unit var140 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp1C5 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC5 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+            Unit unitArgC5 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 1;
-            Object var74 = var73.call(var109, var140, $continuation);
-            if (var74 == var16) {
-               return var16;
+            Object testerPresentResultC5 = gatewayBbp1C5.call(testerPresentDpC5, unitArgC5, $continuation);
+            if (testerPresentResultC5 == suspended) {
+               return suspended;
             }
 
-            Boolean bbp1Connected = (Boolean)((Either)var74)
+            Boolean bbp1Connected = (Boolean)((Either)testerPresentResultC5)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var75 = this.gateway;
-            Bes2UdsDataPoint.ICallable var110 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            var140 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C5 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDp2C5 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            unitArgC5 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Connected;
             $continuation.label = 2;
-            Object var76 = var75.call(var110, var140, $continuation);
-            if (var76 == var16) {
-               return var16;
+            Object resultC5 = gatewayBbp2C5.call(testerPresentDp2C5, unitArgC5, $continuation);
+            if (resultC5 == suspended) {
+               return suspended;
             }
 
-            Boolean bbp2Connectedx = (Boolean)((Either)var76)
+            Boolean bbp2Connectedx = (Boolean)((Either)resultC5)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
-            var108 = bbp1Connected;
-            Bes2BbpAdapterImpl var142 = this.bbp1;
-            Bes2Uds.BBP var163 = Bes2Uds.BBP1.INSTANCE;
+            booleanFlagC5 = bbp1Connected;
+            Bes2BbpAdapterImpl bbp1Adapter2C5 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC5 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp2Connectedx;
             $continuation.label = 3;
-            var76 = this.getContextAndChanged(var108, var142, var163, $continuation);
-            if (var76 == var16) {
-               return var16;
+            resultC5 = this.getContextAndChanged(booleanFlagC5, bbp1Adapter2C5, bbpBaseC5, $continuation);
+            if (resultC5 == suspended) {
+               return suspended;
             }
 
-            Pair var34 = (Pair)var76;
-            bbp1Context = (Bes2ComponentContext)var34.component1();
-            bbp1Change = (Boolean)var34.component2();
+            Pair contextPairC5 = (Pair)resultC5;
+            bbp1Context = (Bes2ComponentContext)contextPairC5.component1();
+            bbp1Change = (Boolean)contextPairC5.component2();
             Intrinsics.checkNotNullExpressionValue(bbp2Connectedx, "bbp2Connected");
-            var108 = bbp2Connectedx;
-            Bes2BbpAdapterImpl var143 = this.bbp2;
-            var163 = Bes2Uds.BBP2.INSTANCE;
+            booleanFlagC5 = bbp2Connectedx;
+            Bes2BbpAdapterImpl bbp2Adapter2C5 = this.bbp2;
+            bbpBaseC5 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var108, var143, var163, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(booleanFlagC5, bbp2Adapter2C5, bbpBaseC5, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -503,90 +503,90 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
 
             ResultKt.throwOnFailure($result);
             if (bbp2Change) {
-               Bes2BbpAdapterImpl var63 = this.bbp2;
+               Bes2BbpAdapterImpl bbp2AdapterC6 = this.bbp2;
                $continuation.L$0 = this;
                $continuation.L$1 = $this$doOnBes2BikeConnected;
                $continuation.L$2 = null;
                $continuation.L$3 = null;
                $continuation.label = 7;
-               if (var63.changeContext(bbp2Context, $continuation) == var16) {
-                  return var16;
+               if (bbp2AdapterC6.changeContext(bbp2Context, $continuation) == suspended) {
+                  return suspended;
                }
             }
 
-            long var64 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+            long pollingDelayC6 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = null;
             $continuation.L$3 = null;
             $continuation.label = 8;
-            if (DelayKt.delay(var64, $continuation) == var16) {
-               return var16;
+            if (DelayKt.delay(pollingDelayC6, $continuation) == suspended) {
+               return suspended;
             }
 
             if (!CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
                return Unit.INSTANCE;
             }
 
-            Bes2GatewaySharedView var65 = this.gateway;
-            Bes2UdsDataPoint.ICallable var104 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-            Unit var136 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp1C6 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC6 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+            Unit unitArgC6 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 1;
-            Object var66 = var65.call(var104, var136, $continuation);
-            if (var66 == var16) {
-               return var16;
+            Object testerPresentResultC6 = gatewayBbp1C6.call(testerPresentDpC6, unitArgC6, $continuation);
+            if (testerPresentResultC6 == suspended) {
+               return suspended;
             }
 
-            Boolean var18 = (Boolean)((Either)var66)
+            Boolean bbp1ConnectedRawC6 = (Boolean)((Either)testerPresentResultC6)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var67 = this.gateway;
-            var104 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            var136 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C6 = this.gateway;
+            testerPresentDpC6 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            unitArgC6 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var18;
+            $continuation.L$2 = bbp1ConnectedRawC6;
             $continuation.label = 2;
-            Object var68 = var67.call(var104, var136, $continuation);
-            if (var68 == var16) {
-               return var16;
+            Object resultC6 = gatewayBbp2C6.call(testerPresentDpC6, unitArgC6, $continuation);
+            if (resultC6 == suspended) {
+               return suspended;
             }
 
-            Boolean var25 = (Boolean)((Either)var68)
+            Boolean bbp2ConnectedRawC6 = (Boolean)((Either)resultC6)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Intrinsics.checkNotNullExpressionValue(var18, "bbp1Connected");
-            boolean var106 = var18;
-            Bes2BbpAdapterImpl var138 = this.bbp1;
-            Bes2Uds.BBP var161 = Bes2Uds.BBP1.INSTANCE;
+            Intrinsics.checkNotNullExpressionValue(bbp1ConnectedRawC6, "bbp1Connected");
+            boolean bbp1ConnectedC6 = bbp1ConnectedRawC6;
+            Bes2BbpAdapterImpl bbp1AdapterC6 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC6 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var25;
+            $continuation.L$2 = bbp2ConnectedRawC6;
             $continuation.label = 3;
-            var68 = this.getContextAndChanged(var106, var138, var161, $continuation);
-            if (var68 == var16) {
-               return var16;
+            resultC6 = this.getContextAndChanged(bbp1ConnectedC6, bbp1AdapterC6, bbpBaseC6, $continuation);
+            if (resultC6 == suspended) {
+               return suspended;
             }
 
-            Pair var33 = (Pair)var68;
-            bbp1Context = (Bes2ComponentContext)var33.component1();
-            bbp1Change = (Boolean)var33.component2();
-            Intrinsics.checkNotNullExpressionValue(var25, "bbp2Connected");
-            boolean var107 = var25;
-            Bes2BbpAdapterImpl var139 = this.bbp2;
-            var161 = Bes2Uds.BBP2.INSTANCE;
+            Pair contextPairC6 = (Pair)resultC6;
+            bbp1Context = (Bes2ComponentContext)contextPairC6.component1();
+            bbp1Change = (Boolean)contextPairC6.component2();
+            Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawC6, "bbp2Connected");
+            boolean bbp2ConnectedC6 = bbp2ConnectedRawC6;
+            Bes2BbpAdapterImpl bbp2AdapterC6 = this.bbp2;
+            bbpBaseC6 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var107, var139, var161, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC6, bbp2AdapterC6, bbpBaseC6, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -594,79 +594,79 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             $this$doOnBes2BikeConnected = (CoroutineScope)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            long var57 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+            long pollingDelayC7 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = null;
             $continuation.L$3 = null;
             $continuation.label = 8;
-            if (DelayKt.delay(var57, $continuation) == var16) {
-               return var16;
+            if (DelayKt.delay(pollingDelayC7, $continuation) == suspended) {
+               return suspended;
             }
 
             if (!CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
                return Unit.INSTANCE;
             }
 
-            Bes2GatewaySharedView var58 = this.gateway;
-            Bes2UdsDataPoint.ICallable var100 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-            Unit var132 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp1C7 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC7 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+            Unit unitArgC7 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 1;
-            Object var59 = var58.call(var100, var132, $continuation);
-            if (var59 == var16) {
-               return var16;
+            Object testerPresentResultC7 = gatewayBbp1C7.call(testerPresentDpC7, unitArgC7, $continuation);
+            if (testerPresentResultC7 == suspended) {
+               return suspended;
             }
 
-            Boolean var17 = (Boolean)((Either)var59)
+            Boolean bbp1ConnectedRawC7 = (Boolean)((Either)testerPresentResultC7)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var60 = this.gateway;
-            var100 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            var132 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C7 = this.gateway;
+            testerPresentDpC7 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            unitArgC7 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var17;
+            $continuation.L$2 = bbp1ConnectedRawC7;
             $continuation.label = 2;
-            Object var61 = var60.call(var100, var132, $continuation);
-            if (var61 == var16) {
-               return var16;
+            Object resultC7 = gatewayBbp2C7.call(testerPresentDpC7, unitArgC7, $continuation);
+            if (resultC7 == suspended) {
+               return suspended;
             }
 
-            Boolean var24 = (Boolean)((Either)var61)
+            Boolean bbp2ConnectedRawC7 = (Boolean)((Either)resultC7)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Intrinsics.checkNotNullExpressionValue(var17, "bbp1Connected");
-            boolean var102 = var17;
-            Bes2BbpAdapterImpl var134 = this.bbp1;
-            Bes2Uds.BBP var159 = Bes2Uds.BBP1.INSTANCE;
+            Intrinsics.checkNotNullExpressionValue(bbp1ConnectedRawC7, "bbp1Connected");
+            boolean bbp1ConnectedC7 = bbp1ConnectedRawC7;
+            Bes2BbpAdapterImpl bbp1AdapterC7 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC7 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
-            $continuation.L$2 = var24;
+            $continuation.L$2 = bbp2ConnectedRawC7;
             $continuation.label = 3;
-            var61 = this.getContextAndChanged(var102, var134, var159, $continuation);
-            if (var61 == var16) {
-               return var16;
+            resultC7 = this.getContextAndChanged(bbp1ConnectedC7, bbp1AdapterC7, bbpBaseC7, $continuation);
+            if (resultC7 == suspended) {
+               return suspended;
             }
 
-            Pair var32 = (Pair)var61;
-            bbp1Context = (Bes2ComponentContext)var32.component1();
-            bbp1Change = (Boolean)var32.component2();
-            Intrinsics.checkNotNullExpressionValue(var24, "bbp2Connected");
-            boolean var103 = var24;
-            Bes2BbpAdapterImpl var135 = this.bbp2;
-            var159 = Bes2Uds.BBP2.INSTANCE;
+            Pair contextPairC7 = (Pair)resultC7;
+            bbp1Context = (Bes2ComponentContext)contextPairC7.component1();
+            bbp1Change = (Boolean)contextPairC7.component2();
+            Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawC7, "bbp2Connected");
+            boolean bbp2ConnectedC7 = bbp2ConnectedRawC7;
+            Bes2BbpAdapterImpl bbp2AdapterC7 = this.bbp2;
+            bbpBaseC7 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var103, var135, var159, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC7, bbp2AdapterC7, bbpBaseC7, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -678,65 +678,65 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                return Unit.INSTANCE;
             }
 
-            Bes2GatewaySharedView var10000 = this.gateway;
-            Bes2UdsDataPoint.ICallable var10001 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-            Unit var10002 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp1C8 = this.gateway;
+            Bes2UdsDataPoint.ICallable testerPresentDpC8 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+            Unit unitArgC8 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.label = 1;
-            Object var52 = var10000.call(var10001, var10002, $continuation);
-            if (var52 == var16) {
-               return var16;
+            Object testerPresentResultC8 = gatewayBbp1C8.call(testerPresentDpC8, unitArgC8, $continuation);
+            if (testerPresentResultC8 == suspended) {
+               return suspended;
             }
 
-            Boolean bbp1Connected = (Boolean)((Either)var52)
+            Boolean bbp1Connected = (Boolean)((Either)testerPresentResultC8)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
-            Bes2GatewaySharedView var53 = this.gateway;
-            var10001 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-            var10002 = Unit.INSTANCE;
+            Bes2GatewaySharedView gatewayBbp2C8 = this.gateway;
+            testerPresentDpC8 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+            unitArgC8 = Unit.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Connected;
             $continuation.label = 2;
-            Object var54 = var53.call(var10001, var10002, $continuation);
-            if (var54 == var16) {
-               return var16;
+            Object resultC8 = gatewayBbp2C8.call(testerPresentDpC8, unitArgC8, $continuation);
+            if (resultC8 == suspended) {
+               return suspended;
             }
 
-            Boolean bbp2Connectedx = (Boolean)((Either)var54)
+            Boolean bbp2Connectedx = (Boolean)((Either)resultC8)
                .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
                .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
                .orElse(Boxing.boxBoolean(false));
             Intrinsics.checkNotNullExpressionValue(bbp1Connected, "bbp1Connected");
-            boolean var98 = bbp1Connected;
-            Bes2BbpAdapterImpl var130 = this.bbp1;
-            Bes2Uds.BBP var10003 = Bes2Uds.BBP1.INSTANCE;
+            boolean bbp1ConnectedC8 = bbp1Connected;
+            Bes2BbpAdapterImpl bbp1AdapterC8 = this.bbp1;
+            Bes2Uds.BBP bbpBaseC8 = Bes2Uds.BBP1.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp2Connectedx;
             $continuation.label = 3;
-            var54 = this.getContextAndChanged(var98, var130, var10003, $continuation);
-            if (var54 == var16) {
-               return var16;
+            resultC8 = this.getContextAndChanged(bbp1ConnectedC8, bbp1AdapterC8, bbpBaseC8, $continuation);
+            if (resultC8 == suspended) {
+               return suspended;
             }
 
-            Pair var5 = (Pair)var54;
-            bbp1Context = (Bes2ComponentContext)var5.component1();
-            bbp1Change = (Boolean)var5.component2();
+            Pair contextPairC8 = (Pair)resultC8;
+            bbp1Context = (Bes2ComponentContext)contextPairC8.component1();
+            bbp1Change = (Boolean)contextPairC8.component2();
             Intrinsics.checkNotNullExpressionValue(bbp2Connectedx, "bbp2Connected");
-            boolean var99 = bbp2Connectedx;
-            Bes2BbpAdapterImpl var131 = this.bbp2;
-            var10003 = Bes2Uds.BBP2.INSTANCE;
+            boolean bbp2ConnectedC8 = bbp2Connectedx;
+            Bes2BbpAdapterImpl bbp2AdapterC8 = this.bbp2;
+            bbpBaseC8 = Bes2Uds.BBP2.INSTANCE;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp1Context;
             $continuation.Z$0 = bbp1Change;
             $continuation.label = 4;
-            var56 = this.getContextAndChanged(var99, var131, var10003, $continuation);
-            if (var56 == var16) {
-               return var16;
+            contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedC8, bbp2AdapterC8, bbpBaseC8, $continuation);
+            if (contextAndChangedPair == suspended) {
+               return suspended;
             }
             break;
          }
@@ -746,9 +746,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       }
 
       do {
-         Pair var8 = (Pair)var56;
-         Bes2ComponentContext bbp2Context = (Bes2ComponentContext)var8.component1();
-         boolean bbp2Change = (Boolean)var8.component2();
+         Pair contextPairLoop = (Pair)contextAndChangedPair;
+         Bes2ComponentContext bbp2Context = (Bes2ComponentContext)contextPairLoop.component1();
+         boolean bbp2Change = (Boolean)contextPairLoop.component2();
          if (bbp1Context != Bes2ComponentContext.BOOTLOADER) {
             if (bbp2Context == Bes2ComponentContext.BOOTLOADER) {
                this._batteryInFblDetected.setValue(Boxing.boxBoolean(true));
@@ -761,22 +761,22 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                   $continuation.Z$0 = bbp1Change;
                   $continuation.Z$1 = bbp2Change;
                   $continuation.label = 5;
-                  var56 = this.getBatteryFblPingCounter$162jBTc($continuation);
-                  if (var56 == var16) {
-                     return var16;
+                  contextAndChangedPair = this.getBatteryFblPingCounter$162jBTc($continuation);
+                  if (contextAndChangedPair == suspended) {
+                     return suspended;
                   }
 
-                  UShort fblCounter = (UShort)var56;
-                  boolean var123;
+                  UShort fblCounter = (UShort)contextAndChangedPair;
+                  boolean fblDetectedLoop;
                   if (fblCounter != null) {
-                     short var48 = KotlinBruecke.UShort_unbox$impl(fblCounter);
-                     byte var50 = 0;
-                     var123 = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(var48 & 65535), var50) > 0;
+                     short fblCounterValueLoop = KotlinBruecke.UShort_unbox$impl(fblCounter);
+                     byte zeroLoop = 0;
+                     fblDetectedLoop = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(fblCounterValueLoop & 65535), zeroLoop) > 0;
                   } else {
-                     var123 = false;
+                     fblDetectedLoop = false;
                   }
 
-                  this._batteryInFblDetected.setValue(Boxing.boxBoolean(var123));
+                  this._batteryInFblDetected.setValue(Boxing.boxBoolean(fblDetectedLoop));
                }
             } else {
                $continuation.L$0 = this;
@@ -786,147 +786,147 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                $continuation.Z$0 = bbp1Change;
                $continuation.Z$1 = bbp2Change;
                $continuation.label = 5;
-               var56 = this.getBatteryFblPingCounter$162jBTc($continuation);
-               if (var56 == var16) {
-                  return var16;
+               contextAndChangedPair = this.getBatteryFblPingCounter$162jBTc($continuation);
+               if (contextAndChangedPair == suspended) {
+                  return suspended;
                }
 
-               UShort var47 = (UShort)var56;
-               boolean var124;
-               if (var47 != null) {
-                  short var49 = KotlinBruecke.UShort_unbox$impl(var47);
-                  byte var51 = 0;
-                  var124 = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(var49 & 65535), var51) > 0;
+               UShort fblCounterLoop = (UShort)contextAndChangedPair;
+               boolean fblDetectedLoop2;
+               if (fblCounterLoop != null) {
+                  short fblCounterValueLoop2 = KotlinBruecke.UShort_unbox$impl(fblCounterLoop);
+                  byte zeroLoop2 = 0;
+                  fblDetectedLoop2 = UnsignedKt.uintCompare(KotlinBruecke.UInt_constructor$impl(fblCounterValueLoop2 & 65535), zeroLoop2) > 0;
                } else {
-                  var124 = false;
+                  fblDetectedLoop2 = false;
                }
 
-               this._batteryInFblDetected.setValue(Boxing.boxBoolean(var124));
+               this._batteryInFblDetected.setValue(Boxing.boxBoolean(fblDetectedLoop2));
             }
          } else {
             this._batteryInFblDetected.setValue(Boxing.boxBoolean(true));
          }
 
          if (bbp1Change) {
-            Bes2BbpAdapterImpl var89 = this.bbp1;
+            Bes2BbpAdapterImpl bbp1AdapterLoop = this.bbp1;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = bbp2Context;
             $continuation.L$3 = null;
             $continuation.Z$0 = bbp2Change;
             $continuation.label = 6;
-            if (var89.changeContext(bbp1Context, $continuation) == var16) {
-               return var16;
+            if (bbp1AdapterLoop.changeContext(bbp1Context, $continuation) == suspended) {
+               return suspended;
             }
          }
 
          if (bbp2Change) {
-            Bes2BbpAdapterImpl var90 = this.bbp2;
+            Bes2BbpAdapterImpl bbp2AdapterLoop = this.bbp2;
             $continuation.L$0 = this;
             $continuation.L$1 = $this$doOnBes2BikeConnected;
             $continuation.L$2 = null;
             $continuation.L$3 = null;
             $continuation.label = 7;
-            if (var90.changeContext(bbp2Context, $continuation) == var16) {
-               return var16;
+            if (bbp2AdapterLoop.changeContext(bbp2Context, $continuation) == suspended) {
+               return suspended;
             }
          }
 
-         long var91 = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
+         long pollingDelayLoop = this.settings.get(Setting.Bes2UdsComponentTesterPresentPollingMs).longValue();
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
          $continuation.L$2 = null;
          $continuation.L$3 = null;
          $continuation.label = 8;
-         if (DelayKt.delay(var91, $continuation) == var16) {
-            return var16;
+         if (DelayKt.delay(pollingDelayLoop, $continuation) == suspended) {
+            return suspended;
          }
 
          if (!CoroutineScopeKt.isActive($this$doOnBes2BikeConnected)) {
             return Unit.INSTANCE;
          }
 
-         Bes2GatewaySharedView var92 = this.gateway;
-         Bes2UdsDataPoint.ICallable var125 = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
-         Unit var154 = Unit.INSTANCE;
+         Bes2GatewaySharedView gatewayBbp1Loop = this.gateway;
+         Bes2UdsDataPoint.ICallable testerPresentDpLoop = Bes2Uds.BBP1.INSTANCE.getTesterPresent();
+         Unit unitArgLoop = Unit.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
          $continuation.label = 1;
-         Object var93 = var92.call(var125, var154, $continuation);
-         if (var93 == var16) {
-            return var16;
+         Object testerPresentResultLoop = gatewayBbp1Loop.call(testerPresentDpLoop, unitArgLoop, $continuation);
+         if (testerPresentResultLoop == suspended) {
+            return suspended;
          }
 
-         Boolean var23 = (Boolean)((Either)var93)
+         Boolean bbp1ConnectedRawLoop = (Boolean)((Either)testerPresentResultLoop)
             .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$1((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
             .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$2((kotlin.Unit)lp$0))
             .orElse(Boxing.boxBoolean(false));
-         Bes2GatewaySharedView var94 = this.gateway;
-         var125 = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
-         var154 = Unit.INSTANCE;
+         Bes2GatewaySharedView gatewayBbp2Loop = this.gateway;
+         testerPresentDpLoop = Bes2Uds.BBP2.INSTANCE.getTesterPresent();
+         unitArgLoop = Unit.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
-         $continuation.L$2 = var23;
+         $continuation.L$2 = bbp1ConnectedRawLoop;
          $continuation.label = 2;
-         Object var95 = var94.call(var125, var154, $continuation);
-         if (var95 == var16) {
-            return var16;
+         Object resultLoop = gatewayBbp2Loop.call(testerPresentDpLoop, unitArgLoop, $continuation);
+         if (resultLoop == suspended) {
+            return suspended;
          }
 
-         Boolean var31 = (Boolean)((Either)var95)
+         Boolean bbp2ConnectedRawLoop = (Boolean)((Either)resultLoop)
             .observeLeft(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$3((com.bosch.ebike.diagnostic.common.common.ErrorResult)lp$0))
             .mapRight(lp$0 -> BbpManagerImpl.doOnBes2BikeConnected$lambda$4((kotlin.Unit)lp$0))
             .orElse(Boxing.boxBoolean(false));
-         Intrinsics.checkNotNullExpressionValue(var23, "bbp1Connected");
-         boolean var127 = var23;
-         Bes2BbpAdapterImpl var156 = this.bbp1;
-         Bes2Uds.BBP var172 = Bes2Uds.BBP1.INSTANCE;
+         Intrinsics.checkNotNullExpressionValue(bbp1ConnectedRawLoop, "bbp1Connected");
+         boolean bbp1ConnectedLoop = bbp1ConnectedRawLoop;
+         Bes2BbpAdapterImpl bbp1Adapter2Loop = this.bbp1;
+         Bes2Uds.BBP bbpBaseLoop = Bes2Uds.BBP1.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
-         $continuation.L$2 = var31;
+         $continuation.L$2 = bbp2ConnectedRawLoop;
          $continuation.label = 3;
-         var95 = this.getContextAndChanged(var127, var156, var172, $continuation);
-         if (var95 == var16) {
-            return var16;
+         resultLoop = this.getContextAndChanged(bbp1ConnectedLoop, bbp1Adapter2Loop, bbpBaseLoop, $continuation);
+         if (resultLoop == suspended) {
+            return suspended;
          }
 
-         Pair var39 = (Pair)var95;
-         bbp1Context = (Bes2ComponentContext)var39.component1();
-         bbp1Change = (Boolean)var39.component2();
-         Intrinsics.checkNotNullExpressionValue(var31, "bbp2Connected");
-         boolean var128 = var31;
-         Bes2BbpAdapterImpl var157 = this.bbp2;
-         var172 = Bes2Uds.BBP2.INSTANCE;
+         Pair contextPair2Loop = (Pair)resultLoop;
+         bbp1Context = (Bes2ComponentContext)contextPair2Loop.component1();
+         bbp1Change = (Boolean)contextPair2Loop.component2();
+         Intrinsics.checkNotNullExpressionValue(bbp2ConnectedRawLoop, "bbp2Connected");
+         boolean bbp2ConnectedLoop = bbp2ConnectedRawLoop;
+         Bes2BbpAdapterImpl bbp2Adapter2Loop = this.bbp2;
+         bbpBaseLoop = Bes2Uds.BBP2.INSTANCE;
          $continuation.L$0 = this;
          $continuation.L$1 = $this$doOnBes2BikeConnected;
          $continuation.L$2 = bbp1Context;
          $continuation.Z$0 = bbp1Change;
          $continuation.label = 4;
-         var56 = this.getContextAndChanged(var128, var157, var172, $continuation);
-      } while (var56 != var16);
+         contextAndChangedPair = this.getContextAndChanged(bbp2ConnectedLoop, bbp2Adapter2Loop, bbpBaseLoop, $continuation);
+      } while (contextAndChangedPair != suspended);
 
-      return var16;
+      return suspended;
    }
 
    private final Object getContextAndChanged(
-      boolean bbpConnected, Bes2BbpAdapterImpl bbp, Bes2Uds.BBP base, Continuation<? super Pair<? extends Bes2ComponentContext, Boolean>> var4
+      boolean bbpConnected, Bes2BbpAdapterImpl bbp, Bes2Uds.BBP base, Continuation<? super Pair<? extends Bes2ComponentContext, Boolean>> completion
    ) {
       BbpManagerImpl.getContextAndChanged$1 $continuation;
       label40: {
-         if (var4 instanceof BbpManagerImpl.getContextAndChanged$1) {
-            $continuation = (BbpManagerImpl.getContextAndChanged$1)var4;
+         if (completion instanceof BbpManagerImpl.getContextAndChanged$1) {
+            $continuation = (BbpManagerImpl.getContextAndChanged$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label40;
             }
          }
 
-         $continuation = new BbpManagerImpl.getContextAndChanged$1(this, var4);
+         $continuation = new BbpManagerImpl.getContextAndChanged$1(this, completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Object var10000;
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object readResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -935,12 +935,12 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             }
 
             if (bbpConnected && !bbp.getConnectedState().getValue().getConnected()) {
-               Bes2GatewaySharedView var10 = this.gateway;
-               Bes2UdsDataPoint.IReadable var10001 = base.getContext();
+               Bes2GatewaySharedView gatewayView = this.gateway;
+               Bes2UdsDataPoint.IReadable contextDp = base.getContext();
                $continuation.label = 1;
-               var10000 = var10.read(var10001, $continuation);
-               if (var10000 == var8) {
-                  return var8;
+               readResult = gatewayView.read(contextDp, $continuation);
+               if (readResult == suspended) {
+                  return suspended;
                }
                break;
             }
@@ -948,13 +948,13 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
             return TuplesKt.to(null, Boxing.boxBoolean(false));
          case 1:
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            readResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Bes2ComponentContext context = (Bes2ComponentContext)((Either)var10000)
+      Bes2ComponentContext context = (Bes2ComponentContext)((Either)readResult)
          .observeLeft(EitherUtils.log(LOGGER, "Error reading context, assuming application"))
          .orElse(Bes2ComponentContext.APPLICATION);
       return TuplesKt.to(context, Boxing.boxBoolean(true));
@@ -973,38 +973,38 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       this._batteryInFblDetected.setValue(false);
    }
 
-   private final Object getBatteryFblPingCounter$162jBTc(Continuation<? super UShort> var1) {
+   private final Object getBatteryFblPingCounter$162jBTc(Continuation<? super UShort> completion) {
       BbpManagerImpl.getBatteryFblPingCounter$1 $continuation;
       label57: {
-         if (var1 instanceof BbpManagerImpl.getBatteryFblPingCounter$1) {
-            $continuation = (BbpManagerImpl.getBatteryFblPingCounter$1)var1;
+         if (completion instanceof BbpManagerImpl.getBatteryFblPingCounter$1) {
+            $continuation = (BbpManagerImpl.getBatteryFblPingCounter$1)completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label57;
             }
          }
 
-         $continuation = new BbpManagerImpl.getBatteryFblPingCounter$1(this, var1);
+         $continuation = new BbpManagerImpl.getBatteryFblPingCounter$1(this, completion);
       }
 
-      Object var5;
-      Object var10000;
+      Object suspended;
+      Object readResult;
       label66: {
          label46: {
             label45: {
                Object $result = $continuation.result;
-               var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
                      LOGGER.info("Check battery bootloader ping count");
-                     Bes2GatewaySharedView var6 = this.gateway;
-                     Bes2UdsDataPoint.ICallable var10001 = Bes2Uds.BBP1.INSTANCE.getEnterSession();
-                     UdsSession var10002 = UdsSession.DEFAULT_SESSION;
+                     Bes2GatewaySharedView gatewayView = this.gateway;
+                     Bes2UdsDataPoint.ICallable enterSessionDp = Bes2Uds.BBP1.INSTANCE.getEnterSession();
+                     UdsSession defaultSession = UdsSession.DEFAULT_SESSION;
                      $continuation.L$0 = this;
                      $continuation.label = 1;
-                     if (var6.call(var10001, var10002, $continuation) == var5) {
-                        return var5;
+                     if (gatewayView.call(enterSessionDp, defaultSession, $continuation) == suspended) {
+                        return suspended;
                      }
                      break;
                   case 1:
@@ -1022,7 +1022,7 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                   case 4:
 
                      ResultKt.throwOnFailure($result);
-                     var10000 = $result;
+                     readResult = $result;
                      break label66;
                   case 5:
                      Either pingCounterResponse = (Either)$continuation.L$0;
@@ -1032,42 +1032,42 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               Bes2GatewaySharedView var7 = this.gateway;
-               Bes2UdsDataPoint.IWritable var11 = Bes2Uds.BUI.INSTANCE.getBatteryFblPingCounter();
-               UShort var14 = KotlinBruecke.UShort_box$impl((short)0);
+               Bes2GatewaySharedView gatewayView2 = this.gateway;
+               Bes2UdsDataPoint.IWritable pingCounterWriteDp = Bes2Uds.BUI.INSTANCE.getBatteryFblPingCounter();
+               UShort zeroPingCounter = KotlinBruecke.UShort_box$impl((short)0);
                $continuation.L$0 = this;
                $continuation.label = 2;
-               if (var7.write(var11, var14, $continuation) == var5) {
-                  return var5;
+               if (gatewayView2.write(pingCounterWriteDp, zeroPingCounter, $continuation) == suspended) {
+                  return suspended;
                }
             }
 
-            long var8 = this.settings.get(Setting.Bes2BuiBatteryFblPingCounterDelay).longValue();
+            long pingCounterDelay = this.settings.get(Setting.Bes2BuiBatteryFblPingCounterDelay).longValue();
             $continuation.L$0 = this;
             $continuation.label = 3;
-            if (DelayKt.delay(var8, $continuation) == var5) {
-               return var5;
+            if (DelayKt.delay(pingCounterDelay, $continuation) == suspended) {
+               return suspended;
             }
          }
 
-         Bes2GatewaySharedView var9 = this.gateway;
-         Bes2UdsDataPoint.IReadable var12 = Bes2Uds.BUI.INSTANCE.getBatteryFblPingCounter();
+         Bes2GatewaySharedView gatewayView3 = this.gateway;
+         Bes2UdsDataPoint.IReadable pingCounterReadDp = Bes2Uds.BUI.INSTANCE.getBatteryFblPingCounter();
          $continuation.L$0 = this;
          $continuation.label = 4;
-         var10000 = var9.read(var12, $continuation);
-         if (var10000 == var5) {
-            return var5;
+         readResult = gatewayView3.read(pingCounterReadDp, $continuation);
+         if (readResult == suspended) {
+            return suspended;
          }
       }
 
-      Either pingCounterResponse = (Either)var10000;
+      Either pingCounterResponse = (Either)readResult;
       pingCounterResponse.handle(EitherUtils.log(LOGGER, "Error getting ping count"), lp$0 -> BbpManagerImpl.getBatteryFblPingCounter_162jBTc$lambda$5((kotlin.UShort)lp$0));
-      Bes2GatewaySharedView var10 = this.gateway;
-      Bes2UdsDataPoint.ICallable var13 = Bes2Uds.BBP1.INSTANCE.getEnterSession();
-      UdsSession var15 = UdsSession.EXTENDED_SESSION;
+      Bes2GatewaySharedView gatewayView4 = this.gateway;
+      Bes2UdsDataPoint.ICallable enterSessionDp2 = Bes2Uds.BBP1.INSTANCE.getEnterSession();
+      UdsSession extendedSession = UdsSession.EXTENDED_SESSION;
       $continuation.L$0 = pingCounterResponse;
       $continuation.label = 5;
-      return var10.call(var13, var15, $continuation) == var5 ? var5 : pingCounterResponse.orElse(null);
+      return gatewayView4.call(enterSessionDp2, extendedSession, $continuation) == suspended ? suspended : pingCounterResponse.orElse(null);
    }
 
    private final void reinitializeJob(Object mutex, KMutableProperty0<CompletableJob> job) {
@@ -1317,16 +1317,16 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var3 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                CoroutineScope $this$launch = (CoroutineScope)this.L$0;
-               BbpManagerImpl var10000 = this.this$0;
-               Continuation var10002 = this;
+               BbpManagerImpl bbpManager = this.this$0;
+               Continuation continuation = this;
                this.label = 1;
-               if (BbpManagerImpl.access$doOnBes2BikeConnected(var10000, $this$launch, var10002) == var3) {
-                  return var3;
+               if (BbpManagerImpl.access$doOnBes2BikeConnected(bbpManager, $this$launch, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -1342,9 +1342,9 @@ public final class BbpManagerImpl extends AbstractService implements Bes2BbpMana
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         BbpManagerImpl.onBes2BikeConnected$1$1 var3 = new BbpManagerImpl.onBes2BikeConnected$1$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation)var3;
+         BbpManagerImpl.onBes2BikeConnected$1$1 continuation = new BbpManagerImpl.onBes2BikeConnected$1$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation)continuation;
       }
 
       @Nullable

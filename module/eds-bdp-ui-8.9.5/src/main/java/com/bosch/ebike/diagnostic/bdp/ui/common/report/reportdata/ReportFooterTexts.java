@@ -73,16 +73,16 @@ public final class ReportFooterTexts {
       return new ReportFooterTexts(heading, text);
    }
 
-   public static ReportFooterTexts copy$default(ReportFooterTexts var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.heading;
+   public static ReportFooterTexts copy$default(ReportFooterTexts this$0, String heading, String text, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         heading = this$0.heading;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.text;
+      if ((mask & 2) != 0) {
+         text = this$0.text;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(heading, text);
    }
 
    @NotNull
@@ -101,10 +101,10 @@ public final class ReportFooterTexts {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ReportFooterTexts var2)) {
+      } else if (!(other instanceof ReportFooterTexts otherReportFooterTexts)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.heading, var2.heading) ? false : Intrinsics.areEqual(this.text, var2.text);
+         return !Intrinsics.areEqual(this.heading, otherReportFooterTexts.heading) ? false : Intrinsics.areEqual(this.text, otherReportFooterTexts.text);
       }
    }
 }

@@ -8,21 +8,21 @@ import com.bosch.ebike.diagnostic.common.common.concurrent.function.ThrowingSupp
 public interface TaskFactory {
    TaskBuilder<Void> create();
 
-   TaskBuilder<Void> create(String var1);
+   TaskBuilder<Void> create(String name);
 
-   TaskBuilder<Void> create(ThrowingRunnable var1);
+   TaskBuilder<Void> create(ThrowingRunnable task);
 
-   <T> TaskBuilder<T> createFromSupplier(ThrowingSupplier<T> var1);
+   <T> TaskBuilder<T> createFromSupplier(ThrowingSupplier<T> supplier);
 
-   TaskBuilder<Void> create(ContextThrowingRunnable var1);
+   TaskBuilder<Void> create(ContextThrowingRunnable task);
 
-   <T> TaskBuilder<T> createFromSupplier(ContextThrowingSupplier<T> var1);
+   <T> TaskBuilder<T> createFromSupplier(ContextThrowingSupplier<T> supplier);
 
-   TaskBuilder<Void> create(String var1, ThrowingRunnable var2);
+   TaskBuilder<Void> create(String name, ThrowingRunnable task);
 
-   <T> TaskBuilder<T> createFromSupplier(String var1, ThrowingSupplier<T> var2);
+   <T> TaskBuilder<T> createFromSupplier(String name, ThrowingSupplier<T> supplier);
 
-   TaskBuilder<Void> create(String var1, ContextThrowingRunnable var2);
+   TaskBuilder<Void> create(String name, ContextThrowingRunnable task);
 
-   <T> TaskBuilder<T> createFromSupplier(String var1, ContextThrowingSupplier<T> var2);
+   <T> TaskBuilder<T> createFromSupplier(String name, ContextThrowingSupplier<T> supplier);
 }

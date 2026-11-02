@@ -134,9 +134,9 @@ public final class ReportsStatisticsFormatter {
       report.setStatisticsAverageRiderCadenceLabel(this.rideStatisticsTexts.averageRiderCadence().get());
       TxtProperties sharedTexts = this.sharedProperties.getTextProperty();
       if (data.getRideStatistics() != null && data.getRideStatistics() instanceof RideStatisticsDataBes2) {
-         RideStatisticsData var9 = data.getRideStatistics();
-         Intrinsics.checkNotNull(var9);
-         RideStatisticsDataBes2 bes2 = (RideStatisticsDataBes2)var9;
+         RideStatisticsData bes2Raw = data.getRideStatistics();
+         Intrinsics.checkNotNull(bes2Raw);
+         RideStatisticsDataBes2 bes2 = (RideStatisticsDataBes2)bes2Raw;
          report.setLastResetDateText(null);
          report.setStatisticsTotalKm("");
          report.setStatisticsTotalEnergy(this.convertToKiloAndFormat(bes2.getConsumedEnergyTotal()) + " " + sharedTexts.kwh().get());
@@ -144,9 +144,9 @@ public final class ReportsStatisticsFormatter {
          report.setStatisticsEnergyWithMotor("");
          report.setStatisticsAverageRiderCadence(null);
       } else if (data.getRideStatistics() != null && data.getRideStatistics() instanceof RideStatisticsDataBes3) {
-         RideStatisticsData var10000 = data.getRideStatistics();
-         Intrinsics.checkNotNull(var10000);
-         RideStatisticsDataBes3 bes3 = (RideStatisticsDataBes3)var10000;
+         RideStatisticsData bes3Raw = data.getRideStatistics();
+         Intrinsics.checkNotNull(bes3Raw);
+         RideStatisticsDataBes3 bes3 = (RideStatisticsDataBes3)bes3Raw;
          report.setLastResetDateText(this.createLastResetDateText(bes3.getLastReset()));
          report.setStatisticsTotalKm(this.getDistanceText(bes3.getTotalDistanceMeter()));
          int energyMotor = bes3.getConsumedEnergyMotorSupportWh();
@@ -169,17 +169,17 @@ public final class ReportsStatisticsFormatter {
    private final String convertToKiloAndFormat(int value) {
       String formattedValue = "0";
       if (value >= 1000000) {
-         String var10000 = this.bdFormatter.localizeNumber(value / 1000.0, "#0", RoundingMode.FLOOR).getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
-         formattedValue = var10000;
+         String formattedValueRaw = this.bdFormatter.localizeNumber(value / 1000.0, "#0", RoundingMode.FLOOR).getValue();
+         Intrinsics.checkNotNullExpressionValue(formattedValueRaw, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
+         formattedValue = formattedValueRaw;
       } else if (value >= 100000) {
-         String var3 = this.bdFormatter.localizeNumber(value / 1000.0, "#0.0", RoundingMode.FLOOR).getValue();
-         Intrinsics.checkNotNullExpressionValue(var3, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
-         formattedValue = var3;
+         String formattedValueRaw = this.bdFormatter.localizeNumber(value / 1000.0, "#0.0", RoundingMode.FLOOR).getValue();
+         Intrinsics.checkNotNullExpressionValue(formattedValueRaw, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
+         formattedValue = formattedValueRaw;
       } else if (value >= 10) {
-         String var4 = this.bdFormatter.localizeNumber(value / 1000.0, "#0.00", RoundingMode.FLOOR).getValue();
-         Intrinsics.checkNotNullExpressionValue(var4, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
-         formattedValue = var4;
+         String formattedValueRaw = this.bdFormatter.localizeNumber(value / 1000.0, "#0.00", RoundingMode.FLOOR).getValue();
+         Intrinsics.checkNotNullExpressionValue(formattedValueRaw, "bdFormatter.localizeNumb\u2026RoundingMode.FLOOR).value");
+         formattedValue = formattedValueRaw;
       }
 
       return formattedValue;
@@ -188,124 +188,124 @@ public final class ReportsStatisticsFormatter {
    private final String getDistanceText(int totalDistanceMeter) {
       int adaptedDistance = this.kmMiUnitSystemWrapper.convertToUser(totalDistanceMeter);
       String formattedDistance = this.convertToKiloAndFormat(adaptedDistance);
-      String var10000 = this.kmMiUnitSystemWrapper.getUnitString();
-      Intrinsics.checkNotNullExpressionValue(var10000, "kmMiUnitSystemWrapper.unitString");
-      String unitString = var10000;
+      String unitStringRaw = this.kmMiUnitSystemWrapper.getUnitString();
+      Intrinsics.checkNotNullExpressionValue(unitStringRaw, "kmMiUnitSystemWrapper.unitString");
+      String unitString = unitStringRaw;
       return formattedDistance + " " + unitString;
    }
 
    public final void addEBikeStatistics(@NotNull ReportData data, @NotNull DealerReportData report) {
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(report, "report");
-      String var10000 = this.sharedProperties.getTextProperty().notAvailable().get();
-      Intrinsics.checkNotNullExpressionValue(var10000, "sharedProperties.textProperty.notAvailable().get()");
-      String notAvailable = var10000;
+      String notAvailableRaw = this.sharedProperties.getTextProperty().notAvailable().get();
+      Intrinsics.checkNotNullExpressionValue(notAvailableRaw, "sharedProperties.textProperty.notAvailable().get()");
+      String notAvailable = notAvailableRaw;
       report.setNotAvailableText(notAvailable);
       report.setEbikeStatisticsMapTitle(this.componentTestTextsProvider.eBikeStatisticTitle());
       RoleType role = this.mixin.getBus().read(CurrentRole.INSTANCE);
       boolean isRoleNullOrIbd = role == null || role.isIbd();
       boolean tuningFlag = this.getTuningFlagFromDependencyList(data.getDependencyList());
-      GeneralStatisticsData var15 = data.getGeneralStatistics();
-      if ((var15 != null ? var15.getManipulationDetectionCount() : null) == null) {
+      GeneralStatisticsData generalStatistics = data.getGeneralStatistics();
+      if ((generalStatistics != null ? generalStatistics.getManipulationDetectionCount() : null) == null) {
          report.setManipulationDetectionVisible(!isRoleNullOrIbd);
          report.setManipulationDetection(notAvailable);
       } else {
          report.setManipulationDetectionVisible(!isRoleNullOrIbd || tuningFlag);
-         GeneralStatisticsData var10001 = data.getGeneralStatistics();
-         report.setManipulationDetection(String.valueOf(var10001 != null ? var10001.getManipulationDetectionCount() : null));
+         GeneralStatisticsData manipulationStatistics = data.getGeneralStatistics();
+         report.setManipulationDetection(String.valueOf(manipulationStatistics != null ? manipulationStatistics.getManipulationDetectionCount() : null));
       }
 
       String hoursUnit;
-      String var22;
+      String powerOnTimeValue;
       label52: {
          report.setManipulationDetectionLabel(this.generalStatisticsTexts.manipulationDetectionCounter().get());
          report.setTotalDistanceLabel(this.generalStatisticsTexts.totalDistance().get());
-         KilometerMilesUnitSystemWrapper var16 = this.kmMiUnitSystemWrapper;
-         GeneralStatisticsData var10003 = data.getGeneralStatistics();
-         StringBinding var17 = var16.getFormattedLongBinding(
-            new SimpleObjectProperty<>(var10003 != null ? var10003.getTotalDistanceDriven() : null),
+         KilometerMilesUnitSystemWrapper unitSystemWrapper = this.kmMiUnitSystemWrapper;
+         GeneralStatisticsData distanceStatistics = data.getGeneralStatistics();
+         StringBinding odometerValueRaw = unitSystemWrapper.getFormattedLongBinding(
+            new SimpleObjectProperty<>(distanceStatistics != null ? distanceStatistics.getTotalDistanceDriven() : null),
             1000.0,
             this.sharedProperties.getTextProperty().notAvailable().get()
          );
-         Intrinsics.checkNotNullExpressionValue(var17, "kmMiUnitSystemWrapper.ge\u2026rty.notAvailable().get())");
-         StringBinding odometerValue = var17;
+         Intrinsics.checkNotNullExpressionValue(odometerValueRaw, "kmMiUnitSystemWrapper.ge\u2026rty.notAvailable().get())");
+         StringBinding odometerValue = odometerValueRaw;
          report.setTotalDistance(odometerValue.get());
          report.setPowerOnTimeLabel(this.generalStatisticsTexts.powerOnTime().get());
          hoursUnit = this.unitTranslations.hours().get();
-         GeneralStatisticsData var20 = data.getGeneralStatistics();
-         if (var20 != null) {
-            Integer var21 = var20.getPowerOnTime();
-            if (var21 != null) {
-               int it = var21.intValue();
-               DealerReportData var11 = report;
-               var22 = it + " " + hoursUnit;
-               if (var22 != null) {
+         GeneralStatisticsData powerOnTimeStatistics = data.getGeneralStatistics();
+         if (powerOnTimeStatistics != null) {
+            Integer powerOnTime = powerOnTimeStatistics.getPowerOnTime();
+            if (powerOnTime != null) {
+               int it = powerOnTime.intValue();
+               DealerReportData dealerReportData = report;
+               powerOnTimeValue = it + " " + hoursUnit;
+               if (powerOnTimeValue != null) {
                   break label52;
                }
             }
          }
 
-         var22 = notAvailable;
+         powerOnTimeValue = notAvailable;
       }
 
       label46: {
-         report.setPowerOnTime(var22);
+         report.setPowerOnTime(powerOnTimeValue);
          report.setPowerOnTimeWithDriveUnitLabel(this.generalStatisticsTexts.powerOnTimeWithDriveUnit().get());
-         GeneralStatisticsData var23 = data.getGeneralStatistics();
-         if (var23 != null) {
-            Integer var24 = var23.getPowerOnTimeWithMotorSupport();
-            if (var24 != null) {
-               int var12 = var24.intValue();
-               DealerReportData var14 = report;
-               var22 = var12 + " " + hoursUnit;
-               if (var22 != null) {
+         GeneralStatisticsData powerOnTimeDriveStatistics = data.getGeneralStatistics();
+         if (powerOnTimeDriveStatistics != null) {
+            Integer powerOnTimeWithMotorSupport = powerOnTimeDriveStatistics.getPowerOnTimeWithMotorSupport();
+            if (powerOnTimeWithMotorSupport != null) {
+               int powerOnTimeWithMotorSupportValue = powerOnTimeWithMotorSupport.intValue();
+               DealerReportData dealerReportDataWithDriveUnit = report;
+               powerOnTimeValue = powerOnTimeWithMotorSupportValue + " " + hoursUnit;
+               if (powerOnTimeValue != null) {
                   break label46;
                }
             }
          }
 
-         var22 = notAvailable;
+         powerOnTimeValue = notAvailable;
       }
 
-      report.setPowerOnTimeWithDriveUnit(var22);
+      report.setPowerOnTimeWithDriveUnit(powerOnTimeValue);
    }
 
    private final String createLastResetDateText(Instant lastResetDate) {
-      String var2 = " " + this.rideStatisticsTexts.headerHintSince().get();
-      Object[] var3 = new Object[]{
+      String formatString = " " + this.rideStatisticsTexts.headerHintSince().get();
+      Object[] args = new Object[]{
          !lastResetDate.isBefore(ComponentReportDataGenerator.YEAR_2000)
             ? this.bdFormatter.formatDateTime(lastResetDate.atZone(ZoneId.systemDefault()), FormatStyle.SHORT)
             : "--"
       };
-      var3 = var3;
-      String var10000 = String.format(var2, Arrays.copyOf(var3, var3.length));
-      Intrinsics.checkNotNullExpressionValue(var10000, "format(format, *args)");
-      return var10000;
+      args = args;
+      String formattedText = String.format(formatString, Arrays.copyOf(args, args.length));
+      Intrinsics.checkNotNullExpressionValue(formattedText, "format(format, *args)");
+      return formattedText;
    }
 
    private final boolean getTuningFlagFromDependencyList(List<? extends DiagnosticDetail<?>> dependencyList) {
-      Iterable var4 = dependencyList;
-      Iterator var5 = var4.iterator();
+      Iterable iterable = dependencyList;
+      Iterator iterator = iterable.iterator();
 
-      Object var10000;
+      Object tuningFlagDetail;
       while (true) {
-         if (var5.hasNext()) {
-            Object var6 = var5.next();
-            DiagnosticDetail it = (DiagnosticDetail)var6;
+         if (iterator.hasNext()) {
+            Object element = iterator.next();
+            DiagnosticDetail it = (DiagnosticDetail)element;
             if (!Intrinsics.areEqual(it.getDetail(), TuningFlag.INSTANCE)) {
                continue;
             }
 
-            var10000 = var6;
+            tuningFlagDetail = element;
             break;
          }
 
-         var10000 = null;
+         tuningFlagDetail = null;
          break;
       }
 
-      Object var3 = (DiagnosticDetail)var10000 != null ? ((DiagnosticDetail)var10000).getValue() : null;
-      Boolean tuningFlag = var3 instanceof Boolean ? (Boolean)var3 : null;
+      Object tuningFlagValue = (DiagnosticDetail)tuningFlagDetail != null ? ((DiagnosticDetail)tuningFlagDetail).getValue() : null;
+      Boolean tuningFlag = tuningFlagValue instanceof Boolean ? (Boolean)tuningFlagValue : null;
       return tuningFlag != null ? tuningFlag : false;
    }
 }

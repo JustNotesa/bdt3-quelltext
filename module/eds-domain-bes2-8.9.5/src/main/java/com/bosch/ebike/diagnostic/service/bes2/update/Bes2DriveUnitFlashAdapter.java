@@ -33,11 +33,11 @@ import org.jetbrains.annotations.Nullable;
 )
 public interface Bes2DriveUnitFlashAdapter extends Bes2FlashAdapter {
    @Nullable
-   Object readProductLine(@NotNull Continuation<? super Either<ErrorResult, Bes2DuProductLine>> var1);
+   Object readProductLine(@NotNull Continuation<? super Either<ErrorResult, Bes2DuProductLine>> $completion);
 
    @Nullable
-   Object readApplicationId(@NotNull Continuation<? super Either<ErrorResult, String>> var1);
+   Object readApplicationId(@NotNull Continuation<? super Either<ErrorResult, String>> $completion);
 
    @Nullable
-   Object writeApplicationId(@NotNull String var1, @NotNull Continuation<? super Either<ErrorResult, Unit>> var2);
+   Object writeApplicationId(@NotNull String id, @NotNull Continuation<? super Either<ErrorResult, Unit>> $completion);
 }

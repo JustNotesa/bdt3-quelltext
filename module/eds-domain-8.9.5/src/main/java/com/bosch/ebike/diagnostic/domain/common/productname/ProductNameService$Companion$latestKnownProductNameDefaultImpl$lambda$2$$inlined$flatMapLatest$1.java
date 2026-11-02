@@ -41,32 +41,32 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
    final Object $comp$inlined;
 
    public ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1(
-      Continuation $completion, ProductNameService var2, Object var3
+      Continuation $completion, ProductNameService service, Object comp
    ) {
       super(3, $completion);
-      this.$this_latestKnownProductNameDefaultImpl$inlined = var2;
-      this.$comp$inlined = var3;
+      this.$this_latestKnownProductNameDefaultImpl$inlined = service;
+      this.$comp$inlined = comp;
    }
 
    @Nullable
    @Override
    public final Object invokeSuspend(@NotNull Object $result) {
-      Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch (this.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             FlowCollector $this$transformLatest = (FlowCollector)this.L$0;
             Object it = this.L$1;
-            FlowCollector var5 = $this$transformLatest;
+            FlowCollector collector = $this$transformLatest;
             BooleanRef wasGiven = new BooleanRef();
             Flow $this$transform$iv = this.$this_latestKnownProductNameDefaultImpl$inlined.productNames(this.$comp$inlined);
-            Flow var10001 = FlowKt.flow(
+            Flow flow = FlowKt.flow(
                new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$lambda$1$$inlined$transform$1($this$transform$iv, null, wasGiven)
             );
-            Continuation var10002 = this;
+            Continuation continuation = this;
             this.label = 1;
-            if (FlowKt.emitAll(var5, var10001, var10002) == var2) {
-               return var2;
+            if (FlowKt.emitAll(collector, flow, continuation) == suspended) {
+               return suspended;
             }
             break;
          case 1:
@@ -81,11 +81,12 @@ public final class ProductNameService$Companion$latestKnownProductNameDefaultImp
 
    @Nullable
    public final Object invoke(@NotNull FlowCollector<? super ProductName> p1, Object p2, @Nullable Continuation<? super Unit> p3) {
-      ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1 var4 = new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1(
-         p3, this.$this_latestKnownProductNameDefaultImpl$inlined, this.$comp$inlined
-      );
-      var4.L$0 = p1;
-      var4.L$1 = p2;
-      return var4.invokeSuspend(Unit.INSTANCE);
+      ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1 continuation =
+         new ProductNameService$Companion$latestKnownProductNameDefaultImpl$lambda$2$$inlined$flatMapLatest$1(
+            p3, this.$this_latestKnownProductNameDefaultImpl$inlined, this.$comp$inlined
+         );
+      continuation.L$0 = p1;
+      continuation.L$1 = p2;
+      return continuation.invokeSuspend(Unit.INSTANCE);
    }
 }

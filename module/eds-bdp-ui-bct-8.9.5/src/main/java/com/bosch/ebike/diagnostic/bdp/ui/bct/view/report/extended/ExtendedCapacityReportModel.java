@@ -160,29 +160,29 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
 
    @NotNull
    public final List<BctIssue> loadBctIssues() {
-      Object var10000 = this.getBus()
+      Object bctIssues = this.getBus()
          .rpcSync(LoadIssues.INSTANCE)
          .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Could not fetch BCT issues for BCT report"))
          .orElse(CollectionsKt.emptyList());
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
-      return (List<BctIssue>)var10000;
+      Intrinsics.checkNotNullExpressionValue(bctIssues, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
+      return (List<BctIssue>)bctIssues;
    }
 
    @NotNull
    public final List<BctIssue> loadCapacityTestIssues(@Nullable BctStatusInfo status) {
-      List var10000;
+      List capacityTestIssues;
       if (status == null) {
-         var10000 = CollectionsKt.emptyList();
+         capacityTestIssues = CollectionsKt.emptyList();
       } else {
-         var10000 = this.getBus()
+         capacityTestIssues = this.getBus()
             .rpcSync(MapStatusToBctActionIssues.INSTANCE, status)
             .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Could not fetch capacity test execution issues for BCT report"))
             .orElse(CollectionsKt.emptyList());
-         Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
-         var10000 = var10000;
+         Intrinsics.checkNotNullExpressionValue(capacityTestIssues, "bus\n      .rpcSync(BctAd\u2026)\n      .orElse(listOf())");
+         capacityTestIssues = capacityTestIssues;
       }
 
-      return var10000;
+      return capacityTestIssues;
    }
 
    public static final DateValidator access$getDateValidator$p(ExtendedCapacityReportModel $this) {
@@ -271,13 +271,13 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
          @Nullable LocalDate p5,
          @Nullable Continuation<? super GuaranteeResultReportCumulatedData> p6
       ) {
-         ExtendedCapacityReportModel.startSubscriptions$1 var7 = new ExtendedCapacityReportModel.startSubscriptions$1(this.this$0, p6);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.L$2 = p3;
-         var7.L$3 = p4;
-         var7.L$4 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         ExtendedCapacityReportModel.startSubscriptions$1 continuation = new ExtendedCapacityReportModel.startSubscriptions$1(this.this$0, p6);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         continuation.L$3 = p4;
+         continuation.L$4 = p5;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -351,16 +351,16 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
-               CoroutineContext var10000 = ExtendedCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ExtendedCapacityReportModel.startSubscriptions$3.$1(this.this$0, null);
-               Continuation var10002 = this;
+               CoroutineContext context = ExtendedCapacityReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new ExtendedCapacityReportModel.startSubscriptions$3.$1(this.this$0, null);
+               Continuation continuation = this;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var2) {
-                  return var2;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -484,7 +484,7 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
       @Nullable
       @Override
       public final Object invokeSuspend(@NotNull Object $result) {
-         Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         Object suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch (this.label) {
             case 0:
                ResultKt.throwOnFailure($result);
@@ -494,18 +494,18 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
                BctStatusInfo bctStatus = (BctStatusInfo)this.L$3;
                GuaranteeResultReportCumulatedData bctBbpGuarantee = (GuaranteeResultReportCumulatedData)this.L$4;
                ExtendedCapacityReportCumulatedData extendedCapacityReportCumulatedData = new ExtendedCapacityReportCumulatedData();
-               CoroutineContext var10000 = ExtendedCapacityReportModel.access$getJavaFx(this.this$0);
-               Function2 var10001 = new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1(
+               CoroutineContext context = ExtendedCapacityReportModel.access$getJavaFx(this.this$0);
+               Function2 block = new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1.$1(
                   extendedCapacityReportCumulatedData, capacityTestInfo, bbpDetails, bctDetails, this.this$0, bctStatus, bctBbpGuarantee, null
                );
-               Continuation var10002 = this;
+               Continuation continuation = this;
                this.L$0 = null;
                this.L$1 = null;
                this.L$2 = null;
                this.L$3 = null;
                this.label = 1;
-               if (BuildersKt.withContext(var10000, var10001, var10002) == var8) {
-                  return var8;
+               if (BuildersKt.withContext(context, block, continuation) == suspended) {
+                  return suspended;
                }
                break;
             case 1:
@@ -527,13 +527,13 @@ public final class ExtendedCapacityReportModel extends AbstractCapacityReportMod
          @NotNull GuaranteeResultReportCumulatedData p5,
          @Nullable Continuation<? super Unit> p6
       ) {
-         ExtendedCapacityReportModel.startSubscriptions$dataChanged$1 var7 = new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1(this.this$0, p6);
-         var7.L$0 = p1;
-         var7.L$1 = p2;
-         var7.L$2 = p3;
-         var7.L$3 = p4;
-         var7.L$4 = p5;
-         return var7.invokeSuspend(Unit.INSTANCE);
+         ExtendedCapacityReportModel.startSubscriptions$dataChanged$1 continuation = new ExtendedCapacityReportModel.startSubscriptions$dataChanged$1(this.this$0, p6);
+         continuation.L$0 = p1;
+         continuation.L$1 = p2;
+         continuation.L$2 = p3;
+         continuation.L$3 = p4;
+         continuation.L$4 = p5;
+         return continuation.invokeSuspend(Unit.INSTANCE);
       }
 
       @DebugMetadata(

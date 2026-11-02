@@ -101,23 +101,23 @@ public final class MessageBusProviders {
       @NotNull
       public MessageBus get() {
          if (this.instance == null) {
-            MessageBus var10001;
-            AppGateway var10003 = this.appGateway;
+            MessageBus newMessageBus;
+            AppGateway appGatewayValue = this.appGateway;
             if (this.appGateway == null) {
                Intrinsics.throwUninitializedPropertyAccessException("appGateway");
-               var10003 = null;
+               appGatewayValue = null;
             }
 
-            var10001 = new MessageBus(var10003);
-            this.instance = var10001;
-            MessageBus var10000 = this.instance;
+            newMessageBus = new MessageBus(appGatewayValue);
+            this.instance = newMessageBus;
+            MessageBus messageBus = this.instance;
             Intrinsics.checkNotNull(this.instance);
-            var10000.getBoschDiagnoseApp().getDataModelVersion().setProvider(new MessageBusProviders.MessageBusProvider.get$1());
+            messageBus.getBoschDiagnoseApp().getDataModelVersion().setProvider(new MessageBusProviders.MessageBusProvider.get$1());
          }
 
-         MessageBus var1 = this.instance;
+         MessageBus result = this.instance;
          Intrinsics.checkNotNull(this.instance);
-         return var1;
+         return result;
       }
 
       @Singleton
@@ -163,8 +163,8 @@ public final class MessageBusProviders {
          }
 
          private final AppGateway getInstance() {
-            Lazy var1 = this.instance$delegate;
-            return (AppGateway)var1.getValue();
+            Lazy instanceDelegate = this.instance$delegate;
+            return (AppGateway)instanceDelegate.getValue();
          }
 
          @NotNull
@@ -253,16 +253,16 @@ public final class MessageBusProviders {
          @NotNull
          public Broker get() {
             if (this.instance == null) {
-               Address var10003 = AddressesKt.getBoschDiagnoseAppBrokerAddress();
-               Address var10004 = BoschDiagnoseAppGatewaysAddresses.E_BIKE.getAddress();
-               SequenceNumberStore var10005 = this.sequenceNumberStore;
+               Address appBrokerAddress = AddressesKt.getBoschDiagnoseAppBrokerAddress();
+               Address eBikeGatewayAddress = BoschDiagnoseAppGatewaysAddresses.E_BIKE.getAddress();
+               SequenceNumberStore sequenceNumberStoreValue = this.sequenceNumberStore;
                Intrinsics.checkNotNull(this.sequenceNumberStore);
-               this.instance = new AppBrokerImpl(var10003, var10004, var10005, MessageBusProviders.getMessageBusLogger(AppBrokerImpl.class));
+               this.instance = new AppBrokerImpl(appBrokerAddress, eBikeGatewayAddress, sequenceNumberStoreValue, MessageBusProviders.getMessageBusLogger(AppBrokerImpl.class));
             }
 
-            Broker var10000 = this.instance;
+            Broker broker = this.instance;
             Intrinsics.checkNotNull(this.instance);
-            return var10000;
+            return broker;
          }
       }
 
@@ -290,9 +290,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public AntiLockBrakeSystem get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getAntiLockBrakeSystem();
+            return messageBusValue.getAntiLockBrakeSystem();
          }
       }
 
@@ -320,9 +320,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public Battery get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getBattery();
+            return messageBusValue.getBattery();
          }
       }
 
@@ -350,9 +350,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public Battery2 get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getBattery2();
+            return messageBusValue.getBattery2();
          }
       }
 
@@ -380,9 +380,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public ConnectModule get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getConnectModule();
+            return messageBusValue.getConnectModule();
          }
       }
 
@@ -410,9 +410,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public DriveUnit get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getDriveUnit();
+            return messageBusValue.getDriveUnit();
          }
       }
 
@@ -440,9 +440,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public HeadUnit get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getHeadUnit();
+            return messageBusValue.getHeadUnit();
          }
       }
 
@@ -470,9 +470,9 @@ public final class MessageBusProviders {
 
          @NotNull
          public RemoteControl get() {
-            MessageBus var10000 = this.messageBus;
+            MessageBus messageBusValue = this.messageBus;
             Intrinsics.checkNotNull(this.messageBus);
-            return var10000.getRemoteControl();
+            return messageBusValue.getRemoteControl();
          }
       }
 
@@ -497,9 +497,9 @@ public final class MessageBusProviders {
          @Nullable
          @Override
          public Object getValue(@NotNull Continuation<? super SoftwareVersion> $completion) {
-            SoftwareVersion var10000 = SoftwareVersion.newBuilder().setValue("102.1.1").build();
-            Intrinsics.checkNotNullExpressionValue(var10000, "newBuilder().setValue(Ve\u2026nsFile.dataModel).build()");
-            return var10000;
+            SoftwareVersion softwareVersion = SoftwareVersion.newBuilder().setValue("102.1.1").build();
+            Intrinsics.checkNotNullExpressionValue(softwareVersion, "newBuilder().setValue(Ve\u2026nsFile.dataModel).build()");
+            return softwareVersion;
          }
       }
    }

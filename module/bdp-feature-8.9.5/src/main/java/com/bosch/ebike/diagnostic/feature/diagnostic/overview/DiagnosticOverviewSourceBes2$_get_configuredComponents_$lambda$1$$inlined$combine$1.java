@@ -32,21 +32,21 @@ public final class DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambd
    implements Flow<List<? extends Bes2DiagnosticOverviewComponent>> {
    final Flow[] $flowArray$inlined;
 
-   public DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1(Flow[] var1) {
-      this.$flowArray$inlined = var1;
+   public DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1(Flow[] flows) {
+      this.$flowArray$inlined = flows;
    }
 
    @Nullable
    @Override
    public Object collect(@NotNull FlowCollector collector, @NotNull Continuation $completion) {
       FlowCollector $this$combine_u24lambda_u2d11 = collector;
-      Object var10000 = CombineKt.combineInternal(
+      Object combineResult = CombineKt.combineInternal(
          $this$combine_u24lambda_u2d11,
          this.$flowArray$inlined,
          new DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$2(this.$flowArray$inlined),
          new DiagnosticOverviewSourceBes2$_get_configuredComponents_$lambda$1$$inlined$combine$1$$3(null),
          $completion
       );
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      return combineResult == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? combineResult : Unit.INSTANCE;
    }
 }

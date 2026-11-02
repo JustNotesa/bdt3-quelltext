@@ -89,20 +89,20 @@ public final class Execution {
       return new Execution(exitCode, out, err);
    }
 
-   public static Execution copy$default(Execution var0, int var1, List var2, List var3, int var4, Object var5) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.exitCode;
+   public static Execution copy$default(Execution this$0, int exitCode, List out, List err, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         exitCode = this$0.exitCode;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.out;
+      if ((mask & 2) != 0) {
+         out = this$0.out;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.err;
+      if ((mask & 4) != 0) {
+         err = this$0.err;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(exitCode, out, err);
    }
 
    @NotNull
@@ -122,12 +122,12 @@ public final class Execution {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Execution var2)) {
+      } else if (!(other instanceof Execution otherExecution)) {
          return false;
-      } else if (this.exitCode != var2.exitCode) {
+      } else if (this.exitCode != otherExecution.exitCode) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.out, var2.out) ? false : Intrinsics.areEqual(this.err, var2.err);
+         return !Intrinsics.areEqual(this.out, otherExecution.out) ? false : Intrinsics.areEqual(this.err, otherExecution.err);
       }
    }
 }

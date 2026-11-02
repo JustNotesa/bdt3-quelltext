@@ -87,20 +87,20 @@ public final class UpdateSetIbdRequestApplications {
    }
 
    public UpdateSetIbdRequestApplications(
-      UpdateSetIbdRequestApplicationsProduct var1,
-      UpdateSetIbdRequestApplicationsGear var2,
-      UpdateSetIbdRequestApplicationsSpeed var3,
-      List var4,
-      Boolean var5,
-      int var6,
-      DefaultConstructorMarker var7
+      UpdateSetIbdRequestApplicationsProduct product,
+      UpdateSetIbdRequestApplicationsGear gear,
+      UpdateSetIbdRequestApplicationsSpeed speed,
+      List assistModes,
+      Boolean assistModesLocked,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         var4,
-         (Boolean)((var6 & 16) != 0 ? null : var5)
+         product,
+         gear,
+         speed,
+         assistModes,
+         (Boolean)((mask & 16) != 0 ? null : assistModesLocked)
       );
    }
 
@@ -170,36 +170,36 @@ public final class UpdateSetIbdRequestApplications {
    }
 
    public static UpdateSetIbdRequestApplications copy$default(
-      UpdateSetIbdRequestApplications var0,
-      UpdateSetIbdRequestApplicationsProduct var1,
-      UpdateSetIbdRequestApplicationsGear var2,
-      UpdateSetIbdRequestApplicationsSpeed var3,
-      List var4,
-      Boolean var5,
-      int var6,
-      Object var7
+      UpdateSetIbdRequestApplications self,
+      UpdateSetIbdRequestApplicationsProduct product,
+      UpdateSetIbdRequestApplicationsGear gear,
+      UpdateSetIbdRequestApplicationsSpeed speed,
+      List assistModes,
+      Boolean assistModesLocked,
+      int mask,
+      Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.product;
+      if ((mask & 1) != 0) {
+         product = self.product;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.gear;
+      if ((mask & 2) != 0) {
+         gear = self.gear;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.speed;
+      if ((mask & 4) != 0) {
+         speed = self.speed;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.assistModes;
+      if ((mask & 8) != 0) {
+         assistModes = self.assistModes;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.assistModesLocked;
+      if ((mask & 16) != 0) {
+         assistModesLocked = self.assistModesLocked;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(product, gear, speed, assistModes, assistModesLocked);
    }
 
    @NotNull
@@ -231,16 +231,18 @@ public final class UpdateSetIbdRequestApplications {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof UpdateSetIbdRequestApplications var2)) {
+      } else if (!(other instanceof UpdateSetIbdRequestApplications otherUpdateSetIbdRequestApplications)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.product, var2.product)) {
+      } else if (!Intrinsics.areEqual(this.product, otherUpdateSetIbdRequestApplications.product)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.gear, var2.gear)) {
+      } else if (!Intrinsics.areEqual(this.gear, otherUpdateSetIbdRequestApplications.gear)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.speed, var2.speed)) {
+      } else if (!Intrinsics.areEqual(this.speed, otherUpdateSetIbdRequestApplications.speed)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.assistModes, var2.assistModes) ? false : Intrinsics.areEqual(this.assistModesLocked, var2.assistModesLocked);
+         return !Intrinsics.areEqual(this.assistModes, otherUpdateSetIbdRequestApplications.assistModes)
+            ? false
+            : Intrinsics.areEqual(this.assistModesLocked, otherUpdateSetIbdRequestApplications.assistModesLocked);
       }
    }
 }

@@ -20,15 +20,15 @@ public abstract class HsmDriver<S extends Session> implements AutoCloseable {
       return this.createUpdateSession().mapRight(x$0 -> new HsmDriver.WithSession(x$0));
    }
 
-   public abstract Either<ErrorResult, byte[]> signEddsa(S var1, byte[] var2);
+   public abstract Either<ErrorResult, byte[]> signEddsa(S session, byte[] msg);
 
-   public abstract Either<ErrorResult, byte[]> getPublicKey(S var1);
+   public abstract Either<ErrorResult, byte[]> getPublicKey(S session);
 
-   public abstract Either<ErrorResult, byte[]> getCertificateChain(S var1);
+   public abstract Either<ErrorResult, byte[]> getCertificateChain(S session);
 
-   public abstract Either<ErrorResult, Unit> putOrUpdateCertificateChain(S var1, byte[] var2);
+   public abstract Either<ErrorResult, Unit> putOrUpdateCertificateChain(S session, byte[] chain);
 
-   public abstract Either<ErrorResult, Unit> resetDevice(S var1);
+   public abstract Either<ErrorResult, Unit> resetDevice(S session);
 
    public abstract boolean isClosed();
 

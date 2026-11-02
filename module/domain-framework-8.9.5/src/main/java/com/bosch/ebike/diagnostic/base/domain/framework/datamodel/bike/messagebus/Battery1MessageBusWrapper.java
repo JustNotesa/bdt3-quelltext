@@ -541,9 +541,9 @@ public class Battery1MessageBusWrapper extends BatteryMessageBusWrapper {
    }
 
    static {
-      Logger var10000 = LoggerFactory.getLogger(Companion.getClass());
-      Intrinsics.checkNotNullExpressionValue(var10000, "getLogger(this::class.java)");
-      LOGGER = var10000;
+      Logger logger = LoggerFactory.getLogger(Companion.getClass());
+      Intrinsics.checkNotNullExpressionValue(logger, "getLogger(this::class.java)");
+      LOGGER = logger;
    }
 
    @Metadata(

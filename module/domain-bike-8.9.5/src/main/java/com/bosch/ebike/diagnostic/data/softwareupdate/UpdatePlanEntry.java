@@ -26,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface UpdatePlanEntry<T extends BikeUpdateComponentInfo> {
-   boolean isApplicable(@NotNull IbdUpdateComponentId var1, @NotNull T var2);
+   boolean isApplicable(@NotNull IbdUpdateComponentId id, @NotNull T c);
 
-   boolean isUpToDate(@NotNull T var1);
+   boolean isUpToDate(@NotNull T c);
 }

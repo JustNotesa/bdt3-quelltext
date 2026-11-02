@@ -91,17 +91,17 @@ public final class IbdUserProfileShopDto {
    }
 
    public IbdUserProfileShopDto(
-      String var1, String var2, String var3, String var4, String var5, String var6, String var7, String var8, int var9, DefaultConstructorMarker var10
+      String customerNumber, String name, String emailAddress, String street, String postalCode, String city, String phoneNumber, String homepage, int mask, DefaultConstructorMarker marker
    ) {
       this(
-         (String)((var9 & 1) != 0 ? null : var1),
-         (String)((var9 & 2) != 0 ? null : var2),
-         (String)((var9 & 4) != 0 ? null : var3),
-         (String)((var9 & 8) != 0 ? null : var4),
-         (String)((var9 & 16) != 0 ? null : var5),
-         (String)((var9 & 32) != 0 ? null : var6),
-         (String)((var9 & 64) != 0 ? null : var7),
-         (String)((var9 & 128) != 0 ? null : var8)
+         (String)((mask & 1) != 0 ? null : customerNumber),
+         (String)((mask & 2) != 0 ? null : name),
+         (String)((mask & 4) != 0 ? null : emailAddress),
+         (String)((mask & 8) != 0 ? null : street),
+         (String)((mask & 16) != 0 ? null : postalCode),
+         (String)((mask & 32) != 0 ? null : city),
+         (String)((mask & 64) != 0 ? null : phoneNumber),
+         (String)((mask & 128) != 0 ? null : homepage)
       );
    }
 
@@ -200,51 +200,51 @@ public final class IbdUserProfileShopDto {
    }
 
    public static IbdUserProfileShopDto copy$default(
-      IbdUserProfileShopDto var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      int var9,
-      Object var10
+      IbdUserProfileShopDto instance,
+      String customerNumber,
+      String name,
+      String emailAddress,
+      String street,
+      String postalCode,
+      String city,
+      String phoneNumber,
+      String homepage,
+      int mask,
+      Object marker
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = var0.customerNumber;
+      if ((mask & 1) != 0) {
+         customerNumber = instance.customerNumber;
       }
 
-      if ((var9 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = instance.name;
       }
 
-      if ((var9 & 4) != 0) {
-         var3 = var0.emailAddress;
+      if ((mask & 4) != 0) {
+         emailAddress = instance.emailAddress;
       }
 
-      if ((var9 & 8) != 0) {
-         var4 = var0.street;
+      if ((mask & 8) != 0) {
+         street = instance.street;
       }
 
-      if ((var9 & 16) != 0) {
-         var5 = var0.postalCode;
+      if ((mask & 16) != 0) {
+         postalCode = instance.postalCode;
       }
 
-      if ((var9 & 32) != 0) {
-         var6 = var0.city;
+      if ((mask & 32) != 0) {
+         city = instance.city;
       }
 
-      if ((var9 & 64) != 0) {
-         var7 = var0.phoneNumber;
+      if ((mask & 64) != 0) {
+         phoneNumber = instance.phoneNumber;
       }
 
-      if ((var9 & 128) != 0) {
-         var8 = var0.homepage;
+      if ((mask & 128) != 0) {
+         homepage = instance.homepage;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+      return instance.copy(customerNumber, name, emailAddress, street, postalCode, city, phoneNumber, homepage);
    }
 
    @NotNull
@@ -285,22 +285,22 @@ public final class IbdUserProfileShopDto {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof IbdUserProfileShopDto var2)) {
+      } else if (!(other instanceof IbdUserProfileShopDto otherIbdUserProfileShopDto)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.customerNumber, var2.customerNumber)) {
+      } else if (!Intrinsics.areEqual(this.customerNumber, otherIbdUserProfileShopDto.customerNumber)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.name, var2.name)) {
+      } else if (!Intrinsics.areEqual(this.name, otherIbdUserProfileShopDto.name)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.emailAddress, var2.emailAddress)) {
+      } else if (!Intrinsics.areEqual(this.emailAddress, otherIbdUserProfileShopDto.emailAddress)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.street, var2.street)) {
+      } else if (!Intrinsics.areEqual(this.street, otherIbdUserProfileShopDto.street)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.postalCode, var2.postalCode)) {
+      } else if (!Intrinsics.areEqual(this.postalCode, otherIbdUserProfileShopDto.postalCode)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.city, var2.city)) {
+      } else if (!Intrinsics.areEqual(this.city, otherIbdUserProfileShopDto.city)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.phoneNumber, var2.phoneNumber) ? false : Intrinsics.areEqual(this.homepage, var2.homepage);
+         return !Intrinsics.areEqual(this.phoneNumber, otherIbdUserProfileShopDto.phoneNumber) ? false : Intrinsics.areEqual(this.homepage, otherIbdUserProfileShopDto.homepage);
       }
    }
 

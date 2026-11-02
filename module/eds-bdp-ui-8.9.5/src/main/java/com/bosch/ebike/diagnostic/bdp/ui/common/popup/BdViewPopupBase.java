@@ -8,7 +8,7 @@ public interface BdViewPopupBase<V, VM extends BdViewModel, T> extends BdPopupCo
    boolean isShown();
 
    @Override
-   void close(@Nullable T var1);
+   void close(@Nullable T result);
 
    V getView();
 

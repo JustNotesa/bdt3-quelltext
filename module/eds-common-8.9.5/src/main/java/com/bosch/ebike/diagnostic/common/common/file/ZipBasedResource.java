@@ -87,42 +87,42 @@ public final class ZipBasedResource extends Resource {
    public Either<ErrorResult, byte[]> getContents(int offset) {
       try {
          var e = new ZipFile(this.pathToZip.toFile());
-         Throwable var3 = null;
+         Throwable zipFileThrowable = null;
 
          try {
             ZipFile zipFile = e;
             ZipEntry zipEntry = zipFile.getEntry(StringsKt.removePrefix(this.pathInZip.toString(), "/"));
-            var var7 = zipFile.getInputStream(zipEntry);
-            Throwable var8 = null;
+            var closeableStream = zipFile.getInputStream(zipEntry);
+            Throwable inputStreamThrowable = null;
 
             try {
-               InputStream inputStream = var7;
-               Either var28;
+               InputStream inputStream = closeableStream;
+               Either result;
                if (inputStream.skip(offset) < offset) {
-                  var28 = Either.left(new ErrorResult.ErrorMessage("Offset error on input stream."));
-                  Intrinsics.checkNotNullExpressionValue(var28, "{\n            Either.lef\u2026ut stream.\"))\n          }");
+                  result = Either.left(new ErrorResult.ErrorMessage("Offset error on input stream."));
+                  Intrinsics.checkNotNullExpressionValue(result, "{\n            Either.lef\u2026ut stream.\"))\n          }");
                } else {
-                  var28 = Either.right(inputStream.readAllBytes());
-                  Intrinsics.checkNotNullExpressionValue(var28, "{\n            Either.rig\u2026adAllBytes())\n          }");
+                  result = Either.right(inputStream.readAllBytes());
+                  Intrinsics.checkNotNullExpressionValue(result, "{\n            Either.rig\u2026adAllBytes())\n          }");
                }
 
-               return var28;
-            } catch (Throwable var23) {
-               var8 = var23;
-               throw var23;
+               return result;
+            } catch (Throwable caughtThrowable) {
+               inputStreamThrowable = caughtThrowable;
+               throw caughtThrowable;
             } finally {
-               CloseableKt.closeFinally(var7, var8);
+               CloseableKt.closeFinally(closeableStream, inputStreamThrowable);
             }
-         } catch (Throwable var25) {
-            var3 = var25;
-            throw var25;
+         } catch (Throwable caughtThrowable) {
+            zipFileThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            CloseableKt.closeFinally(e, var3);
+            CloseableKt.closeFinally(e, zipFileThrowable);
          }
       } catch (IOException e) {
-         Either var10000 = Either.left(new ErrorResult.ExceptionThrown(e));
-         Intrinsics.checkNotNullExpressionValue(var10000, "left(ExceptionThrown(e))");
-         return var10000;
+         Either leftValue = Either.left(new ErrorResult.ExceptionThrown(e));
+         Intrinsics.checkNotNullExpressionValue(leftValue, "left(ExceptionThrown(e))");
+         return leftValue;
       }
    }
 
@@ -135,18 +135,18 @@ public final class ZipBasedResource extends Resource {
 
       try {
          var e = FileSystems.newFileSystem(uri, env);
-         Throwable var5 = null;
+         Throwable fileSystemThrowable = null;
 
          try {
             FileSystem fs = e;
             Path path = fs.getPath(this.pathInZip.toString());
             Files.write(path, b.array());
             return null;
-         } catch (Throwable var13) {
-            var5 = var13;
-            throw var13;
+         } catch (Throwable caughtThrowable) {
+            fileSystemThrowable = caughtThrowable;
+            throw caughtThrowable;
          } finally {
-            CloseableKt.closeFinally(e, var5);
+            CloseableKt.closeFinally(e, fileSystemThrowable);
          }
       } catch (Exception e) {
          return new ErrorResult.ExceptionThrown(e);

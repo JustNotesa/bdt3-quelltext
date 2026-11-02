@@ -78,8 +78,8 @@ public final class BdpUpdateResponseV2Bdp {
       this.uploadTime = uploadTime;
    }
 
-   public BdpUpdateResponseV2Bdp(String var1, URI var2, BigDecimal var3, URI var4, OffsetDateTime var5, int var6, DefaultConstructorMarker var7) {
-      this(var1, var2, ((var6 & 4) != 0 ? null : var3), ((var6 & 8) != 0 ? null : var4), ((var6 & 16) != 0 ? null : var5));
+   public BdpUpdateResponseV2Bdp(String version, URI downloadUrl, BigDecimal downloadSize, URI releaseNotes, OffsetDateTime uploadTime, int mask, DefaultConstructorMarker marker) {
+      this(version, downloadUrl, ((mask & 4) != 0 ? null : downloadSize), ((mask & 8) != 0 ? null : releaseNotes), ((mask & 16) != 0 ? null : uploadTime));
    }
 
    @NotNull
@@ -142,29 +142,29 @@ public final class BdpUpdateResponseV2Bdp {
    }
 
    public static BdpUpdateResponseV2Bdp copy$default(
-      BdpUpdateResponseV2Bdp var0, String var1, URI var2, BigDecimal var3, URI var4, OffsetDateTime var5, int var6, Object var7
+      BdpUpdateResponseV2Bdp this$0, String version, URI downloadUrl, BigDecimal downloadSize, URI releaseNotes, OffsetDateTime uploadTime, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.version;
+      if ((mask & 1) != 0) {
+         version = this$0.version;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.downloadUrl;
+      if ((mask & 2) != 0) {
+         downloadUrl = this$0.downloadUrl;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.downloadSize;
+      if ((mask & 4) != 0) {
+         downloadSize = this$0.downloadSize;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.releaseNotes;
+      if ((mask & 8) != 0) {
+         releaseNotes = this$0.releaseNotes;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.uploadTime;
+      if ((mask & 16) != 0) {
+         uploadTime = this$0.uploadTime;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return this$0.copy(version, downloadUrl, downloadSize, releaseNotes, uploadTime);
    }
 
    @NotNull
@@ -196,16 +196,16 @@ public final class BdpUpdateResponseV2Bdp {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BdpUpdateResponseV2Bdp var2)) {
+      } else if (!(other instanceof BdpUpdateResponseV2Bdp otherResponse)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherResponse.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.downloadUrl, var2.downloadUrl)) {
+      } else if (!Intrinsics.areEqual(this.downloadUrl, otherResponse.downloadUrl)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.downloadSize, var2.downloadSize)) {
+      } else if (!Intrinsics.areEqual(this.downloadSize, otherResponse.downloadSize)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.releaseNotes, var2.releaseNotes) ? false : Intrinsics.areEqual(this.uploadTime, var2.uploadTime);
+         return !Intrinsics.areEqual(this.releaseNotes, otherResponse.releaseNotes) ? false : Intrinsics.areEqual(this.uploadTime, otherResponse.uploadTime);
       }
    }
 }

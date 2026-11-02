@@ -57,13 +57,13 @@ public final class CasesPostChallengeResponseResponseBodyDataAttributes {
    }
 
    public static CasesPostChallengeResponseResponseBodyDataAttributes copy$default(
-      CasesPostChallengeResponseResponseBodyDataAttributes var0, String var1, int var2, Object var3
+      CasesPostChallengeResponseResponseBodyDataAttributes self, String response, int mask, Object marker
    ) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.response;
+      if ((mask & 1) != 0) {
+         response = self.response;
       }
 
-      return var0.copy(var1);
+      return self.copy(response);
    }
 
    @NotNull
@@ -82,7 +82,9 @@ public final class CasesPostChallengeResponseResponseBodyDataAttributes {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof CasesPostChallengeResponseResponseBodyDataAttributes var2) ? false : Intrinsics.areEqual(this.response, var2.response);
+         return !(other instanceof CasesPostChallengeResponseResponseBodyDataAttributes otherCasesPostChallengeResponseResponseBodyDataAttributes)
+            ? false
+            : Intrinsics.areEqual(this.response, otherCasesPostChallengeResponseResponseBodyDataAttributes.response);
       }
    }
 }

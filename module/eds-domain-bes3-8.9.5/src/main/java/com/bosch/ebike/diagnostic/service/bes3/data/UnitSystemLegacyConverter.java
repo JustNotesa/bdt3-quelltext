@@ -46,10 +46,10 @@ public final class UnitSystemLegacyConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.values().length];
-         var0[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.METRIC.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.IMPERIAL.ordinal()] = 2;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.METRIC.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.common.common.settings.data.UnitSystem.IMPERIAL.ordinal()] = 2;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

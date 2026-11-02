@@ -122,37 +122,37 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    @NotNull
    public final Either<ErrorResult, Container> getContainer() {
-      Lazy var1 = this.container$delegate;
-      return (Either<ErrorResult, Container>)var1.getValue();
+      Lazy containerDelegate = this.container$delegate;
+      return (Either<ErrorResult, Container>)containerDelegate.getValue();
    }
 
    private final Either<ErrorResult, SwSubstitutePkg> getSwSubstitutePkg() {
-      Lazy var1 = this.swSubstitutePkg$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-swSubstitutePkg>(...)");
-      return (Either<ErrorResult, SwSubstitutePkg>)var10000;
+      Lazy swSubstitutePkgDelegate = this.swSubstitutePkg$delegate;
+      Object swSubstitutePkgValue = swSubstitutePkgDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(swSubstitutePkgValue, "<get-swSubstitutePkg>(...)");
+      return (Either<ErrorResult, SwSubstitutePkg>)swSubstitutePkgValue;
    }
 
    @NotNull
    public final Either<ErrorResult, ZonedDateTime> getExpirationDate() {
-      Lazy var1 = this.expirationDate$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-expirationDate>(...)");
-      return (Either<ErrorResult, ZonedDateTime>)var10000;
+      Lazy expirationDateDelegate = this.expirationDate$delegate;
+      Object expirationDateValue = expirationDateDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(expirationDateValue, "<get-expirationDate>(...)");
+      return (Either<ErrorResult, ZonedDateTime>)expirationDateValue;
    }
 
    private final Either<ErrorResult, KnownRoot> getLazyCertificateChainValidationResult() {
-      Lazy var1 = this.lazyCertificateChainValidationResult$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-lazyCertificateChainValidationResult>(...)");
-      return (Either<ErrorResult, KnownRoot>)var10000;
+      Lazy chainValidationDelegate = this.lazyCertificateChainValidationResult$delegate;
+      Object chainValidationValue = chainValidationDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(chainValidationValue, "<get-lazyCertificateChainValidationResult>(...)");
+      return (Either<ErrorResult, KnownRoot>)chainValidationValue;
    }
 
    private final Either<ErrorResult, Boolean> getLazySignatureVerificationResult() {
-      Lazy var1 = this.lazySignatureVerificationResult$delegate;
-      Object var10000 = var1.getValue();
-      Intrinsics.checkNotNullExpressionValue(var10000, "<get-lazySignatureVerificationResult>(...)");
-      return (Either<ErrorResult, Boolean>)var10000;
+      Lazy signatureVerificationDelegate = this.lazySignatureVerificationResult$delegate;
+      Object signatureVerificationValue = signatureVerificationDelegate.getValue();
+      Intrinsics.checkNotNullExpressionValue(signatureVerificationValue, "<get-lazySignatureVerificationResult>(...)");
+      return (Either<ErrorResult, Boolean>)signatureVerificationValue;
    }
 
    public final boolean isConnected() {
@@ -161,9 +161,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    @NotNull
    public final Either<ErrorResult, Boolean> isExpired() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_isExpired_$lambda$0(this, (SwSubstitutePkg)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026erParser.isExpired(pkg) }");
-      return var10000;
+      Either expiredResult = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_isExpired_$lambda$0(this, (SwSubstitutePkg)x$0));
+      Intrinsics.checkNotNullExpressionValue(expiredResult, "swSubstitutePkg.andThen \u2026erParser.isExpired(pkg) }");
+      return expiredResult;
    }
 
    @NotNull
@@ -178,31 +178,31 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    @NotNull
    public final Either<ErrorResult, String> getSerialNumber() {
-      Either var10000 = this.getCertificate().mapRight(SwsmDriver::_get_serialNumber_$lambda$1);
-      Intrinsics.checkNotNullExpressionValue(var10000, "certificate.mapRight { (\u2026ring(body.serialNumber) }");
-      return var10000;
+      Either serialNumberResult = this.getCertificate().mapRight(SwsmDriver::_get_serialNumber_$lambda$1);
+      Intrinsics.checkNotNullExpressionValue(serialNumberResult, "certificate.mapRight { (\u2026ring(body.serialNumber) }");
+      return serialNumberResult;
    }
 
    @NotNull
    public final Either<ErrorResult, SwsmRole> getRole() {
-      Either var10000 = this.getCertificate().andThen(SwsmDriver::_get_role_$lambda$2);
-      Intrinsics.checkNotNullExpressionValue(var10000, "certificate.andThen { (b\u2026nvalidRole)\n      }\n    }");
-      return var10000;
+      Either roleResult = this.getCertificate().andThen(SwsmDriver::_get_role_$lambda$2);
+      Intrinsics.checkNotNullExpressionValue(roleResult, "certificate.andThen { (b\u2026nvalidRole)\n      }\n    }");
+      return roleResult;
    }
 
    @NotNull
    public final Either<ErrorResult, Bes3Certificate> getCertificate() {
-      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_certificate_$lambda$3(this, (SwSubstitutePkg)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026ser.getCertificate(pkg) }");
-      return var10000;
+      Either certificateResult = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver._get_certificate_$lambda$3(this, (SwSubstitutePkg)x$0));
+      Intrinsics.checkNotNullExpressionValue(certificateResult, "swSubstitutePkg.andThen \u2026ser.getCertificate(pkg) }");
+      return certificateResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> getPublicKey() {
-      Either var10000 = this.getSwSubstitutePkg().mapRight(SwsmDriver::getPublicKey$lambda$4);
-      Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.mapRight\u2026publicKey.toByteArray() }");
-      return var10000;
+      Either publicKeyResult = this.getSwSubstitutePkg().mapRight(SwsmDriver::getPublicKey$lambda$4);
+      Intrinsics.checkNotNullExpressionValue(publicKeyResult, "swSubstitutePkg.mapRight\u2026publicKey.toByteArray() }");
+      return publicKeyResult;
    }
 
    @NotNull
@@ -210,18 +210,18 @@ public final class SwsmDriver implements SecurityModuleDriver {
    public Either<ErrorResult, byte[]> getCertificateChain() {
       // Cast auf Either<ErrorResult, List>: erlaubt die Typableitung von andThen(...) (R = List),
       // damit mapRight die Zertifikatsliste (List) statt Object erwartet.
-      Either var10000 = ((Either<ErrorResult, List>)this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.getCertificateChain$lambda$5(this, (SwSubstitutePkg)x$0))).mapRight(SwsmDriver::getCertificateChain$lambda$6);
-      Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg\n      .a\u2026Encoder().encode(certs) }");
-      return var10000;
+      Either certificateChainResult = ((Either<ErrorResult, List>)this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.getCertificateChain$lambda$5(this, (SwSubstitutePkg)x$0))).mapRight(SwsmDriver::getCertificateChain$lambda$6);
+      Intrinsics.checkNotNullExpressionValue(certificateChainResult, "swSubstitutePkg\n      .a\u2026Encoder().encode(certs) }");
+      return certificateChainResult;
    }
 
    @NotNull
    @Override
    public Either<ErrorResult, byte[]> signEddsa(@NotNull byte[] msg) {
       Intrinsics.checkNotNullParameter(msg, "msg");
-      Either var10000 = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.signEddsa$lambda$7(msg, (SwSubstitutePkg)x$0));
-      Intrinsics.checkNotNullExpressionValue(var10000, "swSubstitutePkg.andThen \u2026enerateSignature())\n    }");
-      return var10000;
+      Either signatureResult = this.getSwSubstitutePkg().andThen(x$0 -> SwsmDriver.signEddsa$lambda$7(msg, (SwSubstitutePkg)x$0));
+      Intrinsics.checkNotNullExpressionValue(signatureResult, "swSubstitutePkg.andThen \u2026enerateSignature())\n    }");
+      return signatureResult;
    }
 
    @Override
@@ -230,29 +230,29 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    private static final Either _get_isExpired_$lambda$0(SwsmDriver this$0, SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      SwsmContainerParser var10000 = this$0.swsmContainerParser;
+      SwsmContainerParser swsmContainerParser = this$0.swsmContainerParser;
       Intrinsics.checkNotNullExpressionValue(pkg, "pkg");
-      return var10000.isExpired(pkg);
+      return swsmContainerParser.isExpired(pkg);
    }
 
-   private static final String _get_serialNumber_$lambda$1(Bes3Certificate var0) {
-      Intrinsics.checkNotNullParameter(var0, "<name for destructuring parameter 0>");
-      Bes3CertificateBody body = var0.component1();
+   private static final String _get_serialNumber_$lambda$1(Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(certificate, "<name for destructuring parameter 0>");
+      Bes3CertificateBody body = certificate.component1();
       return Hex.toHexString(body.getSerialNumber());
    }
 
-   private static final Either _get_role_$lambda$2(Bes3Certificate var0) {
-      Intrinsics.checkNotNullParameter(var0, "<name for destructuring parameter 0>");
-      Bes3CertificateBody body = var0.component1();
-      byte var2 = body.getOwnerId()[0];
-      return var2 == (byte)79 ? Either.right(SwsmRole.OEM) : (var2 == (byte)83 ? Either.right(SwsmRole.SP) : Either.left(SwsmError.InvalidRole.INSTANCE));
+   private static final Either _get_role_$lambda$2(Bes3Certificate certificate) {
+      Intrinsics.checkNotNullParameter(certificate, "<name for destructuring parameter 0>");
+      Bes3CertificateBody body = certificate.component1();
+      byte ownerId = body.getOwnerId()[0];
+      return ownerId == (byte)79 ? Either.right(SwsmRole.OEM) : (ownerId == (byte)83 ? Either.right(SwsmRole.SP) : Either.left(SwsmError.InvalidRole.INSTANCE));
    }
 
    private static final Either _get_certificate_$lambda$3(SwsmDriver this$0, SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      SwsmContainerParser var10000 = this$0.swsmContainerParser;
+      SwsmContainerParser swsmContainerParser = this$0.swsmContainerParser;
       Intrinsics.checkNotNullExpressionValue(pkg, "pkg");
-      return var10000.getCertificate(pkg);
+      return swsmContainerParser.getCertificate(pkg);
    }
 
    private static final byte[] getPublicKey$lambda$4(SwSubstitutePkg pkg) {
@@ -261,15 +261,15 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
    private static final Either getCertificateChain$lambda$5(SwsmDriver this$0, SwSubstitutePkg pkg) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
-      SwsmContainerParser var10000 = this$0.swsmContainerParser;
+      SwsmContainerParser swsmContainerParser = this$0.swsmContainerParser;
       Intrinsics.checkNotNullExpressionValue(pkg, "pkg");
-      return var10000.getCertificates(pkg);
+      return swsmContainerParser.getCertificates(pkg);
    }
 
    private static final byte[] getCertificateChain$lambda$6(List certs) {
-      CvcEncoder var10000 = new CvcEncoder();
+      CvcEncoder cvcEncoder = new CvcEncoder();
       Intrinsics.checkNotNullExpressionValue(certs, "certs");
-      return var10000.encode(certs);
+      return cvcEncoder.encode(certs);
    }
 
    private static final Either signEddsa$lambda$7(byte[] $msg, SwSubstitutePkg pkg) {
@@ -366,9 +366,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, SwSubstitutePkg pkg) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
-         SwsmContainerParser var10000 = SwsmDriver.access$getSwsmContainerParser$p(this$0);
+         SwsmContainerParser swsmContainerParser = SwsmDriver.access$getSwsmContainerParser$p(this$0);
          Intrinsics.checkNotNullExpressionValue(pkg, "pkg");
-         return var10000.getExpirationDate(pkg);
+         return swsmContainerParser.getExpirationDate(pkg);
       }
    }
 
@@ -402,9 +402,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
-         SwsmContainerParser var10000 = SwsmDriver.access$getSwsmContainerParser$p(this$0);
+         SwsmContainerParser swsmContainerParser = SwsmDriver.access$getSwsmContainerParser$p(this$0);
          Intrinsics.checkNotNullExpressionValue(container, "container");
-         return var10000.validateContainerChain(container);
+         return swsmContainerParser.validateContainerChain(container);
       }
    }
 
@@ -436,9 +436,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
-         SwsmContainerParser var10000 = SwsmDriver.access$getSwsmContainerParser$p(this$0);
+         SwsmContainerParser swsmContainerParser = SwsmDriver.access$getSwsmContainerParser$p(this$0);
          Intrinsics.checkNotNullExpressionValue(container, "container");
-         return Either.right(var10000.verifyContainerSignature(container));
+         return Either.right(swsmContainerParser.verifyContainerSignature(container));
       }
    }
 
@@ -470,9 +470,9 @@ public final class SwsmDriver implements SecurityModuleDriver {
 
       private static final Either invoke$lambda$0(SwsmDriver this$0, Container container) {
          Intrinsics.checkNotNullParameter(this$0, "this$0");
-         SwsmContainerParser var10000 = SwsmDriver.access$getSwsmContainerParser$p(this$0);
+         SwsmContainerParser swsmContainerParser = SwsmDriver.access$getSwsmContainerParser$p(this$0);
          Intrinsics.checkNotNullExpressionValue(container, "container");
-         return var10000.extractSwSubstitutePkg(container);
+         return swsmContainerParser.extractSwSubstitutePkg(container);
       }
    }
 }

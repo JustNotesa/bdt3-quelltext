@@ -48,11 +48,11 @@ public final class SoftwareUpdateFinalActionConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.KEEP_DEFAULT_ACTION.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.SHUTDOWN_SYSTEM.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.REBOOT_SYSTEM.ordinal()] = 3;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.values().length];
+         enumSwitchMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.KEEP_DEFAULT_ACTION.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.SHUTDOWN_SYSTEM.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.diagnostic.service.bes3.bike.data.SoftwareUpdateFinalAction.REBOOT_SYSTEM.ordinal()] = 3;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

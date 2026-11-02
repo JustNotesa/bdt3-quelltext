@@ -206,6 +206,6 @@ public class UpdateContainerParser {
    }
 
    public interface Provider {
-      UpdateContainerParser get(InputStream var1);
+      UpdateContainerParser get(InputStream inputStream);
    }
 }

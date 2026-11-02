@@ -86,8 +86,8 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
 
       @Override
       public URI getBaseAddress() {
-         Lazy var1 = this.baseAddress$delegate;
-         return (URI)var1.getValue();
+         Lazy baseAddressDelegate = this.baseAddress$delegate;
+         return (URI)baseAddressDelegate.getValue();
       }
 
       @Metadata(
@@ -142,8 +142,8 @@ public abstract class SettableBikeDataPoint<T> extends BikeDataPoint<T> {
 
       @Override
       public URI getBaseAddress() {
-         Lazy var1 = this.baseAddress$delegate;
-         return (URI)var1.getValue();
+         Lazy baseAddressDelegate = this.baseAddress$delegate;
+         return (URI)baseAddressDelegate.getValue();
       }
 
       @Metadata(

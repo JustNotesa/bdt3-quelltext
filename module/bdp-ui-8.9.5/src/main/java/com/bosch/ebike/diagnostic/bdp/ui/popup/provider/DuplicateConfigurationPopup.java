@@ -50,6 +50,6 @@ public class DuplicateConfigurationPopup extends BdJavaViewPopup<BdSimplePopupVi
    }
 
    public interface Provider {
-      DuplicateConfigurationPopup get(String var1, Runnable var2);
+      DuplicateConfigurationPopup get(String name, Runnable action);
    }
 }

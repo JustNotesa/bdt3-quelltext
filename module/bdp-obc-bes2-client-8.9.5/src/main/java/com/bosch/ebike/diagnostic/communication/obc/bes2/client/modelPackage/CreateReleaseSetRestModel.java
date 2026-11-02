@@ -104,18 +104,18 @@ public final class CreateReleaseSetRestModel {
    }
 
    public CreateReleaseSetRestModel(
-      int var1,
-      boolean var2,
-      String var3,
-      String var4,
-      List var5,
-      List var6,
-      CreateReleaseSetRestModel.ReleaseChannel var7,
-      String var8,
-      int var9,
-      DefaultConstructorMarker var10
+      int releaseSetIndex,
+      boolean isActive,
+      String releaseSetName,
+      String minimumBdpVersion,
+      List softwareComponents,
+      List applications,
+      CreateReleaseSetRestModel.ReleaseChannel releaseChannel,
+      String internalDescription,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, var3, var4, var5, var6, var7, ((var9 & 128) != 0 ? null : var8));
+      this(releaseSetIndex, isActive, releaseSetName, minimumBdpVersion, softwareComponents, applications, releaseChannel, ((mask & 128) != 0 ? null : internalDescription));
    }
 
    public final int getReleaseSetIndex() {
@@ -216,51 +216,51 @@ public final class CreateReleaseSetRestModel {
    }
 
    public static CreateReleaseSetRestModel copy$default(
-      CreateReleaseSetRestModel var0,
-      int var1,
-      boolean var2,
-      String var3,
-      String var4,
-      List var5,
-      List var6,
-      CreateReleaseSetRestModel.ReleaseChannel var7,
-      String var8,
-      int var9,
-      Object var10
+      CreateReleaseSetRestModel self,
+      int releaseSetIndex,
+      boolean isActive,
+      String releaseSetName,
+      String minimumBdpVersion,
+      List softwareComponents,
+      List applications,
+      CreateReleaseSetRestModel.ReleaseChannel releaseChannel,
+      String internalDescription,
+      int mask,
+      Object marker
    ) {
-      if ((var9 & 1) != 0) {
-         var1 = var0.releaseSetIndex;
+      if ((mask & 1) != 0) {
+         releaseSetIndex = self.releaseSetIndex;
       }
 
-      if ((var9 & 2) != 0) {
-         var2 = var0.isActive;
+      if ((mask & 2) != 0) {
+         isActive = self.isActive;
       }
 
-      if ((var9 & 4) != 0) {
-         var3 = var0.releaseSetName;
+      if ((mask & 4) != 0) {
+         releaseSetName = self.releaseSetName;
       }
 
-      if ((var9 & 8) != 0) {
-         var4 = var0.minimumBdpVersion;
+      if ((mask & 8) != 0) {
+         minimumBdpVersion = self.minimumBdpVersion;
       }
 
-      if ((var9 & 16) != 0) {
-         var5 = var0.softwareComponents;
+      if ((mask & 16) != 0) {
+         softwareComponents = self.softwareComponents;
       }
 
-      if ((var9 & 32) != 0) {
-         var6 = var0.applications;
+      if ((mask & 32) != 0) {
+         applications = self.applications;
       }
 
-      if ((var9 & 64) != 0) {
-         var7 = var0.releaseChannel;
+      if ((mask & 64) != 0) {
+         releaseChannel = self.releaseChannel;
       }
 
-      if ((var9 & 128) != 0) {
-         var8 = var0.internalDescription;
+      if ((mask & 128) != 0) {
+         internalDescription = self.internalDescription;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8);
+      return self.copy(releaseSetIndex, isActive, releaseSetName, minimumBdpVersion, softwareComponents, applications, releaseChannel, internalDescription);
    }
 
    @NotNull
@@ -288,13 +288,13 @@ public final class CreateReleaseSetRestModel {
    @Override
    public int hashCode() {
       int result = Integer.hashCode(this.releaseSetIndex);
-      int var10000 = result * 31;
-      byte var10001 = (byte)(this.isActive ? 1 : 0);
+      int resultTimes31 = result * 31;
+      byte isActiveFlag = (byte)(this.isActive ? 1 : 0);
       if (this.isActive) {
-         var10001 = 1;
+         isActiveFlag = 1;
       }
 
-      result = var10000 + var10001;
+      result = resultTimes31 + isActiveFlag;
       result = result * 31 + this.releaseSetName.hashCode();
       result = result * 31 + this.minimumBdpVersion.hashCode();
       result = result * 31 + this.softwareComponents.hashCode();
@@ -310,21 +310,21 @@ public final class CreateReleaseSetRestModel {
       } else if (!(other instanceof CreateReleaseSetRestModel)) {
          return false;
       } else {
-         CreateReleaseSetRestModel var2 = (CreateReleaseSetRestModel)other;
-         if (this.releaseSetIndex != var2.releaseSetIndex) {
+         CreateReleaseSetRestModel otherModel = (CreateReleaseSetRestModel)other;
+         if (this.releaseSetIndex != otherModel.releaseSetIndex) {
             return false;
-         } else if (this.isActive != var2.isActive) {
+         } else if (this.isActive != otherModel.isActive) {
             return false;
-         } else if (!Intrinsics.areEqual(this.releaseSetName, var2.releaseSetName)) {
+         } else if (!Intrinsics.areEqual(this.releaseSetName, otherModel.releaseSetName)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, var2.minimumBdpVersion)) {
+         } else if (!Intrinsics.areEqual(this.minimumBdpVersion, otherModel.minimumBdpVersion)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.softwareComponents, var2.softwareComponents)) {
+         } else if (!Intrinsics.areEqual(this.softwareComponents, otherModel.softwareComponents)) {
             return false;
-         } else if (!Intrinsics.areEqual(this.applications, var2.applications)) {
+         } else if (!Intrinsics.areEqual(this.applications, otherModel.applications)) {
             return false;
          } else {
-            return this.releaseChannel != var2.releaseChannel ? false : Intrinsics.areEqual(this.internalDescription, var2.internalDescription);
+            return this.releaseChannel != otherModel.releaseChannel ? false : Intrinsics.areEqual(this.internalDescription, otherModel.internalDescription);
          }
       }
    }

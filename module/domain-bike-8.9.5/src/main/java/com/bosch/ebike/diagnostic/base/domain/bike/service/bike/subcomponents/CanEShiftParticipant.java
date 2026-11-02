@@ -69,27 +69,27 @@ public final class CanEShiftParticipant extends ThirdPartyComponentParticipant<C
    @NotNull
    @Override
    public CompletableFuture<Either<ErrorResult, Unit>> removeDevice() {
-      Builder var3;
+      Builder builder;
       label11: {
-         EShiftAvailableAtSomePoint var10000 = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint());
-         if (var10000 != null) {
-            var3 = var10000.toBuilder();
-            if (var3 != null) {
+         EShiftAvailableAtSomePoint currentValue = this.getBus().read(RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint());
+         if (currentValue != null) {
+            builder = currentValue.toBuilder();
+            if (builder != null) {
                break label11;
             }
          }
 
-         var3 = EShiftAvailableAtSomePoint.newBuilder();
+         builder = EShiftAvailableAtSomePoint.newBuilder();
       }
 
-      Builder oldValue = var3;
-      Bus var4 = this.getBus();
-      Method var10001 = RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint().getSet();
-      EShiftAvailableAtSomePoint var10002 = oldValue.setCan(false).build();
-      Intrinsics.checkNotNullExpressionValue(var10002, "oldValue.setCan(false).build()");
-      CompletableFuture var2 = var4.rpcAsyncNative(var10001, var10002).thenApply(x$0 -> CanEShiftParticipant.removeDevice$lambda$0((Either)x$0));
-      Intrinsics.checkNotNullExpressionValue(var2, "bus\n      .rpcAsyncNativ\u2026henApply { it.discard() }");
-      return var2;
+      Builder oldValue = builder;
+      Bus busRef = this.getBus();
+      Method setMethod = RemoteControl.INSTANCE.getDataPoints().getEShiftAvailableAtSomePoint().getSet();
+      EShiftAvailableAtSomePoint newValue = oldValue.setCan(false).build();
+      Intrinsics.checkNotNullExpressionValue(newValue, "oldValue.setCan(false).build()");
+      CompletableFuture future = busRef.rpcAsyncNative(setMethod, newValue).thenApply(x$0 -> CanEShiftParticipant.removeDevice$lambda$0((Either)x$0));
+      Intrinsics.checkNotNullExpressionValue(future, "bus\n      .rpcAsyncNativ\u2026henApply { it.discard() }");
+      return future;
    }
 
    private static final Either removeDevice$lambda$0(Either it) {

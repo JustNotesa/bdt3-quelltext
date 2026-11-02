@@ -181,15 +181,15 @@ public class IbdVersionInfoBes3 extends VersionInfo implements IbdVersionInfo, I
    @NotNull
    @Override
    public String getVersionString() {
-      String var10000;
+      String versionString;
       if (this.getType() == IbdVersionInfo.Type.APPLICATION) {
-         var10000 = String.valueOf(this.getVersion().getMinor());
+         versionString = String.valueOf(this.getVersion().getMinor());
       } else {
-         var10000 = this.getVersion().toString();
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      version.toString()\n    }");
+         versionString = this.getVersion().toString();
+         Intrinsics.checkNotNullExpressionValue(versionString, "{\n      version.toString()\n    }");
       }
 
-      return var10000;
+      return versionString;
    }
 
    @Override
@@ -214,7 +214,7 @@ public class IbdVersionInfoBes3 extends VersionInfo implements IbdVersionInfo, I
 
    @Override
    public int hashCode() {
-      Object[] var1 = new Object[]{super.hashCode(), this.getId(), this.updateSetId, this.getPki()};
-      return Objects.hash(var1);
+      Object[] hashValues = new Object[]{super.hashCode(), this.getId(), this.updateSetId, this.getPki()};
+      return Objects.hash(hashValues);
    }
 }

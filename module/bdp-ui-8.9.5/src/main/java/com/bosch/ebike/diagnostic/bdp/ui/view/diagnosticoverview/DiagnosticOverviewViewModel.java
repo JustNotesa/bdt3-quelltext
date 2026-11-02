@@ -131,7 +131,7 @@ public class DiagnosticOverviewViewModel extends BdModuleViewModel implements Fo
                this.eventPublisher.publishEvent(MenuItem.HOME);
             }
          });
-         Runnable var3 = () -> {
+         Runnable updateFirmwareUpdateDeactivationText = () -> {
             this.btnFirmwareUpdateProperty.deactivationTextProperty().unbind();
             if (!this.model.isLoggedInProperty().get()) {
                LOGGER.info("Waiting for online mode to enable btnFirmwareUpdate");
@@ -144,8 +144,8 @@ public class DiagnosticOverviewViewModel extends BdModuleViewModel implements Fo
                this.btnFirmwareUpdateProperty.deactivationTextProperty().set(null);
             }
          };
-         this.logInStateListener = ListenerHandle.createReadableFor(this.model.isLoggedInProperty(), var3::run);
-         this.releaseSetServiceInitialized = ListenerHandle.createReadableFor(this.model.getReleaseSetServiceInitialize(), var3::run);
+         this.logInStateListener = ListenerHandle.createReadableFor(this.model.isLoggedInProperty(), updateFirmwareUpdateDeactivationText::run);
+         this.releaseSetServiceInitialized = ListenerHandle.createReadableFor(this.model.getReleaseSetServiceInitialize(), updateFirmwareUpdateDeactivationText::run);
          this.eventPublisher.registerForUserActionEvents(this);
       } else {
          throw new IllegalStateException("BdModuleStatusArea does not implement StatusAreaAccess!");

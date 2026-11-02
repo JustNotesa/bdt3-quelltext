@@ -156,33 +156,33 @@ public final class BikeIdChangeInformation {
    }
 
    public static BikeIdChangeInformation copy$default(
-      BikeIdChangeInformation var0, BikeIdChangeResult var1, long var2, DealerInformation var4, String var5, String var6, String var7, int var8, Object var9
+      BikeIdChangeInformation this$0, BikeIdChangeResult bikeIdChangeResult, long odometerValue, DealerInformation dealerInformation, String oemBikeId, String brandId, String toolVersion, int mask, Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.bikeIdChangeResult;
+      if ((mask & 1) != 0) {
+         bikeIdChangeResult = this$0.bikeIdChangeResult;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.odometerValue;
+      if ((mask & 2) != 0) {
+         odometerValue = this$0.odometerValue;
       }
 
-      if ((var8 & 4) != 0) {
-         var4 = var0.dealerInformation;
+      if ((mask & 4) != 0) {
+         dealerInformation = this$0.dealerInformation;
       }
 
-      if ((var8 & 8) != 0) {
-         var5 = var0.oemBikeId;
+      if ((mask & 8) != 0) {
+         oemBikeId = this$0.oemBikeId;
       }
 
-      if ((var8 & 16) != 0) {
-         var6 = var0.brandId;
+      if ((mask & 16) != 0) {
+         brandId = this$0.brandId;
       }
 
-      if ((var8 & 32) != 0) {
-         var7 = var0.toolVersion;
+      if ((mask & 32) != 0) {
+         toolVersion = this$0.toolVersion;
       }
 
-      return var0.copy(var1, var2, var4, var5, var6, var7);
+      return this$0.copy(bikeIdChangeResult, odometerValue, dealerInformation, oemBikeId, brandId, toolVersion);
    }
 
    @NotNull
@@ -217,18 +217,18 @@ public final class BikeIdChangeInformation {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BikeIdChangeInformation var2)) {
+      } else if (!(other instanceof BikeIdChangeInformation otherBikeIdChangeInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bikeIdChangeResult, var2.bikeIdChangeResult)) {
+      } else if (!Intrinsics.areEqual(this.bikeIdChangeResult, otherBikeIdChangeInformation.bikeIdChangeResult)) {
          return false;
-      } else if (this.odometerValue != var2.odometerValue) {
+      } else if (this.odometerValue != otherBikeIdChangeInformation.odometerValue) {
          return false;
-      } else if (!Intrinsics.areEqual(this.dealerInformation, var2.dealerInformation)) {
+      } else if (!Intrinsics.areEqual(this.dealerInformation, otherBikeIdChangeInformation.dealerInformation)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, otherBikeIdChangeInformation.oemBikeId)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.brandId, var2.brandId) ? false : Intrinsics.areEqual(this.toolVersion, var2.toolVersion);
+         return !Intrinsics.areEqual(this.brandId, otherBikeIdChangeInformation.brandId) ? false : Intrinsics.areEqual(this.toolVersion, otherBikeIdChangeInformation.toolVersion);
       }
    }
 }

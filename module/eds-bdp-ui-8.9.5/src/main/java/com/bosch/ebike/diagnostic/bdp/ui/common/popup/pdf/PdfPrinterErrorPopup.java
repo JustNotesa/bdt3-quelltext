@@ -61,6 +61,6 @@ public class PdfPrinterErrorPopup extends BdJavaViewPopup<BdSimplePopupView, BdS
    }
 
    public interface Provider {
-      PdfPrinterErrorPopup get(ErrorResult var1);
+      PdfPrinterErrorPopup get(ErrorResult errorResult);
    }
 }

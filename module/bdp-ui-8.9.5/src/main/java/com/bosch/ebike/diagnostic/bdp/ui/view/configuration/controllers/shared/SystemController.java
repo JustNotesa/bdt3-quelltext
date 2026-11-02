@@ -133,6 +133,6 @@ public class SystemController<M extends HasDirty, W extends Wrapper<M> & System>
    }
 
    public interface Factory<M extends HasDirty, W extends Wrapper<M> & System> {
-      SystemController<M, W> get(SystemTileViewModel var1);
+      SystemController<M, W> get(SystemTileViewModel model);
    }
 }

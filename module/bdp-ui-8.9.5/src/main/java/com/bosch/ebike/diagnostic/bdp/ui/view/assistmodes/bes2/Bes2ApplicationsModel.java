@@ -189,19 +189,19 @@ public final class Bes2ApplicationsModel extends BdModel {
 
    private final void updateApplications(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> releaseSetResponse) {
       this.installedApplications.clear();
-      Bes2DuApplication var10000 = this.getInstalledApplication(releaseSetResponse);
-      if (var10000 != null) {
-         Bes2DuApplication it = var10000;
-         ObservableList var15 = this.installedApplications;
+      Bes2DuApplication installedApplication = this.getInstalledApplication(releaseSetResponse);
+      if (installedApplication != null) {
+         Bes2DuApplication it = installedApplication;
+         ObservableList installedList = this.installedApplications;
          Bes2DuApplication[] destination$iv$iv = new Bes2DuApplication[]{it};
-         var15.setAll(destination$iv$iv);
+         installedList.setAll(destination$iv$iv);
       }
 
       Iterable $this$filter$iv = this.getAvailableApplications(releaseSetResponse);
-      Iterable var13 = $this$filter$iv;
+      Iterable availableApplicationsIterable = $this$filter$iv;
       var destination$iv$iv = new ArrayList();
 
-      for (Object element$iv$iv : var13) {
+      for (Object element$iv$iv : availableApplicationsIterable) {
          Bes2DuApplication it = (Bes2DuApplication)element$iv$iv;
          if (!this.isInstalledOnBike(it) && this.matchesBike(it)) {
             destination$iv$iv.add(element$iv$iv);
@@ -213,22 +213,22 @@ public final class Bes2ApplicationsModel extends BdModel {
    }
 
    private final List<Bes2DuApplication> getAvailableApplications(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> releaseSetResponse) {
-      Object var10000 = releaseSetResponse.mapRight(Bes2ApplicationsModel::getAvailableApplications$lambda$6).orElse(CollectionsKt.emptyList());
-      Intrinsics.checkNotNullExpressionValue(var10000, "releaseSetResponse.mapRi\u2026()\n    }.orElse(listOf())");
-      return (List<Bes2DuApplication>)var10000;
+      Object availableApplicationsResult = releaseSetResponse.mapRight(Bes2ApplicationsModel::getAvailableApplications$lambda$6).orElse(CollectionsKt.emptyList());
+      Intrinsics.checkNotNullExpressionValue(availableApplicationsResult, "releaseSetResponse.mapRi\u2026()\n    }.orElse(listOf())");
+      return (List<Bes2DuApplication>)availableApplicationsResult;
    }
 
    private final boolean isInstalledOnBike(Bes2DuApplication $this$isInstalledOnBike) {
-      String var10000 = this.duInfoService.getApplicationId().getValue();
-      boolean var4;
-      if (var10000 != null) {
-         String it = var10000;
-         var4 = Intrinsics.areEqual(it, $this$isInstalledOnBike.getName());
+      String applicationId = this.duInfoService.getApplicationId().getValue();
+      boolean installed;
+      if (applicationId != null) {
+         String it = applicationId;
+         installed = Intrinsics.areEqual(it, $this$isInstalledOnBike.getName());
       } else {
-         var4 = false;
+         installed = false;
       }
 
-      return var4;
+      return installed;
    }
 
    private final boolean matchesBike(Bes2DuApplication $this$matchesBike) {
@@ -238,28 +238,28 @@ public final class Bes2ApplicationsModel extends BdModel {
    private final Bes2DuApplication getInstalledApplication(Either<ComponentUpdateCheckStatus, List<IbdUpdateReleaseSetInfoBes2>> releaseSetResponse) {
       ObjectRef application = new ObjectRef();
       application.element = (String)this.duInfoService.getApplicationId().getValue();
-      Bes2DuApplication var5;
+      Bes2DuApplication installedApplication;
       if ((String)application.element != null) {
-         Optional var10000 = this.getAvailableApplications(releaseSetResponse)
+         Optional matchingApplication = this.getAvailableApplications(releaseSetResponse)
             .stream()
             .filter((Bes2DuApplication it) -> Bes2ApplicationsModel.getInstalledApplication$lambda$9$lambda$8(application, it))
             .findFirst();
-         Intrinsics.checkNotNullExpressionValue(var10000, "getAvailableApplications\u2026on }\n        .findFirst()");
-         String var10003 = (String)application.element;
-         Semver var10004 = new Semver("0.0.0");
-         String var10005 = this.sharedTexts.notAvailable().get();
-         Intrinsics.checkNotNullExpressionValue(var10005, "sharedTexts.notAvailable().get()");
-         List var10008 = CollectionsKt.emptyList();
-         byte[] var10009 = new byte[0];
-         Bes2DuProductLine var10010 = Bes2DuProductLine.UNDEFINED;
-         String var10011 = this.sharedTexts.notAvailable().get();
-         Intrinsics.checkNotNullExpressionValue(var10011, "sharedTexts.notAvailable().get()");
-         var5 = OptionalsKt.getOrDefault(var10000, new Bes2DuApplication(var10003, var10004, var10005, "", 0, var10008, var10009, var10010, var10011));
+         Intrinsics.checkNotNullExpressionValue(matchingApplication, "getAvailableApplications\u2026on }\n        .findFirst()");
+         String name = (String)application.element;
+         Semver version = new Semver("0.0.0");
+         String localizedReleaseNotes = this.sharedTexts.notAvailable().get();
+         Intrinsics.checkNotNullExpressionValue(localizedReleaseNotes, "sharedTexts.notAvailable().get()");
+         List segments = CollectionsKt.emptyList();
+         byte[] fblSignature = new byte[0];
+         Bes2DuProductLine productLine = Bes2DuProductLine.UNDEFINED;
+         String bikeModel = this.sharedTexts.notAvailable().get();
+         Intrinsics.checkNotNullExpressionValue(bikeModel, "sharedTexts.notAvailable().get()");
+         installedApplication = OptionalsKt.getOrDefault(matchingApplication, new Bes2DuApplication(name, version, localizedReleaseNotes, "", 0, segments, fblSignature, productLine, bikeModel));
       } else {
-         var5 = null;
+         installedApplication = null;
       }
 
-      return var5;
+      return installedApplication;
    }
 
    @NotNull
@@ -276,17 +276,17 @@ public final class Bes2ApplicationsModel extends BdModel {
       List<IbdVersionInfo> versionInfos = CollectionsKt.listOf(result);
       Map<IbdUpdateComponentId, List<DownloadProgress>> resultx =
          this.ibdUpdateService.downloadComponentArtefacts(MapsKt.mapOf(new Pair<>(component, versionInfos)));
-      List<DownloadProgress> var10000 = resultx.get(component);
+      List<DownloadProgress> downloadProgressList = resultx.get(component);
       List<DownloadArtifact> artifacts = CollectionsKt.emptyList();
-      if (var10000 != null) {
-         Iterable $this$map$iv = var10000;
+      if (downloadProgressList != null) {
+         Iterable $this$map$iv = downloadProgressList;
          Iterable $this$mapTo$iv$iv = $this$map$iv;
          List<DownloadArtifact> destination$iv$iv = new ArrayList<>(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
          for (Object item$iv$iv : $this$mapTo$iv$iv) {
             DownloadProgress it = (DownloadProgress)item$iv$iv;
-            Collection<DownloadArtifact> var17 = destination$iv$iv;
-            var17.add(it.getArtifact());
+            Collection<DownloadArtifact> destination = destination$iv$iv;
+            destination.add(it.getArtifact());
          }
 
          artifacts = destination$iv$iv;
@@ -461,9 +461,9 @@ public final class Bes2ApplicationsModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ApplicationsModel.startSubscriptions$1 var3 = new Bes2ApplicationsModel.startSubscriptions$1(this.this$0, $completion);
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         Bes2ApplicationsModel.startSubscriptions$1 continuation = new Bes2ApplicationsModel.startSubscriptions$1(this.this$0, $completion);
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable
@@ -510,15 +510,15 @@ public final class Bes2ApplicationsModel extends BdModel {
                BikeUpdateProgress it = (BikeUpdateProgress)this.L$0;
                this.this$0.getUpdateStatus().set(it);
                this.$updateProgress.setProgress(it.getOverallProgress());
-               BikeUpdateResult var10000 = it.getUpdateFinished();
-               if (var10000 != null) {
-                  BikeUpdateResult var3 = var10000;
-                  SubscribableProgress var4 = this.$updateProgress;
-                  BikeUpdateResult result = var3;
+               BikeUpdateResult updateFinished = it.getUpdateFinished();
+               if (updateFinished != null) {
+                  BikeUpdateResult updateResult = updateFinished;
+                  SubscribableProgress progress = this.$updateProgress;
+                  BikeUpdateResult result = updateResult;
                   if (result.getReason() == BikeUpdateFinishedReason.ALL_OK) {
-                     var4.setCompleted(true);
+                     progress.setCompleted(true);
                   } else {
-                     var4.setAbortedReason(new ErrorMessage(result.getReason().name()));
+                     progress.setAbortedReason(new ErrorMessage(result.getReason().name()));
                   }
                }
 
@@ -531,11 +531,11 @@ public final class Bes2ApplicationsModel extends BdModel {
       @NotNull
       @Override
       public final Continuation<Unit> create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         Bes2ApplicationsModel.subscribeUpdateProgress$1 var3 = new Bes2ApplicationsModel.subscribeUpdateProgress$1(
+         Bes2ApplicationsModel.subscribeUpdateProgress$1 continuation = new Bes2ApplicationsModel.subscribeUpdateProgress$1(
             this.this$0, this.$updateProgress, $completion
          );
-         var3.L$0 = value;
-         return (Continuation<Unit>)(Object)var3;
+         continuation.L$0 = value;
+         return (Continuation<Unit>)(Object)continuation;
       }
 
       @Nullable

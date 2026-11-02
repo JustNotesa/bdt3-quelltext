@@ -69,16 +69,16 @@ public final class Bes2BduAbsVariantData {
       return new Bes2BduAbsVariantData(code, checksum, null);
    }
 
-   public static Bes2BduAbsVariantData copy$YVftJsw$default(Bes2BduAbsVariantData var0, byte var1, byte var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.code;
+   public static Bes2BduAbsVariantData copy$YVftJsw$default(Bes2BduAbsVariantData this$0, byte code, byte checksum, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         code = this$0.code;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.checksum;
+      if ((mask & 2) != 0) {
+         checksum = this$0.checksum;
       }
 
-      return var0.copy$YVftJsw(var1, var2);
+      return this$0.copy$YVftJsw(code, checksum);
    }
 
    @NotNull
@@ -101,10 +101,10 @@ public final class Bes2BduAbsVariantData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes2BduAbsVariantData var2)) {
+      } else if (!(other instanceof Bes2BduAbsVariantData otherBes2BduAbsVariantData)) {
          return false;
       } else {
-         return this.code != var2.code ? false : this.checksum == var2.checksum;
+         return this.code != otherBes2BduAbsVariantData.code ? false : this.checksum == otherBes2BduAbsVariantData.checksum;
       }
    }
 

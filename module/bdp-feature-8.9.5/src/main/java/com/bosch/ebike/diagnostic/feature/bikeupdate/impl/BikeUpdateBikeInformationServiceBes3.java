@@ -92,8 +92,8 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes3(p0));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes3(p0));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -110,8 +110,8 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Bes3Component p0 = (Bes3Component)item$iv$iv;
-         Collection var11 = destination$iv$iv;
-         var11.add(new IbdUpdateComponentIdBes3(p0));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes3(p0));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -121,57 +121,57 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
    public final Flow<BikeUpdateComponentInfo> getComponentInfos(@NotNull IbdUpdateComponentIdBes3 component) {
       Intrinsics.checkNotNullParameter(component, "component");
       Component base = Bes3BaseBikeInformationService.Companion.toComponent(component.getBase());
-      Bus var10000 = this.bus;
-      DataPoint[] var3 = new DataPoint[]{
+      Bus flowBus = this.bus;
+      DataPoint[] dataPoints = new DataPoint[]{
          base.getDataPoints().getConnectedState(),
          base.getDataPoints().getTypeVariant(),
          base.getDataPoints().getProductCode(),
          base.getDataPoints().getSoftwareVersion(),
          base.getDataPoints().getHardwareSoftwareVersion()
       };
-      return BusFlowKt.busFlow(var10000, (List)CollectionsKt.listOf(var3), new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this, component, null));
+      return BusFlowKt.busFlow(flowBus, (List)CollectionsKt.listOf(dataPoints), new BikeUpdateBikeInformationServiceBes3.getComponentInfos$1(this, component, null));
    }
 
    @NotNull
    public final BikeUpdateComponentInfo getComponentInfosNow(@NotNull IbdUpdateComponentIdBes3 component) {
       Intrinsics.checkNotNullParameter(component, "component");
       Component base = Bes3BaseBikeInformationService.Companion.toComponent(component.getBase());
-      BikeUpdateComponentInfoBes3 var10000;
-      EConnectedState var10002 = this.bus.read(base.getDataPoints().getConnectedState());
-      if (var10002 == null) {
-         var10002 = EConnectedState.DISCONNECTED;
+      BikeUpdateComponentInfoBes3 componentInfo;
+      EConnectedState connectedState = this.bus.read(base.getDataPoints().getConnectedState());
+      if (connectedState == null) {
+         connectedState = EConnectedState.DISCONNECTED;
       }
 
-      TYPE_VARIANT var10003 = this.bus.read(base.getDataPoints().getTypeVariant());
-      if (var10003 == null) {
-         var10003 = Bes3FallbackTypeVariant.INSTANCE.getFallbackTypeVariant(base);
+      TYPE_VARIANT typeVariant = this.bus.read(base.getDataPoints().getTypeVariant());
+      if (typeVariant == null) {
+         typeVariant = Bes3FallbackTypeVariant.INSTANCE.getFallbackTypeVariant(base);
       }
 
-      var10000 = new BikeUpdateComponentInfoBes3(
-         var10002,
-         var10003,
+      componentInfo = new BikeUpdateComponentInfoBes3(
+         connectedState,
+         typeVariant,
          this.bus.read(base.getDataPoints().getProductCode()),
          this.bus.read(base.getDataPoints().getSoftwareVersion()),
          this.bus.read(base.getDataPoints().getHardwareSoftwareVersion())
       );
-      return var10000;
+      return componentInfo;
    }
 
    @NotNull
    public final List<IbdUpdateComponentId> getComponentsInApplication() {
-      Object var10000 = this.bus
+      Object componentsInApplication = this.bus
          .rpcSync(Bike.INSTANCE.getMethods().getGetConnectedBikeComponentsInApplication())
          .observeLeft(EitherUtils.log(AbstractService.Companion.getLOGGER(), "Error getting connected components"))
          .orElse(new ArrayList<>());
-      Intrinsics.checkNotNullExpressionValue(var10000, "bus\n      .rpcSync(Bike.\u2026 .orElse(mutableListOf())");
-      Iterable $this$map$iv = (Iterable)var10000;
+      Intrinsics.checkNotNullExpressionValue(componentsInApplication, "bus\n      .rpcSync(Bike.\u2026 .orElse(mutableListOf())");
+      Iterable $this$map$iv = (Iterable)componentsInApplication;
       Iterable $this$mapTo$iv$iv = $this$map$iv;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
 
       for (Object item$iv$iv : $this$mapTo$iv$iv) {
          Component it = (Component)item$iv$iv;
-         Collection var10 = destination$iv$iv;
-         var10.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
+         Collection componentIds = destination$iv$iv;
+         componentIds.add(new IbdUpdateComponentIdBes3(Bes3BaseBikeInformationService.Companion.toBes3Component(it)));
       }
 
       return (List<IbdUpdateComponentId>)destination$iv$iv;
@@ -180,11 +180,11 @@ public final class BikeUpdateBikeInformationServiceBes3 extends AbstractService 
    @NotNull
    public final TYPE getFallbackType(@NotNull IbdUpdateComponentIdBes3 component) {
       Intrinsics.checkNotNullParameter(component, "component");
-      TYPE var10000 = Bes3FallbackTypeVariant.INSTANCE
+      TYPE fallbackType = Bes3FallbackTypeVariant.INSTANCE
          .getFallbackTypeVariant(Bes3BaseBikeInformationService.Companion.toComponent(component.getBase()))
          .getType();
-      Intrinsics.checkNotNullExpressionValue(var10000, "Bes3FallbackTypeVariant.\u2026ent(component.base)).type");
-      return var10000;
+      Intrinsics.checkNotNullExpressionValue(fallbackType, "Bes3FallbackTypeVariant.\u2026ent(component.base)).type");
+      return fallbackType;
    }
 
    @DebugMetadata(

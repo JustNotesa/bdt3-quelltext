@@ -100,15 +100,15 @@ public final class UnitWrapper {
    }
 
    private final String convertWithUnit(BaseUnitConversionWrapper<?> converter, Number value, String numberFormat) {
-      String var10000;
+      String convertedString;
       if (!(value instanceof Double) && !(value instanceof Float)) {
-         var10000 = converter.toUserString(value.intValue());
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      converter.toUser\u2026ring(value.toInt())\n    }");
+         convertedString = converter.toUserString(value.intValue());
+         Intrinsics.checkNotNullExpressionValue(convertedString, "{\n      converter.toUser\u2026ring(value.toInt())\n    }");
       } else {
-         var10000 = converter.toUserString(value.doubleValue(), RoundingMode.HALF_EVEN, numberFormat);
-         Intrinsics.checkNotNullExpressionValue(var10000, "{\n      converter.toUser\u2026EVEN, numberFormat)\n    }");
+         convertedString = converter.toUserString(value.doubleValue(), RoundingMode.HALF_EVEN, numberFormat);
+         Intrinsics.checkNotNullExpressionValue(convertedString, "{\n      converter.toUser\u2026EVEN, numberFormat)\n    }");
       }
 
-      return var10000;
+      return convertedString;
    }
 }

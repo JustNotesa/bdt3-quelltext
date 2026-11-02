@@ -60,12 +60,12 @@ public final class BctHardwareDetails {
       return new BctHardwareDetails(groups);
    }
 
-   public static BctHardwareDetails copy$default(BctHardwareDetails var0, ListMultimap var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.groups;
+   public static BctHardwareDetails copy$default(BctHardwareDetails this$0, ListMultimap groups, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         groups = this$0.groups;
       }
 
-      return var0.copy(var1);
+      return this$0.copy(groups);
    }
 
    @NotNull
@@ -84,7 +84,7 @@ public final class BctHardwareDetails {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof BctHardwareDetails var2) ? false : Intrinsics.areEqual(this.groups, var2.groups);
+         return !(other instanceof BctHardwareDetails otherBctHardwareDetails) ? false : Intrinsics.areEqual(this.groups, otherBctHardwareDetails.groups);
       }
    }
 }

@@ -37,24 +37,24 @@ public final class OemSpeedSourceConverter {
    @Nullable
    public final OemSpeedSourceConfiguration fromMessageBus(@NotNull com.bosch.ebike.bes3.messagebus.OemSpeedSourceConfiguration value) {
       Intrinsics.checkNotNullParameter(value, "value");
-      OemSpeedSourceConfiguration var10000;
-      SpeedSourceConfigurationEnum var10003 = value.getOemSpeedSource();
-      Intrinsics.checkNotNullExpressionValue(var10003, "value.oemSpeedSource");
-      SpeedSource var10002 = this.fromMessageBus(var10003);
-      if (var10002 == null) {
+      OemSpeedSourceConfiguration configuration;
+      SpeedSourceConfigurationEnum oemSpeedSourceEnum = value.getOemSpeedSource();
+      Intrinsics.checkNotNullExpressionValue(oemSpeedSourceEnum, "value.oemSpeedSource");
+      SpeedSource oemSpeedSource = this.fromMessageBus(oemSpeedSourceEnum);
+      if (oemSpeedSource == null) {
          return null;
       }
 
-      boolean var2 = value.getOemSecondSpeedSourceRequired();
-      SpeedSourceConfigurationEnum var10005 = value.getOemSecondSpeedSource();
-      Intrinsics.checkNotNullExpressionValue(var10005, "value.oemSecondSpeedSource");
-      SpeedSource var10004 = this.fromMessageBus(var10005);
-      if (var10004 == null) {
+      boolean oemSecondSpeedSourceRequired = value.getOemSecondSpeedSourceRequired();
+      SpeedSourceConfigurationEnum oemSecondSpeedSourceEnum = value.getOemSecondSpeedSource();
+      Intrinsics.checkNotNullExpressionValue(oemSecondSpeedSourceEnum, "value.oemSecondSpeedSource");
+      SpeedSource oemSecondSpeedSource = this.fromMessageBus(oemSecondSpeedSourceEnum);
+      if (oemSecondSpeedSource == null) {
          return null;
       }
 
-      var10000 = new OemSpeedSourceConfiguration(var10002, var2, var10004, value.getSpeedSourceConfigurableByIbd());
-      return var10000;
+      configuration = new OemSpeedSourceConfiguration(oemSpeedSource, oemSecondSpeedSourceRequired, oemSecondSpeedSource, value.getSpeedSourceConfigurableByIbd());
+      return configuration;
    }
 
    @Nullable
@@ -79,15 +79,15 @@ public final class OemSpeedSourceConverter {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.values().length];
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.SPEED_SOURCE_NOT_CONFIGURED.ordinal()] = 1;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.RIM_MAGNET.ordinal()] = 2;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.REED.ordinal()] = 3;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_FRONT.ordinal()] = 4;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_REAR.ordinal()] = 5;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.CADENCE.ordinal()] = 6;
-         var0[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.UNRECOGNIZED.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
+         int[] enumSwitchMapping = new int[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.values().length];
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.SPEED_SOURCE_NOT_CONFIGURED.ordinal()] = 1;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.RIM_MAGNET.ordinal()] = 2;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.REED.ordinal()] = 3;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_FRONT.ordinal()] = 4;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.ABS_REAR.ordinal()] = 5;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.CADENCE.ordinal()] = 6;
+         enumSwitchMapping[com.bosch.ebike.bes3.messagebus.SpeedSourceConfigurationEnumType.SpeedSourceConfigurationEnum.UNRECOGNIZED.ordinal()] = 7;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
       }
    }
 }

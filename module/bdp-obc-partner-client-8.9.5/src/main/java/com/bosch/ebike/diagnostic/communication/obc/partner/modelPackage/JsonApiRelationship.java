@@ -47,10 +47,10 @@ public final class JsonApiRelationship {
       this.links = links;
    }
 
-   public JsonApiRelationship(Map var1, Map var2, int var3, DefaultConstructorMarker var4) {
+   public JsonApiRelationship(Map meta, Map links, int mask, DefaultConstructorMarker marker) {
       this(
-         (Map)((var3 & 1) != 0 ? null : var1),
-         (Map)((var3 & 2) != 0 ? null : var2)
+         (Map)((mask & 1) != 0 ? null : meta),
+         (Map)((mask & 2) != 0 ? null : links)
       );
    }
 
@@ -81,16 +81,16 @@ public final class JsonApiRelationship {
       return new JsonApiRelationship(meta, links);
    }
 
-   public static JsonApiRelationship copy$default(JsonApiRelationship var0, Map var1, Map var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.meta;
+   public static JsonApiRelationship copy$default(JsonApiRelationship instance, Map meta, Map links, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         meta = instance.meta;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.links;
+      if ((mask & 2) != 0) {
+         links = instance.links;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(meta, links);
    }
 
    @NotNull
@@ -109,10 +109,10 @@ public final class JsonApiRelationship {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof JsonApiRelationship var2)) {
+      } else if (!(other instanceof JsonApiRelationship otherJsonApiRelationship)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.meta, var2.meta) ? false : Intrinsics.areEqual(this.links, var2.links);
+         return !Intrinsics.areEqual(this.meta, otherJsonApiRelationship.meta) ? false : Intrinsics.areEqual(this.links, otherJsonApiRelationship.links);
       }
    }
 

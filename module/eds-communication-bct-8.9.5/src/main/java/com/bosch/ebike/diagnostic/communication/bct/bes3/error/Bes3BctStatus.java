@@ -97,21 +97,21 @@ public final class Bes3BctStatus {
    }
 
    public static Bes3BctStatus copy$default(
-      Bes3BctStatus var0, Bes3BctGeneralStatus var1, Bes3BctOperationStatus var2, Bes3BctError var3, int var4, Object var5
+      Bes3BctStatus this$0, Bes3BctGeneralStatus generalStatus, Bes3BctOperationStatus operationStatus, Bes3BctError bctError, int mask, Object marker
    ) {
-      if ((var4 & 1) != 0) {
-         var1 = var0.generalStatus;
+      if ((mask & 1) != 0) {
+         generalStatus = this$0.generalStatus;
       }
 
-      if ((var4 & 2) != 0) {
-         var2 = var0.operationStatus;
+      if ((mask & 2) != 0) {
+         operationStatus = this$0.operationStatus;
       }
 
-      if ((var4 & 4) != 0) {
-         var3 = var0.bctError;
+      if ((mask & 4) != 0) {
+         bctError = this$0.bctError;
       }
 
-      return var0.copy(var1, var2, var3);
+      return this$0.copy(generalStatus, operationStatus, bctError);
    }
 
    @NotNull
@@ -131,12 +131,12 @@ public final class Bes3BctStatus {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Bes3BctStatus var2)) {
+      } else if (!(other instanceof Bes3BctStatus otherBes3BctStatus)) {
          return false;
-      } else if (this.generalStatus != var2.generalStatus) {
+      } else if (this.generalStatus != otherBes3BctStatus.generalStatus) {
          return false;
       } else {
-         return this.operationStatus != var2.operationStatus ? false : this.bctError == var2.bctError;
+         return this.operationStatus != otherBes3BctStatus.operationStatus ? false : this.bctError == otherBes3BctStatus.bctError;
       }
    }
 }

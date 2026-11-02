@@ -99,12 +99,12 @@ public abstract sealed class SwsmError
          return new SwsmError.GeneralError(errorResult);
       }
 
-      public static SwsmError.GeneralError copy$default(SwsmError.GeneralError var0, ErrorResult var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.errorResult;
+      public static SwsmError.GeneralError copy$default(SwsmError.GeneralError generalError, ErrorResult errorResult, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            errorResult = generalError.errorResult;
          }
 
-         return var0.copy(var1);
+         return generalError.copy(errorResult);
       }
 
       @NotNull
@@ -123,7 +123,7 @@ public abstract sealed class SwsmError
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof SwsmError.GeneralError var2) ? false : Intrinsics.areEqual(this.errorResult, var2.errorResult);
+            return !(other instanceof SwsmError.GeneralError otherGeneralError) ? false : Intrinsics.areEqual(this.errorResult, otherGeneralError.errorResult);
          }
       }
    }
@@ -263,12 +263,12 @@ public abstract sealed class SwsmError
          return new SwsmError.ParsingError(msg);
       }
 
-      public static SwsmError.ParsingError copy$default(SwsmError.ParsingError var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.msg;
+      public static SwsmError.ParsingError copy$default(SwsmError.ParsingError parsingError, String msg, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            msg = parsingError.msg;
          }
 
-         return var0.copy(var1);
+         return parsingError.copy(msg);
       }
 
       @NotNull
@@ -287,7 +287,7 @@ public abstract sealed class SwsmError
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof SwsmError.ParsingError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !(other instanceof SwsmError.ParsingError otherParsingError) ? false : Intrinsics.areEqual(this.msg, otherParsingError.msg);
          }
       }
    }
@@ -343,12 +343,12 @@ public abstract sealed class SwsmError
          return new SwsmError.SwSubstitutePkgParsingError(msg);
       }
 
-      public static SwsmError.SwSubstitutePkgParsingError copy$default(SwsmError.SwSubstitutePkgParsingError var0, String var1, int var2, Object var3) {
-         if ((var2 & 1) != 0) {
-            var1 = var0.msg;
+      public static SwsmError.SwSubstitutePkgParsingError copy$default(SwsmError.SwSubstitutePkgParsingError swSubstitutePkgParsingError, String msg, int mask, Object marker) {
+         if ((mask & 1) != 0) {
+            msg = swSubstitutePkgParsingError.msg;
          }
 
-         return var0.copy(var1);
+         return swSubstitutePkgParsingError.copy(msg);
       }
 
       @NotNull
@@ -367,7 +367,7 @@ public abstract sealed class SwsmError
          if (this == other) {
             return true;
          } else {
-            return !(other instanceof SwsmError.SwSubstitutePkgParsingError var2) ? false : Intrinsics.areEqual(this.msg, var2.msg);
+            return !(other instanceof SwsmError.SwSubstitutePkgParsingError otherSwSubstitutePkgParsingError) ? false : Intrinsics.areEqual(this.msg, otherSwSubstitutePkgParsingError.msg);
          }
       }
    }

@@ -179,46 +179,46 @@ public final class TestLogging {
    }
 
    public static TestLogging copy$default(
-      TestLogging var0,
-      OffsetDateTime var1,
-      OffsetDateTime var2,
-      OffsetDateTime var3,
-      OffsetDateTime var4,
-      OffsetDateTime var5,
-      OffsetDateTime var6,
-      int var7,
-      int var8,
-      Object var9
+      TestLogging self,
+      OffsetDateTime start,
+      OffsetDateTime end,
+      OffsetDateTime step1,
+      OffsetDateTime step2,
+      OffsetDateTime step3,
+      OffsetDateTime step4,
+      int deltaNano,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.start;
+      if ((mask & 1) != 0) {
+         start = self.start;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.end;
+      if ((mask & 2) != 0) {
+         end = self.end;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.step1;
+      if ((mask & 4) != 0) {
+         step1 = self.step1;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.step2;
+      if ((mask & 8) != 0) {
+         step2 = self.step2;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.step3;
+      if ((mask & 16) != 0) {
+         step3 = self.step3;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.step4;
+      if ((mask & 32) != 0) {
+         step4 = self.step4;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.deltaNano;
+      if ((mask & 64) != 0) {
+         deltaNano = self.deltaNano;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(start, end, step1, step2, step3, step4, deltaNano);
    }
 
    @NotNull
@@ -256,20 +256,20 @@ public final class TestLogging {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof TestLogging var2)) {
+      } else if (!(other instanceof TestLogging otherTestLogging)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.start, var2.start)) {
+      } else if (!Intrinsics.areEqual(this.start, otherTestLogging.start)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.end, var2.end)) {
+      } else if (!Intrinsics.areEqual(this.end, otherTestLogging.end)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.step1, var2.step1)) {
+      } else if (!Intrinsics.areEqual(this.step1, otherTestLogging.step1)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.step2, var2.step2)) {
+      } else if (!Intrinsics.areEqual(this.step2, otherTestLogging.step2)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.step3, var2.step3)) {
+      } else if (!Intrinsics.areEqual(this.step3, otherTestLogging.step3)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.step4, var2.step4) ? false : this.deltaNano == var2.deltaNano;
+         return !Intrinsics.areEqual(this.step4, otherTestLogging.step4) ? false : this.deltaNano == otherTestLogging.deltaNano;
       }
    }
 }

@@ -73,25 +73,25 @@ public final class BctDetailFormatterList {
       Intrinsics.checkNotNullParameter(hardwareDetailFormatterList, "hardwareDetailFormatterList");
       Intrinsics.checkNotNullParameter(numberFilter, "numberFilter");
       this.hardwareDetailFormatterList = hardwareDetailFormatterList;
-      Companion var10001 = BdDetailInfoBuilder.Companion;
-      StringBinding var10002 = list.getBdDetailsSharedComponentDetailsTexts().numberOfChargeCycles();
-      Intrinsics.checkNotNullExpressionValue(var10002, "list.bdDetailsSharedComp\u2026ts.numberOfChargeCycles()");
-      this.bbpNumberOfFullChargeCycles = var10001.<Double>create(var10002)
+      Companion detailInfoBuilder = BdDetailInfoBuilder.Companion;
+      StringBinding textBinding = list.getBdDetailsSharedComponentDetailsTexts().numberOfChargeCycles();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "list.bdDetailsSharedComp\u2026ts.numberOfChargeCycles()");
+      this.bbpNumberOfFullChargeCycles = detailInfoBuilder.<Double>create(textBinding)
          .setIdFromDetailId(NumberOfFullChargeCycles.INSTANCE)
          .setConverter(BctDetailFormatterList.bbpNumberOfFullChargeCycles$1.INSTANCE)
          .build();
-      var10001 = BdDetailInfoBuilder.Companion;
-      var10002 = list.getBdDetailsSharedComponentDetailsTexts().nominalCapacity();
-      Intrinsics.checkNotNullExpressionValue(var10002, "list.bdDetailsSharedComp\u2026lsTexts.nominalCapacity()");
-      this.nominalCapacity = var10001.<Integer>create(var10002)
+      detailInfoBuilder = BdDetailInfoBuilder.Companion;
+      textBinding = list.getBdDetailsSharedComponentDetailsTexts().nominalCapacity();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "list.bdDetailsSharedComp\u2026lsTexts.nominalCapacity()");
+      this.nominalCapacity = detailInfoBuilder.<Integer>create(textBinding)
          .setIdFromDetailId(NominalCapacity.INSTANCE)
          .setGlobalStateFilter(numberFilter.getNegativeFilter(), SetsKt.emptySet())
          .setUnitHint(UnitHint.WATT_HOURS)
          .build();
-      var10001 = BdDetailInfoBuilder.Companion;
-      var10002 = list.getBdDetailsSharedComponentDetailsTexts().stateOfCharge();
-      Intrinsics.checkNotNullExpressionValue(var10002, "list.bdDetailsSharedComp\u2026ailsTexts.stateOfCharge()");
-      this.soc = var10001.<Integer>create(var10002)
+      detailInfoBuilder = BdDetailInfoBuilder.Companion;
+      textBinding = list.getBdDetailsSharedComponentDetailsTexts().stateOfCharge();
+      Intrinsics.checkNotNullExpressionValue(textBinding, "list.bdDetailsSharedComp\u2026ailsTexts.stateOfCharge()");
+      this.soc = detailInfoBuilder.<Integer>create(textBinding)
          .setIdFromDetailId(Soc.INSTANCE)
          .setGlobalStateFilter(numberFilter.getNegativeFilter(), SetsKt.emptySet())
          .setUnitHint(UnitHint.PERCENT)
@@ -117,24 +117,24 @@ public final class BctDetailFormatterList {
    public final <T> BdDetailInfo<T, ?> getDetailInfo(@NotNull BctDetail<T> detail) {
       Intrinsics.checkNotNullParameter(detail, "detail");
       BctDetailId d = detail.getDetail();
-      BdDetailInfo var10000;
+      BdDetailInfo detailInfo;
       if (d instanceof WrappedHardwareDetailId) {
-         var10000 = HardwareDetailFormatterList.getDetailInfo$default(
+         detailInfo = HardwareDetailFormatterList.getDetailInfo$default(
             this.hardwareDetailFormatterList, new HardwareDetail<>(((WrappedHardwareDetailId)d).getHardwareDetailId(), detail.getValue()), null, 2, null
          );
       } else if (d instanceof NumberOfFullChargeCycles) {
-         var10000 = this.bbpNumberOfFullChargeCycles;
+         detailInfo = this.bbpNumberOfFullChargeCycles;
       } else if (d instanceof NominalCapacity) {
-         var10000 = this.nominalCapacity;
+         detailInfo = this.nominalCapacity;
       } else {
          if (!(d instanceof Soc)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.soc;
+         detailInfo = this.soc;
       }
 
-      BdDetailInfo result = var10000;
+      BdDetailInfo result = detailInfo;
       Intrinsics.checkNotNull(
          result,
          "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.ui.common.data.details.provider.BdDetailInfo<T of com.bosch.ebike.diagnostic.bdp.ui.bct.view.details.formatter.BctDetailFormatterList.getDetailInfo, *>"

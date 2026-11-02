@@ -49,8 +49,8 @@ public final class Success<T> extends ApiInfrastructureResponse<T> {
       this.headers = (Map)headers;
    }
 
-   public Success(Object var1, int var2, Map var3, int var4, DefaultConstructorMarker var5) {
-      this((T)var1, ((var4 & 2) != 0 ? -1 : var2), ((var4 & 4) != 0 ? MapsKt.emptyMap() : var3));
+   public Success(Object data, int statusCode, Map headers, int mask, DefaultConstructorMarker marker) {
+      this((T)data, ((mask & 2) != 0 ? -1 : statusCode), ((mask & 4) != 0 ? MapsKt.emptyMap() : headers));
    }
 
    public final T getData() {

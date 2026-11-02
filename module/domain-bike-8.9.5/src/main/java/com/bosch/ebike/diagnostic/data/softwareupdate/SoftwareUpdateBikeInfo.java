@@ -128,29 +128,29 @@ public final class SoftwareUpdateBikeInfo {
    }
 
    public static SoftwareUpdateBikeInfo copy$default(
-      SoftwareUpdateBikeInfo var0, UUID var1, String var2, String var3, String var4, Long var5, int var6, Object var7
+      SoftwareUpdateBikeInfo self, UUID systemId, String oemBikeId, String brand, String bikeCategory, Long odometer, int mask, Object marker
    ) {
-      if ((var6 & 1) != 0) {
-         var1 = var0.systemId;
+      if ((mask & 1) != 0) {
+         systemId = self.systemId;
       }
 
-      if ((var6 & 2) != 0) {
-         var2 = var0.oemBikeId;
+      if ((mask & 2) != 0) {
+         oemBikeId = self.oemBikeId;
       }
 
-      if ((var6 & 4) != 0) {
-         var3 = var0.brand;
+      if ((mask & 4) != 0) {
+         brand = self.brand;
       }
 
-      if ((var6 & 8) != 0) {
-         var4 = var0.bikeCategory;
+      if ((mask & 8) != 0) {
+         bikeCategory = self.bikeCategory;
       }
 
-      if ((var6 & 16) != 0) {
-         var5 = var0.odometer;
+      if ((mask & 16) != 0) {
+         odometer = self.odometer;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5);
+      return self.copy(systemId, oemBikeId, brand, bikeCategory, odometer);
    }
 
    @NotNull
@@ -182,16 +182,16 @@ public final class SoftwareUpdateBikeInfo {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof SoftwareUpdateBikeInfo var2)) {
+      } else if (!(other instanceof SoftwareUpdateBikeInfo otherBikeInfo)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.systemId, var2.systemId)) {
+      } else if (!Intrinsics.areEqual(this.systemId, otherBikeInfo.systemId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId)) {
+      } else if (!Intrinsics.areEqual(this.oemBikeId, otherBikeInfo.oemBikeId)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.brand, var2.brand)) {
+      } else if (!Intrinsics.areEqual(this.brand, otherBikeInfo.brand)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.bikeCategory, var2.bikeCategory) ? false : Intrinsics.areEqual(this.odometer, var2.odometer);
+         return !Intrinsics.areEqual(this.bikeCategory, otherBikeInfo.bikeCategory) ? false : Intrinsics.areEqual(this.odometer, otherBikeInfo.odometer);
       }
    }
 }

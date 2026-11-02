@@ -51,10 +51,12 @@ public final class CasesPatchRequestBodyData {
       this.attributes = attributes;
    }
 
-   public CasesPatchRequestBodyData(CasesPatchRequestBodyData.Type var1, CasesPatchRequestBodyDataAttributes var2, int var3, DefaultConstructorMarker var4) {
+   public CasesPatchRequestBodyData(
+      CasesPatchRequestBodyData.Type type, CasesPatchRequestBodyDataAttributes attributes, int mask, DefaultConstructorMarker marker
+   ) {
       this(
-         (CasesPatchRequestBodyData.Type)((var3 & 1) != 0 ? null : var1),
-         (CasesPatchRequestBodyDataAttributes)((var3 & 2) != 0 ? null : var2)
+         (CasesPatchRequestBodyData.Type)((mask & 1) != 0 ? null : type),
+         (CasesPatchRequestBodyDataAttributes)((mask & 2) != 0 ? null : attributes)
       );
    }
 
@@ -86,17 +88,21 @@ public final class CasesPatchRequestBodyData {
    }
 
    public static CasesPatchRequestBodyData copy$default(
-      CasesPatchRequestBodyData var0, CasesPatchRequestBodyData.Type var1, CasesPatchRequestBodyDataAttributes var2, int var3, Object var4
+      CasesPatchRequestBodyData self,
+      CasesPatchRequestBodyData.Type type,
+      CasesPatchRequestBodyDataAttributes attributes,
+      int mask,
+      Object marker
    ) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.type;
+      if ((mask & 1) != 0) {
+         type = self.type;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.attributes;
+      if ((mask & 2) != 0) {
+         attributes = self.attributes;
       }
 
-      return var0.copy(var1, var2);
+      return self.copy(type, attributes);
    }
 
    @NotNull
@@ -115,10 +121,10 @@ public final class CasesPatchRequestBodyData {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPatchRequestBodyData var2)) {
+      } else if (!(other instanceof CasesPatchRequestBodyData otherCasesPatchRequestBodyData)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.attributes, var2.attributes);
+         return this.type != otherCasesPatchRequestBodyData.type ? false : Intrinsics.areEqual(this.attributes, otherCasesPatchRequestBodyData.attributes);
       }
    }
 

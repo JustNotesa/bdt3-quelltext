@@ -75,9 +75,9 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
    @Override
    public Either<ErrorResult, Unit> resetStateMachine() {
       LbtpStateMachine.resetStateMachine$default(this.lbtpStateMachine, false, 1, null);
-      Either var10000 = Either.right(Unit.INSTANCE);
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(lbtpStateMachine.resetStateMachine())");
-      return var10000;
+      Either result = Either.right(Unit.INSTANCE);
+      Intrinsics.checkNotNullExpressionValue(result, "right(lbtpStateMachine.resetStateMachine())");
+      return result;
    }
 
    @NotNull
@@ -86,9 +86,9 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
       Intrinsics.checkNotNullParameter(resource, "resource");
       Flow $this$map$iv = this.lbtpStateMachine.onResourceShouldBePulled(resource);
       Flow $this$unsafeTransform$iv$iv = $this$map$iv;
-      Either var10000 = Either.right(new LbtpAdapterImpl$resourceShouldBePulled$$inlined$map$1($this$unsafeTransform$iv$iv));
-      Intrinsics.checkNotNullExpressionValue(var10000, "right(lbtpStateMachine.o\u2026ce).map { toDomain(it) })");
-      return var10000;
+      Either result = Either.right(new LbtpAdapterImpl$resourceShouldBePulled$$inlined$map$1($this$unsafeTransform$iv$iv));
+      Intrinsics.checkNotNullExpressionValue(result, "right(lbtpStateMachine.o\u2026ce).map { toDomain(it) })");
+      return result;
    }
 
    public static final ResourceRegistryService access$getResourceRegistryService$p(LbtpAdapterImpl $this) {
@@ -145,16 +145,16 @@ public final class LbtpAdapterImpl extends AbstractService implements LbtpAdapte
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.values().length];
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.Waiting.ordinal()] = 1;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.PullReceived.ordinal()] = 2;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceOpened.ordinal()] = 3;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendingResource.ordinal()] = 4;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendComplete.ordinal()] = 5;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceNotFound.ordinal()] = 6;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ErrorInSend.ordinal()] = 7;
-            var0[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.OtherError.ordinal()] = 8;
-            $EnumSwitchMapping$0 = var0;
+            int[] enumSwitchMapping = new int[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.values().length];
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.Waiting.ordinal()] = 1;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.PullReceived.ordinal()] = 2;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceOpened.ordinal()] = 3;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendingResource.ordinal()] = 4;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.SendComplete.ordinal()] = 5;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ResourceNotFound.ordinal()] = 6;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.ErrorInSend.ordinal()] = 7;
+            enumSwitchMapping[com.bosch.ebike.diagnostic.communication.bike3.lbtp.impl.EResourcePullStatus.OtherError.ordinal()] = 8;
+            $EnumSwitchMapping$0 = enumSwitchMapping;
          }
       }
    }

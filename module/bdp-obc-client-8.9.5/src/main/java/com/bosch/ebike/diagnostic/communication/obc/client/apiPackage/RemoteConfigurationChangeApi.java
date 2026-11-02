@@ -106,9 +106,9 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public RemoteConfigurationChangeApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public RemoteConfigurationChangeApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -127,12 +127,12 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8,
+               successData,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CasesPostChallengeResponseResponseBody"
             );
-            return (CasesPostChallengeResponseResponseBody)var8;
+            return (CasesPostChallengeResponseResponseBody)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -143,32 +143,32 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -199,15 +199,15 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api+json;charset=UTF-8");
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
-      String var7 = userAgent;
-      String $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0 = var7;
+      String userAgentValue = userAgent;
+      String $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0.toString());
-      RequestMethod var10 = RequestMethod.POST;
+      RequestMethod requestMethod = RequestMethod.POST;
       $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0 = KotlinBruecke.StringsKt_replace$default(
          "/configuration/cases/{caseId}/challenge-response", "{caseId}", String.valueOf(caseId), false, 4, null
       );
       return new RequestConfig<>(
-         var10, $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody
+         requestMethod, $this$configurationCasesCaseIdChallengeResponsePostRequestConfig_u24lambda_u2d0, localVariableHeaders, localVariableQuery, localVariableBody
       );
    }
 
@@ -224,11 +224,11 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CasesGetResponseBody"
+               successData, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CasesGetResponseBody"
             );
-            return (CasesGetResponseBody)var8;
+            return (CasesGetResponseBody)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -239,32 +239,32 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -300,12 +300,12 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Map localVariableQuery = localVariableHeaders;
       localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api+json;charset=UTF-8");
-      String var11 = userAgent;
-      String $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d2 = var11;
+      String userAgentValue = userAgent;
+      String $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d2 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdGetRequestConfig_u24lambda_u2d2.toString());
-      RequestMethod var12 = RequestMethod.GET;
-      String var14 = KotlinBruecke.StringsKt_replace$default("/configuration/cases/{caseId}", "{caseId}", String.valueOf(caseId), false, 4, null);
-      return new RequestConfig<>(var12, var14, localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.GET;
+      String requestPath = KotlinBruecke.StringsKt_replace$default("/configuration/cases/{caseId}", "{caseId}", String.valueOf(caseId), false, 4, null);
+      return new RequestConfig<>(requestMethod, requestPath, localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public final void configurationCasesCaseIdPatch(@NotNull String userAgent, @NotNull String caseId, @NotNull CasesPatchRequestBody casesPatchRequestBody) throws UnsupportedOperationException, ClientException, ServerException {
@@ -326,32 +326,32 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var8 = localVarError.getStatusCode();
-            String var9 = localVarError.getMessage();
-            if (var9 == null) {
-               var9 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var8 + " " + var9, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -382,15 +382,15 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api+json;charset=UTF-8");
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
-      String var7 = userAgent;
-      String $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3 = var7;
+      String userAgentValue = userAgent;
+      String $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3.toString());
-      RequestMethod var10 = RequestMethod.PATCH;
+      RequestMethod requestMethod = RequestMethod.PATCH;
       $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3 = KotlinBruecke.StringsKt_replace$default(
          "/configuration/cases/{caseId}", "{caseId}", String.valueOf(caseId), false, 4, null
       );
       return new RequestConfig<>(
-         var10, $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3, localVariableHeaders, localVariableQuery, localVariableBody
+         requestMethod, $this$configurationCasesCaseIdPatchRequestConfig_u24lambda_u2d3, localVariableHeaders, localVariableQuery, localVariableBody
       );
    }
 
@@ -407,11 +407,11 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var8 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var8, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CasesPostResponseBody"
+               successData, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.CasesPostResponseBody"
             );
-            return (CasesPostResponseBody)var8;
+            return (CasesPostResponseBody)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -422,32 +422,32 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var7;
-            int var9 = localVarError.getStatusCode();
-            String var10 = localVarError.getMessage();
-            if (var10 == null) {
-               var10 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var7 = new ClientException("Client error : " + var9 + " " + var10, localVarError.getStatusCode(), localVarResponse);
-            throw var7;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -476,17 +476,17 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Accept", "application/vnd.api+json;charset=UTF-8");
       localVariableHeaders.put("Content-Type", "application/vnd.api+json;charset=UTF-8");
-      String var7 = userAgent;
-      String $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = var7;
+      String headerValue = userAgent;
+      String $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = headerValue;
       localVariableHeaders.put("User-Agent", $this$configurationCasesPostRequestConfig_u24lambda_u2d4.toString());
       if (acceptLanguage != null) {
-         var7 = acceptLanguage;
-         $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = var7;
+         headerValue = acceptLanguage;
+         $this$configurationCasesPostRequestConfig_u24lambda_u2d4 = headerValue;
          localVariableHeaders.put("Accept-Language", $this$configurationCasesPostRequestConfig_u24lambda_u2d4.toString());
       }
 
-      RequestMethod var11 = RequestMethod.POST;
-      return new RequestConfig<>(var11, "/configuration/cases", localVariableHeaders, localVariableQuery, localVariableBody);
+      RequestMethod requestMethod = RequestMethod.POST;
+      return new RequestConfig<>(requestMethod, "/configuration/cases", localVariableHeaders, localVariableQuery, localVariableBody);
    }
 
    public RemoteConfigurationChangeApi() {
@@ -527,10 +527,10 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = RemoteConfigurationChangeApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = RemoteConfigurationChangeApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -568,13 +568,13 @@ public final class RemoteConfigurationChangeApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[ResponseType.values().length];
+         mapping[ResponseType.Success.ordinal()] = 1;
+         mapping[ResponseType.Informational.ordinal()] = 2;
+         mapping[ResponseType.Redirection.ordinal()] = 3;
+         mapping[ResponseType.ClientError.ordinal()] = 4;
+         mapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
 
       private WhenMappings() {

@@ -49,9 +49,9 @@ public final class ProductionTileStateManager extends AbstractDatabaseTileStateM
       super(bdPropertiesFactory, uiParticipantMixin);
       Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(ProductionTileStateManager.ProductionTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.productionTileTextProperties = (ProductionTileStateManager.ProductionTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(ProductionTileStateManager.ProductionTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.productionTileTextProperties = (ProductionTileStateManager.ProductionTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.productionTileTextProperties.production());
       this.getStartTileProperty().iconProperty().set(BdIcon.INDUSTRY);
       this.getStartTileProperty().iconFillProperty().set(BdColor.FUCHSIA_TO_VIOLET.get());

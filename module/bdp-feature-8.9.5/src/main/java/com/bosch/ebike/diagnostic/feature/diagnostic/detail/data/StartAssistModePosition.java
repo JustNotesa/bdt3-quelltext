@@ -37,12 +37,12 @@ public enum StartAssistModePosition {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.values().length];
-         var0[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.NOT_CONFIGURED.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.LAST_USED.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.OFF.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.UNKNOWN.ordinal()] = 4;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.values().length];
+         mapping[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.NOT_CONFIGURED.ordinal()] = 1;
+         mapping[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.LAST_USED.ordinal()] = 2;
+         mapping[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.OFF.ordinal()] = 3;
+         mapping[com.bosch.ebike.diagnostic.feature.diagnostic.detail.data.StartAssistModePosition.UNKNOWN.ordinal()] = 4;
+         $EnumSwitchMapping$0 = mapping;
       }
    }
 
@@ -88,11 +88,11 @@ public enum StartAssistModePosition {
          public static final int[] $EnumSwitchMapping$0;
 
          static {
-            int[] var0 = new int[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.values().length];
-            var0[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_NOT_CONFIGURED.ordinal()] = 1;
-            var0[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_LAST_USED.ordinal()] = 2;
-            var0[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_POSITION0.ordinal()] = 3;
-            $EnumSwitchMapping$0 = var0;
+            int[] mapping = new int[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.values().length];
+            mapping[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_NOT_CONFIGURED.ordinal()] = 1;
+            mapping[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_LAST_USED.ordinal()] = 2;
+            mapping[com.bosch.ebike.bes3.messagebus.StartAssistModePositionEnumType.StartAssistModePositionEnum.START_ASSIST_MODE_POSITION0.ordinal()] = 3;
+            $EnumSwitchMapping$0 = mapping;
          }
       }
 

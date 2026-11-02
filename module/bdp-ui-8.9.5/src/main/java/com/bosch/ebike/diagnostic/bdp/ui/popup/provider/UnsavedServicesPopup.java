@@ -248,15 +248,15 @@ public class UnsavedServicesPopup extends BdJavaViewPopup<BdSimplePopupView, BdS
 
    public interface Provider {
       UnsavedServicesPopup get(
-         Consumer<Void> var1,
-         @NotNull ObservableList<ServiceBookEntry> var2,
-         @Assisted("consentWasConfirmed") boolean var3,
-         @Assisted("hasIdConflict") boolean var4,
-         @NotNull Function<ServiceBookEntry, Runnable> var5,
-         @Assisted("onDiscardAll") Consumer<List<ServiceBookEntry>> var6,
-         @Assisted("onEnterConfirmed") Consumer<List<ServiceBookEntry>> var7,
-         @Assisted("onPopupCancelled") Runnable var8,
-         @Assisted("onPopupClosed") Runnable var9
+         Consumer<Void> consumer,
+         @NotNull ObservableList<ServiceBookEntry> unsavedServices,
+         @Assisted("consentWasConfirmed") boolean consentWasConfirmed,
+         @Assisted("hasIdConflict") boolean hasIdConflict,
+         @NotNull Function<ServiceBookEntry, Runnable> showPdfActionSupplier,
+         @Assisted("onDiscardAll") Consumer<List<ServiceBookEntry>> onDiscardAll,
+         @Assisted("onEnterConfirmed") Consumer<List<ServiceBookEntry>> onEnterConfirmed,
+         @Assisted("onPopupCancelled") Runnable onPopupCancelled,
+         @Assisted("onPopupClosed") Runnable onPopupClosed
       );
    }
 }

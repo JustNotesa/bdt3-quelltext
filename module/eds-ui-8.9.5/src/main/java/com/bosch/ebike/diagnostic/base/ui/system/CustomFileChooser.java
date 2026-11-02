@@ -25,19 +25,19 @@ public interface CustomFileChooser {
 
    ObjectProperty<ExtensionFilter> selectedExtensionFilterProperty();
 
-   void setInitialDirectory(File var1);
+   void setInitialDirectory(File initialDirectory);
 
-   void setInitialFileName(String var1);
+   void setInitialFileName(String initialFileName);
 
-   void setSelectedExtensionFilter(ExtensionFilter var1);
+   void setSelectedExtensionFilter(ExtensionFilter selectedExtensionFilter);
 
-   void setTitle(String var1);
+   void setTitle(String title);
 
-   File showOpenDialog(Window var1);
+   File showOpenDialog(Window owner);
 
-   List<File> showOpenMultipleDialog(Window var1);
+   List<File> showOpenMultipleDialog(Window owner);
 
-   File showSaveDialog(Window var1);
+   File showSaveDialog(Window owner);
 
    StringProperty titleProperty();
 }

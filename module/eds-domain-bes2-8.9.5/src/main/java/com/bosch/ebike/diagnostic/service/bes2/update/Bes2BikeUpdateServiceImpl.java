@@ -280,7 +280,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       }
 
       Object $result = $continuation.result;
-      Object var14 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Bes2BikeUpdateServiceImpl self = this;
       Either result;
       label_delayed: {
@@ -288,7 +288,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             Object stamp;
             Either fwResult;
             label_finalized: {
-               Object var10000;
+               Object firmwareUpdateResult;
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
@@ -297,9 +297,9 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      self.prepareUpdate();
                      Either $this$andThenKt$iv = self.gateway.lockExclusive();
                      if ($this$andThenKt$iv.isLeft()) {
-                        Either var15 = $this$andThenKt$iv.coerceLeft();
-                        Intrinsics.checkNotNullExpressionValue(var15, "{\n    this.coerceLeft()\n  }");
-                        result = var15;
+                        Either lockError = $this$andThenKt$iv.coerceLeft();
+                        Intrinsics.checkNotNullExpressionValue(lockError, "{\n    this.coerceLeft()\n  }");
+                        result = lockError;
                         break label_andThen;
                      }
 
@@ -308,14 +308,14 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                         $continuation.L$0 = self;
                         $continuation.L$1 = stamp;
                         $continuation.label = 1;
-                        var10000 = self.doFirmwareUpdate(allowApplicationChange, $continuation);
-                     } catch (Throwable var11) {
+                        firmwareUpdateResult = self.doFirmwareUpdate(allowApplicationChange, $continuation);
+                     } catch (Throwable throwable) {
                         self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
-                        throw var11;
+                        throw throwable;
                      }
 
-                     if (var10000 == var14) {
-                        return var14;
+                     if (firmwareUpdateResult == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -323,12 +323,12 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      self = (Bes2BikeUpdateServiceImpl)$continuation.L$0;
                      try {
                         ResultKt.throwOnFailure($result);
-                     } catch (Throwable var11) {
+                     } catch (Throwable throwable) {
                         self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
-                        throw var11;
+                        throw throwable;
                      }
 
-                     var10000 = $result;
+                     firmwareUpdateResult = $result;
                      break;
                   case 2:
                      fwResult = (Either)$continuation.L$2;
@@ -336,9 +336,9 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      self = (Bes2BikeUpdateServiceImpl)$continuation.L$0;
                      try {
                         ResultKt.throwOnFailure($result);
-                     } catch (Throwable var11) {
+                     } catch (Throwable throwable) {
                         self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
-                        throw var11;
+                        throw throwable;
                      }
                      break label_finalized;
                   case 3:
@@ -350,21 +350,21 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                }
 
-               Object var16;
+               Object finalizeResult;
                try {
-                  fwResult = (Either)var10000;
+                  fwResult = (Either)firmwareUpdateResult;
                   $continuation.L$0 = self;
                   $continuation.L$1 = stamp;
                   $continuation.L$2 = fwResult;
                   $continuation.label = 2;
-                  var16 = self.finalizeFirmwareUpdate($continuation);
-               } catch (Throwable var11) {
+                  finalizeResult = self.finalizeFirmwareUpdate($continuation);
+               } catch (Throwable throwable) {
                   self.gateway.unlockExclusive(stamp).handleLeft(EitherUtils.log(LOGGER, "Error unlocking after update, this should never happen!"));
-                  throw var11;
+                  throw throwable;
                }
 
-               if (var16 == var14) {
-                  return var14;
+               if (finalizeResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
@@ -376,14 +376,14 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
          $continuation.L$1 = result;
          $continuation.L$2 = null;
          $continuation.label = 3;
-         if (DelayKt.delay(1000L, $continuation) == var14) {
-            return var14;
+         if (DelayKt.delay(1000L, $continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Bes2BikeUpdateServiceImpl var17 = self;
-      Either var18 = result;
-      result.handle(it -> startUpdate$lambda$1(var18, var17, (ErrorResult)it), it -> startUpdate$lambda$2(var17, (Unit)it));
+      Bes2BikeUpdateServiceImpl service = self;
+      Either updateResult = result;
+      result.handle(it -> startUpdate$lambda$1(updateResult, service, (ErrorResult)it), it -> startUpdate$lambda$2(service, (Unit)it));
       return result;
    }
 
@@ -402,35 +402,35 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object doFirmwareUpdate(boolean allowApplicationChange, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object doFirmwareUpdate(boolean allowApplicationChange, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1 $continuation;
       label109: {
-         if (var2 instanceof Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1)var2;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label109;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1(this, var2);
+         $continuation = new Bes2BikeUpdateServiceImpl.doFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var8 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       Either result;
-      Iterator var4;
+      Iterator iterator;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
-            Either var10000 = Either.right(Unit.INSTANCE);
-            Intrinsics.checkNotNullExpressionValue(var10000, "right(Unit)");
-            result = var10000;
-            var4 = this.updatePackages.iterator();
+            Either rightResult = Either.right(Unit.INSTANCE);
+            Intrinsics.checkNotNullExpressionValue(rightResult, "right(Unit)");
+            result = rightResult;
+            iterator = this.updatePackages.iterator();
             break;
          case 1:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -440,7 +440,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             break;
          case 2:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -450,7 +450,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             break;
          case 3:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -460,7 +460,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             break;
          case 4:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -470,7 +470,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             break;
          case 5:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -480,7 +480,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             break;
          case 6:
             allowApplicationChange = $continuation.Z$0;
-            var4 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             result = (Either)$result;
@@ -492,97 +492,97 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var4.hasNext()) {
-         Bes2UpdatePackage updatePackage = (Bes2UpdatePackage)var4.next();
-         Either var9;
+      while (iterator.hasNext()) {
+         Bes2UpdatePackage updatePackage = (Bes2UpdatePackage)iterator.next();
+         Either eitherResult;
          // REKONSTRUIERT aus Bytecode: das Ergebnis des Suspend-Aufrufs wird erst NACH dem Vergleich
          // mit COROUTINE_SUSPENDED auf Either gecastet. Original je Zweig:
          // invokespecial doXxxFirmwareUpdate; dup; aload 8; if_acmpne <offset>; aload 8; areturn;
          // <offset>: checkcast Either (294/374/454/534/623/704). Ein Cast vor dem Vergleich
          // wuerde beim echten Suspend eine ClassCastException (CoroutineSingletons) ausloesen.
-         Object var10004;
+         Object suspendResult;
          switch (Bes2BikeUpdateServiceImpl.WhenMappings.$EnumSwitchMapping$0[updatePackage.getStep().ordinal()]) {
             case 1:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 1;
-               var10004 = this.doBuiFirmwareUpdate(updatePackage, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBuiFirmwareUpdate(updatePackage, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 2:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 2;
-               var10004 = this.doBbpOneFirmwareUpdate(updatePackage, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBbpOneFirmwareUpdate(updatePackage, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 3:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 3;
-               var10004 = this.doBbpTwoFirmwareUpdate(updatePackage, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBbpTwoFirmwareUpdate(updatePackage, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 4:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 4;
-               var10004 = this.doBduFirmwareUpdate(updatePackage, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBduFirmwareUpdate(updatePackage, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 5:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 5;
-               var10004 = this.doBduApplicationUpdate(updatePackage, allowApplicationChange, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBduApplicationUpdate(updatePackage, allowApplicationChange, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 6:
                $continuation.L$0 = this;
-               $continuation.L$1 = var4;
+               $continuation.L$1 = iterator;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 6;
-               var10004 = this.doBasFirmwareUpdate(updatePackage, $continuation);
-               if (var10004 == var8) {
-                  return var8;
+               suspendResult = this.doBasFirmwareUpdate(updatePackage, $continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
 
-               var9 = (Either)var10004;
+               eitherResult = (Either)suspendResult;
                break;
             case 7:
-               var9 = Either.right(Unit.INSTANCE);
-               Intrinsics.checkNotNullExpressionValue(var9, "right(Unit)");
+               eitherResult = Either.right(Unit.INSTANCE);
+               Intrinsics.checkNotNullExpressionValue(eitherResult, "right(Unit)");
                break;
             default:
                throw new NoWhenBranchMatchedException();
          }
 
-         result = var9;
+         result = eitherResult;
          if (result.isLeft()) {
             break;
          }
@@ -597,30 +597,30 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       return this.doComponentFirmwareUpdate(data, this.getBuiFlashAdapter(), $completion);
    }
 
-   private final Object doBbpOneFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object doBbpOneFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1 $continuation;
       label27: {
-         if (var2 instanceof Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1)var2;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1(this, var2);
+         $continuation = new Bes2BikeUpdateServiceImpl.doBbpOneFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = this;
             $continuation.L$1 = data;
             $continuation.label = 1;
-            if (this.prepareBikeForNextComponentUpdate($continuation) == var5) {
-               return var5;
+            if (this.prepareBikeForNextComponentUpdate($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -637,38 +637,38 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
       LOGGER.info("BES2 bike update - start BBP one firmware update");
       this._stepUpdating.setValue(data.getStep());
-      Bes2FlashAdapter var10002 = this.bbpOneFlashAdapter;
+      Bes2FlashAdapter bbpOneFlashAdapterValue = this.bbpOneFlashAdapter;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var10000 = this.doComponentFirmwareUpdate(data, var10002, $continuation);
-      return var10000 == var5 ? var5 : var10000;
+      Object componentUpdateResult = this.doComponentFirmwareUpdate(data, bbpOneFlashAdapterValue, $continuation);
+      return componentUpdateResult == coroutineSuspended ? coroutineSuspended : componentUpdateResult;
    }
 
-   private final Object doBbpTwoFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object doBbpTwoFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1 $continuation;
       label27: {
-         if (var2 instanceof Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1)var2;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1(this, var2);
+         $continuation = new Bes2BikeUpdateServiceImpl.doBbpTwoFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = this;
             $continuation.L$1 = data;
             $continuation.label = 1;
-            if (this.prepareBikeForNextComponentUpdate($continuation) == var5) {
-               return var5;
+            if (this.prepareBikeForNextComponentUpdate($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -685,38 +685,38 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
       LOGGER.info("BES2 bike update - start BBP two firmware update");
       this._stepUpdating.setValue(data.getStep());
-      Bes2FlashAdapter var10002 = this.bbpTwoFlashAdapter;
+      Bes2FlashAdapter bbpTwoFlashAdapterValue = this.bbpTwoFlashAdapter;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var10000 = this.doComponentFirmwareUpdate(data, var10002, $continuation);
-      return var10000 == var5 ? var5 : var10000;
+      Object componentUpdateResult = this.doComponentFirmwareUpdate(data, bbpTwoFlashAdapterValue, $continuation);
+      return componentUpdateResult == coroutineSuspended ? coroutineSuspended : componentUpdateResult;
    }
 
-   private final Object doBasFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object doBasFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1 $continuation;
       label27: {
-         if (var2 instanceof Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1)var2;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label27;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1(this, var2);
+         $continuation = new Bes2BikeUpdateServiceImpl.doBasFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var5 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             $continuation.L$0 = this;
             $continuation.L$1 = data;
             $continuation.label = 1;
-            if (this.prepareBikeForNextComponentUpdate($continuation) == var5) {
-               return var5;
+            if (this.prepareBikeForNextComponentUpdate($continuation) == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -733,41 +733,41 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
       LOGGER.info("BES2 bike update - start BAS firmware update");
       this._stepUpdating.setValue(data.getStep());
-      Bes2FlashAdapter var10002 = this.basFlashAdapter;
+      Bes2FlashAdapter basFlashAdapterValue = this.basFlashAdapter;
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      Object var10000 = this.doComponentFirmwareUpdate(data, var10002, $continuation);
-      return var10000 == var5 ? var5 : var10000;
+      Object componentUpdateResult = this.doComponentFirmwareUpdate(data, basFlashAdapterValue, $continuation);
+      return componentUpdateResult == coroutineSuspended ? coroutineSuspended : componentUpdateResult;
    }
 
-   private final Object doBduFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> var2) {
+   private final Object doBduFirmwareUpdate(Bes2UpdatePackage data, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1 $continuation;
       label45: {
-         if (var2 instanceof Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1)var2;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label45;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1(this, var2);
+         $continuation = new Bes2BikeUpdateServiceImpl.doBduFirmwareUpdate$1(this, $completion);
       }
 
-      Object var6;
-      Object var7;
+      Object coroutineSuspended;
+      Object suspendResult;
       label37: {
          Object $result = $continuation.result;
-         var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+         coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
          switch ($continuation.label) {
             case 0:
                ResultKt.throwOnFailure($result);
                $continuation.L$0 = this;
                $continuation.L$1 = data;
                $continuation.label = 1;
-               if (this.prepareBikeForNextComponentUpdate($continuation) == var6) {
-                  return var6;
+               if (this.prepareBikeForNextComponentUpdate($continuation) == coroutineSuspended) {
+                  return coroutineSuspended;
                }
                break;
             case 1:
@@ -779,7 +779,7 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                data = (Bes2UpdatePackage)$continuation.L$1;
 
                ResultKt.throwOnFailure($result);
-               var7 = $result;
+               suspendResult = $result;
                break label37;
             case 3:
                ResultKt.throwOnFailure($result);
@@ -790,53 +790,53 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
          LOGGER.info("BES2 bike update - start BDU firmware update");
          this._stepUpdating.setValue(data.getStep());
-         Bes2DriveUnitFlashAdapter var8 = this.bduFlashAdapter;
+         Bes2DriveUnitFlashAdapter componentTypeAdapter = this.bduFlashAdapter;
          $continuation.L$0 = this;
          $continuation.L$1 = data;
          $continuation.label = 2;
-         var7 = var8.readComponentType($continuation);
-         if (var7 == var6) {
-            return var6;
+         suspendResult = componentTypeAdapter.readComponentType($continuation);
+         if (suspendResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Either componentType = (Either)var7;
+      Either componentType = (Either)suspendResult;
       if (componentType.isRight() && componentType.getRight() != data.getComponentType()) {
          LOGGER.error("BDU component type mismatch detected!");
-         Either var9 = Either.left(new ErrorMessage("BDU component type mismatch"));
-         Intrinsics.checkNotNullExpressionValue(var9, "left(ErrorResult.ErrorMe\u2026omponent type mismatch\"))");
-         return var9;
+         Either componentTypeMismatchResult = Either.left(new ErrorMessage("BDU component type mismatch"));
+         Intrinsics.checkNotNullExpressionValue(componentTypeMismatchResult, "left(ErrorResult.ErrorMe\u2026omponent type mismatch\"))");
+         return componentTypeMismatchResult;
       } else {
-         Bes2FlashAdapter var10002 = this.bduFlashAdapter;
+         Bes2FlashAdapter bduFlashAdapterValue = this.bduFlashAdapter;
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 3;
-         var7 = this.doComponentFirmwareUpdate(data, var10002, $continuation);
-         return var7 == var6 ? var6 : var7;
+         suspendResult = this.doComponentFirmwareUpdate(data, bduFlashAdapterValue, $continuation);
+         return suspendResult == coroutineSuspended ? coroutineSuspended : suspendResult;
       }
    }
 
-   private final Object doBduApplicationUpdate(Bes2UpdatePackage data, boolean allowApplicationChange, Continuation<? super Either<ErrorResult, Unit>> var3) {
+   private final Object doBduApplicationUpdate(Bes2UpdatePackage data, boolean allowApplicationChange, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1 $continuation;
       label82: {
-         if (var3 instanceof Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1)var3;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label82;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1(this, var3);
+         $continuation = new Bes2BikeUpdateServiceImpl.doBduApplicationUpdate$1(this, $completion);
       }
 
-      Object var12;
-      Object var15;
+      Object coroutineSuspended;
+      Object suspendResult;
       label95: {
          label87: {
             label69: {
                Object $result = $continuation.result;
-               var12 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+               coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                switch ($continuation.label) {
                   case 0:
                      ResultKt.throwOnFailure($result);
@@ -844,8 +844,8 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      $continuation.L$1 = data;
                      $continuation.Z$0 = allowApplicationChange;
                      $continuation.label = 1;
-                     if (this.prepareBikeForNextComponentUpdate($continuation) == var12) {
-                        return var12;
+                     if (this.prepareBikeForNextComponentUpdate($continuation) == coroutineSuspended) {
+                        return coroutineSuspended;
                      }
                      break;
                   case 1:
@@ -859,20 +859,20 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                      data = (Bes2UpdatePackage)$continuation.L$1;
 
                      ResultKt.throwOnFailure($result);
-                     var15 = $result;
+                     suspendResult = $result;
                      break label69;
                   case 3:
                      allowApplicationChange = $continuation.Z$0;
                      data = (Bes2UpdatePackage)$continuation.L$1;
 
                      ResultKt.throwOnFailure($result);
-                     var15 = $result;
+                     suspendResult = $result;
                      break label87;
                   case 4:
                      data = (Bes2UpdatePackage)$continuation.L$1;
 
                      ResultKt.throwOnFailure($result);
-                     var15 = $result;
+                     suspendResult = $result;
                      break label95;
                   case 5:
                      ResultKt.throwOnFailure($result);
@@ -883,74 +883,74 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
                LOGGER.info("BES2 bike update - start BDU application update");
                this._stepUpdating.setValue(data.getStep());
-               Bes2DriveUnitFlashAdapter var18 = this.bduFlashAdapter;
+               Bes2DriveUnitFlashAdapter productLineAdapter = this.bduFlashAdapter;
                $continuation.L$0 = this;
                $continuation.L$1 = data;
                $continuation.Z$0 = allowApplicationChange;
                $continuation.label = 2;
-               var15 = var18.readProductLine($continuation);
-               if (var15 == var12) {
-                  return var12;
+               suspendResult = productLineAdapter.readProductLine($continuation);
+               if (suspendResult == coroutineSuspended) {
+                  return coroutineSuspended;
                }
             }
 
-            Either productLine = (Either)var15;
+            Either productLine = (Either)suspendResult;
             if (productLine.isRight() && productLine.getRight() != data.getProductLine()) {
                LOGGER.error("Product line mismatch detected!- Bike: {}, Update: {}", productLine, data.getProductLine());
-               Either var24 = Either.left(new ErrorMessage("BDU product line mismatch"));
-               Intrinsics.checkNotNullExpressionValue(var24, "left(ErrorResult.ErrorMe\u2026 product line mismatch\"))");
-               return var24;
+               Either productLineMismatchResult = Either.left(new ErrorMessage("BDU product line mismatch"));
+               Intrinsics.checkNotNullExpressionValue(productLineMismatchResult, "left(ErrorResult.ErrorMe\u2026 product line mismatch\"))");
+               return productLineMismatchResult;
             }
 
-            Bes2DriveUnitFlashAdapter var19 = this.bduFlashAdapter;
+            Bes2DriveUnitFlashAdapter applicationIdAdapter = this.bduFlashAdapter;
             $continuation.L$0 = this;
             $continuation.L$1 = data;
             $continuation.Z$0 = allowApplicationChange;
             $continuation.label = 3;
-            var15 = var19.readApplicationId($continuation);
-            if (var15 == var12) {
-               return var12;
+            suspendResult = applicationIdAdapter.readApplicationId($continuation);
+            if (suspendResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
          }
 
-         Either applicationId = (Either)var15;
+         Either applicationId = (Either)suspendResult;
          String newApplicationId = data.getApplicationId();
          if (newApplicationId == null) {
             LOGGER.error("No application ID in application!");
-            Either var23 = Either.left(new ErrorMessage("No application ID in application!"));
-            Intrinsics.checkNotNullExpressionValue(var23, "left(ErrorResult.ErrorMe\u2026ion ID in application!\"))");
-            return var23;
+            Either missingApplicationIdResult = Either.left(new ErrorMessage("No application ID in application!"));
+            Intrinsics.checkNotNullExpressionValue(missingApplicationIdResult, "left(ErrorResult.ErrorMe\u2026ion ID in application!\"))");
+            return missingApplicationIdResult;
          }
 
          if (!allowApplicationChange && applicationId.isRight() && !Intrinsics.areEqual(applicationId.getRight(), newApplicationId)) {
             LOGGER.error("Application id mismatch detected! - Bike: {}, Update: {}", applicationId, newApplicationId);
-            Either var22 = Either.left(new ErrorMessage("BDU application id mismatch"));
-            Intrinsics.checkNotNullExpressionValue(var22, "left(ErrorResult.ErrorMe\u2026pplication id mismatch\"))");
-            return var22;
+            Either applicationIdMismatchResult = Either.left(new ErrorMessage("BDU application id mismatch"));
+            Intrinsics.checkNotNullExpressionValue(applicationIdMismatchResult, "left(ErrorResult.ErrorMe\u2026pplication id mismatch\"))");
+            return applicationIdMismatchResult;
          }
 
          $continuation.L$0 = this;
          $continuation.L$1 = data;
          $continuation.label = 4;
-         var15 = this.writeApplicationParameterReferenceId(newApplicationId, $continuation);
-         if (var15 == var12) {
-            return var12;
+         suspendResult = this.writeApplicationParameterReferenceId(newApplicationId, $continuation);
+         if (suspendResult == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Either $this$andThenKt$iv = (Either)var15;
+      Either $this$andThenKt$iv = (Either)suspendResult;
       if ($this$andThenKt$iv.isLeft()) {
-         Either var21 = $this$andThenKt$iv.coerceLeft();
-         Intrinsics.checkNotNullExpressionValue(var21, "{\n    this.coerceLeft()\n  }");
-         return var21;
+         Either applicationIdWriteError = $this$andThenKt$iv.coerceLeft();
+         Intrinsics.checkNotNullExpressionValue(applicationIdWriteError, "{\n    this.coerceLeft()\n  }");
+         return applicationIdWriteError;
       } else {
-         Unit var20 = (Unit)$this$andThenKt$iv.getRight();
-         Bes2FlashAdapter var10002 = this.bduFlashAdapter;
+         Unit unitResult = (Unit)$this$andThenKt$iv.getRight();
+         Bes2FlashAdapter bduFlashAdapterValue = this.bduFlashAdapter;
          $continuation.L$0 = null;
          $continuation.L$1 = null;
          $continuation.label = 5;
-         Object var10000 = this.doComponentFirmwareUpdate(data, var10002, $continuation);
-         return var10000 == var12 ? var12 : (Either)var10000;
+         Object componentUpdateResult = this.doComponentFirmwareUpdate(data, bduFlashAdapterValue, $continuation);
+         return componentUpdateResult == coroutineSuspended ? coroutineSuspended : (Either)componentUpdateResult;
       }
    }
 
@@ -958,25 +958,25 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       return this.bduFlashAdapter.writeApplicationId(id, $completion);
    }
 
-   private final Object doComponentFirmwareUpdate(Bes2UpdatePackage data, Bes2FlashAdapter adapter, Continuation<? super Either<ErrorResult, Unit>> var3) {
+   private final Object doComponentFirmwareUpdate(Bes2UpdatePackage data, Bes2FlashAdapter adapter, Continuation<? super Either<ErrorResult, Unit>> $completion) {
       Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1 $continuation;
       label20: {
-         if (var3 instanceof Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1)var3;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label20;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1(this, var3);
+         $continuation = new Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var9 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
       int overallOffset;
       Job job;
-      Object var10000;
+      Object suspendResult;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
@@ -991,16 +991,16 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                ),
                this.getScope()
             );
-            Bes2ComponentType var10001 = data.getComponentType();
-            Bes2FlashData var10002 = data.getFlashData();
+            Bes2ComponentType componentType = data.getComponentType();
+            Bes2FlashData flashData = data.getFlashData();
             $continuation.L$0 = this;
             $continuation.L$1 = adapter;
             $continuation.L$2 = job;
             $continuation.I$0 = overallOffset;
             $continuation.label = 1;
-            var10000 = adapter.programComponent(var10001, var10002, $continuation);
-            if (var10000 == var9) {
-               return var9;
+            suspendResult = adapter.programComponent(componentType, flashData, $continuation);
+            if (suspendResult == coroutineSuspended) {
+               return coroutineSuspended;
             }
             break;
          case 1:
@@ -1009,13 +1009,13 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             adapter = (Bes2FlashAdapter)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
-            var10000 = $result;
+            suspendResult = $result;
             break;
          default:
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      Either result = (Either)var10000;
+      Either result = (Either)suspendResult;
       KotlinBruecke.Job_DefaultImpls_cancel$default(job, null, 1, null);
       this._stepProgress.setValue(adapter.getProgress().getValue());
       this._overallProgress.setValue(Boxing.boxInt(overallOffset + this._stepProgress.getValue().intValue() / this.updatePackages.size()));
@@ -1023,31 +1023,31 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object finalizeFirmwareUpdate(Continuation<? super Unit> var1) {
+   private final Object finalizeFirmwareUpdate(Continuation<? super Unit> $completion) {
       Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1 $continuation;
       label39: {
-         if (var1 instanceof Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1)var1;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label39;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1(this, var1);
+         $continuation = new Bes2BikeUpdateServiceImpl.finalizeFirmwareUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Iterator var2;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Iterator iterator;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             LOGGER.info("BES2 bike update - finalize");
-            var2 = this.connectedComponents.iterator();
+            iterator = this.connectedComponents.iterator();
             break;
          case 1:
-            var2 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             break;
@@ -1058,50 +1058,50 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var2.hasNext()) {
-         Bes2Component component = (Bes2Component)var2.next();
-         Bes2FlashAdapter var10000 = this.getFlashAdapterForComponent(component);
+      while (iterator.hasNext()) {
+         Bes2Component component = (Bes2Component)iterator.next();
+         Bes2FlashAdapter flashAdapter = this.getFlashAdapterForComponent(component);
          $continuation.L$0 = this;
-         $continuation.L$1 = var2;
+         $continuation.L$1 = iterator;
          $continuation.label = 1;
-         if (var10000.startExtendedSessionAndActivateComponent($continuation) == var6) {
-            return var6;
+         if (flashAdapter.startExtendedSessionAndActivateComponent($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
-      Bes2FlashAdapter var7 = this.getBuiFlashAdapter();
+      Bes2FlashAdapter buiFlashAdapter = this.getBuiFlashAdapter();
       $continuation.L$0 = null;
       $continuation.L$1 = null;
       $continuation.label = 2;
-      return var7.restartComponent($continuation) == var6 ? var6 : Unit.INSTANCE;
+      return buiFlashAdapter.restartComponent($continuation) == coroutineSuspended ? coroutineSuspended : Unit.INSTANCE;
    }
 
    // $VF: Irreducible bytecode was duplicated to produce valid code
-   private final Object prepareBikeForNextComponentUpdate(Continuation<? super Unit> var1) {
+   private final Object prepareBikeForNextComponentUpdate(Continuation<? super Unit> $completion) {
       Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1 $continuation;
       label33: {
-         if (var1 instanceof Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1) {
-            $continuation = (Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1)var1;
+         if ($completion instanceof Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1) {
+            $continuation = (Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1)$completion;
             if (($continuation.label & -2147483648) != 0) {
                $continuation.label -= Integer.MIN_VALUE;
                break label33;
             }
          }
 
-         $continuation = new Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1(this, var1);
+         $continuation = new Bes2BikeUpdateServiceImpl.prepareBikeForNextComponentUpdate$1(this, $completion);
       }
 
       Object $result = $continuation.result;
-      Object var6 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-      Iterator var2;
+      Object coroutineSuspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+      Iterator iterator;
       switch ($continuation.label) {
          case 0:
             ResultKt.throwOnFailure($result);
             LOGGER.info("BES2 bike update - prepare for next component update");
-            var2 = this.connectedComponents.iterator();
+            iterator = this.connectedComponents.iterator();
             break;
          case 1:
-            var2 = (Iterator)$continuation.L$1;
+            iterator = (Iterator)$continuation.L$1;
 
             ResultKt.throwOnFailure($result);
             break;
@@ -1109,14 +1109,14 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
       }
 
-      while (var2.hasNext()) {
-         Bes2Component component = (Bes2Component)var2.next();
-         Bes2FlashAdapter var10000 = this.getFlashAdapterForComponent(component);
+      while (iterator.hasNext()) {
+         Bes2Component component = (Bes2Component)iterator.next();
+         Bes2FlashAdapter flashAdapter = this.getFlashAdapterForComponent(component);
          $continuation.L$0 = this;
-         $continuation.L$1 = var2;
+         $continuation.L$1 = iterator;
          $continuation.label = 1;
-         if (var10000.startExtendedSessionAndSilenceComponent($continuation) == var6) {
-            return var6;
+         if (flashAdapter.startExtendedSessionAndSilenceComponent($continuation) == coroutineSuspended) {
+            return coroutineSuspended;
          }
       }
 
@@ -1124,25 +1124,25 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
    }
 
    private final Bes2FlashAdapter getFlashAdapterForComponent(Bes2Component component) {
-      Bes2Component var2 = component;
-      Bes2FlashAdapter var10000;
-      if (Intrinsics.areEqual(var2, Bes2Component.Display.INSTANCE)) {
-         var10000 = this.getBuiFlashAdapter();
-      } else if (Intrinsics.areEqual(var2, Bes2Component.Motor.INSTANCE)) {
-         var10000 = this.bduFlashAdapter;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryOne.INSTANCE)) {
-         var10000 = this.bbpOneFlashAdapter;
-      } else if (Intrinsics.areEqual(var2, Bes2Component.BatteryTwo.INSTANCE)) {
-         var10000 = this.bbpTwoFlashAdapter;
+      Bes2Component componentValue = component;
+      Bes2FlashAdapter flashAdapter;
+      if (Intrinsics.areEqual(componentValue, Bes2Component.Display.INSTANCE)) {
+         flashAdapter = this.getBuiFlashAdapter();
+      } else if (Intrinsics.areEqual(componentValue, Bes2Component.Motor.INSTANCE)) {
+         flashAdapter = this.bduFlashAdapter;
+      } else if (Intrinsics.areEqual(componentValue, Bes2Component.BatteryOne.INSTANCE)) {
+         flashAdapter = this.bbpOneFlashAdapter;
+      } else if (Intrinsics.areEqual(componentValue, Bes2Component.BatteryTwo.INSTANCE)) {
+         flashAdapter = this.bbpTwoFlashAdapter;
       } else {
-         if (!Intrinsics.areEqual(var2, Bes2Component.ABS.INSTANCE)) {
+         if (!Intrinsics.areEqual(componentValue, Bes2Component.ABS.INSTANCE)) {
             throw new NoWhenBranchMatchedException();
          }
 
-         var10000 = this.basFlashAdapter;
+         flashAdapter = this.basFlashAdapter;
       }
 
-      return var10000;
+      return flashAdapter;
    }
 
    private final Bes2FlashAdapter getBuiFlashAdapter() {
@@ -1520,11 +1520,11 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
                               / Bes2BikeUpdateServiceImpl.access$getUpdatePackages$p(this.this$0).size()
                      )
                   );
-               Logger var10000 = Bes2BikeUpdateServiceImpl.access$getLOGGER$cp$Bes2BikeUpdateServiceImpl();
-               Object[] var4 = new Object[]{
+               Logger logger = Bes2BikeUpdateServiceImpl.access$getLOGGER$cp$Bes2BikeUpdateServiceImpl();
+               Object[] logValues = new Object[]{
                   this.this$0.getOverallProgress().getValue(), this.this$0.getStepProgress().getValue(), this.this$0.getStepUpdating().getValue()
                };
-               var10000.info("BES2 bike update progress: {}% ({}% of {})", var4);
+               logger.info("BES2 bike update progress: {}% ({}% of {})", logValues);
                return Unit.INSTANCE;
             default:
                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1533,12 +1533,12 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
 
       @Nullable
       public final Object invoke(int p1, @NotNull Bes2ComponentUpdateState p2, @Nullable Continuation<? super Unit> p3) {
-         Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$job$1 var4 = new Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$job$1(
+         Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$job$1 lambda = new Bes2BikeUpdateServiceImpl.doComponentFirmwareUpdate$job$1(
             this.this$0, this.$overallOffset, p3
          );
-         var4.I$0 = p1;
-         var4.L$0 = p2;
-         return var4.invokeSuspend(Unit.INSTANCE);
+         lambda.I$0 = p1;
+         lambda.L$0 = p2;
+         return lambda.invokeSuspend(Unit.INSTANCE);
       }
    }
 
@@ -1688,19 +1688,19 @@ public final class Bes2BikeUpdateServiceImpl extends AbstractService implements 
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
-         var0[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
-         var1[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
-         var1[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
-         $EnumSwitchMapping$1 = var1;
+         int[] updateStepMapping = new int[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.values().length];
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BUI_FIRMWARE.ordinal()] = 1;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_ONE_FIRMWARE.ordinal()] = 2;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BBP_TWO_FIRMWARE.ordinal()] = 3;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_FIRMWARE.ordinal()] = 4;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BDU_APPLICATION.ordinal()] = 5;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.BAS_FIRMWARE.ordinal()] = 6;
+         updateStepMapping[com.bosch.ebike.diagnostic.service.bes2.data.Bes2UpdateStep.PREPARE.ordinal()] = 7;
+         $EnumSwitchMapping$0 = updateStepMapping;
+         int[] buiDeviceMapping = new int[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.values().length];
+         buiDeviceMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_APP.ordinal()] = 1;
+         buiDeviceMapping[com.bosch.ebike.diagnostic.base.domain.framework.bus.addresses.communication.uds.BuiDevice.BUI330_FBL.ordinal()] = 2;
+         $EnumSwitchMapping$1 = buiDeviceMapping;
       }
    }
 }

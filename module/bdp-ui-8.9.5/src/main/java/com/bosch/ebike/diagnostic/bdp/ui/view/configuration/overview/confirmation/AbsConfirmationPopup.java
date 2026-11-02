@@ -44,6 +44,6 @@ public class AbsConfirmationPopup extends BdViewPopup<AbsConfirmationView, AbsCo
    }
 
    public interface Provider {
-      AbsConfirmationPopup get(Consumer<Boolean> var1, ConfigurationData var2);
+      AbsConfirmationPopup get(Consumer<Boolean> listener, ConfigurationData data);
    }
 }

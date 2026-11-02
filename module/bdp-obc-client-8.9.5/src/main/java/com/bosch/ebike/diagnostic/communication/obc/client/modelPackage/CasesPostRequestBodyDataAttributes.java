@@ -91,24 +91,24 @@ public final class CasesPostRequestBodyDataAttributes {
    }
 
    public CasesPostRequestBodyDataAttributes(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      CasesPostRequestBodyDataAttributes.BikeGeneration var7,
-      int var8,
-      DefaultConstructorMarker var9
+      String description,
+      String eMail,
+      String originalConfiguration,
+      String ibdInternalReference,
+      String eMailOEM,
+      String oemBikeId,
+      CasesPostRequestBodyDataAttributes.BikeGeneration bikeGeneration,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
       this(
-         var1,
-         var2,
-         var3,
-         (String)((var8 & 8) != 0 ? null : var4),
-         (String)((var8 & 16) != 0 ? null : var5),
-         (String)((var8 & 32) != 0 ? null : var6),
-         (CasesPostRequestBodyDataAttributes.BikeGeneration)((var8 & 64) != 0 ? null : var7)
+         description,
+         eMail,
+         originalConfiguration,
+         (String)((mask & 8) != 0 ? null : ibdInternalReference),
+         (String)((mask & 16) != 0 ? null : eMailOEM),
+         (String)((mask & 32) != 0 ? null : oemBikeId),
+         (CasesPostRequestBodyDataAttributes.BikeGeneration)((mask & 64) != 0 ? null : bikeGeneration)
       );
    }
 
@@ -199,46 +199,46 @@ public final class CasesPostRequestBodyDataAttributes {
    }
 
    public static CasesPostRequestBodyDataAttributes copy$default(
-      CasesPostRequestBodyDataAttributes var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      CasesPostRequestBodyDataAttributes.BikeGeneration var7,
-      int var8,
-      Object var9
+      CasesPostRequestBodyDataAttributes self,
+      String description,
+      String eMail,
+      String originalConfiguration,
+      String ibdInternalReference,
+      String eMailOEM,
+      String oemBikeId,
+      CasesPostRequestBodyDataAttributes.BikeGeneration bikeGeneration,
+      int mask,
+      Object marker
    ) {
-      if ((var8 & 1) != 0) {
-         var1 = var0.description;
+      if ((mask & 1) != 0) {
+         description = self.description;
       }
 
-      if ((var8 & 2) != 0) {
-         var2 = var0.eMail;
+      if ((mask & 2) != 0) {
+         eMail = self.eMail;
       }
 
-      if ((var8 & 4) != 0) {
-         var3 = var0.originalConfiguration;
+      if ((mask & 4) != 0) {
+         originalConfiguration = self.originalConfiguration;
       }
 
-      if ((var8 & 8) != 0) {
-         var4 = var0.ibdInternalReference;
+      if ((mask & 8) != 0) {
+         ibdInternalReference = self.ibdInternalReference;
       }
 
-      if ((var8 & 16) != 0) {
-         var5 = var0.eMailOEM;
+      if ((mask & 16) != 0) {
+         eMailOEM = self.eMailOEM;
       }
 
-      if ((var8 & 32) != 0) {
-         var6 = var0.oemBikeId;
+      if ((mask & 32) != 0) {
+         oemBikeId = self.oemBikeId;
       }
 
-      if ((var8 & 64) != 0) {
-         var7 = var0.bikeGeneration;
+      if ((mask & 64) != 0) {
+         bikeGeneration = self.bikeGeneration;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7);
+      return self.copy(description, eMail, originalConfiguration, ibdInternalReference, eMailOEM, oemBikeId, bikeGeneration);
    }
 
    @NotNull
@@ -276,20 +276,20 @@ public final class CasesPostRequestBodyDataAttributes {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof CasesPostRequestBodyDataAttributes var2)) {
+      } else if (!(other instanceof CasesPostRequestBodyDataAttributes otherCasesPostRequestBodyDataAttributes)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.description, var2.description)) {
+      } else if (!Intrinsics.areEqual(this.description, otherCasesPostRequestBodyDataAttributes.description)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.eMail, var2.eMail)) {
+      } else if (!Intrinsics.areEqual(this.eMail, otherCasesPostRequestBodyDataAttributes.eMail)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.originalConfiguration, var2.originalConfiguration)) {
+      } else if (!Intrinsics.areEqual(this.originalConfiguration, otherCasesPostRequestBodyDataAttributes.originalConfiguration)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.ibdInternalReference, var2.ibdInternalReference)) {
+      } else if (!Intrinsics.areEqual(this.ibdInternalReference, otherCasesPostRequestBodyDataAttributes.ibdInternalReference)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.eMailOEM, var2.eMailOEM)) {
+      } else if (!Intrinsics.areEqual(this.eMailOEM, otherCasesPostRequestBodyDataAttributes.eMailOEM)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.oemBikeId, var2.oemBikeId) ? false : this.bikeGeneration == var2.bikeGeneration;
+         return !Intrinsics.areEqual(this.oemBikeId, otherCasesPostRequestBodyDataAttributes.oemBikeId) ? false : this.bikeGeneration == otherCasesPostRequestBodyDataAttributes.bikeGeneration;
       }
    }
 

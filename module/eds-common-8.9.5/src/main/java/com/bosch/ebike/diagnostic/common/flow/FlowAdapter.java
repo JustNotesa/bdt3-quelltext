@@ -74,12 +74,12 @@ public final class FlowAdapter<T> {
       );
    }
 
-   public static void onEach$default(FlowAdapter var0, Consumer var1, CoroutineDispatcher var2, int var3, Object var4) {
-      if ((var3 & 2) != 0) {
-         var2 = null;
+   public static void onEach$default(FlowAdapter this$0, Consumer consumer, CoroutineDispatcher dispatcher, int mask, Object marker) {
+      if ((mask & 2) != 0) {
+         dispatcher = null;
       }
 
-      var0.onEach(var1, var2);
+      this$0.onEach(consumer, dispatcher);
    }
 
    public final void close() {
@@ -130,9 +130,9 @@ public final class FlowAdapter<T> {
       @NotNull
       @Override
       public final Continuation create(@Nullable Object value, @NotNull Continuation<?> $completion) {
-         FlowAdapter.onEach$1 var3 = new FlowAdapter.onEach$1(this.$consumer, $completion);
-         var3.L$0 = value;
-         return var3;
+         FlowAdapter.onEach$1 continuation = new FlowAdapter.onEach$1(this.$consumer, $completion);
+         continuation.L$0 = value;
+         return continuation;
       }
 
       @Nullable

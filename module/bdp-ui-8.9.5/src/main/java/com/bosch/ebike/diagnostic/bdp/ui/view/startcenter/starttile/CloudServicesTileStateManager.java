@@ -64,9 +64,9 @@ public final class CloudServicesTileStateManager extends AbstractStartTileStateM
       super(bdPropertiesFactory, uiParticipantMixin);
       Intrinsics.checkNotNullParameter(bdPropertiesFactory, "bdPropertiesFactory");
       Intrinsics.checkNotNullParameter(uiParticipantMixin, "uiParticipantMixin");
-      TextProperties var10001 = bdPropertiesFactory.createTextProperties(CloudServicesTileStateManager.CloudServicesTileTextProperties.class);
-      Intrinsics.checkNotNullExpressionValue(var10001, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
-      this.cloudServicesTileTexts = (CloudServicesTileStateManager.CloudServicesTileTextProperties)var10001;
+      TextProperties textProperties = bdPropertiesFactory.createTextProperties(CloudServicesTileStateManager.CloudServicesTileTextProperties.class);
+      Intrinsics.checkNotNullExpressionValue(textProperties, "bdPropertiesFactory.crea\u2026xtProperties::class.java)");
+      this.cloudServicesTileTexts = (CloudServicesTileStateManager.CloudServicesTileTextProperties)textProperties;
       this.getStartTileProperty().headingProperty().bind(this.cloudServicesTileTexts.cloudServices());
       this.getStartTileProperty().iconProperty().set(BdIcon.CLOUD);
       this.getStartTileProperty().iconFillProperty().set(BdColor.TURQUOISE_TO_LIGHT_GREEN.get());
@@ -92,8 +92,8 @@ public final class CloudServicesTileStateManager extends AbstractStartTileStateM
    @Nullable
    @Override
    protected Object doUpdateTileState(@Nullable States state, @NotNull Continuation<? super Unit> $completion) {
-      Object var10000 = this.updateTileState(this.getTileState(state), $completion);
-      return var10000 == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? var10000 : Unit.INSTANCE;
+      Object result = this.updateTileState(this.getTileState(state), $completion);
+      return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
    }
 
    private final TileState getTileState(States states) {
@@ -144,18 +144,18 @@ public final class CloudServicesTileStateManager extends AbstractStartTileStateM
       public static final int[] $EnumSwitchMapping$1;
 
       static {
-         int[] var0 = new int[TileState.values().length];
-         var0[TileState.LOGIN.ordinal()] = 1;
-         $EnumSwitchMapping$0 = var0;
-         int[] var1 = new int[States.values().length];
-         var1[States.LOGGED_IN_OEM.ordinal()] = 1;
-         var1[States.LOGGED_IN_SP.ordinal()] = 2;
-         var1[States.LOGGED_OUT_OEM.ordinal()] = 3;
-         var1[States.LOGIN_FAILED_OEM.ordinal()] = 4;
-         var1[States.OFFLINE_MODE_OEM.ordinal()] = 5;
-         var1[States.LOGGED_OUT_SP.ordinal()] = 6;
-         var1[States.LOGIN_FAILED_SP.ordinal()] = 7;
-         $EnumSwitchMapping$1 = var1;
+         int[] enumSwitchMapping = new int[TileState.values().length];
+         enumSwitchMapping[TileState.LOGIN.ordinal()] = 1;
+         $EnumSwitchMapping$0 = enumSwitchMapping;
+         int[] statesEnumSwitchMapping = new int[States.values().length];
+         statesEnumSwitchMapping[States.LOGGED_IN_OEM.ordinal()] = 1;
+         statesEnumSwitchMapping[States.LOGGED_IN_SP.ordinal()] = 2;
+         statesEnumSwitchMapping[States.LOGGED_OUT_OEM.ordinal()] = 3;
+         statesEnumSwitchMapping[States.LOGIN_FAILED_OEM.ordinal()] = 4;
+         statesEnumSwitchMapping[States.OFFLINE_MODE_OEM.ordinal()] = 5;
+         statesEnumSwitchMapping[States.LOGGED_OUT_SP.ordinal()] = 6;
+         statesEnumSwitchMapping[States.LOGIN_FAILED_SP.ordinal()] = 7;
+         $EnumSwitchMapping$1 = statesEnumSwitchMapping;
       }
    }
 }

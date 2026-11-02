@@ -41,9 +41,9 @@ public final class UpdateSetsErrorResponseMeta {
       this.releaseSetId = releaseSetId;
    }
 
-   public UpdateSetsErrorResponseMeta(UUID var1, int var2, DefaultConstructorMarker var3) {
+   public UpdateSetsErrorResponseMeta(UUID releaseSetId, int mask, DefaultConstructorMarker marker) {
       this(
-         (UUID)((var2 & 1) != 0 ? null : var1)
+         (UUID)((mask & 1) != 0 ? null : releaseSetId)
       );
    }
 
@@ -62,12 +62,12 @@ public final class UpdateSetsErrorResponseMeta {
       return new UpdateSetsErrorResponseMeta(releaseSetId);
    }
 
-   public static UpdateSetsErrorResponseMeta copy$default(UpdateSetsErrorResponseMeta var0, UUID var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.releaseSetId;
+   public static UpdateSetsErrorResponseMeta copy$default(UpdateSetsErrorResponseMeta self, UUID releaseSetId, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         releaseSetId = self.releaseSetId;
       }
 
-      return var0.copy(var1);
+      return self.copy(releaseSetId);
    }
 
    @NotNull
@@ -86,7 +86,9 @@ public final class UpdateSetsErrorResponseMeta {
       if (this == other) {
          return true;
       } else {
-         return !(other instanceof UpdateSetsErrorResponseMeta var2) ? false : Intrinsics.areEqual(this.releaseSetId, var2.releaseSetId);
+         return !(other instanceof UpdateSetsErrorResponseMeta otherUpdateSetsErrorResponseMeta)
+            ? false
+            : Intrinsics.areEqual(this.releaseSetId, otherUpdateSetsErrorResponseMeta.releaseSetId);
       }
    }
 

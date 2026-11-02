@@ -122,21 +122,21 @@ public final class BbpDetails implements HardwareDetails<String, String> {
    }
 
    public BbpDetails(
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      Integer var9,
-      Double var10,
-      Integer var11,
-      int var12,
-      DefaultConstructorMarker var13
+      String productName,
+      String partNumber,
+      String productCode,
+      String serialNumber,
+      String manufacturingDate,
+      String hwVersion,
+      String swVersion,
+      String bootloaderVersion,
+      Integer nominalCapacity,
+      Double fullChargeCycles,
+      Integer soc,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(((var12 & 1) != 0 ? null : var1), ((var12 & 2) != 0 ? null : var2), ((var12 & 4) != 0 ? null : var3), ((var12 & 8) != 0 ? null : var4), ((var12 & 16) != 0 ? null : var5), ((var12 & 32) != 0 ? null : var6), ((var12 & 64) != 0 ? null : var7), ((var12 & 128) != 0 ? null : var8), ((var12 & 256) != 0 ? null : var9), ((var12 & 512) != 0 ? null : var10), ((var12 & 1024) != 0 ? null : var11));
+      this(((mask & 1) != 0 ? null : productName), ((mask & 2) != 0 ? null : partNumber), ((mask & 4) != 0 ? null : productCode), ((mask & 8) != 0 ? null : serialNumber), ((mask & 16) != 0 ? null : manufacturingDate), ((mask & 32) != 0 ? null : hwVersion), ((mask & 64) != 0 ? null : swVersion), ((mask & 128) != 0 ? null : bootloaderVersion), ((mask & 256) != 0 ? null : nominalCapacity), ((mask & 512) != 0 ? null : fullChargeCycles), ((mask & 1024) != 0 ? null : soc));
    }
 
    @Nullable
@@ -290,66 +290,66 @@ public final class BbpDetails implements HardwareDetails<String, String> {
    }
 
    public static BbpDetails copy$default(
-      BbpDetails var0,
-      String var1,
-      String var2,
-      String var3,
-      String var4,
-      String var5,
-      String var6,
-      String var7,
-      String var8,
-      Integer var9,
-      Double var10,
-      Integer var11,
-      int var12,
-      Object var13
+      BbpDetails this$0,
+      String productName,
+      String partNumber,
+      String productCode,
+      String serialNumber,
+      String manufacturingDate,
+      String hwVersion,
+      String swVersion,
+      String bootloaderVersion,
+      Integer nominalCapacity,
+      Double fullChargeCycles,
+      Integer soc,
+      int mask,
+      Object marker
    ) {
-      if ((var12 & 1) != 0) {
-         var1 = var0.getProductName();
+      if ((mask & 1) != 0) {
+         productName = this$0.getProductName();
       }
 
-      if ((var12 & 2) != 0) {
-         var2 = var0.getPartNumber();
+      if ((mask & 2) != 0) {
+         partNumber = this$0.getPartNumber();
       }
 
-      if ((var12 & 4) != 0) {
-         var3 = var0.getProductCode();
+      if ((mask & 4) != 0) {
+         productCode = this$0.getProductCode();
       }
 
-      if ((var12 & 8) != 0) {
-         var4 = var0.getSerialNumber();
+      if ((mask & 8) != 0) {
+         serialNumber = this$0.getSerialNumber();
       }
 
-      if ((var12 & 16) != 0) {
-         var5 = var0.manufacturingDate;
+      if ((mask & 16) != 0) {
+         manufacturingDate = this$0.manufacturingDate;
       }
 
-      if ((var12 & 32) != 0) {
-         var6 = var0.getHwVersion();
+      if ((mask & 32) != 0) {
+         hwVersion = this$0.getHwVersion();
       }
 
-      if ((var12 & 64) != 0) {
-         var7 = var0.getSwVersion();
+      if ((mask & 64) != 0) {
+         swVersion = this$0.getSwVersion();
       }
 
-      if ((var12 & 128) != 0) {
-         var8 = var0.bootloaderVersion;
+      if ((mask & 128) != 0) {
+         bootloaderVersion = this$0.bootloaderVersion;
       }
 
-      if ((var12 & 256) != 0) {
-         var9 = var0.nominalCapacity;
+      if ((mask & 256) != 0) {
+         nominalCapacity = this$0.nominalCapacity;
       }
 
-      if ((var12 & 512) != 0) {
-         var10 = var0.fullChargeCycles;
+      if ((mask & 512) != 0) {
+         fullChargeCycles = this$0.fullChargeCycles;
       }
 
-      if ((var12 & 1024) != 0) {
-         var11 = var0.soc;
+      if ((mask & 1024) != 0) {
+         soc = this$0.soc;
       }
 
-      return var0.copy(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
+      return this$0.copy(productName, partNumber, productCode, serialNumber, manufacturingDate, hwVersion, swVersion, bootloaderVersion, nominalCapacity, fullChargeCycles, soc);
    }
 
    @NotNull
@@ -399,28 +399,28 @@ public final class BbpDetails implements HardwareDetails<String, String> {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BbpDetails var2)) {
+      } else if (!(other instanceof BbpDetails otherBbpDetails)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getProductName(), var2.getProductName())) {
+      } else if (!Intrinsics.areEqual(this.getProductName(), otherBbpDetails.getProductName())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getPartNumber(), var2.getPartNumber())) {
+      } else if (!Intrinsics.areEqual(this.getPartNumber(), otherBbpDetails.getPartNumber())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getProductCode(), var2.getProductCode())) {
+      } else if (!Intrinsics.areEqual(this.getProductCode(), otherBbpDetails.getProductCode())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getSerialNumber(), var2.getSerialNumber())) {
+      } else if (!Intrinsics.areEqual(this.getSerialNumber(), otherBbpDetails.getSerialNumber())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.manufacturingDate, var2.manufacturingDate)) {
+      } else if (!Intrinsics.areEqual(this.manufacturingDate, otherBbpDetails.manufacturingDate)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getHwVersion(), var2.getHwVersion())) {
+      } else if (!Intrinsics.areEqual(this.getHwVersion(), otherBbpDetails.getHwVersion())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.getSwVersion(), var2.getSwVersion())) {
+      } else if (!Intrinsics.areEqual(this.getSwVersion(), otherBbpDetails.getSwVersion())) {
          return false;
-      } else if (!Intrinsics.areEqual(this.bootloaderVersion, var2.bootloaderVersion)) {
+      } else if (!Intrinsics.areEqual(this.bootloaderVersion, otherBbpDetails.bootloaderVersion)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.nominalCapacity, var2.nominalCapacity)) {
+      } else if (!Intrinsics.areEqual(this.nominalCapacity, otherBbpDetails.nominalCapacity)) {
          return false;
       } else {
-         return !Intrinsics.areEqual((Object)this.fullChargeCycles, (Object)var2.fullChargeCycles) ? false : Intrinsics.areEqual(this.soc, var2.soc);
+         return !Intrinsics.areEqual((Object)this.fullChargeCycles, (Object)otherBbpDetails.fullChargeCycles) ? false : Intrinsics.areEqual(this.soc, otherBbpDetails.soc);
       }
    }
 

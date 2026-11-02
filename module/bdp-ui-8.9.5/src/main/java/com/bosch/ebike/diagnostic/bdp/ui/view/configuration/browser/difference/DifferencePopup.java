@@ -51,9 +51,9 @@ public class DifferencePopup extends BdViewPopup<DifferenceView, DifferenceViewM
 
    public interface Provider {
       DifferencePopup get(
-         @Assisted("ownDiff") List<DataComparer.BdDetailChanged<?>> var1,
-         @Assisted("newDiff") List<DataComparer.BdDetailChanged<?>> var2,
-         Consumer<DifferenceDecision> var3
+         @Assisted("ownDiff") List<DataComparer.BdDetailChanged<?>> ownDiff,
+         @Assisted("newDiff") List<DataComparer.BdDetailChanged<?>> newDiff,
+         Consumer<DifferenceDecision> onClose
       );
    }
 }

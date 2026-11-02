@@ -95,9 +95,9 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       Intrinsics.checkNotNullParameter(basePath, "basePath");
    }
 
-   public IndividualBikeUpdateApi(String var1, int var2, DefaultConstructorMarker var3) {
+   public IndividualBikeUpdateApi(String basePath, int mask, DefaultConstructorMarker marker) {
       this(
-         (String)((var2 & 1) != 0 ? Companion.getDefaultBasePath() : var1)
+         (String)((mask & 1) != 0 ? Companion.getDefaultBasePath() : basePath)
       );
    }
 
@@ -121,11 +121,11 @@ public final class IndividualBikeUpdateApi extends ApiClient {
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.Success<*>"
             );
-            Object var10 = ((Success)localVarResponse).getData();
+            Object successData = ((Success)localVarResponse).getData();
             Intrinsics.checkNotNull(
-               var10, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.UpdateSetsResponse"
+               successData, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.modelPackage.UpdateSetsResponse"
             );
-            return (UpdateSetsResponse)var10;
+            return (UpdateSetsResponse)successData;
          case 2:
             throw new UnsupportedOperationException("Client does not support Informational responses.");
          case 3:
@@ -136,32 +136,32 @@ public final class IndividualBikeUpdateApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var9;
-            int var11 = localVarError.getStatusCode();
-            String var12 = localVarError.getMessage();
-            if (var12 == null) {
-               var12 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var9 = new ClientException("Client error : " + var11 + " " + var12, localVarError.getStatusCode(), localVarResponse);
-            throw var9;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -201,31 +201,31 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       localVariableHeaders.put("Accept", "*/*");
       localVariableHeaders.put("Content-Type", "application/json");
       if (acceptLanguage != null) {
-         String var9 = acceptLanguage;
-         String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d0 = var9;
+         String acceptLanguageValue = acceptLanguage;
+         String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d0 = acceptLanguageValue;
          localVariableHeaders.put("Accept-Language", $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d0.toString());
       }
 
-      String var15 = userAgent;
-      String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1 = var15;
+      String userAgentValue = userAgent;
+      String $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1.toString());
       if (xUpdateSession != null) {
-         UUID var16 = xUpdateSession;
-         UUID $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2 = var16;
-         Map var12 = localVariableHeaders;
-         String var13 = "X-Update-Session";
-         String var10000 = $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2.toString();
-         Intrinsics.checkNotNullExpressionValue(var10000, "this.toString()");
-         String var14 = var10000;
-         var12.put(var13, var14);
+         UUID updateSessionUuid = xUpdateSession;
+         UUID $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2 = updateSessionUuid;
+         Map headers = localVariableHeaders;
+         String headerName = "X-Update-Session";
+         String updateSessionValueRaw = $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d2.toString();
+         Intrinsics.checkNotNullExpressionValue(updateSessionValueRaw, "this.toString()");
+         String updateSessionValue = updateSessionValueRaw;
+         headers.put(headerName, updateSessionValue);
       }
 
-      RequestMethod var17 = RequestMethod.POST;
+      RequestMethod requestMethod = RequestMethod.POST;
       $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1 = KotlinBruecke.StringsKt_replace$default(
          "/bikes/{bikeId}/update-sets", "{bikeId}", String.valueOf(bikeId), false, 4, null
       );
       return new RequestConfig<>(
-         var17, $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1, localVariableHeaders, localVariableQuery, localVariableBody
+         requestMethod, $this$bikesBikeIdUpdateSetsPostRequestConfig_u24lambda_u2d1, localVariableHeaders, localVariableQuery, localVariableBody
       );
    }
 
@@ -256,32 +256,32 @@ public final class IndividualBikeUpdateApi extends ApiClient {
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ClientError<*>"
             );
             ClientError localVarError = (ClientError)localVarResponse;
-            ClientException var9;
-            int var10 = localVarError.getStatusCode();
-            String var11 = localVarError.getMessage();
-            if (var11 == null) {
-               var11 = "";
+            ClientException clientException;
+            int clientErrorStatusCode = localVarError.getStatusCode();
+            String clientErrorText = localVarError.getMessage();
+            if (clientErrorText == null) {
+               clientErrorText = "";
             }
 
-            var9 = new ClientException("Client error : " + var10 + " " + var11, localVarError.getStatusCode(), localVarResponse);
-            throw var9;
+            clientException = new ClientException("Client error : " + clientErrorStatusCode + " " + clientErrorText, localVarError.getStatusCode(), localVarResponse);
+            throw clientException;
          case 5:
             Intrinsics.checkNotNull(
                localVarResponse,
                "null cannot be cast to non-null type com.bosch.ebike.diagnostic.communication.obc.client.invokerPackage.infrastructure.ServerError<*>"
             );
             ServerError localVarServerError = (ServerError)localVarResponse;
-            ServerException var10000;
-            int var10002 = localVarServerError.getStatusCode();
-            String var10003 = localVarServerError.getMessage();
-            if (var10003 == null) {
-               var10003 = "";
+            ServerException serverException;
+            int serverErrorStatusCode = localVarServerError.getStatusCode();
+            String serverErrorText = localVarServerError.getMessage();
+            if (serverErrorText == null) {
+               serverErrorText = "";
             }
 
-            var10000 = new ServerException(
-               "Server error : " + var10002 + " " + var10003, localVarServerError.getStatusCode(), localVarResponse
+            serverException = new ServerException(
+               "Server error : " + serverErrorStatusCode + " " + serverErrorText, localVarServerError.getStatusCode(), localVarResponse
             );
-            throw var10000;
+            throw serverException;
          default:
             throw new NoWhenBranchMatchedException();
       }
@@ -323,21 +323,21 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       Map localVariableQuery = new LinkedHashMap();
       Map localVariableHeaders = new LinkedHashMap();
       localVariableHeaders.put("Content-Type", "application/json");
-      String var9 = userAgent;
-      String $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3 = var9;
+      String userAgentValue = userAgent;
+      String $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3 = userAgentValue;
       localVariableHeaders.put("User-Agent", $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3.toString());
       if (xUpdateSession != null) {
-         UUID var15 = xUpdateSession;
-         UUID $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4 = var15;
-         Map var12 = localVariableHeaders;
-         String var13 = "X-Update-Session";
-         String var10000 = $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4.toString();
-         Intrinsics.checkNotNullExpressionValue(var10000, "this.toString()");
-         String var14 = var10000;
-         var12.put(var13, var14);
+         UUID updateSessionUuid = xUpdateSession;
+         UUID $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4 = updateSessionUuid;
+         Map headers = localVariableHeaders;
+         String headerName = "X-Update-Session";
+         String updateSessionValueRaw = $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d4.toString();
+         Intrinsics.checkNotNullExpressionValue(updateSessionValueRaw, "this.toString()");
+         String updateSessionValue = updateSessionValueRaw;
+         headers.put(headerName, updateSessionValue);
       }
 
-      RequestMethod var16 = RequestMethod.POST;
+      RequestMethod requestMethod = RequestMethod.POST;
       $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3 = KotlinBruecke.StringsKt_replace$default(
          KotlinBruecke.StringsKt_replace$default(
             "/bikes/{bikeId}/update-sets/{updateSetId}/installation-report", "{bikeId}", String.valueOf(bikeId), false, 4, null
@@ -349,7 +349,7 @@ public final class IndividualBikeUpdateApi extends ApiClient {
          null
       );
       return new RequestConfig<>(
-         var16,
+         requestMethod,
          $this$bikesBikeIdUpdateSetsUpdateSetIdInstallationReportPostRequestConfig_u24lambda_u2d3,
          localVariableHeaders,
          localVariableQuery,
@@ -395,10 +395,10 @@ public final class IndividualBikeUpdateApi extends ApiClient {
 
       @NotNull
       public final String getDefaultBasePath() {
-         Lazy var1 = IndividualBikeUpdateApi.access$getDefaultBasePath$delegate$cp();
-         Object var10000 = var1.getValue();
-         Intrinsics.checkNotNullExpressionValue(var10000, "<get-defaultBasePath>(...)");
-         return (String)var10000;
+         Lazy basePathDelegate = IndividualBikeUpdateApi.access$getDefaultBasePath$delegate$cp();
+         Object basePathValue = basePathDelegate.getValue();
+         Intrinsics.checkNotNullExpressionValue(basePathValue, "<get-defaultBasePath>(...)");
+         return (String)basePathValue;
       }
 
       /** @deprecated */
@@ -436,13 +436,13 @@ public final class IndividualBikeUpdateApi extends ApiClient {
       public static final int[] $EnumSwitchMapping$0;
 
       static {
-         int[] var0 = new int[ResponseType.values().length];
-         var0[ResponseType.Success.ordinal()] = 1;
-         var0[ResponseType.Informational.ordinal()] = 2;
-         var0[ResponseType.Redirection.ordinal()] = 3;
-         var0[ResponseType.ClientError.ordinal()] = 4;
-         var0[ResponseType.ServerError.ordinal()] = 5;
-         $EnumSwitchMapping$0 = var0;
+         int[] mapping = new int[ResponseType.values().length];
+         mapping[ResponseType.Success.ordinal()] = 1;
+         mapping[ResponseType.Informational.ordinal()] = 2;
+         mapping[ResponseType.Redirection.ordinal()] = 3;
+         mapping[ResponseType.ClientError.ordinal()] = 4;
+         mapping[ResponseType.ServerError.ordinal()] = 5;
+         $EnumSwitchMapping$0 = mapping;
       }
 
       private WhenMappings() {

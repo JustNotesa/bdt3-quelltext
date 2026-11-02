@@ -43,17 +43,17 @@ public final class DatabaseConnector {
       Properties connectionProperties = new Properties();
       if (creds != null) {
          connectionProperties.put("user", creds.getUsername());
-         Map var4 = connectionProperties;
-         String var5 = "password";
-         char[] var10000 = creds.getPassword();
-         Intrinsics.checkNotNullExpressionValue(var10000, "creds.password");
-         char[] var6 = var10000;
-         String var7 = new String(var6);
-         var4.put(var5, var7);
+         Map propertiesMap = connectionProperties;
+         String passwordKey = "password";
+         char[] passwordChars = creds.getPassword();
+         Intrinsics.checkNotNullExpressionValue(passwordChars, "creds.password");
+         char[] passwordCharsCopy = passwordChars;
+         String passwordValue = new String(passwordCharsCopy);
+         propertiesMap.put(passwordKey, passwordValue);
       }
 
-      Connection var8 = DriverManager.getConnection(dbConf.getJdbcPath(), connectionProperties);
-      Intrinsics.checkNotNullExpressionValue(var8, "getConnection(dbConf.jdb\u2026th, connectionProperties)");
-      return var8;
+      Connection connection = DriverManager.getConnection(dbConf.getJdbcPath(), connectionProperties);
+      Intrinsics.checkNotNullExpressionValue(connection, "getConnection(dbConf.jdb\u2026th, connectionProperties)");
+      return connection;
    }
 }

@@ -47,6 +47,6 @@ public final class Bes2BbpFlashAdapter extends Bes2UdsFlashAdapter<Bes2Uds.BBP1>
    )
    public interface Provider {
       @NotNull
-      Bes2BbpFlashAdapter get(@NotNull Bes2Uds.BBP1 var1);
+      Bes2BbpFlashAdapter get(@NotNull Bes2Uds.BBP1 base);
    }
 }

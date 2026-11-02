@@ -73,16 +73,16 @@ public final class BrandInfo {
       return new BrandInfo(id, name);
    }
 
-   public static BrandInfo copy$default(BrandInfo var0, String var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.id;
+   public static BrandInfo copy$default(BrandInfo original, String id, String name, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         id = original.id;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.name;
+      if ((mask & 2) != 0) {
+         name = original.name;
       }
 
-      return var0.copy(var1, var2);
+      return original.copy(id, name);
    }
 
    @NotNull
@@ -101,10 +101,10 @@ public final class BrandInfo {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof BrandInfo var2)) {
+      } else if (!(other instanceof BrandInfo brandInfo)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.id, var2.id) ? false : Intrinsics.areEqual(this.name, var2.name);
+         return !Intrinsics.areEqual(this.id, brandInfo.id) ? false : Intrinsics.areEqual(this.name, brandInfo.name);
       }
    }
 }

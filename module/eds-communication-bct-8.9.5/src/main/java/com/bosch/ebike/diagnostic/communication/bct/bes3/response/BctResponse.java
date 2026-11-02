@@ -102,18 +102,18 @@ public final class BctResponse extends BctBulkMessage {
          throw new IllegalArgumentException("Payload size is not 5 bytes");
       }
 
-      Bes3BctDatamining var2;
+      Bes3BctDatamining bes3BctDataminingRaw;
       try {
-         var2 = Bes3BctDatamining.values()[this.getPayload()[0]];
+         bes3BctDataminingRaw = Bes3BctDatamining.values()[this.getPayload()[0]];
       } catch (ArrayIndexOutOfBoundsException exception) {
-         var2 = Bes3BctDatamining.UNKNOWN;
+         bes3BctDataminingRaw = Bes3BctDatamining.UNKNOWN;
       }
 
-      Bes3BctDatamining bes3BctDatamining = var2;
-      byte[] var6 = this.getPayload();
+      Bes3BctDatamining bes3BctDatamining = bes3BctDataminingRaw;
+      byte[] payloadBytes = this.getPayload();
       byte exception = 1;
-      byte var4 = 5;
-      return new Pair<>(bes3BctDatamining, ConversionsKt.byteArrayToInt$default(ArraysKt.copyOfRange(var6, exception, var4), null, 2, null));
+      byte toIndex = 5;
+      return new Pair<>(bes3BctDatamining, ConversionsKt.byteArrayToInt$default(ArraysKt.copyOfRange(payloadBytes, exception, toIndex), null, 2, null));
    }
 
    public BctResponse(byte header, byte[] payload, DefaultConstructorMarker $constructor_marker) {

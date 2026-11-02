@@ -8,7 +8,7 @@ public interface ProgressSpinnerBikeBase {
 
    boolean isSpinning();
 
-   void setSpinning(boolean var1);
+   void setSpinning(boolean isSpinning);
 
    RotateTransition getFrontWheelRotateTransition();
 

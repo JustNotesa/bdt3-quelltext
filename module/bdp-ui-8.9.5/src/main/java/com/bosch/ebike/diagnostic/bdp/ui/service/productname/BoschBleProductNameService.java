@@ -37,6 +37,6 @@ class BoschBleProductNameService extends BaseProductNameService {
    }
 
    interface Provider {
-      BoschBleProductNameService get(BoschBleDevice var1);
+      BoschBleProductNameService get(BoschBleDevice device);
    }
 }

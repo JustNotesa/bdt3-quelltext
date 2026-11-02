@@ -72,14 +72,14 @@ public final class EntryDetailsInspectionResult {
    }
 
    public EntryDetailsInspectionResult(
-      ServiceBookCategoryType var1,
-      EntryDetailsInspectionResultServices var2,
-      ServiceBookTypeVariant var3,
-      String var4,
-      int var5,
-      DefaultConstructorMarker var6
+      ServiceBookCategoryType categoryType,
+      EntryDetailsInspectionResultServices services,
+      ServiceBookTypeVariant typeVariant,
+      String productName,
+      int mask,
+      DefaultConstructorMarker marker
    ) {
-      this(var1, var2, ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+      this(categoryType, services, ((mask & 4) != 0 ? null : typeVariant), ((mask & 8) != 0 ? null : productName));
    }
 
    @NotNull
@@ -135,31 +135,31 @@ public final class EntryDetailsInspectionResult {
    }
 
    public static EntryDetailsInspectionResult copy$default(
-      EntryDetailsInspectionResult var0,
-      ServiceBookCategoryType var1,
-      EntryDetailsInspectionResultServices var2,
-      ServiceBookTypeVariant var3,
-      String var4,
-      int var5,
-      Object var6
+      EntryDetailsInspectionResult instance,
+      ServiceBookCategoryType categoryType,
+      EntryDetailsInspectionResultServices services,
+      ServiceBookTypeVariant typeVariant,
+      String productName,
+      int mask,
+      Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.categoryType;
+      if ((mask & 1) != 0) {
+         categoryType = instance.categoryType;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.services;
+      if ((mask & 2) != 0) {
+         services = instance.services;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.typeVariant;
+      if ((mask & 4) != 0) {
+         typeVariant = instance.typeVariant;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.productName;
+      if ((mask & 8) != 0) {
+         productName = instance.productName;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(categoryType, services, typeVariant, productName);
    }
 
    @NotNull
@@ -188,14 +188,14 @@ public final class EntryDetailsInspectionResult {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof EntryDetailsInspectionResult var2)) {
+      } else if (!(other instanceof EntryDetailsInspectionResult otherEntryDetailsInspectionResult)) {
          return false;
-      } else if (this.categoryType != var2.categoryType) {
+      } else if (this.categoryType != otherEntryDetailsInspectionResult.categoryType) {
          return false;
-      } else if (!Intrinsics.areEqual(this.services, var2.services)) {
+      } else if (!Intrinsics.areEqual(this.services, otherEntryDetailsInspectionResult.services)) {
          return false;
       } else {
-         return this.typeVariant != var2.typeVariant ? false : Intrinsics.areEqual(this.productName, var2.productName);
+         return this.typeVariant != otherEntryDetailsInspectionResult.typeVariant ? false : Intrinsics.areEqual(this.productName, otherEntryDetailsInspectionResult.productName);
       }
    }
 }

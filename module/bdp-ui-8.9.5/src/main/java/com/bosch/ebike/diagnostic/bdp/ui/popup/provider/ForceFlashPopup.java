@@ -59,6 +59,6 @@ public class ForceFlashPopup extends BdJavaViewPopup<BdSimplePopupView, BdSimple
    }
 
    public interface Provider {
-      ForceFlashPopup get(boolean var1);
+      ForceFlashPopup get(boolean isBootloaderForceUpdate);
    }
 }

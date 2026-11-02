@@ -77,16 +77,16 @@ public final class Client {
       return new Client(type, version);
    }
 
-   public static Client copy$default(Client var0, Client.Type var1, String var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.type;
+   public static Client copy$default(Client instance, Client.Type type, String version, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         type = instance.type;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.version;
+      if ((mask & 2) != 0) {
+         version = instance.version;
       }
 
-      return var0.copy(var1, var2);
+      return instance.copy(type, version);
    }
 
    @NotNull
@@ -105,10 +105,10 @@ public final class Client {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Client var2)) {
+      } else if (!(other instanceof Client otherClient)) {
          return false;
       } else {
-         return this.type != var2.type ? false : Intrinsics.areEqual(this.version, var2.version);
+         return this.type != otherClient.type ? false : Intrinsics.areEqual(this.version, otherClient.version);
       }
    }
 

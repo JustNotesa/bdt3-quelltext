@@ -69,9 +69,9 @@ public final class ServiceBookAssistModeUpdateDetails {
    }
 
    public ServiceBookAssistModeUpdateDetails(
-      ServiceBookApplicationUpdateDetailsVersion var1, String var2, String var3, Boolean var4, int var5, DefaultConstructorMarker var6
+      ServiceBookApplicationUpdateDetailsVersion version, String id, String longName, Boolean isActive, int mask, DefaultConstructorMarker marker
    ) {
-      this(var1, ((var5 & 2) != 0 ? null : var2), ((var5 & 4) != 0 ? null : var3), ((var5 & 8) != 0 ? null : var4));
+      this(version, ((mask & 2) != 0 ? null : id), ((mask & 4) != 0 ? null : longName), ((mask & 8) != 0 ? null : isActive));
    }
 
    @NotNull
@@ -126,25 +126,25 @@ public final class ServiceBookAssistModeUpdateDetails {
    }
 
    public static ServiceBookAssistModeUpdateDetails copy$default(
-      ServiceBookAssistModeUpdateDetails var0, ServiceBookApplicationUpdateDetailsVersion var1, String var2, String var3, Boolean var4, int var5, Object var6
+      ServiceBookAssistModeUpdateDetails instance, ServiceBookApplicationUpdateDetailsVersion version, String id, String longName, Boolean isActive, int mask, Object marker
    ) {
-      if ((var5 & 1) != 0) {
-         var1 = var0.version;
+      if ((mask & 1) != 0) {
+         version = instance.version;
       }
 
-      if ((var5 & 2) != 0) {
-         var2 = var0.id;
+      if ((mask & 2) != 0) {
+         id = instance.id;
       }
 
-      if ((var5 & 4) != 0) {
-         var3 = var0.longName;
+      if ((mask & 4) != 0) {
+         longName = instance.longName;
       }
 
-      if ((var5 & 8) != 0) {
-         var4 = var0.isActive;
+      if ((mask & 8) != 0) {
+         isActive = instance.isActive;
       }
 
-      return var0.copy(var1, var2, var3, var4);
+      return instance.copy(version, id, longName, isActive);
    }
 
    @NotNull
@@ -173,14 +173,14 @@ public final class ServiceBookAssistModeUpdateDetails {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof ServiceBookAssistModeUpdateDetails var2)) {
+      } else if (!(other instanceof ServiceBookAssistModeUpdateDetails otherAssistModeDetails)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.version, var2.version)) {
+      } else if (!Intrinsics.areEqual(this.version, otherAssistModeDetails.version)) {
          return false;
-      } else if (!Intrinsics.areEqual(this.id, var2.id)) {
+      } else if (!Intrinsics.areEqual(this.id, otherAssistModeDetails.id)) {
          return false;
       } else {
-         return !Intrinsics.areEqual(this.longName, var2.longName) ? false : Intrinsics.areEqual(this.isActive, var2.isActive);
+         return !Intrinsics.areEqual(this.longName, otherAssistModeDetails.longName) ? false : Intrinsics.areEqual(this.isActive, otherAssistModeDetails.isActive);
       }
    }
 }

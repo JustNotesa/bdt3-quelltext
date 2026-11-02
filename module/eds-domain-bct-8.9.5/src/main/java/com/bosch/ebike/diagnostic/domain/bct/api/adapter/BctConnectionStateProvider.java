@@ -21,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
    }
 )
 public interface BctConnectionStateProvider {
-   void addBctConnectionStateListener(@NotNull BctConnectionStateListener var1);
+   void addBctConnectionStateListener(@NotNull BctConnectionStateListener bctConnectionStateListener);
 
    void doInit();
 

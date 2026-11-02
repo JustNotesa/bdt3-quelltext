@@ -188,6 +188,6 @@ public class BleStepViewModel extends ProductionStepViewModel {
    }
 
    public interface Factory {
-      BleStepViewModel get(ProductionViewTexts var1, ProductionStepOwner var2);
+      BleStepViewModel get(ProductionViewTexts translation, ProductionStepOwner owner);
    }
 }

@@ -57,12 +57,12 @@ public final class ReleaseSetJsonApiCreateRequest {
       return new ReleaseSetJsonApiCreateRequest(data);
    }
 
-   public static ReleaseSetJsonApiCreateRequest copy$default(ReleaseSetJsonApiCreateRequest var0, ReleaseSetCreateJsonApiResource var1, int var2, Object var3) {
-      if ((var2 & 1) != 0) {
-         var1 = var0.data;
+   public static ReleaseSetJsonApiCreateRequest copy$default(ReleaseSetJsonApiCreateRequest self, ReleaseSetCreateJsonApiResource data, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         data = self.data;
       }
 
-      return var0.copy(var1);
+      return self.copy(data);
    }
 
    @NotNull
@@ -86,7 +86,7 @@ public final class ReleaseSetJsonApiCreateRequest {
          return false;
       }
 
-      ReleaseSetJsonApiCreateRequest var2 = (ReleaseSetJsonApiCreateRequest)other;
-      return Intrinsics.areEqual(this.data, var2.data);
+      ReleaseSetJsonApiCreateRequest otherRequest = (ReleaseSetJsonApiCreateRequest)other;
+      return Intrinsics.areEqual(this.data, otherRequest.data);
    }
 }

@@ -38,6 +38,6 @@ public class TicketDetailsIntegrationPopup extends BdViewPopup<TicketDetailsInte
    }
 
    public interface Provider {
-      TicketDetailsIntegrationPopup get(String var1, OemDownloadConfigurationResult var2);
+      TicketDetailsIntegrationPopup get(String caseId, OemDownloadConfigurationResult data);
    }
 }

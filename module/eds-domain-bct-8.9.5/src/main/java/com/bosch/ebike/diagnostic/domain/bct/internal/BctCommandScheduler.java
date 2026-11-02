@@ -101,9 +101,9 @@ public final class BctCommandScheduler {
       super();
       Intrinsics.checkNotNullParameter(sleeper, "sleeper");
       this.sleeper = sleeper;
-      Either var10001 = Either.right(-1);
-      Intrinsics.checkNotNullExpressionValue(var10001, "right(-1)");
-      this.lastTotalRuntime = var10001;
+      Either lastTotalRuntimeRaw = Either.right(-1);
+      Intrinsics.checkNotNullExpressionValue(lastTotalRuntimeRaw, "right(-1)");
+      this.lastTotalRuntime = lastTotalRuntimeRaw;
    }
 
    public final synchronized void startPollingAction(
@@ -119,19 +119,19 @@ public final class BctCommandScheduler {
       Intrinsics.checkNotNullParameter(disconnectTimeoutCallback, "disconnectTimeoutCallback");
       Intrinsics.checkNotNullParameter(bct, "bct");
       this.stopPolling();
-      Either var10001 = Either.right(-1);
-      Intrinsics.checkNotNullExpressionValue(var10001, "right(-1)");
-      this.lastTotalRuntime = var10001;
+      Either lastTotalRuntimeRaw = Either.right(-1);
+      Intrinsics.checkNotNullExpressionValue(lastTotalRuntimeRaw, "right(-1)");
+      this.lastTotalRuntime = lastTotalRuntimeRaw;
       ThrowingRunnable updateTask = this.createBctActionPollingTask(
          statusCallback, remainingRuntimeCallback, totalRuntimeCallback, disconnectTimeoutCallback, bct
       );
-      TaskFactory var7 = this.taskFactory;
+      TaskFactory taskFactoryValue = this.taskFactory;
       if (this.taskFactory == null) {
          Intrinsics.throwUninitializedPropertyAccessException("taskFactory");
-         var7 = null;
+         taskFactoryValue = null;
       }
 
-      this.scheduledTask = var7.create(updateTask).executeWithFixRate(0L, 500L);
+      this.scheduledTask = taskFactoryValue.create(updateTask).executeWithFixRate(0L, 500L);
    }
 
    @NotNull
@@ -142,9 +142,9 @@ public final class BctCommandScheduler {
       Intrinsics.checkNotNullParameter(bct, "bct");
       this.stopPolling();
       this.batteryQueryCancelled = false;
-      CompletableFuture var10000 = new CompletableFuture<Either>().completeAsync(() -> BctCommandScheduler.pollUntilBatteryQueryFinished$lambda$0(bct, statusCallback, this));
-      Intrinsics.checkNotNullExpressionValue(var10000, "CompletableFuture<Either\u2026or(status))\n      }\n    }");
-      return var10000;
+      CompletableFuture batteryQueryFuture = new CompletableFuture<Either>().completeAsync(() -> BctCommandScheduler.pollUntilBatteryQueryFinished$lambda$0(bct, statusCallback, this));
+      Intrinsics.checkNotNullExpressionValue(batteryQueryFuture, "CompletableFuture<Either\u2026or(status))\n      }\n    }");
+      return batteryQueryFuture;
    }
 
    private final void executeStatusCallbackIfQueryNotCancelled(Function1<? super BctStatusInfo, Unit> statusCallback, BctStatusInfo status) {
@@ -167,9 +167,9 @@ public final class BctCommandScheduler {
       BctInterface bct, Function1<? super Integer, Unit> remainingRuntimeCallback, Function1<? super Integer, Unit> totalRuntimeCallback, BctAction bctAction
    ) {
       if (!this.lastTotalRuntime.isLeft()) {
-         Object var10000 = this.lastTotalRuntime.getRight();
-         Intrinsics.checkNotNullExpressionValue(var10000, "lastTotalRuntime.right");
-         if (((Number)var10000).intValue() >= 0) {
+         Object lastTotalRuntimeRight = this.lastTotalRuntime.getRight();
+         Intrinsics.checkNotNullExpressionValue(lastTotalRuntimeRight, "lastTotalRuntime.right");
+         if (((Number)lastTotalRuntimeRight).intValue() >= 0) {
             Either remainingRuntime = bctAction == BctAction.CAPACITY_TEST ? bct.getRemainingRuntimeMeasurement() : bct.getRemainingRuntimeDischarge();
             LOGGER.debug("Update remaining time: {}", remainingRuntime);
             remainingRuntime.handle(x$0 -> BctCommandScheduler.updateBctActionTime$lambda$4(this, (BctError)x$0), x$1 -> BctCommandScheduler.updateBctActionTime$lambda$5(remainingRuntimeCallback, (Integer)x$1));
@@ -189,9 +189,9 @@ public final class BctCommandScheduler {
    }
 
    private final void logError(BctError it) {
-      Logger var10000 = LOGGER;
-      Object[] var2 = new Object[]{it.getStatus().getGeneralStatus(), it.getStatus().getOperationStatus(), it.getStatus().getBctProtocolError()};
-      var10000.warn("Could not get runtime. General status: {}, Operation status: {}, Protocol error: {}", var2);
+      Logger logger = LOGGER;
+      Object[] arguments = new Object[]{it.getStatus().getGeneralStatus(), it.getStatus().getOperationStatus(), it.getStatus().getBctProtocolError()};
+      logger.warn("Could not get runtime. General status: {}, Operation status: {}, Protocol error: {}", arguments);
    }
 
    public final void stopPolling() {
@@ -221,9 +221,9 @@ public final class BctCommandScheduler {
          this$0.sleeper.threadSleep(200L);
       }
 
-      Either var10000;
+      Either queryResult;
       if (BctOperationStatus.Companion.getCONNECT_BATTERY_SUCCESSFUL_STATES().contains(status.getOperationStatus())) {
-         var10000 = Either.right(status);
+         queryResult = Either.right(status);
       } else {
          LOGGER.warn("Unexpected operationStatus '{}' after Battery Query Polling finished!", status.getOperationStatus());
          if (tries == 90) {
@@ -231,10 +231,10 @@ public final class BctCommandScheduler {
             this$0.executeStatusCallbackIfQueryNotCancelled($statusCallback, status);
          }
 
-         var10000 = Either.left(new BctError(status));
+         queryResult = Either.left(new BctError(status));
       }
 
-      return var10000;
+      return queryResult;
    }
 
    private static final void createBctActionPollingTask$lambda$1(
@@ -253,23 +253,23 @@ public final class BctCommandScheduler {
       Intrinsics.checkNotNullParameter($disconnectTimeoutCallback, "$disconnectTimeoutCallback");
       BctStatusInfo bctStatusInfo = $bct.getStatus();
       $statusCallback.invoke(bctStatusInfo);
-      BctOperationStatus var7 = bctStatusInfo.getOperationStatus();
-      if (var7 == BctOperationStatus.MEASUREMENT_RUNNING) {
+      BctOperationStatus operationStatus = bctStatusInfo.getOperationStatus();
+      if (operationStatus == BctOperationStatus.MEASUREMENT_RUNNING) {
          this$0.updateBctActionTime($bct, $remainingRuntimeCallback, $totalRuntimeCallback, BctAction.CAPACITY_TEST);
-      } else if (var7 == BctOperationStatus.DISCHARGE_RUNNING) {
+      } else if (operationStatus == BctOperationStatus.DISCHARGE_RUNNING) {
          this$0.updateBctActionTime($bct, $remainingRuntimeCallback, $totalRuntimeCallback, BctAction.WINTER_STORAGE);
-      } else if (BctOperationStatus.Companion.getINTERRUPTED_STATES().contains(var7)) {
+      } else if (BctOperationStatus.Companion.getINTERRUPTED_STATES().contains(operationStatus)) {
          this$0.updateDisconnectTimeout($bct, $disconnectTimeoutCallback);
-      } else if (BctOperationStatus.Companion.getTERMINAL_STATES().contains(var7)) {
+      } else if (BctOperationStatus.Companion.getTERMINAL_STATES().contains(operationStatus)) {
          this$0.stopPolling();
-      } else if (!BctOperationStatus.Companion.getJUST_CONTINUE_POLLING_STATES().contains(var7)) {
-         Logger var10000 = LOGGER;
-         Object[] var8 = new Object[]{
+      } else if (!BctOperationStatus.Companion.getJUST_CONTINUE_POLLING_STATES().contains(operationStatus)) {
+         Logger logger = LOGGER;
+         Object[] arguments = new Object[]{
             bctStatusInfo.getGeneralStatus(), bctStatusInfo.getOperationStatus(), bctStatusInfo.getBctProtocolError(), bctStatusInfo.getOptionalErrorText()
          };
-         var10000.warn(
+         logger.warn(
             "Reached unexpected state while polling for new states:\n          GeneralState: {}\n          OperationState: {}\n          ProtocolError: {}\n          Additional: {}",
-            var8
+            arguments
          );
       }
    }

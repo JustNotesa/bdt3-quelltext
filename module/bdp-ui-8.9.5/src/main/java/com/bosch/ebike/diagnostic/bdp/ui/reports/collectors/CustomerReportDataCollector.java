@@ -94,11 +94,11 @@ public final class CustomerReportDataCollector extends AbstractServiceBookEntryD
    @NotNull
    public CustomerReportData getReportData(@NotNull ServiceBookEntry serviceBookEntry) {
       Intrinsics.checkNotNullParameter(serviceBookEntry, "serviceBookEntry");
-      EntryDetails var10000 = serviceBookEntry.getEntryDetails();
+      EntryDetails entryDetailsRaw = serviceBookEntry.getEntryDetails();
       Intrinsics.checkNotNull(
-         var10000, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.CustomerReportDetails"
+         entryDetailsRaw, "null cannot be cast to non-null type com.bosch.ebike.diagnostic.bdp.domain.service.servicebook.EntryDetail.CustomerReportDetails"
       );
-      CustomerReportDetails customerReportDetails = (CustomerReportDetails)var10000;
+      CustomerReportDetails customerReportDetails = (CustomerReportDetails)entryDetailsRaw;
       CustomerReportData reportData = this.reportsFormatter
          .formatCustomerServiceBookReport(
             customerReportDetails.getReportData(),

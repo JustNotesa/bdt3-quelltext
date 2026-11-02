@@ -76,16 +76,16 @@ public final class Button {
       return new Button(device, keyCode);
    }
 
-   public static Button copy$default(Button var0, ButtonDevice var1, ButtonKeyCode var2, int var3, Object var4) {
-      if ((var3 & 1) != 0) {
-         var1 = var0.device;
+   public static Button copy$default(Button this$0, ButtonDevice device, ButtonKeyCode keyCode, int mask, Object marker) {
+      if ((mask & 1) != 0) {
+         device = this$0.device;
       }
 
-      if ((var3 & 2) != 0) {
-         var2 = var0.keyCode;
+      if ((mask & 2) != 0) {
+         keyCode = this$0.keyCode;
       }
 
-      return var0.copy(var1, var2);
+      return this$0.copy(device, keyCode);
    }
 
    @NotNull
@@ -104,10 +104,10 @@ public final class Button {
    public boolean equals(@Nullable Object other) {
       if (this == other) {
          return true;
-      } else if (!(other instanceof Button var2)) {
+      } else if (!(other instanceof Button otherButton)) {
          return false;
       } else {
-         return this.device != var2.device ? false : this.keyCode == var2.keyCode;
+         return this.device != otherButton.device ? false : this.keyCode == otherButton.keyCode;
       }
    }
 }

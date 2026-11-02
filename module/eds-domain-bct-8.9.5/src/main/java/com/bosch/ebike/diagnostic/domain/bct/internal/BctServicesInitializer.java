@@ -35,7 +35,7 @@ public final class BctServicesInitializer extends ServicesInitializer {
 
    // Anweisungen vor super(...) aus dem Konstruktor ausgelagert (Java erlaubt sie dort nicht)
    private static <T> T init$args$0(BctService bctService, BctParticipant bctParticipant, BctDataMiningService bctDataMiningService) {
-      Initializable[] var4 = new Initializable[]{bctService, bctParticipant, bctDataMiningService};
-      return (T)(CollectionsKt.listOf(var4));
+      Initializable[] initializables = new Initializable[]{bctService, bctParticipant, bctDataMiningService};
+      return (T)(CollectionsKt.listOf(initializables));
    }
 }
