@@ -8,7 +8,7 @@ repariert). Deshalb sieht man viele Kotlin-Spuren (`Intrinsics`, `Companion`, Co
 ## Ordner
 | Ordner | Inhalt |
 |---|---|
-| `module/` | Quelltext: ein Ordner je Bosch-Jar (59 Module) plus `kotlin-bruecke`. Java in `src/main/java`, Ressourcen in `src/main/resources`. |
+| `module/` | Quelltext: ein Ordner je Bosch-Jar (59 Module) plus `kotlin-bruecke` und `bdt-mcp` (eigene KI-Schnittstelle). Java in `src/main/java`, Ressourcen in `src/main/resources`. |
 | `werkzeuge/` | Skripte: Decompilieren, Bauen, Protobuf, Nacharbeit. `module.txt` = Liste der 59 Module. |
 | `doku/` | Dokumentation (siehe unten). |
 | `bau/` | **Erzeugt**, nicht in Git: vorbereitete Jars (`bau/vorbereitet`), Einzelbau-Berichte (`bau/einzeln`), fertige Jars (`bau/jars`). |
@@ -20,6 +20,7 @@ repariert). Deshalb sieht man viele Kotlin-Spuren (`Intrinsics`, `Companion`, Co
 - `reparatur-regeln.md` – Regeln für die Handreparatur des Decompilats.
 - `modul-abhaengigkeiten.md` – Abhängigkeiten der Module in Stufen.
 - `usb-analyse.md` – Verdachtsstellen beim USB-Verbindungsaufbau (Fehler beim Einschalten des Rads).
+- `mcp.md` – KI-Schnittstelle (MCP): KI-Agenten sehen und bedienen das Tool (eigene Ergänzung).
 - `usb-konzept.md` – Entwurf einer robusten USB-Verbindung (Zustandsmaschine, Zeiten, BRC-Simulator, was der Mac-Adapter abfedern kann).
 - `laufzeit/befunde.md` – Fehler beim ersten Start und wie sie behoben wurden.
 - `umbenennungen.txt` – Liste der umbenannten Bezeichner (Original → Java-Name).
@@ -61,6 +62,7 @@ Optionen (Umgebungsvariablen):
 - `BDT_JARS=<ordner>` – nimmt die selbst gebauten Jars statt der Bosch-Jars (Fremdbibliotheken bleiben aus `entpackt`).
 - `BDT_UNSICHTBAR=1` – ohne Fenster und Dock-Symbol (für Tests).
 - `BDT_SNAPSHOTS=<ordner>` – speichert jede Ansicht als PNG (`macport.MacLauncher`).
+- `BDT_MCP=1` – KI-Schnittstelle (MCP) auf `http://127.0.0.1:8765/mcp`, siehe `doku/mcp.md`.
 - Zum Test: `BDT_JARS=… BDT_UNSICHTBAR=1 BDT_SNAPSHOTS=<ordner> ../../mac-port/start.sh` (ca. 70 s).
 
 ## Stand und Grenzen
