@@ -46,6 +46,9 @@
     <HBox fx:id="metaNavigationMenu" styleClass="meta-navigation-pane" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
     <Pane prefHeight="1.0" style="-fx-background-color: -regular-gray;" GridPane.columnIndex="0" GridPane.columnSpan="3"
           GridPane.rowIndex="1"/>
-    <HBox fx:id="subNavigationMenu" styleClass="navigation-pane" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    <!-- Abweichung: Unterleiste reicht über die (in Zeile 2 leere) Meta-Spalte, sonst ist das Menü
+         bei 1280 px breiter als das Fenster (5 Unterpunkte brauchen 902 px). -->
+    <HBox fx:id="subNavigationMenu" styleClass="navigation-pane" GridPane.columnIndex="1" GridPane.columnSpan="2"
+          GridPane.rowIndex="2"/>
   </GridPane>
 </StackPane>
