@@ -399,7 +399,11 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation continuation = this;
                this.label = 1;
                if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
-                  return (Continuation<Unit>)(Object)suspendedResult;
+                  // MAC-PORT FIX (Rückübersetzungsfehler): Original-Bytecode gibt COROUTINE_SUSPENDED
+                  // ohne Cast zurück (aload_3; areturn). Der eingefügte Cast auf Continuation<Unit>
+                  // wirft zur Laufzeit ClassCastException (CoroutineSingletons kann nicht zu
+                  // Continuation gecastet werden) und beendet den Sammler sofort.
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -518,7 +522,11 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation continuation = this;
                this.label = 1;
                if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
-                  return (Continuation<Unit>)(Object)suspendedResult;
+                  // MAC-PORT FIX (Rückübersetzungsfehler): Original-Bytecode gibt COROUTINE_SUSPENDED
+                  // ohne Cast zurück (aload_3; areturn). Der eingefügte Cast auf Continuation<Unit>
+                  // wirft zur Laufzeit ClassCastException (CoroutineSingletons kann nicht zu
+                  // Continuation gecastet werden) und beendet den Sammler sofort.
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -637,7 +645,11 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation continuation = this;
                this.label = 1;
                if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
-                  return (Continuation<Unit>)(Object)suspendedResult;
+                  // MAC-PORT FIX (Rückübersetzungsfehler): Original-Bytecode gibt COROUTINE_SUSPENDED
+                  // ohne Cast zurück (aload_3; areturn). Der eingefügte Cast auf Continuation<Unit>
+                  // wirft zur Laufzeit ClassCastException (CoroutineSingletons kann nicht zu
+                  // Continuation gecastet werden) und beendet den Sammler sofort.
+                  return suspendedResult;
                }
                break;
             case 1:
@@ -756,7 +768,11 @@ public final class TicketingFactory extends AbstractUiService {
                Continuation continuation = this;
                this.label = 1;
                if (BuildersKt.withContext(javaFxContext, block, continuation) == suspendedResult) {
-                  return (Continuation<Unit>)(Object)suspendedResult;
+                  // MAC-PORT FIX (Rückübersetzungsfehler): Original-Bytecode gibt COROUTINE_SUSPENDED
+                  // ohne Cast zurück (aload_3; areturn). Der eingefügte Cast auf Continuation<Unit>
+                  // wirft zur Laufzeit ClassCastException (CoroutineSingletons kann nicht zu
+                  // Continuation gecastet werden) und beendet den Sammler sofort.
+                  return suspendedResult;
                }
                break;
             case 1:

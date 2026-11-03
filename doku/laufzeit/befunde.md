@@ -18,6 +18,7 @@ Vergleich mit denselben Einstellungen und den Original-Jars.
 2. ClassCastException CoroutineSingletons→SubscriptionRetrier / CompletedContinuation→DispatchedContinuation: Ursache nicht in
    SubscriptionRetrier, sondern `UsbGateway.java` doInit$3 (~:501) / doInit$4 (~:591): erfundener checkcast + verschmolzene
    Locals vor dem COROUTINE_SUSPENDED-Vergleich. Zweiter Fehler ist Folge.
+   Dasselbe Muster steckte noch an 4 Stellen in `TicketingFactory` (doInit$1–$4), siehe Abschnitt Endlosschleife unten.
 3. IllegalStateException LazyProperty: Folgefehler von 4 (start() brach ab), nichts an LazyProperty/StartTileProperty geändert.
 4. NPE getBdpVersion(): `CurrentBdpVersion.java` – Fallback "8.9.5", weil selbst gebaute Jars kein Manifest
    (Implementation-Version) haben. Sauberer wäre: Manifest im Bau (werkzeuge/bauen.sh) setzen. `Boolean.booleanValue()`-NPE:
@@ -45,19 +46,17 @@ Gegen Bytecode (javap) geprüft, Gesamtbau 0 Fehler, Start-Test 70 s: loginView 
 - Sweep über alle Module (Quelltext + Bytecode-Scan der gebauten Jars: checkcast→dup→if_acmpne): keine weiteren Stellen.
   Nicht zur Laufzeit getestet (kein Gerät).
 
-## Endlosschleife in der Diagnose-Übersicht mit verbundenem (Sim-)Rad – offen (2026-11-03)
-- **Symptom:** Sobald „Diagnostics and configuration → Overview“ mit verbundenem BES3-Rad offen ist, ~200 % CPU,
-  ~120 `Platform.runLater`/s. Schließen über das Fenster hängt dann in `UsbGateway.doShutdown` (wartet auf
-  `timeoutCheckLoop`/`retryLoop`); ein Beenden-Signal (SIGTERM) beendet in 3 s.
-- **Thread-Abzug:** zwei `DefaultDispatcher`-Worker dauerhaft in `StateFlowImpl.collect → AbstractSharedFlow.allocateSlot`,
-  gestartet aus `FlowKt.launchIn` – es werden fortlaufend NEUE Sammler gestartet.
-- **Flight Recorder (1. Lauf):** heiße Ketten `BusFlowKt.busFlow → DiagnosticDetailsSourceBes3.getDetailsFlow → getDetails`
-  und `DiagnosticOverviewSourceBes3.configuredComponents (combine) → createComponent`, viele `Bus.read`/`getHandler`.
-- **Ausgeschlossen:** (1) Rückübersetzungsfehler in `BusFlowKt.busFlow`, `getDetailsFlow$1`, `configuredComponents$1$2` –
-  byte-gleich mit dem Original (MiniMax, javap). (2) Fehlende Sim-Daten: auch wenn der Simulator alle Lese-Anfragen mit
-  leerem Wert beantwortet (Standard seit 2026-11-03, `BDT_SIM_UNBEKANNT=unsupported` = alt), bleibt die Schleife.
-  (3) Rückkopplung über `Bus.publish`: im Mitschnitt keine `publish`-Aufrufe während der Schleife. Kein Rad-Verkehr.
-- **Nächste Schritte:** Wer ruft `launchIn` fortlaufend auf? Kandidaten in `bdp-ui` (diagnosticoverview, componenttile,
-  statusarea: Sammler, die bei jedem Wert neu gestartet werden) – mit Zähl-Log in `launchIn`-Aufrufern oder
-  kotlinx-DebugProbes. Prüfen, ob das Original (Bosch-Jars) dasselbe tut. Nachstellen: `BDT_USB=sim:S1 BDT_MCP=1
-  ./start-test.sh`, Login, Diagnose öffnen, `ps -o pcpu`.
+## Endlosschleife in der Diagnose-Übersicht mit verbundenem (Sim-)Rad – behoben (2026-11-03)
+- **Symptom:** Mit offener Diagnose-Übersicht und verbundenem BES3-Rad ~200 % CPU, ~120 `Platform.runLater`/s; Schließen
+  über das Fenster hing in `UsbGateway.doShutdown` (wartet auf Coroutinen, die nie einen Abbruchpunkt erreichen).
+- **Ursache (Rückübersetzungsfehler):** `bdp-ui/.../factory/TicketingFactory.java`, innere Klassen `doInit$1`–`$4`: Vineflower
+  hatte `return (Continuation<Unit>)(Object)COROUTINE_SUSPENDED;` erzeugt, das Original gibt den Wert ohne Cast zurück
+  (`aload_3; areturn`). Der Cast wirft `ClassCastException: CoroutineSingletons cannot be cast to Continuation`; die
+  Coroutine wird danach doppelt fortgesetzt (`CoroutinesInternalError`), die Slot-Buchführung der StateFlows
+  `isLoggedIn`/`currentContext` gerät durcheinander und `AbstractSharedFlow.allocateSlot` kreist endlos.
+- **Fix:** Cast an den 4 Stellen entfernt (byte-gleich zum Original). Im ganzen `module/`-Baum keine weitere Stelle.
+- **Messung** (`mac-port/spin-test.sh`): vorher 196 % CPU mit offener Diagnose, nachher 3,9 %, keine heißen Threads,
+  keine ClassCastException im Log.
+- **Wie gefunden:** Flight Recorder und Thread-Abzüge grenzten auf die Diagnose ein; MiniMax hat mit `spin-test.sh` durch
+  schrittweises Abschalten von Sammlern eingegrenzt und per `javap` gegen `bau/vorbereitet` belegt. Ausgeschlossen wurden
+  vorher: `BusFlowKt`/`DiagnosticDetailsSourceBes3`/`DiagnosticOverviewSourceBes3` (byte-gleich) und fehlende Sim-Daten.
