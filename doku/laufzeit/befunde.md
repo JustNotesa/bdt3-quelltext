@@ -44,3 +44,20 @@ Gegen Bytecode (javap) geprüft, Gesamtbau 0 Fehler, Start-Test 70 s: loginView 
   und neu ~2930 (optionallyDeleteIssuesAction$2$1, awaitAll).
 - Sweep über alle Module (Quelltext + Bytecode-Scan der gebauten Jars: checkcast→dup→if_acmpne): keine weiteren Stellen.
   Nicht zur Laufzeit getestet (kein Gerät).
+
+## Endlosschleife in der Diagnose-Übersicht mit verbundenem (Sim-)Rad – offen (2026-11-03)
+- **Symptom:** Sobald „Diagnostics and configuration → Overview“ mit verbundenem BES3-Rad offen ist, ~200 % CPU,
+  ~120 `Platform.runLater`/s. Schließen über das Fenster hängt dann in `UsbGateway.doShutdown` (wartet auf
+  `timeoutCheckLoop`/`retryLoop`); ein Beenden-Signal (SIGTERM) beendet in 3 s.
+- **Thread-Abzug:** zwei `DefaultDispatcher`-Worker dauerhaft in `StateFlowImpl.collect → AbstractSharedFlow.allocateSlot`,
+  gestartet aus `FlowKt.launchIn` – es werden fortlaufend NEUE Sammler gestartet.
+- **Flight Recorder (1. Lauf):** heiße Ketten `BusFlowKt.busFlow → DiagnosticDetailsSourceBes3.getDetailsFlow → getDetails`
+  und `DiagnosticOverviewSourceBes3.configuredComponents (combine) → createComponent`, viele `Bus.read`/`getHandler`.
+- **Ausgeschlossen:** (1) Rückübersetzungsfehler in `BusFlowKt.busFlow`, `getDetailsFlow$1`, `configuredComponents$1$2` –
+  byte-gleich mit dem Original (MiniMax, javap). (2) Fehlende Sim-Daten: auch wenn der Simulator alle Lese-Anfragen mit
+  leerem Wert beantwortet (Standard seit 2026-11-03, `BDT_SIM_UNBEKANNT=unsupported` = alt), bleibt die Schleife.
+  (3) Rückkopplung über `Bus.publish`: im Mitschnitt keine `publish`-Aufrufe während der Schleife. Kein Rad-Verkehr.
+- **Nächste Schritte:** Wer ruft `launchIn` fortlaufend auf? Kandidaten in `bdp-ui` (diagnosticoverview, componenttile,
+  statusarea: Sammler, die bei jedem Wert neu gestartet werden) – mit Zähl-Log in `launchIn`-Aufrufern oder
+  kotlinx-DebugProbes. Prüfen, ob das Original (Bosch-Jars) dasselbe tut. Nachstellen: `BDT_USB=sim:S1 BDT_MCP=1
+  ./start-test.sh`, Login, Diagnose öffnen, `ps -o pcpu`.
